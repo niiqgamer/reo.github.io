@@ -7,6 +7,7 @@ Talk to the user in Thai. Code, comments and commit messages stay in English.
 - `wiki.html` is the player wiki.
 - `MD/` holds the design docs. Start with `MD/README.md` (the index) and `MD/REO-INSTRUCTIONS.md` (the rulebook). Read the rulebook before big changes.
 - `hero-poses.html` is the preview sheet of the main character (`drawHero8`): 8 poses × 8 directions, with gender, hairstyle and colour pickers. Its hero code is a copy kept in sync by `python3 hero-poses-sync.py`.
+- `pose-studio.html` is the Pose Studio: a keyframe editor that builds new hero poses and exports a `case` for `heroPose`. The same sync script keeps its hero code copy up to date.
 - `images/` holds item, monster and map images used by the wiki. `reo/` is an unused Godot stub.
 
 ## Rules for every change (do these yourself; the user should never have to)
@@ -14,7 +15,7 @@ Talk to the user in Thai. Code, comments and commit messages stay in English.
 2. **Update the docs in the same commit as the code.** Find the doc for the area you changed in the `MD/README.md` index (towns → `GADOLINIUM.md` / `TOWN-ALIEN.md`, fields → `FIELD-*.md`, items → `ITEMS.md`, quests → `QUESTS.md`, combat → `COMBAT-FORMULAS.md`, UI → `UI-UX.md`, and so on). Fix every number, coordinate and rule that changed. If player-facing info changed, update `wiki.html` (and `MD/REO-Wiki.md`) too.
 3. **If a request conflicts with `MD/REO-INSTRUCTIONS.md`,** follow the request, then update that file so it stays accurate.
 4. **Log the change** in a short "Changes in …" entry at the top of the changes list in `MD/README.md`.
-5. **Main character / hairstyle work:** after any change to `drawHero8` (head, hair, face, body, poses, creator palettes), run `python3 hero-poses-sync.py`, commit the updated `hero-poses.html` with the change, and show the user screenshots of it (the rows and directions you changed). The user reviews character changes on this sheet.
+5. **Main character / hairstyle work:** after any change to `drawHero8` (head, hair, face, body, poses, creator palettes), run `python3 hero-poses-sync.py`, commit the updated `hero-poses.html` and `pose-studio.html` with the change, and show the user screenshots of it (the rows and directions you changed). The user reviews character changes on this sheet.
 6. **Every user-facing string goes through `t(key)`,** with `en`, `th` and `jp` text (`D.en` / `D.th` / `D.jp`; the auth screen uses `I.en` / `I.th` / `I.jp`). Pair data (`[en, th]` arrays, `{en, th}` objects) gets its Japanese in the `JPX` table, keyed by the English text, and is read with `LP` / `LO` / `PT`. Never hard-code UI text.
 
 ## Code facts that are easy to get wrong

@@ -43,6 +43,7 @@
 | UI-UX.md | Screen layouts and components (not re-checked line by line) |
 | COMBAT-TEST-REPORT.md | Simulator results and balance evidence (historical) |
 | `../hero-poses.html` | Preview sheet of the code-drawn hero: 8 poses × 8 directions, gender / hairstyle / colour pickers. Re-sync with `python3 hero-poses-sync.py` after any `drawHero8` change |
+| `../pose-studio.html` | Pose Studio: build a new hero pose from keyframes (body, both arms and legs, eyes, mouth, effect), preview it in all 8 directions and copy a ready `case` for `heroPose`. Re-synced by the same `hero-poses-sync.py` |
 
 ## Key numbers (single source)
 - Recommended CP: Field 01 **150**, Field 02 **450**, Field 03 **900**, Path to the Geosyncline **2,000**, Road to the Ruins **3,000**, Ashfall Ruins **9,000**.
@@ -50,7 +51,10 @@
 - Equipment: 5 classes × 10 slots × 10 tiers × 5 rarities = **2,500** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
 
-## Changes in v22k (this update)
+## Changes after v22k (tools, this update)
+- **`pose-studio.html`** (repo root, NIIQ): a keyframe editor for the code-drawn hero. Sliders for every `heroPose` value (`bob`, `lean`, `drop`, `push`, `fall`, each arm's `phi` / `al` / `ext`, each leg's `phi` / `al`), eyes, mouth and one effect per pose (sword trail, cast, bow draw, hit star). Timeline with draggable keys, length, loop, smooth (`heroEase`) or linear blending, onion skin, mirror left/right, the 8 built-in poses as starting points, save to the browser and JSON import / export. The preview runs the exact `case` it exports, so pasting it into `heroPose` in `index.html` gives the same motion. `hero-poses-sync.py` now updates both `hero-poses.html` and `pose-studio.html`. `index.html` is unchanged. `UI-UX.md` §28.
+
+## Changes in v22k
 - **Hero head from the side (NIIQ).** In the 3/4 views (SE, SW) and the side view (E, W) the face no longer looks like a mask: the face and skull share one outline and one skin gradient. In 3/4 views the hair now covers the back of the head behind the ear, with a hairline curving in front of the ear, for every hairstyle; spiky / upright get nape tips; the bald head has no seam; the afro gets an outline behind the jaw. `UI-UX.md` §28.
 - **`hero-poses.html`** (repo root): a preview sheet of the main character, every pose in every direction, with the creator's gender / hairstyle / colour choices. `hero-poses-sync.py` copies `drawHero8` and the creator palettes into it from `index.html`; run it after any change to the hero.
 
