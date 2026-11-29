@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>REO Logo Concepts</title>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;800&display=swap" rel="stylesheet">
+<style>
+/* Preview sheet: three animated CSS logo concepts for "REO:// Rare Earth Online".
+   Not used by the game yet. Each logo is pure CSS; the only script restarts the animations. */
+:root{--bg:#0d1130;--card:#0a0d22;--line:rgba(170,160,255,.25);--tx:#e7e9ff;--mu:#a7abd6;--gold:#e9c46a;--gold2:#ffe39a;--ac:#8a78ff;--ac2:#c3b8ff;--cy:#5ef0ff;--mg:#ff4fd8}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#262a6e,var(--bg) 60%);background-color:var(--bg);color:var(--tx);font:15px Kanit,system-ui,sans-serif;min-height:100vh}
+header{padding:18px 16px 6px;max-width:1100px;margin:0 auto}
+header small{color:var(--gold);letter-spacing:.04em}
+h1{margin:2px 0 4px;font-size:24px}
+header p{margin:0;color:var(--mu);font-size:13px}
+button{font:inherit;color:var(--tx);background:#161b44;border:1px solid var(--line);border-radius:9px;padding:5px 12px;cursor:pointer}
+main{max-width:1100px;margin:0 auto;padding:12px 16px 32px;display:grid;gap:18px}
+.card{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
+.card>h2{margin:0;padding:10px 14px;font-size:15px;font-weight:600;display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid var(--line);background:#161b44}
+.card>h2 span{color:var(--mu);font-weight:400;font-size:12px}
+.stage{position:relative;min-height:300px;display:grid;place-items:center;padding:36px 16px;overflow:hidden}
+
+/* ---------- 1. Terminal Glitch ---------- */
+.s1{background:radial-gradient(ellipse at center,#0c1a2a,#03060c 75%)}
+.s1::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px);animation:l1flick 4s steps(1) infinite}
+.l1{font-family:"JetBrains Mono",ui-monospace,monospace;color:#e8f6ff;line-height:1.05}
+.l1 .row{display:flex;align-items:center;white-space:nowrap}
+.l1 .big{font-size:clamp(2.8rem,13vw,6.4rem);font-weight:800;text-shadow:0 0 18px rgba(94,240,255,.35)}
+.l1 .sub{font-size:clamp(.85rem,3.6vw,1.45rem);font-weight:400;color:#8fa3c8;margin-top:.5em}
+.l1 .sub b{color:var(--cy);font-weight:400;margin-right:.6ch}
+.l1 .type{display:inline-block;overflow:hidden;position:relative}
+.l1 .t1{width:0;animation:l1t1 9s steps(6,end) infinite}
+.l1 .t2{width:0;animation:l1t2 9s steps(17,end) infinite}
+.l1 .big i{font-style:normal;color:var(--cy)}
+/* RGB-split glitch layers, clipped by the typed width */
+.l1 .t1::before,.l1 .t1::after{content:attr(data-t);position:absolute;inset:0;pointer-events:none}
+.l1 .t1::before{color:var(--cy);mix-blend-mode:screen;animation:l1g1 9s infinite}
+.l1 .t1::after{color:var(--mg);mix-blend-mode:screen;animation:l1g2 9s infinite}
+.l1 .cur{display:inline-block;width:.55em;height:1em;background:var(--cy);margin-left:.08em;box-shadow:0 0 12px var(--cy)}
+.l1 .c1{animation:l1blink .8s steps(1) infinite,l1c1 9s steps(1) infinite}
+.l1 .c2{animation:l1blink .8s steps(1) infinite,l1c2 9s steps(1) infinite}
+@keyframes l1t1{0%,4%{width:0}16%,88%{width:6ch}95%,100%{width:0}}
+@keyframes l1t2{0%,20%{width:0}42%,85%{width:17ch}92%,100%{width:0}}
+@keyframes l1c1{0%{visibility:visible}19%{visibility:hidden}88%{visibility:visible}}
+@keyframes l1c2{0%{visibility:hidden}19%{visibility:visible}88%{visibility:hidden}}
+@keyframes l1blink{50%{opacity:0}}
+@keyframes l1flick{0%,100%{opacity:1}47%{opacity:.6}48%{opacity:1}}
+@keyframes l1g1{0%,17%,21%,48%,52%,70%,73%,100%{transform:none;clip-path:inset(0 0 100% 0)}
+  18%{transform:translate(-.06em,0);clip-path:inset(10% 0 55% 0)}
+  19%{transform:translate(.05em,0);clip-path:inset(60% 0 12% 0)}
+  20%{transform:translate(-.03em,0);clip-path:inset(30% 0 40% 0)}
+  49%{transform:translate(.07em,0);clip-path:inset(5% 0 70% 0)}
+  50%{transform:translate(-.05em,0);clip-path:inset(45% 0 20% 0)}
+  51%{transform:translate(.03em,0);clip-path:inset(75% 0 5% 0)}
+  71%{transform:translate(-.04em,0);clip-path:inset(20% 0 50% 0)}
+  72%{transform:translate(.06em,0);clip-path:inset(55% 0 25% 0)}}
+@keyframes l1g2{0%,17%,21%,48%,52%,70%,73%,100%{transform:none;clip-path:inset(0 0 100% 0)}
+  18%{transform:translate(.06em,0);clip-path:inset(50% 0 20% 0)}
+  19%{transform:translate(-.05em,0);clip-path:inset(15% 0 60% 0)}
+  20%{transform:translate(.04em,0);clip-path:inset(70% 0 8% 0)}
+  49%{transform:translate(-.07em,0);clip-path:inset(35% 0 35% 0)}
+  50%{transform:translate(.05em,0);clip-path:inset(8% 0 72% 0)}
+  51%{transform:translate(-.03em,0);clip-path:inset(60% 0 15% 0)}
+  71%{transform:translate(.05em,0);clip-path:inset(65% 0 10% 0)}
+  72%{transform:translate(-.06em,0);clip-path:inset(25% 0 45% 0)}}
+
+/* ---------- 2. Crystal Shine ---------- */
+.s2{background:radial-gradient(ellipse at 30% 40%,#2a2170,#0a0a24 70%)}
+.l2{display:flex;align-items:center;gap:clamp(14px,4vw,34px);flex-wrap:wrap;justify-content:center}
+.l2 .gemwrap{position:relative;width:clamp(78px,18vw,118px);animation:l2float 4s ease-in-out infinite;filter:drop-shadow(0 0 14px rgba(138,120,255,.65))}
+.l2 .gem{position:relative;aspect-ratio:1/1.1547;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+  background:conic-gradient(#d9d1ff 0 60deg,#9d8cff 60deg 120deg,#5a47cf 120deg 180deg,#2c2178 180deg 240deg,#6e58e8 240deg 300deg,#b4a8ff 300deg);
+  animation:l2hue 8s ease-in-out infinite}
+.l2 .gem::before{content:"";position:absolute;inset:27%;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:linear-gradient(160deg,#fff 0%,#c3b8ff 45%,#6e58e8 100%);opacity:.9}
+.l2 .gem::after{content:"";position:absolute;inset:-20% -60%;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.85) 50%,transparent 58%);animation:l2sweep 3.5s ease-in-out infinite}
+.l2 .spark{position:absolute;width:14px;height:14px;background:var(--gold2);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:l2tw 2.4s ease-in-out infinite;opacity:0}
+.l2 .spark:nth-of-type(1){top:-6%;right:-10%}
+.l2 .spark:nth-of-type(2){bottom:4%;left:-14%;animation-delay:.8s;width:10px;height:10px}
+.l2 .spark:nth-of-type(3){top:38%;right:-22%;animation-delay:1.6s;width:9px;height:9px}
+.l2 .txt{display:flex;flex-direction:column;align-items:flex-start}
+.l2 .word{font:800 clamp(3rem,13vw,6.2rem)/1 Kanit,sans-serif;letter-spacing:.02em;display:flex}
+.l2 .reo{background:linear-gradient(110deg,#b9893a 0%,#e9c46a 30%,#fff6d8 46%,#e9c46a 60%,#b9893a 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:l2gold 3.5s ease-in-out infinite}
+.l2 .sl{color:var(--ac2);animation:l2pulse 1.8s ease-in-out infinite}
+.l2 .sl:nth-child(3){animation-delay:.2s}
+.l2 .sl:nth-child(4){animation-delay:.4s}
+.l2 .sub{display:flex;align-items:center;gap:.7em;margin-top:.35em;font:400 clamp(.72rem,2.9vw,1.1rem) Kanit,sans-serif;letter-spacing:.42em;color:var(--ac2);text-transform:uppercase;white-space:nowrap}
+.l2 .sub::before,.l2 .sub::after{content:"";height:1px;width:2.2em;background:linear-gradient(90deg,transparent,var(--gold));transform-origin:right;animation:l2line 3.5s ease-in-out infinite}
+.l2 .sub::after{background:linear-gradient(270deg,transparent,var(--gold));transform-origin:left;margin-left:-.42em}
+@keyframes l2float{50%{transform:translateY(-8px) rotate(2deg)}}
+@keyframes l2hue{50%{filter:hue-rotate(-28deg) saturate(1.2)}}
+@keyframes l2sweep{0%{transform:translateX(-70%)}55%,100%{transform:translateX(70%)}}
+@keyframes l2tw{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+@keyframes l2gold{0%{background-position:100% 0}60%,100%{background-position:0 0}}
+@keyframes l2pulse{0%,100%{color:#6e58e8;text-shadow:none}50%{color:#e2dcff;text-shadow:0 0 14px #8a78ff,0 0 28px #8a78ff}}
+@keyframes l2line{0%,100%{transform:scaleX(.35);opacity:.5}50%{transform:scaleX(1);opacity:1}}
+
+/* ---------- 3. Orbit Planet ---------- */
+.s3{background-color:#05061a;background-image:
+  radial-gradient(1px 1px at 12% 22%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 78% 14%,#fff 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 64% 72%,#c3b8ff 50%,transparent 51%),radial-gradient(1px 1px at 30% 82%,#fff 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 90% 58%,#ffe39a 50%,transparent 51%),radial-gradient(1px 1px at 44% 10%,#fff 50%,transparent 51%),
+  radial-gradient(1px 1px at 6% 64%,#c3b8ff 50%,transparent 51%),radial-gradient(ellipse at 50% 60%,#1d1650,transparent 70%);
+  animation:l3stars 6s ease-in-out infinite alternate}
+.l3{text-align:center;font-family:Kanit,sans-serif}
+.l3 .word{display:flex;align-items:center;justify-content:center;font:800 clamp(3rem,13vw,6.4rem)/1 Kanit,sans-serif;color:#eef0ff}
+.l3 .re{background:linear-gradient(180deg,#fff 30%,#a99cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* the "O" is a planet with a ring and a moon */
+.l3 .planet{position:relative;width:.74em;height:.74em;margin:0 .3em 0 .26em}
+.l3 .sys{position:absolute;inset:0;transform:rotate(-18deg)}
+.l3 .ball{position:absolute;inset:0;border-radius:50%;z-index:2;overflow:hidden;
+  background:radial-gradient(circle at 32% 30%,#d9d1ff 0,#8a78ff 28%,#3e2fa8 62%,#120c3a 100%);box-shadow:0 0 .25em rgba(138,120,255,.6)}
+.l3 .ball::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.0) 0 .07em,rgba(255,255,255,.12) .07em .1em,rgba(20,10,60,.18) .1em .16em);background-size:100% .48em;animation:l3bands 5s linear infinite}
+.l3 .ring{position:absolute;left:50%;top:50%;width:1.3em;height:.34em;margin:-.17em 0 0 -.65em;border-radius:50%;border:.045em solid var(--gold);box-shadow:0 0 .12em rgba(233,196,106,.7),inset 0 0 .08em rgba(233,196,106,.7)}
+.l3 .back{z-index:1;opacity:.7}
+.l3 .front{z-index:3;clip-path:inset(50% -5% -5% -5%)}
+.l3 .moonx{position:absolute;left:50%;top:50%;z-index:3;animation:l3x 3s ease-in-out infinite alternate,l3z 6s steps(1) infinite}
+.l3 .moony{animation:l3y 3s ease-in-out -1.5s infinite alternate}
+.l3 .moon{width:.11em;height:.11em;margin:-.055em 0 0 -.055em;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,var(--gold2) 45%,#b9893a);box-shadow:0 0 .12em var(--gold2)}
+.l3 .sig{display:flex;color:var(--gold)}
+.l3 .sig span{animation:l3sig 2.4s ease-in-out infinite}
+.l3 .sig span:nth-child(2){animation-delay:.3s}
+.l3 .sig span:nth-child(3){animation-delay:.6s}
+.l3 .sub{margin-top:.5em;font:300 clamp(.75rem,3vw,1.15rem) Kanit,sans-serif;letter-spacing:.5em;text-transform:uppercase;color:#c9c3f0;white-space:nowrap}
+.l3 .sub span{display:inline-block;opacity:0;animation:l3in .6s ease-out forwards;animation-delay:calc(.4s + var(--i) * .06s)}
+@keyframes l3x{from{transform:translateX(-.64em)}to{transform:translateX(.64em)}}
+@keyframes l3y{from{transform:translateY(-.16em)}to{transform:translateY(.16em)}}
+@keyframes l3z{0%{z-index:3}50%{z-index:1}}
+@keyframes l3bands{to{background-position:0 .48em}}
+@keyframes l3sig{0%,100%{opacity:.35;text-shadow:none}35%{opacity:1;text-shadow:0 0 .15em var(--gold),0 0 .35em rgba(233,196,106,.5)}}
+@keyframes l3in{from{opacity:0;transform:translateY(.6em);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+@keyframes l3stars{to{background-position:6px -4px,-5px 3px,4px 5px,-3px -6px,5px 2px,-4px 4px,3px -3px,0 0}}
+
+@media (max-width:600px){.l2{flex-direction:column}.l2 .txt{align-items:center}}
+@media (prefers-reduced-motion:reduce){
+  .stage *,.stage *::before,.stage *::after,.stage::after{animation:none!important}
+  .l1 .t1{width:6ch}.l1 .t2{width:17ch}.l1 .c1{visibility:hidden}
+  .l3 .sub span{opacity:1}
+  .l3 .moonx{transform:translateX(.5em)}
+}
+</style></head><body>
+<header>
+  <small>REO · LOGO CONCEPTS</small>
+  <h1>REO:// Rare Earth Online</h1>
+  <p>3 แบบ CSS animation ล้วน (ยังไม่ได้ใส่ในเกม) · ปุ่ม Replay เริ่มแอนิเมชันใหม่</p>
+</header>
+<main>
+  <section class="card">
+    <h2>1 · Terminal Glitch <span>พิมพ์ทีละตัว + RGB glitch + scanline</span><button data-r="s1">Replay</button></h2>
+    <div class="stage s1"><div class="l1">
+      <div class="row big"><span class="type t1" data-t="REO://">REO<i>://</i></span><span class="cur c1"></span></div>
+      <div class="row sub"><b>&gt;</b><span class="type t2">Rare Earth Online</span><span class="cur c2"></span></div>
+    </div></div>
+  </section>
+
+  <section class="card">
+    <h2>2 · Crystal Shine <span>คริสตัลหกเหลี่ยม + ทองไล่แสง + // เรืองแสง</span><button data-r="s2">Replay</button></h2>
+    <div class="stage s2"><div class="l2">
+      <div class="gemwrap"><div class="gem"></div><i class="spark"></i><i class="spark"></i><i class="spark"></i></div>
+      <div class="txt">
+        <div class="word"><span class="reo">REO</span><span class="sl">:</span><span class="sl">/</span><span class="sl">/</span></div>
+        <div class="sub">Rare Earth Online</div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="card">
+    <h2>3 · Orbit Planet <span>ตัว O เป็นดาว มีวงแหวนและดวงจันทร์โคจร</span><button data-r="s3">Replay</button></h2>
+    <div class="stage s3"><div class="l3">
+      <div class="word"><span class="re">RE</span><span class="planet"><span class="sys">
+        <span class="ring back"></span><span class="ball"></span><span class="ring front"></span>
+        <span class="moonx"><span class="moony"><div class="moon"></div></span></span>
+      </span></span><span class="sig"><span>:</span><span>/</span><span>/</span></span></div>
+      <div class="sub" id="l3sub"></div>
+    </div></div>
+  </section>
+</main>
+<script>
+// Split the planet logo's tagline into letters for the staggered entrance.
+document.getElementById('l3sub').innerHTML=[...'Rare Earth Online'].map((c,i)=>'<span style="--i:'+i+'">'+(c===' '?'&nbsp;':c)+'</span>').join('');
+// Replay: re-insert the stage so every CSS animation starts from 0.
+document.querySelectorAll('button[data-r]').forEach(b=>b.onclick=()=>{const s=document.querySelector('.'+b.dataset.r);s.replaceWith(s.cloneNode(true))});
+</script>
+</body></html>

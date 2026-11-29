@@ -42,6 +42,7 @@
 |---|---|
 | UI-UX.md | Screen layouts and components (not re-checked line by line) |
 | COMBAT-TEST-REPORT.md | Simulator results and balance evidence (historical) |
+| `../logo-preview.html` | Three animated CSS logo concepts for "REO:// Rare Earth Online" (Terminal Glitch, Crystal Shine, Orbit Planet). Preview only, not used by the game yet |
 | `../hero-poses.html` | Preview sheet of the code-drawn hero: 8 poses × 8 directions, gender / hairstyle / colour pickers. Re-sync with `python3 hero-poses-sync.py` after any `drawHero8` change |
 
 ## Key numbers (single source)
@@ -50,7 +51,10 @@
 - Equipment: 5 classes × 10 slots × 10 tiers × 5 rarities = **2,500** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
 
-## Changes in v22k (this update)
+## Changes in logo concepts
+- **`logo-preview.html`** (repo root): three animated CSS logo concepts for "REO:// Rare Earth Online": 1 Terminal Glitch (typed text, RGB glitch, scanlines), 2 Crystal Shine (hexagon gem, gold shine sweep, glowing //), 3 Orbit Planet (the O is a ringed planet with an orbiting moon). Preview only; nothing in `index.html` changed.
+
+## Changes in v22k
 - **Hero head from the side (NIIQ).** In the 3/4 views (SE, SW) and the side view (E, W) the face no longer looks like a mask: the face and skull share one outline and one skin gradient. In 3/4 views the hair now covers the back of the head behind the ear, with a hairline curving in front of the ear, for every hairstyle; spiky / upright get nape tips; the bald head has no seam; the afro gets an outline behind the jaw. `UI-UX.md` §28.
 - **`hero-poses.html`** (repo root): a preview sheet of the main character, every pose in every direction, with the creator's gender / hairstyle / colour choices. `hero-poses-sync.py` copies `drawHero8` and the creator palettes into it from `index.html`; run it after any change to the hero.
 
