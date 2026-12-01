@@ -50,7 +50,10 @@
 - Equipment: 5 classes × 10 slots × 10 tiers × 5 rarities = **2,500** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
 
-## Changes in v22k (this update)
+## Changes in v22l (this update)
+- **Damage-number font presets.** Settings > Graphic > Damage numbers: Classic (default), Comic, Pixel, Neon, Royal, Clean, plus Small / Medium / Large, with a live preview. Saved per character (`S.dmgFont`, `S.dmgSize`). `UI-UX.md` §14a, wiki.
+
+## Changes in v22k
 - **Hero head from the side (NIIQ).** In the 3/4 views (SE, SW) and the side view (E, W) the face no longer looks like a mask: the face and skull share one outline and one skin gradient. In 3/4 views the hair now covers the back of the head behind the ear, with a hairline curving in front of the ear, for every hairstyle; spiky / upright get nape tips; the bald head has no seam; the afro gets an outline behind the jaw. `UI-UX.md` §28.
 - **`hero-poses.html`** (repo root): a preview sheet of the main character, every pose in every direction, with the creator's gender / hairstyle / colour choices. `hero-poses-sync.py` copies `drawHero8` and the creator palettes into it from `index.html`; run it after any change to the hero.
 

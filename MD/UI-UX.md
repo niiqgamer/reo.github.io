@@ -200,7 +200,7 @@ Every earlier feature is still there; Status is where the old right-hand panel w
 - On phones windows stop above the menu bar, so the menu is always reachable.
 - Esc closes the item detail first, then everything. **M** opens the World Map.
 
-**Settings:** Graphic | Sound | Other | Account. Each setting has a short description and, for switches, an ON/OFF label. (**v20.11:** Graphic also has Character look, see §27.)
+**Settings:** Graphic | Sound | Other | Account. Each setting has a short description and, for switches, an ON/OFF label. (**v20.11:** Graphic also has Character look, see §27. **v22l:** and Damage numbers, see §14a.)
 
 
 ---
@@ -271,6 +271,22 @@ Damage numbers the player deals now use a bouncy cartoon style. Drawn on the gam
 - The old "!" after a critical number is gone; the label replaces it.
 - Unchanged: MISS, damage taken by the player, `+EXP` / `+Sc` / item floats, boss warnings (they still use the old `dmg` style without `pop`).
 - Changed in code: `applyHit` (adds `pop`, `crit`, longer life for crits) and `drawFx` (new branch before the old `dmg` branch).
+
+### 14a. Damage-number font presets (v22l)
+Settings > Graphic > **Damage numbers** lets the player pick a font preset and a size. Both are saved (`S.dmgFont`, `S.dmgSize`; unknown values fall back to `classic` / `m`). Every `k:"dmg"` number (pop and old style, including the CRITICAL! label, MISS, damage taken and status words) is drawn through `dmgDraw(ctx,txt,x,y,size,colour,outline)`; the colours, sizes and animation in the table above are unchanged. `+EXP` / item floats (`k:"float"`) keep Kanit.
+
+| Preset (`DMGF` key) | Font | Look | Size scale |
+|---|---|---|---|
+| Classic `classic` (default) | Kanit 700 | dark navy outline (the v18.4 look) | 1 |
+| Comic `comic` | Bangers | thick near-black outline, white-to-colour top-lit gradient, 1 px letter spacing | 1.15 |
+| Pixel `pixel` | Pixelify Sans 700 | hard drop shadow (9% of size), mitred outline | 1.05 |
+| Neon `neon` | Orbitron 800 | no outline: a glow and stroke in the hit colour with a white core | 0.9 |
+| Royal `royal` | Cinzel 800 | dark brown outline, top-lit gradient | 1 |
+| Clean `clean` | Kanit 500 | thin soft outline | 0.88 |
+
+- Size: Small ×0.8, Medium ×1, Large ×1.25 (on top of the preset scale).
+- The extra fonts come from the same Google Fonts link as Kanit; `dmgFontLoad()` asks for the chosen one on load and on change. Thai / Japanese text (MISS, คริติคอล!) falls back to Kanit / Noto Sans JP inside the same preset.
+- The settings page shows each preset as a button with a sample "1,234", and a preview strip (normal, critical, weak point, MISS, damage taken) drawn by `dmgPrev()` after each window render.
 
 
 ---
