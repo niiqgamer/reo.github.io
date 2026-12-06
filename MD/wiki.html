@@ -621,6 +621,7 @@ P.archetype=()=>{
       ${a.id==="spellcaster"?`<h3 style="font-size:19px;margin:16px 0 8px">ธาตุของมอนสเตอร์ vs เวทที่ควรใช้</h3><div class="tw"><table><thead><tr><th>ธาตุมอนสเตอร์</th><th>อ่อนต่อ</th><th>เวท</th></tr></thead><tbody>${Object.entries(WEAK).map(([k,v])=>`<tr><td><span class="dot" style="background:${EL[k].c}"></span> ${k} · ${EL[k].th}</td><td>${v[0]}</td><td>${v[1]}</td></tr>`).join("")}</tbody></table></div>`:""}
       <p class="muted" style="font-size:13px;margin:14px 0 0">สกิลเฉพาะของแต่ละ Class และ Job ${SOON}</p></div></div>
   <section class="sec"><h2>Basic Skill <span class="th" style="font-weight:400">ผังสกิล Beginner</span></h2><div class="card">
+    <p style="margin:0 0 10px"><b>การโจมตีปกติของ Beginner (Splash Damage):</b> ตีเป้าหมาย 100% ATK และกระจายไปโดนมอนสเตอร์ตัวอื่นในระยะ 5x5 รอบเป้าหมาย 60% ATK (เฉพาะเมื่อตีโดน ส่วนที่กระจายไม่ติดคริติคอล) · ตัวละครเดินด้วยความเร็ว 4.32 ช่อง/วินาที</p>
     <p style="margin:0 0 10px">Beginner มีสกิลเดียวคือ <b>Basic Skill</b> 10 เลเวล ได้ Lv 1 ตั้งแต่เริ่ม เลเวลถัดไปใช้ 1 แต้มสกิล (1 Job Lv = 1 แต้ม) Job Lv 10 ให้ 9 แต้มพอดีถึง Lv 10 · อัปที่หน้าต่าง <b>ผังสกิล</b>: แตะสกิล เลือกเลเวลด้วย ◀ ▶ แล้วกด <b>เรียน</b> (กด <b>รีเซ็ต</b> เพื่อยกเลิกก่อนยืนยัน) · <b>ทุกความสามารถอยู่ติดตัวตลอดไปแม้เลือก Archetype แล้ว</b></p>
     <div class="tw"><table><thead><tr><th>Lv</th><th>ได้เรียน</th></tr></thead><tbody>
     <tr><td>1</td><td>พูดคุย ต่อสู้ ใช้สกิล ใช้ไอเท็ม และ Idle (มีให้เลย)</td></tr>

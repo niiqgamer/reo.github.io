@@ -51,7 +51,11 @@
 - Equipment: 5 classes × 10 slots × 10 tiers × 5 rarities = **2,500** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
 
-## Changes in v22m (this update)
+## Changes in v23
+- **Beginner basic attack splashes.** Every Beginner basic attack deals 100% ATK to the target and 60% ATK to every other monster in the 5 × 5 square round it (only when the main hit lands; splash hits cannot crit). Code: `ARCH.beginner.basic.splash` / `splashR` (2.5), in `basicAttack` and the idle simulator. Details in `JOBS.md` §1b and `COMBAT-FORMULAS.md`.
+- **Walk speed +20%.** The player walks at **4.32 tiles/s** (was 3.6), `PLAYER_SPEED`. Accelerator (+25%) and Soaked (×0.65) still multiply it. The idle simulator uses the same speed.
+
+## Changes in v22m
 - **Pixel hero: sit, hurt and death (NIIQ).** Sitting lowers the body into a lap (side view: knees forward). Taking damage flashes white with red sparks, then the body recoils with the eyes shut. Dying: red flash → drops to the knees → falls backward → lies on its back with a puff of dust, instead of the old tipped-over rotation. Every job, sex and direction. Details in `PIXEL-HEROES.md`.
 
 ## Changes in v22l

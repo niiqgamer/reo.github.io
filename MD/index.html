@@ -1897,7 +1897,7 @@ function elemMult(a,d,attune){
 // hpLv/spLv: growth per Base Lv. aspd: base seconds between basic attacks. tpl: stat-build weights for auto-assign.
 const ARCH={
  beginner:{type:"MELEE",range:1.6,hpLv:30,spLv:5,aspd:1.0,weapon:{atk:17,lvAtk:1,ranged:false},armor:.05,
-   tpl:{str:3,agi:2,vit:2,int:0,dex:2,luk:1},basic:{kind:"phys",ratio:1},actives:["bash","first_aid"],passives:[]},
+   tpl:{str:3,agi:2,vit:2,int:0,dex:2,luk:1},basic:{kind:"phys",ratio:1,splash:.6,splashR:2.5},actives:["bash","first_aid"],passives:[]},
  fighter:{type:"MELEE",range:1.8,hpLv:55,spLv:5,aspd:.95,weapon:{atk:40,lvAtk:2.2,ranged:false},armor:.20,
    tpl:{str:5,agi:3,vit:3,int:0,dex:2,luk:0},basic:{kind:"phys",ratio:1},
    actives:["timber","gaslighting","logging"],passives:["weapon_mastery","shield_mastery"]},   // v22h: Forbear replaced by Logging   // v22g: the prototype skills (Power Strike, Whirlwind Cleave, Crushing Blow, War Cry, Iron Body) and Momentum are out of the Fighter   // v22e: Timber!!, Gaslighting, Forbear, Shield Mastery from NIIQ (SKILL-SPEC.md §3o-3t); Weapon(s) Mastery now Lv 1-10
@@ -2248,7 +2248,8 @@ function simulate(arch,lv,monKeys,opt){
   const tgt=()=>mobs.find(m=>m.hpNow>0);
   const hitMob=(m,res)=>{if(res.miss)return;m.hpNow-=res.dmg;dealt+=res.dmg;if(pack>1)mobs.forEach(x=>x.aggro=true);else m.aggro=true};
   const doBasic=m=>{const b=d.basic||ARCH[arch].basic;
-    if(b.kind==="phys"){if(d.ranged)arrows++;const res=physHit(d,m,{ratio:b.ratio,dist:d.ranged?m.dist:0,matk:b.matk},r);hitMob(m,res);}
+    if(b.kind==="phys"){if(d.ranged)arrows++;const res=physHit(d,m,{ratio:b.ratio,dist:d.ranged?m.dist:0,matk:b.matk},r);hitMob(m,res);
+      if(b.splash&&!res.miss)for(const x of mobs){if(x===m||x.hpNow<=0||Math.abs(x.dist-m.dist)>b.splashR)continue;hitMob(x,physHit(d,x,{ratio:b.ratio*b.splash,canCrit:false},r))}}   // v23: Beginner basic attack splashes 60% on the others in a 5x5 square
     else hitMob(m,magicHit(d,m,{ratio:b.ratio,elem:b.elem},r))};
   const doSkill=(id,m,L)=>{const k=L?skAt(id,L):KL(id);sp-=k.sp*d.spCost;cd[id]=k.cd*d.cdMul;if(k.gd)gdT=k.gd*d.gdMul;
     const targets=k.aoe?mobs.filter(x=>x.hpNow>0&&(k.at==="self"?x.dist<=k.aoe+.5:true)):(m?[m]:[]);
@@ -2296,7 +2297,7 @@ function simulate(arch,lv,monKeys,opt){
       x.atkCd-=dt;if(x.atkCd<=0){x.atkCd=x.aspd;const res=monHit(x,d,r);if(!res.miss){let dmg=res.dmg;if(shield>0){const a=Math.min(shield,dmg);shield-=a;dmg-=a}hp-=dmg;taken+=dmg}}}
     if(hp<=0){deaths++;hp=d.maxHP;sp=d.maxSP;momentum=0;shield=0;zone=0;wait=20;casting=null;pending=[];spawn();continue}
     // player
-    if(d.type==="MELEE"&&m.dist>d.range){m.dist=Math.max(d.range,m.dist-3.6*dt);continue}
+    if(d.type==="MELEE"&&m.dist>d.range){m.dist=Math.max(d.range,m.dist-4.32*dt);continue}   // v23: player walk speed 4.32 tiles/s
     if(casting){casting.t-=dt;if(casting.t<=0){const c=casting;casting=null;doSkill(c.id,tgt(),c.lv)}continue}
     swing-=dt;
     const near=mobs.filter(x=>x.hpNow>0&&x.dist<=2.5).length;
@@ -4931,7 +4932,8 @@ const PAL={
 };
 const NARVIS_AT=[41.5,57.5];
 function mk(o){return Object.assign({x:0,y:0,path:[],speed:3,moving:false,phase:0,dir:1,back:false,seed:Math.random()*9,bubble:null,onArrive:null,wait:0},o)}
-const player=mk({x:TOWN_SPAWN[0],y:TOWN_SPAWN[1],name:(AUTH.session&&AUTH.session.charName)||"Arin",pal:PAL.player,speed:3.6,me:true,target:null,atkCd:0,chaseT:0,lunge:0,combatT:99,manualT:0,dead:false,guardT:0});
+const PLAYER_SPEED=4.32;   // v23: walk speed in tiles/s (was 3.6, +20%)
+const player=mk({x:TOWN_SPAWN[0],y:TOWN_SPAWN[1],name:(AUTH.session&&AUTH.session.charName)||"Arin",pal:PAL.player,speed:PLAYER_SPEED,me:true,target:null,atkCd:0,chaseT:0,lunge:0,combatT:99,manualT:0,dead:false,guardT:0});
 town.npcs=[
  mk({id:"lumi",x:55.5,y:43.5,nameK:"n_lumi",pal:PAL.lumi,dir:-1,npc:true}),
  mk({id:"bors",x:61.5,y:36.5,nameK:"n_bors",pal:PAL.bors,dir:-1,npc:true}),
@@ -9026,7 +9028,9 @@ function basicAttack(mo){
   if(b.kind==="phys"){
     if(d.ranged){if(!payArrows(1))return;
       shootArrow(mo,.2);later(190,()=>{if(alive(mo))physAttack(mo,{ratio:b.ratio})})}   // v21f: an arrow (No Arrow: Scandium arrow)
-    else{player.lunge=.2;physAttack(mo,{ratio:b.ratio})}   // v22g: no Momentum any more
+    else{player.lunge=.2;const res=physAttack(mo,{ratio:b.ratio});   // v22g: no Momentum any more
+      if(b.splash&&!res.miss){fx.push({k:"sqarea",x:mo.x,y:mo.y,t:0,d:.3,c:"#ffd9a0",r:b.splashR});   // v23 Beginner: 100% on the target + 60% ATK on every other monster in the 5x5 square round it
+        for(const m of liveMon())if(m!==mo&&Math.max(Math.abs(m.x-mo.x),Math.abs(m.y-mo.y))<=b.splashR)physAttack(m,{ratio:b.ratio*b.splash,canCrit:false})}}
   }else{fx.push({k:"proj",x,y,tx:mo.x,ty:mo.y,t:0,d:.24,c:ELC[b.elem]||"#c9b8ff"});later(220,()=>{if(alive(mo))magicAttack(mo,{ratio:b.ratio,elem:b.elem,c:b.elem==="holy"?"#ffe9a0":null})})}
 }
 /* v21d: death crumble. The body breaks into shards that scatter and drift up on the wind (0.45-0.75 s), then curve into
@@ -9130,7 +9134,7 @@ function updateCombat(dt){
   if(BF.forbear>0){BF.forbear=Math.max(0,BF.forbear-dt);if(BF.forbear<=0){BF.fbN=0;_pdKey=""}}
   if(BF.logging>0){BF.logging=Math.max(0,BF.logging-dt);if(BF.logging<=0)BF.logN=0}
   for(const k of ["accel","star"])if(BF[k]>0){BF[k]=Math.max(0,BF[k]-dt);if(BF[k]<=0)_pdKey=""}   // v22i Accelerator / Star Bless   // v22h: logs not bundled yet are lost
-  if(BF.slow>0)BF.slow=Math.max(0,BF.slow-dt);player.speed=3.6*(BF.slow>0?.65:1)*(BF.accel>0?1+REOC.SK.accelerator.move:1)*(player.flinch>0?0:1);   // v22i Accelerator: walk speed +25%   // v22e: no steps while flinching
+  if(BF.slow>0)BF.slow=Math.max(0,BF.slow-dt);player.speed=PLAYER_SPEED*(BF.slow>0?.65:1)*(BF.accel>0?1+REOC.SK.accelerator.move:1)*(player.flinch>0?0:1);   // v22i Accelerator: walk speed +25%   // v22e: no steps while flinching
   if(BF.burn>0&&!player.dead){BF.burn=Math.max(0,BF.burn-dt);BF.burnAcc+=dt;if(BF.burnAcc>=1){BF.burnAcc-=1;damagePlayer(Math.max(1,Math.round(BF.burnDps)),t("fx_burn"))}}
   if(BF.momT>0){BF.momT-=dt;if(BF.momT<=0)BF.momentum=0}
   for(const k in CD)if(CD[k]>0)CD[k]=Math.max(0,CD[k]-dt);
