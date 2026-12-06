@@ -21,6 +21,8 @@ The **archetype** is the role family. A player picks a **class** at C1, which pl
 
 Every Beginner has one skill, **Basic Skill**, with **10 levels**. Lv 1 is given at the start. Each next level costs **1 skill point** (1 Job Lv = 1 point, the first at Job Lv 2) and teaches one ability. Beginner Job Lv is capped at 10, which gives exactly **9 points**, so Basic Skill Lv 10 uses all of them. Raise it in the Skills window (the + on the Basic Skill row).
 
+**Beginner basic attack (v23): Splash Damage.** Melee, range 1.6 tiles. Each hit deals **100% ATK** to the target and **60% ATK** to every other monster in the **5 × 5** square round the target (`ARCH.beginner.basic`: `splash .6`, `splashR 2.5`). The splash only happens when the main hit lands, and splash hits cannot crit. Archetypes keep their own basic attack.
+
 | Lv | Teaches | Rule in the game |
 |---|---|---|
 | 1 | Talk, fight, use skills, use items, Idle | Given; nothing is locked |

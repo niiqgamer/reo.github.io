@@ -40,7 +40,7 @@ Every type is fast, sees far (aggro range 6.5–8, Elites +1 = up to 9), comes i
 | `cinderbow` | Cinderbow Revenant / ซินเดอร์โบว์ เรเวแนนต์ | 45 | Fire | 12,000 | 366 | 18% | 70 | 20% | 168 | 60 | 2.3 (3.68) | 4,440 / 2,820 | 690–1,050 | 8 (y 8–36) | 8 | **ranged 7 tiles** (fire arrow), every 1.5 s | cindervolley |
 | `pyromagus` | Pyroclast Magus / ไพโรคลาสต์ เมกัส | 48 | Fire | 15,600 | 420 | 20% | 76 | 36% | 176 | 46 | 2.0 (3.2) | 5,250 / 3,330 | 825–1,245 | 6 (south, y 16–44) | 6.5 | **magic, ranged 6 tiles** (magma orb), every 2.0 s | meteor, eruption |
 
-The player walks at 3.6 tiles/s: a chasing Scoria Hound (4.16) and Cinderbow (3.68) are faster than you.
+The player walks at 4.32 tiles/s (v23, was 3.6): a chasing Scoria Hound (4.16) and Cinderbow (3.68) are now a little slower than you.
 
 **Ranged attack (`MON.rng`):** the monster stops at `rng` tiles and shoots; the hit lands when the arrow / orb arrives (0.30 / 0.38 s) and only if the monster is still alive. Arrows use the normal monster hit (can miss, armor applies).
 **Magic attack (`MON.mag`):** never misses and ignores armor: `ATK × U(0.85, 1.15) × (1 − player MDEF) − player soft MDEF` (`magDmg`).
