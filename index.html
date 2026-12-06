@@ -719,6 +719,7 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 #cc.hidden{display:none !important}
 #cc button{font:inherit}
 #cc button:focus-visible,#cc input:focus-visible{outline:2px solid #bfb2ff;outline-offset:2px}
+.cc-note{margin:8px 0 0;font-size:12px;color:#9aa0cc}
 .cc-wrap{position:relative;width:min(980px,100%);margin:0 auto;padding:0 16px;display:flex;flex-direction:column;gap:14px}
 .cc-head{display:flex;align-items:center;gap:12px}
 .cc-gem{width:30px;height:38px;flex:none;filter:drop-shadow(0 0 10px rgba(160,140,255,.8))}
@@ -5959,7 +5960,7 @@ const SAVE_KEY=AUTH.saveKey,OLD_KEY=AUTH.oldKey;
 const gameState={lv:1,exp:0,jlv:1,jexp:0,hp:420,sp:120,sc:1250,y:0,la:0,arch:"beginner",basicLv:1,stats:REOC.autoStats("beginner",1),autoStat:true,
   inv:{red:3,blue:2,wing:2,apple:8,mat_gel:0,mat_shell:0,mat_lens:0,mat_ore:0,mat_gel2:0,mat_amber:0,mat_frost:0,mat_core:0,mat_gel3:0,mat_rime:0,mat_mag:0,mat_gheart:0},
   q:{main:{s:"active",st:0,p:0,n:0}},pins:["main"],kills:0,deaths:0,idle:false,vip:false,sess:{t:0,kills:0,base:0,job:0,sc:0,mats:0,items:{},gear:0},offline:null,visited:{town:1},uiMode:"system",invPacks:0,menuHide:false,gm:false,
-  sound:true,music:true,gfx:"hi",look:"custom",app:null,pxHero:false,autoIdle:true,bag:[],equip:null,uidN:1,skLv:{},hot:null,hotArch:"",store:{inv:{},bag:[]}};
+  sound:true,music:true,gfx:"hi",look:"custom",app:null,pxHero:true,autoIdle:true,bag:[],equip:null,uidN:1,skLv:{},hot:null,hotArch:"",store:{inv:{},bag:[]}};
 const S=gameState;
 /* ---- combat state: buffs, cooldowns, derived stats (REOC) ---- */
 const BF={accel:0,accelV:null,star:0,starV:0,logging:0,logN:0,logPer:0,logMax:0,forbear:0,fbV:0,fbN:0,focus:0,focusV:0,overEn:0,overEnV:0,warCry:0,blessing:0,leap:0,leapShot:false,shield:0,momentum:0,momT:0,zone:null,regen:0,herbAtk:0,herbDef:0,sage:0,burn:0,burnDps:0,burnAcc:0,slow:0};
@@ -6850,7 +6851,7 @@ function drawHero8(g,X,Y,sc,o={}){
 
 /* v20.17 character creator + code-drawn hero */
 Object.assign(D.en,{set_px:"Pixel hero (test)",set_px_d:"Draws your character as pixel art. The outfit and hairstyle follow your job; with the My character look your hair and eye colours are kept.",look_custom:"My character",set_app:"Appearance",set_app_d:"Gender, hairstyle, colours and name.",cc_edit:"Edit",
-  cc_title:"Create your character",cc_title_e:"Edit appearance",cc_sub:"Choose your look before you set out from Gadolinium.",cc_sex:"Gender",cc_hair:"Hairstyle",cc_hc:"Hair colour",cc_ec:"Eye colour",cc_suit:"Outfit colour",cc_def:"Default",
+  cc_title:"Create your character",cc_title_e:"Edit appearance",cc_sub:"Choose your look before you set out from Gadolinium.",cc_sex:"Gender",cc_hair:"Hairstyle",cc_hair_job:"Your hairstyle comes with your job and changes when you pick an archetype.",cc_hc:"Hair colour",cc_ec:"Eye colour",cc_suit:"Outfit colour",cc_def:"Default",
   cc_name:"Character name",cc_name_h:"2–12 characters: letters, numbers, _ - or space",cc_name_bad:"Use 2–12 letters or numbers (_ - and spaces are allowed).",cc_dice:"Random name",cc_rand:"Randomise all",
   cc_go:"Start adventure",cc_save:"Save",cc_cancel:"Cancel",cc_idle:"Stand",cc_walk:"Walk",cc_turnL:"Turn left",cc_turnR:"Turn right",cc_saved:"Appearance saved.",
   hs_spiky:"Spiky",hs_bald:"Bald",hs_student:"Neat",hs_upright:"Upright",hs_long:"Long",hs_fluffy:"Fluffy",hs_curly:"Curly",
@@ -6859,7 +6860,7 @@ Object.assign(D.en,{set_px:"Pixel hero (test)",set_px_d:"Draws your character as
   ec_blue:"Blue",ec_purple:"Purple",ec_green:"Green",ec_amber:"Amber",ec_red:"Red",ec_grey:"Grey",
   su_def:"Standard",su_silver:"Silver",su_copper:"Copper",su_green:"Green",su_purple:"Purple"});
 Object.assign(D.th,{set_px:"ตัวละคร Pixel (ทดลอง)",set_px_d:"วาดตัวละครเป็นภาพพิกเซล ชุดและทรงผมเปลี่ยนตามอาชีพ ถ้าเลือกรูปแบบ \"ตัวละครของฉัน\" จะใช้สีผมและสีตาที่ตั้งไว้",look_custom:"ตัวละครของฉัน",set_app:"รูปลักษณ์",set_app_d:"เพศ ทรงผม สี และชื่อ",cc_edit:"แก้ไข",
-  cc_title:"สร้างตัวละคร",cc_title_e:"แก้ไขรูปลักษณ์",cc_sub:"ปรับแต่งรูปลักษณ์ก่อนออกเดินทางจาก Gadolinium",cc_sex:"เพศ",cc_hair:"ทรงผม",cc_hc:"สีผม",cc_ec:"สีตา",cc_suit:"สีชุด",cc_def:"ค่าเริ่มต้น",
+  cc_title:"สร้างตัวละคร",cc_title_e:"แก้ไขรูปลักษณ์",cc_sub:"ปรับแต่งรูปลักษณ์ก่อนออกเดินทางจาก Gadolinium",cc_sex:"เพศ",cc_hair:"ทรงผม",cc_hair_job:"ทรงผมมาตามอาชีพ และจะเปลี่ยนเมื่อเลือกสายอาชีพ",cc_hc:"สีผม",cc_ec:"สีตา",cc_suit:"สีชุด",cc_def:"ค่าเริ่มต้น",
   cc_name:"ชื่อตัวละคร",cc_name_h:"2–12 ตัวอักษร: ตัวอักษร ตัวเลข _ - หรือเว้นวรรค",cc_name_bad:"ใช้ตัวอักษรหรือตัวเลข 2–12 ตัว (ใช้ _ - และเว้นวรรคได้)",cc_dice:"สุ่มชื่อ",cc_rand:"สุ่มทั้งหมด",
   cc_go:"เริ่มผจญภัย",cc_save:"บันทึก",cc_cancel:"ยกเลิก",cc_idle:"ยืน",cc_walk:"เดิน",cc_turnL:"หมุนซ้าย",cc_turnR:"หมุนขวา",cc_saved:"บันทึกรูปลักษณ์แล้ว",
   hs_spiky:"ผมฟูหนาม",hs_bald:"หัวโล้น",hs_student:"ทรงนักเรียน",hs_upright:"ผมตั้ง",hs_long:"ผมยาว",hs_fluffy:"ผมฟู",hs_curly:"ผมหยิก",
@@ -6868,7 +6869,7 @@ Object.assign(D.th,{set_px:"ตัวละคร Pixel (ทดลอง)",set_p
   ec_blue:"ฟ้า",ec_purple:"ม่วง",ec_green:"เขียว",ec_amber:"อำพัน",ec_red:"แดง",ec_grey:"เทา",
   su_def:"มาตรฐาน",su_silver:"เงิน",su_copper:"ทองแดง",su_green:"เขียว",su_purple:"ม่วง"});
 Object.assign(D.jp,{set_px:"ドット絵キャラ（テスト）",set_px_d:"キャラをドット絵で表示します。服と髪型は職業で決まり、「マイキャラ」では髪と目の色が反映されます。",look_custom:"マイキャラ",set_app:"見た目",set_app_d:"性別・髪型・色・名前",cc_edit:"変更",
-  cc_title:"キャラクター作成",cc_title_e:"見た目の変更",cc_sub:"ガドリニウムから旅立つ前に見た目を決めよう。",cc_sex:"性別",cc_hair:"髪型",cc_hc:"髪の色",cc_ec:"目の色",cc_suit:"服の色",cc_def:"デフォルト",
+  cc_title:"キャラクター作成",cc_title_e:"見た目の変更",cc_sub:"ガドリニウムから旅立つ前に見た目を決めよう。",cc_sex:"性別",cc_hair:"髪型",cc_hair_job:"髪型は職業で決まり、アーキタイプを選ぶと変わります。",cc_hc:"髪の色",cc_ec:"目の色",cc_suit:"服の色",cc_def:"デフォルト",
   cc_name:"キャラクター名",cc_name_h:"2–12文字：文字・数字・_ ・- ・スペース",cc_name_bad:"2–12文字の文字か数字にしてください（_ ・- ・スペース可）。",cc_dice:"ランダムな名前",cc_rand:"全部ランダム",
   cc_go:"冒険を始める",cc_save:"保存",cc_cancel:"キャンセル",cc_idle:"立ち",cc_walk:"歩き",cc_turnL:"左に回す",cc_turnR:"右に回す",cc_saved:"見た目を保存しました。",
   hs_spiky:"ツンツン",hs_bald:"スキンヘッド",hs_student:"学生風",hs_upright:"逆立ち",hs_long:"ロング",hs_fluffy:"ふわふわ",hs_curly:"カーリー",
@@ -7765,9 +7766,7 @@ function closeCreator(){cc=null;const r=$("#cc");r.classList.add("hidden");r.inn
 function ccRender(){if(!cc)return;const r=$("#cc"),A=cc.a,edit=cc.mode==="edit";
   const swH=Object.entries(APP_HAIR).map(([k,c])=>`<button data-cc="hc" data-v="${k}" style="--c:linear-gradient(135deg,${c[0]},${c[1]} 55%,${c[2]})" title="${t("hc_"+k)}" aria-label="${t("cc_hc")}: ${t("hc_"+k)}"></button>`).join("");
   const swE=Object.entries(APP_EYE).map(([k,c])=>`<button data-cc="ec" data-v="${k}" style="--c:radial-gradient(circle at 40% 35%,${c[0]},${c[1]} 50%,${c[2]})" title="${t("ec_"+k)}" aria-label="${t("cc_ec")}: ${t("ec_"+k)}"></button>`).join("");
-  const su=APP_SUITS.map(([k,x,y],i)=>`<button data-cc="suit" data-v="${k}" style="--a:${x};--b:${y}"><i></i>${t("su_"+k)}${i?"":`<small>${t("cc_def")}</small>`}</button>`).join("");
-  r.innerHTML=`<div class="au-bg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="cc-wrap">
+  r.innerHTML=`<div class="cc-wrap">
     <header class="cc-head"><svg class="cc-gem" viewBox="0 0 40 50" aria-hidden="true"><path d="M20 0 40 15 20 50 0 15Z" fill="#9884ee"/><path d="M20 0 0 15 23 17Z" fill="#fff"/><path d="M20 0 40 15 23 17Z" fill="#bfb0ff"/><path d="M0 15 20 50 23 17Z" fill="#7c64dc"/><path d="M23 17 20 50 40 15Z" fill="#5640b4"/></svg>
       <div><small>Rare Earth Online</small><h1>${t(edit?"cc_title_e":"cc_title")}</h1>${edit?"":`<p>${t("cc_sub")}</p>`}</div></header>
     <div class="cc-grid">
@@ -7778,11 +7777,9 @@ function ccRender(){if(!cc)return;const r=$("#cc"),A=cc.a,edit=cc.mode==="edit";
       </div>
       <div class="au-card">
         <section class="cc-sec"><h2><b>1</b>${t("cc_sex")}</h2><div class="cc-sex"><button data-cc="sex" data-v="m"><i>♂</i>${t("look_male")}</button><button data-cc="sex" data-v="f"><i>♀</i>${t("look_female")}</button></div></section>
-        <section class="cc-sec"><h2><b>2</b>${t("cc_hair")}<em id="ccHairN"></em></h2><div class="cc-hair" id="ccHair"></div></section>
-        <section class="cc-sec"><h2><b>3</b>${t("cc_hc")}<em id="ccHcN"></em></h2><div class="cc-sw">${swH}</div></section>
-        <section class="cc-sec"><h2><b>4</b>${t("cc_ec")}<em id="ccEcN"></em></h2><div class="cc-sw">${swE}</div></section>
-        <section class="cc-sec"><h2><b>5</b>${t("cc_suit")}<em id="ccSuN"></em></h2><div class="cc-suit">${su}</div></section>
-        <section class="cc-sec"><h2><b>6</b>${t("cc_name")}</h2>
+        <section class="cc-sec"><h2><b>2</b>${t("cc_hc")}<em id="ccHcN"></em></h2><div class="cc-sw">${swH}</div><p class="cc-note">${t("cc_hair_job")}</p></section>
+        <section class="cc-sec"><h2><b>3</b>${t("cc_ec")}<em id="ccEcN"></em></h2><div class="cc-sw">${swE}</div></section>
+        <section class="cc-sec"><h2><b>4</b>${t("cc_name")}</h2>
           <div class="cc-name"><input id="ccName" type="text" maxlength="12" autocomplete="off" spellcheck="false" aria-describedby="ccMsg"><button class="cc-dice" data-cc="dice" title="${t("cc_dice")}" aria-label="${t("cc_dice")}">⚄</button></div>
           <div class="cc-hint"><span id="ccMsg"></span><span id="ccCnt"></span></div>
           <div class="cc-foot${edit?" e":""}"><button class="cc-rand" data-cc="rand">${t("cc_rand")}</button>${edit?`<button class="cc-rand" data-cc="cancel">${t("cc_cancel")}</button>`:""}<button class="au-go" id="ccGo" data-cc="go">${t(edit?"cc_save":"cc_go")}</button></div>
@@ -7792,15 +7789,13 @@ function ccRender(){if(!cc)return;const r=$("#cc"),A=cc.a,edit=cc.mode==="edit";
   </div>`;
   const inp=$("#ccName");inp.value=cc.name;inp.addEventListener("input",()=>{cc.name=inp.value;ccSync()});
   inp.addEventListener("keydown",e=>{e.stopPropagation();if(e.key==="Enter"&&!$("#ccGo").disabled)ccDone()});
-  ccHairBtns();ccSync();
+  ccSync();if(AUTH.galaxy)AUTH.galaxy(r);
 }
-function ccHairBtns(){const h=$("#ccHair");h.innerHTML=APP_STYLES[cc.a.sex].map(k=>`<button data-cc="hair" data-v="${k}" aria-label="${t("hs_"+k)}"><canvas width="128" height="128"></canvas><span>${t("hs_"+k)}</span></button>`).join("")}
 function ccSync(){if(!cc)return;const A=cc.a,r=$("#cc");
   r.querySelectorAll("[data-cc]").forEach(b=>{const k=b.dataset.cc,v=b.dataset.v;if(!["sex","hair","hc","ec","suit","pose"].includes(k))return;
     const on=k==="sex"?A.sex===v:k==="hair"?A.style===v:k==="pose"?cc.pose===v:A[k]===v;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
-  $("#ccHairN").textContent=t("hs_"+A.style);$("#ccHcN").textContent=t("hc_"+A.hc);$("#ccEcN").textContent=t("ec_"+A.ec);$("#ccSuN").textContent=t("su_"+A.suit);
-  $("#ccSum").innerHTML=[(A.sex==="m"?"♂ ":"♀ ")+t(A.sex==="m"?"look_male":"look_female"),t("hs_"+A.style),t("cc_hc")+": "+t("hc_"+A.hc),t("cc_ec")+": "+t("ec_"+A.ec),t("cc_suit")+": "+t("su_"+A.suit)].map(x=>`<span>${esc(x)}</span>`).join("");
-  r.querySelectorAll("#ccHair canvas").forEach((c,i)=>{const x=c.getContext("2d");x.clearRect(0,0,128,128);drawHero8(x,64,172,.74,Object.assign(appOpts(Object.assign({},A,{style:APP_STYLES[A.sex][i]})),{dir:0,pose:"idle",t:0,noShadow:1}))});
+  $("#ccHcN").textContent=t("hc_"+A.hc);$("#ccEcN").textContent=t("ec_"+A.ec);
+  $("#ccSum").innerHTML=[(A.sex==="m"?"♂ ":"♀ ")+t(A.sex==="m"?"look_male":"look_female"),t("cc_hc")+": "+t("hc_"+A.hc),t("cc_ec")+": "+t("ec_"+A.ec)].map(x=>`<span>${esc(x)}</span>`).join("");
   const n=cleanCC(cc.name),ok=ccNameOK(n),cnt=[...n].length;
   $("#ccCnt").textContent=cnt+"/12";const m=$("#ccMsg");m.textContent=n&&!ok?t("cc_name_bad"):t("cc_name_h");m.className=n&&!ok?"err":"";
   $("#ccName").classList.toggle("bad",!!n&&!ok);$("#ccGo").disabled=!ok;
@@ -7808,17 +7803,17 @@ function ccSync(){if(!cc)return;const A=cc.a,r=$("#cc");
 }
 const cleanCC=n=>String(n||"").replace(/\s+/g," ").trim();
 function ccClick(e){const b=e.target.closest("[data-cc]");if(!b||!cc)return;const k=b.dataset.cc,v=b.dataset.v,A=cc.a;
-  if(k==="sex"){if(v===A.sex)return;A.sex=v;A.style=APP_DEF[v].style;if(!cc.touched.hc)A.hc=APP_DEF[v].hc;if(!cc.touched.ec)A.ec=APP_DEF[v].ec;ccHairBtns()}
+  if(k==="sex"){if(v===A.sex)return;A.sex=v;A.style=APP_DEF[v].style;if(!cc.touched.hc)A.hc=APP_DEF[v].hc;if(!cc.touched.ec)A.ec=APP_DEF[v].ec}
   else if(k==="hair")A.style=v;else if(k==="hc"){A.hc=v;cc.touched.hc=true}else if(k==="ec"){A.ec=v;cc.touched.ec=true}else if(k==="suit")A.suit=v;
   else if(k==="pose")cc.pose=v;else if(k==="turn")cc.dir=(cc.dir+ +v)%8;
   else if(k==="dice"){cc.name=CC_NAMES[Math.floor(Math.random()*CC_NAMES.length)];$("#ccName").value=cc.name}
-  else if(k==="rand"){const R=a=>a[Math.floor(Math.random()*a.length)];A.sex=R(["m","f"]);A.style=R(APP_STYLES[A.sex]);A.hc=R(Object.keys(APP_HAIR));A.ec=R(Object.keys(APP_EYE));A.suit=R(APP_SUITS)[0];cc.touched={hc:true,ec:true};ccHairBtns()}
+  else if(k==="rand"){const R=a=>a[Math.floor(Math.random()*a.length)];A.sex=R(["m","f"]);A.style=R(APP_STYLES[A.sex]);A.hc=R(Object.keys(APP_HAIR));A.ec=R(Object.keys(APP_EYE));cc.touched={hc:true,ec:true}}
   else if(k==="cancel"){closeCreator();return}
   else if(k==="go"){ccDone();return}
   AUD.sfx("click");ccSync();
 }
 function ccDone(){if(!cc)return;const n=cleanCC(cc.name);if(!ccNameOK(n))return;const edit=cc.mode==="edit";
-  S.app=appClean(cc.a);S.look="custom";
+  S.app=appClean(cc.a);S.look="custom";S.pxHero=true;   // the creator shows the pixel hero, so the game uses it too
   if(n!==player.name){player.name=n;if(AUTH.rename)AUTH.rename(n);const pn=document.getElementById("pname");if(pn)pn.textContent=n}
   closeCreator();drawAvatar();save();if(winId)renderWin();if(edit)toast(t("cc_saved"),true);
 }
@@ -7828,8 +7823,16 @@ function ccFrame(ts){if(!cc)return;const c=$("#ccPv");if(c){const x=c.getContext
   x.lineWidth=5;x.strokeStyle="rgba(200,185,255,.65)";x.setLineDash([22,14]);x.lineDashOffset=-t2*40;x.beginPath();x.arc(0,0,170,0,TAU);x.stroke();
   x.setLineDash([]);x.strokeStyle="rgba(255,226,150,.5)";x.lineWidth=3;x.beginPath();x.arc(0,0,130,0,TAU);x.stroke();x.restore();
   for(let i=0;i<14;i++){const ph=(t2*.25+i/14)%1,a=i*2.4;x.fillStyle=`rgba(220,210,255,${(1-ph)*.8})`;x.beginPath();x.arc(X+Math.cos(a)*(90+i*7),Y-ph*420,3,0,TAU);x.fill()}
-  drawHero8(x,X,Y,1.95,Object.assign(appOpts(cc.a),{dir:cc.dir,pose:cc.pose,t:t2}))}
+  ccPx(x,X,Y,t2)}
   requestAnimationFrame(ccFrame)}
+/* creator preview: the pixel hero of the current job, in the chosen sex and hair / eye colours */
+function ccPx(x,X,Y,t2){const A=cc.a,job=PXJ[S.arch]||"beginner",hair=APP_HAIR[A.hc],eye=APP_EYE[A.ec];
+  const kind=cc.pose==="walk"?"walk":t2%3.5<.14?"blink":"idle",i=kind==="walk"?Math.floor(t2*6)%4:0;
+  const cv=PXH.frame(job,A.sex,hair,eye,cc.dir,kind,i),p=7.2;
+  x.fillStyle="rgba(0,0,0,.3)";x.beginPath();x.ellipse(X,Y-2,15*p,3*p,0,0,TAU);x.fill();
+  const sm=x.imageSmoothingEnabled;x.imageSmoothingEnabled=false;
+  x.drawImage(cv,Math.round(X-(PXH.OX+24)*p),Math.round(Y-(PXH.OY+PXH.FEET)*p),Math.round(PXH.SW*p),Math.round(PXH.SH*p));
+  x.imageSmoothingEnabled=sm}
 $("#cc").addEventListener("click",ccClick);
 
 function drawChibi(c,X,Y,sc=1){
@@ -11822,6 +11825,7 @@ const GX=(()=>{
     if(!raf){last=0;raf=requestAnimationFrame(loop)}
   };
 })();
+API.galaxy=GX;   // the character creator shows the same background
 /* ---------- screen ---------- */
 const st={tab:"login",busy:false,err:"",showPw:false,v:{lu:get(ls,K.last)||"",lp:"",keep:true,ru:"",rn:"",rp:"",rc:"",rmove:false,gn:""}};
 const root=()=>document.getElementById("auth");
