@@ -1,6 +1,6 @@
 # Pixel-art heroes (v22l, test; sit / hit / death v22m)
 
-A second way to draw the player: hand-built pixel art, one sprite per job and sex. Turned on with **Settings > Graphic > Pixel hero** (`S.pxHero`, default off), so it can be compared with the code-drawn hero (`drawHero8`, `UI-UX.md` §28).
+A second way to draw the player: hand-built pixel art, one sprite per job and sex. Turned on with **Settings > Graphic > Pixel hero** (`S.pxHero`, default **on** since v23a; the character creator also turns it on and previews it), and can be turned off to compare with the code-drawn hero (`drawHero8`, `UI-UX.md` §28).
 
 ## Jobs and looks
 Outfit and hairstyle are fixed by the job (`S.arch` → sprite job: `spellcaster` → `caster`, `supporter` → `support`).
@@ -43,6 +43,5 @@ Outfit and hairstyle are fixed by the job (`S.arch` → sprite job: `spellcaster
 Scale: one sprite pixel = `HERO_K × PX_K` (3.6) hero-frame units, so the pixel hero stands about as tall as the code-drawn one. Shadow 13 × 2.6 sprite px.
 
 ## Not done yet
-- The character creator preview still shows the code-drawn hero.
 - Sit, hurt and death are remaps, not hand-drawn poses; robes sit as a wide kneel. No skin or outfit colour choices.
 - Other players and NPCs still use the chibi.

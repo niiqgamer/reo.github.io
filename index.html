@@ -665,6 +665,7 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 .au-bg i:nth-child(5){--x:46%;--y:4%;--s:30px;--d:7s;--t:-4s;opacity:.35}
 .au-bg i:nth-child(6){--x:74%;--y:82%;--s:38px;--d:10s;--t:-6s;opacity:.4}
 @keyframes auFloat{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-22px) rotate(7deg)}}
+.au-gx{position:fixed;inset:0;width:100%;height:100%;display:block;pointer-events:none}
 .au-wrap{position:relative;width:min(440px,100%);display:flex;flex-direction:column;gap:12px;margin:auto}
 .au-top{display:flex;justify-content:flex-end}
 .au-lang{display:flex;background:rgba(0,0,0,.35);border:1px solid rgba(170,160,255,.25);border-radius:10px;padding:2px}
@@ -676,7 +677,7 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 .au-brand h1{margin:4px 0 0;font-size:28px;font-weight:600;letter-spacing:.02em;color:#f3f0ff;text-shadow:0 0 18px rgba(170,150,255,.65)}
 .au-brand p{margin:0;font-size:14px;color:#cfd3f4}
 .au-brand small{font-size:12px;color:#e9c46a;letter-spacing:.03em}
-.au-card{background:rgba(18,22,56,.94);border:1px solid rgba(170,160,255,.3);border-radius:20px;padding:16px 16px 18px;box-shadow:0 18px 50px rgba(0,0,10,.55)}
+.au-card{background:rgba(18,22,56,.88);border:1px solid rgba(170,160,255,.3);border-radius:20px;padding:16px 16px 18px;box-shadow:0 18px 50px rgba(0,0,10,.55)}
 .au-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:rgba(0,0,0,.32);padding:4px;border-radius:13px;margin-bottom:4px}
 .au-tabs button{border:0;background:none;color:#b8bde0;font:inherit;font-size:14px;font-weight:500;min-height:42px;border-radius:10px;cursor:pointer}
 .au-tabs button.on{background:linear-gradient(120deg,#6e58e8,#4a7ae0);color:#fff;box-shadow:0 4px 14px rgba(90,80,230,.45)}
@@ -718,6 +719,7 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 #cc.hidden{display:none !important}
 #cc button{font:inherit}
 #cc button:focus-visible,#cc input:focus-visible{outline:2px solid #bfb2ff;outline-offset:2px}
+.cc-note{margin:8px 0 0;font-size:12px;color:#9aa0cc}
 .cc-wrap{position:relative;width:min(980px,100%);margin:0 auto;padding:0 16px;display:flex;flex-direction:column;gap:14px}
 .cc-head{display:flex;align-items:center;gap:12px}
 .cc-gem{width:30px;height:38px;flex:none;filter:drop-shadow(0 0 10px rgba(160,140,255,.8))}
@@ -5956,9 +5958,9 @@ function invStep(d){const e=invFind(invSel);const mx=!e||e.cat==="gear"?1:e.qty;
 /* ================= state + save ================= */
 const SAVE_KEY=AUTH.saveKey,OLD_KEY=AUTH.oldKey;
 const gameState={lv:1,exp:0,jlv:1,jexp:0,hp:420,sp:120,sc:1250,y:0,la:0,arch:"beginner",basicLv:1,stats:REOC.autoStats("beginner",1),autoStat:true,
-  inv:{red:3,blue:2,wing:2,apple:8,mat_gel:0,mat_shell:0,mat_lens:0,mat_ore:0,mat_gel2:0,mat_amber:0,mat_frost:0,mat_core:0,mat_gel3:0,mat_rime:0,mat_mag:0,mat_gheart:0},
+  inv:{red:50,blue:50,wing:2,apple:8,mat_gel:0,mat_shell:0,mat_lens:0,mat_ore:0,mat_gel2:0,mat_amber:0,mat_frost:0,mat_core:0,mat_gel3:0,mat_rime:0,mat_mag:0,mat_gheart:0},
   q:{main:{s:"active",st:0,p:0,n:0}},pins:["main"],kills:0,deaths:0,idle:false,vip:false,sess:{t:0,kills:0,base:0,job:0,sc:0,mats:0,items:{},gear:0},offline:null,visited:{town:1},uiMode:"system",invPacks:0,menuHide:false,gm:false,
-  sound:true,music:true,gfx:"hi",look:"custom",app:null,pxHero:false,autoIdle:true,bag:[],equip:null,uidN:1,skLv:{},hot:null,hotArch:"",store:{inv:{},bag:[]}};
+  sound:true,music:true,gfx:"hi",look:"custom",app:null,pxHero:true,autoIdle:true,bag:[],equip:null,uidN:1,skLv:{},hot:null,hotArch:"",store:{inv:{},bag:[]}};
 const S=gameState;
 /* ---- combat state: buffs, cooldowns, derived stats (REOC) ---- */
 const BF={accel:0,accelV:null,star:0,starV:0,logging:0,logN:0,logPer:0,logMax:0,forbear:0,fbV:0,fbN:0,focus:0,focusV:0,overEn:0,overEnV:0,warCry:0,blessing:0,leap:0,leapShot:false,shield:0,momentum:0,momT:0,zone:null,regen:0,herbAtk:0,herbDef:0,sage:0,burn:0,burnDps:0,burnAcc:0,slow:0};
@@ -6849,7 +6851,7 @@ function drawHero8(g,X,Y,sc,o={}){
 
 /* v20.17 character creator + code-drawn hero */
 Object.assign(D.en,{set_px:"Pixel hero (test)",set_px_d:"Draws your character as pixel art. The outfit and hairstyle follow your job; with the My character look your hair and eye colours are kept.",look_custom:"My character",set_app:"Appearance",set_app_d:"Gender, hairstyle, colours and name.",cc_edit:"Edit",
-  cc_title:"Create your character",cc_title_e:"Edit appearance",cc_sub:"Choose your look before you set out from Gadolinium.",cc_sex:"Gender",cc_hair:"Hairstyle",cc_hc:"Hair colour",cc_ec:"Eye colour",cc_suit:"Outfit colour",cc_def:"Default",
+  cc_title:"Create your character",cc_title_e:"Edit appearance",cc_sub:"Choose your look before you set out from Gadolinium.",cc_sex:"Gender",cc_hair:"Hairstyle",cc_hair_job:"Your hairstyle comes with your job and changes when you pick an archetype.",cc_hc:"Hair colour",cc_ec:"Eye colour",cc_suit:"Outfit colour",cc_def:"Default",
   cc_name:"Character name",cc_name_h:"2–12 characters: letters, numbers, _ - or space",cc_name_bad:"Use 2–12 letters or numbers (_ - and spaces are allowed).",cc_dice:"Random name",cc_rand:"Randomise all",
   cc_go:"Start adventure",cc_save:"Save",cc_cancel:"Cancel",cc_idle:"Stand",cc_walk:"Walk",cc_turnL:"Turn left",cc_turnR:"Turn right",cc_saved:"Appearance saved.",
   hs_spiky:"Spiky",hs_bald:"Bald",hs_student:"Neat",hs_upright:"Upright",hs_long:"Long",hs_fluffy:"Fluffy",hs_curly:"Curly",
@@ -6858,7 +6860,7 @@ Object.assign(D.en,{set_px:"Pixel hero (test)",set_px_d:"Draws your character as
   ec_blue:"Blue",ec_purple:"Purple",ec_green:"Green",ec_amber:"Amber",ec_red:"Red",ec_grey:"Grey",
   su_def:"Standard",su_silver:"Silver",su_copper:"Copper",su_green:"Green",su_purple:"Purple"});
 Object.assign(D.th,{set_px:"ตัวละคร Pixel (ทดลอง)",set_px_d:"วาดตัวละครเป็นภาพพิกเซล ชุดและทรงผมเปลี่ยนตามอาชีพ ถ้าเลือกรูปแบบ \"ตัวละครของฉัน\" จะใช้สีผมและสีตาที่ตั้งไว้",look_custom:"ตัวละครของฉัน",set_app:"รูปลักษณ์",set_app_d:"เพศ ทรงผม สี และชื่อ",cc_edit:"แก้ไข",
-  cc_title:"สร้างตัวละคร",cc_title_e:"แก้ไขรูปลักษณ์",cc_sub:"ปรับแต่งรูปลักษณ์ก่อนออกเดินทางจาก Gadolinium",cc_sex:"เพศ",cc_hair:"ทรงผม",cc_hc:"สีผม",cc_ec:"สีตา",cc_suit:"สีชุด",cc_def:"ค่าเริ่มต้น",
+  cc_title:"สร้างตัวละคร",cc_title_e:"แก้ไขรูปลักษณ์",cc_sub:"ปรับแต่งรูปลักษณ์ก่อนออกเดินทางจาก Gadolinium",cc_sex:"เพศ",cc_hair:"ทรงผม",cc_hair_job:"ทรงผมมาตามอาชีพ และจะเปลี่ยนเมื่อเลือกสายอาชีพ",cc_hc:"สีผม",cc_ec:"สีตา",cc_suit:"สีชุด",cc_def:"ค่าเริ่มต้น",
   cc_name:"ชื่อตัวละคร",cc_name_h:"2–12 ตัวอักษร: ตัวอักษร ตัวเลข _ - หรือเว้นวรรค",cc_name_bad:"ใช้ตัวอักษรหรือตัวเลข 2–12 ตัว (ใช้ _ - และเว้นวรรคได้)",cc_dice:"สุ่มชื่อ",cc_rand:"สุ่มทั้งหมด",
   cc_go:"เริ่มผจญภัย",cc_save:"บันทึก",cc_cancel:"ยกเลิก",cc_idle:"ยืน",cc_walk:"เดิน",cc_turnL:"หมุนซ้าย",cc_turnR:"หมุนขวา",cc_saved:"บันทึกรูปลักษณ์แล้ว",
   hs_spiky:"ผมฟูหนาม",hs_bald:"หัวโล้น",hs_student:"ทรงนักเรียน",hs_upright:"ผมตั้ง",hs_long:"ผมยาว",hs_fluffy:"ผมฟู",hs_curly:"ผมหยิก",
@@ -6867,7 +6869,7 @@ Object.assign(D.th,{set_px:"ตัวละคร Pixel (ทดลอง)",set_p
   ec_blue:"ฟ้า",ec_purple:"ม่วง",ec_green:"เขียว",ec_amber:"อำพัน",ec_red:"แดง",ec_grey:"เทา",
   su_def:"มาตรฐาน",su_silver:"เงิน",su_copper:"ทองแดง",su_green:"เขียว",su_purple:"ม่วง"});
 Object.assign(D.jp,{set_px:"ドット絵キャラ（テスト）",set_px_d:"キャラをドット絵で表示します。服と髪型は職業で決まり、「マイキャラ」では髪と目の色が反映されます。",look_custom:"マイキャラ",set_app:"見た目",set_app_d:"性別・髪型・色・名前",cc_edit:"変更",
-  cc_title:"キャラクター作成",cc_title_e:"見た目の変更",cc_sub:"ガドリニウムから旅立つ前に見た目を決めよう。",cc_sex:"性別",cc_hair:"髪型",cc_hc:"髪の色",cc_ec:"目の色",cc_suit:"服の色",cc_def:"デフォルト",
+  cc_title:"キャラクター作成",cc_title_e:"見た目の変更",cc_sub:"ガドリニウムから旅立つ前に見た目を決めよう。",cc_sex:"性別",cc_hair:"髪型",cc_hair_job:"髪型は職業で決まり、アーキタイプを選ぶと変わります。",cc_hc:"髪の色",cc_ec:"目の色",cc_suit:"服の色",cc_def:"デフォルト",
   cc_name:"キャラクター名",cc_name_h:"2–12文字：文字・数字・_ ・- ・スペース",cc_name_bad:"2–12文字の文字か数字にしてください（_ ・- ・スペース可）。",cc_dice:"ランダムな名前",cc_rand:"全部ランダム",
   cc_go:"冒険を始める",cc_save:"保存",cc_cancel:"キャンセル",cc_idle:"立ち",cc_walk:"歩き",cc_turnL:"左に回す",cc_turnR:"右に回す",cc_saved:"見た目を保存しました。",
   hs_spiky:"ツンツン",hs_bald:"スキンヘッド",hs_student:"学生風",hs_upright:"逆立ち",hs_long:"ロング",hs_fluffy:"ふわふわ",hs_curly:"カーリー",
@@ -7764,9 +7766,7 @@ function closeCreator(){cc=null;const r=$("#cc");r.classList.add("hidden");r.inn
 function ccRender(){if(!cc)return;const r=$("#cc"),A=cc.a,edit=cc.mode==="edit";
   const swH=Object.entries(APP_HAIR).map(([k,c])=>`<button data-cc="hc" data-v="${k}" style="--c:linear-gradient(135deg,${c[0]},${c[1]} 55%,${c[2]})" title="${t("hc_"+k)}" aria-label="${t("cc_hc")}: ${t("hc_"+k)}"></button>`).join("");
   const swE=Object.entries(APP_EYE).map(([k,c])=>`<button data-cc="ec" data-v="${k}" style="--c:radial-gradient(circle at 40% 35%,${c[0]},${c[1]} 50%,${c[2]})" title="${t("ec_"+k)}" aria-label="${t("cc_ec")}: ${t("ec_"+k)}"></button>`).join("");
-  const su=APP_SUITS.map(([k,x,y],i)=>`<button data-cc="suit" data-v="${k}" style="--a:${x};--b:${y}"><i></i>${t("su_"+k)}${i?"":`<small>${t("cc_def")}</small>`}</button>`).join("");
-  r.innerHTML=`<div class="au-bg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="cc-wrap">
+  r.innerHTML=`<div class="cc-wrap">
     <header class="cc-head"><svg class="cc-gem" viewBox="0 0 40 50" aria-hidden="true"><path d="M20 0 40 15 20 50 0 15Z" fill="#9884ee"/><path d="M20 0 0 15 23 17Z" fill="#fff"/><path d="M20 0 40 15 23 17Z" fill="#bfb0ff"/><path d="M0 15 20 50 23 17Z" fill="#7c64dc"/><path d="M23 17 20 50 40 15Z" fill="#5640b4"/></svg>
       <div><small>Rare Earth Online</small><h1>${t(edit?"cc_title_e":"cc_title")}</h1>${edit?"":`<p>${t("cc_sub")}</p>`}</div></header>
     <div class="cc-grid">
@@ -7777,11 +7777,9 @@ function ccRender(){if(!cc)return;const r=$("#cc"),A=cc.a,edit=cc.mode==="edit";
       </div>
       <div class="au-card">
         <section class="cc-sec"><h2><b>1</b>${t("cc_sex")}</h2><div class="cc-sex"><button data-cc="sex" data-v="m"><i>♂</i>${t("look_male")}</button><button data-cc="sex" data-v="f"><i>♀</i>${t("look_female")}</button></div></section>
-        <section class="cc-sec"><h2><b>2</b>${t("cc_hair")}<em id="ccHairN"></em></h2><div class="cc-hair" id="ccHair"></div></section>
-        <section class="cc-sec"><h2><b>3</b>${t("cc_hc")}<em id="ccHcN"></em></h2><div class="cc-sw">${swH}</div></section>
-        <section class="cc-sec"><h2><b>4</b>${t("cc_ec")}<em id="ccEcN"></em></h2><div class="cc-sw">${swE}</div></section>
-        <section class="cc-sec"><h2><b>5</b>${t("cc_suit")}<em id="ccSuN"></em></h2><div class="cc-suit">${su}</div></section>
-        <section class="cc-sec"><h2><b>6</b>${t("cc_name")}</h2>
+        <section class="cc-sec"><h2><b>2</b>${t("cc_hc")}<em id="ccHcN"></em></h2><div class="cc-sw">${swH}</div><p class="cc-note">${t("cc_hair_job")}</p></section>
+        <section class="cc-sec"><h2><b>3</b>${t("cc_ec")}<em id="ccEcN"></em></h2><div class="cc-sw">${swE}</div></section>
+        <section class="cc-sec"><h2><b>4</b>${t("cc_name")}</h2>
           <div class="cc-name"><input id="ccName" type="text" maxlength="12" autocomplete="off" spellcheck="false" aria-describedby="ccMsg"><button class="cc-dice" data-cc="dice" title="${t("cc_dice")}" aria-label="${t("cc_dice")}">⚄</button></div>
           <div class="cc-hint"><span id="ccMsg"></span><span id="ccCnt"></span></div>
           <div class="cc-foot${edit?" e":""}"><button class="cc-rand" data-cc="rand">${t("cc_rand")}</button>${edit?`<button class="cc-rand" data-cc="cancel">${t("cc_cancel")}</button>`:""}<button class="au-go" id="ccGo" data-cc="go">${t(edit?"cc_save":"cc_go")}</button></div>
@@ -7791,15 +7789,13 @@ function ccRender(){if(!cc)return;const r=$("#cc"),A=cc.a,edit=cc.mode==="edit";
   </div>`;
   const inp=$("#ccName");inp.value=cc.name;inp.addEventListener("input",()=>{cc.name=inp.value;ccSync()});
   inp.addEventListener("keydown",e=>{e.stopPropagation();if(e.key==="Enter"&&!$("#ccGo").disabled)ccDone()});
-  ccHairBtns();ccSync();
+  ccSync();if(AUTH.galaxy)AUTH.galaxy(r);
 }
-function ccHairBtns(){const h=$("#ccHair");h.innerHTML=APP_STYLES[cc.a.sex].map(k=>`<button data-cc="hair" data-v="${k}" aria-label="${t("hs_"+k)}"><canvas width="128" height="128"></canvas><span>${t("hs_"+k)}</span></button>`).join("")}
 function ccSync(){if(!cc)return;const A=cc.a,r=$("#cc");
   r.querySelectorAll("[data-cc]").forEach(b=>{const k=b.dataset.cc,v=b.dataset.v;if(!["sex","hair","hc","ec","suit","pose"].includes(k))return;
     const on=k==="sex"?A.sex===v:k==="hair"?A.style===v:k==="pose"?cc.pose===v:A[k]===v;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
-  $("#ccHairN").textContent=t("hs_"+A.style);$("#ccHcN").textContent=t("hc_"+A.hc);$("#ccEcN").textContent=t("ec_"+A.ec);$("#ccSuN").textContent=t("su_"+A.suit);
-  $("#ccSum").innerHTML=[(A.sex==="m"?"♂ ":"♀ ")+t(A.sex==="m"?"look_male":"look_female"),t("hs_"+A.style),t("cc_hc")+": "+t("hc_"+A.hc),t("cc_ec")+": "+t("ec_"+A.ec),t("cc_suit")+": "+t("su_"+A.suit)].map(x=>`<span>${esc(x)}</span>`).join("");
-  r.querySelectorAll("#ccHair canvas").forEach((c,i)=>{const x=c.getContext("2d");x.clearRect(0,0,128,128);drawHero8(x,64,172,.74,Object.assign(appOpts(Object.assign({},A,{style:APP_STYLES[A.sex][i]})),{dir:0,pose:"idle",t:0,noShadow:1}))});
+  $("#ccHcN").textContent=t("hc_"+A.hc);$("#ccEcN").textContent=t("ec_"+A.ec);
+  $("#ccSum").innerHTML=[(A.sex==="m"?"♂ ":"♀ ")+t(A.sex==="m"?"look_male":"look_female"),t("cc_hc")+": "+t("hc_"+A.hc),t("cc_ec")+": "+t("ec_"+A.ec)].map(x=>`<span>${esc(x)}</span>`).join("");
   const n=cleanCC(cc.name),ok=ccNameOK(n),cnt=[...n].length;
   $("#ccCnt").textContent=cnt+"/12";const m=$("#ccMsg");m.textContent=n&&!ok?t("cc_name_bad"):t("cc_name_h");m.className=n&&!ok?"err":"";
   $("#ccName").classList.toggle("bad",!!n&&!ok);$("#ccGo").disabled=!ok;
@@ -7807,17 +7803,17 @@ function ccSync(){if(!cc)return;const A=cc.a,r=$("#cc");
 }
 const cleanCC=n=>String(n||"").replace(/\s+/g," ").trim();
 function ccClick(e){const b=e.target.closest("[data-cc]");if(!b||!cc)return;const k=b.dataset.cc,v=b.dataset.v,A=cc.a;
-  if(k==="sex"){if(v===A.sex)return;A.sex=v;A.style=APP_DEF[v].style;if(!cc.touched.hc)A.hc=APP_DEF[v].hc;if(!cc.touched.ec)A.ec=APP_DEF[v].ec;ccHairBtns()}
+  if(k==="sex"){if(v===A.sex)return;A.sex=v;A.style=APP_DEF[v].style;if(!cc.touched.hc)A.hc=APP_DEF[v].hc;if(!cc.touched.ec)A.ec=APP_DEF[v].ec}
   else if(k==="hair")A.style=v;else if(k==="hc"){A.hc=v;cc.touched.hc=true}else if(k==="ec"){A.ec=v;cc.touched.ec=true}else if(k==="suit")A.suit=v;
   else if(k==="pose")cc.pose=v;else if(k==="turn")cc.dir=(cc.dir+ +v)%8;
   else if(k==="dice"){cc.name=CC_NAMES[Math.floor(Math.random()*CC_NAMES.length)];$("#ccName").value=cc.name}
-  else if(k==="rand"){const R=a=>a[Math.floor(Math.random()*a.length)];A.sex=R(["m","f"]);A.style=R(APP_STYLES[A.sex]);A.hc=R(Object.keys(APP_HAIR));A.ec=R(Object.keys(APP_EYE));A.suit=R(APP_SUITS)[0];cc.touched={hc:true,ec:true};ccHairBtns()}
+  else if(k==="rand"){const R=a=>a[Math.floor(Math.random()*a.length)];A.sex=R(["m","f"]);A.style=R(APP_STYLES[A.sex]);A.hc=R(Object.keys(APP_HAIR));A.ec=R(Object.keys(APP_EYE));cc.touched={hc:true,ec:true}}
   else if(k==="cancel"){closeCreator();return}
   else if(k==="go"){ccDone();return}
   AUD.sfx("click");ccSync();
 }
 function ccDone(){if(!cc)return;const n=cleanCC(cc.name);if(!ccNameOK(n))return;const edit=cc.mode==="edit";
-  S.app=appClean(cc.a);S.look="custom";
+  S.app=appClean(cc.a);S.look="custom";S.pxHero=true;   // the creator shows the pixel hero, so the game uses it too
   if(n!==player.name){player.name=n;if(AUTH.rename)AUTH.rename(n);const pn=document.getElementById("pname");if(pn)pn.textContent=n}
   closeCreator();drawAvatar();save();if(winId)renderWin();if(edit)toast(t("cc_saved"),true);
 }
@@ -7827,8 +7823,16 @@ function ccFrame(ts){if(!cc)return;const c=$("#ccPv");if(c){const x=c.getContext
   x.lineWidth=5;x.strokeStyle="rgba(200,185,255,.65)";x.setLineDash([22,14]);x.lineDashOffset=-t2*40;x.beginPath();x.arc(0,0,170,0,TAU);x.stroke();
   x.setLineDash([]);x.strokeStyle="rgba(255,226,150,.5)";x.lineWidth=3;x.beginPath();x.arc(0,0,130,0,TAU);x.stroke();x.restore();
   for(let i=0;i<14;i++){const ph=(t2*.25+i/14)%1,a=i*2.4;x.fillStyle=`rgba(220,210,255,${(1-ph)*.8})`;x.beginPath();x.arc(X+Math.cos(a)*(90+i*7),Y-ph*420,3,0,TAU);x.fill()}
-  drawHero8(x,X,Y,1.95,Object.assign(appOpts(cc.a),{dir:cc.dir,pose:cc.pose,t:t2}))}
+  ccPx(x,X,Y,t2)}
   requestAnimationFrame(ccFrame)}
+/* creator preview: the pixel hero of the current job, in the chosen sex and hair / eye colours */
+function ccPx(x,X,Y,t2){const A=cc.a,job=PXJ[S.arch]||"beginner",hair=APP_HAIR[A.hc],eye=APP_EYE[A.ec];
+  const kind=cc.pose==="walk"?"walk":t2%3.5<.14?"blink":"idle",i=kind==="walk"?Math.floor(t2*6)%4:0;
+  const cv=PXH.frame(job,A.sex,hair,eye,cc.dir,kind,i),p=7.2;
+  x.fillStyle="rgba(0,0,0,.3)";x.beginPath();x.ellipse(X,Y-2,15*p,3*p,0,0,TAU);x.fill();
+  const sm=x.imageSmoothingEnabled;x.imageSmoothingEnabled=false;
+  x.drawImage(cv,Math.round(X-(PXH.OX+24)*p),Math.round(Y-(PXH.OY+PXH.FEET)*p),Math.round(PXH.SW*p),Math.round(PXH.SH*p));
+  x.imageSmoothingEnabled=sm}
 $("#cc").addEventListener("click",ccClick);
 
 function drawChibi(c,X,Y,sc=1){
@@ -11698,6 +11702,130 @@ API.deleteAccount=()=>{
   del(ls,saveKeyFor(s));del(ss,K.ses);del(ls,K.ses);try{location.reload()}catch(e){}
 };
 
+/* v22.x login background: a galaxy with the planet Rare Earth drifting across the screen, looping.
+   One canvas kept across re-renders (render() rebuilds the markup, the canvas is moved back in). */
+const GX=(()=>{
+  let cv=null,c=null,W=0,H=0,DPR=1,bg=null,gal=null,tex=null,stars=[],shoot=null,nextShoot=4,raf=0,last=0,T0=0;
+  const RM=(()=>{try{return matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){return false}})();
+  const mk=(w,h)=>{const k=document.createElement("canvas");k.width=Math.max(1,w|0);k.height=Math.max(1,h|0);return k};
+  const R=(a,b)=>a+Math.random()*(b-a);
+  function buildBg(){
+    bg=mk(W*DPR,H*DPR);const b=bg.getContext("2d");b.scale(DPR,DPR);
+    let gr=b.createLinearGradient(0,0,W*.3,H);gr.addColorStop(0,"#0b0826");gr.addColorStop(.55,"#070a1f");gr.addColorStop(1,"#03040f");
+    b.fillStyle=gr;b.fillRect(0,0,W,H);
+    b.globalCompositeOperation="lighter";
+    const M=Math.max(W,H);
+    // nebula clouds
+    const neb=[[.18,.22,.55,"120,60,220",.22],[.82,.72,.6,"40,120,220",.18],[.6,.15,.4,"220,70,170",.13],[.3,.85,.5,"40,190,170",.10],[.95,.3,.35,"150,90,255",.14]];
+    for(const[x,y,r,col,a]of neb){for(let i=0;i<6;i++){const cx=(x+R(-.08,.08))*W,cy=(y+R(-.08,.08))*H,rr=r*M*R(.35,.7);
+      const g=b.createRadialGradient(cx,cy,0,cx,cy,rr);g.addColorStop(0,`rgba(${col},${a*R(.4,.9)})`);g.addColorStop(1,`rgba(${col},0)`);b.fillStyle=g;b.fillRect(0,0,W,H)}}
+    // milky band of faint dust stars
+    for(let i=0;i<W*H/260;i++){const t=Math.random(),x=t*W,y=H*(.95-.8*t)+R(-1,1)*R(0,H*.18);
+      b.fillStyle=`rgba(${200+R(0,55)|0},${200+R(0,55)|0},255,${R(.08,.35)})`;b.fillRect(x,y,R(.5,1.2),R(.5,1.2))}
+    for(let i=0;i<W*H/900;i++){b.fillStyle=`rgba(255,255,255,${R(.05,.3)})`;b.fillRect(R(0,W),R(0,H),.8,.8)}
+    b.globalCompositeOperation="source-over";
+  }
+  function buildGal(){
+    const S=Math.round(Math.min(Math.max(W,H)*.75,900)*DPR);gal=mk(S,S);const g=gal.getContext("2d"),h=S/2;
+    g.globalCompositeOperation="lighter";
+    let cg=g.createRadialGradient(h,h,0,h,h,h*.5);cg.addColorStop(0,"rgba(255,236,200,.9)");cg.addColorStop(.12,"rgba(255,190,150,.45)");cg.addColorStop(.4,"rgba(170,120,255,.12)");cg.addColorStop(1,"rgba(80,60,200,0)");
+    g.fillStyle=cg;g.fillRect(0,0,S,S);
+    for(let i=0;i<260;i++){const t=R(.08,.95),a=(i%2)*Math.PI+t*4.2+R(-.25,.25),r=t*h*.95,x=h+Math.cos(a)*r,y=h+Math.sin(a)*r,rr=h*R(.05,.12)*(1.1-t*.5);
+      const p=g.createRadialGradient(x,y,0,x,y,rr);p.addColorStop(0,`rgba(${150+90*(1-t)|0},140,255,${.07*(1-t*.6)})`);p.addColorStop(1,"rgba(120,120,255,0)");g.fillStyle=p;g.fillRect(x-rr,y-rr,rr*2,rr*2)}
+    const N=Math.round(9000*Math.min(1.4,S/700));
+    for(let i=0;i<N;i++){const arm=i%2,t=Math.pow(Math.random(),.7),r=t*h*.95,a=arm*Math.PI+t*4.2+R(-.35,.35)*(1-t*.5);
+      const x=h+Math.cos(a)*r+R(-1,1)*h*.04,y=h+Math.sin(a)*r+R(-1,1)*h*.04,s=R(.6,1.9)*DPR*(1.2-t*.6);
+      const hot=1-t;g.fillStyle=`rgba(${150+105*hot|0},${150+60*hot+R(0,40)|0},255,${R(.15,.6)*(1-t*.55)})`;g.fillRect(x,y,s,s)}
+    for(let i=0;i<40;i++){const t=R(.25,.9),a=(i%2)*Math.PI+t*4.2+R(-.2,.2),r=t*h*.95,x=h+Math.cos(a)*r,y=h+Math.sin(a)*r,rr=R(4,12)*DPR;
+      const p=g.createRadialGradient(x,y,0,x,y,rr);p.addColorStop(0,"rgba(255,130,210,.35)");p.addColorStop(1,"rgba(255,130,210,0)");g.fillStyle=p;g.fillRect(x-rr,y-rr,rr*2,rr*2)}
+  }
+  function buildTex(){
+    // equirectangular map of Rare Earth from wrapped value noise: teal seas, green lowlands, violet crystal highlands with glowing seams
+    const TW=512,TH=256;tex=mk(TW*2,TH);const g=tex.getContext("2d"),img=g.createImageData(TW,TH),d=img.data;
+    const grid=(n,m)=>{const a=new Float32Array(n*m);for(let i=0;i<a.length;i++)a[i]=Math.random();return a};
+    const oct=[[8,4],[16,8],[32,16],[64,32]].map(([n,m])=>({n,m,a:grid(n,m)})),oc2=[[12,6],[32,16],[64,32]].map(([n,m])=>({n,m,a:grid(n,m)}));
+    const sm=t=>t*t*(3-2*t);
+    const val=(o,x,y)=>{const fx=x*o.n,fy=y*(o.m-1),x0=Math.floor(fx),y0=Math.min(o.m-2,Math.floor(fy)),tx=sm(fx-x0),ty=sm(fy-y0),x1=(x0+1)%o.n,xa=x0%o.n,A=o.a;
+      const v0=A[y0*o.n+xa]+(A[y0*o.n+x1]-A[y0*o.n+xa])*tx,v1=A[(y0+1)*o.n+xa]+(A[(y0+1)*o.n+x1]-A[(y0+1)*o.n+xa])*tx;return v0+(v1-v0)*ty};
+    const fbm=(L,x,y)=>{let v=0,w=.5,s=0;for(const o of L){v+=val(o,x,y)*w;s+=w;w*=.5}return v/s};
+    const mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
+    for(let y=0;y<TH;y++){const lat=Math.abs(y/(TH-1)-.5)*2;for(let x=0;x<TW;x++){
+      const u=x/TW,v=y/TH,h=fbm(oct,u,v),cl=fbm(oc2,(u+.37)%1,v);let col;
+      if(h<.5){const t=Math.max(0,(h-.3)/.2);col=mix([14,30,92],[24,128,160],t*t)}
+      else if(h<.51)col=[150,170,130];
+      else if(h<.62)col=mix([46,128,84],[70,110,70],(h-.51)/.11);
+      else{const t=Math.min(1,(h-.62)/.14);col=mix([92,72,170],[176,140,255],t);if(Math.abs(fbm(oc2,u*2%1,v)-.5)<.012)col=[255,200,250]}
+      if(lat>.86-(h-.5)*.3){const t=Math.min(1,(lat-.8)/.1);col=mix(col,[232,242,255],t)}
+      const c2=Math.max(0,Math.min(1,(cl-.57)*4))*.8;col=mix(col,[248,250,255],c2);
+      const k=(y*TW+x)*4;d[k]=col[0];d[k+1]=col[1];d[k+2]=col[2];d[k+3]=255}}
+    g.putImageData(img,0,0);g.drawImage(tex,0,0,TW,TH,TW,0,TW,TH);   // second copy so a slice never runs off the end
+  }
+  function buildStars(){
+    stars=[];const n=Math.round(Math.min(420,W*H/3200));
+    for(let i=0;i<n;i++){const z=Math.random();stars.push({x:R(0,W),y:R(0,H),z,s:.6+z*1.8,ph:R(0,6.3),sp:R(.6,2.6),
+      col:Math.random()<.2?"255,220,170":Math.random()<.4?"170,200,255":"255,255,255",big:z>.93})}
+  }
+  function resize(){
+    const w=innerWidth,h=innerHeight;if(w===W&&h===H&&bg)return;W=w;H=h;DPR=Math.min(2,window.devicePixelRatio||1);
+    cv.width=W*DPR|0;cv.height=H*DPR|0;buildBg();buildGal();buildStars();if(!tex)buildTex();
+  }
+  function planet(t){
+    // one pass ≈ 70 s from beyond the left edge to beyond the right edge, then it comes round again
+    const P=70,u=((t/P)%1+1)%1,M=Math.min(W,H),Rp=Math.max(46,Math.min(150,M*.2));
+    const x=-Rp*1.8+u*(W+Rp*3.6),y=H*(.74-.42*u)+Math.sin(u*Math.PI*2)*H*.04;
+    // atmosphere glow
+    let a=c.createRadialGradient(x,y,Rp*.9,x,y,Rp*1.6);a.addColorStop(0,"rgba(120,200,255,.45)");a.addColorStop(.35,"rgba(140,120,255,.18)");a.addColorStop(1,"rgba(140,120,255,0)");
+    c.fillStyle=a;c.beginPath();c.arc(x,y,Rp*1.6,0,Math.PI*2);c.fill();
+    const tilt=-.35,rx=Rp*2.05,ry=Rp*.42;
+    const ring=(back)=>{c.save();c.translate(x,y);c.rotate(tilt);c.beginPath();
+      if(back)c.ellipse(0,0,rx,ry,0,Math.PI,Math.PI*2);else c.ellipse(0,0,rx,ry,0,0,Math.PI);
+      c.strokeStyle="rgba(210,190,255,.55)";c.lineWidth=Rp*.09;c.stroke();
+      c.strokeStyle="rgba(255,220,150,.35)";c.lineWidth=Rp*.03;c.beginPath();
+      if(back)c.ellipse(0,0,rx*.86,ry*.86,0,Math.PI,Math.PI*2);else c.ellipse(0,0,rx*.86,ry*.86,0,0,Math.PI);c.stroke();c.restore()};
+    ring(true);
+    // surface, turning slowly
+    c.save();c.beginPath();c.arc(x,y,Rp,0,Math.PI*2);c.clip();
+    const TW=512,TH=256,sc=(Rp*2)/TH,off=((t*9)%TW+TW)%TW;
+    c.drawImage(tex,off,0,TW*.5,TH,x-Rp,y-Rp,TW*.5*sc,Rp*2);
+    // day / night shading, lit from the galaxy core (upper right)
+    const lx=x+Rp*.5,ly=y-Rp*.5,sh=c.createRadialGradient(lx,ly,0,lx,ly,Rp*2.1);
+    sh.addColorStop(0,"rgba(255,255,255,.14)");sh.addColorStop(.26,"rgba(0,0,20,0)");sh.addColorStop(.52,"rgba(2,3,18,.78)");sh.addColorStop(.72,"rgba(2,3,18,.97)");
+    c.fillStyle=sh;c.fillRect(x-Rp,y-Rp,Rp*2,Rp*2);
+    // rim light
+    c.globalCompositeOperation="lighter";const rim=c.createRadialGradient(x-Rp*.12,y+Rp*.12,Rp*.86,x-Rp*.12,y+Rp*.12,Rp*1.12);rim.addColorStop(0,"rgba(120,210,255,0)");rim.addColorStop(1,"rgba(150,225,255,.75)");
+    c.fillStyle=rim;c.fillRect(x-Rp,y-Rp,Rp*2,Rp*2);c.restore();
+    ring(false);
+  }
+  function draw(t,dt){
+    c.setTransform(DPR,0,0,DPR,0,0);c.globalCompositeOperation="source-over";
+    c.drawImage(bg,0,0,W,H);
+    // the galaxy turns very slowly
+    const gs=gal.width/DPR;c.save();c.translate(W*.72,H*.3);c.scale(1,.42);c.rotate(-.5+t*.006);c.globalAlpha=.85;c.globalCompositeOperation="lighter";
+    c.drawImage(gal,-gs/2,-gs/2,gs,gs);c.restore();
+    c.globalCompositeOperation="lighter";
+    for(const s of stars){s.x-=dt*(2+s.z*9);if(s.x<-4){s.x=W+4;s.y=R(0,H)}
+      const al=(.35+.55*s.z)*(.6+.4*Math.sin(t*s.sp+s.ph));c.fillStyle=`rgba(${s.col},${al})`;c.fillRect(s.x,s.y,s.s,s.s);
+      if(s.big){const L=s.s*4*(.7+.3*Math.sin(t*s.sp+s.ph));c.fillStyle=`rgba(${s.col},${al*.45})`;c.fillRect(s.x-L+s.s/2,s.y+s.s/2-.4,L*2,.8);c.fillRect(s.x+s.s/2-.4,s.y-L+s.s/2,.8,L*2)}}
+    // shooting star every few seconds
+    if(!RM){nextShoot-=dt;if(nextShoot<=0&&!shoot){shoot={x:R(W*.2,W),y:R(0,H*.4),vx:-R(500,800),vy:R(180,320),life:0};nextShoot=R(5,11)}
+      if(shoot){shoot.life+=dt;shoot.x+=shoot.vx*dt;shoot.y+=shoot.vy*dt;const k=Math.max(0,1-shoot.life/1.1),tl=.12;
+        const gr=c.createLinearGradient(shoot.x,shoot.y,shoot.x-shoot.vx*tl,shoot.y-shoot.vy*tl);gr.addColorStop(0,`rgba(255,255,255,${.9*k})`);gr.addColorStop(1,"rgba(160,180,255,0)");
+        c.strokeStyle=gr;c.lineWidth=1.6;c.beginPath();c.moveTo(shoot.x,shoot.y);c.lineTo(shoot.x-shoot.vx*tl,shoot.y-shoot.vy*tl);c.stroke();if(k<=0)shoot=null}}
+    c.globalCompositeOperation="source-over";
+    planet(t);
+  }
+  function loop(now){
+    raf=0;if(!cv||!cv.isConnected||cv.closest(".hidden"))return;   // the login screen is gone: stop
+    const t=(now-T0)/1000,dt=Math.min(.1,last?t-last:0);last=t;resize();draw(t,dt);if(!RM)raf=requestAnimationFrame(loop);
+  }
+  addEventListener("resize",()=>{if(RM&&cv&&cv.isConnected&&!raf)raf=requestAnimationFrame(loop)});
+  return function attach(host){
+    if(!cv){cv=document.createElement("canvas");cv.className="au-gx";cv.setAttribute("aria-hidden","true");c=cv.getContext("2d");T0=performance.now()-R(10,30)*1000}
+    if(!c)return;host.prepend(cv);
+    if(!raf){last=0;raf=requestAnimationFrame(loop)}
+  };
+})();
+API.galaxy=GX;   // the character creator shows the same background
 /* ---------- screen ---------- */
 const st={tab:"login",busy:false,err:"",showPw:false,v:{lu:get(ls,K.last)||"",lp:"",keep:true,ru:"",rn:"",rp:"",rc:"",rmove:false,gn:""}};
 const root=()=>document.getElementById("auth");
@@ -11731,8 +11859,7 @@ function panel(){
 function render(focus){
   const r=root();if(!r)return;r.classList.remove("hidden");r.lang=lang==="jp"?"ja":lang;
   const storageBad=!ls;
-  r.innerHTML=`<div class="au-bg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="au-wrap">
+  r.innerHTML=`<div class="au-wrap">
    <div class="au-top"><div class="au-lang" role="group" aria-label="Language"><button data-a="lang" data-l="th" class="${lang==="th"?"on":""}">ไทย</button><button data-a="lang" data-l="en" class="${lang==="en"?"on":""}">EN</button><button data-a="lang" data-l="jp" class="${lang==="jp"?"on":""}">日本語</button></div></div>
    <div class="au-brand"><svg viewBox="0 0 64 80" class="au-gem" aria-hidden="true"><defs><linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b6a8ff"/></linearGradient></defs><polygon points="32,2 54,28 32,78 10,28" fill="url(#gA)" stroke="#fff" stroke-opacity=".7"/><polygon points="32,2 54,28 32,34" fill="#8f7ef0"/><polygon points="32,34 54,28 32,78" fill="#5a46c0"/><polygon points="32,34 10,28 32,78" fill="#7d68e0"/></svg>
     <h1>Rare Earth Online</h1><p>${T("sub")}</p><small>${T("town")}</small></div>
@@ -11744,6 +11871,7 @@ function render(focus){
    </div>
    <p class="au-note">${T("note")}</p>
   </div>`;
+  GX(r);
   const f=focus||(st.tab==="login"?(st.v.lu?"lp":"lu"):st.tab==="register"?"ru":"gn");
   const el=document.getElementById(f);if(el&&!("ontouchstart" in window))el.focus();
 }

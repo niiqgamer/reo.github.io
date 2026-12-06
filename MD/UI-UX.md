@@ -139,7 +139,7 @@ Title "Inventory" / "คลังของ". Full rules in `ITEMS.md` §5. Layou
 ---
 
 ## 8. Login page (v14)
-Full-screen page shown before the game. Dark violet background with floating crystal shards and the Gadolinium crystal as the logo. Three tabs (Login, Register, Guest), a Thai / EN / 日本語 switch at the top right, a password strength bar on Register, and a small note that accounts are stored in this browser only. Works on phones (single column, 16 px inputs so iOS does not zoom, scrolls when the form is taller than the screen). Details and rules: `ACCOUNTS.md`.
+Full-screen page shown before the game. The background is an animated galaxy drawn on one canvas (`GX` in the accounts script, class `.au-gx`): nebula clouds, a slowly turning spiral galaxy at the upper right, twinkling stars drifting left, a shooting star every 5–11 s, and the ringed planet **Rare Earth** (teal seas, green lowlands, violet crystal highlands, slowly turning, lit from the galaxy) crossing the screen from bottom-left to top-right once every 70 s, then looping. The loop stops when the login screen closes; with reduced motion it draws one still frame. The Gadolinium crystal is the logo. The form card is slightly see-through (88%). Three tabs (Login, Register, Guest), a Thai / EN / 日本語 switch at the top right, a password strength bar on Register, and a small note that accounts are stored in this browser only. Works on phones (single column, 16 px inputs so iOS does not zoom, scrolls when the form is taller than the screen). Details and rules: `ACCOUNTS.md`.
 
 
 ---
@@ -686,12 +686,13 @@ The player's own character is now drawn in code (`drawHero8`), with the look cho
 
 ### Character creator (`#cc`, `openCreator`)
 - **When:** right after login / register / guest, whenever the save has no appearance (`S.app` is empty). This covers new characters and older saves (once). Also from **Settings > Graphic > Appearance > Edit**, and when Character look is switched to My character without an appearance.
-- **Look:** a full-screen dialog in the login screen's style (navy radial background, floating crystals, `.au-card` panels, violet-to-teal `.au-go` button, gold accents, Kanit). Desktop: preview card on the left (sticky), controls on the right. Under 760 px: preview and summary side by side on top, controls below; hairstyles in 4 columns. Under 380 px: outfits in 3 columns.
-- **Preview:** the hero on a turning magic-circle pedestal with rising motes, name plate above. **Stand / Walk** tabs, **‹ ›** turn the hero through the 8 directions. Chips under it sum up the choices.
-- **Steps:** 1 Gender (Male / Female) → 2 Hairstyle (7 per gender, head thumbnails drawn live in the chosen colours) → 3 Hair colour (8) → 4 Eye colour (6) → 5 Outfit colour (5, the first is the default) → 6 Character name.
+- **Look:** a full-screen dialog in the login screen's style (the login screen's animated galaxy canvas, `AUTH.galaxy` → `GX`; `.au-card` panels, violet-to-teal `.au-go` button, gold accents, Kanit). Desktop: preview card on the left (sticky), controls on the right. Under 760 px: preview and summary side by side on top, controls below.
+- **Preview (v23a):** the **pixel hero** (`ccPx` → `PXH.frame`) of the current job (`PXJ[S.arch]`, Beginner for new characters) in the chosen sex and hair / eye colours, 7.2 canvas px per sprite pixel, blinking now and then; walk cycles at 6 frames/s. It stands on a turning magic-circle pedestal with rising motes, name plate above. **Stand / Walk** tabs, **‹ ›** turn the hero through the 8 directions. Chips under it sum up the choices.
+- **Steps (v23a):** 1 Gender (Male / Female) → 2 Hair colour (8, with the note `cc_hair_job`: the hairstyle comes with the job) → 3 Eye colour (6) → 4 Character name. Hairstyle and outfit colour are no longer offered (the pixel hero takes both from the job); `S.app.style` / `suit` keep their defaults for the code-drawn hero.
 - **Gender switch:** resets the hairstyle to that gender's first style; hair and eye colour also move to that gender's default unless the player already picked them.
 - **Name:** prefilled with the current name. Same rules as the login screen (2–12 letters, numbers, `_`, `-`, spaces; reserved names refused, via `AUTH.nameOK`). Live counter and error line; ⚄ picks a random name. The confirm button is disabled until the name is valid. A changed name is written to `player.name`, the session and the account record (`AUTH.rename`).
-- **Buttons:** **Randomise all**; first time **Start adventure**; from Settings **Cancel** and **Save** (toast "Appearance saved."). Enter in the name field confirms.
+- **Confirming** also turns the Pixel hero on (`S.pxHero=true`).
+- **Buttons:** **Randomise all** (sex, hair and eye colour); first time **Start adventure**; from Settings **Cancel** and **Save** (toast "Appearance saved."). Enter in the name field confirms.
 - Language switches re-render it (`applyI18n` → `ccRender`).
 
 ### Appearance data (`S.app`)
@@ -714,8 +715,8 @@ The player's own character is now drawn in code (`drawHero8`), with the look cho
 - **Preview sheet:** `hero-poses.html` (repo root) draws all 8 poses × 8 directions with the creator's options. Its hero code is copied from `index.html` by `python3 hero-poses-sync.py`; run it after every change to `drawHero8` and review the sheet.
 
 ## 28b. Pixel hero switch (v22l, test)
-- **Settings > Graphic > Pixel hero** (ตัวละคร Pixel (ทดลอง)): an ON/OFF switch under Character look, saved as `S.pxHero` (default `false`). Strings `set_px`, `set_px_d` (en / th / jp).
-- When on, `heroOn()` is true for every look and `drawHero` hands the player to `drawHeroPx` (details in `PIXEL-HEROES.md`). The character creator preview and hair thumbnails still use the code-drawn hero.
+- **Settings > Graphic > Pixel hero** (ตัวละคร Pixel (ทดลอง)): an ON/OFF switch under Character look, saved as `S.pxHero` (default `true` since v23a; confirming the character creator also turns it on). Strings `set_px`, `set_px_d` (en / th / jp).
+- When on, `heroOn()` is true for every look and `drawHero` hands the player to `drawHeroPx` (details in `PIXEL-HEROES.md`). The character creator preview uses the pixel hero too (v23a).
 - Switching redraws the HUD avatar at once (`drawAvatar`).
 
 ## 29. Monster status looks (v21e)
