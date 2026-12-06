@@ -4139,6 +4139,13 @@ Object.assign(D.jp,{w_skinfo:"スキル情報",si_self:"自己詠唱",si_target:
  si_lv:"レベル {n}",si_det:"詳細",si_delay:"ディレイ",si_fb:"火球 {a} 個、合計 MATK {b}% · 炎上確率 {d}% · SP {c}",si_fz:"MATK {a}% · 凍結確率 {b}% · SP {c}",si_ls:"槍 {a} 本、各 MATK {b}%（5×5マス） · SP {c}",si_pt:"MATK {a}%（7×7マス） · 石化確率 {b}% · SP {c}",si_k_ground:"地面魔法",si_debuff:"デバフ",st_frz:"凍結！",st_ptr:"石化！",st_brn:"炎上！",st_stun:"スタン！",si_oe:"オーバーロード率 +{a}%、{b} 秒間 · SP {c}",
  w_skill:"スキルツリー",skt_pts:"スキルポイント : {n}",skt_learn:"習得",skt_reset:"リセット",skt_active:"アクティブ",skt_passive:"パッシブ",
  skt_done:"習得：{s}",skt_nopts:"スキルポイントが足りません。"});   // v20.10 Skills Tree
+/* v23a main quest: Scandium crystals in Field 03 */
+Object.assign(D.en,{qi_scan:"Scandium Crystal",o_gather:"Gather {i} in {p} ({c}/{n})",scn_full:"You can only carry {n} Scandium Crystals.",scn_gathering:"Gathering…",
+ lumi_end0:"Two Scandium Crystals, and you came back from Field 03 in one piece. I knew you had it in you."});
+Object.assign(D.th,{qi_scan:"แร่สแกนเดียม",o_gather:"เก็บ{i}ที่ {p} ({c}/{n})",scn_full:"พกแร่สแกนเดียมได้แค่ {n} ชิ้น",scn_gathering:"กำลังเก็บแร่…",
+ lumi_end0:"แร่สแกนเดียมสองชิ้น แถมเจ้ายังกลับจากทุ่ง 03 มาได้ครบสามสิบสอง ข้ารู้อยู่แล้วว่าเจ้าทำได้"});
+Object.assign(D.jp,{qi_scan:"スカンジウム結晶",o_gather:"{p}で{i}を集める（{c}/{n}）",scn_full:"スカンジウム結晶は{n}個までしか持てません。",scn_gathering:"採取中…",
+ lumi_end0:"スカンジウム結晶が2つ。フィールド03から無事に戻ってきましたね。あなたならできると思っていました。"});
 let lang=(window.REO_AUTH&&window.REO_AUTH.lang)||"th";
 /* v21f Ranger skills (SKILL-SPEC.md §3i-3n): names, descriptions, Skill Info lines, messages */
 {const L={
@@ -4258,6 +4265,7 @@ const JPX={
   "Magnetic Coil":"磁気コイル",
   "Coil that hums with power.":"力強く唸るコイル。",
   "Gadolinium Ore":"ガドリニウム鉱石",
+  "Scandium Crystal":"スカンジウム結晶","A cold, glowing crystal that grows in Field 03. Lumi asked for two.":"フィールド03に生える、冷たく光る結晶。ルミが2つ欲しがっている。",
   "Raw ore from the crystal fields. Used by quests.":"クリスタルの野原から採れた原石。クエストで使用。",
   "Refine Ore":"精錬鉱石",
   "Refines equipment: +1 on success.":"装備を精錬する：成功すると +1。",
@@ -5139,12 +5147,12 @@ const QD={
    {t:"talk",npc:"lumi",lines:["lumi0","lumi1"],r:{b:40,j:20}},
    {t:"talk",npc:"bors",lines:["bors0","bors1"],give:{red:5},r:{b:60,j:30}},
    {t:"crystal",lines:["crys0","crys1","lumi3"],r:{b:180,j:80,y:20}},
-   {t:"kill",map:"field1",n:3,r:{b:200,j:100,y:30}},
+   {t:"kill",map:"field1",n:5,r:{b:200,j:100,y:30}},
    {t:"reach",map:"field2",r:{b:150,j:80}},
    {t:"kill",map:"field2",n:3,r:{b:400,j:200,y:50}},
    {t:"reach",map:"field3",r:{b:500,j:260}},
-   {t:"kill",map:"field3",n:3,r:{b:800,j:450}},
-   {t:"talk",npc:"lumi",lines:["lumi_end0","lumi_end1"],r:{b:3000,j:1800,y:100}}]},
+   {t:"gather",item:"qi_scan",map:"field3",n:2,r:{b:800,j:450}},   // v23a: Scandium crystals scattered over Field 03 (SCN)
+   {t:"talk",npc:"lumi",lines:["lumi_end0","lumi_end1"],take:{qi_scan:2},r:{b:3000,j:1800,y:100}}]},
  qs_gel:{type:"side",titleK:"qs_gel",stages:[{t:"collect",item:"mat_gel",n:8,map:"field1",mon:"lumite",consume:true},{t:"talk",npc:"bors",lines:["qs_gel_b"]}],r:{b:150,j:90,sc:300}},
  qs_crawl:{type:"side",titleK:"qs_crawl",stages:[{t:"kill",mon:"crawlix",map:"field1",n:12},{t:"talk",npc:"veyra",lines:["qs_crawl_b"]}],r:{b:260,j:150,y:15}},
  qs_eye:{type:"side",titleK:"qs_eye",stages:[{t:"kill",mon:"cryoculus",map:"field2",n:6},{t:"talk",npc:"veyra",lines:["qs_eye_b"]}],r:{b:600,j:300,y:25}},
@@ -5277,6 +5285,8 @@ const ART={
  mat_pyroglyph:artWrap(`<path d="M10 8h28v32H10z" fill="#5a1e1a" ${ART_OUT}/><path d="M10 8h28v5H10z" fill="#e8a040"/><circle cx="24" cy="26" r="9" fill="none" stroke="#ffb060" stroke-width="1.8"/><path d="M24 17v18M16 26h16M19 20l10 12M29 20L19 32" stroke="#ffd27a" stroke-width="1.3"/><circle cx="24" cy="26" r="2.6" fill="#fff0b0"/>`),
  mat_prometh:artWrap(`<circle cx="24" cy="26" r="19" fill="#5affc8" opacity=".28"/><path d="M6 40l5-18 11-9 13 4 8 12-3 11z" fill="#3e3634" ${ART_OUT}/><path d="M12 24l9 6-2 9M22 30l12-3" stroke="#201a18" stroke-width="1.4" fill="none"/><path d="M19 15l6 3-1 8-6 2-3-6z" fill="#7ff0c8" ${ART_OUT}/><path d="M29 22l6 2 1 7-5 3-4-5z" fill="#4ad0a8" ${ART_OUT}/><path d="M14 31l5 1 1 5-5 1-2-4z" fill="#d8fff0" ${ART_OUT}/><path d="M20 17l3 2-1 4" stroke="#fff" stroke-width="1.2" fill="none" opacity=".7"/><circle cx="22" cy="20" r="1.4" fill="#fff"/>`),
  mat_calheart:artWrap(`<circle cx="24" cy="25" r="20" fill="#ff7a2a" opacity=".25"/><path d="M24 42C10 32 6 24 8 16c2-6 10-8 16-2 6-6 14-4 16 2 2 8-2 16-16 26z" fill="#3a2a28" ${ART_OUT}/><path d="M24 36c-8-6-11-11-10-16 1-3 6-4 10 1 4-5 9-4 10-1 1 5-2 10-10 16z" fill="#ff7a2a"/><path d="M24 30c-3-3-4-5-3-7 1-1 2-1 3 1 1-2 2-2 3-1 1 2 0 4-3 7z" fill="#fff0b0"/><path d="M12 16l6 4M36 16l-6 4M24 14v-4" stroke="#ffb060" stroke-width="1.6" stroke-linecap="round"/>`),
+ qi_scan:artWrap(`<path d="M14 42l-4-16 6-8 4 12z" fill="#5fd8f0" ${ART_OUT}/><path d="M34 42l6-14-4-10-6 12z" fill="#5fd8f0" ${ART_OUT}/>
+  <path d="M18 42L24 4l7 38z" fill="#8ff0ff" ${ART_OUT}/><path d="M24 4l7 38h-7z" fill="#3fa8d0" opacity=".55"/><path d="M22 14l-2 18" stroke="#fff" stroke-width="2" stroke-linecap="round"/>`),
  mat_ore:artWrap(`<path d="M6 40l6-22 10-8 12 4 8 12-2 14z" fill="#8a8aa8" ${ART_OUT}/>
   <path d="M16 18l6 8-2 12M22 26l10-2" stroke="#5a5a78" stroke-width="1.4" fill="none"/>
   <path d="M24 16l4 6-4 6-4-6z" fill="#d8d2ff" ${ART_OUT}/>`),
@@ -5459,6 +5469,7 @@ const ITEMDB={
  mat_rimebone:{t:"mat",p:44,c:"#eef8ff",ic:"gem",n:["Rime Bone","กระดูกน้ำแข็ง"],d:["Light and very strong.","เบาแต่แข็งแรงมาก"]},
  mat_mag:{t:"mat",p:16,c:"#9aa8ff",ic:"eye",n:["Magnet Lens","เลนส์แม่เหล็ก"],d:["Lens that pulls on metal.","เลนส์ที่ดูดโลหะได้"]},
  mat_magcoil:{t:"mat",p:60,c:"#b0bcff",ic:"coil",n:["Magnetic Coil","ขดลวดแม่เหล็ก"],d:["Coil that hums with power.","ขดลวดที่ส่งเสียงพลังงาน"]},
+ qi_scan:{t:"mat",q:1,p:0,c:"#8ff0ff",ic:"gem",n:["Scandium Crystal","แร่สแกนเดียม"],d:["A cold, glowing crystal that grows in Field 03. Lumi asked for two.","คริสตัลเย็นเรืองแสงที่งอกในทุ่ง 03 ลูมิขอไว้สองชิ้น"]},
  mat_ore:{t:"mat",q:1,p:15,c:"#d8d2ff",ic:"gem",n:["Gadolinium Ore","แร่แกโดลิเนียม"],d:["Raw ore from the crystal fields. Used by quests.","แร่ดิบจากทุ่งคริสตัล ใช้กับเควสต์"]},
  refine_ore:{t:"mat",p:120,c:"#ffe28a",ic:"rock",n:["Refine Ore","แร่ตีบวก"],d:["Refines equipment: +1 on success.","ใช้ตีบวกอุปกรณ์ สำเร็จแล้ว +1"]},
  mat_core:{t:"mat",p:80,c:"#ffd76a",ic:"star",n:["Elite Core","แกนอีลิท"],d:["Pulled from an Elite monster.","ได้จากมอนสเตอร์ Elite"]},
@@ -8905,7 +8916,7 @@ function touchCrystal(){
 }
 function objReady(id){const q=S.q[id],st=QD[id].stages;for(let i=0;i<q.st;i++);return true}
 function objProgress(id){const q=S.q[id],o=curObj(id);if(!o)return [0,0];
-  if(o.t==="kill")return [q.p,o.n];if(o.t==="collect")return [Math.min(S.inv[o.item]||0,o.n),o.n];return [0,1]}
+  if(o.t==="kill")return [q.p,o.n];if(o.t==="collect"||o.t==="gather")return [Math.min(S.inv[o.item]||0,o.n),o.n];return [0,1]}
 function objDesc(o,c,n){
   const pn=o.map?t(MAPS[o.map].nameK):"";
   switch(o.t){
@@ -8913,6 +8924,7 @@ function objDesc(o,c,n){
     case "crystal":return t("o_crystal");
     case "reach":return fmt("o_reach",{p:pn});
     case "collect":return fmt("o_collect",{i:t(o.item),c,n});
+    case "gather":return fmt("o_gather",{i:t(o.item),p:pn,c,n});
     case "kill":return o.elite?(o.map?fmt("o_eliteMap",{p:pn,c,n}):fmt("o_elite",{c,n})):fmt("o_kill",{m:o.mon?t(MON[o.mon].nameK):t("o_killAny"),p:pn,c,n});
   }return ""}
 function qlv(id){const d=QD[id];for(const o of d.stages){if(o.mon&&MON[o.mon])return MON[o.mon].lv;
@@ -8925,6 +8937,7 @@ function completeStage(id){
   const q=S.q[id],d=QD[id],o=d.stages[q.st];if(!o)return;
   if(o.t==="collect"&&o.consume)S.inv[o.item]=Math.max(0,(S.inv[o.item]||0)-o.n);
   if(o.give)for(const k in o.give)S.inv[k]+=o.give[k];
+  if(o.take)for(const k in o.take)S.inv[k]=Math.max(0,(S.inv[k]||0)-o.take[k]);
   giveReward(o.r);q.st++;q.p=0;
   if(q.st>=d.stages.length){
     giveReward(d.r);q.n=(q.n||0)+1;q.s=d.rep?"avail":"done";if(d.rep)q.day=todayKey();S.pins=S.pins.filter(x=>x!==id);
@@ -8934,7 +8947,7 @@ function completeStage(id){
   checkInstant();
 }
 function checkInstant(){for(const id of activeIds()){const o=curObj(id);if(!o)continue;
-  if(o.t==="collect"&&(S.inv[o.item]||0)>=o.n)completeStage(id);
+  if((o.t==="collect"||o.t==="gather")&&(S.inv[o.item]||0)>=o.n)completeStage(id);
   else if(o.t==="reach"&&cur.id===o.map)completeStage(id)}}
 function refreshQuestUI(){renderQuest();if(winId==="quest")renderWin()}
 function questEvent(e){
@@ -8959,6 +8972,7 @@ function updateNav(dt){
   if(o.t==="talk"){if(!player.path.length)talkTo(town.npcs.find(x=>x.id===o.npc));return}
   if(o.t==="crystal"){if(!player.path.length)touchCrystal();return}
   if(o.t==="reach")return;
+  if(o.t==="gather"){if(!player.path.length&&!scnG){const n=scnNearest();if(n&&Math.hypot(n.x-player.x,n.y-player.y)>.9)walkTo(player,Math.floor(n.x),Math.floor(n.y))}return}
   if(!player.target||!monMatch(player.target,o)){let best=null,bd=1e9;for(const mo of cur.monsters)if(monMatch(mo,o)){const d=dist(mo,player);if(d<bd){bd=d;best=mo}}
     if(best){player.target=best;player.chaseT=0}}
 }
@@ -10037,6 +10051,54 @@ function bubble(x,y,txt){
   rr(x-w/2,y-h,w,h,8);g.fillStyle="rgba(255,255,255,.95)";g.fill();g.strokeStyle="rgba(40,30,60,.35)";g.lineWidth=1;g.stroke();
   g.beginPath();g.moveTo(x-5,y-.5);g.lineTo(x,y+6);g.lineTo(x+5,y-.5);g.fill();g.fillStyle="#231d33";lines.forEach((l,i)=>g.fillText(l,x,y-h+11.5+i*15));
 }
+/* ===== v23a Scandium crystals (main quest, Field 03): 20 glowing nodes spread over the map while the gather stage is active.
+   Walking onto one picks it up (+1 qi_scan, at most SCN_CAP carried); it vanishes and a new one grows somewhere else at random. ===== */
+const SCN_N=20,SCN_CAP=2,SCN_MAP="field3";
+let scnList=null,scnG=null;   // scnG: the crystal being gathered {n,t} (2 s bar, SCN_T)
+const SCN_T=2;
+function scnObj(){const o=S.q.main&&S.q.main.s==="active"?curObj("main"):null;return o&&o.t==="gather"?o:null}
+const scnOn=()=>cur.id===SCN_MAP&&!!scnObj();
+function scnSpot(m,avoid){const N=m.N;
+  for(let k=0;k<400;k++){const x=6+Math.floor(Math.random()*(N-12)),y=6+Math.floor(Math.random()*(N-12));
+    if(m.blk[y*N+x]||m.blk[y*N+x+1]||m.blk[(y+1)*N+x])continue;
+    if(avoid.some(n=>Math.hypot(n.x-x-.5,n.y-y-.5)<9))continue;
+    if(m.portals&&m.portals.some(p=>Math.hypot((p.x||0)-x,(p.y||0)-y)<6))continue;
+    return {x:x+.5,y:y+.5,t:0,ph:Math.random()*TAU}}
+  return null}
+function scnNodes(){const m=MAPS[SCN_MAP];if(!scnList){scnList=[];for(let i=0;i<SCN_N;i++){const n=scnSpot(m,scnList);if(n)scnList.push(n)}}return scnList}
+function scnNearest(){let b=null,bd=1e9;for(const n of scnNodes()){const d=Math.hypot(n.x-player.x,n.y-player.y);if(d<bd){bd=d;b=n}}return b}
+function scnUpdate(dt){if(!scnOn())return;const L=scnNodes();
+  for(const n of L)n.t=Math.min(1,n.t+dt*1.5);   // new crystals grow in
+  if(player.dead||warping){scnG=null;return}
+  if(scnG){const n=scnG.n;   // gathering: moving away, walking or a missing crystal cancels it
+    if(!L.includes(n)||player.path.length||!(Math.hypot(n.x-player.x,n.y-player.y)<=1.2)){scnG=null;return}
+    scnG.t+=dt;if(scnG.t<SCN_T)return;scnG=null;scnTake(n);return}
+  if(player.path.length)return;
+  for(const n of L){if(n.t<1||!(Math.hypot(n.x-player.x,n.y-player.y)<=.9))continue;
+    if((S.inv.qi_scan||0)>=SCN_CAP){if(!n.warned){n.warned=1;toast(fmt("scn_full",{n:SCN_CAP}))}continue}
+    scnG={n,t:0};faceToward(player,n.x,n.y);return}
+}
+function scnTake(n){const L=scnNodes(),i=L.indexOf(n);if(i<0)return;
+    S.inv.qi_scan=(S.inv.qi_scan||0)+1;AUD.sfx("pickup");floatText("+1 "+t("qi_scan"),"#8ff0ff");
+    fx.push({k:"pillar",x:n.x,y:n.y,t:0,d:1,c:"#8ff0ff"});
+    const nn=scnSpot(MAPS[SCN_MAP],L.filter(x=>x!==n).concat([player]));L.splice(i,1);if(nn)L.push(nn);
+    renderHotbar();refreshQuestUI();if(winId==="inv")renderWin();save();checkInstant()}
+function scnBar(x,y){const p=Math.min(1,scnG.t/SCN_T),w=48;
+  rr(x-w/2-1,y-4,w+2,8,4);g.fillStyle="rgba(10,10,24,.8)";g.fill();
+  rr(x-w/2,y-3,w*p,6,3);g.fillStyle="#8ff0ff";g.fill();
+  nameTag(x,y-11,t("scn_gathering"),"#ffffff",10)}
+function drawScn(o){const n=o.n,gr=n.t,b=Math.sin(T*2.2+n.ph)*2.5,x=o.sx,y=o.sy;
+  g.save();g.globalCompositeOperation="lighter";
+  const h=g.createRadialGradient(x,y-14,0,x,y-14,34);h.addColorStop(0,`rgba(120,240,255,${.45*gr})`);h.addColorStop(1,"rgba(120,240,255,0)");g.fillStyle=h;g.fillRect(x-34,y-48,68,68);g.restore();
+  ell(x,y,11*gr,4.5*gr,"rgba(0,20,40,.35)");
+  {const pr=(T*.7+n.ph)%1;g.strokeStyle=`rgba(255,230,140,${(1-pr)*.8*gr})`;g.lineWidth=1.6;g.beginPath();g.ellipse(x,y,(8+pr*16)*gr,(3.5+pr*7)*gr,0,0,TAU);g.stroke()}   // gold pulse ring: a quest pickup, not scenery
+  const sh=(dx,hh,w,lean)=>{const tx=x+dx+lean,ty=y-hh*gr+b;
+    fillPoly([[x+dx-w,y-2],[tx,ty],[x+dx+w,y-2],[x+dx,y+2]],"#5fd8f0","rgba(230,255,255,.9)",1);
+    fillPoly([[x+dx,y+2],[tx,ty],[x+dx+w,y-2]],"rgba(20,90,140,.55)",null,0);
+    fillPoly([[x+dx-w*.4,y-4],[tx-1,ty+4],[x+dx-w*.05,y-6]],"rgba(255,255,255,.75)",null,0)};
+  sh(-8,19,4.5,-3);sh(8,23,5,3);sh(0,36,7,0);
+  if(gr>=1){const s=(T*.8+n.ph)%1;g.fillStyle=`rgba(220,255,255,${1-s})`;g.fillRect(x-1+Math.sin(n.ph*3)*8,y-20-s*26,2,2)}
+}
 function questMark(x,y){const b=Math.sin(T*4)*3;g.save();g.translate(x,y+b);ell(0,0,8,8,"#f6c94a");g.strokeStyle="#7a5208";g.lineWidth=1.4;g.stroke();g.font=`700 12px ${FONT}`;g.textAlign="center";g.textBaseline="middle";g.fillStyle="#4a2e00";g.fillText("!",0,.5);g.restore()}
 
 /* ================= status: buff icons + 2-line readout ================= */
@@ -10135,6 +10197,7 @@ function render(){
   for(const o of cur.statics)if(o.sx>vx0-200-(o.cull||0)*.4&&o.sx<vx1+200+(o.cull||0)*.4&&o.sy>vy0-40-(o.cull?120:0)&&o.sy<vy1+(o.cull||260))list.push(o);
   for(const c of chars()){const [sx,sy]=P(c.x,c.y);if(sx>vx0-40&&sx<vx1+40&&sy>vy0-20&&sy<vy1+90)list.push({kind:"char",c,k:c.x+c.y,sx,sy})}
   for(const mo of cur.monsters){if(mo.dead)continue;const [sx,sy]=P(mo.x,mo.y);if(sx>vx0-120&&sx<vx1+120&&sy>vy0-20&&sy<vy1+240)list.push({kind:"mon",c:mo,k:mo.x+mo.y,sx,sy})}
+  if(scnOn())for(const n of scnNodes()){const [sx,sy]=P(n.x,n.y);if(sx>vx0-40&&sx<vx1+40&&sy>vy0-20&&sy<vy1+90)list.push({kind:"scn",n,k:n.x+n.y,sx,sy})}
   list.sort((a,b)=>a.k-b.k);
   for(const o of list){
     switch(o.kind){
@@ -10142,6 +10205,7 @@ function render(){
       case "barrel":drawBarrel(o);break;case "crate":drawCrate(o);break;case "stall":drawStall(o);break;
       case "shroom":drawShroom(o);break;case "crys":drawCrys(o);break;case "rock":drawRock(o);break;case "portal":drawPortal(o);break;case "stele":drawStele(o);break;case "pillar":drawPillar(o);break;case "brazier":drawBrazier(o);break;case "warnsign":drawWarnSign(o);break;case "vein":drawVein(o);break;case "bgate":drawBGate(o);break;
       case "mon":drawMon(o.c,o.sx,o.sy);break;
+      case "scn":drawScn(o);break;
       case "char":{const c=o.c;let sx=o.sx,sy=o.sy;
         if(c.me&&c.lunge>0&&c.target){const [tx,ty]=P(c.target.x,c.target.y),l=Math.sin((1-c.lunge/.2)*Math.PI)*7,d=Math.hypot(tx-sx,ty-sy)||1;sx+=(tx-sx)/d*l;sy+=(ty-sy)/d*l}
         if(c.me&&c.dead&&!heroDeath()){g.save();g.globalAlpha=.65;g.translate(sx,sy-4);g.rotate(-1.35*c.dir);drawChibi(c,0,0);g.restore()}else drawChibi(c,sx,sy);break}
@@ -10160,7 +10224,7 @@ function render(){
       const ew=g.measureText(lbl).width;ell(o.sx-ew/2-7,ly,3.4,3.4,ELC[REOC.MONC[mo.type].elem]||"#ccc");g.strokeStyle="rgba(10,12,26,.85)";g.lineWidth=1;g.stroke()}
     else if(o.kind==="char"){const c=o.c;
       if(c.npc){npcPlate(o.sx,o.sy-100,t(c.nameK),t("npcr_"+c.id),"#ffd76a");if(talkNpc.has(c.id)||(c.id==="helper"&&S.arch==="beginner"&&S.jlv>=10&&hasBasic("arch")&&!S.q.arch))questMark(o.sx,o.sy-132)}
-      else if(c.me){nameTag(o.sx,o.sy+14,c.name,"#ffffff",11.5);if(BF.logging>0&&!c.dead)logOrbit(o.sx,o.sy);if(BF.accel>0&&!c.dead)accelAura(o.sx,o.sy);if(BF.star>0&&!c.dead)starAura(o.sx,o.sy);if(c.status&&c.sit&&!c.dead)statusPlate(o.sx,o.sy-74,c.status);if(player.casting&&!c.dead){if(player.casting.id==="fire_bolt")fireRune(o.sx,o.sy);if(player.casting.id==="timber")timberCharge(o.sx,o.sy);if(player.casting.id==="logging")logCharge(o.sx,o.sy);castBar(o.sx,o.sy-(S.idle?96:82))}
+      else if(c.me){nameTag(o.sx,o.sy+14,c.name,"#ffffff",11.5);if(BF.logging>0&&!c.dead)logOrbit(o.sx,o.sy);if(BF.accel>0&&!c.dead)accelAura(o.sx,o.sy);if(BF.star>0&&!c.dead)starAura(o.sx,o.sy);if(c.status&&c.sit&&!c.dead)statusPlate(o.sx,o.sy-74,c.status);if(player.casting&&!c.dead){if(player.casting.id==="fire_bolt")fireRune(o.sx,o.sy);if(player.casting.id==="timber")timberCharge(o.sx,o.sy);if(player.casting.id==="logging")logCharge(o.sx,o.sy);castBar(o.sx,o.sy-(S.idle?96:82))}if(scnG&&!c.dead)scnBar(o.sx,o.sy-82);
         if(S.idle&&!c.dead){g.font=`600 9px ${FONT}`;rr(o.sx-17,o.sy-78,34,14,7);g.fillStyle="rgba(63,198,168,.92)";g.fill();g.fillStyle="#04261d";g.textAlign="center";g.textBaseline="middle";g.fillText(t("auto"),o.sx,o.sy-70.5)}}
       else nameTag(o.sx,o.sy+14,c.name,inMyParty(c.name)?"#8ec0ff":"#bfe3ff");   // party members get the party colour
       if(c.bubble)bubble(o.sx,o.sy-(c.me&&S.idle?84:c.me&&c.status&&c.sit?104:68),typeof c.bubble.txt==="string"?c.bubble.txt:PT(c.bubble.txt));
@@ -10364,7 +10428,7 @@ function update(dt){
   for(const s of SLOTS)if(s.left>0)s.left=Math.max(0,s.left-dt);
   if(!player.dead){const d=pd(),rg=player.sit?SIT_REGEN:1;S.sp=Math.min(spMax(),S.sp+dt*rg*Math.max(d.spRegen,1.5+S.lv*.2));if(BF.regen>0)S.hp=Math.min(hpMax(),S.hp+hpMax()*.015*dt);if(player.combatT>4)S.hp=Math.min(hpMax(),S.hp+rg*(d.hpRegen+hpMax()*(cur===town?.08:.015))*dt)}
   updateStill(dt);
-  updateIdle(dt);updateNav(dt);
+  updateIdle(dt);updateNav(dt);scnUpdate(dt);
   for(const f of fx)f.t+=dt;fx=fx.filter(f=>f.t<f.d);
   ambT-=dt;if(ambT<=0){ambT=7+Math.random()*8;const m=AMB[(Math.random()*AMB.length)|0],w=town.wanderers[(Math.random()*town.wanderers.length)|0];
     if(cur===town)w.bubble={txt:{en:m.en,th:m.th},t:4.5};pushChat({ch:m.ch,name:w.name,en:m.en,th:m.th})}
@@ -10417,7 +10481,7 @@ $("#cin").addEventListener("keydown",e=>{e.stopPropagation();if(e.key==="Enter")
 const MENU=[["char","user"],["status","bars"],["inv","bag"],["skill","star"],["quest","scroll"],["social","users"],["shop","store"],["set","gear"]];
 function renderMenu(){$("#menu").innerHTML=MENU.map(([k,ic])=>`<button class="mb" data-w="${k}" title="${t("m_"+k)}">${svg(ic)}<span>${t("m_"+k)}</span></button>`).join("")}
 $("#menu").addEventListener("click",e=>{const b=e.target.closest(".mb");if(!b)return;const k=b.dataset.w;if(winId===k)closeWin();else openWin(k)});
-const ITEMC={red:"#e8475f",blue:"#3d7fe0",wing:"#e8f2ff",apple:"#e63b3b",mat_gel:"#b98cff",mat_shell:"#5fd8e8",mat_lens:"#ff8a3a",mat_ore:"#d8d2ff",mat_gel2:"#6cc8ff",mat_amber:"#ffb84a",mat_frost:"#bff0ff",mat_core:"#ffd76a",mat_gel3:"#9fe0ff",mat_rime:"#c8dcf0",mat_mag:"#9aa8ff",mat_gheart:"#bff4ff",mat_fault:"#c9b08a",mat_seismic:"#e8a85a",mat_tide:"#6ab8f0",mat_glyph:"#9fe8ff",mat_strata:"#a89478",mat_press:"#7fb8ff",mat_cinder:"#d8683a",mat_embercore:"#ff8a2a",mat_magma:"#c8401a",mat_lavaglass:"#ffb040",mat_relic:"#8a7060",mat_infernoshard:"#ff5a1a"};
+const ITEMC={qi_scan:"#8ff0ff",red:"#e8475f",blue:"#3d7fe0",wing:"#e8f2ff",apple:"#e63b3b",mat_gel:"#b98cff",mat_shell:"#5fd8e8",mat_lens:"#ff8a3a",mat_ore:"#d8d2ff",mat_gel2:"#6cc8ff",mat_amber:"#ffb84a",mat_frost:"#bff0ff",mat_core:"#ffd76a",mat_gel3:"#9fe0ff",mat_rime:"#c8dcf0",mat_mag:"#9aa8ff",mat_gheart:"#bff4ff",mat_fault:"#c9b08a",mat_seismic:"#e8a85a",mat_tide:"#6ab8f0",mat_glyph:"#9fe8ff",mat_strata:"#a89478",mat_press:"#7fb8ff",mat_cinder:"#d8683a",mat_embercore:"#ff8a2a",mat_magma:"#c8401a",mat_lavaglass:"#ffb040",mat_relic:"#8a7060",mat_infernoshard:"#ff5a1a"};
 const SHOP=[["red",50],["blue",120],["wing",60],["apple",15]];
 let resetArm=false,pickArm=null,accArm=false;
 /* ---- mock equipment: display only, it does not change stats yet ---- */
@@ -11512,7 +11576,7 @@ window.addEventListener("error",e=>showErr(e.error||e.message));
 function monPortrait(k,W,H,sc,o){const c=document.createElement("canvas");c.width=W;c.height=H;const A=c.getContext("2d"),g0=g;
   const fake=Object.assign({type:k,phase:1.3,dir:-1,moving:false,aggro:false,tele:null,rage:false,elite:false},o||{});
   g=A;A.translate(W/2,H-14);A.scale(sc,sc);try{MDRAW[MON[k].sprite](fake,MPAL[k])}finally{g=g0}return c.toDataURL("image/png")}
-window.__reo={get fx(){return fx},PXH,drawAvatar,damagePlayer,liveMon,monPortrait,openCreator,closeCreator,basicLv,basicRaise,hasBasic,stoMove,stoSlots,sitDown,createParty,helperTalk,narvisTalk,skAvail,skRaise,skLvOf,lvFor,slotLv,buildSlots,skFix,volleys,balls,GATE,gateCheck,MON,MSK,castMonSkill,updateMon,gainItem,AUD,npcBlocked,staticBox,netExpand,applyUiMode,acceptQuest,closeWin,t,tpCost,doTeleport,announce,sortInventory,invMax,stopIdle,mapDist,gFull,GBASE,itemArt,GEAR_TINT,RARN,ITEMDB,equipSlotOf,equipUid,gainBase,rollDropGear,gParse,gearMods,pd,setName,rollDrops,gReqs,setArch,cpV,inv:()=>S.inv,QD,getStill:()=>stillT,setStill:v=>{stillT=v},stopIdleManual:()=>{autoIdleBlock=true;setIdle(false)},talkTo,chooseArchetype,openWin,REOC,setLang,WIN,setArch,BF,CD,pd,useSkill,get SLOTS(){return SLOTS},LITE,S,player,goMap,MAPS,town,setIdle,get cur(){return cur},save,hitMon,useSlot,startNav,acceptQuest,offlineCalc,processAway,settleIdle,simClose,onLeave,whenReady};
+window.__reo={get fx(){return fx},get scn(){return scnList},get me(){return player},PXH,drawAvatar,damagePlayer,liveMon,monPortrait,openCreator,closeCreator,basicLv,basicRaise,hasBasic,stoMove,stoSlots,sitDown,createParty,helperTalk,narvisTalk,skAvail,skRaise,skLvOf,lvFor,slotLv,buildSlots,skFix,volleys,balls,GATE,gateCheck,MON,MSK,castMonSkill,updateMon,gainItem,AUD,npcBlocked,staticBox,netExpand,applyUiMode,acceptQuest,closeWin,t,tpCost,doTeleport,announce,sortInventory,invMax,stopIdle,mapDist,gFull,GBASE,itemArt,GEAR_TINT,RARN,ITEMDB,equipSlotOf,equipUid,gainBase,rollDropGear,gParse,gearMods,pd,setName,rollDrops,gReqs,setArch,cpV,inv:()=>S.inv,QD,getStill:()=>stillT,setStill:v=>{stillT=v},stopIdleManual:()=>{autoIdleBlock=true;setIdle(false)},talkTo,chooseArchetype,openWin,REOC,setLang,WIN,setArch,BF,CD,pd,useSkill,get SLOTS(){return SLOTS},LITE,S,player,goMap,MAPS,town,setIdle,get cur(){return cur},save,hitMon,useSlot,startNav,acceptQuest,offlineCalc,processAway,settleIdle,simClose,onLeave,whenReady};
 requestAnimationFrame(frame);
 };
 
