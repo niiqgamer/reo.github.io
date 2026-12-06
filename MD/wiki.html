@@ -410,7 +410,7 @@ const monById=id=>MONS.find(m=>m.id===id);
 const monImg=id=>IMG["mon_"+id];
 
 /* item sources */
-const EXTRA_SRC={red:["ตอนเริ่มเกม","ร้านค้า"],blue:["ตอนเริ่มเกม","ร้านค้า"],apple:["ตอนเริ่มเกม"],wing:["ตอนเริ่มเกม","ร้านค้า"],red_s:["ร้านค้า"],blue_l:["ร้านค้า"],
+const EXTRA_SRC={red:["ตอนเริ่มเกม (50)","ร้านค้า"],blue:["ตอนเริ่มเกม (50)","ร้านค้า"],apple:["ตอนเริ่มเกม"],wing:["ตอนเริ่มเกม","ร้านค้า"],red_s:["ร้านค้า"],blue_l:["ร้านค้า"],
   herb_dew:["ร้านค้า (เร็ว ๆ นี้)"],refine_ore:["มอนสเตอร์ทุกตัว (2–6%, Elite ×3)"],mat_core:["Elite 35%","Gadolith ×3","Magma Gatekeeper ×3"],mat_ore:["มอนสเตอร์ใน Field 01 (8%)","Gadolith ×5"],mat_gheart:["Gadolith ×1–2"],mat_calheart:["Magma Gatekeeper ×1"]};
 const itemKind=id=>ITEMS[id].q?"quest":ITEMS[id].t==="use"?"consumable":"material";
 const KIND_TH={consumable:"Consumable",material:"Material",quest:"Quest item"};

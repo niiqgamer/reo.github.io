@@ -52,6 +52,7 @@
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
 
 ## Changes in v23a
+- **Starting potions: 50 / 50.** A new character starts with 50 Red Potions and 50 Blue Potions (was 3 / 2). Old saves are not topped up. Docs: `ITEMS.md` §2, wiki.
 - **Login screen: galaxy background.** The floating crystal shards are replaced by an animated galaxy canvas (`GX`, `.au-gx`): nebulae, a turning spiral galaxy, twinkling and shooting stars, and the ringed planet Rare Earth drifting across the screen every 70 s on a loop. Still frame under reduced motion; stops once the game starts. Docs: `UI-UX.md` §8.
 - **Character creator: galaxy background + pixel hero.** Same galaxy canvas as the login screen (`AUTH.galaxy`). The preview is now the pixel hero of the current job (`ccPx`); the steps are Gender → Hair colour → Eye colour → Name (hairstyle and outfit follow the job). Confirming turns the Pixel hero on, and `S.pxHero` now defaults to on. Docs: `UI-UX.md` §28 / §28b, `PIXEL-HEROES.md`, wiki.
 

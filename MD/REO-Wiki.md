@@ -412,9 +412,9 @@ Lv 20 · Earth · HP 8,000 · ATK 58 · Hard DEF 25% · MDEF 20% · โจมต
 | | ไอเท็ม | ผล / รายละเอียด | ราคาขาย | แหล่งที่มา |
 |---|---|---|---|---|
 | ![red_s](images/items/red_s.svg) | **Lesser Red Potion** ยาแดงระดับต้น | ฟื้นฟู HP 80 | 15 Sc | Lumite, ร้านค้า |
-| ![red](images/items/red.svg) | **Red Potion** ยาแดง | ฟื้นฟู HP 120 (+2% ต่อ VIT) | 30 Sc | ตอนเริ่มเกม, ร้านค้า |
+| ![red](images/items/red.svg) | **Red Potion** ยาแดง | ฟื้นฟู HP 120 (+2% ต่อ VIT) | 30 Sc | ตอนเริ่มเกม (50), ร้านค้า |
 | ![red_l](images/items/red_l.svg) | **Greater Red Potion** ยาแดงชั้นสูง | ฟื้นฟู HP 400 | 120 Sc | Oculoth, Magnoculus |
-| ![blue](images/items/blue.svg) | **Blue Potion** ยาฟ้า | ฟื้นฟู SP 60 (+1% ต่อ INT) | 40 Sc | ตอนเริ่มเกม, ร้านค้า |
+| ![blue](images/items/blue.svg) | **Blue Potion** ยาฟ้า | ฟื้นฟู SP 60 (+1% ต่อ INT) | 40 Sc | ตอนเริ่มเกม (50), ร้านค้า |
 | ![blue_l](images/items/blue_l.svg) | **Greater Blue Potion** ยาฟ้าชั้นสูง | ฟื้นฟู SP 200 | 110 Sc | Cryoculus, ร้านค้า |
 | ![apple](images/items/apple.svg) | **Apple** แอปเปิล | ฟื้นฟู HP 30 | 8 Sc | ตอนเริ่มเกม |
 | ![wing](images/items/wing.svg) | **Fly Wing** ปีกบิน | วาปไปจุดสุ่มในแมพนี้ | 60 Sc | ตอนเริ่มเกม, ร้านค้า |
