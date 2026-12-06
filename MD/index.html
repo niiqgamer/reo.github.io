@@ -6419,7 +6419,7 @@ function heroLoad(H){if(H.ld)return;H.ld=1;for(const a of HERO_ANIMS){const o=H[
 const DIR8=[2,1,0,7,6,5,4,3];   // screen octant (0=E, clockwise) -> sheet row
 function face8(c,dx,dy){const sx=(dx-dy)*HW,sy=(dx+dy)*HH;if(sx*sx+sy*sy<1e-6)return;c.f8=DIR8[((Math.round(Math.atan2(sy,sx)/(Math.PI/4))%8)+8)%8]}
 const heroOn=()=>!!S.pxHero||S.look!=="classic";
-const heroDeath=()=>{if(S.pxHero)return false;if(heroCustom())return true;const d=heroOn()&&HERO[heroSet()].death;return !!(d&&d.ok)};   // the death sheet replaces the tipped-over rotation
+const heroDeath=()=>{if(S.pxHero)return true;if(heroCustom())return true;const d=heroOn()&&HERO[heroSet()].death;return !!(d&&d.ok)};   // the death sheet replaces the tipped-over rotation
 const heroSet=()=>S.look==="female"?"female":"male";   // old saves may hold "new" = male
 /* v20.18 casting circles for the sprite heroes (the sheet's own small hand ring stays under them), in screen px at sc = 1 */
 function castFeetFx(T,r){g.save();g.scale(1,.32);
@@ -6945,7 +6945,8 @@ function sphere(cx,cy,rx,ry,r,o={}){const m=o.mask||mEll(cx,cy,rx,ry),lx=o.lx??-
     out.push([x,y,c])}
   for(const [x,y,c] of out){S.c[I(x,y)]=c;S.ol[I(x,y)]=r.ol}}
 /* outer outline: each empty pixel next to the sprite takes its neighbour's outline colour */
-function outline(){const add=[];for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(S.c[I(x,y)])continue;
+let XF=null;   // v22l: a pixel remap (sit / hit lean) run on the finished body just before the outer outline
+function outline(){if(XF){const f=XF;XF=null;f()}const add=[];for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(S.c[I(x,y)])continue;
   for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy;if(inb(nx,ny)&&S.c[I(nx,ny)]){add.push([x,y,S.ol[I(nx,ny)]]);break}}}
   for(const [x,y,c] of add)S.c[I(x,y)]=c}
 const line=(pts,c)=>{for(let i=1;i<pts.length;i++){let [x0,y0]=pts[i-1],[x1,y1]=pts[i];const n=Math.max(Math.abs(x1-x0),Math.abs(y1-y0));for(let k=0;k<=n;k++)px(Math.round(x0+(x1-x0)*k/n),Math.round(y0+(y1-y0)*k/n),c)}};
@@ -7665,25 +7666,55 @@ const FRONT={beginner,fighter,ranger:ranger2,caster,support};
 const VIEWS=[["S",(j,s,f)=>FRONT[j](s,f),0],["SE",seR,0],["E",sideR,0],["NE",(j,s,f)=>backR(j,s,f,1),0],
   ["N",(j,s,f)=>backR(j,s,f),0],["NE",(j,s,f)=>backR(j,s,f,1),1],["E",sideR,1],["SE",seR,1]];
 const SW=120,SH=112,OX=36,OY=26;   // stage: the 48x64 sprite sits at (OX,OY) so effects fit in every direction; feet at sprite row 60
-function stageC(spr,fx,flip){const c=document.createElement("canvas");c.width=SW;c.height=SH;const g=c.getContext("2d"),X=x=>flip?SW-1-(x+OX):x+OX;
-  const dot=(x,y,col)=>{g.fillStyle=col;g.fillRect(X(x),y+OY,1,1)};
+/* o.pix: a pixel list in sprite coordinates drawn instead of spr (rotated death frames); o.tint: [colour, amount] flash over the body */
+function stageC(spr,fx,flip,o={}){const c=document.createElement("canvas");c.width=SW;c.height=SH;const g=c.getContext("2d"),X=x=>flip?SW-1-(x+OX):x+OX;
+  const dot=(x,y,col)=>{g.fillStyle=col;g.fillRect(X(x),y+OY,1,1)},lum=v=>{const [r,gg,b]=hex(v);return (r*.3+gg*.59+b*.11)/255},tn=o.tint?v=>mix(v,o.tint[0],o.tint[1]*Math.min(1,lum(v)*1.6)):v=>v;   // dark outline pixels keep their colour
   for(const [x,y,col] of fx)if(y>=57)dot(x,y,col);
-  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const v=spr.c[I(x,y)];if(v)dot(x,y,v)}
+  if(o.pix)for(const [x,y,v] of o.pix)dot(x,y,tn(v));
+  else for(let y=0;y<H;y++)for(let x=0;x<W;x++){const v=spr.c[I(x,y)];if(v)dot(x,y,tn(v))}
   for(const [x,y,col] of fx)if(y<57)dot(x,y,col);return c}
+/* ---- v22l: sit, hit and death are remaps of the standing body ---- */
+const HIP=40;
+function remap(fn){const c=new Array(W*H).fill(null),o=new Array(W*H).fill(null);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const q=fn(x,y);if(!q)continue;const sx=Math.round(q[0]),sy=Math.round(q[1]);if(!inb(sx,sy))continue;c[I(x,y)]=S.c[I(sx,sy)];o[I(x,y)]=S.ol[I(sx,sy)]}
+  S.c=c;S.ol=o}
+/* sitting: the body drops; front views fold the legs into a wide lap, the side view pushes the knees forward. slump bows the head (dying) */
+const sitXF=(side,slump=0)=>()=>remap((x,y)=>{
+  if(side){const D=11;if(y<HIP+D){const t=Math.max(0,(HIP+D-y)/(HIP+D));return [x-Math.round(slump*t*4),y-D]}
+    const t=(y-HIP-D)/(60-HIP-D);if(t<.45)return [x-Math.round(t/.45*8),HIP+t/.45*6];return [x-8+Math.round((t-.45)/.55*3),HIP+6+(t-.45)/.55*14]}
+  const D=9;if(y<HIP+D)return [x,y-D-(y<HIP+D-14?slump:0)];
+  const t=(y-HIP-D)/(60-HIP-D),k=1+.55*Math.sin(t*Math.PI*.8);return [23.5+(x-23.5)/k,HIP+t*20]});
+/* flinch: side views lean the upper body back, front views hunch down a pixel and sway */
+const hitXF=(side,L)=>()=>remap((x,y)=>{if(y>=HIP)return [x,y];const t=(HIP-y)/HIP;return side?[x+L*t,y]:[x-Math.round(L*.5*t),y-(y<HIP-6?1:0)]});
+/* rotate a finished sprite about the feet (24,60): a = -PI/2 lays it on its back, head toward the back; lifted so it rests on row 60 */
+function rotPix(spr,a,dx){const ca=Math.cos(a),sa=Math.sin(a),out=[];
+  for(let ty=-26;ty<86;ty++)for(let tx=-36;tx<84;tx++){const u=(tx-24)*ca+(ty-60)*sa,v=-(tx-24)*sa+(ty-60)*ca,sx=Math.round(24+u),sy=Math.round(60+v);
+    if(inb(sx,sy)&&spr.c[I(sx,sy)])out.push([tx,ty,spr.c[I(sx,sy)]])}
+  const bot=Math.max(...out.map(p=>p[1]));return out.map(([x,y,c])=>[x+dx,y+60-bot,c])}
+const HITFX=()=>spark(27,30,"#ff8a8a",2).concat([[21,27,"#ffffff"],[32,34,"#ff6a6a"],[19,35,"#ffb0b0"],[34,25,"#ffb0b0"]]);
+const DUST=["#e8dcc8","#c8b8a0","#a89880"];
+const dustFx=k=>{const o=[];for(let i=0;i<14;i++){const x=-20+i*3.6+Math.sin(i*2.3)*2,y=59-Math.abs(Math.sin(i*1.7))*3*k-k;o.push([Math.round(x),Math.round(y),DUST[i%3]],[Math.round(x)+1,Math.round(y),DUST[(i+1)%3]])}return o};
 const hex=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),mix=(a,b,k)=>"#"+hex(a).map((v,i)=>Math.round(v+(hex(b)[i]-v)*k).toString(16).padStart(2,"0")).join("");
 let HOV=null,EOV=null;
 function HR(r){return HOV||r}
 function EY(j){return EOV||EYEC[j]}
 const cache=new Map();
-/* one cached frame. kind: idle | blink | walk (i 0..3) | atk (i = attack key). hair / eye: [light, mid, dark] or null for the job's own colours */
+/* one cached frame. kind: idle | blink | walk (i 0..3) | atk (i = attack key) | sit (i 1 = blink) | hit (i 0 flash, 1 recoil) | die (0 hit, 1 knees, 2 falling, 3 lying, 4-5 lying + dust). hair / eye: [light, mid, dark] or null for the job's own colours */
 function frame(job,sex,hair,eye,dir,kind,i){const key=[job,sex,hair,eye,dir,kind,i].join("|");let c=cache.get(key);if(c)return c;
   const [vk,render,flip]=VIEWS[dir];
   HOV=hair?rp(hair[0],hair[1],mix(hair[1],hair[2],.5),hair[2],mix(hair[2],"#000000",.55)):null;
   EOV=eye?{k:mix(eye[2],"#000000",.6),d:eye[2],m:eye[1],l:eye[0]}:null;
-  let f={},fx=[];
+  let f={},fx=[],so={},rend=render,side=vk==="E";
   if(kind==="walk")f={...(vk==="E"?WE:WS)[i]};else if(kind==="blink")f={blink:true};
   else if(kind==="atk"){const A=ATK(job,sex)[i];f={...A.f};fx=A.fx(VW[vk])}
-  try{c=stageC(render(job,sex,f),fx,flip)}finally{HOV=EOV=null}
+  else if(kind==="sit"){f={blink:!!i};XF=sitXF(side)}
+  else if(kind==="hit"){f={blink:true};XF=hitXF(side,i?2:3);if(!i){so.tint=["#ffffff",.55];fx=HITFX()}}
+  else if(kind==="die"){f={blink:true};
+    if(i===0){XF=hitXF(side,2);so.tint=["#ff6a6a",.35];fx=HITFX()}
+    else if(i===1)XF=sitXF(side,1);
+    else rend=sideR}
+  try{const spr=rend(job,sex,f);if(kind==="die"&&i>=2){so.pix=rotPix(spr,i===2?-Math.PI/4:-Math.PI/2,i===2?6:14);if(i===4)fx=dustFx(1);if(i===5)fx=dustFx(2)}
+    c=stageC(spr,fx,flip,so)}finally{HOV=EOV=null;XF=null}
   if(cache.size>600)cache.clear();cache.set(key,c);return c}
 const atkMs=(job,sex)=>ATK(job,sex).map(o=>o.ms);
 return {frame,atkMs,SW,SH,OX,OY,FEET:60.5};
@@ -7695,23 +7726,26 @@ let pxWarm=null;   // frames still to pre-render for the current look: one is bu
 /* hair style follows the job; with the "custom" look the creator's hair and eye colours recolour it, otherwise the job's own colours */
 function pxLook(){const job=PXJ[S.arch]||"beginner",cust=heroCustom(),sex=cust?S.app.sex:S.look==="female"?"f":S.look==="male"?"m":(S.app?S.app.sex:"m");
   return {job,sex,hair:cust?APP_HAIR[S.app.hc]:null,eye:cust?APP_EYE[S.app.ec]:null}}
-/* game state -> pixel frame: casting > walking > attack/cast flash > idle (blinks now and then). Death uses the tipped-over idle frame. */
+/* game state -> pixel frame: dead > casting > walking > attack/cast flash > hurt > sitting > idle (blinks now and then) */
 function drawHeroPx(c,X,Y,sc,o){
   const L=pxLook(),dir=c.f8!=null?c.f8:(c.back?(c.dir>0?3:5):(c.dir>0?1:7)),ms=PXH.atkMs(L.job,L.sex);
   let kind="idle",i=0;
-  if(c.dead){}
+  if(c.dead){const dt=Math.max(0,T-(c.dieAt||0));kind="die";i=dt<.15?0:dt<.4?1:dt<.55?2:dt<.7?5:dt<.85?4:3}
   else if(physCast(c))kind="atk";
   else if(c.casting){kind="atk";i=L.job==="caster"||L.job==="support"?1:0}
   else if(c.moving&&!c.sit){kind="walk";i=Math.floor((c.phase||0)/TAU*4)%4}
   else if(c.poseT>0){const u=Math.max(0,Math.min(.999,1-c.poseT/.36)),tot=ms.reduce((a,b)=>a+b,0);let acc=0;kind="atk";
     for(i=0;i<ms.length-1;i++){acc+=ms[i];if(u*tot<acc)break}}
+  else if(c.hurtT>0){kind="hit";i=c.hurtT>.28?0:1}
+  else if(c.sit){kind="sit";i=!o.still&&(T+(c.seed||0))%4<.14?1:0}
   else if(!o.still&&(T+(c.seed||0))%4<.14)kind="blink";
   const key=[L.job,L.sex,L.hair,L.eye].join("|");
-  if(!pxWarm||pxWarm.key!==key){pxWarm={key,q:[]};for(let d=0;d<8;d++){pxWarm.q.push([d,"idle",0],[d,"blink",0]);for(let w=0;w<4;w++)pxWarm.q.push([d,"walk",w]);ms.forEach((_,a)=>pxWarm.q.push([d,"atk",a]))}}
+  if(!pxWarm||pxWarm.key!==key){pxWarm={key,q:[]};for(let d=0;d<8;d++){pxWarm.q.push([d,"idle",0],[d,"blink",0],[d,"sit",0],[d,"sit",1],[d,"hit",0],[d,"hit",1]);for(let w=0;w<4;w++)pxWarm.q.push([d,"walk",w]);ms.forEach((_,a)=>pxWarm.q.push([d,"atk",a]))}}
   const cv=PXH.frame(L.job,L.sex,L.hair,L.eye,dir,kind,i);
   if(pxWarm.q.length){const [d,k,n]=pxWarm.q.shift();PXH.frame(L.job,L.sex,L.hair,L.eye,d,k,n)}
   const p=sc*HERO_K*PX_K;
-  if(!o.noShadow){g.beginPath();g.ellipse(X,Y-.5*p,13*p,2.6*p,0,0,TAU);g.fillStyle="rgba(0,0,0,.28)";g.fill()}
+  const lie=kind==="die"&&i>=2,fl=dir>=5?-1:1;   // a body on the ground gets a long shadow under it
+  if(!o.noShadow){g.beginPath();g.ellipse(lie?X-fl*(i===2?6:12)*p:X,Y-.5*p,(lie&&i!==2?28:13)*p,2.6*p,0,0,TAU);g.fillStyle="rgba(0,0,0,.28)";g.fill()}
   const sm=g.imageSmoothingEnabled;g.imageSmoothingEnabled=false;
   g.drawImage(cv,Math.round(X-(PXH.OX+24)*p),Math.round(Y-(PXH.OY+PXH.FEET)*p),Math.round(PXH.SW*p),Math.round(PXH.SH*p));
   g.imageSmoothingEnabled=sm;return true;
@@ -11470,7 +11504,7 @@ window.addEventListener("error",e=>showErr(e.error||e.message));
 function monPortrait(k,W,H,sc,o){const c=document.createElement("canvas");c.width=W;c.height=H;const A=c.getContext("2d"),g0=g;
   const fake=Object.assign({type:k,phase:1.3,dir:-1,moving:false,aggro:false,tele:null,rage:false,elite:false},o||{});
   g=A;A.translate(W/2,H-14);A.scale(sc,sc);try{MDRAW[MON[k].sprite](fake,MPAL[k])}finally{g=g0}return c.toDataURL("image/png")}
-window.__reo={get fx(){return fx},PXH,drawAvatar,liveMon,monPortrait,openCreator,closeCreator,basicLv,basicRaise,hasBasic,stoMove,stoSlots,sitDown,createParty,helperTalk,narvisTalk,skAvail,skRaise,skLvOf,lvFor,slotLv,buildSlots,skFix,volleys,balls,GATE,gateCheck,MON,MSK,castMonSkill,updateMon,gainItem,AUD,npcBlocked,staticBox,netExpand,applyUiMode,acceptQuest,closeWin,t,tpCost,doTeleport,announce,sortInventory,invMax,stopIdle,mapDist,gFull,GBASE,itemArt,GEAR_TINT,RARN,ITEMDB,equipSlotOf,equipUid,gainBase,rollDropGear,gParse,gearMods,pd,setName,rollDrops,gReqs,setArch,cpV,inv:()=>S.inv,QD,getStill:()=>stillT,setStill:v=>{stillT=v},stopIdleManual:()=>{autoIdleBlock=true;setIdle(false)},talkTo,chooseArchetype,openWin,REOC,setLang,WIN,setArch,BF,CD,pd,useSkill,get SLOTS(){return SLOTS},LITE,S,player,goMap,MAPS,town,setIdle,get cur(){return cur},save,hitMon,useSlot,startNav,acceptQuest,offlineCalc,processAway,settleIdle,simClose,onLeave,whenReady};
+window.__reo={get fx(){return fx},PXH,drawAvatar,damagePlayer,liveMon,monPortrait,openCreator,closeCreator,basicLv,basicRaise,hasBasic,stoMove,stoSlots,sitDown,createParty,helperTalk,narvisTalk,skAvail,skRaise,skLvOf,lvFor,slotLv,buildSlots,skFix,volleys,balls,GATE,gateCheck,MON,MSK,castMonSkill,updateMon,gainItem,AUD,npcBlocked,staticBox,netExpand,applyUiMode,acceptQuest,closeWin,t,tpCost,doTeleport,announce,sortInventory,invMax,stopIdle,mapDist,gFull,GBASE,itemArt,GEAR_TINT,RARN,ITEMDB,equipSlotOf,equipUid,gainBase,rollDropGear,gParse,gearMods,pd,setName,rollDrops,gReqs,setArch,cpV,inv:()=>S.inv,QD,getStill:()=>stillT,setStill:v=>{stillT=v},stopIdleManual:()=>{autoIdleBlock=true;setIdle(false)},talkTo,chooseArchetype,openWin,REOC,setLang,WIN,setArch,BF,CD,pd,useSkill,get SLOTS(){return SLOTS},LITE,S,player,goMap,MAPS,town,setIdle,get cur(){return cur},save,hitMon,useSlot,startNav,acceptQuest,offlineCalc,processAway,settleIdle,simClose,onLeave,whenReady};
 requestAnimationFrame(frame);
 };
 

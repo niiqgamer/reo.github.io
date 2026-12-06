@@ -1,4 +1,4 @@
-# Pixel-art heroes (v22l, test)
+# Pixel-art heroes (v22l, test; sit / hit / death v22m)
 
 A second way to draw the player: hand-built pixel art, one sprite per job and sex. Turned on with **Settings > Graphic > Pixel hero** (`S.pxHero`, default off), so it can be compared with the code-drawn hero (`drawHero8`, `UI-UX.md` §28).
 
@@ -30,12 +30,19 @@ Outfit and hairstyle are fixed by the job (`S.arch` → sprite job: `spellcaster
 | casting a spell | attack key 1 for Spellcaster / Supporter (circle / halo), key 0 for others |
 | walking | walk frame |
 | attack / cast flash (`poseT`, 0.36 s) | the job's attack keys played through in proportion to their timings |
-| sitting, hurt, idle | idle (blink) |
-| dead | idle, tipped over by the old death rotation (`heroDeath()` is false while Pixel hero is on) |
+| hurt (`hurtT`, 0.4 s) | `hit` 0 for the first 0.12 s (white flash on the light pixels, red hit sparks), then `hit` 1 (recoil) |
+| sitting | `sit` (blinks too) |
+| idle | idle (blink) |
+| dead (time since `dieAt`) | `die` 0 hit (red flash) 0–0.15 s → 1 knees 0.15–0.4 → 2 falling (45°) 0.4–0.55 → 5 / 4 lying + dust 0.55–0.85 → 3 lying. `heroDeath()` is true while Pixel hero is on, so the old tipped-over rotation is not used |
+
+**How sit, hit and death are drawn (v22m).** They reuse the standing body: `XF` is a pixel remap run on the finished body just before the outer outline, so the new shape gets a clean outline.
+- `sitXF(side)`: the body drops 9 px (11 px side view) from the hip line (row 40). Front / back views fold the legs into a lap that widens toward the knees; the side view pushes the knees 8 px forward. Eyes stay open.
+- `hitXF(side,L)`: side views lean the upper body back up to `L` px (3 on the flash frame, 2 on the recoil), front / back views hunch 1 px and sway; eyes shut.
+- Death frames 2–5 are the side view (eyes shut) rotated about the feet (`rotPix`: 45°, then 90° onto its back, head toward the back), slid back 6 / 14 px and set on row 60. Directions S to N fall with the head to the left, NW / W / SW to the right. The shadow stretches under the body (28 sprite px wide).
 
 Scale: one sprite pixel = `HERO_K × PX_K` (3.6) hero-frame units, so the pixel hero stands about as tall as the code-drawn one. Shadow 13 × 2.6 sprite px.
 
 ## Not done yet
 - The character creator preview still shows the code-drawn hero.
-- No own sit, hurt or death poses; no skin or outfit colour choices.
+- Sit, hurt and death are remaps, not hand-drawn poses; robes sit as a wide kneel. No skin or outfit colour choices.
 - Other players and NPCs still use the chibi.
