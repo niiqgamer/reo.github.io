@@ -665,6 +665,7 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 .au-bg i:nth-child(5){--x:46%;--y:4%;--s:30px;--d:7s;--t:-4s;opacity:.35}
 .au-bg i:nth-child(6){--x:74%;--y:82%;--s:38px;--d:10s;--t:-6s;opacity:.4}
 @keyframes auFloat{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-22px) rotate(7deg)}}
+.au-gx{position:fixed;inset:0;width:100%;height:100%;display:block;pointer-events:none}
 .au-wrap{position:relative;width:min(440px,100%);display:flex;flex-direction:column;gap:12px;margin:auto}
 .au-top{display:flex;justify-content:flex-end}
 .au-lang{display:flex;background:rgba(0,0,0,.35);border:1px solid rgba(170,160,255,.25);border-radius:10px;padding:2px}
@@ -676,7 +677,7 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 .au-brand h1{margin:4px 0 0;font-size:28px;font-weight:600;letter-spacing:.02em;color:#f3f0ff;text-shadow:0 0 18px rgba(170,150,255,.65)}
 .au-brand p{margin:0;font-size:14px;color:#cfd3f4}
 .au-brand small{font-size:12px;color:#e9c46a;letter-spacing:.03em}
-.au-card{background:rgba(18,22,56,.94);border:1px solid rgba(170,160,255,.3);border-radius:20px;padding:16px 16px 18px;box-shadow:0 18px 50px rgba(0,0,10,.55)}
+.au-card{background:rgba(18,22,56,.88);border:1px solid rgba(170,160,255,.3);border-radius:20px;padding:16px 16px 18px;box-shadow:0 18px 50px rgba(0,0,10,.55)}
 .au-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:rgba(0,0,0,.32);padding:4px;border-radius:13px;margin-bottom:4px}
 .au-tabs button{border:0;background:none;color:#b8bde0;font:inherit;font-size:14px;font-weight:500;min-height:42px;border-radius:10px;cursor:pointer}
 .au-tabs button.on{background:linear-gradient(120deg,#6e58e8,#4a7ae0);color:#fff;box-shadow:0 4px 14px rgba(90,80,230,.45)}
@@ -11698,6 +11699,129 @@ API.deleteAccount=()=>{
   del(ls,saveKeyFor(s));del(ss,K.ses);del(ls,K.ses);try{location.reload()}catch(e){}
 };
 
+/* v22.x login background: a galaxy with the planet Rare Earth drifting across the screen, looping.
+   One canvas kept across re-renders (render() rebuilds the markup, the canvas is moved back in). */
+const GX=(()=>{
+  let cv=null,c=null,W=0,H=0,DPR=1,bg=null,gal=null,tex=null,stars=[],shoot=null,nextShoot=4,raf=0,last=0,T0=0;
+  const RM=(()=>{try{return matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){return false}})();
+  const mk=(w,h)=>{const k=document.createElement("canvas");k.width=Math.max(1,w|0);k.height=Math.max(1,h|0);return k};
+  const R=(a,b)=>a+Math.random()*(b-a);
+  function buildBg(){
+    bg=mk(W*DPR,H*DPR);const b=bg.getContext("2d");b.scale(DPR,DPR);
+    let gr=b.createLinearGradient(0,0,W*.3,H);gr.addColorStop(0,"#0b0826");gr.addColorStop(.55,"#070a1f");gr.addColorStop(1,"#03040f");
+    b.fillStyle=gr;b.fillRect(0,0,W,H);
+    b.globalCompositeOperation="lighter";
+    const M=Math.max(W,H);
+    // nebula clouds
+    const neb=[[.18,.22,.55,"120,60,220",.22],[.82,.72,.6,"40,120,220",.18],[.6,.15,.4,"220,70,170",.13],[.3,.85,.5,"40,190,170",.10],[.95,.3,.35,"150,90,255",.14]];
+    for(const[x,y,r,col,a]of neb){for(let i=0;i<6;i++){const cx=(x+R(-.08,.08))*W,cy=(y+R(-.08,.08))*H,rr=r*M*R(.35,.7);
+      const g=b.createRadialGradient(cx,cy,0,cx,cy,rr);g.addColorStop(0,`rgba(${col},${a*R(.4,.9)})`);g.addColorStop(1,`rgba(${col},0)`);b.fillStyle=g;b.fillRect(0,0,W,H)}}
+    // milky band of faint dust stars
+    for(let i=0;i<W*H/260;i++){const t=Math.random(),x=t*W,y=H*(.95-.8*t)+R(-1,1)*R(0,H*.18);
+      b.fillStyle=`rgba(${200+R(0,55)|0},${200+R(0,55)|0},255,${R(.08,.35)})`;b.fillRect(x,y,R(.5,1.2),R(.5,1.2))}
+    for(let i=0;i<W*H/900;i++){b.fillStyle=`rgba(255,255,255,${R(.05,.3)})`;b.fillRect(R(0,W),R(0,H),.8,.8)}
+    b.globalCompositeOperation="source-over";
+  }
+  function buildGal(){
+    const S=Math.round(Math.min(Math.max(W,H)*.75,900)*DPR);gal=mk(S,S);const g=gal.getContext("2d"),h=S/2;
+    g.globalCompositeOperation="lighter";
+    let cg=g.createRadialGradient(h,h,0,h,h,h*.5);cg.addColorStop(0,"rgba(255,236,200,.9)");cg.addColorStop(.12,"rgba(255,190,150,.45)");cg.addColorStop(.4,"rgba(170,120,255,.12)");cg.addColorStop(1,"rgba(80,60,200,0)");
+    g.fillStyle=cg;g.fillRect(0,0,S,S);
+    for(let i=0;i<260;i++){const t=R(.08,.95),a=(i%2)*Math.PI+t*4.2+R(-.25,.25),r=t*h*.95,x=h+Math.cos(a)*r,y=h+Math.sin(a)*r,rr=h*R(.05,.12)*(1.1-t*.5);
+      const p=g.createRadialGradient(x,y,0,x,y,rr);p.addColorStop(0,`rgba(${150+90*(1-t)|0},140,255,${.07*(1-t*.6)})`);p.addColorStop(1,"rgba(120,120,255,0)");g.fillStyle=p;g.fillRect(x-rr,y-rr,rr*2,rr*2)}
+    const N=Math.round(9000*Math.min(1.4,S/700));
+    for(let i=0;i<N;i++){const arm=i%2,t=Math.pow(Math.random(),.7),r=t*h*.95,a=arm*Math.PI+t*4.2+R(-.35,.35)*(1-t*.5);
+      const x=h+Math.cos(a)*r+R(-1,1)*h*.04,y=h+Math.sin(a)*r+R(-1,1)*h*.04,s=R(.6,1.9)*DPR*(1.2-t*.6);
+      const hot=1-t;g.fillStyle=`rgba(${150+105*hot|0},${150+60*hot+R(0,40)|0},255,${R(.15,.6)*(1-t*.55)})`;g.fillRect(x,y,s,s)}
+    for(let i=0;i<40;i++){const t=R(.25,.9),a=(i%2)*Math.PI+t*4.2+R(-.2,.2),r=t*h*.95,x=h+Math.cos(a)*r,y=h+Math.sin(a)*r,rr=R(4,12)*DPR;
+      const p=g.createRadialGradient(x,y,0,x,y,rr);p.addColorStop(0,"rgba(255,130,210,.35)");p.addColorStop(1,"rgba(255,130,210,0)");g.fillStyle=p;g.fillRect(x-rr,y-rr,rr*2,rr*2)}
+  }
+  function buildTex(){
+    // equirectangular map of Rare Earth from wrapped value noise: teal seas, green lowlands, violet crystal highlands with glowing seams
+    const TW=512,TH=256;tex=mk(TW*2,TH);const g=tex.getContext("2d"),img=g.createImageData(TW,TH),d=img.data;
+    const grid=(n,m)=>{const a=new Float32Array(n*m);for(let i=0;i<a.length;i++)a[i]=Math.random();return a};
+    const oct=[[8,4],[16,8],[32,16],[64,32]].map(([n,m])=>({n,m,a:grid(n,m)})),oc2=[[12,6],[32,16],[64,32]].map(([n,m])=>({n,m,a:grid(n,m)}));
+    const sm=t=>t*t*(3-2*t);
+    const val=(o,x,y)=>{const fx=x*o.n,fy=y*(o.m-1),x0=Math.floor(fx),y0=Math.min(o.m-2,Math.floor(fy)),tx=sm(fx-x0),ty=sm(fy-y0),x1=(x0+1)%o.n,xa=x0%o.n,A=o.a;
+      const v0=A[y0*o.n+xa]+(A[y0*o.n+x1]-A[y0*o.n+xa])*tx,v1=A[(y0+1)*o.n+xa]+(A[(y0+1)*o.n+x1]-A[(y0+1)*o.n+xa])*tx;return v0+(v1-v0)*ty};
+    const fbm=(L,x,y)=>{let v=0,w=.5,s=0;for(const o of L){v+=val(o,x,y)*w;s+=w;w*=.5}return v/s};
+    const mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
+    for(let y=0;y<TH;y++){const lat=Math.abs(y/(TH-1)-.5)*2;for(let x=0;x<TW;x++){
+      const u=x/TW,v=y/TH,h=fbm(oct,u,v),cl=fbm(oc2,(u+.37)%1,v);let col;
+      if(h<.5){const t=Math.max(0,(h-.3)/.2);col=mix([14,30,92],[24,128,160],t*t)}
+      else if(h<.51)col=[150,170,130];
+      else if(h<.62)col=mix([46,128,84],[70,110,70],(h-.51)/.11);
+      else{const t=Math.min(1,(h-.62)/.14);col=mix([92,72,170],[176,140,255],t);if(Math.abs(fbm(oc2,u*2%1,v)-.5)<.012)col=[255,200,250]}
+      if(lat>.86-(h-.5)*.3){const t=Math.min(1,(lat-.8)/.1);col=mix(col,[232,242,255],t)}
+      const c2=Math.max(0,Math.min(1,(cl-.57)*4))*.8;col=mix(col,[248,250,255],c2);
+      const k=(y*TW+x)*4;d[k]=col[0];d[k+1]=col[1];d[k+2]=col[2];d[k+3]=255}}
+    g.putImageData(img,0,0);g.drawImage(tex,0,0,TW,TH,TW,0,TW,TH);   // second copy so a slice never runs off the end
+  }
+  function buildStars(){
+    stars=[];const n=Math.round(Math.min(420,W*H/3200));
+    for(let i=0;i<n;i++){const z=Math.random();stars.push({x:R(0,W),y:R(0,H),z,s:.6+z*1.8,ph:R(0,6.3),sp:R(.6,2.6),
+      col:Math.random()<.2?"255,220,170":Math.random()<.4?"170,200,255":"255,255,255",big:z>.93})}
+  }
+  function resize(){
+    const w=innerWidth,h=innerHeight;if(w===W&&h===H&&bg)return;W=w;H=h;DPR=Math.min(2,window.devicePixelRatio||1);
+    cv.width=W*DPR|0;cv.height=H*DPR|0;buildBg();buildGal();buildStars();if(!tex)buildTex();
+  }
+  function planet(t){
+    // one pass ≈ 70 s from beyond the left edge to beyond the right edge, then it comes round again
+    const P=70,u=((t/P)%1+1)%1,M=Math.min(W,H),Rp=Math.max(46,Math.min(150,M*.2));
+    const x=-Rp*1.8+u*(W+Rp*3.6),y=H*(.74-.42*u)+Math.sin(u*Math.PI*2)*H*.04;
+    // atmosphere glow
+    let a=c.createRadialGradient(x,y,Rp*.9,x,y,Rp*1.6);a.addColorStop(0,"rgba(120,200,255,.45)");a.addColorStop(.35,"rgba(140,120,255,.18)");a.addColorStop(1,"rgba(140,120,255,0)");
+    c.fillStyle=a;c.beginPath();c.arc(x,y,Rp*1.6,0,Math.PI*2);c.fill();
+    const tilt=-.35,rx=Rp*2.05,ry=Rp*.42;
+    const ring=(back)=>{c.save();c.translate(x,y);c.rotate(tilt);c.beginPath();
+      if(back)c.ellipse(0,0,rx,ry,0,Math.PI,Math.PI*2);else c.ellipse(0,0,rx,ry,0,0,Math.PI);
+      c.strokeStyle="rgba(210,190,255,.55)";c.lineWidth=Rp*.09;c.stroke();
+      c.strokeStyle="rgba(255,220,150,.35)";c.lineWidth=Rp*.03;c.beginPath();
+      if(back)c.ellipse(0,0,rx*.86,ry*.86,0,Math.PI,Math.PI*2);else c.ellipse(0,0,rx*.86,ry*.86,0,0,Math.PI);c.stroke();c.restore()};
+    ring(true);
+    // surface, turning slowly
+    c.save();c.beginPath();c.arc(x,y,Rp,0,Math.PI*2);c.clip();
+    const TW=512,TH=256,sc=(Rp*2)/TH,off=((t*9)%TW+TW)%TW;
+    c.drawImage(tex,off,0,TW*.5,TH,x-Rp,y-Rp,TW*.5*sc,Rp*2);
+    // day / night shading, lit from the galaxy core (upper right)
+    const lx=x+Rp*.5,ly=y-Rp*.5,sh=c.createRadialGradient(lx,ly,0,lx,ly,Rp*2.1);
+    sh.addColorStop(0,"rgba(255,255,255,.14)");sh.addColorStop(.26,"rgba(0,0,20,0)");sh.addColorStop(.52,"rgba(2,3,18,.78)");sh.addColorStop(.72,"rgba(2,3,18,.97)");
+    c.fillStyle=sh;c.fillRect(x-Rp,y-Rp,Rp*2,Rp*2);
+    // rim light
+    c.globalCompositeOperation="lighter";const rim=c.createRadialGradient(x-Rp*.12,y+Rp*.12,Rp*.86,x-Rp*.12,y+Rp*.12,Rp*1.12);rim.addColorStop(0,"rgba(120,210,255,0)");rim.addColorStop(1,"rgba(150,225,255,.75)");
+    c.fillStyle=rim;c.fillRect(x-Rp,y-Rp,Rp*2,Rp*2);c.restore();
+    ring(false);
+  }
+  function draw(t,dt){
+    c.setTransform(DPR,0,0,DPR,0,0);c.globalCompositeOperation="source-over";
+    c.drawImage(bg,0,0,W,H);
+    // the galaxy turns very slowly
+    const gs=gal.width/DPR;c.save();c.translate(W*.72,H*.3);c.scale(1,.42);c.rotate(-.5+t*.006);c.globalAlpha=.85;c.globalCompositeOperation="lighter";
+    c.drawImage(gal,-gs/2,-gs/2,gs,gs);c.restore();
+    c.globalCompositeOperation="lighter";
+    for(const s of stars){s.x-=dt*(2+s.z*9);if(s.x<-4){s.x=W+4;s.y=R(0,H)}
+      const al=(.35+.55*s.z)*(.6+.4*Math.sin(t*s.sp+s.ph));c.fillStyle=`rgba(${s.col},${al})`;c.fillRect(s.x,s.y,s.s,s.s);
+      if(s.big){const L=s.s*4*(.7+.3*Math.sin(t*s.sp+s.ph));c.fillStyle=`rgba(${s.col},${al*.45})`;c.fillRect(s.x-L+s.s/2,s.y+s.s/2-.4,L*2,.8);c.fillRect(s.x+s.s/2-.4,s.y-L+s.s/2,.8,L*2)}}
+    // shooting star every few seconds
+    if(!RM){nextShoot-=dt;if(nextShoot<=0&&!shoot){shoot={x:R(W*.2,W),y:R(0,H*.4),vx:-R(500,800),vy:R(180,320),life:0};nextShoot=R(5,11)}
+      if(shoot){shoot.life+=dt;shoot.x+=shoot.vx*dt;shoot.y+=shoot.vy*dt;const k=Math.max(0,1-shoot.life/1.1),tl=.12;
+        const gr=c.createLinearGradient(shoot.x,shoot.y,shoot.x-shoot.vx*tl,shoot.y-shoot.vy*tl);gr.addColorStop(0,`rgba(255,255,255,${.9*k})`);gr.addColorStop(1,"rgba(160,180,255,0)");
+        c.strokeStyle=gr;c.lineWidth=1.6;c.beginPath();c.moveTo(shoot.x,shoot.y);c.lineTo(shoot.x-shoot.vx*tl,shoot.y-shoot.vy*tl);c.stroke();if(k<=0)shoot=null}}
+    c.globalCompositeOperation="source-over";
+    planet(t);
+  }
+  function loop(now){
+    raf=0;if(!cv||!cv.isConnected||cv.closest(".hidden"))return;   // the login screen is gone: stop
+    const t=(now-T0)/1000,dt=Math.min(.1,last?t-last:0);last=t;resize();draw(t,dt);if(!RM)raf=requestAnimationFrame(loop);
+  }
+  addEventListener("resize",()=>{if(RM&&cv&&cv.isConnected&&!raf)raf=requestAnimationFrame(loop)});
+  return function attach(host){
+    if(!cv){cv=document.createElement("canvas");cv.className="au-gx";cv.setAttribute("aria-hidden","true");c=cv.getContext("2d");T0=performance.now()-R(10,30)*1000}
+    if(!c)return;host.prepend(cv);
+    if(!raf){last=0;raf=requestAnimationFrame(loop)}
+  };
+})();
 /* ---------- screen ---------- */
 const st={tab:"login",busy:false,err:"",showPw:false,v:{lu:get(ls,K.last)||"",lp:"",keep:true,ru:"",rn:"",rp:"",rc:"",rmove:false,gn:""}};
 const root=()=>document.getElementById("auth");
@@ -11731,8 +11855,7 @@ function panel(){
 function render(focus){
   const r=root();if(!r)return;r.classList.remove("hidden");r.lang=lang==="jp"?"ja":lang;
   const storageBad=!ls;
-  r.innerHTML=`<div class="au-bg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="au-wrap">
+  r.innerHTML=`<div class="au-wrap">
    <div class="au-top"><div class="au-lang" role="group" aria-label="Language"><button data-a="lang" data-l="th" class="${lang==="th"?"on":""}">ไทย</button><button data-a="lang" data-l="en" class="${lang==="en"?"on":""}">EN</button><button data-a="lang" data-l="jp" class="${lang==="jp"?"on":""}">日本語</button></div></div>
    <div class="au-brand"><svg viewBox="0 0 64 80" class="au-gem" aria-hidden="true"><defs><linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b6a8ff"/></linearGradient></defs><polygon points="32,2 54,28 32,78 10,28" fill="url(#gA)" stroke="#fff" stroke-opacity=".7"/><polygon points="32,2 54,28 32,34" fill="#8f7ef0"/><polygon points="32,34 54,28 32,78" fill="#5a46c0"/><polygon points="32,34 10,28 32,78" fill="#7d68e0"/></svg>
     <h1>Rare Earth Online</h1><p>${T("sub")}</p><small>${T("town")}</small></div>
@@ -11744,6 +11867,7 @@ function render(focus){
    </div>
    <p class="au-note">${T("note")}</p>
   </div>`;
+  GX(r);
   const f=focus||(st.tab==="login"?(st.v.lu?"lp":"lu"):st.tab==="register"?"ru":"gn");
   const el=document.getElementById(f);if(el&&!("ontouchstart" in window))el.focus();
 }

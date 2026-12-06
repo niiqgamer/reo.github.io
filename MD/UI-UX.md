@@ -139,7 +139,7 @@ Title "Inventory" / "คลังของ". Full rules in `ITEMS.md` §5. Layou
 ---
 
 ## 8. Login page (v14)
-Full-screen page shown before the game. Dark violet background with floating crystal shards and the Gadolinium crystal as the logo. Three tabs (Login, Register, Guest), a Thai / EN / 日本語 switch at the top right, a password strength bar on Register, and a small note that accounts are stored in this browser only. Works on phones (single column, 16 px inputs so iOS does not zoom, scrolls when the form is taller than the screen). Details and rules: `ACCOUNTS.md`.
+Full-screen page shown before the game. The background is an animated galaxy drawn on one canvas (`GX` in the accounts script, class `.au-gx`): nebula clouds, a slowly turning spiral galaxy at the upper right, twinkling stars drifting left, a shooting star every 5–11 s, and the ringed planet **Rare Earth** (teal seas, green lowlands, violet crystal highlands, slowly turning, lit from the galaxy) crossing the screen from bottom-left to top-right once every 70 s, then looping. The loop stops when the login screen closes; with reduced motion it draws one still frame. The Gadolinium crystal is the logo. The form card is slightly see-through (88%). Three tabs (Login, Register, Guest), a Thai / EN / 日本語 switch at the top right, a password strength bar on Register, and a small note that accounts are stored in this browser only. Works on phones (single column, 16 px inputs so iOS does not zoom, scrolls when the form is taller than the screen). Details and rules: `ACCOUNTS.md`.
 
 
 ---
