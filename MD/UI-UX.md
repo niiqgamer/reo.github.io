@@ -713,6 +713,11 @@ The player's own character is now drawn in code (`drawHero8`), with the look cho
 - Portraits (player card, Character window doll, Status portrait) use the front view, like the sprites. Other players and NPCs still use the chibi.
 - **Preview sheet:** `hero-poses.html` (repo root) draws all 8 poses × 8 directions with the creator's options. Its hero code is copied from `index.html` by `python3 hero-poses-sync.py`; run it after every change to `drawHero8` and review the sheet.
 
+## 28b. Pixel hero switch (v22l, test)
+- **Settings > Graphic > Pixel hero** (ตัวละคร Pixel (ทดลอง)): an ON/OFF switch under Character look, saved as `S.pxHero` (default `false`). Strings `set_px`, `set_px_d` (en / th / jp).
+- When on, `heroOn()` is true for every look and `drawHero` hands the player to `drawHeroPx` (details in `PIXEL-HEROES.md`). The character creator preview and hair thumbnails still use the code-drawn hero.
+- Switching redraws the HUD avatar at once (`drawAvatar`).
+
 ## 29. Monster status looks (v21e)
 Status effects on monsters are drawn in `drawMon` (helpers `stRecolor`, `stIceBack`, `stIceFront`, `stStone`, `stFire`, `stStars`). For Freeze, Petrifaction and Burning the monster's own drawing is redrawn off-screen, recoloured with canvas blend modes and masked back to its shape (`stRecolor`: two shared off-screen canvases, so it works with every monster sprite and needs no `ctx.filter`). Shapes use a steady random per monster (`stR`), so crystals and cracks do not jump between frames.
 
