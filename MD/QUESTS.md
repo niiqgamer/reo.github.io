@@ -10,7 +10,7 @@
 - **Auto-quest:** tapping a quest in the tracker walks the hero to the next objective across maps (via portals): talks to the NPC, touches the crystal, or hunts the right monsters until done. Any manual map click cancels it.
 
 ## Objective types
-`talk(npc)` · `crystal` · `reach(map)` · `kill(map, mon?, elite?, n)` · `collect(item, n, consume?)`
+`talk(npc, take?)` · `crystal` · `reach(map)` · `kill(map, mon?, elite?, n)` · `collect(item, n, consume?)` · `gather(item, map, n)` (v23a: pick up quest crystals on the map; auto-quest walks to the nearest one)
 
 ## Quests window
 Available quests are **grouped by map** (Field 01, 02, 03, Path to the Geosyncline, Road to the Ruins, Ashfall Ruins, General) with the map's recommended CP, and sorted by monster level. Each row shows type, repeatable tag and the monster level.
@@ -19,7 +19,7 @@ Available quests are **grouped by map** (Field 01, 02, 03, Path to the Geosyncli
 | ID | Type | Title (EN / TH) | Stages | Reward |
 |---|---|---|---|---|
 | `arch` | **Job** (violet `#B98CFF`), starts automatically at Job Lv 10 + Basic Skill Lv 10, can't be abandoned | Archetype Trial / บททดสอบอาร์คีไทป์ | defeat 1 Elite (any field) → return and choose 1 of 4 archetypes | 500 Base EXP, 30 Y, becomes C1, plus the full **10-piece class set** of the chosen archetype (**Lv 10**, Common, no random options), worn at once. Beginner pieces go to the bag |
-| `main` | Main | A New Beginning / จุดเริ่มต้นใหม่ | Lumi → Bors → Crystal → 3 kills in Field 01 → reach Field 02 → 3 kills in Field 02 → reach Field 03 → 3 kills in Field 03 → return to Lumi (see below) | per stage; 9 chapters in total (see below) |
+| `main` | Main | A New Beginning / จุดเริ่มต้นใหม่ | Lumi → Bors → Crystal → 5 kills in Field 01 → reach Field 02 → 3 kills in Field 02 → reach Field 03 → gather 2 Scandium Crystals in Field 03 → bring them to Lumi (see below) | per stage; 9 chapters in total (see below) |
 | `qs_gel` | Side | Glowing Lamp Oil / น้ำมันตะเกียงเรืองแสง | collect 8 Lumite Gel → Bors | 150 / 90 EXP, 300 Sc |
 | `qs_crawl` | Side | Crawler Control / กำจัดเจ้าตัวคลาน | 12 Crawlix → Veyra | 260 / 150 EXP, 15 Y |
 | `qs_eye` | Side | Eyes in the Dusk / ดวงตาในยามสนธยา | 6 Cryoculus → Veyra | 600 / 300 EXP, 25 Y |
@@ -68,12 +68,14 @@ Every monster has one daily **Normal** hunt (15 kills, Hunt Lumite/Nebulite/Shar
 | 1 | Talk to Lumi | 40 / 20 | — |
 | 2 | Talk to Bors | 60 / 30 | Red Potion ×5 |
 | 3 | Touch the Crystal | 180 / 80 | 20 Y |
-| 4 | Defeat 3 monsters in Field 01 | 200 / 100 | 30 Y |
+| 4 | Defeat 5 monsters in Field 01 | 200 / 100 | 30 Y |
 | 5 | Reach Field 02 | 150 / 80 | — |
 | 6 | Defeat 3 monsters in Field 02 | 400 / 200 | 50 Y |
 | 7 | Reach Field 03 | 500 / 260 | — |
-| 8 | Defeat 3 monsters in Field 03 | 800 / 450 | — |
-| 9 | Return to Lumi | 3,000 / 1,800 | 100 Y |
+| 8 | Gather 2 Scandium Crystals in Field 03 | 800 / 450 | — |
+| 9 | Bring the crystals to Lumi (she takes both) | 3,000 / 1,800 | 100 Y |
+
+**Scandium Crystals (v23a, chapter 8):** while chapter 8 is active, **20** glowing cyan crystals (gold pulse ring) stand scattered over Field 03, at least 9 tiles apart and away from portals (`SCN_*`, `scnNodes`). Walking onto one picks it up: +1 **Scandium Crystal** (`qi_scan`, quest item, cannot be sold). The crystal vanishes and a new one grows at a random spot elsewhere. At most **2** can be carried (`SCN_CAP`); a 3rd is refused with a toast. The positions are not saved (new spots after a reload). Chapter 9 takes the 2 crystals (`take`).
 
 Old saves: a save that already finished the old 8 chapters gets the quest back at chapter 9 (return to Lumi). Kill progress that is already above the new goal of 3 completes on the next kill.
 
