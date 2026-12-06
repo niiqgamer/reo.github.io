@@ -60,7 +60,7 @@ Field 03 normals at CP 900: 28–30 kills per 5 min with 0 deaths for every arch
 | `mat_rime` | Rime Plate / แผ่นเกล็ดน้ำแข็ง | Rimeback |
 | `mat_mag` | Magnet Lens / เลนส์แม่เหล็ก | Magnoculus |
 | `mat_gheart` | Crystal Heart / หัวใจคริสตัล | Gadolith |
-| `qi_scan` | Scandium Crystal / แร่สแกนเดียม (quest) | 20 crystals on the map during main-quest chapter 8 (v23a, `QUESTS.md`) |
+| `qi_scan` | Scandium Crystal / แร่สแกนเดียม (quest) | 20 crystals on the map during main-quest chapter 8, 2 s gather bar (v23a, `QUESTS.md`) |
 
 ## Quests here
 See `QUESTS.md`: 3 hunts, an Elite hunt, a repeatable boss hunt, and main-quest chapters 7–8 (reach Field 03, gather 2 Scandium Crystals).

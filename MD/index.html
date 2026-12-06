@@ -4140,11 +4140,11 @@ Object.assign(D.jp,{w_skinfo:"スキル情報",si_self:"自己詠唱",si_target:
  w_skill:"スキルツリー",skt_pts:"スキルポイント : {n}",skt_learn:"習得",skt_reset:"リセット",skt_active:"アクティブ",skt_passive:"パッシブ",
  skt_done:"習得：{s}",skt_nopts:"スキルポイントが足りません。"});   // v20.10 Skills Tree
 /* v23a main quest: Scandium crystals in Field 03 */
-Object.assign(D.en,{qi_scan:"Scandium Crystal",o_gather:"Gather {i} in {p} ({c}/{n})",scn_full:"You can only carry {n} Scandium Crystals.",
+Object.assign(D.en,{qi_scan:"Scandium Crystal",o_gather:"Gather {i} in {p} ({c}/{n})",scn_full:"You can only carry {n} Scandium Crystals.",scn_gathering:"Gathering…",
  lumi_end0:"Two Scandium Crystals, and you came back from Field 03 in one piece. I knew you had it in you."});
-Object.assign(D.th,{qi_scan:"แร่สแกนเดียม",o_gather:"เก็บ{i}ที่ {p} ({c}/{n})",scn_full:"พกแร่สแกนเดียมได้แค่ {n} ชิ้น",
+Object.assign(D.th,{qi_scan:"แร่สแกนเดียม",o_gather:"เก็บ{i}ที่ {p} ({c}/{n})",scn_full:"พกแร่สแกนเดียมได้แค่ {n} ชิ้น",scn_gathering:"กำลังเก็บแร่…",
  lumi_end0:"แร่สแกนเดียมสองชิ้น แถมเจ้ายังกลับจากทุ่ง 03 มาได้ครบสามสิบสอง ข้ารู้อยู่แล้วว่าเจ้าทำได้"});
-Object.assign(D.jp,{qi_scan:"スカンジウム結晶",o_gather:"{p}で{i}を集める（{c}/{n}）",scn_full:"スカンジウム結晶は{n}個までしか持てません。",
+Object.assign(D.jp,{qi_scan:"スカンジウム結晶",o_gather:"{p}で{i}を集める（{c}/{n}）",scn_full:"スカンジウム結晶は{n}個までしか持てません。",scn_gathering:"採取中…",
  lumi_end0:"スカンジウム結晶が2つ。フィールド03から無事に戻ってきましたね。あなたならできると思っていました。"});
 let lang=(window.REO_AUTH&&window.REO_AUTH.lang)||"th";
 /* v21f Ranger skills (SKILL-SPEC.md §3i-3n): names, descriptions, Skill Info lines, messages */
@@ -8972,7 +8972,7 @@ function updateNav(dt){
   if(o.t==="talk"){if(!player.path.length)talkTo(town.npcs.find(x=>x.id===o.npc));return}
   if(o.t==="crystal"){if(!player.path.length)touchCrystal();return}
   if(o.t==="reach")return;
-  if(o.t==="gather"){if(!player.path.length){const n=scnNearest();if(n)walkTo(player,Math.floor(n.x),Math.floor(n.y))}return}
+  if(o.t==="gather"){if(!player.path.length&&!scnG){const n=scnNearest();if(n&&Math.hypot(n.x-player.x,n.y-player.y)>.9)walkTo(player,Math.floor(n.x),Math.floor(n.y))}return}
   if(!player.target||!monMatch(player.target,o)){let best=null,bd=1e9;for(const mo of cur.monsters)if(monMatch(mo,o)){const d=dist(mo,player);if(d<bd){bd=d;best=mo}}
     if(best){player.target=best;player.chaseT=0}}
 }
@@ -10054,7 +10054,8 @@ function bubble(x,y,txt){
 /* ===== v23a Scandium crystals (main quest, Field 03): 20 glowing nodes spread over the map while the gather stage is active.
    Walking onto one picks it up (+1 qi_scan, at most SCN_CAP carried); it vanishes and a new one grows somewhere else at random. ===== */
 const SCN_N=20,SCN_CAP=2,SCN_MAP="field3";
-let scnList=null;
+let scnList=null,scnG=null;   // scnG: the crystal being gathered {n,t} (2 s bar, SCN_T)
+const SCN_T=2;
 function scnObj(){const o=S.q.main&&S.q.main.s==="active"?curObj("main"):null;return o&&o.t==="gather"?o:null}
 const scnOn=()=>cur.id===SCN_MAP&&!!scnObj();
 function scnSpot(m,avoid){const N=m.N;
@@ -10068,14 +10069,24 @@ function scnNodes(){const m=MAPS[SCN_MAP];if(!scnList){scnList=[];for(let i=0;i<
 function scnNearest(){let b=null,bd=1e9;for(const n of scnNodes()){const d=Math.hypot(n.x-player.x,n.y-player.y);if(d<bd){bd=d;b=n}}return b}
 function scnUpdate(dt){if(!scnOn())return;const L=scnNodes();
   for(const n of L)n.t=Math.min(1,n.t+dt*1.5);   // new crystals grow in
-  if(player.dead||warping)return;
-  for(let i=0;i<L.length;i++){const n=L[i];if(n.t<1||!(Math.hypot(n.x-player.x,n.y-player.y)<=.9))continue;
+  if(player.dead||warping){scnG=null;return}
+  if(scnG){const n=scnG.n;   // gathering: moving away, walking or a missing crystal cancels it
+    if(!L.includes(n)||player.path.length||!(Math.hypot(n.x-player.x,n.y-player.y)<=1.2)){scnG=null;return}
+    scnG.t+=dt;if(scnG.t<SCN_T)return;scnG=null;scnTake(n);return}
+  if(player.path.length)return;
+  for(const n of L){if(n.t<1||!(Math.hypot(n.x-player.x,n.y-player.y)<=.9))continue;
     if((S.inv.qi_scan||0)>=SCN_CAP){if(!n.warned){n.warned=1;toast(fmt("scn_full",{n:SCN_CAP}))}continue}
+    scnG={n,t:0};faceToward(player,n.x,n.y);return}
+}
+function scnTake(n){const L=scnNodes(),i=L.indexOf(n);if(i<0)return;
     S.inv.qi_scan=(S.inv.qi_scan||0)+1;AUD.sfx("pickup");floatText("+1 "+t("qi_scan"),"#8ff0ff");
     fx.push({k:"pillar",x:n.x,y:n.y,t:0,d:1,c:"#8ff0ff"});
     const nn=scnSpot(MAPS[SCN_MAP],L.filter(x=>x!==n).concat([player]));L.splice(i,1);if(nn)L.push(nn);
-    renderHotbar();refreshQuestUI();if(winId==="inv")renderWin();save();checkInstant();return}
-}
+    renderHotbar();refreshQuestUI();if(winId==="inv")renderWin();save();checkInstant()}
+function scnBar(x,y){const p=Math.min(1,scnG.t/SCN_T),w=48;
+  rr(x-w/2-1,y-4,w+2,8,4);g.fillStyle="rgba(10,10,24,.8)";g.fill();
+  rr(x-w/2,y-3,w*p,6,3);g.fillStyle="#8ff0ff";g.fill();
+  nameTag(x,y-11,t("scn_gathering"),"#ffffff",10)}
 function drawScn(o){const n=o.n,gr=n.t,b=Math.sin(T*2.2+n.ph)*2.5,x=o.sx,y=o.sy;
   g.save();g.globalCompositeOperation="lighter";
   const h=g.createRadialGradient(x,y-14,0,x,y-14,34);h.addColorStop(0,`rgba(120,240,255,${.45*gr})`);h.addColorStop(1,"rgba(120,240,255,0)");g.fillStyle=h;g.fillRect(x-34,y-48,68,68);g.restore();
@@ -10213,7 +10224,7 @@ function render(){
       const ew=g.measureText(lbl).width;ell(o.sx-ew/2-7,ly,3.4,3.4,ELC[REOC.MONC[mo.type].elem]||"#ccc");g.strokeStyle="rgba(10,12,26,.85)";g.lineWidth=1;g.stroke()}
     else if(o.kind==="char"){const c=o.c;
       if(c.npc){npcPlate(o.sx,o.sy-100,t(c.nameK),t("npcr_"+c.id),"#ffd76a");if(talkNpc.has(c.id)||(c.id==="helper"&&S.arch==="beginner"&&S.jlv>=10&&hasBasic("arch")&&!S.q.arch))questMark(o.sx,o.sy-132)}
-      else if(c.me){nameTag(o.sx,o.sy+14,c.name,"#ffffff",11.5);if(BF.logging>0&&!c.dead)logOrbit(o.sx,o.sy);if(BF.accel>0&&!c.dead)accelAura(o.sx,o.sy);if(BF.star>0&&!c.dead)starAura(o.sx,o.sy);if(c.status&&c.sit&&!c.dead)statusPlate(o.sx,o.sy-74,c.status);if(player.casting&&!c.dead){if(player.casting.id==="fire_bolt")fireRune(o.sx,o.sy);if(player.casting.id==="timber")timberCharge(o.sx,o.sy);if(player.casting.id==="logging")logCharge(o.sx,o.sy);castBar(o.sx,o.sy-(S.idle?96:82))}
+      else if(c.me){nameTag(o.sx,o.sy+14,c.name,"#ffffff",11.5);if(BF.logging>0&&!c.dead)logOrbit(o.sx,o.sy);if(BF.accel>0&&!c.dead)accelAura(o.sx,o.sy);if(BF.star>0&&!c.dead)starAura(o.sx,o.sy);if(c.status&&c.sit&&!c.dead)statusPlate(o.sx,o.sy-74,c.status);if(player.casting&&!c.dead){if(player.casting.id==="fire_bolt")fireRune(o.sx,o.sy);if(player.casting.id==="timber")timberCharge(o.sx,o.sy);if(player.casting.id==="logging")logCharge(o.sx,o.sy);castBar(o.sx,o.sy-(S.idle?96:82))}if(scnG&&!c.dead)scnBar(o.sx,o.sy-82);
         if(S.idle&&!c.dead){g.font=`600 9px ${FONT}`;rr(o.sx-17,o.sy-78,34,14,7);g.fillStyle="rgba(63,198,168,.92)";g.fill();g.fillStyle="#04261d";g.textAlign="center";g.textBaseline="middle";g.fillText(t("auto"),o.sx,o.sy-70.5)}}
       else nameTag(o.sx,o.sy+14,c.name,inMyParty(c.name)?"#8ec0ff":"#bfe3ff");   // party members get the party colour
       if(c.bubble)bubble(o.sx,o.sy-(c.me&&S.idle?84:c.me&&c.status&&c.sit?104:68),typeof c.bubble.txt==="string"?c.bubble.txt:PT(c.bubble.txt));

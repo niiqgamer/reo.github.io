@@ -75,7 +75,7 @@ Every monster has one daily **Normal** hunt (15 kills, Hunt Lumite/Nebulite/Shar
 | 8 | Gather 2 Scandium Crystals in Field 03 | 800 / 450 | — |
 | 9 | Bring the crystals to Lumi (she takes both) | 3,000 / 1,800 | 100 Y |
 
-**Scandium Crystals (v23a, chapter 8):** while chapter 8 is active, **20** glowing cyan crystals (gold pulse ring) stand scattered over Field 03, at least 9 tiles apart and away from portals (`SCN_*`, `scnNodes`). Walking onto one picks it up: +1 **Scandium Crystal** (`qi_scan`, quest item, cannot be sold). The crystal vanishes and a new one grows at a random spot elsewhere. At most **2** can be carried (`SCN_CAP`); a 3rd is refused with a toast. The positions are not saved (new spots after a reload). Chapter 9 takes the 2 crystals (`take`).
+**Scandium Crystals (v23a, chapter 8):** while chapter 8 is active, **20** glowing cyan crystals (gold pulse ring) stand scattered over Field 03, at least 9 tiles apart and away from portals (`SCN_*`, `scnNodes`). Standing still on one starts a **2 s gather bar** over the hero ("Gathering…", `SCN_T`, `scnG`, `scnBar`); walking off, any new move order, death or a warp cancels it. When the bar fills: +1 **Scandium Crystal** (`qi_scan`, quest item, cannot be sold). The crystal vanishes and a new one grows at a random spot elsewhere. At most **2** can be carried (`SCN_CAP`); a 3rd is refused with a toast. The positions are not saved (new spots after a reload). Chapter 9 takes the 2 crystals (`take`).
 
 Old saves: a save that already finished the old 8 chapters gets the quest back at chapter 9 (return to Lumi). Kill progress that is already above the new goal of 3 completes on the next kill.
 
