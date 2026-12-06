@@ -1,6 +1,6 @@
 # REO (Rare Earth Online): Docs Index
 
-> Synced with `index.html` v22k. Read `REO-INSTRUCTIONS.md` first; it is the rulebook.
+> Synced with `index.html` v22m. Read `REO-INSTRUCTIONS.md` first; it is the rulebook.
 
 ## Core
 | File | What it covers |
@@ -41,6 +41,7 @@
 | File | What it covers |
 |---|---|
 | UI-UX.md | Screen layouts and components (not re-checked line by line) |
+| PIXEL-HEROES.md | Pixel-art heroes (Settings > Graphic > Pixel hero, test): 5 jobs × 2 sexes × 8 directions, walk and attack frames, colour swaps |
 | COMBAT-TEST-REPORT.md | Simulator results and balance evidence (historical) |
 | `../hero-poses.html` | Preview sheet of the code-drawn hero: 8 poses × 8 directions, gender / hairstyle / colour pickers. Re-sync with `python3 hero-poses-sync.py` after any `drawHero8` change |
 
@@ -50,7 +51,13 @@
 - Equipment: 5 classes × 10 slots × 10 tiers × 5 rarities = **2,500** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
 
-## Changes in v22k (this update)
+## Changes in v22m (this update)
+- **Pixel hero: sit, hurt and death (NIIQ).** Sitting lowers the body into a lap (side view: knees forward). Taking damage flashes white with red sparks, then the body recoils with the eyes shut. Dying: red flash → drops to the knees → falls backward → lies on its back with a puff of dust, instead of the old tipped-over rotation. Every job, sex and direction. Details in `PIXEL-HEROES.md`.
+
+## Changes in v22l
+- **Pixel-art heroes (NIIQ, test).** New switch **Settings > Graphic > Pixel hero** (`S.pxHero`, off by default). When on, the player is drawn as a 48 × 64 pixel sprite instead of the code-drawn hero (or sprite set / classic chibi), also in the portrait and HUD avatar. Outfit and hairstyle follow the job: Beginner (blue), Fighter (red), Ranger (green), Spellcaster (purple), Supporter (yellow), male and female. With the **My character** look the creator's hair and eye colours recolour the sprite; with Male / Female the job's own colours and that sex are used. 8 directions (SW / W / NW mirror SE / E / NE), 4 walk frames, blink, and each job's attack frames with effects (knife arc, greatsword arc with sparks, arrow, fireball and magic circle, holy halo and healing crosses). Spell casting holds a charge frame. Sitting, hurt and death use the idle frame (death keeps the tipped-over rotation). Frames are cached; the rest of the look is pre-rendered one frame per drawn frame. See `PIXEL-HEROES.md`.
+
+## Changes in v22k
 - **Hero head from the side (NIIQ).** In the 3/4 views (SE, SW) and the side view (E, W) the face no longer looks like a mask: the face and skull share one outline and one skin gradient. In 3/4 views the hair now covers the back of the head behind the ear, with a hairline curving in front of the ear, for every hairstyle; spiky / upright get nape tips; the bald head has no seam; the afro gets an outline behind the jaw. `UI-UX.md` §28.
 - **`hero-poses.html`** (repo root): a preview sheet of the main character, every pose in every direction, with the creator's gender / hairstyle / colour choices. `hero-poses-sync.py` copies `drawHero8` and the creator palettes into it from `index.html`; run it after any change to the hero.
 
