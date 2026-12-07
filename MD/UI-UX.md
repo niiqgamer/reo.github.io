@@ -200,7 +200,7 @@ Every earlier feature is still there; Status is where the old right-hand panel w
 - On phones windows stop above the menu bar, so the menu is always reachable.
 - Esc closes the item detail first, then everything. **M** opens the World Map.
 
-**Settings:** Graphic | Sound | Other | Account. Each setting has a short description and, for switches, an ON/OFF label. (**v20.11:** Graphic also has Character look, see §27.)
+**Settings:** Graphic | Sound | Other | Account. Each setting has a short description and, for switches, an ON/OFF label. (**v20.11:** Graphic also has Character look, see §27. **v23b:** and Damage numbers, see §14a.)
 
 
 ---
@@ -271,6 +271,22 @@ Damage numbers the player deals now use a bouncy cartoon style. Drawn on the gam
 - The old "!" after a critical number is gone; the label replaces it.
 - Unchanged: MISS, damage taken by the player, `+EXP` / `+Sc` / item floats, boss warnings (they still use the old `dmg` style without `pop`).
 - Changed in code: `applyHit` (adds `pop`, `crit`, longer life for crits) and `drawFx` (new branch before the old `dmg` branch).
+
+### 14a. Damage-number font presets (v23b)
+Settings > Graphic > **Damage numbers** lets the player pick a font preset and a size. Both are saved (`S.dmgFont`, `S.dmgSize`; unknown values, including the test presets comic, pixel, neon, royal and clean that were dropped before release, fall back to `classic` / `m`). Every `k:"dmg"` number (pop and old style, including the CRITICAL! label, MISS, damage taken and status words) is drawn through `dmgDraw(ctx,txt,x,y,size,colour,outline)`; the colours, sizes and animation in the table above are unchanged. `+EXP` / item floats (`k:"float"`) keep Kanit.
+
+The buttons follow the order of `DMGF`: Combo first, then Classic. Classic stays the default.
+
+| Preset (`DMGF` key) | Font | Look | Size scale |
+|---|---|---|---|
+| Combo `combo` (first button) | Lilita One | drawn one character at a time by `digDraw`: slanted (skew −0.2), each digit overlaps the one before by 10%, the first digit ×1.22, digits bob up/down; dark rim (24% of size), white rim (12%), 3-stop gradient from `DPAL` by hit colour (normal pink, critical gold-orange, Overload orange, weak point blue, damage taken purple); commas dropped | 1.15 |
+| Classic `classic` (default) | Kanit 700 | dark navy outline (the v18.4 look) | 1 |
+
+- **Combo stacking:** with a preset that has `stack`, every hit number over a monster (and MISS) gets a `row` and a height `yo` from `dmgRow(mo,lab)`: one row above the highest number still showing over that monster (wraps to the first row after 9), so quick multi-hits pile up in a column straight above the monster (no sideways scatter, rise 10 px). Rows are 26 px apart; a row whose number has a word (`lab`: critical or Overload) leaves 40 px above it instead. Heights are scaled by the size setting. In this mode criticals are 24 px (not 30). The CRITICAL! / OVERLOAD! word (15 px) is centred above the number and overlaps its top edge (centre at −0.66 × number size), drawn after the number so it sits on top. The word is laid out like the digits by `digLay` / `digDraw`: split into graphemes with `Intl.Segmenter` (Thai vowels and tone marks stay on their letter), slanted, gradient by hit colour, but with thinner rims (dark 20%, white 9%), half the bob, extra spacing 8% (Latin) / 2% (Thai, Japanese) and no overlap; non-Latin words use Kanit / Noto Sans JP 700.
+
+- Size: Small ×0.8, Medium ×1, Large ×1.25 (on top of the preset scale).
+- Lilita One comes from the same Google Fonts link as Kanit; `dmgFontLoad()` asks for it on load and on change. Thai / Japanese words in Combo use Kanit / Noto Sans JP.
+- The settings page shows the two presets as buttons (2 columns) with a sample "1,234", and a preview strip (normal, critical, weak point, MISS, damage taken) drawn by `dmgPrev()` after each window render.
 
 
 ---

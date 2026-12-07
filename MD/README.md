@@ -51,6 +51,9 @@
 - Equipment: 5 classes × 10 slots × 10 tiers × 5 rarities = **2,500** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
 
+## Changes in v23b (this update)
+- **Damage-number font presets.** Settings > Graphic > Damage numbers has two presets, Combo (first button) and Classic (default), plus Small / Medium / Large and a live preview. Saved as `S.dmgFont` / `S.dmgSize`; unknown values fall back to Classic / Medium. **Combo:** chunky slanted Lilita One digits drawn one by one with a white and a dark rim and a gradient by hit colour (pink normal, gold critical, orange Overload, blue weak point, purple damage taken); quick hits on the same monster stack upward in rows, and the CRITICAL! / OVERLOAD! word sits over the top of its number in the same style, in all three languages. `UI-UX.md` §14a, wiki.
+
 ## Changes in v23a
 - **Main quest: Field 01 ×5, Field 03 Scandium Crystals.** Chapter 4 now needs 5 kills in Field 01. Chapter 8 (was 3 kills in Field 03) is a new `gather` objective: 20 Scandium Crystals glow around Field 03; standing on one fills a 2 s gather bar (moving cancels it), then gives a `qi_scan` quest item (carry 2 at most), and the crystal regrows somewhere else. Chapter 9 hands both to Lumi. Saves need no migration (same chapter count). Docs: `QUESTS.md`, `FIELD-03.md`, `ITEMS.md`, wiki.
 - **Starting potions: 50 / 50.** A new character starts with 50 Red Potions and 50 Blue Potions (was 3 / 2). Old saves are not topped up. Docs: `ITEMS.md` §2, wiki.
