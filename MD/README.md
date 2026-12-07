@@ -1,6 +1,6 @@
 # REO (Rare Earth Online): Docs Index
 
-> Synced with `index.html` v22k. Read `REO-INSTRUCTIONS.md` first; it is the rulebook.
+> Synced with `index.html` v22m. Read `REO-INSTRUCTIONS.md` first; it is the rulebook.
 
 ## Core
 | File | What it covers |
@@ -41,6 +41,7 @@
 | File | What it covers |
 |---|---|
 | UI-UX.md | Screen layouts and components (not re-checked line by line) |
+| PIXEL-HEROES.md | Pixel-art heroes (Settings > Graphic > Pixel hero, test): 5 jobs × 2 sexes × 8 directions, walk and attack frames, colour swaps |
 | COMBAT-TEST-REPORT.md | Simulator results and balance evidence (historical) |
 | `../hero-poses.html` | Preview sheet of the code-drawn hero: 8 poses × 8 directions, gender / hairstyle / colour pickers. Re-sync with `python3 hero-poses-sync.py` after any `drawHero8` change |
 
@@ -50,20 +51,24 @@
 - Equipment: 5 classes × 10 slots × 10 tiers × 5 rarities = **2,500** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
 
-## Changes in v22p (this update)
-- **Damage numbers: two presets only.** Combo is the first button and Classic stays the default; Comic, Pixel, Neon, Royal and Clean are gone (saves that used them fall back to Classic), and their four Google Fonts are no longer loaded. `UI-UX.md` §14a, wiki.
+## Changes in v23b (this update)
+- **Damage-number font presets.** Settings > Graphic > Damage numbers has two presets, Combo (first button) and Classic (default), plus Small / Medium / Large and a live preview. Saved as `S.dmgFont` / `S.dmgSize`; unknown values fall back to Classic / Medium. **Combo:** chunky slanted Lilita One digits drawn one by one with a white and a dark rim and a gradient by hit colour (pink normal, gold critical, orange Overload, blue weak point, purple damage taken); quick hits on the same monster stack upward in rows, and the CRITICAL! / OVERLOAD! word sits over the top of its number in the same style, in all three languages. `UI-UX.md` §14a, wiki.
 
-## Changes in v22o
-- **Combo: the CRITICAL! / OVERLOAD! word now sits over the top of the number** (it was beside it and made the row too long). Rows with a word leave a little more space above them. `UI-UX.md` §14a.
+## Changes in v23a
+- **Main quest: Field 01 ×5, Field 03 Scandium Crystals.** Chapter 4 now needs 5 kills in Field 01. Chapter 8 (was 3 kills in Field 03) is a new `gather` objective: 20 Scandium Crystals glow around Field 03; standing on one fills a 2 s gather bar (moving cancels it), then gives a `qi_scan` quest item (carry 2 at most), and the crystal regrows somewhere else. Chapter 9 hands both to Lumi. Saves need no migration (same chapter count). Docs: `QUESTS.md`, `FIELD-03.md`, `ITEMS.md`, wiki.
+- **Starting potions: 50 / 50.** A new character starts with 50 Red Potions and 50 Blue Potions (was 3 / 2). Old saves are not topped up. Docs: `ITEMS.md` §2, wiki.
+- **Login screen: galaxy background.** The floating crystal shards are replaced by an animated galaxy canvas (`GX`, `.au-gx`): nebulae, a turning spiral galaxy, twinkling and shooting stars, and the ringed planet Rare Earth drifting across the screen every 70 s on a loop. Still frame under reduced motion; stops once the game starts. Docs: `UI-UX.md` §8.
+- **Character creator: galaxy background + pixel hero.** Same galaxy canvas as the login screen (`AUTH.galaxy`). The preview is now the pixel hero of the current job (`ccPx`); the steps are Gender → Hair colour → Eye colour → Name (hairstyle and outfit follow the job). Confirming turns the Pixel hero on, and `S.pxHero` now defaults to on. Docs: `UI-UX.md` §28 / §28b, `PIXEL-HEROES.md`, wiki.
 
-## Changes in v22n
-- **Combo: CRITICAL! / OVERLOAD! labels are back.** The word sits left of the number in the same row and is drawn in the Combo style (slanted letters, rims, gradient), in all three languages. `UI-UX.md` §14a.
+## Changes in v23
+- **Beginner basic attack splashes.** Every Beginner basic attack deals 100% ATK to the target and 60% ATK to every other monster in the 5 × 5 square round it (only when the main hit lands; splash hits cannot crit). Code: `ARCH.beginner.basic.splash` / `splashR` (2.5), in `basicAttack` and the idle simulator. Details in `JOBS.md` §1b and `COMBAT-FORMULAS.md`.
+- **Walk speed +20%.** The player walks at **4.32 tiles/s** (was 3.6), `PLAYER_SPEED`. Accelerator (+25%) and Soaked (×0.65) still multiply it. The idle simulator uses the same speed.
 
 ## Changes in v22m
-- **Combo damage numbers.** A 7th preset in Settings > Graphic > Damage numbers: chunky slanted digits drawn one by one with a white and a dark rim and a pink (normal) / gold (critical) / blue (weak point) / purple (damage taken) gradient; quick hits on the same monster stack upward in rows. `UI-UX.md` §14a, wiki.
+- **Pixel hero: sit, hurt and death (NIIQ).** Sitting lowers the body into a lap (side view: knees forward). Taking damage flashes white with red sparks, then the body recoils with the eyes shut. Dying: red flash → drops to the knees → falls backward → lies on its back with a puff of dust, instead of the old tipped-over rotation. Every job, sex and direction. Details in `PIXEL-HEROES.md`.
 
 ## Changes in v22l
-- **Damage-number font presets.** Settings > Graphic > Damage numbers: Classic (default), Comic, Pixel, Neon, Royal, Clean, plus Small / Medium / Large, with a live preview. Saved per character (`S.dmgFont`, `S.dmgSize`). `UI-UX.md` §14a, wiki.
+- **Pixel-art heroes (NIIQ, test).** New switch **Settings > Graphic > Pixel hero** (`S.pxHero`, off by default). When on, the player is drawn as a 48 × 64 pixel sprite instead of the code-drawn hero (or sprite set / classic chibi), also in the portrait and HUD avatar. Outfit and hairstyle follow the job: Beginner (blue), Fighter (red), Ranger (green), Spellcaster (purple), Supporter (yellow), male and female. With the **My character** look the creator's hair and eye colours recolour the sprite; with Male / Female the job's own colours and that sex are used. 8 directions (SW / W / NW mirror SE / E / NE), 4 walk frames, blink, and each job's attack frames with effects (knife arc, greatsword arc with sparks, arrow, fireball and magic circle, holy halo and healing crosses). Spell casting holds a charge frame. Sitting, hurt and death use the idle frame (death keeps the tipped-over rotation). Frames are cached; the rest of the look is pre-rendered one frame per drawn frame. See `PIXEL-HEROES.md`.
 
 ## Changes in v22k
 - **Hero head from the side (NIIQ).** In the 3/4 views (SE, SW) and the side view (E, W) the face no longer looks like a mask: the face and skull share one outline and one skin gradient. In 3/4 views the hair now covers the back of the head behind the ear, with a hairline curving in front of the ear, for every hairstyle; spiky / upright get nape tips; the bald head has no seam; the afro gets an outline behind the jaw. `UI-UX.md` §28.

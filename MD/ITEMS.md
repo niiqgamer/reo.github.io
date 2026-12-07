@@ -59,17 +59,21 @@ Stackable items total **46** (12 consumables, 34 materials/ores/quest items; v19
 | Item (EN / TH) | Effect | Sell | Source |
 |---|---|---|---|
 | Lesser Red Potion / ยาแดงระดับต้น | +80 HP | 15 | Lumite, shop |
-| Red Potion / ยาแดง | +120 HP (+2% per VIT) | 30 | start, shop |
+| Red Potion / ยาแดง | +120 HP (+2% per VIT) | 30 | start (50), shop |
 | Greater Red Potion / ยาแดงชั้นสูง | +400 HP | 120 | Oculoth, Magnoculus |
-| Blue Potion / ยาฟ้า | +60 SP (+1% per INT) | 40 | start, shop |
+| Blue Potion / ยาฟ้า | +60 SP (+1% per INT) | 40 | start (50), shop |
 | Greater Blue Potion / ยาฟ้าชั้นสูง | +200 SP | 110 | Cryoculus, shop |
-| Apple / แอปเปิล | +30 HP | 8 | start |
-| Fly Wing / ปีกบิน | random teleport on this map | 60 | start, shop |
+| Apple / แอปเปิล | +30 HP | 8 | start (8) |
+| Fly Wing / ปีกบิน | random teleport on this map | 60 | start (2), shop |
 | Glowmoss Herb / สมุนไพรเรืองแสง | +1.5% Max HP per second, 15 s | 40 | Crawlix, Nebulite |
 | Ember Root / รากเอมเบอร์ | **+10% ATK**, 60 s | 50 | Shardback |
 | Frost Bloom / ดอกไม้น้ำแข็ง | **+15% DEF**, 60 s | 50 | Glacilite |
 | Sage Leaf / ใบเซจ | **+50% SP regen**, 60 s | 45 | Rimeback |
 | Aether Dew / น้ำค้างอีเธอร์ | +40% Max SP | 60 | (shop later) |
+
+**Quest item (v23a):** `qi_scan` Scandium Crystal / แร่สแกนเดียม: picked up from the crystals in Field 03 during the main quest, carry at most 2, handed to Lumi.
+
+**Starting bag (v23a):** a new character starts with 50 Red Potions, 50 Blue Potions, 8 Apples and 2 Fly Wings (`S.inv` defaults). Existing saves keep what they have.
 
 Herbs and potions use the hotbar/inventory "Use" button. A usable item can also be dragged from the bag onto any hotbar slot (`UI-UX.md` §25); gear, materials and quest items cannot go on the bar. Buffs show as icons under the character card.
 

@@ -139,7 +139,7 @@ Title "Inventory" / "คลังของ". Full rules in `ITEMS.md` §5. Layou
 ---
 
 ## 8. Login page (v14)
-Full-screen page shown before the game. Dark violet background with floating crystal shards and the Gadolinium crystal as the logo. Three tabs (Login, Register, Guest), a Thai / EN / 日本語 switch at the top right, a password strength bar on Register, and a small note that accounts are stored in this browser only. Works on phones (single column, 16 px inputs so iOS does not zoom, scrolls when the form is taller than the screen). Details and rules: `ACCOUNTS.md`.
+Full-screen page shown before the game. The background is an animated galaxy drawn on one canvas (`GX` in the accounts script, class `.au-gx`): nebula clouds, a slowly turning spiral galaxy at the upper right, twinkling stars drifting left, a shooting star every 5–11 s, and the ringed planet **Rare Earth** (teal seas, green lowlands, violet crystal highlands, slowly turning, lit from the galaxy) crossing the screen from bottom-left to top-right once every 70 s, then looping. The loop stops when the login screen closes; with reduced motion it draws one still frame. The Gadolinium crystal is the logo. The form card is slightly see-through (88%). Three tabs (Login, Register, Guest), a Thai / EN / 日本語 switch at the top right, a password strength bar on Register, and a small note that accounts are stored in this browser only. Works on phones (single column, 16 px inputs so iOS does not zoom, scrolls when the form is taller than the screen). Details and rules: `ACCOUNTS.md`.
 
 
 ---
@@ -200,7 +200,7 @@ Every earlier feature is still there; Status is where the old right-hand panel w
 - On phones windows stop above the menu bar, so the menu is always reachable.
 - Esc closes the item detail first, then everything. **M** opens the World Map.
 
-**Settings:** Graphic | Sound | Other | Account. Each setting has a short description and, for switches, an ON/OFF label. (**v20.11:** Graphic also has Character look, see §27. **v22l:** and Damage numbers, see §14a.)
+**Settings:** Graphic | Sound | Other | Account. Each setting has a short description and, for switches, an ON/OFF label. (**v20.11:** Graphic also has Character look, see §27. **v23b:** and Damage numbers, see §14a.)
 
 
 ---
@@ -272,17 +272,17 @@ Damage numbers the player deals now use a bouncy cartoon style. Drawn on the gam
 - Unchanged: MISS, damage taken by the player, `+EXP` / `+Sc` / item floats, boss warnings (they still use the old `dmg` style without `pop`).
 - Changed in code: `applyHit` (adds `pop`, `crit`, longer life for crits) and `drawFx` (new branch before the old `dmg` branch).
 
-### 14a. Damage-number font presets (v22l, trimmed to two in v22p)
-Settings > Graphic > **Damage numbers** lets the player pick a font preset and a size. Both are saved (`S.dmgFont`, `S.dmgSize`; unknown values, including the presets removed in v22p (comic, pixel, neon, royal, clean), fall back to `classic` / `m`). Every `k:"dmg"` number (pop and old style, including the CRITICAL! label, MISS, damage taken and status words) is drawn through `dmgDraw(ctx,txt,x,y,size,colour,outline)`; the colours, sizes and animation in the table above are unchanged. `+EXP` / item floats (`k:"float"`) keep Kanit.
+### 14a. Damage-number font presets (v23b)
+Settings > Graphic > **Damage numbers** lets the player pick a font preset and a size. Both are saved (`S.dmgFont`, `S.dmgSize`; unknown values, including the test presets comic, pixel, neon, royal and clean that were dropped before release, fall back to `classic` / `m`). Every `k:"dmg"` number (pop and old style, including the CRITICAL! label, MISS, damage taken and status words) is drawn through `dmgDraw(ctx,txt,x,y,size,colour,outline)`; the colours, sizes and animation in the table above are unchanged. `+EXP` / item floats (`k:"float"`) keep Kanit.
 
 The buttons follow the order of `DMGF`: Combo first, then Classic. Classic stays the default.
 
 | Preset (`DMGF` key) | Font | Look | Size scale |
 |---|---|---|---|
-| Combo `combo` (v22m, first button) | Lilita One | drawn one character at a time by `digDraw`: slanted (skew −0.2), each digit overlaps the one before by 10%, the first digit ×1.22, digits bob up/down; dark rim (24% of size), white rim (12%), 3-stop gradient from `DPAL` by hit colour (normal pink, critical gold-orange, Overload orange, weak point blue, damage taken purple); commas dropped | 1.15 |
+| Combo `combo` (first button) | Lilita One | drawn one character at a time by `digDraw`: slanted (skew −0.2), each digit overlaps the one before by 10%, the first digit ×1.22, digits bob up/down; dark rim (24% of size), white rim (12%), 3-stop gradient from `DPAL` by hit colour (normal pink, critical gold-orange, Overload orange, weak point blue, damage taken purple); commas dropped | 1.15 |
 | Classic `classic` (default) | Kanit 700 | dark navy outline (the v18.4 look) | 1 |
 
-- **Combo stacking:** with a preset that has `stack`, every hit number over a monster (and MISS) gets a `row` and a height `yo` from `dmgRow(mo,lab)`: one row above the highest number still showing over that monster (wraps to the first row after 9), so quick multi-hits pile up in a column straight above the monster (no sideways scatter, rise 10 px). Rows are 26 px apart; a row whose number has a word (`lab`: critical or Overload) leaves 40 px above it instead. Heights are scaled by the size setting. In this mode criticals are 24 px (not 30). **v22o:** the CRITICAL! / OVERLOAD! word (15 px) is centred above the number and overlaps its top edge (centre at −0.66 × number size), drawn after the number so it sits on top. The word is laid out like the digits by `digLay` / `digDraw`: split into graphemes with `Intl.Segmenter` (Thai vowels and tone marks stay on their letter), slanted, gradient by hit colour, but with thinner rims (dark 20%, white 9%), half the bob, extra spacing 8% (Latin) / 2% (Thai, Japanese) and no overlap; non-Latin words use Kanit / Noto Sans JP 700.
+- **Combo stacking:** with a preset that has `stack`, every hit number over a monster (and MISS) gets a `row` and a height `yo` from `dmgRow(mo,lab)`: one row above the highest number still showing over that monster (wraps to the first row after 9), so quick multi-hits pile up in a column straight above the monster (no sideways scatter, rise 10 px). Rows are 26 px apart; a row whose number has a word (`lab`: critical or Overload) leaves 40 px above it instead. Heights are scaled by the size setting. In this mode criticals are 24 px (not 30). The CRITICAL! / OVERLOAD! word (15 px) is centred above the number and overlaps its top edge (centre at −0.66 × number size), drawn after the number so it sits on top. The word is laid out like the digits by `digLay` / `digDraw`: split into graphemes with `Intl.Segmenter` (Thai vowels and tone marks stay on their letter), slanted, gradient by hit colour, but with thinner rims (dark 20%, white 9%), half the bob, extra spacing 8% (Latin) / 2% (Thai, Japanese) and no overlap; non-Latin words use Kanit / Noto Sans JP 700.
 
 - Size: Small ×0.8, Medium ×1, Large ×1.25 (on top of the preset scale).
 - Lilita One comes from the same Google Fonts link as Kanit; `dmgFontLoad()` asks for it on load and on change. Thai / Japanese words in Combo use Kanit / Noto Sans JP.
@@ -702,12 +702,13 @@ The player's own character is now drawn in code (`drawHero8`), with the look cho
 
 ### Character creator (`#cc`, `openCreator`)
 - **When:** right after login / register / guest, whenever the save has no appearance (`S.app` is empty). This covers new characters and older saves (once). Also from **Settings > Graphic > Appearance > Edit**, and when Character look is switched to My character without an appearance.
-- **Look:** a full-screen dialog in the login screen's style (navy radial background, floating crystals, `.au-card` panels, violet-to-teal `.au-go` button, gold accents, Kanit). Desktop: preview card on the left (sticky), controls on the right. Under 760 px: preview and summary side by side on top, controls below; hairstyles in 4 columns. Under 380 px: outfits in 3 columns.
-- **Preview:** the hero on a turning magic-circle pedestal with rising motes, name plate above. **Stand / Walk** tabs, **‹ ›** turn the hero through the 8 directions. Chips under it sum up the choices.
-- **Steps:** 1 Gender (Male / Female) → 2 Hairstyle (7 per gender, head thumbnails drawn live in the chosen colours) → 3 Hair colour (8) → 4 Eye colour (6) → 5 Outfit colour (5, the first is the default) → 6 Character name.
+- **Look:** a full-screen dialog in the login screen's style (the login screen's animated galaxy canvas, `AUTH.galaxy` → `GX`; `.au-card` panels, violet-to-teal `.au-go` button, gold accents, Kanit). Desktop: preview card on the left (sticky), controls on the right. Under 760 px: preview and summary side by side on top, controls below.
+- **Preview (v23a):** the **pixel hero** (`ccPx` → `PXH.frame`) of the current job (`PXJ[S.arch]`, Beginner for new characters) in the chosen sex and hair / eye colours, 7.2 canvas px per sprite pixel, blinking now and then; walk cycles at 6 frames/s. It stands on a turning magic-circle pedestal with rising motes, name plate above. **Stand / Walk** tabs, **‹ ›** turn the hero through the 8 directions. Chips under it sum up the choices.
+- **Steps (v23a):** 1 Gender (Male / Female) → 2 Hair colour (8, with the note `cc_hair_job`: the hairstyle comes with the job) → 3 Eye colour (6) → 4 Character name. Hairstyle and outfit colour are no longer offered (the pixel hero takes both from the job); `S.app.style` / `suit` keep their defaults for the code-drawn hero.
 - **Gender switch:** resets the hairstyle to that gender's first style; hair and eye colour also move to that gender's default unless the player already picked them.
 - **Name:** prefilled with the current name. Same rules as the login screen (2–12 letters, numbers, `_`, `-`, spaces; reserved names refused, via `AUTH.nameOK`). Live counter and error line; ⚄ picks a random name. The confirm button is disabled until the name is valid. A changed name is written to `player.name`, the session and the account record (`AUTH.rename`).
-- **Buttons:** **Randomise all**; first time **Start adventure**; from Settings **Cancel** and **Save** (toast "Appearance saved."). Enter in the name field confirms.
+- **Confirming** also turns the Pixel hero on (`S.pxHero=true`).
+- **Buttons:** **Randomise all** (sex, hair and eye colour); first time **Start adventure**; from Settings **Cancel** and **Save** (toast "Appearance saved."). Enter in the name field confirms.
 - Language switches re-render it (`applyI18n` → `ccRender`).
 
 ### Appearance data (`S.app`)
@@ -728,6 +729,11 @@ The player's own character is now drawn in code (`drawHero8`), with the look cho
 - **Game pose order** (`drawHeroApp`): dead → death (from `player.dieAt`) · casting → cast · walking → walk · pose flash (`player.pose` / `poseT`) → cast for magic, bow for Rangers, sword attack for the rest · hurt (`player.hurtT`, 0.4 s after taking damage) → hit · sitting → sit · else idle.
 - Portraits (player card, Character window doll, Status portrait) use the front view, like the sprites. Other players and NPCs still use the chibi.
 - **Preview sheet:** `hero-poses.html` (repo root) draws all 8 poses × 8 directions with the creator's options. Its hero code is copied from `index.html` by `python3 hero-poses-sync.py`; run it after every change to `drawHero8` and review the sheet.
+
+## 28b. Pixel hero switch (v22l, test)
+- **Settings > Graphic > Pixel hero** (ตัวละคร Pixel (ทดลอง)): an ON/OFF switch under Character look, saved as `S.pxHero` (default `true` since v23a; confirming the character creator also turns it on). Strings `set_px`, `set_px_d` (en / th / jp).
+- When on, `heroOn()` is true for every look and `drawHero` hands the player to `drawHeroPx` (details in `PIXEL-HEROES.md`). The character creator preview uses the pixel hero too (v23a).
+- Switching redraws the HUD avatar at once (`drawAvatar`).
 
 ## 29. Monster status looks (v21e)
 Status effects on monsters are drawn in `drawMon` (helpers `stRecolor`, `stIceBack`, `stIceFront`, `stStone`, `stFire`, `stStars`). For Freeze, Petrifaction and Burning the monster's own drawing is redrawn off-screen, recoloured with canvas blend modes and masked back to its shape (`stRecolor`: two shared off-screen canvases, so it works with every monster sprite and needs no `ctx.filter`). Shapes use a steady random per monster (`stR`), so crystals and cracks do not jump between frames.
