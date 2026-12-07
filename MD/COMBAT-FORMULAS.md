@@ -54,6 +54,8 @@ crit   = ⌊(statusATK + weaponATK + mastery) × skill% × element × bonus × 1
 
 
 ## 2b. Casting, cooldown and Global Delay (v20.9)
+
+**v23c: Spellcaster skills have no cast (VCT / FCT) and no Global Delay**; they go off the moment they are used and only their own cooldown limits them (`SKILL-SPEC.md` §1, §3–3g). The rules below still apply to the other archetypes' skills.
 Every skill can have up to four timing values. A value a skill does not state is 0.
 
 | Value | Field | What it does | Reduced by |
@@ -136,7 +138,7 @@ Neutral and Holy deal 1.0 to these elements. Elemental Attunement adds +0.05 per
 
 **Status debuffs (v20.18, Burning v21e).** A **Frozen** monster (Freezer) takes **+0.5** on the Wind multiplier, a **Petrified** one (Petrifaction) **+0.5** on the Fire multiplier, a **Burning** one (Fire Bolt) **+0.5** on the Water multiplier, added after the table and Attunement: `element = table (+ Attunement) + 0.5`. Freeze and Petrifaction stop the monster from moving and attacking; Burning does not, but it burns for `magicHit(ratio 0.1, Fire)` every second (no Overload). A new Freeze ends Burning.
 
-**Splash (v21e).** Fire Bolt (every fireball that hits) and Freezer (only while its target is Frozen) hit every other monster in a square round the target (Fire Bolt 3 × 3, Freezer 5 × 5 since v22j) round the target for **50%** of the skill's MATK ratio, same element, no Overload. ⚠ Placeholders until NIIQ gives them: chance `skill% × (1 − MDEF%) − LUK/5`, time `3–7 s by skill level × (1 − MDEF%)`, bosses immune (`SKILL-SPEC.md` §3h).
+**Splash (v23c).** Every Fire Bolt fireball that hits also hits every other monster in a 5 × 5 square round the target for a flat **70% MATK**, Fire, no Overload (v21e–v22j: 3 × 3 at 50% of the fireball; Freezer's splash while Frozen is gone since v23c, it hits a 5 × 5 area round the caster itself). ⚠ Placeholders until NIIQ gives them: chance `skill% × (1 − MDEF%) − LUK/5`, time `3–7 s by skill level × (1 − MDEF%)`, bosses immune (`SKILL-SPEC.md` §3h).
 
 | Monster | Lv | Element | HP | ATK | Hard DEF | Soft DEF | MDEF | HIT | FLEE |
 |---|---|---|---|---|---|---|---|---|---|

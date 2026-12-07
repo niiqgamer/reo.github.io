@@ -1946,11 +1946,11 @@ const SK={
  aim_strike:{arch:"ranger",kind:"phys",ratio:2,sp:10,cd:1,gd:1,vct:.5,fct:.5,gap:.1,range:12,ranged:true,canCrit:true,critMul:.5,split:3,splitCh:.38,splash:.5,splashR:1.5,lv:10,ic:"aim"},   // v21h: 1 arrow of ratio x ATK in total; splitCh: it splits into `split` arrows (0.1 s apart) that share the ratio; every arrow splashes 50% of its share on a 3x3 square
  aiming_shower:{arch:"ranger",kind:"phys",ratio:2.5,sp:20,cd:1,gd:.1,vct:.5,fct:.5,range:12,ranged:true,knock:2,lv:10,ic:"arrows"},   // 1 arrow, pushes the target 2 tiles back (bosses too), cannot crit. v22a: FCT 0.5, VCT 0.5, GD 0.1, CD 1
  // spellcaster — Casting (DEX and INT shorten the variable cast) + elemental weakness; spells never miss
- fire_bolt:{arch:"spellcaster",kind:"magic",elem:"fire",ratio:1.6,hits:10,sp:32,cd:0,gd:.5,vct:0,fct:.5,gap:.1,range:7,overMul:.5,splash:.5,splashR:1.5,st:"brn",stCh:.7,stDur:7,debuff:true,lv:5,ic:"flame"},   // v20.18: Lv 5 row (Lv 1-5); skAt() gives every level (SKILL-SPEC.md §3)
- freezer:{arch:"spellcaster",kind:"magic",elem:"water",ratio:2.0,sp:25,cd:0,gd:.5,vct:.5,fct:.2,range:7,st:"frz",stCh:.75,stDur:7,debuff:true,splash:.5,splashR:2.5,splashOn:"frz",lv:5,ic:"snow"},   // v20.18 (was Frost Nova): 1 enemy + Freeze (Wind resistance -50%)
- lightning_spear:{arch:"spellcaster",kind:"magic",elem:"wind",ratio:1.8,hits:10,sp:46,cd:0,gd:1,vct:1,fct:.5,gap:.1,range:7,aoe:2.5,at:"target",sq:true,ground:true,overMul:.5,lv:5,ic:"bolt"},   // v20.18: ground magic, spears fall 0.1 s apart on a 5x5 area fixed where the cast started
- petrifaction:{arch:"spellcaster",kind:"magic",elem:"earth",ratio:1.4,sp:35,cd:0,gd:0,vct:.5,fct:.2,aoe:3.5,at:"self",sq:true,st:"ptr",stCh:.75,stDur:7,debuff:true,lv:5,ic:"rock"},   // v20.18 (was Stone Spike): Self Cast, 7x7 around the caster + Petrifaction (Fire resistance -50%)
- overload_energy:{arch:"spellcaster",kind:"buff",buff:"overEn",over:5,dur:100,sp:110,cd:100,gd:1,vct:.5,fct:0,area:6.5,lv:5,ic:"sparkle"},   // v20.6: Lv 5 row; skAt() gives every level. +Lv% Overload Rate to self and party within 6 tiles (12x12). SP 50/65/80/95/110
+ fire_bolt:{arch:"spellcaster",kind:"magic",elem:"fire",ratio:1.6,hits:10,sp:32,cd:2,gap:.1,range:7,overMul:.5,splashFlat:.7,splashR:2.5,st:"brn",stCh:.7,stDur:7,debuff:true,lv:5,ic:"flame"},   // v20.18: Lv 5 row (Lv 1-5); skAt() gives every level (SKILL-SPEC.md §3). v23c: no cast / Global Delay, CD 2 s; every fireball splashes 70% MATK on a 5x5 square
+ freezer:{arch:"spellcaster",kind:"magic",elem:"water",ratio:1.2,hits:5,gap:.3,sp:25,cd:1,aoe:2.5,at:"self",sq:true,st:"frz",stCh:.75,stDur:7,debuff:true,lv:5,ic:"snow"},   // v23c: Self Cast, waves of cold on the 5x5 square round the caster + Freeze (Wind resistance -50%); no cast / Global Delay, CD 1 s
+ lightning_spear:{arch:"spellcaster",kind:"magic",elem:"wind",ratio:6,hits:10,sp:46,cd:3,gap:.1,range:7,aoe:2.5,at:"target",sq:true,ground:true,overMul:.5,lv:5,ic:"bolt"},   // v20.18: ground magic, spears fall 0.1 s apart on a 5x5 area fixed where it was used. v23c: 120-600% MATK per spear (NIIQ: per spear), no cast / Global Delay, CD 3 s
+ petrifaction:{arch:"spellcaster",kind:"magic",elem:"earth",ratio:1.2,hits:5,gap:.1,sp:35,cd:1.5,aoe:3.5,at:"self",sq:true,st:"ptr",stCh:.75,stDur:7,debuff:true,lv:5,ic:"rock"},   // v20.18 (was Stone Spike): Self Cast, waves on the 7x7 around the caster + Petrifaction (Fire resistance -50%). v23c: no cast / Global Delay, CD 1.5 s
+ overload_energy:{arch:"spellcaster",kind:"buff",buff:"overEn",over:5,dur:100,sp:110,cd:100,area:6.5,lv:5,ic:"sparkle"},   // v20.6: Lv 5 row; skAt() gives every level. +Lv% Overload Rate to self and party in a 13x13 square. SP 50/65/80/95/110. v23c: no cast / Global Delay
  // supporter. v22i: Holy Light, Blessing and Sanctuary are no longer in ARCH.supporter (kept here unused). Lv rows; skAt() gives every level.
  heal:{arch:"supporter",kind:"heal",sp:40,cd:1,gd:0,vct:0,fct:0,area:3,lv:10,ic:"plus"},   // v22i (SKILL-SPEC.md §3x): Self Cast, self + party members in a 7x7 square (area 3); HP from healAmount(); Recovery Effect +Lv%
  teleport:{arch:"supporter",kind:"warp",sp:20,cd:0,gd:0,lv:2,ic:"wing"},   // v22i (§3y): Lv 1 = a random spot on this map, Lv 2 = the safe area of the nearest town
@@ -2150,12 +2150,13 @@ const TB_R=[1.3,1.6,1.9,2.2,2.5,2.8,3.1,3.4,3.7,4],TB_SP=[8,8,8,8,8,15,15,15,15,
 const GL_D=[.1,.15,.2,.25,.3,.35,.4,.45,.5,.55],GL_A=[.05,.08,.11,.14,.17,.2,.23,.26,.29,.32];   // v22e Gaslighting: soft DEF down, ATK up; time 5 s (Lv 1-5) / 10 s (Lv 6-10); SP 3+Lv; GD 0.3, CD 1
 const LG_P=[.2,.4,.6,.9,1.2,1.5,2,2.4,2.8,3.5],LG_N=[2,2,2,3,3,3,4,4,4,5],LG_SP=[20,20,20,30,30,30,40,40,40,50];   // v22h Logging (rev. 2): ATK per log, logs to bundle (max 5), SP
 const AW_R=[1.6,1.7,1.8,1.9,2,2.1,2.2,2.3,2.4,2.5];                                              // Aiming Shower: SP 20, FCT 0.1, GD 0.1   // v20.6: passives with levels too (derive reads them)
-const OE_DUR=[20,40,60,80,100];   // v22j Overload Energy Lv 1-5: +Lv% Overload Rate for 20-100 s, cooldown = duration, SP 35+15*Lv; VCT 0.5, FCT 0, Global Delay 1 s at every level; needs Elemental Attunement Lv 5
-const FB_N=[1,3,5,7,10],FB_R=[1.2,1.3,1.4,1.5,1.6],FB_SP=[12,17,22,27,32],FB_GAP=[0,.3,.3,.2,.1];   // v22j Fire Bolt: 120-160% MATK per fireball (120/390/700/1050/1600% in total), FCT 0.5, VCT 0, GD 0.5 s, CD 0
-const FB_CH=[.3,.4,.5,.6,.7];                                                                    // v21e Fire Bolt: Burning chance; each fireball splashes 50% MATK on a 3x3 square around the target
-const FZ_R=[1.1,1.3,1.5,1.7,2],FZ_CH=[.35,.45,.55,.65,.75];                                     // Freezer: SP 25, FCT 0.2, VCT 0.5, GD 0.5 s, CD 0; v22j splash 5x5
-const LS_SP=[30,34,38,42,46],LS_R=[1,1.2,1.4,1.6,1.8];                                           // v22j Lightning Spear: 2 spears per Lv, 100-180% MATK each, 0.1 s apart, FCT 0.5, VCT 1, GD 1 s, CD 0
-const PT_R=[1,1.1,1.2,1.3,1.4],PT_CH=[.3,.4,.55,.65,.75],PT_SP=[25,27,28,32,35];                  // v22j Petrifaction: 100-140% MATK, FCT 0.2, VCT 0.5, GD 0, CD 0
+/* v23c Spellcaster: no VCT, FCT or Global Delay on any spell - only the skill cooldown */
+const OE_DUR=[20,40,60,80,100];   // v22j Overload Energy Lv 1-5: +Lv% Overload Rate for 20-100 s, cooldown = duration, SP 35+15*Lv; needs Elemental Attunement Lv 5
+const FB_N=[1,3,5,7,10],FB_R=[1.2,1.3,1.4,1.5,1.6],FB_SP=[12,17,22,27,32],FB_GAP=[0,.4,.3,.2,.1];   // Fire Bolt: 120-160% MATK per fireball (120/390/700/1050/1600% in total), CD 2 s
+const FB_CH=[.3,.4,.5,.6,.7];                                                                    // Fire Bolt: Burning chance; each fireball splashes 70% MATK on a 5x5 square around the target
+const FZ_T=[1.1,2.3,3.5,4.7,6],FZ_CH=[.35,.45,.55,.65,.75];                                      // v23c Freezer: Lv waves 0.3 s apart, MATK in total (110-600%), SP 25, CD 1 s
+const LS_SP=[30,34,38,42,46],LS_R=[1.2,2.4,3.6,4.8,6];                                            // v23c Lightning Spear: 2 spears per Lv, 120-600% MATK EACH (NIIQ), 0.1 s apart, CD 3 s
+const PT_T=[1.1,2.3,3.5,4.7,6],PT_CH=[.3,.4,.55,.65,.75],PT_SP=[25,27,28,32,35];                  // v23c Petrifaction: Lv waves 0.1 s apart (Lv 1: one), MATK in total (110-600%), CD 1.5 s
 const ST_DUR=[3,4,5,6,7];   // ASSUMPTION: Burning / Freeze / Petrifaction time by skill level (not given yet), before the target's MDEF
 const skMax=id=>SKLV[id]?SKLV[id].max:1;   // every other skill is learn-only (one level) until its levels are designed
 function skAt(id,lv){
@@ -2163,9 +2164,9 @@ function skAt(id,lv){
   const L=clamp(Math.floor(lv)||SKLV[id].def,1,SKLV[id].max);
   const i=L-1;
   if(id==="fire_bolt")return Object.assign({},k,{lv:L,hits:FB_N[i],ratio:FB_R[i],sp:FB_SP[i],gap:FB_GAP[i],stCh:FB_CH[i],stDur:ST_DUR[i]});
-  if(id==="freezer")return Object.assign({},k,{lv:L,ratio:FZ_R[i],stCh:FZ_CH[i],stDur:ST_DUR[i]});
+  if(id==="freezer")return Object.assign({},k,{lv:L,hits:L,ratio:FZ_T[i]/L,stCh:FZ_CH[i],stDur:ST_DUR[i]});
   if(id==="lightning_spear")return Object.assign({},k,{lv:L,hits:2*L,ratio:LS_R[i],sp:LS_SP[i]});
-  if(id==="petrifaction")return Object.assign({},k,{lv:L,ratio:PT_R[i],stCh:PT_CH[i],sp:PT_SP[i],stDur:ST_DUR[i]});
+  if(id==="petrifaction")return Object.assign({},k,{lv:L,hits:L,ratio:PT_T[i]/L,gap:L>1?.1:0,stCh:PT_CH[i],sp:PT_SP[i],stDur:ST_DUR[i]});
   if(id==="overload_energy")return Object.assign({},k,{lv:L,over:L,dur:OE_DUR[i],cd:OE_DUR[i],sp:35+15*L});
   if(id==="focusing")return Object.assign({},k,{lv:L,focus:FO_P[i],dur:40+20*L,sp:20+5*L});
   if(id==="aim_strike")return Object.assign({},k,{lv:L,ratio:AS_R[i],split:AS_N[i],splitCh:AS_CH[i],sp:AS_SP[i]});
@@ -2206,7 +2207,7 @@ function pickSkill(ctx){
    case "spellcaster":{
     if(!ctx.buffs.overEn&&ctx.dist<=d.range&&ready("overload_energy"))return "overload_energy";   // v20.6: keep the Overload Energy buff up while fighting
     if(ctx.dist>d.range)return null;
-    // v20.18: damage per second of cast + Global Delay, times the enemies it reaches; the target's weakness and its Freeze / Petrifaction count.
+    // v20.18: damage per second of cooldown (v23c), times the enemies it reaches; the target's weakness and its Freeze / Petrifaction count.
     // A Freeze or Petrifaction the target does not have yet is worth more (it stops the monster and opens a weakness).
     const st=ctx.tgtSt||{},held=st.frz>0||st.ptr>0||st.stun>0,nearMe=ctx.nearMe!=null?ctx.nearMe:(ctx.dist<=3.5?ctx.near:0);
     // ctx.autoLv (simulator only): also pick the level - the hits that can still land on what is left of the target's HP,
@@ -2217,12 +2218,12 @@ function pickSkill(ctx){
       const lvs=ctx.autoLv?Array.from({length:skMax(id)},(_,i)=>i+1):[0];
       for(const L of lvs){const k=L?skAt(id,L):skx(id);
         if(!k||ctx.gd>0||(ctx.learned&&!ctx.learned.includes(id))||ctx.cd[id]>0||ctx.sp<k.sp*d.spCost)continue;
-        const n=id==="lightning_spear"?Math.max(1,ctx.near):id==="petrifaction"?nearMe:1;if(!n)continue;
+        const n=id==="lightning_spear"?Math.max(1,ctx.near):SK[id].at==="self"?nearMe:1;if(!n)continue;   // v23c: Freezer is a Self Cast too
         const em=elemMult(k.elem,ctx.tgtElem,d.attune)+stAdd(k.elem,st),hit=k.ratio*em;
         const hits=ctx.autoLv&&ctx.tgtHp?Math.min(k.hits||1,Math.ceil(ctx.tgtHp/Math.max(1,hit*matk))):(k.hits||1);
-        let v=hit*hits*n/(ctx.autoLv&&lowSp?k.sp:Math.max(.5,castTime(k,d)+(k.gd||0)*d.gdMul));
+        let v=hit*hits*n/(ctx.autoLv&&lowSp?k.sp:Math.max(.5,castTime(k,d)+(k.gd||0)*d.gdMul,(k.cd||0)*d.cdMul));   // v23c: spells have no cast or Global Delay, so the cooldown sets the pace
         if(k.st&&!(STATUS[k.st].hold?held:st[k.st]>0)&&!ctx.boss)v*=1+k.stCh*(STATUS[k.st].hold?1:.25);   // Burning only opens a weakness, it does not stop the monster
-        if(k.splash&&ctx.near>1&&(!k.splashOn||st[k.splashOn]>0||k.st===k.splashOn))v*=1+k.splash*(ctx.near-1)*(k.splashOn?k.stCh:1)*.5;   // splash reaches some of the pack
+        if((k.splash||k.splashFlat)&&ctx.near>1&&(!k.splashOn||st[k.splashOn]>0||k.st===k.splashOn))v*=1+(k.splashFlat?k.splashFlat/k.ratio:k.splash)*(ctx.near-1)*(k.splashOn?k.stCh:1)*.5;   // splash reaches some of the pack
         if(v>bv){bv=v;best=id;bl=L}}}
     if(!best)return null;
     ctx.pickLv=bl;
@@ -2275,8 +2276,8 @@ function simulate(arch,lv,monKeys,opt){
       if(k.spend){if(momentum>=k.stunAt&&m)m.stun=k.stun;momentum=0}}
     else if(k.kind==="magic"){for(const x of targets)for(let h=0;h<(k.hits||1);h++){if(k.gap)pending.push({t:(k.gap||0)*h+(k.gap?k.gap-.02:0),x,k});else hitMob(x,magicHit(d,x,{ratio:k.ratio,elem:k.elem,overMul:k.overMul},r))};
       if(k.st)for(const x of targets){if(x.hpNow<=0)continue;const sd=stRoll(k,x,r);if(sd>0){if(STATUS[k.st].hold)x.stun=Math.max(x.stun,sd);x[k.st]=Math.max(x[k.st]||0,sd);if(k.st==="frz")x.brn=0}}
-      // v21e splash: 50% MATK on the others in a 3x3 square round the target (Fire Bolt: every fireball; Freezer: only while the target is frozen). No positions here, so "close" = a similar distance
-      if(k.splash&&m&&(!k.splashOn||m[k.splashOn]>0))for(const x of mobs){if(x===m||x.hpNow<=0||Math.abs(x.dist-m.dist)>k.splashR)continue;for(let h=0;h<(k.hits||1);h++)hitMob(x,magicHit(d,x,{ratio:k.ratio*k.splash,elem:k.elem},r))}}
+      // splash (v23c Fire Bolt: every fireball, 70% MATK on the others in a 5x5 square round the target). No positions here, so "close" = a similar distance
+      if((k.splash||k.splashFlat)&&m&&(!k.splashOn||m[k.splashOn]>0))for(const x of mobs){if(x===m||x.hpNow<=0||Math.abs(x.dist-m.dist)>k.splashR)continue;for(let h=0;h<(k.hits||1);h++)hitMob(x,magicHit(d,x,{ratio:k.splashFlat||k.ratio*k.splash,elem:k.elem},r))}}
     else if(k.kind==="heal"){const h=healAmount(d,k,r),over=Math.max(0,hp+h-d.maxHP);hp=Math.min(d.maxHP,hp+h);if(d.shieldCap)shield=Math.min(d.maxHP*d.shieldCap,shield+over)}
     else if(k.kind==="debuff"){for(const x of mobs){if(x.hpNow<=0||x.boss)continue;if(x.sd0==null){x.sd0=x.softDef;x.atk0=x.atk}x.softDef=x.sd0*(1-k.defD);x.atk=x.atk0*(1+k.atkU);x.gasT=k.dur;x.aggro=true}}   // v22e Gaslighting (the pack stands together here)
     else if(k.kind==="buff"){buffs[k.buff]=k.dur;if(k.over)ovV=k.over;if(k.focus)focV=k.focus;if(k.buff==="forbear")fbV=k.mdef;if(k.buff==="logging"){logN=0;logPer=k.per;logMax=k.logMax}if(k.buff==="accel")accV={agi:k.agi,aspd:k.aspdUp};if(k.buff==="star")starV=k.all;if(k.buff==="blessing"||k.over||k.focus||k.buff==="forbear"||k.buff==="accel"||k.buff==="star")d=DV();
@@ -2555,7 +2556,7 @@ D2.en.st_sim="Ping and player counts are simulated until a game server is connec
 D2.en.mech_beginner="Beginner: raise Basic Skill (Lv 1–10) with your skill points to learn First Aid, Heavy Strike and everyday abilities.";D2.th.mech_beginner="Beginner: ใช้แต้มสกิลอัป Basic Skill (Lv 1–10) เพื่อเรียน First Aid, โจมตีหนักหน่วง และความสามารถพื้นฐาน"
 D2.en.mech_fighter="Shield and log: Timber!! smashes one enemy and shakes the 3 × 3 round it (20% Stun); Gaslighting pulls a pack onto you and breaks its guard; Forbear takes 7 hits without flinching.";D2.th.mech_fighter="โล่และท่อนซุง: Timber!! ฟาดศัตรูและสะเทือนรอบเป้าหมาย 3x3 (Stun 20%) · Gaslighting ดึงมอนทั้งกลุ่มมาหาตัวเองและลด Def · Forbear รับการโจมตีได้ 7 ครั้งโดยไม่ชะงัก";
 D2.en.mech_ranger="Scandium arrows: shoots from up to 9 tiles with arrows made of Scandium (No Arrow; each arrow costs Scandium). Aim Strike can split one arrow into several with a splash, and Aiming Shower pushes a monster 2 tiles back.";D2.th.mech_ranger="ลูกธนู Scandium: ยิงไกลได้ 9 ช่องด้วยลูกธนู Scandium (No Arrow ทุกดอกเสีย Scandium) Aim Strike แยกลูกธนูเป็นหลายดอกพร้อม Splash และ Aiming Shower ผลักมอนถอยหลัง 2 ช่อง";
-D2.en.mech_spellcaster="Casting + elements: spells have a variable cast (DEX and INT shorten it) plus a fixed cast (only gear shortens it) and never miss. Hitting an element's weakness deals 150% (up to 175% with Elemental Attunement Lv 5).";D2.th.mech_spellcaster="ร่ายเวท + ธาตุ: เวทมีเวลาร่ายแปรผัน (DEX และ INT ลดได้) กับเวลาร่ายคงที่ (ลดได้จากไอเท็มเท่านั้น) และไม่มีวันพลาด โจมตีธาตุที่แพ้ได้ 150% (สูงสุด 175% เมื่อ Elemental Attunement Lv 5)";
+D2.en.mech_spellcaster="Spells + elements: spells go off at once (no cast time or Global Delay, only each skill's cooldown) and never miss. Hitting an element's weakness deals 150% (up to 175% with Elemental Attunement Lv 5).";D2.th.mech_spellcaster="เวท + ธาตุ: เวทออกทันที (ไม่มีเวลาร่ายหรือดีเลย์รวม มีแค่คูลดาวน์ของแต่ละสกิล) และไม่มีวันพลาด โจมตีธาตุที่แพ้ได้ 150% (สูงสุด 175% เมื่อ Elemental Attunement Lv 5)";
 
 D2.en.sk_bash="Heavy Strike";D2.th.sk_bash="โจมตีหนักหน่วง";
 D2.en.skd_bash="Strike one enemy hard for 200% ATK. Range 1.6 tiles (steps in first if further). No cast time.";D2.th.skd_bash="ฟาดศัตรู 1 ตัวอย่างหนัก 200% ATK ระยะ 1.6 ช่อง (ถ้าไกลกว่านั้นจะเดินเข้าไปก่อน) ไม่มีเวลาร่าย";
@@ -2586,7 +2587,7 @@ D2.en.skd_eagle_eye="+3 range (12 tiles) and +10 HIT.";D2.th.skd_eagle_eye="ร�
 D2.en.sk_steady_aim="Steady Aim";D2.th.sk_steady_aim="Steady Aim";
 D2.en.skd_steady_aim="Distance bonus (+2% per tile beyond 3) and +5% crit.";D2.th.skd_steady_aim="โบนัสระยะ (+2% ต่อช่องที่เกิน 3) และคริติคอล +5%";
 D2.en.sk_fire_bolt="Fire Bolt";D2.th.sk_fire_bolt="Fire Bolt";
-D2.en.skd_fire_bolt="Strikes one enemy with fireballs that fall one by one, 120–160% MATK Fire magic damage each by level (1 / 3 / 5 / 7 / 10 fireballs, 120% → 1,600% MATK in total). Each fireball that hits also splashes 50% MATK Fire damage on a 3 × 3 area around the target, and the volley has a 30–70% chance to set it Burning: it burns for 10% MATK Fire every second and its resistance to Water drops by 50% (a Freeze puts the fire out). Every fireball always falls, even if the target dies first. Can Overload.";D2.th.skd_fire_bolt="โจมตีศัตรูด้วยลูกไฟที่ตกลงมาทีละลูก สร้างความเสียหายทางเวทมนตร์ธาตุ Fire ลูกละ 120–160% MATK ตามเลเวล (1 / 3 / 5 / 7 / 10 ลูก รวม 120% → 1,600% MATK) ลูกไฟที่โดนเป้าหมายจะ Splash ธาตุ Fire รอบเป้าหมายกว้าง 3 × 3 ช่องด้วย MATK 50% และมีโอกาส 30–70% ทำให้ติดสถานะ Burning (ติดไฟ) ไหม้ 10% MATK ธาตุ Fire ทุกวินาที และลดความต้านทานต่อธาตุ Water ลง 50% (ติด Freeze แล้วไฟจะดับ) ลูกไฟตกครบตามจำนวนเสมอ แม้เป้าหมายจะตายก่อน ติด Overload ได้";
+D2.en.skd_fire_bolt="Strikes one enemy with fireballs that fall one by one, 120–160% MATK Fire magic damage each by level (1 / 3 / 5 / 7 / 10 fireballs, 120% → 1,600% MATK in total). Each fireball that hits also splashes 70% MATK Fire damage on a 5 × 5 area around the target, and the volley has a 30–70% chance to set it Burning: it burns for 10% MATK Fire every second (no Overload) and its resistance to Water drops by 50% (a Freeze puts the fire out). The chance and time of Burning change with the skill level and the target's MDEF and LUK. No cast time; cooldown 2 s. Can Overload (x0.5).";D2.th.skd_fire_bolt="โจมตีศัตรูด้วยลูกไฟที่ตกลงมาทีละลูก สร้างความเสียหายทางเวทมนตร์ธาตุ Fire ลูกละ 120–160% MATK ตามเลเวล (1 / 3 / 5 / 7 / 10 ลูก รวม 120% → 1,600% MATK) เมื่อลูกไฟโดนเป้าหมายจะ Splash Damage ธาตุ Fire รอบเป้าหมายกว้าง 5 × 5 ช่องด้วย MATK 70% และมีโอกาส 30–70% ทำให้ติดสถานะ Burning (ติดไฟ) ไหม้ 10% MATK ธาตุ Fire ทุกวินาที (ไม่คิด Overload) และลดความต้านทานต่อธาตุ Water ลง 50% (ติด Freeze แล้วไฟจะดับ) โอกาสและระยะเวลาติดสถานะเปลี่ยนไปตามเลเวล พลังป้องกันทางเวทมนตร์ และ LUK ของเป้าหมาย ไม่มีเวลาร่าย คูลดาวน์ 2 วิ ติด Overload ได้ (x0.5)";
 D2.en.skpLine="Skill points: {n} (1 per Job Lv)";D2.th.skpLine="แต้มสกิล: {n} (1 Job Lv = 1 แต้ม)";
 D2.en.gdLbl="Global Delay";D2.th.gdLbl="ดีเลย์รวม";
 D2.en.fbLbl="Fireballs";D2.th.fbLbl="ลูกไฟ";
@@ -2594,11 +2595,11 @@ D2.en.dnd_item_no="This item can't be placed here.";D2.th.dnd_item_no="\u0e44\u0
 D2.en.skNone="Not learned";D2.th.skNone="ยังไม่ได้เรียน";
 D2.en.skNotLearned="Skill not learned yet. Spend a skill point in the Skills window.";D2.th.skNotLearned="ยังไม่ได้เรียนสกิลนี้ ใช้แต้มสกิลในหน้าสกิล";
 D2.en.sk_freezer="Freezer";D2.th.sk_freezer="Freezer";
-D2.en.skd_freezer="Grips the target with the power of ice: Water magic damage to one enemy and a chance of Freeze, which also cuts its resistance to Wind by 50%. While the target is frozen, Freezer also splashes 50% MATK Water damage on a 5 × 5 area around it. The chance and time of Freeze change with the skill level and the target's MDEF and LUK.";D2.th.skd_freezer="ยึดจับและเหนี่ยวนำด้วยพลังน้ำแข็ง สร้างความเสียหายทางเวทมนตร์ธาตุ Water ต่อศัตรู 1 ตัว และมีโอกาสทำให้ติดสถานะ Freeze (แช่แข็ง) ที่ลดความต้านทานต่อธาตุ Wind ลง 50% เมื่อเป้าหมายติด Freeze จะ Splash ธาตุ Water รอบเป้าหมายกว้าง 5 × 5 ช่องด้วย MATK 50% โอกาสและระยะเวลาติด Freeze เปลี่ยนตามเลเวลสกิล พลังป้องกันเวทมนตร์ และ LUK ของเป้าหมาย";
+D2.en.skd_freezer="Self Cast: sends out waves of cold (1 per level, 0.3 s apart) that deal Water magic damage to every enemy in the 5 × 5 area around you (110% → 600% MATK in total by level) and may Freeze them, which also cuts their resistance to Wind by 50%. The chance and time of Freeze change with the skill level and the target's MDEF and LUK. No cast time; cooldown 1 s.";D2.th.skd_freezer="Self Cast: แผ่พุ่งพลังน้ำแข็งเป็นระรอก (เลเวลละ 1 ระรอก ห่างกัน 0.3 วิ) สร้างความเสียหายทางเวทมนตร์ธาตุ Water ต่อศัตรูในพื้นที่ 5 × 5 ช่องรอบตัว (รวม 110% → 600% MATK ตามเลเวล) และมีโอกาสทำให้ติดสถานะ Freeze (แช่แข็ง) ที่ลดความต้านทานต่อธาตุ Wind ลง 50% เพิ่มเติม โอกาสและระยะเวลาติดสถานะเปลี่ยนไปตามเลเวล พลังป้องกันทางเวทมนตร์ และ LUK ของเป้าหมาย ไม่มีเวลาร่าย คูลดาวน์ 1 วิ";
 D2.en.sk_lightning_spear="Lightning Spear";D2.th.sk_lightning_spear="Lightning Spear";
-D2.en.skd_lightning_spear="Ground magic: spears of lightning strike a 5 × 5 area one after another (2 per level, 0.1 s apart), each dealing 100–180% MATK Wind magic damage by level to every enemy inside. The area is where the target stood when the cast started. Can Overload.";D2.th.skd_lightning_spear="เวทพื้นที่: สร้างหอกแห่งสายฟ้าฟาดลงมาที่พื้นที่ 5×5 ช่องทีละเล่ม (เลเวลละ 2 เล่ม ห่างกัน 0.1 วิ) แต่ละเล่มสร้างความเสียหายทางเวทมนตร์ธาตุ Wind 100–180% MATK ตามเลเวล ต่อศัตรูทุกตัวในพื้นที่ พื้นที่คือจุดที่เป้าหมายยืนตอนเริ่มร่าย เกินพิกัดได้";
+D2.en.skd_lightning_spear="Ground magic: spears of lightning strike a 5 × 5 area one after another (2 per level, 0.1 s apart), each dealing 120 / 240 / 360 / 480 / 600% MATK Wind magic damage by level to every enemy inside. The area is where the target stood when the spell was used. No cast time; cooldown 3 s. Can Overload (x0.5).";D2.th.skd_lightning_spear="เวทพื้นที่: สร้างหอกแห่งสายฟ้าฟาดลงมาที่พื้นที่ 5×5 ช่องทีละเล่ม (เลเวลละ 2 เล่ม ห่างกัน 0.1 วิ) เล่มละ 120 / 240 / 360 / 480 / 600% MATK ธาตุ Wind ตามเลเวล ต่อศัตรูทุกตัวในพื้นที่ พื้นที่คือจุดที่เป้าหมายยืนตอนใช้สกิล ไม่มีเวลาร่าย คูลดาวน์ 3 วิ เกินพิกัดได้ (x0.5)";
 D2.en.sk_petrifaction="Petrifaction";D2.th.sk_petrifaction="Petrifaction";
-D2.en.skd_petrifaction="Bends the geology of all matter into fossil: Earth magic damage (100–140% MATK by level) to enemies in the 7 × 7 area around you and a chance of Petrifaction, which also cuts their resistance to Fire by 50%. The chance and time of Petrifaction change with the skill level and the target's MDEF and LUK.";D2.th.skd_petrifaction="เรียนรู้กระบวนการทางธรณีศาสตร์ ปรับมวลสารทุกสรรพสิ่งให้เป็นซากฟอสซิล สร้างความเสียหายทางเวทมนตร์ธาตุ Earth (100–140% MATK ตามเลเวล) ต่อศัตรูโดยรอบ 7×7 ช่องรอบตัวเอง และมีโอกาสทำให้ติดสถานะ Petrifaction (แข็งเป็นหิน) ที่ลดความต้านทานต่อธาตุ Fire ลง 50% เพิ่มเติม โอกาสและระยะเวลาติดสถานะเปลี่ยนไปตามเลเวล พลังป้องกันทางเวทมนตร์ และ LUK ของเป้าหมาย";
+D2.en.skd_petrifaction="Bends the geology of all matter into fossil. Self Cast: waves of Earth magic damage (1 per level, 0.1 s apart; 110% → 600% MATK in total by level) on enemies in the 7 × 7 area around you, and a chance of Petrifaction, which also cuts their resistance to Fire by 50%. The chance and time of Petrifaction change with the skill level and the target's MDEF and LUK. No cast time; cooldown 1.5 s.";D2.th.skd_petrifaction="เรียนรู้กระบวนการทางธรณีศาสตร์ ปรับมวลสารทุกสรรพสิ่งให้เป็นซากฟอสซิล Self Cast: สร้างดาเมจธาตุ Earth เป็นระรอก (เลเวลละ 1 ระรอก ห่างกัน 0.1 วิ รวม 110% → 600% MATK ตามเลเวล) ต่อศัตรูโดยรอบ 7×7 ช่องรอบตัวเอง และมีโอกาสทำให้ติดสถานะ Petrifaction (แข็งเป็นหิน) ที่ลดความต้านทานต่อธาตุ Fire ลง 50% เพิ่มเติม โอกาสและระยะเวลาติดสถานะเปลี่ยนไปตามเลเวล พลังป้องกันทางเวทมนตร์ และ LUK ของเป้าหมาย ไม่มีเวลาร่าย คูลดาวน์ 1.5 วิ";
 D2.en.sk_mana_flow="Mana Flow";D2.th.sk_mana_flow="Mana Flow";
 D2.en.skd_mana_flow="Trains SP to flow through the whole body as efficiently as possible. Max SP, SP regeneration and SP cost improve with each level (Lv 10: +12% / +30% / −12%).";D2.th.skd_mana_flow="ฝึกการไหลเวียน SP ทั่วทั้งร่างกาย ให้มีประสิทธิภาพสูงสุด เพิ่ม Max SP ฟื้น SP เร็วขึ้น และใช้ SP น้อยลงตามเลเวล (Lv 10: +12% / +30% / −12%)";
 D2.en.pe_mf="Max SP +{a}%, SP regen +{b}%, SP cost −{c}%";D2.th.pe_mf="Max SP +{a}% ฟื้น SP เร็วขึ้น {b}% ใช้ SP น้อยลง {c}%";
@@ -3127,11 +3128,11 @@ Object.assign(D2.th,{m_social:"สังคม",soc_friends:"เพื่อน"
 D2.en.errTitle="Something went wrong";D2.th.errTitle="เกิดข้อผิดพลาด";D2.en.q_auto="Auto";D2.th.q_auto="ออโต้";D2.en.q4="Complete!";D2.th.q4="สำเร็จแล้ว!";
 /* v20.10 Skills Tree window */
 Object.assign(D2.en,{w_skinfo:"Skill Info",si_self:"Self Cast",si_target:"Target Cast",si_k_phys:"Physical",si_k_magic:"Magic",si_k_heal:"Heal",si_k_buff:"Buff",si_k_zone:"Zone",si_k_move:"Movement",
- si_lv:"Level {n}",si_det:"In details",si_delay:"Delay",si_fb:"{a} fireball(s), {b}% MATK in total · Burning chance {d}% · SP {c}",si_fz:"MATK {a}% · Freeze chance {b}% · SP {c}",si_ls:"{a} spear(s), {b}% MATK each on a 5 × 5 area · SP {c}",si_pt:"MATK {a}% in a 7 × 7 area · Petrifaction chance {b}% · SP {c}",si_k_ground:"Ground Magic",si_debuff:"Debuff",st_frz:"FREEZE",st_ptr:"PETRIFIED",st_brn:"BURNING",st_stun:"STUN",si_oe:"Overload Rate +{a}% for {b} seconds · SP {c}",
+ si_lv:"Level {n}",si_det:"In details",si_delay:"Delay",si_gap:"Gap",si_fb:"{a} fireball(s), {b}% MATK in total · Burning chance {d}% · SP {c}",si_fz:"{a} wave(s), {b}% MATK in total on a 5 × 5 area · Freeze chance {d}% · SP {c}",si_ls:"{a} spear(s), {b}% MATK each on a 5 × 5 area · SP {c}",si_pt:"{a} wave(s), {b}% MATK in total in a 7 × 7 area · Petrifaction chance {d}% · SP {c}",si_k_ground:"Ground Magic",si_debuff:"Debuff",st_frz:"FREEZE",st_ptr:"PETRIFIED",st_brn:"BURNING",st_stun:"STUN",si_oe:"Overload Rate +{a}% for {b} seconds · SP {c}",
  w_skill:"Skills Tree",skt_pts:"Skill Points : {n}",skt_learn:"Learn",skt_reset:"Reset",skt_active:"Active",skt_passive:"Passive",
  skt_done:"Learned: {s}",skt_nopts:"Not enough skill points."});
 Object.assign(D2.th,{w_skinfo:"ข้อมูลสกิล",si_self:"ร่ายใส่ตัวเอง",si_target:"เลือกเป้าหมาย",si_k_phys:"กายภาพ",si_k_magic:"เวท",si_k_heal:"ฟื้นฟู",si_k_buff:"บัฟ",si_k_zone:"พื้นที่",si_k_move:"เคลื่อนที่",
- si_lv:"เลเวล {n}",si_det:"รายละเอียด",si_delay:"ดีเลย์",si_fb:"ลูกไฟ {a} ลูก รวม {b}% MATK · โอกาสติด Burning {d}% · SP {c}",si_fz:"MATK {a}% · โอกาสติด Freeze {b}% · SP {c}",si_ls:"หอก {a} เล่ม เล่มละ {b}% MATK ในพื้นที่ 5×5 ช่อง · SP {c}",si_pt:"MATK {a}% ในพื้นที่ 7×7 ช่อง · โอกาสติด Petrifaction {b}% · SP {c}",si_k_ground:"เวทพื้นที่",si_debuff:"ดีบัฟ",st_frz:"แช่แข็ง!",st_ptr:"แข็งเป็นหิน!",st_brn:"ติดไฟ!",st_stun:"มึนงง!",si_oe:"เพิ่มอัตราเกินพิกัด +{a}% ระยะเวลา {b} วินาที · SP {c}",
+ si_lv:"เลเวล {n}",si_det:"รายละเอียด",si_delay:"ดีเลย์",si_gap:"ช่วงห่าง",si_fb:"ลูกไฟ {a} ลูก รวม {b}% MATK · โอกาสติด Burning {d}% · SP {c}",si_fz:"{a} ระรอก รวม {b}% MATK ในพื้นที่ 5×5 ช่อง · โอกาสติด Freeze {d}% · SP {c}",si_ls:"หอก {a} เล่ม เล่มละ {b}% MATK ในพื้นที่ 5×5 ช่อง · SP {c}",si_pt:"{a} ระรอก รวม {b}% MATK ในพื้นที่ 7×7 ช่อง · โอกาสติด Petrifaction {d}% · SP {c}",si_k_ground:"เวทพื้นที่",si_debuff:"ดีบัฟ",st_frz:"แช่แข็ง!",st_ptr:"แข็งเป็นหิน!",st_brn:"ติดไฟ!",st_stun:"มึนงง!",si_oe:"เพิ่มอัตราเกินพิกัด +{a}% ระยะเวลา {b} วินาที · SP {c}",
  w_skill:"ผังสกิล",skt_pts:"แต้มสกิล : {n}",skt_learn:"เรียน",skt_reset:"รีเซ็ต",skt_active:"แอคทีฟ",skt_passive:"พาสซีฟ",
  skt_done:"เรียนแล้ว: {s}",skt_nopts:"แต้มสกิลไม่พอ"});
 Object.assign(D.en,D2.en);Object.assign(D.th,D2.th);
@@ -3470,7 +3471,7 @@ D.jp={
   "mech_beginner":"初心者：スキルポイントで基本スキル（Lv 1–10）を上げると、ファーストエイドやヘビーストライクなどの能力を覚えます。",
   "mech_fighter":"盾と丸太：ティンバー!!で1体を叩き、周囲3×3も揺らす（スタン20%）。ガスライティングで群れを引き寄せて守りを崩し、フォーベアで7回まで怯まず耐える。",
   "mech_ranger":"スカンジウムの矢：最大9マス先からスカンジウムの矢で攻撃します（ノーアロー、矢1本ごとにスカンジウムを消費）。エイムストライクは矢を複数に分けてスプラッシュを起こし、エイミングシャワーはモンスターを2マス押し戻します。",
-  "mech_spellcaster":"詠唱と属性：魔法には変動詠唱（DEXとINTで短縮）と固定詠唱（装備でのみ短縮）があり、外れません。モンスターの弱点属性に当てると150%のダメージ（属性習熟Lv5で最大175%）。",
+  "mech_spellcaster":"魔法と属性：魔法は即座に発動し（詠唱時間・グローバルディレイなし、各スキルのクールダウンのみ）、外れません。モンスターの弱点属性に当てると150%のダメージ（属性習熟Lv5で最大175%）。",
   "sk_bash":"ヘビーストライク",
   "skd_bash":"敵1体に攻撃力200%の強撃。射程1.6マス（遠ければ先に間合いを詰めます）。詠唱なし。",
   "sk_first_aid":"ファーストエイド",
@@ -3500,7 +3501,7 @@ D.jp={
   "sk_steady_aim":"狙い澄まし",
   "skd_steady_aim":"距離ボーナス（3マスを超えた分1マスにつき+2%）とクリティカル+5%。",
   "sk_fire_bolt":"ファイアボルト",
-  "skd_fire_bolt":"1体の敵に火球を1つずつ落とし、各火球が火属性の魔法ダメージ（LvによりMATK 120–160%）を与えます（1 / 3 / 5 / 7 / 10個、合計 MATK 120% → 1,600%）。命中した火球は対象の周囲3×3マスに火属性のスプラッシュ（MATK 50%）を与え、30–70%の確率で炎上させます。炎上中は毎秒MATK 10%の火属性ダメージを受け、水属性への耐性が50%下がります（凍結すると火は消えます）。対象が先に倒れても、火球はすべて落ちます。オーバーロード可能。",
+  "skd_fire_bolt":"1体の敵に火球を1つずつ落とし、各火球が火属性の魔法ダメージ（LvによりMATK 120–160%）を与えます（1 / 3 / 5 / 7 / 10個、合計 MATK 120% → 1,600%）。命中した火球は対象の周囲5×5マスに火属性のスプラッシュ（MATK 70%）を与え、30–70%の確率で炎上させます。炎上中は毎秒MATK 10%の火属性ダメージ（オーバーロードなし）を受け、水属性への耐性が50%下がります（凍結すると火は消えます）。炎上の確率と時間はスキルLv、対象の魔法防御とLUKで変わります。詠唱なし、クールダウン2秒。オーバーロード可能（x0.5）。",
   "skpLine":"スキルポイント：{n}（ジョブLv 1ごとに1）",
   "gdLbl":"グローバルディレイ",
   "fbLbl":"火球",
@@ -3510,11 +3511,11 @@ D.jp={
   "skNone":"未習得",
   "skNotLearned":"まだ習得していません。スキル画面でスキルポイントを使ってください。",
   "sk_freezer":"フリーザー",
-  "skd_freezer":"氷の力で捕らえ、敵1体に水属性の魔法ダメージ。一定確率で凍結させ、さらに風属性への耐性を50%下げます。対象が凍結している間は周囲5×5マスに水属性のスプラッシュ（MATK 50%）を与えます。凍結の確率と時間はスキルLv、対象の魔法防御とLUKで変わります。",
+  "skd_freezer":"自己詠唱：冷気の波（Lvごとに1回、0.3秒間隔）を放ち、自分の周囲5×5マスの全ての敵に水属性の魔法ダメージ（Lvにより合計 MATK 110% → 600%）。一定確率で凍結させ、さらに風属性への耐性を50%下げます。凍結の確率と時間はスキルLv、対象の魔法防御とLUKで変わります。詠唱なし、クールダウン1秒。",
   "sk_lightning_spear":"ライトニングスピア",
-  "skd_lightning_spear":"地面魔法：雷の槍を5×5マスの範囲に1本ずつ落とし（Lvごとに2本、0.1秒間隔）、範囲内の全ての敵に風属性の魔法ダメージ（LvによりそれぞれMATK 100–180%）。範囲は詠唱開始時に対象がいた場所。オーバーロード可能。",
+  "skd_lightning_spear":"地面魔法：雷の槍を5×5マスの範囲に1本ずつ落とし（Lvごとに2本、0.1秒間隔）、1本ごとに範囲内の全ての敵に風属性の魔法ダメージ（Lvにより各 MATK 120 / 240 / 360 / 480 / 600%）。範囲は使用時に対象がいた場所。詠唱なし、クールダウン3秒。オーバーロード可能（x0.5）。",
   "sk_petrifaction":"ペトリファクション",
-  "skd_petrifaction":"地質の理で万物を化石に変え、自分の周囲7×7マスの敵に地属性の魔法ダメージ（LvによりMATK 100–140%）。一定確率で石化させ、さらに火属性への耐性を50%下げます。石化の確率と時間はスキルLv、対象の魔法防御とLUKで変わります。",
+  "skd_petrifaction":"地質の理で万物を化石に変えます。自己詠唱：自分の周囲7×7マスの敵に地属性の魔法ダメージを波状に与えます（Lvごとに1回、0.1秒間隔、Lvにより合計 MATK 110% → 600%）。一定確率で石化させ、さらに火属性への耐性を50%下げます。石化の確率と時間はスキルLv、対象の魔法防御とLUKで変わります。詠唱なし、クールダウン1.5秒。",
   "sk_mana_flow":"マナフロー",
   "skd_mana_flow":"SPを全身にめぐらせ、できるだけ効率よく流す修練。Lvごとに最大SP・SP回復・SP消費が改善（Lv10：+12% / +30% / −12%）。",
   "pe_mf":"最大SP +{a}%、SP回復 +{b}%、SP消費 −{c}%",
@@ -4141,7 +4142,7 @@ D.jp={
   "lt_sell_hint":"アイテムを長押しすると選択を始められます。"
 };
 Object.assign(D.jp,{w_skinfo:"スキル情報",si_self:"自己詠唱",si_target:"対象指定",si_k_phys:"物理",si_k_magic:"魔法",si_k_heal:"回復",si_k_buff:"バフ",si_k_zone:"範囲",si_k_move:"移動",
- si_lv:"レベル {n}",si_det:"詳細",si_delay:"ディレイ",si_fb:"火球 {a} 個、合計 MATK {b}% · 炎上確率 {d}% · SP {c}",si_fz:"MATK {a}% · 凍結確率 {b}% · SP {c}",si_ls:"槍 {a} 本、各 MATK {b}%（5×5マス） · SP {c}",si_pt:"MATK {a}%（7×7マス） · 石化確率 {b}% · SP {c}",si_k_ground:"地面魔法",si_debuff:"デバフ",st_frz:"凍結！",st_ptr:"石化！",st_brn:"炎上！",st_stun:"スタン！",si_oe:"オーバーロード率 +{a}%、{b} 秒間 · SP {c}",
+ si_lv:"レベル {n}",si_det:"詳細",si_delay:"ディレイ",si_gap:"間隔",si_fb:"火球 {a} 個、合計 MATK {b}% · 炎上確率 {d}% · SP {c}",si_fz:"{a} 回、合計 MATK {b}%（5×5マス） · 凍結確率 {d}% · SP {c}",si_ls:"槍 {a} 本、各 MATK {b}%（5×5マス） · SP {c}",si_pt:"{a} 回、合計 MATK {b}%（7×7マス） · 石化確率 {d}% · SP {c}",si_k_ground:"地面魔法",si_debuff:"デバフ",st_frz:"凍結！",st_ptr:"石化！",st_brn:"炎上！",st_stun:"スタン！",si_oe:"オーバーロード率 +{a}%、{b} 秒間 · SP {c}",
  w_skill:"スキルツリー",skt_pts:"スキルポイント : {n}",skt_learn:"習得",skt_reset:"リセット",skt_active:"アクティブ",skt_passive:"パッシブ",
  skt_done:"習得：{s}",skt_nopts:"スキルポイントが足りません。"});   // v20.10 Skills Tree
 /* v23a main quest: Scandium crystals in Field 03 */
@@ -9136,7 +9137,7 @@ function applySt(m,k){const sd=REOC.stRoll(k,mprof(m),Math.random);if(!(sd>0)||m
   if(REOC.STATUS[k.st].hold)m.stun=Math.max(m.stun||0,sd);m[k.st]=Math.max(m[k.st]||0,sd);m[k.st+"0"]=m[k.st];
   fx.push({k:"stin",x:m.x,y:m.y,m,t:0,d:.7,st:k.st});
   fx.push({k:"dmg",x:m.x,y:m.y,t:0,d:.9,txt:t("st_"+k.st),c:ST_COL[k.st],ox:0,h:MON[m.type].h*mSize(m)+14})}
-function splashAt(m,k,col){const r=k.splashR||1.5,o={ratio:k.ratio*k.splash,elem:k.elem,c:col};
+function splashAt(m,k,col){const r=k.splashR||1.5,o={ratio:k.splashFlat||k.ratio*k.splash,elem:k.elem,c:col};   // v23c Fire Bolt: a flat 70% MATK (splashFlat)
   fx.push({k:"sqarea",x:m.x,y:m.y,t:0,d:.35,c:col,r});
   for(const x of liveMon())if(x!==m&&Math.max(Math.abs(x.x-m.x),Math.abs(x.y-m.y))<=r)magicAttack(x,o)}
 function startVolley(m,k,o){volleys.push({m,k,o,n:0,t:0,fall:Math.max(.12,(k.gap||.3)-.02)})}
@@ -9589,8 +9590,12 @@ function finishSkill(id,tg,lv,gp){
          fx.push({k:"bolt",x:sx,y:sy,t:0,d:.35,c:col});for(const m of liveMon())if(inA(m,c.x,c.y))magicAttack(m,o)});
        break}
      if(!area.length&&!(k.aoe&&k.at==="self"))return;
-     if(id==="freezer"&&tg){fx.push({k:"burst",x:tg.x,y:tg.y,t:0,d:.5,c:"#e6f8ff",n:14,z:10});fx.push({k:"ring",x:tg.x,y:tg.y,t:0,d:.45,c:col,r:34})}
-     if(id==="petrifaction"){fx.push({k:"sqarea",x,y,t:0,d:.6,c:col,r:k.aoe});fx.push({k:"burst",x,y,t:0,d:.6,c:col,n:18,z:4})}
+     if(id==="freezer"||id==="petrifaction"){   // v23c Freezer / Petrifaction: k.hits waves k.gap s apart on the square round the caster (where the caster stands at each wave); the status is rolled on a monster's first hit
+       const mp=cur.id,rolled=new Set(),ice=id==="freezer";
+       for(let h=0;h<(k.hits||1);h++)later(h*(k.gap||0)*1000,()=>{if(cur.id!==mp||player.dead)return;const px=player.x,py=player.y;
+         fx.push({k:"sqarea",x:px,y:py,t:0,d:.45,c:col,r:k.aoe});fx.push({k:"burst",x:px,y:py,t:0,d:.5,c:ice?"#e6f8ff":col,n:16,z:ice?10:4});if(ice)fx.push({k:"ring",x:px,y:py,t:0,d:.45,c:col,r:k.aoe*48});
+         for(const m of liveMon()){if(!inA(m,px,py))continue;magicAttack(m,o);if(k.st&&!rolled.has(m)&&alive(m)){rolled.add(m);applySt(m,k)}}});
+       break}
      if(id==="holy_light"&&tg)fx.push({k:"pillar",x:tg.x,y:tg.y,t:0,d:.6,c:col});
      if(id==="fire_bolt"){startVolley(tg,k,Object.assign({fire:true,overMul:k.overMul,k},o));break}   // v20: fireballs fall one at a time
      const delay=id==="holy_light"?250:0;
@@ -10887,9 +10892,9 @@ function siLevel(id,n){   // what one level gives
   if(!REOC.SK[id])return REOC.SKLV[id]?pasEffAt(id,n):"";
   const k=REOC.SKLV[id]?REOC.skAt(id,n):REOC.SK[id],d=pd(),sp=Math.ceil(k.sp*d.spCost);
   if(id==="fire_bolt")return fmt("si_fb",{a:k.hits,b:Math.round(k.hits*k.ratio*100),c:sp,d:Math.round(k.stCh*100)});
-  if(id==="freezer")return fmt("si_fz",{a:Math.round(k.ratio*100),b:Math.round(k.stCh*100),c:sp});
+  if(id==="freezer")return fmt("si_fz",{a:k.hits,b:Math.round(k.hits*k.ratio*100),d:Math.round(k.stCh*100),c:sp});   // v23c: waves, MATK in total
   if(id==="lightning_spear")return fmt("si_ls",{a:k.hits,b:Math.round(k.ratio*100),c:sp});
-  if(id==="petrifaction")return fmt("si_pt",{a:Math.round(k.ratio*100),b:Math.round(k.stCh*100),c:sp});
+  if(id==="petrifaction")return fmt("si_pt",{a:k.hits,b:Math.round(k.hits*k.ratio*100),d:Math.round(k.stCh*100),c:sp});
   if(id==="overload_energy")return fmt("si_oe",{a:k.over,b:k.dur,c:sp});
   if(id==="focusing")return fmt("si_fo",{a:Math.round(k.focus*100),b:k.dur,c:sp});
   if(id==="aim_strike")return fmt("si_as",{a:k.split,b:Math.round(k.splitCh*100),c:Math.round(k.ratio*100),d:sp});
@@ -10913,8 +10918,10 @@ WIN.skinfo=()=>{
   if(pas)chips.push(t("skt_passive"));else{chips.push(t(k0.at==="self"||!(k0.range||k0.ranged)?"si_self":"si_target"));chips.push(t(k0.ground&&k0.kind==="magic"?"si_k_ground":"si_k_"+k0.kind)+(k0.debuff?", "+t("si_debuff"):"")+(k0.elem?" · "+t("el_"+k0.elem):""))}
   const lvls=pas&&mx<2&&id!==BASIC_T?[]:Array.from({length:mx},(_,i)=>i+1);
   const lvHtml=lvls.map(n=>`<div class="si-lv${n===L?" on":""}${n>L?" dim":""}"><span class="si-tag">${fmt("si_lv",{n})}</span><p>${siLevel(id,n)}</p></div>`).join("");
-  const tb=pas?"":`<span class="si-tag">${t("si_det")}</span><table class="si-tb"><thead><tr><th></th><th>VCT</th><th>FCT</th><th>CD</th><th>${t("si_delay")}</th></tr></thead><tbody>${lvls.map(n=>{const k=REOC.SKLV[id]?REOC.skAt(id,n):k0;
-    return `<tr${n===L?' class="on"':""}><td>Lv.${n}</td><td>${k.vct?k.vct+" "+sec:"–"}</td><td>${k.fct?k.fct+" "+sec:"–"}</td><td>${k.cd?k.cd+" "+sec:"–"}</td><td>${k.gd?k.gd+" "+sec:"–"}</td></tr>`}).join("")}</tbody></table>`;
+  const rowK=n=>REOC.SKLV[id]?REOC.skAt(id,n):k0;   // v23c: only the columns this skill uses (CD always; Gap for multi-hit spells)
+  const cols=[["VCT","vct"],["FCT","fct"],["CD","cd"],[t("si_delay"),"gd"],[t("si_gap"),"gap"]].filter(([,f])=>f==="cd"||lvls.some(n=>{const k=rowK(n);return k[f]&&(f!=="gap"||(k.hits||1)>1)}));
+  const tb=pas?"":`<span class="si-tag">${t("si_det")}</span><table class="si-tb"><thead><tr><th></th>${cols.map(([h])=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${lvls.map(n=>{const k=rowK(n);
+    return `<tr${n===L?' class="on"':""}><td>Lv.${n}</td>${cols.map(([,f])=>`<td>${k[f]&&(f!=="gap"||(k.hits||1)>1)?k[f]+" "+sec:"–"}</td>`).join("")}</tr>`}).join("")}</tbody></table>`;
   return `<div class="si" style="--ac:${ARC_COL[a]};--ag:${SKG[a]}">
    <div class="si-top"><span class="sk-tile big${pas?" pas":""}${L?"":" off"}">${skSvg(id)}</span><div class="si-head"><b>${name} Lv.${L}/${mx}</b><div class="si-chips">${chips.map((c,i)=>`<span class="skt-chip${i?" pas":""}">${c}</span>`).join("")}</div></div></div>
    <p class="si-desc">${desc}</p>${REOC.SKREQ[id]?`<p class="si-desc si-req${skReqOk(id,skLearned)?"":" no"}"><b>${t("skt_reqL")}</b> ${skReqTxt(id)}</p>`:""}${lvHtml?`<div class="si-lvs">${lvHtml}</div>`:""}${tb}</div>`};

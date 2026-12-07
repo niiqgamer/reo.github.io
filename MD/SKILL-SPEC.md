@@ -23,6 +23,8 @@
 | รายละเอียด | What the skill does, with the % of ATK or MATK |
 | Per level | What changes at each level: hits, SP, VCT / FCT |
 
+v23c (NIIQ): **Spellcaster skills have no VCT, FCT or Global Delay**, only a Skill Cooldown (and a Gap between hits). The Skill Info table shows only the columns a skill uses (CD always, Gap for multi-hit spells). The other archetypes keep their cast and Global Delay values for now; NIIQ will remove them archetype by archetype (§7 1f).
+
 v20.18: NIIQ now writes the fields in English. They map to the rows above: **Skill Requirement** = เงื่อนไขก่อนเรียน, **Skill Form** = ประเภท + การใช้ (Active / Self Cast), **Type** may add **Debuff** or **Ground Magic**, **Elements** = the element, **Overload Rate** True / False = can Overload or not, **Overload Damage** (⚠ see §3), **Gaps** = ระยะห่างระหว่างฮิต, **FCT / VCT / Global Delay / Skill Cooldown** per level.
 
 ## 2. Hit types
@@ -36,40 +38,38 @@ v20.18: NIIQ now writes the fields in English. They map to the rows above: **Ski
 
 Today’s code already rolls damage per hit (a skill with `hits` loops and calls the damage function once per hit), but it resolves all hits at the same instant. Fire Bolt will be the first skill with a gap between hits.
 
-## 3. Fire Bolt (v20.18, from NIIQ: Lv 1–5; splash + Burning v21e; rebalanced v22j)
+## 3. Fire Bolt (v20.18, from NIIQ: Lv 1–5; splash + Burning v21e; rebalanced v22j; v23c: no cast, CD 2 s, splash 5 × 5 at 70%)
 
 | | |
 |---|---|
 | MAX Lv | 5 |
 | Skill Requirement | – |
 | Skill Form | Active, Target Cast |
-| Type | Magic |
-| Target | 1 enemy, **True multi-hit**, fireballs dropped **one at a time**, **Splash Damage** (v21e) |
-| Type (v21e) | Magic, Debuff (Burning) |
+| Type | Magic, Debuff (Burning) |
+| Target | 1 enemy, **True multi-hit**, fireballs dropped **one at a time**, **Splash Damage** |
 | Elements | Fire |
-| Overload Rate | **×0.5** (v22j, NIIQ: the 0.5 is on the Overload *rate*, which is how the game already worked: `overMul` 0.5) |
+| Overload Rate | **×0.5** (on the Overload *rate*: `overMul` 0.5) |
 | ระยะ | 7 tiles |
-| Global Delay | **0.5 s** at every level (v22j; was 1 s) |
-| Skill Cooldown | **0 s** at every level |
-| Detail | โจมตีศัตรูด้วยลูกไฟ สร้างความเสียหายทางเวทมนตร์ธาตุ Fire ตาม MATK ในตาราง (v22j: **120 / 130 / 140 / 150 / 160% MATK per fireball** by level) เมื่อลูกไฟโดนเป้าหมายจะ Splash Damage Fire รอบเป้าหมายกว้าง 3x3 ช่อง ด้วย MATK 50% สร้างผลทำให้ติดสถานะ **Burning (ติดไฟ)** ทำความเสียหายทางเวทมนตร์ธาตุ Fire แบบ DoT ไม่คิด Overload วินาทีละ 10% และลดความต้านทานต่อธาตุ Water ลง 50% เพิ่มเติม โอกาสและระยะเวลาติดสถานะ Burning เปลี่ยนไปตามเลเวล พลังป้องกันทางเวทมนตร์ และ LUK ของเป้าหมาย |
+| Cast / Global Delay | **none** (v23c: no VCT, FCT or Global Delay on any Spellcaster skill) |
+| Skill Cooldown | **2 s** at every level (v23c; was 0 s) |
+| Detail | โจมตีศัตรูด้วยลูกไฟ สร้างความเสียหายทางเวทมนตร์ธาตุ Fire เท่ากับ MATK 100% (built as the per-fireball MATK in the table) เมื่อลูกไฟโดนเป้าหมายจะ Splash Damage Fire รอบเป้าหมายกว้าง **5x5** ช่อง ด้วย **MATK 70%** สร้างผลทำให้ติดสถานะ **Burning (ติดไฟ)** ทำความเสียหายทางเวทมนตร์ธาตุ Fire แบบ DoT ไม่คิด Overload วินาทีละ 10% และลดความต้านทานต่อธาตุ Water ลง 50% เพิ่มเติม โอกาสและระยะเวลาติดสถานะ Burning เปลี่ยนไปตามเลเวล พลังป้องกันทางเวทมนตร์ และ LUK ของเป้าหมาย |
 
-| Lv | Fireballs | MATK each | MATK in total | Burning chance | Gaps | FCT | VCT | SP |
-|---|---|---|---|---|---|---|---|---|
-| 1 | 1 | 120% | 120% | 30% | 0 s | 0.5 s | 0 s | 12 |
-| 2 | 3 | 130% | 390% | 40% | 0.3 s | 0.5 s | 0 s | 17 |
-| 3 | 5 | 140% | 700% | 50% | 0.3 s | 0.5 s | 0 s | 22 |
-| 4 | 7 | 150% | 1,050% | 60% | 0.2 s | 0.5 s | 0 s | 27 |
-| 5 | 10 | 160% | 1,600% | 70% | 0.1 s | 0.5 s | 0 s | 32 |
+| Lv | Fireballs | MATK each | MATK in total | Burning chance | Gap | Cooldown | SP |
+|---|---|---|---|---|---|---|---|
+| 1 | 1 | 120% | 120% | 30% | 0 s | 2 s | 12 |
+| 2 | 3 | 130% | 390% | 40% | 0.4 s | 2 s | 17 |
+| 3 | 5 | 140% | 700% | 50% | 0.3 s | 2 s | 22 |
+| 4 | 7 | 150% | 1,050% | 60% | 0.2 s | 2 s | 27 |
+| 5 | 10 | 160% | 1,600% | 70% | 0.1 s | 2 s | 32 |
 
-v22j (NIIQ): MATK per fireball 120 → 160% by level, FCT 0.5 s at every level (was 0.5–1.0), Lv 5 gap 0.1 s (was 0.2) and SP 32 (was 40), Global Delay 0.5 s (was 1).
+v23c (NIIQ): FCT 0.5 s and Global Delay 0.5 s removed, cooldown 0 → 2 s, Lv 2 gap 0.3 → 0.4 s, splash 3 × 3 at 50% of the fireball → 5 × 5 at a flat 70% MATK. v22j: MATK per fireball 120 → 160% by level, Lv 5 gap 0.1 s and SP 32.
 
-- **Splash (v21e):** every fireball that hits a live target also hits every *other* monster in a 3 × 3 square round it (1.5 tiles each way) for 50% of the fireball's MATK (60–80% MATK), Fire, no Overload. Fireballs that land after the target died do not splash.
+- **Splash (v23c):** every fireball that hits a live target also hits every *other* monster in a 5 × 5 square round it (2.5 tiles each way) for **70% MATK** (the same at every level; `splashFlat`), Fire, no Overload. Fireballs that land after the target died do not splash.
 - **Burning (v21e):** rolled **once per cast**, on the first fireball that hits (Lv 1–5: 30–70%). See §3h. It is rolled once per cast, not per fireball (confirmed by NIIQ).
 
-- The cast is all **FCT**, so DEX and INT do not shorten it (only gear `fct` does).
 - **Every fireball always falls**, even if the target dies first (NIIQ, v20.18). Fireballs that land after the target died hit nothing (a small burst on the spot). SP is not refunded.
 - No basic-attack bolt flies from the caster's hand the moment a spell goes off: casting a magic skill restarts the basic-attack timer (NIIQ, v20.18).
-- The first fireball is released the moment the cast ends and the next ones follow every gap; a fireball takes (gap − 0.02) s to fall (Lv 1: 0.28 s) and deals its damage when it lands. The caster is free to act while the volley falls.
+- The first fireball is released the moment the skill is used and the next ones follow every gap; a fireball takes (gap − 0.02) s to fall (Lv 1: 0.28 s) and deals its damage when it lands. The caster is free to act while the volley falls.
 - **Overload Rate ×0.5** (settled v22j): the chance is `(CRIT + bonus − LUK/5) × 0.5`; an Overload hit does ×1.3 like any other.
 
 **Before v20.18:** Lv 1–10, Lv N fireballs of 100% MATK, SP 12 + 2 × (Lv − 1), VCT 0.5 + 0.3 × (Lv − 1) s, Global Delay 1.4 s, fireballs stopped when the target died. Before that, the prototype: 3 × 100% MATK, SP 12, cast 1.0 s, CD 0.5 s.
@@ -155,12 +155,11 @@ Pattern Lv 1–9: Max SP +Lv%, regen +(8 + 2 × Lv)%, cost −Lv%; Lv 10 is a ju
 |---|---|
 | MAX Lv | 5 |
 | ประเภท | Buff |
-| การใช้ | **Self Cast**: กดแล้วร่ายเลย ไม่ต้องเลือกเป้าหมาย (still has the cast time below) |
+| การใช้ | **Self Cast**: กดแล้วใช้เลย ไม่ต้องเลือกเป้าหมาย (v23c: no cast time) |
 | Skill Requirement | **Elemental Attunement Lv 5** (v22j) |
 | เป้าหมาย | ตัวเอง และสมาชิกใน Party ทั้งหมดในระยะ **13 × 13** ช่องรอบตัวเอง (6.5 tiles each way, a square; v22j, was 12 × 12) |
 | คูลดาวน์ | **= the duration**: 20 / 40 / 60 / 80 / 100 s (v22j, was 60 s) |
-| FCT / VCT | 0 s / **0.5 s** at every level (v22j) |
-| Global Delay | 1 s at every level |
+| Cast / Global Delay | **none** (v23c; was VCT 0.5 s and Global Delay 1 s) |
 | รายละเอียด | ตั้งสมาธิอันแน่วแน่ที่จะดึงทุกพลังของจักรวาล มาเพิ่มอัตราเกินพิกัดให้ตัวเองและเพื่อน |
 
 | Lv | Overload Rate | Duration | Cooldown | SP |
@@ -177,70 +176,72 @@ SP = 35 + 15 × Lv (lowered by Mana Flow like every skill).
 
 How it is built:
 - The bonus is added to the base Overload Rate before the target's LUK and the skill's overMul: `max(0, CRIT + bonus − targetLUK/5) × overMul` (`COMBAT-FORMULAS.md` §3b). It does not raise physical CRIT.
-- Self Cast (NIIQ: the spec's “Instant Cast” meant “press and it casts, no target needed”). The VCT in the table applies, shortened by DEX and INT like every spell (FCT 0); the buff takes effect the moment the cast ends.
+- Self Cast (NIIQ: the spec's “Instant Cast” meant “press and it casts, no target needed”). v23c: no cast time and no Global Delay; the buff takes effect at once and only the cooldown (= the duration) limits it.
 - Party members are simulated players (no combat stats yet), so the buff only works on the caster; party members in town within the 13 × 13 area get the visual effect. It will apply to them when party combat exists.
 - Recasting refreshes the duration and replaces the bonus with the new level's.
 - Idle casts it when the target is in range and the buff is not up. The simulator (CP, offline estimate) does the same at Lv 5.
 
 Balance check (simulator, 3 seeds, 300 s, every skill and passive at max): Spellcaster kills −2 to −4% compared with v20.5 (Lv 10: 50 → 48.3; Lv 20: 46.7 → 45; Lv 30: 45.3 → 43.7; Lv 20 packs of 3: 80 → 78), no deaths either way, CP at Lv 30 1,006 → 1,017. The loss comes from the buff's cast + Global Delay and the weaker max Mana Flow regen (+30% instead of +60%).
 
-## 3e. Freezer (v20.18, from NIIQ; replaces Frost Nova)
+## 3e. Freezer (v20.18, from NIIQ; replaces Frost Nova; v23c: Self Cast 5 × 5, waves)
 
 | | |
 |---|---|
 | MAX Lv | 5 |
 | Skill Requirement | – |
-| Skill Form | Active, Target Cast |
+| Skill Form | **Self Cast** (v23c; was Target Cast) |
 | Type | Magic, Debuff |
-| Target | 1 enemy, **Splash Damage** while it is Frozen (v21e) |
+| Target | Enemies in the **5 × 5** tile square around the caster, **multi-hit** (one wave per level) |
 | Elements | Water |
-| Overload Rate | False (cannot Overload) |
-| ระยะ | 7 tiles |
-| FCT / VCT | **0.2 s / 0.5 s** at every level (v22j; was 0.16 / 0.64) |
-| Global Delay | 0.5 s · Cooldown 0 s |
+| Overload Rate | – (cannot Overload) |
+| Cast / Global Delay | **none** (v23c; was FCT 0.2 + VCT 0.5 s, Global Delay 0.5 s) |
+| Gap | 0.3 s between waves |
+| Skill Cooldown | **1 s** (v23c; was 0 s) |
 | SP | 25 at every level |
-| Detail | ยึดจับและเหนี่ยวนำด้วยพลังน้ำแข็ง สร้างความเสียหายทางเวทมนตร์ธาตุ Water ต่อศัตรู 1 ตัว และสร้างผลทำให้ติดสถานะ **Freeze (แช่แข็ง)** ที่ลดความต้านทานต่อธาตุ Wind ลง 50% เพิ่มเติม เมื่อเป้าหมายติดสถานะ Freeze จะ Splash Damage Water รอบเป้าหมายกว้าง **5x5** ช่อง (v22j, was 3x3) ด้วย MATK 50% โอกาสและระยะเวลาติดสถานะเปลี่ยนไปตามเลเวล พลังป้องกันทางเวทมนตร์ และ LUK ของเป้าหมาย |
+| Detail | แผ่พุ่งพลังน้ำแข็งไปยังเป้าหมาย สร้างความเสียหายทางเวทมนตร์ธาตุ Water ต่อศัตรูในพื้นที่ 5x5 และสร้างผลทำให้ติดสถานะ **Freeze (แช่แข็ง)** ที่ลดความต้านทานต่อธาตุ Wind ลง 50% เพิ่มเติม โอกาสและระยะเวลาติดสถานะ Frozen เปลี่ยนไปตามเลเวล พลังป้องกันทางเวทมนตร์ และ LUK ของเป้าหมาย |
 
-| Lv | MATK | Freeze chance |
-|---|---|---|
-| 1 | 110% | 35% |
-| 2 | 130% | 45% |
-| 3 | 150% | 55% |
-| 4 | 170% | 65% |
-| 5 | 200% | 75% |
+| Lv | Waves | MATK in total | MATK per wave | Freeze chance | Gap | Cooldown | SP |
+|---|---|---|---|---|---|---|---|
+| 1 | 1 | 110% | 110% | 35% | 0.3 s | 1 s | 25 |
+| 2 | 2 | 230% | 115% | 45% | 0.3 s | 1 s | 25 |
+| 3 | 3 | 350% | 116.7% | 55% | 0.3 s | 1 s | 25 |
+| 4 | 4 | 470% | 117.5% | 65% | 0.3 s | 1 s | 25 |
+| 5 | 5 | 600% | 120% | 75% | 0.3 s | 1 s | 25 |
 
-- **Splash (v21e):** when the target is Frozen after the hit (newly, or still frozen from before), every *other* monster in a 5 × 5 square round it (v22j; 3 × 3 before) takes 50% of Freezer's MATK as Water (Lv 5: 100% MATK).
+- Built as: “in total” is split evenly over the waves. Each wave hits every enemy in the 5 × 5 square round the caster **where the caster stands at that wave** (the first wave at once, the next every 0.3 s). Freeze is rolled once per enemy per cast, on its first hit.
+- The 5 × 5 square is centred on the caster (confirmed by NIIQ, v23c), like Petrifaction; Idle walks in to the target first when no monster is in the square.
+- v23c: the old splash (50% MATK on 5 × 5 while the target was Frozen) is gone; the skill hits the whole area itself.
+- Before v23c: 1 enemy, 110 / 130 / 150 / 170 / 200% MATK, 7 tiles.
 
-## 3f. Lightning Spear (v20.18, from NIIQ; rebalanced v22j)
+## 3f. Lightning Spear (v20.18, from NIIQ; rebalanced v22j; v23c: no cast, CD 3 s)
 
 | | |
 |---|---|
 | MAX Lv | 5 |
 | Skill Requirement | – |
 | Skill Form | Active, Target Cast (aimed at an enemy) |
-| Type | **Ground Magic** |
+| Type | **Ground Magic 5 × 5** |
 | Target | Enemies in a **5 × 5** tile square, **True multi-hit**: each spear hits every enemy inside |
 | Elements | Wind |
 | Overload Rate | ×0.5 (on the rate, as Fire Bolt, §3) |
 | ระยะ | 7 tiles |
-| Gaps | 0.1 s |
-| FCT / VCT | **0.5 s / 1 s** at every level (v22j; was 1.5 s / 1.0–1.8 s) |
-| Global Delay | **1 s** (v22j; was 2 s) · Cooldown 0 s |
+| Gap | 0.1 s |
+| Cast / Global Delay | **none** (v23c; was FCT 0.5 + VCT 1 s, Global Delay 1 s) |
+| Skill Cooldown | **3 s** (v23c; was 0 s) |
 | Detail | สร้างหอกแห่งสายฟ้า และฟาดลงมาที่พื้นที่อย่างรุนแรง สร้างความเสียหายทางเวทมนตร์ธาตุ Wind เป็นวงกว้าง 5x5 ช่อง |
 
-| Lv | Spears | MATK per spear | SP |
-|---|---|---|---|
-| 1 | 2 | 100% | 30 |
-| 2 | 4 | 120% | 34 |
-| 3 | 6 | 140% | 38 |
-| 4 | 8 | 160% | 42 |
-| 5 | 10 | 180% | 46 |
+| Lv | Spears | MATK per spear | MATK in total (a monster that stays in the square) | Gap | Cooldown | SP |
+|---|---|---|---|---|---|---|
+| 1 | 2 | 120% | 240% | 0.1 s | 3 s | 30 |
+| 2 | 4 | 240% | 960% | 0.1 s | 3 s | 34 |
+| 3 | 6 | 360% | 2,160% | 0.1 s | 3 s | 38 |
+| 4 | 8 | 480% | 3,840% | 0.1 s | 3 s | 42 |
+| 5 | 10 | 600% | 6,000% | 0.1 s | 3 s | 46 |
 
-Lv 5 cast with typical Lv 30 stats (INT 36, DEX 25): 0.5 + 1 × 0.6 = **1.1 s** (was 2.57 s), then 1 s Global Delay.
+- **Per spear** (confirmed by NIIQ, v23c: “ต่อหอกเลย แรงหูฉีกไปเลย”): every spear does the table's MATK to every enemy in the square. Before v23c each spear did 100–180% MATK.
+- Ground magic: the 5 × 5 square is centred where the target stood **when the skill was used** and stays there. The spears fall one by one, 0.1 s apart, at random points inside the square, and every spear hits **every** enemy inside at that moment. The square is drawn on the ground while the spears fall.
 
-- ⚠ Ground magic is built as: the 5 × 5 square is centred where the target stood **when the cast started** and stays there; monsters that walk out during the cast are missed. The spears fall one by one, 0.1 s apart, at random points inside the square, and every spear hits **every** enemy inside at that moment. The square is drawn on the ground while the spears fall.
-
-## 3g. Petrifaction (v20.18, from NIIQ; replaces Stone Spike; rebalanced v22j)
+## 3g. Petrifaction (v20.18, from NIIQ; replaces Stone Spike; rebalanced v22j; v23c: waves, no cast, CD 1.5 s)
 
 | | |
 |---|---|
@@ -248,22 +249,23 @@ Lv 5 cast with typical Lv 30 stats (INT 36, DEX 25): 0.5 + 1 × 0.6 = **1.1 s** 
 | Skill Requirement | – |
 | Skill Form | **Self Cast** |
 | Type | Magic, Debuff |
-| Target | Enemies in the **7 × 7** tile square around the caster |
+| Target | Enemies in the **7 × 7** tile square around the caster, **multi-hit** (one wave per level) |
 | Elements | Earth |
-| Overload Rate | False (cannot Overload) |
-| FCT / VCT | 0.2 s / **0.5 s** at every level (v22j; was 0.8) |
-| Global Delay | 0 s · Cooldown 0 s |
-| Detail | เรียนรู้กระบวนการทางธรณีศาสตร์ ปรับมวลสารทุกสรรพสิ่งให้เป็นซากฟอสซิล สร้างความเสียหายทางเวทมนตร์ธาตุ Earth ต่อศัตรูโดยรอบ 7x7 รอบตัวเอง และสร้างผลทำให้ติดสถานะ **Petrifaction (แข็งเป็นหิน)** ที่ลดความต้านทานต่อธาตุ Fire ลง 50% เพิ่มเติม โอกาสและระยะเวลาติดสถานะเปลี่ยนไปตามเลเวล พลังป้องกันทางเวทมนตร์ และ LUK ของเป้าหมาย |
+| Overload Rate | – (cannot Overload) |
+| Cast / Global Delay | **none** (v23c; was FCT 0.2 + VCT 0.5 s) |
+| Skill Cooldown | **1.5 s** (v23c; was 0 s) |
+| Detail | เรียนรู้กระบวนการทางธรณีศาสตร์ ปรับมวลสารทุกสรรพสิ่งให้เป็นซากฟอสซิล สร้างความเสียหายทางเวทมนตร์ธาตุ Earth ต่อศัตรูโดยรอบ 7x7 รอบตัวเอง และสร้างผลทำให้ติดสถานะ **Petrifaction (แข็งเป็นหิน)** ที่ลดความต้านทานต่อธาตุ Fire ลง 50% เพิ่มเติม โอกาสและระยะเวลาติดสถานะ Petrifaction เปลี่ยนไปตามเลเวล พลังป้องกันทางเวทมนตร์ และ LUK ของเป้าหมาย |
 
-| Lv | MATK | Petrifaction chance | SP |
-|---|---|---|---|
-| 1 | 100% | 30% | 25 |
-| 2 | 110% | 40% | 27 |
-| 3 | 120% | 55% | 28 |
-| 4 | 130% | 65% | 32 |
-| 5 | 140% | 75% | 35 |
+| Lv | Waves | MATK in total | MATK per wave | Petrifaction chance | Gap | Cooldown | SP |
+|---|---|---|---|---|---|---|---|
+| 1 | 1 | 110% | 110% | 30% | 0 s | 1.5 s | 25 |
+| 2 | 2 | 230% | 115% | 40% | 0.1 s | 1.5 s | 27 |
+| 3 | 3 | 350% | 116.7% | 55% | 0.1 s | 1.5 s | 28 |
+| 4 | 4 | 470% | 117.5% | 65% | 0.1 s | 1.5 s | 32 |
+| 5 | 5 | 600% | 120% | 75% | 0.1 s | 1.5 s | 35 |
 
-v22j: MATK 75–100% → 100–140%.
+- Built as Freezer (§3e): the total is split evenly over the waves, each wave hits the 7 × 7 square round the caster, and Petrifaction is rolled once per enemy per cast.
+- Before v23c: one hit of 100–140% MATK (v22j); 75–100% before that.
 
 ## 3h. Freeze, Petrifaction and Burning (status debuffs, v20.18; Burning v21e)
 - A Frozen or Petrified monster **cannot move or attack** until it ends (it takes damage normally; damage does not break it). A **Burning** monster keeps moving and attacking, but **burns for 10% MATK Fire every second** (`STATUS.brn.dot`, no Overload, MDEF and soft MDEF apply as for any magic hit; one last tick when it ends). **A Freeze puts the fire out** (Burning ends, a puff of steam), so Fire Bolt → Freezer trades the burn for the Freeze (NIIQ, v21e).
@@ -273,6 +275,22 @@ v22j: MATK 75–100% → 100–140%.
   - Time = `3 / 4 / 5 / 6 / 7 s` by skill level (Burning too), `× (1 − target MDEF%)`.
   - Bosses are immune (as they already are to stun). Elites are not.
 - Looks (v21e, `UI-UX.md` §29): Freeze turns the monster icy blue inside a block of ice crystals with frost on the ground; Petrifaction turns it to grey cracked stone with rubble; Burning tints it orange with flames, embers and smoke; a stun (Crushing Blow) shows stars circling the head. The pose stops while Frozen or Petrified, and the ice / stone shatters when it ends. The text แช่แข็ง! / แข็งเป็นหิน! / ติดไฟ! pops over it.
+
+### Balance check (simulator, v23c, Lightning Spear per spear)
+Same method, but kills are the mean of seeds 3 / 7 / 11 (300 s, auto stats, no gear, reference monster mix, every skill and passive at max). Other archetypes for scale (they did not change).
+
+| Lv 30 unless noted | Spellcaster before v23c | v23c, spear 60% | **v23c, spear 120–600%** | Fighter | Ranger | Supporter |
+|---|---|---|---|---|---|---|
+| CP Lv 10 / 20 / 30 | 265 / 561 / 1,024 | 227 / 472 / 818 | **274 / 524 / 945** | 670 / 1,039 / 1,475 | 510 / 789 / 1,196 | 405 / 657 / 953 |
+| Kills alone | 62 (seed 3) | 68 (seed 3) | **65.3** | 54 | 56 | 61 |
+| Kills, packs of 3 | 162 (seed 3) | 186 (seed 3) | **201** | 98 | 127 | 180 |
+| Packs of 3 Water monsters (weak to Wind), seed 3 | 153 | 174 | **213** | 93 | 117 | 180 |
+| Lv 35, Elites | 53 | – | **62.3** | 35 | 33.7 | 46.3 |
+
+No deaths in any run. The Spellcaster already cleared fastest and now leads every row except CP. Per second of cooldown, Lightning Spear Lv 5 (6,000% MATK per 3 s on everything in 5 × 5) is far ahead of Fire Bolt Lv 5 (1,600% per 2 s on one target + splash), so the AI picks it whenever it is ready; Fire Bolt and the others fill the cooldown. CP stays below the v22j value because its short fight (180 s, no travel) is paced by the cooldowns.
+
+### Balance check (simulator, v23c, first draft)
+v23c (no cast or Global Delay on any Spellcaster skill, cooldowns 2 / 1 / 3 / 1.5 s, Fire Bolt splash 5 × 5 at 70%, Freezer and Petrifaction in waves, Lightning Spear 60% per spear), seed 3, every skill and passive at max, auto stats, no gear, reference monster mix: **CP Lv 10 / 20 / 30 = 227 / 472 / 818** (v22j: 265 / 561 / 1,024). Lv 30, 300 s: **68** kills alone (v22j: 62), **186** in packs of 3 (v22j: 162). Kills go up (spells go off at once and Freezer now hits the whole pack), but CP goes down: its short fight without travel is limited by the new cooldowns and by Lightning Spear's lower damage per spear. Fighter Lv 30: 1,475 CP for scale.
 
 ### Balance check (simulator, v22j)
 v22j rebalance (Fire Bolt, Freezer, Lightning Spear, Petrifaction, Overload Energy, Elemental Attunement MATK), seed 3, every skill and passive at max, no gear: **CP Lv 10 / 20 / 30 = 265 / 561 / 1,024** (v21e: 233 / 546 / 971). Lv 30 vs Field 03 monsters, 300 s: **61** kills alone (v21e: 50), **147** in packs of 3 (v21e: 108). Lightning Spear Lv 5 now casts in about 1.1 s at Lv 30 (was 2.6 s), so packs fall much faster; the Fighter is at 1,576 CP for scale.
@@ -644,7 +662,7 @@ The Supporter goes from the weakest farmer to one of the strongest: Cloud Flare 
 ## 5. Hotbar
 The player chooses, for each hotbar slot, **which skill and which level** goes in it. v20.10: in the Skills Tree, ◀ ▶ under a learned skill pick the level and dragging the tile puts that level on the slot (`UI-UX.md` §26). The Hotbar setup drop-downs were removed in v20.10. A slot filled with no level picked uses the highest level learned. A slot uses that level’s own SP cost, cast time and number of hits, and a level above the one learned is not possible. Example: Fire Bolt Lv 3 on slot 1 and Fire Bolt Lv 10 on slot 2. The 10 slots are free: a slot holds a skill or a usable item, dragged from the bag or the Skills Tree (`UI-UX.md` §25). The default layout puts skills on 1–7 and Fly Wing, Red Potion and Blue Potion on 8, 9 and 0. Auto-potion uses the slot that holds Red Potion (HP below 35%) or Blue Potion (SP below 15%); if no slot holds it, it does nothing.
 
-**Decided:** Fire Bolt has a 0 s cooldown, so levels do not block each other. After Lv 2 the player can cast Lv 5 straight away; only the Global Delay (1 s) has to pass.
+**Decided:** the cooldown belongs to the skill, not the level (v23c: Fire Bolt has a 2 s cooldown, so after Lv 2 the player waits 2 s before any Fire Bolt level, Lv 5 included). Spellcaster skills have no Global Delay since v23c.
 
 **Built as (⚠ assumption, not stated):** Idle (auto-hunt) uses the level set on the **first hotbar slot that holds the skill**, and skips skills that are not learned. If NIIQ prefers “always the highest learned level”, it is a one-line change. The simulator (CP, offline estimate) picks the level itself (§3h balance check); Idle in the game does not.
 
@@ -661,7 +679,9 @@ New side effect of stopping fireballs when the target dies: CP counts damage dea
 1. Max level and per-level effects of the old prototype skills (one level each; none of them is in a skill tree any more). Every Spellcaster, Ranger (v21f), Fighter (v22e) and Supporter (v22i) skill has levels.
 1d. Ranger v21f–v22b (§3i–3n): v22b Ranger is weaker after the old skills left (CP −32%); Scandium negative on most maps; Aim Strike "in total" read as shared between split arrows (single target it is slightly worse than shooting); the Scandium cost of No Arrow against monster Scandium; whether the old Ranger skills stay; "ATK +X%" read as X% ATK; free arrows without No Arrow.
 1a. Freeze / Petrifaction / Burning time, the Burning damage over time (10% MATK/s, §3h; soft MDEF often cuts it to 1 on low-MATK characters), the exact MDEF / LUK resistance, boss immunity (§3h).
-1c. Spellcaster CP fell about 20% with the v20.18 spells (§3h).
+1c. Spellcaster CP fell about 20% with the v20.18 spells (§3h), and about 20% again with v23c (§3h), while kills went up.
+1e. v23c: Lightning Spear per spear (§3f) makes the Spellcaster the fastest killer by a wide margin (§3h); watch it once gear is in.
+1f. **Direction (NIIQ, v23c): VCT, FCT and Global Delay go from every archetype**, one archetype at a time (Spellcaster done in v23c). Until each is redone, Fighter, Ranger and Supporter keep their values.
 1b. Overload Energy: party members without combat stats (§3d).
 2. Potion and wing slots (§5).
 3. Respec (reset skill points).
