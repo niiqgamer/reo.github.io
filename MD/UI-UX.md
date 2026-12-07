@@ -283,6 +283,9 @@ Settings > Graphic > **Damage numbers** lets the player pick a font preset and a
 | Neon `neon` | Orbitron 800 | no outline: a glow and stroke in the hit colour with a white core | 0.9 |
 | Royal `royal` | Cinzel 800 | dark brown outline, top-lit gradient | 1 |
 | Clean `clean` | Kanit 500 | thin soft outline | 0.88 |
+| Combo `combo` (v22m) | Lilita One | drawn one character at a time by `digDraw`: slanted (skew −0.2), each digit overlaps the one before by 10%, the first digit ×1.22, digits bob up/down; dark rim (24% of size), white rim (12%), 3-stop gradient from `DPAL` by hit colour (normal pink, critical gold-orange, Overload orange, weak point blue, damage taken purple); commas dropped | 1.15 |
+
+- **Combo stacking:** with a preset that has `stack`, every hit number over a monster (and MISS) gets `row` = one above the highest number still showing over that monster (`dmgRow(mo)`, wraps after 9 rows), so quick multi-hits pile up in a column straight above the monster (no sideways scatter, rise 10 px, rows 26 px × size). In this mode criticals are 24 px (not 30) and have no CRITICAL! label; the colour shows it.
 
 - Size: Small ×0.8, Medium ×1, Large ×1.25 (on top of the preset scale).
 - The extra fonts come from the same Google Fonts link as Kanit; `dmgFontLoad()` asks for the chosen one on load and on change. Thai / Japanese text (MISS, คริติคอล!) falls back to Kanit / Noto Sans JP inside the same preset.

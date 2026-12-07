@@ -7,7 +7,7 @@
 <meta name="reo-version" content="19.7">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Bangers&family=Pixelify+Sans:wght@700&family=Orbitron:wght@800&family=Cinzel:wght@800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Bangers&family=Pixelify+Sans:wght@700&family=Orbitron:wght@800&family=Cinzel:wght@800&family=Lilita+One&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#c7cfdf; --panel:rgba(250,248,244,.9); --panel2:rgba(238,234,226,.95);
@@ -4175,7 +4175,7 @@ let lang=(window.REO_AUTH&&window.REO_AUTH.lang)||"th";
 /* v22i Archetype Supporter skills (SKILL-SPEC.md §3v-3ab): text */
 {const L={"ty_SUPPORT": ["Support · 1–9 tiles", "สนับสนุน · 1–9 ช่อง", "支援 · 1–9マス"], "mech_supporter": ["Edicts and blessings: pick one Edict — Collapse (melee hits that use MATK, +50% attack speed) or Radiance (Holy light from up to 9 tiles). Heal, Accelerator and Star Bless also reach your party in a 7 × 7 area.", "ศาสตร์และพร: เลือก Edict ได้หนึ่งทาง — Collapse (โจมตีกายภาพระยะใกล้ด้วยพลัง MATK ตีเร็วขึ้น 50%) หรือ Radiance (ยิงแสงธาตุ Holy ได้ไกล 9 ช่อง) · Heal, Accelerator และ Star Bless ส่งถึงปาร์ตี้ในระยะ 7x7 ด้วย", "勅令と祝福：勅令はどちらか一つ — コラプス（魔法攻撃力で殴る近接物理、攻撃速度+50%）かレディアンス（9マス先まで届く聖属性の光）。ヒール、アクセラレーター、スターブレスは7×7内のパーティーにも届きます。"], "helper_i4": ["Supporters keep the party alive and fast: Heal, Accelerator and Star Bless reach everyone in a 7 × 7 area, Cloud Flare rains holy light, and an Edict decides whether you fight up close or from afar.", "Supporter ดูแลปาร์ตี้ให้รอดและเร็ว: Heal, Accelerator และ Star Bless ส่งถึงทุกคนในระยะ 7x7 · Cloud Flare สาดลำแสงศักดิ์สิทธิ์ลงมา และ Edict เป็นตัวเลือกว่าจะสู้ระยะใกล้หรือระยะไกล", "サポーターはパーティーを生かし、速くします。ヒール、アクセラレーター、スターブレスは7×7内の全員に届き、クラウドフレアは聖なる光を降らせ、勅令で近接か遠距離かが決まります。"], "sk_edict_collapse": ["Edict of Collapse", "Edict of Collapse", "エディクト・オブ・コラプス"], "skd_edict_collapse": ["Study this art and you fight mainly with close physical blows, their power drawn from MATK. Basic attacks turn MATK into ATK, and attack speed +50%. Cannot be learned together with Edict of Radiance.", "เมื่อศึกษาศาสตร์นี้ จะใช้การโจมตีกายภาพระยะใกล้เป็นหลัก โดยคิดความเสียหายจาก MATK เมื่อโจมตีธรรมดาจะแปลง MATK ให้เป็น ATK และเพิ่มความเร็วในการโจมตี 50% ไม่สามารถเรียน Edict of Radiance คู่กันได้", "この術を学ぶと、近接の物理攻撃が主になり、ダメージは魔法攻撃力から計算されます。通常攻撃は魔法攻撃力を攻撃力に変え、攻撃速度+50%。エディクト・オブ・レディアンスとは同時に習得できません。"], "sk_edict_radiance": ["Edict of Radiance", "Edict of Radiance", "エディクト・オブ・レディアンス"], "skd_edict_radiance": ["Study this art and you fight mainly with magic from 1–9 tiles away. Basic attacks release Radiance at the target: Holy magic, 100% MATK. Cannot be learned together with Edict of Collapse.", "เมื่อศึกษาศาสตร์นี้ จะใช้การโจมตีเวทย์ ระยะ 1-9 ช่องเป็นหลัก เมื่อโจมตีธรรมดาจะปล่อย Radiance ออกไปโจมตีเป้าหมายด้วยเวทมนตร์ธาตุ Holy, MATK 100% ไม่สามารถเรียน Edict of Collapse คู่กันได้", "この術を学ぶと、1–9マスの魔法攻撃が主になります。通常攻撃でレディアンスを放ち、対象に聖属性魔法、魔法攻撃力100%。エディクト・オブ・コラプスとは同時に習得できません。"], "skd_heal": ["Pray and restore the HP of yourself and your party members within 7 × 7 with holy light. Recovery Effect +1% per level.", "สวดภาวนา ฟื้นคืนพลังชีวิตให้ตัวเองและพวกพ้องในปาร์ตี้ในระยะ 7x7 ด้วยพลังแห่งแสงศักดิ์สิทธิ์ Recovery Effect +1% ต่อเลเวล", "祈りを捧げ、聖なる光で自分と7×7内のパーティーメンバーのHPを回復します。回復効果 +1%／レベル。"], "sk_teleport": ["Teleport", "Teleport", "テレポート"], "skd_teleport": ["Learn the art of moving your own atoms to another place. Lv 1: a random spot on this map. Lv 2: back to the safe area of the nearest town. Put Lv 1 and Lv 2 on separate hotkeys to use both.", "เรียนรู้ศาสตร์ของการเคลื่อนย้ายอะตอมของตัวเองไปสู่พื้นที่อื่น Lv 1: ไปอีกจุดหนึ่งภายในแผนที่นั้น ๆ แบบสุ่ม · Lv 2: กลับไปยังพื้นที่ปลอดภัยในเมืองที่ใกล้เคียงที่สุด (วาง Lv 1 กับ Lv 2 คนละช่องคีย์ลัดเพื่อใช้ทั้งสองแบบ)", "自分の原子を別の場所へ移す術を学びます。Lv 1：このマップのランダムな地点へ。Lv 2：最寄りの町の安全地帯へ戻ります。Lv 1とLv 2を別のホットキーに置けば両方使えます。"], "sk_cloud_flare": ["Cloud Flare", "Cloud Flare", "クラウドフレア"], "skd_cloud_flare": ["Call a holy cloud to gather light over a 5 × 5 area, then pour its beams down on the enemies. Every beam hits every enemy in the area: Holy magic, Overload Rate ×1. Lv 1: 1 beam, Lv 5: 5 beams.", "เรียกเมฆศักดิ์สิทธิ์มารวมแสงเหนือพื้นที่ 5x5 และสาดลำแสงนั้นลงมาที่ศัตรู ทุกลำแสงโดนศัตรูทุกตัวในพื้นที่ เวทธาตุ Holy · Overload Rate x1 · Lv 1: 1 ลำแสง, Lv 5: 5 ลำแสง", "聖なる雲を呼んで5×5の上に光を集め、その光線を敵に降らせます。光線はそれぞれ範囲内のすべての敵に命中。聖属性魔法、オーバーロード率×1。Lv 1：1本、Lv 5：5本。"], "sk_accelerator": ["Accelerator", "Accelerator", "アクセラレーター"], "skd_accelerator": ["Speed up every cell of yourself and your party members within 7 × 7, so they move and dodge better: walk speed +25%, AGI +3–12 and attack speed +1–10% by level.", "เร่งอนุภาคทุกเซลล์ของตัวเองและเพื่อนร่วมทีมในระยะ 7x7 ทำให้การเคลื่อนไหวและหลบหลีกดีขึ้น เพิ่มความเร็วในการเดิน 25% และ AGI +3–12, ความเร็วในการโจมตี +1–10% ตามเลเวล", "自分と7×7内のパーティーメンバーの全細胞を加速させ、動きと回避を高めます。移動速度+25%、レベルに応じてAGI +3–12、攻撃速度 +1–10%。"], "sk_star_bless": ["Star Bless", "Star Bless", "スターブレス"], "skd_star_bless": ["Draw on the power of every star in the galaxy to raise all abilities of yourself and your party members within 7 × 7: All Stats +1 and HIT +2 per level.", "ดึงพลังแห่งดวงดาวทั้ง Galaxy มาใช้เพื่อเพิ่มความสามารถรอบด้านให้กับตัวเองและเพื่อนร่วมทีมในระยะ 7x7 All Stats +1 และ Hit +2 ต่อเลเวล", "銀河のすべての星の力を引き出し、自分と7×7内のパーティーメンバーの能力を全面的に高めます。レベルごとに全ステータス+1、HIT+2。"], "si_hl": ["Recovery Effect +{a}% · self + party 7 × 7 · SP {c}", "Recovery Effect +{a}% · ตัวเอง + ปาร์ตี้ 7x7 · SP {c}", "回復効果 +{a}% · 自分＋パーティー 7×7 · SP {c}"], "si_tp1": ["Random spot on this map · SP {c}", "จุดสุ่มภายในแผนที่นี้ · SP {c}", "このマップのランダムな地点 · SP {c}"], "si_tp2": ["Safe area of the nearest town · SP {c}", "พื้นที่ปลอดภัยในเมืองที่ใกล้ที่สุด · SP {c}", "最寄りの町の安全地帯 · SP {c}"], "si_cf": ["{a} beam(s) · MATK {b}% each · 5 × 5 · SP {c}", "{a} ลำแสง · MATK {b}% ต่อลำ · 5x5 · SP {c}", "光線 {a} 本 · 各 魔法攻撃力 {b}% · 5×5 · SP {c}"], "si_ac": ["AGI +{a} · attack speed +{b}% · {d} s · SP {c}", "AGI +{a} · ความเร็วโจมตี +{b}% · {d} วินาที · SP {c}", "AGI +{a} · 攻撃速度 +{b}% · {d} 秒 · SP {c}"], "si_sb": ["All Stats +{a} · HIT +{b} · {d} s · SP {c}", "All Stats +{a} · Hit +{b} · {d} วินาที · SP {c}", "全ステータス +{a} · HIT +{b} · {d} 秒 · SP {c}"], "si_k_warp": ["Teleport", "เคลื่อนย้าย", "転移"], "fx_accel_d": ["Walk speed +25%. AGI and attack speed up.", "ความเร็วในการเดิน +25% · AGI และความเร็วโจมตีเพิ่มขึ้น", "移動速度+25%。AGIと攻撃速度上昇。"], "fx_accel_v": ["AGI +{a} · attack speed +{b}%", "AGI +{a} · ความเร็วโจมตี +{b}%", "AGI +{a} · 攻撃速度 +{b}%"], "fx_star_d": ["All stats and HIT up.", "ค่าสถานะทุกตัวและ Hit เพิ่มขึ้น", "全ステータスとHIT上昇。"], "fx_star_v": ["All Stats +{a} · HIT +{b}", "All Stats +{a} · Hit +{b}", "全ステータス +{a} · HIT +{b}"], "tele2": ["Back to town!", "กลับเมือง!", "町へ帰還！"], "skt_excl": ["Cannot be learned together with {s}.", "เรียนคู่กับ {s} ไม่ได้", "{s} とは同時に習得できません。"], "skt_exS": ["Locked", "ล็อก", "ロック"]};for(const k in L){D.en[k]=L[k][0];D.th[k]=L[k][1];D.jp[k]=L[k][2]}}
 /* v22h Logging: text */
-{const L={"set_dmgf":["Damage numbers","ตัวเลขดาเมจ","ダメージ表示"],"set_dmgf_d":["Pick the font style of the numbers that pop up in battle.","เลือกสไตล์ฟอนต์ของตัวเลขที่เด้งขึ้นตอนต่อสู้","戦闘中に出る数字のフォントを選べます。"],"set_dmgsz":["Damage number size","ขนาดตัวเลขดาเมจ","ダメージ表示の大きさ"],"dmgsz_s":["Small","เล็ก","小"],"dmgsz_m":["Medium","กลาง","中"],"dmgsz_l":["Large","ใหญ่","大"],"dmgf_classic":["Classic","คลาสสิก","クラシック"],"dmgf_comic":["Comic","การ์ตูน","コミック"],"dmgf_pixel":["Pixel","พิกเซล","ピクセル"],"dmgf_neon":["Neon","นีออน","ネオン"],"dmgf_royal":["Royal","รอยัล","ロイヤル"],"dmgf_clean":["Clean","มินิมอล","シンプル"]};for(const k in L){D.en[k]=L[k][0];D.th[k]=L[k][1];D.jp[k]=L[k][2]}}
+{const L={"set_dmgf":["Damage numbers","ตัวเลขดาเมจ","ダメージ表示"],"set_dmgf_d":["Pick the font style of the numbers that pop up in battle.","เลือกสไตล์ฟอนต์ของตัวเลขที่เด้งขึ้นตอนต่อสู้","戦闘中に出る数字のフォントを選べます。"],"set_dmgsz":["Damage number size","ขนาดตัวเลขดาเมจ","ダメージ表示の大きさ"],"dmgsz_s":["Small","เล็ก","小"],"dmgsz_m":["Medium","กลาง","中"],"dmgsz_l":["Large","ใหญ่","大"],"dmgf_classic":["Classic","คลาสสิก","クラシック"],"dmgf_comic":["Comic","การ์ตูน","コミック"],"dmgf_pixel":["Pixel","พิกเซล","ピクセル"],"dmgf_neon":["Neon","นีออน","ネオン"],"dmgf_royal":["Royal","รอยัล","ロイヤル"],"dmgf_clean":["Clean","มินิมอล","シンプル"],"dmgf_combo":["Combo","คอมโบ","コンボ"]};for(const k in L){D.en[k]=L[k][0];D.th[k]=L[k][1];D.jp[k]=L[k][2]}}
 {const L={"sk_logging": ["Logging", "Logging", "ロギング"], "skd_logging": ["Gather Timber Logging from your Timber!! hits. Once enough is gathered, the logs are bound together and hurled at the target all at once for a very heavy blow over a 5 × 5 area. While Logging lasts, every Timber!! that hits adds one log; at the limit the bundle flies (logs × ATK bonus, no crit) and you can start a new one. Logs left when it ends are lost.", "สะสม Timber Logging จากการโจมตีด้วย Timber!! เมื่อสะสมได้ถึงระดับหนึ่ง Timber Logging จะถูกมัดรวมเอาไว้ และใช้ทั้งหมดโจมตีเป้าหมายอย่างรุนแรงมาก กินพื้นที่ 5x5 (ระหว่างบัฟ Timber!! ที่โดนจะได้ 1 ท่อน ครบจำนวนแล้วมัดรวมพุ่งใส่เป้าหมาย: จำนวนท่อน × ATK ที่เพิ่ม คริไม่ได้ แล้วเริ่มสะสมใหม่ได้ ท่อนที่ค้างตอนบัฟหมดจะหายไป)", "ティンバー!!の攻撃でティンバーロギングを溜める。一定数溜まるとまとめて縛られ、すべてを対象に叩きつけて5×5範囲に非常に強い一撃を与える。（効果中、命中したティンバー!!1回につき丸太1本。上限で束が飛ぶ：本数×攻撃力ボーナス、クリティカルなし。その後また溜められる。効果終了時に残った丸太は消える）"], "si_lg": ["{c} s · ATK +{a}% per log · bundle at {b} logs · SP {d}", "ระยะเวลา {c} วินาที · ATK +{a}% ต่อ 1 Timber Logging · สะสมสูงสุด {b} · SP {d}", "{c} 秒 · 丸太1本につき攻撃力 +{a}% · {b} 本で束 · SP {d}"], "fx_logging_d": ["Every Timber!! that hits adds a log; at the limit the bundle is hurled at the target (5 × 5).", "Timber!! ที่โดนจะได้ 1 ท่อน ครบแล้วมัดรวมพุ่งใส่เป้าหมาย (5x5)", "命中したティンバー!!ごとに丸太1本。上限で束を対象に叩きつける（5×5）。"], "fx_log": ["Log {n}/{m}", "Logging {n}/{m}", "丸太 {n}/{m}"], "fx_log_n": ["{n} / {m} logs", "สะสม {n} / {m} ท่อน", "{n} / {m} 本"], "fx_bundle": ["TIMBER LOGGING ×{n}!", "TIMBER LOGGING ×{n}!", "ティンバーロギング ×{n}!"]};for(const k in L){D.en[k]=L[k][0];D.th[k]=L[k][1];D.jp[k]=L[k][2]}}
 /* v22e Fighter skills (SKILL-SPEC.md §3o-3t): names, descriptions, Skill Info lines, messages */
 {const L={"sk_weapon_mastery":["Weapons Mastery","Weapons Mastery","ウェポンズマスタリー"],
@@ -8150,10 +8150,10 @@ function applyHit(mo,res,o){
   if(!mo||mo.dead||mo.dieT>0)return;AUD.sfx(res&&res.miss?"miss":(res&&(res.crit||res.over))?"crit":"hit");
   player.combatT=0;if(!mo.aggro){mo.aggro=true;mo.speed=MON[mo.type].speed*1.6;packAggro(mo)}
   const h=MON[mo.type].h*mSize(mo);
-  if(res.miss){fx.push({k:"dmg",x:mo.x,y:mo.y,t:0,d:.8,txt:t("miss"),c:"#c8c8d8",ox:(rnd()-.5)*24,h});return}
+  if(res.miss){fx.push({k:"dmg",x:mo.x,y:mo.y,t:0,d:.8,txt:t("miss"),c:"#c8c8d8",ox:(rnd()-.5)*24,h,sid:mo,row:dmgRow(mo)});return}
   { const ab=pd().ab||{}; if(res.crit&&ab.cd)res.dmg=Math.round(res.dmg*(1+ab.cd/100)); mo.hp-=res.dmg; if(ab.ls)S.hp=Math.min(hpMax(),S.hp+res.dmg*ab.ls/100); }
   mo.hitT=.16;
-  fx.push({k:"dmg",x:mo.x,y:mo.y,t:0,d:(res.crit||res.over)?1.15:.95,txt:num(res.dmg),c:res.over?"#ff8a3c":res.crit?"#ffd84a":res.weak?"#8ff0ff":(o&&o.c)||"#ffffff",big:res.crit||res.over||res.weak,pop:true,crit:!!(res.crit||res.over),lbl:res.over?"fctOver":null,ox:(rnd()-.5)*((res.crit||res.over)?18:30),h});
+  fx.push({k:"dmg",x:mo.x,y:mo.y,t:0,d:(res.crit||res.over)?1.15:.95,txt:num(res.dmg),c:res.over?"#ff8a3c":res.crit?"#ffd84a":res.weak?"#8ff0ff":(o&&o.c)||"#ffffff",big:res.crit||res.over||res.weak,pop:true,crit:!!(res.crit||res.over),lbl:res.over?"fctOver":null,ox:(rnd()-.5)*((res.crit||res.over)?18:30),h,sid:mo,row:dmgRow(mo)});
   hitFx(mo,res,o,h);
   if(mo.hp<=0)killMon(mo);
 }
@@ -8798,12 +8798,32 @@ const DMGF={
   pixel:{f:'"Pixelify Sans",'+FONT,w:700,st:"#0c0c14",lw:.9,sh:"#0c0c14",k:1.05},
   neon:{f:'Orbitron,'+FONT,w:800,glow:true,k:.9},
   royal:{f:'Cinzel,'+FONT,w:800,st:"#2a1608",lw:1,gr:true},
-  clean:{f:FONT,w:500,st:"rgba(0,0,0,.6)",lw:.55,k:.88}
+  clean:{f:FONT,w:500,st:"rgba(0,0,0,.6)",lw:.55,k:.88},
+  combo:{f:'"Lilita One",'+FONT,w:400,dig:true,stack:true,k:1.15}   // v22m: chunky slanted digits drawn one by one; quick hits stack in rows
 };
+/* combo palettes by hit colour: [top, middle, bottom] of the fill gradient */
+const DPAL={"#ffffff":["#ffe3f2","#ff4fa6","#c0127a"],"#ffd84a":["#fff8c8","#ffb21e","#e0500c"],"#ff8a3c":["#ffe2cc","#ff7a2a","#c42e0a"],
+  "#8ff0ff":["#eafdff","#4fd8ff","#1572d6"],"#ff5a6a":["#f2e2ff","#b06bff","#5a1fc8"],"#ff9a5a":["#fff0e0","#ff9a5a","#c8501a"]};
+/* combo: each character drawn on its own (skewed, overlapping the one before, the first digit larger) with a dark rim, a white rim and a gradient */
+function digDraw(ctx,txt,x,y,sz,c,P){
+  const num=/^[-+]?[\d,]+$/.test(txt),s=num?txt.replace(/,/g,""):txt,ch=num?[...s]:[s],pal=DPAL[c]||["#ffffff",c,c];
+  ctx.font=`${P.w} ${sz}px ${P.f}`;ctx.textAlign="center";ctx.textBaseline="middle";ctx.lineJoin="round";
+  const cs=ch.map((q,i)=>num&&i===0&&ch.length>1&&/\d/.test(q)?1.22:1),w=ch.map((q,i)=>ctx.measureText(q).width*cs[i]),ov=num?.9:1;
+  let tot=0;w.forEach((v,i)=>tot+=i<w.length-1?v*ov:v);let cx=x-tot/2;
+  for(let i=0;i<ch.length;i++){const yo=num?(i%2?sz*.05:-sz*.03):0;
+    ctx.save();ctx.translate(cx+w[i]/2,y+yo-(cs[i]-1)*sz*.25);ctx.transform(1,0,-.2,1,0,0);ctx.scale(cs[i],cs[i]);
+    ctx.lineWidth=sz*.24;ctx.strokeStyle="rgba(42,6,30,.95)";ctx.strokeText(ch[i],0,0);
+    ctx.lineWidth=sz*.12;ctx.strokeStyle="#ffffff";ctx.strokeText(ch[i],0,0);
+    const gr=ctx.createLinearGradient(0,-sz*.42,0,sz*.42);gr.addColorStop(0,pal[0]);gr.addColorStop(.45,pal[1]);gr.addColorStop(1,pal[2]);
+    ctx.fillStyle=gr;ctx.fillText(ch[i],0,0);ctx.restore();cx+=w[i]*ov}
+  return sz}
+/* row for a new number over monster mo when the preset stacks: one above the highest number still showing there */
+function dmgRow(mo){if(!(DMGF[S.dmgFont]||{}).stack)return undefined;let r=-1;for(const f of fx)if(f.k==="dmg"&&f.sid===mo&&f.t<f.d*.8)r=Math.max(r,f.row|0);return (r+1)%9}
 const DMGSZ={s:.8,m:1,l:1.25};
 function dmgFontLoad(){const P=DMGF[S.dmgFont];if(P&&P.f!==FONT&&document.fonts&&document.fonts.load)document.fonts.load(`${P.w} 20px ${P.f}`,"0123456789").catch(()=>{})}
 /* draws one damage number at x,y on ctx in the chosen preset; lw is the classic outline width */
 function dmgDraw(ctx,txt,x,y,sz,c,lw,pre,size){const P=DMGF[pre||S.dmgFont]||DMGF.classic;sz=Math.max(8,Math.round(sz*(P.k||1)*(DMGSZ[size||S.dmgSize]||1)));
+  if(P.dig)return digDraw(ctx,txt,x,y,sz,c,P);
   ctx.font=`${P.w} ${sz}px ${P.f}`;ctx.textAlign="center";ctx.textBaseline="middle";ctx.lineJoin=P.sh?"miter":"round";
   if(P.sp&&"letterSpacing" in ctx)ctx.letterSpacing="1px";
   if(P.sh){const o=Math.max(1,Math.round(sz*.09));ctx.fillStyle=P.sh;ctx.fillText(txt,x+o,y+o)}
@@ -9186,12 +9206,12 @@ function drawFx(f){
       rot=(p<.09?-12+20*ph(0,.09):p<.16?8-13*ph(.09,.16):p<.24?-5+8*ph(.16,.24):p<.32?3-3*ph(.24,.32):0)*Math.PI/180}
     else sc=p<.1?.3+.95*ph(0,.1):p<.2?1.25-.25*ph(.1,.2):1;
     g.globalAlpha=p<.05?p/.05:p>.7?(1-p)/.3:1;
-    const sz=c?30:f.big?22:18,xx=x+f.ox*e,yy=y-(f.h||40)-(c?16:8)-e*(c?36:30);
+    const st=f.row!==undefined,sz=st?(c?24:f.big?20:18):c?30:f.big?22:18,rh=26*(DMGSZ[S.dmgSize]||1),xx=st?x:x+f.ox*e,yy=st?y-(f.h||40)-14-f.row*rh-e*10:y-(f.h||40)-(c?16:8)-e*(c?36:30);
     g.translate(xx,yy);g.rotate(rot);g.scale(sc,sc);
     const rs=dmgDraw(g,f.txt,0,0,sz,f.c,c?5:4);
-    if(c)dmgDraw(g,t(f.lbl||"fctCrit"),0,-rs*.78,12,f.c,3.5)}
+    if(c&&!st)dmgDraw(g,t(f.lbl||"fctCrit"),0,-rs*.78,12,f.c,3.5)}
   else if(f.k==="dmg"){g.globalCompositeOperation="source-over";const e=1-Math.pow(1-p,3),sc=p<.12?1.6-p/.12*.6:1;g.globalAlpha=p>.7?(1-p)/.3:1;
-    const xx=x+f.ox*e,yy=y-(f.h||40)-8-e*30;dmgDraw(g,f.txt,xx,yy,(f.big?21:16)*sc,f.c,4)}
+    const st=f.row!==undefined,xx=st?x:x+f.ox*e,yy=st?y-(f.h||40)-14-f.row*26*(DMGSZ[S.dmgSize]||1)-e*10:y-(f.h||40)-8-e*30;dmgDraw(g,f.txt,xx,yy,(f.big?21:16)*sc,f.c,4)}
   g.restore();
 }
 
@@ -9763,6 +9783,9 @@ function dmgPrev(){
   for(const cv of document.querySelectorAll("canvas.dmgf-c")){const x=cv.getContext("2d");x.clearRect(0,0,cv.width,cv.height);dmgDraw(x,"1,234",100,32,30,"#ffffff",5,cv.dataset.p,"m")}
   const cv=document.getElementById("dmgPrev");if(!cv)return;const x=cv.getContext("2d");x.clearRect(0,0,cv.width,cv.height);
   const s=[["1,234","#ffffff",18,4,90,0],["5,678","#ffd84a",30,5,250,1],["890","#8ff0ff",22,4,400,0],[t("miss"),"#c8c8d8",16,4,510,0],["-321","#ff5a6a",16,4,590,0]];
+  if((DMGF[S.dmgFont]||{}).stack){   // stacking preset: a column of quick hits, then a critical, MISS and damage taken
+    [["51,101,020","#ffffff"],["4,036,816","#ffffff"],["4,026,239","#ffd84a"],["3,249,110","#ffffff"]].forEach(([tx,c],i)=>dmgDraw(x,tx,200,126-i*32,24,c,6));
+    [["8,890","#8ff0ff",420],[t("miss"),"#c8c8d8",510],["-321","#ff5a6a",590]].forEach(([tx,c,px])=>dmgDraw(x,tx,px,80,22,c,6));return}
   for(const [tx,c,sz,lw,px,cr] of s){const rs=dmgDraw(x,tx,px,cr?92:88,sz*1.5,c,lw*1.5);if(cr)dmgDraw(x,t("fctCrit"),px,92-rs*.78,18,c,5)}}
 let _dmgFR=0;if(document.fonts)document.fonts.addEventListener&&document.fonts.addEventListener("loadingdone",()=>{if(!_dmgFR){_dmgFR=requestAnimationFrame(()=>{_dmgFR=0;dmgPrev()})}});
 /* v19.5: Item Info is taken out of the row of windows and placed beside them, so opening it never shifts the other windows
@@ -10693,7 +10716,7 @@ window.addEventListener("error",e=>showErr(e.error||e.message));
 function monPortrait(k,W,H,sc,o){const c=document.createElement("canvas");c.width=W;c.height=H;const A=c.getContext("2d"),g0=g;
   const fake=Object.assign({type:k,phase:1.3,dir:-1,moving:false,aggro:false,tele:null,rage:false,elite:false},o||{});
   g=A;A.translate(W/2,H-14);A.scale(sc,sc);try{MDRAW[MON[k].sprite](fake,MPAL[k])}finally{g=g0}return c.toDataURL("image/png")}
-window.__reo={get fx(){return fx},liveMon,monPortrait,openCreator,closeCreator,basicLv,basicRaise,hasBasic,stoMove,stoSlots,sitDown,createParty,helperTalk,narvisTalk,skAvail,skRaise,skLvOf,lvFor,slotLv,buildSlots,skFix,volleys,balls,GATE,gateCheck,MON,MSK,castMonSkill,updateMon,gainItem,AUD,npcBlocked,staticBox,netExpand,applyUiMode,acceptQuest,closeWin,t,tpCost,doTeleport,announce,sortInventory,invMax,stopIdle,mapDist,gFull,GBASE,itemArt,GEAR_TINT,RARN,ITEMDB,equipSlotOf,equipUid,gainBase,rollDropGear,gParse,gearMods,pd,setName,rollDrops,gReqs,setArch,cpV,inv:()=>S.inv,QD,getStill:()=>stillT,setStill:v=>{stillT=v},stopIdleManual:()=>{autoIdleBlock=true;setIdle(false)},talkTo,chooseArchetype,openWin,REOC,setLang,WIN,setArch,BF,CD,pd,useSkill,get SLOTS(){return SLOTS},LITE,S,player,goMap,MAPS,town,setIdle,get cur(){return cur},save,hitMon,useSlot,startNav,acceptQuest,offlineCalc,processAway,settleIdle,simClose,onLeave,whenReady};
+window.__reo={get fx(){return fx},liveMon,applyHit,dmgRow,monPortrait,openCreator,closeCreator,basicLv,basicRaise,hasBasic,stoMove,stoSlots,sitDown,createParty,helperTalk,narvisTalk,skAvail,skRaise,skLvOf,lvFor,slotLv,buildSlots,skFix,volleys,balls,GATE,gateCheck,MON,MSK,castMonSkill,updateMon,gainItem,AUD,npcBlocked,staticBox,netExpand,applyUiMode,acceptQuest,closeWin,t,tpCost,doTeleport,announce,sortInventory,invMax,stopIdle,mapDist,gFull,GBASE,itemArt,GEAR_TINT,RARN,ITEMDB,equipSlotOf,equipUid,gainBase,rollDropGear,gParse,gearMods,pd,setName,rollDrops,gReqs,setArch,cpV,inv:()=>S.inv,QD,getStill:()=>stillT,setStill:v=>{stillT=v},stopIdleManual:()=>{autoIdleBlock=true;setIdle(false)},talkTo,chooseArchetype,openWin,REOC,setLang,WIN,setArch,BF,CD,pd,useSkill,get SLOTS(){return SLOTS},LITE,S,player,goMap,MAPS,town,setIdle,get cur(){return cur},save,hitMon,useSlot,startNav,acceptQuest,offlineCalc,processAway,settleIdle,simClose,onLeave,whenReady};
 requestAnimationFrame(frame);
 };
 

@@ -50,7 +50,10 @@
 - Equipment: 5 classes × 10 slots × 10 tiers × 5 rarities = **2,500** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
 
-## Changes in v22l (this update)
+## Changes in v22m (this update)
+- **Combo damage numbers.** A 7th preset in Settings > Graphic > Damage numbers: chunky slanted digits drawn one by one with a white and a dark rim and a pink (normal) / gold (critical) / blue (weak point) / purple (damage taken) gradient; quick hits on the same monster stack upward in rows. `UI-UX.md` §14a, wiki.
+
+## Changes in v22l
 - **Damage-number font presets.** Settings > Graphic > Damage numbers: Classic (default), Comic, Pixel, Neon, Royal, Clean, plus Small / Medium / Large, with a live preview. Saved per character (`S.dmgFont`, `S.dmgSize`). `UI-UX.md` §14a, wiki.
 
 ## Changes in v22k
