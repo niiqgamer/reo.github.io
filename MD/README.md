@@ -50,7 +50,10 @@
 - Equipment: 5 classes × 10 slots × 10 tiers × 5 rarities = **2,500** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
 
-## Changes in v22o (this update)
+## Changes in v22p (this update)
+- **Damage numbers: two presets only.** Combo is the first button and Classic stays the default; Comic, Pixel, Neon, Royal and Clean are gone (saves that used them fall back to Classic), and their four Google Fonts are no longer loaded. `UI-UX.md` §14a, wiki.
+
+## Changes in v22o
 - **Combo: the CRITICAL! / OVERLOAD! word now sits over the top of the number** (it was beside it and made the row too long). Rows with a word leave a little more space above them. `UI-UX.md` §14a.
 
 ## Changes in v22n
