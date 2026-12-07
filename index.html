@@ -8805,18 +8805,28 @@ const DMGF={
 const DPAL={"#ffffff":["#ffe3f2","#ff4fa6","#c0127a"],"#ffd84a":["#fff8c8","#ffb21e","#e0500c"],"#ff8a3c":["#ffe2cc","#ff7a2a","#c42e0a"],
   "#8ff0ff":["#eafdff","#4fd8ff","#1572d6"],"#ff5a6a":["#f2e2ff","#b06bff","#5a1fc8"],"#ff9a5a":["#fff0e0","#ff9a5a","#c8501a"]};
 /* combo: each character drawn on its own (skewed, overlapping the one before, the first digit larger) with a dark rim, a white rim and a gradient */
+const _gseg=typeof Intl!=="undefined"&&Intl.Segmenter?new Intl.Segmenter(undefined,{granularity:"grapheme"}):null;
+/* combo layout: numbers lose their commas, overlap 10% and get a big first digit; words (CRITICAL!, คริติคอล!) are split into
+   graphemes (Thai vowels and tone marks stay on their letter), use Kanit / Noto Sans JP when not Latin, and get a little extra spacing */
+function digLay(ctx,txt,sz,P){
+  const num=/^[-+]?[\d,]+$/.test(txt),s=num?txt.replace(/,/g,""):txt,ch=num?[...s]:_gseg?[..._gseg.segment(s)].map(q=>q.segment):[...s];
+  const lat=/^[\x00-\x7f]*$/.test(s),font=lat?`${P.w} ${sz}px ${P.f}`:`700 ${sz}px Kanit,"Noto Sans JP",sans-serif`;ctx.font=font;
+  const cs=ch.map((q,i)=>num&&i===0&&ch.length>1&&/\d/.test(q)?1.22:1),w=ch.map((q,i)=>ctx.measureText(q).width*cs[i]),adv=w.map(v=>num?v*.9:v+sz*(lat?.08:.02));
+  let tot=0;w.forEach((v,i)=>tot+=i<w.length-1?adv[i]:v);return {num,ch,cs,w,adv,tot,font}}
 function digDraw(ctx,txt,x,y,sz,c,P){
-  const num=/^[-+]?[\d,]+$/.test(txt),s=num?txt.replace(/,/g,""):txt,ch=num?[...s]:[s],pal=DPAL[c]||["#ffffff",c,c];
-  ctx.font=`${P.w} ${sz}px ${P.f}`;ctx.textAlign="center";ctx.textBaseline="middle";ctx.lineJoin="round";
-  const cs=ch.map((q,i)=>num&&i===0&&ch.length>1&&/\d/.test(q)?1.22:1),w=ch.map((q,i)=>ctx.measureText(q).width*cs[i]),ov=num?.9:1;
-  let tot=0;w.forEach((v,i)=>tot+=i<w.length-1?v*ov:v);let cx=x-tot/2;
-  for(let i=0;i<ch.length;i++){const yo=num?(i%2?sz*.05:-sz*.03):0;
-    ctx.save();ctx.translate(cx+w[i]/2,y+yo-(cs[i]-1)*sz*.25);ctx.transform(1,0,-.2,1,0,0);ctx.scale(cs[i],cs[i]);
-    ctx.lineWidth=sz*.24;ctx.strokeStyle="rgba(42,6,30,.95)";ctx.strokeText(ch[i],0,0);
-    ctx.lineWidth=sz*.12;ctx.strokeStyle="#ffffff";ctx.strokeText(ch[i],0,0);
+  const L=digLay(ctx,txt,sz,P),pal=DPAL[c]||["#ffffff",c,c];ctx.font=L.font;ctx.textAlign="center";ctx.textBaseline="middle";ctx.lineJoin="round";
+  let cx=x-L.tot/2;
+  const rd=L.num?.24:.2,rw=L.num?.12:.09,wv=L.num?1:.5;   // words: thinner rims and a smaller bob so Thai letters stay readable
+  for(let i=0;i<L.ch.length;i++){const yo=(i%2?sz*.05:-sz*.03)*wv,k=L.cs[i];
+    ctx.save();ctx.translate(cx+L.w[i]/2,y+yo-(k-1)*sz*.25);ctx.transform(1,0,-.2,1,0,0);ctx.scale(k,k);
+    ctx.lineWidth=sz*rd;ctx.strokeStyle="rgba(42,6,30,.95)";ctx.strokeText(L.ch[i],0,0);
+    ctx.lineWidth=sz*rw;ctx.strokeStyle="#ffffff";ctx.strokeText(L.ch[i],0,0);
     const gr=ctx.createLinearGradient(0,-sz*.42,0,sz*.42);gr.addColorStop(0,pal[0]);gr.addColorStop(.45,pal[1]);gr.addColorStop(1,pal[2]);
-    ctx.fillStyle=gr;ctx.fillText(ch[i],0,0);ctx.restore();cx+=w[i]*ov}
+    ctx.fillStyle=gr;ctx.fillText(L.ch[i],0,0);ctx.restore();cx+=L.adv[i]}
   return sz}
+/* width a damage text will take in the chosen preset (for placing a label beside a number) */
+function dmgW(ctx,txt,sz){const P=DMGF[S.dmgFont]||DMGF.classic;sz=Math.max(8,Math.round(sz*(P.k||1)*(DMGSZ[S.dmgSize]||1)));
+  if(P.dig)return digLay(ctx,txt,sz,P).tot;ctx.font=`${P.w} ${sz}px ${P.f}`;return ctx.measureText(txt).width}
 /* row for a new number over monster mo when the preset stacks: one above the highest number still showing there */
 function dmgRow(mo){if(!(DMGF[S.dmgFont]||{}).stack)return undefined;let r=-1;for(const f of fx)if(f.k==="dmg"&&f.sid===mo&&f.t<f.d*.8)r=Math.max(r,f.row|0);return (r+1)%9}
 const DMGSZ={s:.8,m:1,l:1.25};
@@ -9208,8 +9218,11 @@ function drawFx(f){
     g.globalAlpha=p<.05?p/.05:p>.7?(1-p)/.3:1;
     const st=f.row!==undefined,sz=st?(c?24:f.big?20:18):c?30:f.big?22:18,rh=26*(DMGSZ[S.dmgSize]||1),xx=st?x:x+f.ox*e,yy=st?y-(f.h||40)-14-f.row*rh-e*10:y-(f.h||40)-(c?16:8)-e*(c?36:30);
     g.translate(xx,yy);g.rotate(rot);g.scale(sc,sc);
-    const rs=dmgDraw(g,f.txt,0,0,sz,f.c,c?5:4);
-    if(c&&!st)dmgDraw(g,t(f.lbl||"fctCrit"),0,-rs*.78,12,f.c,3.5)}
+    if(c&&st){   // stacked rows: the CRITICAL! / OVERLOAD! word sits left of the number in the same row; the pair is centred
+      const lb=t(f.lbl||"fctCrit"),lw=dmgW(g,lb,16),nw=dmgW(g,f.txt,sz),gap=6,l=-(lw+gap+nw)/2;
+      dmgDraw(g,lb,l+lw/2,2,16,f.c,3.5);dmgDraw(g,f.txt,l+lw+gap+nw/2,0,sz,f.c,5)}
+    else{const rs=dmgDraw(g,f.txt,0,0,sz,f.c,c?5:4);
+      if(c)dmgDraw(g,t(f.lbl||"fctCrit"),0,-rs*.78,12,f.c,3.5)}}
   else if(f.k==="dmg"){g.globalCompositeOperation="source-over";const e=1-Math.pow(1-p,3),sc=p<.12?1.6-p/.12*.6:1;g.globalAlpha=p>.7?(1-p)/.3:1;
     const st=f.row!==undefined,xx=st?x:x+f.ox*e,yy=st?y-(f.h||40)-14-f.row*26*(DMGSZ[S.dmgSize]||1)-e*10:y-(f.h||40)-8-e*30;dmgDraw(g,f.txt,xx,yy,(f.big?21:16)*sc,f.c,4)}
   g.restore();
@@ -9784,7 +9797,8 @@ function dmgPrev(){
   const cv=document.getElementById("dmgPrev");if(!cv)return;const x=cv.getContext("2d");x.clearRect(0,0,cv.width,cv.height);
   const s=[["1,234","#ffffff",18,4,90,0],["5,678","#ffd84a",30,5,250,1],["890","#8ff0ff",22,4,400,0],[t("miss"),"#c8c8d8",16,4,510,0],["-321","#ff5a6a",16,4,590,0]];
   if((DMGF[S.dmgFont]||{}).stack){   // stacking preset: a column of quick hits, then a critical, MISS and damage taken
-    [["51,101,020","#ffffff"],["4,036,816","#ffffff"],["4,026,239","#ffd84a"],["3,249,110","#ffffff"]].forEach(([tx,c],i)=>dmgDraw(x,tx,200,126-i*32,24,c,6));
+    [["51,101,020","#ff8a3c","fctOver"],["4,036,816","#ffffff"],["4,026,239","#ffd84a","fctCrit"],["3,249,110","#ffffff"]].forEach(([tx,c,lk],i)=>{const y=126-i*32;
+      if(!lk){dmgDraw(x,tx,200,y,24,c,6);return}const lb=t(lk),lw=dmgW(x,lb,20),nw=dmgW(x,tx,28),l=200-(lw+8+nw)/2;dmgDraw(x,lb,l+lw/2,y+2,20,c,5);dmgDraw(x,tx,l+lw+8+nw/2,y,28,c,6)});
     [["8,890","#8ff0ff",420],[t("miss"),"#c8c8d8",510],["-321","#ff5a6a",590]].forEach(([tx,c,px])=>dmgDraw(x,tx,px,80,22,c,6));return}
   for(const [tx,c,sz,lw,px,cr] of s){const rs=dmgDraw(x,tx,px,cr?92:88,sz*1.5,c,lw*1.5);if(cr)dmgDraw(x,t("fctCrit"),px,92-rs*.78,18,c,5)}}
 let _dmgFR=0;if(document.fonts)document.fonts.addEventListener&&document.fonts.addEventListener("loadingdone",()=>{if(!_dmgFR){_dmgFR=requestAnimationFrame(()=>{_dmgFR=0;dmgPrev()})}});

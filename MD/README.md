@@ -50,7 +50,10 @@
 - Equipment: 5 classes × 10 slots × 10 tiers × 5 rarities = **2,500** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
 
-## Changes in v22m (this update)
+## Changes in v22n (this update)
+- **Combo: CRITICAL! / OVERLOAD! labels are back.** The word sits left of the number in the same row and is drawn in the Combo style (slanted letters, rims, gradient), in all three languages. `UI-UX.md` §14a.
+
+## Changes in v22m
 - **Combo damage numbers.** A 7th preset in Settings > Graphic > Damage numbers: chunky slanted digits drawn one by one with a white and a dark rim and a pink (normal) / gold (critical) / blue (weak point) / purple (damage taken) gradient; quick hits on the same monster stack upward in rows. `UI-UX.md` §14a, wiki.
 
 ## Changes in v22l
