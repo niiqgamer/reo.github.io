@@ -1948,7 +1948,7 @@ const SK={
  // spellcaster — Casting (DEX and INT shorten the variable cast) + elemental weakness; spells never miss
  fire_bolt:{arch:"spellcaster",kind:"magic",elem:"fire",ratio:1.6,hits:10,sp:32,cd:2,gap:.1,range:7,overMul:.5,splashFlat:.7,splashR:2.5,st:"brn",stCh:.7,stDur:7,debuff:true,lv:5,ic:"flame"},   // v20.18: Lv 5 row (Lv 1-5); skAt() gives every level (SKILL-SPEC.md §3). v23c: no cast / Global Delay, CD 2 s; every fireball splashes 70% MATK on a 5x5 square
  freezer:{arch:"spellcaster",kind:"magic",elem:"water",ratio:1.2,hits:5,gap:.3,sp:25,cd:1,aoe:2.5,at:"self",sq:true,st:"frz",stCh:.75,stDur:7,debuff:true,lv:5,ic:"snow"},   // v23c: Self Cast, waves of cold on the 5x5 square round the caster + Freeze (Wind resistance -50%); no cast / Global Delay, CD 1 s
- lightning_spear:{arch:"spellcaster",kind:"magic",elem:"wind",ratio:.6,hits:10,sp:46,cd:3,gap:.1,range:7,aoe:2.5,at:"target",sq:true,ground:true,overMul:.5,lv:5,ic:"bolt"},   // v20.18: ground magic, spears fall 0.1 s apart on a 5x5 area fixed where it was used. v23c: 60% MATK per spear, no cast / Global Delay, CD 3 s
+ lightning_spear:{arch:"spellcaster",kind:"magic",elem:"wind",ratio:6,hits:10,sp:46,cd:3,gap:.1,range:7,aoe:2.5,at:"target",sq:true,ground:true,overMul:.5,lv:5,ic:"bolt"},   // v20.18: ground magic, spears fall 0.1 s apart on a 5x5 area fixed where it was used. v23c: 120-600% MATK per spear (NIIQ: per spear), no cast / Global Delay, CD 3 s
  petrifaction:{arch:"spellcaster",kind:"magic",elem:"earth",ratio:1.2,hits:5,gap:.1,sp:35,cd:1.5,aoe:3.5,at:"self",sq:true,st:"ptr",stCh:.75,stDur:7,debuff:true,lv:5,ic:"rock"},   // v20.18 (was Stone Spike): Self Cast, waves on the 7x7 around the caster + Petrifaction (Fire resistance -50%). v23c: no cast / Global Delay, CD 1.5 s
  overload_energy:{arch:"spellcaster",kind:"buff",buff:"overEn",over:5,dur:100,sp:110,cd:100,area:6.5,lv:5,ic:"sparkle"},   // v20.6: Lv 5 row; skAt() gives every level. +Lv% Overload Rate to self and party in a 13x13 square. SP 50/65/80/95/110. v23c: no cast / Global Delay
  // supporter. v22i: Holy Light, Blessing and Sanctuary are no longer in ARCH.supporter (kept here unused). Lv rows; skAt() gives every level.
@@ -2155,7 +2155,7 @@ const OE_DUR=[20,40,60,80,100];   // v22j Overload Energy Lv 1-5: +Lv% Overload 
 const FB_N=[1,3,5,7,10],FB_R=[1.2,1.3,1.4,1.5,1.6],FB_SP=[12,17,22,27,32],FB_GAP=[0,.4,.3,.2,.1];   // Fire Bolt: 120-160% MATK per fireball (120/390/700/1050/1600% in total), CD 2 s
 const FB_CH=[.3,.4,.5,.6,.7];                                                                    // Fire Bolt: Burning chance; each fireball splashes 70% MATK on a 5x5 square around the target
 const FZ_T=[1.1,2.3,3.5,4.7,6],FZ_CH=[.35,.45,.55,.65,.75];                                      // v23c Freezer: Lv waves 0.3 s apart, MATK in total (110-600%), SP 25, CD 1 s
-const LS_SP=[30,34,38,42,46];                                                                    // v23c Lightning Spear: 2 spears per Lv, 60% MATK each (120-600% in total), 0.1 s apart, CD 3 s
+const LS_SP=[30,34,38,42,46],LS_R=[1.2,2.4,3.6,4.8,6];                                            // v23c Lightning Spear: 2 spears per Lv, 120-600% MATK EACH (NIIQ), 0.1 s apart, CD 3 s
 const PT_T=[1.1,2.3,3.5,4.7,6],PT_CH=[.3,.4,.55,.65,.75],PT_SP=[25,27,28,32,35];                  // v23c Petrifaction: Lv waves 0.1 s apart (Lv 1: one), MATK in total (110-600%), CD 1.5 s
 const ST_DUR=[3,4,5,6,7];   // ASSUMPTION: Burning / Freeze / Petrifaction time by skill level (not given yet), before the target's MDEF
 const skMax=id=>SKLV[id]?SKLV[id].max:1;   // every other skill is learn-only (one level) until its levels are designed
@@ -2165,7 +2165,7 @@ function skAt(id,lv){
   const i=L-1;
   if(id==="fire_bolt")return Object.assign({},k,{lv:L,hits:FB_N[i],ratio:FB_R[i],sp:FB_SP[i],gap:FB_GAP[i],stCh:FB_CH[i],stDur:ST_DUR[i]});
   if(id==="freezer")return Object.assign({},k,{lv:L,hits:L,ratio:FZ_T[i]/L,stCh:FZ_CH[i],stDur:ST_DUR[i]});
-  if(id==="lightning_spear")return Object.assign({},k,{lv:L,hits:2*L,sp:LS_SP[i]});
+  if(id==="lightning_spear")return Object.assign({},k,{lv:L,hits:2*L,ratio:LS_R[i],sp:LS_SP[i]});
   if(id==="petrifaction")return Object.assign({},k,{lv:L,hits:L,ratio:PT_T[i]/L,gap:L>1?.1:0,stCh:PT_CH[i],sp:PT_SP[i],stDur:ST_DUR[i]});
   if(id==="overload_energy")return Object.assign({},k,{lv:L,over:L,dur:OE_DUR[i],cd:OE_DUR[i],sp:35+15*L});
   if(id==="focusing")return Object.assign({},k,{lv:L,focus:FO_P[i],dur:40+20*L,sp:20+5*L});
@@ -2597,7 +2597,7 @@ D2.en.skNotLearned="Skill not learned yet. Spend a skill point in the Skills win
 D2.en.sk_freezer="Freezer";D2.th.sk_freezer="Freezer";
 D2.en.skd_freezer="Self Cast: sends out waves of cold (1 per level, 0.3 s apart) that deal Water magic damage to every enemy in the 5 × 5 area around you (110% → 600% MATK in total by level) and may Freeze them, which also cuts their resistance to Wind by 50%. The chance and time of Freeze change with the skill level and the target's MDEF and LUK. No cast time; cooldown 1 s.";D2.th.skd_freezer="Self Cast: แผ่พุ่งพลังน้ำแข็งเป็นระรอก (เลเวลละ 1 ระรอก ห่างกัน 0.3 วิ) สร้างความเสียหายทางเวทมนตร์ธาตุ Water ต่อศัตรูในพื้นที่ 5 × 5 ช่องรอบตัว (รวม 110% → 600% MATK ตามเลเวล) และมีโอกาสทำให้ติดสถานะ Freeze (แช่แข็ง) ที่ลดความต้านทานต่อธาตุ Wind ลง 50% เพิ่มเติม โอกาสและระยะเวลาติดสถานะเปลี่ยนไปตามเลเวล พลังป้องกันทางเวทมนตร์ และ LUK ของเป้าหมาย ไม่มีเวลาร่าย คูลดาวน์ 1 วิ";
 D2.en.sk_lightning_spear="Lightning Spear";D2.th.sk_lightning_spear="Lightning Spear";
-D2.en.skd_lightning_spear="Ground magic: spears of lightning strike a 5 × 5 area one after another (2 per level, 0.1 s apart), each dealing 60% MATK Wind magic damage to every enemy inside (120% → 600% MATK in total by level). The area is where the target stood when the spell was used. No cast time; cooldown 3 s. Can Overload (x0.5).";D2.th.skd_lightning_spear="เวทพื้นที่: สร้างหอกแห่งสายฟ้าฟาดลงมาที่พื้นที่ 5×5 ช่องทีละเล่ม (เลเวลละ 2 เล่ม ห่างกัน 0.1 วิ) เล่มละ 60% MATK ธาตุ Wind ต่อศัตรูทุกตัวในพื้นที่ (รวม 120% → 600% MATK ตามเลเวล) พื้นที่คือจุดที่เป้าหมายยืนตอนใช้สกิล ไม่มีเวลาร่าย คูลดาวน์ 3 วิ เกินพิกัดได้ (x0.5)";
+D2.en.skd_lightning_spear="Ground magic: spears of lightning strike a 5 × 5 area one after another (2 per level, 0.1 s apart), each dealing 120 / 240 / 360 / 480 / 600% MATK Wind magic damage by level to every enemy inside. The area is where the target stood when the spell was used. No cast time; cooldown 3 s. Can Overload (x0.5).";D2.th.skd_lightning_spear="เวทพื้นที่: สร้างหอกแห่งสายฟ้าฟาดลงมาที่พื้นที่ 5×5 ช่องทีละเล่ม (เลเวลละ 2 เล่ม ห่างกัน 0.1 วิ) เล่มละ 120 / 240 / 360 / 480 / 600% MATK ธาตุ Wind ตามเลเวล ต่อศัตรูทุกตัวในพื้นที่ พื้นที่คือจุดที่เป้าหมายยืนตอนใช้สกิล ไม่มีเวลาร่าย คูลดาวน์ 3 วิ เกินพิกัดได้ (x0.5)";
 D2.en.sk_petrifaction="Petrifaction";D2.th.sk_petrifaction="Petrifaction";
 D2.en.skd_petrifaction="Bends the geology of all matter into fossil. Self Cast: waves of Earth magic damage (1 per level, 0.1 s apart; 110% → 600% MATK in total by level) on enemies in the 7 × 7 area around you, and a chance of Petrifaction, which also cuts their resistance to Fire by 50%. The chance and time of Petrifaction change with the skill level and the target's MDEF and LUK. No cast time; cooldown 1.5 s.";D2.th.skd_petrifaction="เรียนรู้กระบวนการทางธรณีศาสตร์ ปรับมวลสารทุกสรรพสิ่งให้เป็นซากฟอสซิล Self Cast: สร้างดาเมจธาตุ Earth เป็นระรอก (เลเวลละ 1 ระรอก ห่างกัน 0.1 วิ รวม 110% → 600% MATK ตามเลเวล) ต่อศัตรูโดยรอบ 7×7 ช่องรอบตัวเอง และมีโอกาสทำให้ติดสถานะ Petrifaction (แข็งเป็นหิน) ที่ลดความต้านทานต่อธาตุ Fire ลง 50% เพิ่มเติม โอกาสและระยะเวลาติดสถานะเปลี่ยนไปตามเลเวล พลังป้องกันทางเวทมนตร์ และ LUK ของเป้าหมาย ไม่มีเวลาร่าย คูลดาวน์ 1.5 วิ";
 D2.en.sk_mana_flow="Mana Flow";D2.th.sk_mana_flow="Mana Flow";
@@ -3128,11 +3128,11 @@ Object.assign(D2.th,{m_social:"สังคม",soc_friends:"เพื่อน"
 D2.en.errTitle="Something went wrong";D2.th.errTitle="เกิดข้อผิดพลาด";D2.en.q_auto="Auto";D2.th.q_auto="ออโต้";D2.en.q4="Complete!";D2.th.q4="สำเร็จแล้ว!";
 /* v20.10 Skills Tree window */
 Object.assign(D2.en,{w_skinfo:"Skill Info",si_self:"Self Cast",si_target:"Target Cast",si_k_phys:"Physical",si_k_magic:"Magic",si_k_heal:"Heal",si_k_buff:"Buff",si_k_zone:"Zone",si_k_move:"Movement",
- si_lv:"Level {n}",si_det:"In details",si_delay:"Delay",si_gap:"Gap",si_fb:"{a} fireball(s), {b}% MATK in total · Burning chance {d}% · SP {c}",si_fz:"{a} wave(s), {b}% MATK in total on a 5 × 5 area · Freeze chance {d}% · SP {c}",si_ls:"{a} spear(s), {b}% MATK in total on a 5 × 5 area · SP {c}",si_pt:"{a} wave(s), {b}% MATK in total in a 7 × 7 area · Petrifaction chance {d}% · SP {c}",si_k_ground:"Ground Magic",si_debuff:"Debuff",st_frz:"FREEZE",st_ptr:"PETRIFIED",st_brn:"BURNING",st_stun:"STUN",si_oe:"Overload Rate +{a}% for {b} seconds · SP {c}",
+ si_lv:"Level {n}",si_det:"In details",si_delay:"Delay",si_gap:"Gap",si_fb:"{a} fireball(s), {b}% MATK in total · Burning chance {d}% · SP {c}",si_fz:"{a} wave(s), {b}% MATK in total on a 5 × 5 area · Freeze chance {d}% · SP {c}",si_ls:"{a} spear(s), {b}% MATK each on a 5 × 5 area · SP {c}",si_pt:"{a} wave(s), {b}% MATK in total in a 7 × 7 area · Petrifaction chance {d}% · SP {c}",si_k_ground:"Ground Magic",si_debuff:"Debuff",st_frz:"FREEZE",st_ptr:"PETRIFIED",st_brn:"BURNING",st_stun:"STUN",si_oe:"Overload Rate +{a}% for {b} seconds · SP {c}",
  w_skill:"Skills Tree",skt_pts:"Skill Points : {n}",skt_learn:"Learn",skt_reset:"Reset",skt_active:"Active",skt_passive:"Passive",
  skt_done:"Learned: {s}",skt_nopts:"Not enough skill points."});
 Object.assign(D2.th,{w_skinfo:"ข้อมูลสกิล",si_self:"ร่ายใส่ตัวเอง",si_target:"เลือกเป้าหมาย",si_k_phys:"กายภาพ",si_k_magic:"เวท",si_k_heal:"ฟื้นฟู",si_k_buff:"บัฟ",si_k_zone:"พื้นที่",si_k_move:"เคลื่อนที่",
- si_lv:"เลเวล {n}",si_det:"รายละเอียด",si_delay:"ดีเลย์",si_gap:"ช่วงห่าง",si_fb:"ลูกไฟ {a} ลูก รวม {b}% MATK · โอกาสติด Burning {d}% · SP {c}",si_fz:"{a} ระรอก รวม {b}% MATK ในพื้นที่ 5×5 ช่อง · โอกาสติด Freeze {d}% · SP {c}",si_ls:"หอก {a} เล่ม รวม {b}% MATK ในพื้นที่ 5×5 ช่อง · SP {c}",si_pt:"{a} ระรอก รวม {b}% MATK ในพื้นที่ 7×7 ช่อง · โอกาสติด Petrifaction {d}% · SP {c}",si_k_ground:"เวทพื้นที่",si_debuff:"ดีบัฟ",st_frz:"แช่แข็ง!",st_ptr:"แข็งเป็นหิน!",st_brn:"ติดไฟ!",st_stun:"มึนงง!",si_oe:"เพิ่มอัตราเกินพิกัด +{a}% ระยะเวลา {b} วินาที · SP {c}",
+ si_lv:"เลเวล {n}",si_det:"รายละเอียด",si_delay:"ดีเลย์",si_gap:"ช่วงห่าง",si_fb:"ลูกไฟ {a} ลูก รวม {b}% MATK · โอกาสติด Burning {d}% · SP {c}",si_fz:"{a} ระรอก รวม {b}% MATK ในพื้นที่ 5×5 ช่อง · โอกาสติด Freeze {d}% · SP {c}",si_ls:"หอก {a} เล่ม เล่มละ {b}% MATK ในพื้นที่ 5×5 ช่อง · SP {c}",si_pt:"{a} ระรอก รวม {b}% MATK ในพื้นที่ 7×7 ช่อง · โอกาสติด Petrifaction {d}% · SP {c}",si_k_ground:"เวทพื้นที่",si_debuff:"ดีบัฟ",st_frz:"แช่แข็ง!",st_ptr:"แข็งเป็นหิน!",st_brn:"ติดไฟ!",st_stun:"มึนงง!",si_oe:"เพิ่มอัตราเกินพิกัด +{a}% ระยะเวลา {b} วินาที · SP {c}",
  w_skill:"ผังสกิล",skt_pts:"แต้มสกิล : {n}",skt_learn:"เรียน",skt_reset:"รีเซ็ต",skt_active:"แอคทีฟ",skt_passive:"พาสซีฟ",
  skt_done:"เรียนแล้ว: {s}",skt_nopts:"แต้มสกิลไม่พอ"});
 Object.assign(D.en,D2.en);Object.assign(D.th,D2.th);
@@ -3513,7 +3513,7 @@ D.jp={
   "sk_freezer":"フリーザー",
   "skd_freezer":"自己詠唱：冷気の波（Lvごとに1回、0.3秒間隔）を放ち、自分の周囲5×5マスの全ての敵に水属性の魔法ダメージ（Lvにより合計 MATK 110% → 600%）。一定確率で凍結させ、さらに風属性への耐性を50%下げます。凍結の確率と時間はスキルLv、対象の魔法防御とLUKで変わります。詠唱なし、クールダウン1秒。",
   "sk_lightning_spear":"ライトニングスピア",
-  "skd_lightning_spear":"地面魔法：雷の槍を5×5マスの範囲に1本ずつ落とし（Lvごとに2本、0.1秒間隔）、1本ごとに範囲内の全ての敵に風属性の魔法ダメージ MATK 60%（Lvにより合計 MATK 120% → 600%）。範囲は使用時に対象がいた場所。詠唱なし、クールダウン3秒。オーバーロード可能（x0.5）。",
+  "skd_lightning_spear":"地面魔法：雷の槍を5×5マスの範囲に1本ずつ落とし（Lvごとに2本、0.1秒間隔）、1本ごとに範囲内の全ての敵に風属性の魔法ダメージ（Lvにより各 MATK 120 / 240 / 360 / 480 / 600%）。範囲は使用時に対象がいた場所。詠唱なし、クールダウン3秒。オーバーロード可能（x0.5）。",
   "sk_petrifaction":"ペトリファクション",
   "skd_petrifaction":"地質の理で万物を化石に変えます。自己詠唱：自分の周囲7×7マスの敵に地属性の魔法ダメージを波状に与えます（Lvごとに1回、0.1秒間隔、Lvにより合計 MATK 110% → 600%）。一定確率で石化させ、さらに火属性への耐性を50%下げます。石化の確率と時間はスキルLv、対象の魔法防御とLUKで変わります。詠唱なし、クールダウン1.5秒。",
   "sk_mana_flow":"マナフロー",
@@ -4142,7 +4142,7 @@ D.jp={
   "lt_sell_hint":"アイテムを長押しすると選択を始められます。"
 };
 Object.assign(D.jp,{w_skinfo:"スキル情報",si_self:"自己詠唱",si_target:"対象指定",si_k_phys:"物理",si_k_magic:"魔法",si_k_heal:"回復",si_k_buff:"バフ",si_k_zone:"範囲",si_k_move:"移動",
- si_lv:"レベル {n}",si_det:"詳細",si_delay:"ディレイ",si_gap:"間隔",si_fb:"火球 {a} 個、合計 MATK {b}% · 炎上確率 {d}% · SP {c}",si_fz:"{a} 回、合計 MATK {b}%（5×5マス） · 凍結確率 {d}% · SP {c}",si_ls:"槍 {a} 本、合計 MATK {b}%（5×5マス） · SP {c}",si_pt:"{a} 回、合計 MATK {b}%（7×7マス） · 石化確率 {d}% · SP {c}",si_k_ground:"地面魔法",si_debuff:"デバフ",st_frz:"凍結！",st_ptr:"石化！",st_brn:"炎上！",st_stun:"スタン！",si_oe:"オーバーロード率 +{a}%、{b} 秒間 · SP {c}",
+ si_lv:"レベル {n}",si_det:"詳細",si_delay:"ディレイ",si_gap:"間隔",si_fb:"火球 {a} 個、合計 MATK {b}% · 炎上確率 {d}% · SP {c}",si_fz:"{a} 回、合計 MATK {b}%（5×5マス） · 凍結確率 {d}% · SP {c}",si_ls:"槍 {a} 本、各 MATK {b}%（5×5マス） · SP {c}",si_pt:"{a} 回、合計 MATK {b}%（7×7マス） · 石化確率 {d}% · SP {c}",si_k_ground:"地面魔法",si_debuff:"デバフ",st_frz:"凍結！",st_ptr:"石化！",st_brn:"炎上！",st_stun:"スタン！",si_oe:"オーバーロード率 +{a}%、{b} 秒間 · SP {c}",
  w_skill:"スキルツリー",skt_pts:"スキルポイント : {n}",skt_learn:"習得",skt_reset:"リセット",skt_active:"アクティブ",skt_passive:"パッシブ",
  skt_done:"習得：{s}",skt_nopts:"スキルポイントが足りません。"});   // v20.10 Skills Tree
 /* v23a main quest: Scandium crystals in Field 03 */
@@ -10893,7 +10893,7 @@ function siLevel(id,n){   // what one level gives
   const k=REOC.SKLV[id]?REOC.skAt(id,n):REOC.SK[id],d=pd(),sp=Math.ceil(k.sp*d.spCost);
   if(id==="fire_bolt")return fmt("si_fb",{a:k.hits,b:Math.round(k.hits*k.ratio*100),c:sp,d:Math.round(k.stCh*100)});
   if(id==="freezer")return fmt("si_fz",{a:k.hits,b:Math.round(k.hits*k.ratio*100),d:Math.round(k.stCh*100),c:sp});   // v23c: waves, MATK in total
-  if(id==="lightning_spear")return fmt("si_ls",{a:k.hits,b:Math.round(k.hits*k.ratio*100),c:sp});
+  if(id==="lightning_spear")return fmt("si_ls",{a:k.hits,b:Math.round(k.ratio*100),c:sp});
   if(id==="petrifaction")return fmt("si_pt",{a:k.hits,b:Math.round(k.hits*k.ratio*100),d:Math.round(k.stCh*100),c:sp});
   if(id==="overload_energy")return fmt("si_oe",{a:k.over,b:k.dur,c:sp});
   if(id==="focusing")return fmt("si_fo",{a:Math.round(k.focus*100),b:k.dur,c:sp});

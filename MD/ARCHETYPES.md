@@ -54,7 +54,7 @@ Spells go off **at once**: since v23c there is no cast time (VCT / FCT) and no G
 |---|---|---|---|---|
 | Fire Bolt | Fire, 1 enemy: 1 / 3 / 5 / 7 / 10 fireballs of 120 / 130 / 140 / 150 / 160% MATK (120 / 390 / 700 / 1,050 / 1,600% in total); every fireball splashes 70% MATK on 5 × 5; Burning 30–70%; every fireball always falls; Overload ×0.5 | 12 / 17 / 22 / 27 / 32 | 2 s | 0 / 0.4 / 0.3 / 0.2 / 0.1 s |
 | Freezer (was Frost Nova) | Water, Self Cast, 5 × 5 around the caster: 1–5 waves, 110 / 230 / 350 / 470 / 600% MATK in total; Freeze 35–75% (Wind +50% on it) | 25 | 1 s | 0.3 s |
-| Lightning Spear | Wind, ground magic on a 5 × 5 area: 2 / 4 / 6 / 8 / 10 spears of 60% MATK (120 / 240 / 360 / 480 / 600% in total), each hits every enemy inside; Overload ×0.5 | 30 / 34 / 38 / 42 / 46 | 3 s | 0.1 s |
+| Lightning Spear | Wind, ground magic on a 5 × 5 area: 2 / 4 / 6 / 8 / 10 spears of 120 / 240 / 360 / 480 / 600% MATK **each**, each spear hits every enemy inside; Overload ×0.5 | 30 / 34 / 38 / 42 / 46 | 3 s | 0.1 s |
 | Petrifaction (was Stone Spike) | Earth, Self Cast, 7 × 7 around the caster: 1–5 waves, 110 / 230 / 350 / 470 / 600% MATK in total; Petrifaction 30–75% (Fire +50% on it) | 25 / 27 / 28 / 32 / 35 | 1.5 s | 0 / 0.1 s (Lv 2+) |
 | Overload Energy (buff; needs Elemental Attunement Lv 5) | +Lv% Overload Rate to self and party within a 13 × 13 area; lasts 20 / 40 / 60 / 80 / 100 s | 50 / 65 / 80 / 95 / 110 | 20 / 40 / 60 / 80 / 100 s | – |
 

@@ -23,7 +23,7 @@
 | รายละเอียด | What the skill does, with the % of ATK or MATK |
 | Per level | What changes at each level: hits, SP, VCT / FCT |
 
-v23c (NIIQ): **Spellcaster skills have no VCT, FCT or Global Delay**, only a Skill Cooldown (and a Gap between hits). The Skill Info table shows only the columns a skill uses (CD always, Gap for multi-hit spells). The other archetypes keep their cast and Global Delay values.
+v23c (NIIQ): **Spellcaster skills have no VCT, FCT or Global Delay**, only a Skill Cooldown (and a Gap between hits). The Skill Info table shows only the columns a skill uses (CD always, Gap for multi-hit spells). The other archetypes keep their cast and Global Delay values for now; NIIQ will remove them archetype by archetype (§7 1f).
 
 v20.18: NIIQ now writes the fields in English. They map to the rows above: **Skill Requirement** = เงื่อนไขก่อนเรียน, **Skill Form** = ประเภท + การใช้ (Active / Self Cast), **Type** may add **Debuff** or **Ground Magic**, **Elements** = the element, **Overload Rate** True / False = can Overload or not, **Overload Damage** (⚠ see §3), **Gaps** = ระยะห่างระหว่างฮิต, **FCT / VCT / Global Delay / Skill Cooldown** per level.
 
@@ -209,7 +209,7 @@ Balance check (simulator, 3 seeds, 300 s, every skill and passive at max): Spell
 | 5 | 5 | 600% | 120% | 75% | 0.3 s | 1 s | 25 |
 
 - Built as: “in total” is split evenly over the waves. Each wave hits every enemy in the 5 × 5 square round the caster **where the caster stands at that wave** (the first wave at once, the next every 0.3 s). Freeze is rolled once per enemy per cast, on its first hit.
-- ⚠ The spec says “Self Cast” and “5x5 enemies” and also “ไปยังเป้าหมาย”; built as a square round the caster (like Petrifaction), so Idle walks in to the target first when no monster is in the square. If it should land on the target instead, it is a small change.
+- The 5 × 5 square is centred on the caster (confirmed by NIIQ, v23c), like Petrifaction; Idle walks in to the target first when no monster is in the square.
 - v23c: the old splash (50% MATK on 5 × 5 while the target was Frozen) is gone; the skill hits the whole area itself.
 - Before v23c: 1 enemy, 110 / 130 / 150 / 170 / 200% MATK, 7 tiles.
 
@@ -230,15 +230,15 @@ Balance check (simulator, 3 seeds, 300 s, every skill and passive at max): Spell
 | Skill Cooldown | **3 s** (v23c; was 0 s) |
 | Detail | สร้างหอกแห่งสายฟ้า และฟาดลงมาที่พื้นที่อย่างรุนแรง สร้างความเสียหายทางเวทมนตร์ธาตุ Wind เป็นวงกว้าง 5x5 ช่อง |
 
-| Lv | Spears | MATK in total | MATK per spear | Gap | Cooldown | SP |
+| Lv | Spears | MATK per spear | MATK in total (a monster that stays in the square) | Gap | Cooldown | SP |
 |---|---|---|---|---|---|---|
-| 1 | 2 | 120% | 60% | 0.1 s | 3 s | 30 |
-| 2 | 4 | 240% | 60% | 0.1 s | 3 s | 34 |
-| 3 | 6 | 360% | 60% | 0.1 s | 3 s | 38 |
-| 4 | 8 | 480% | 60% | 0.1 s | 3 s | 42 |
-| 5 | 10 | 600% | 60% | 0.1 s | 3 s | 46 |
+| 1 | 2 | 120% | 240% | 0.1 s | 3 s | 30 |
+| 2 | 4 | 240% | 960% | 0.1 s | 3 s | 34 |
+| 3 | 6 | 360% | 2,160% | 0.1 s | 3 s | 38 |
+| 4 | 8 | 480% | 3,840% | 0.1 s | 3 s | 42 |
+| 5 | 10 | 600% | 6,000% | 0.1 s | 3 s | 46 |
 
-- ⚠ Read as **in total** (the same way the spec gives Freezer and Petrifaction): 60% MATK per spear, so a monster that stays in the square takes 120–600% MATK. Before v23c each spear did 100–180% MATK.
+- **Per spear** (confirmed by NIIQ, v23c: “ต่อหอกเลย แรงหูฉีกไปเลย”): every spear does the table's MATK to every enemy in the square. Before v23c each spear did 100–180% MATK.
 - Ground magic: the 5 × 5 square is centred where the target stood **when the skill was used** and stays there. The spears fall one by one, 0.1 s apart, at random points inside the square, and every spear hits **every** enemy inside at that moment. The square is drawn on the ground while the spears fall.
 
 ## 3g. Petrifaction (v20.18, from NIIQ; replaces Stone Spike; rebalanced v22j; v23c: waves, no cast, CD 1.5 s)
@@ -276,7 +276,20 @@ Balance check (simulator, 3 seeds, 300 s, every skill and passive at max): Spell
   - Bosses are immune (as they already are to stun). Elites are not.
 - Looks (v21e, `UI-UX.md` §29): Freeze turns the monster icy blue inside a block of ice crystals with frost on the ground; Petrifaction turns it to grey cracked stone with rubble; Burning tints it orange with flames, embers and smoke; a stun (Crushing Blow) shows stars circling the head. The pose stops while Frozen or Petrified, and the ice / stone shatters when it ends. The text แช่แข็ง! / แข็งเป็นหิน! / ติดไฟ! pops over it.
 
-### Balance check (simulator, v23c)
+### Balance check (simulator, v23c, Lightning Spear per spear)
+Same method, but kills are the mean of seeds 3 / 7 / 11 (300 s, auto stats, no gear, reference monster mix, every skill and passive at max). Other archetypes for scale (they did not change).
+
+| Lv 30 unless noted | Spellcaster before v23c | v23c, spear 60% | **v23c, spear 120–600%** | Fighter | Ranger | Supporter |
+|---|---|---|---|---|---|---|
+| CP Lv 10 / 20 / 30 | 265 / 561 / 1,024 | 227 / 472 / 818 | **274 / 524 / 945** | 670 / 1,039 / 1,475 | 510 / 789 / 1,196 | 405 / 657 / 953 |
+| Kills alone | 62 (seed 3) | 68 (seed 3) | **65.3** | 54 | 56 | 61 |
+| Kills, packs of 3 | 162 (seed 3) | 186 (seed 3) | **201** | 98 | 127 | 180 |
+| Packs of 3 Water monsters (weak to Wind), seed 3 | 153 | 174 | **213** | 93 | 117 | 180 |
+| Lv 35, Elites | 53 | – | **62.3** | 35 | 33.7 | 46.3 |
+
+No deaths in any run. The Spellcaster already cleared fastest and now leads every row except CP. Per second of cooldown, Lightning Spear Lv 5 (6,000% MATK per 3 s on everything in 5 × 5) is far ahead of Fire Bolt Lv 5 (1,600% per 2 s on one target + splash), so the AI picks it whenever it is ready; Fire Bolt and the others fill the cooldown. CP stays below the v22j value because its short fight (180 s, no travel) is paced by the cooldowns.
+
+### Balance check (simulator, v23c, first draft)
 v23c (no cast or Global Delay on any Spellcaster skill, cooldowns 2 / 1 / 3 / 1.5 s, Fire Bolt splash 5 × 5 at 70%, Freezer and Petrifaction in waves, Lightning Spear 60% per spear), seed 3, every skill and passive at max, auto stats, no gear, reference monster mix: **CP Lv 10 / 20 / 30 = 227 / 472 / 818** (v22j: 265 / 561 / 1,024). Lv 30, 300 s: **68** kills alone (v22j: 62), **186** in packs of 3 (v22j: 162). Kills go up (spells go off at once and Freezer now hits the whole pack), but CP goes down: its short fight without travel is limited by the new cooldowns and by Lightning Spear's lower damage per spear. Fighter Lv 30: 1,475 CP for scale.
 
 ### Balance check (simulator, v22j)
@@ -667,7 +680,8 @@ New side effect of stopping fireballs when the target dies: CP counts damage dea
 1d. Ranger v21f–v22b (§3i–3n): v22b Ranger is weaker after the old skills left (CP −32%); Scandium negative on most maps; Aim Strike "in total" read as shared between split arrows (single target it is slightly worse than shooting); the Scandium cost of No Arrow against monster Scandium; whether the old Ranger skills stay; "ATK +X%" read as X% ATK; free arrows without No Arrow.
 1a. Freeze / Petrifaction / Burning time, the Burning damage over time (10% MATK/s, §3h; soft MDEF often cuts it to 1 on low-MATK characters), the exact MDEF / LUK resistance, boss immunity (§3h).
 1c. Spellcaster CP fell about 20% with the v20.18 spells (§3h), and about 20% again with v23c (§3h), while kills went up.
-1e. v23c: Freezer is built as a 5 × 5 square round the caster (§3e), and Lightning Spear's MATK is read as the total over all spears (§3f). Confirm with NIIQ.
+1e. v23c: Lightning Spear per spear (§3f) makes the Spellcaster the fastest killer by a wide margin (§3h); watch it once gear is in.
+1f. **Direction (NIIQ, v23c): VCT, FCT and Global Delay go from every archetype**, one archetype at a time (Spellcaster done in v23c). Until each is redone, Fighter, Ranger and Supporter keep their values.
 1b. Overload Energy: party members without combat stats (§3d).
 2. Potion and wing slots (§5).
 3. Respec (reset skill points).
