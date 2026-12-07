@@ -51,7 +51,10 @@
 - Equipment: 5 classes × 10 slots × 10 tiers × 5 rarities = **2,500** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
 
-## Changes in v23c (this update)
+## Changes in v23d (this update)
+- **Combo damage numbers stay packed.** Rows of a stack now share the first row's spot and rise together, so the gap no longer grows when the monster walks between hits. `UI-UX.md` §14a.
+
+## Changes in v23c
 - **Spellcaster skills: no cast, no Global Delay (NIIQ).** Every Spellcaster skill goes off at once: VCT, FCT and Global Delay are gone, only the Skill Cooldown is left. **Fire Bolt** CD 2 s, Lv 2 gap 0.4 s, every fireball splashes a flat 70% MATK on a 5 × 5 square (was 50% of the fireball on 3 × 3). **Freezer** is now Self Cast: 1–5 waves of cold 0.3 s apart on the 5 × 5 square round the caster, 110 / 230 / 350 / 470 / 600% MATK in total, CD 1 s (its Frozen-only splash is gone). **Lightning Spear** 2–10 spears of 120 / 240 / 360 / 480 / 600% MATK **each** (NIIQ: per spear), CD 3 s. **Petrifaction** 1–5 waves 0.1 s apart on the 7 × 7 round the caster, 110–600% MATK in total, CD 1.5 s. **Overload Energy** keeps CD = duration, no cast. Mana Flow and Elemental Attunement unchanged. The Skill Info "In details" table now shows only the columns a skill uses (CD, plus Gap for multi-hit spells). Freezer's square round the caster is confirmed. The other archetypes lose cast and Global Delay later, one at a time. Simulator, Lv 30 (3 seeds): 65 kills alone, 201 in packs of 3 (Supporter 180, Ranger 127, Fighter 98), Lv 35 Elites 53 → 62; CP 1,024 → 945 (`SKILL-SPEC.md` §3h). **Skills Tree:** an unmet skill requirement shows a lock icon under the tile instead of a wide name pill; tapping it shows the requirement (toast + Skill Info). Docs: `SKILL-SPEC.md` §1, §3–3h, §5, §7; `ARCHETYPES.md`; `COMBAT-FORMULAS.md` §2b, §5; `UI-UX.md` §26; wiki.
 
 ## Changes in v23b
