@@ -1675,6 +1675,7 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 .skc-lv.pas{background:#fff;color:var(--ac);box-shadow:inset 0 0 0 1.5px var(--ac)}
 .skc-lv.req{background:var(--w-grey);color:var(--w-ink2);font-size:10px;font-weight:600}
 .skc-lv.none{visibility:hidden}
+.skc-lv.lock{min-width:32px;padding:0 8px;border:0;cursor:pointer;font:inherit}.skc-lv.lock svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.skc-lv.lock:hover{filter:brightness(.95)}
 .skc-arw{display:inline-flex;align-items:center;min-width:58px;height:19px;border-radius:10px;background:var(--ac);color:#fff;font-size:12.5px;font-weight:700;overflow:hidden}
 .skc-arw b{flex:1;text-align:center;padding:0 2px}
 .skc-arw button{display:grid;place-items:center;width:19px;height:19px;padding:0;border:0;background:none;cursor:pointer}
@@ -9391,7 +9392,7 @@ function skTile(id){
   const low=`<span class="skc-arw${pas?" pas":""}"><button class="l" data-act="skstep" data-id="${id}" data-d="-1" aria-label="-"${skStepOk(id,v-1)?"":" disabled"}><i></i></button><b>${v}</b><button class="r" data-act="skstep" data-id="${id}" data-d="1" aria-label="+"${v<mx&&(v<L||skCanLearn(id))?"":" disabled"}><i></i></button></span>`;
   const rq=REOC.SKREQ[id]&&!L&&!pend&&!skReqOk(id)?REOC.SKREQ[id]:null,rk=rq&&Object.keys(rq)[0];
   const ex=!L&&!pend&&skCanLearn(id)&&!skExOk(id);   // v22i: the other Edict is learned / drafted
-  const pill=ex?`<span class="skc-lv req" title="${skExTxt(id)}">${t("skt_exS")}</span>`:rq?`<span class="skc-lv req" title="${skReqTxt(id)}">${t("sk_"+rk)} ${rq[rk]}</span>`:arw?low:L?`<span class="skc-lv${pas?" pas":""}">${L}</span>`:BASIC_UNLOCK[id]?`<span class="skc-lv req">${t("bs_short")} ${BASIC_UNLOCK[id]}</span>`:`<span class="skc-lv none"></span>`;
+  const pill=ex?`<span class="skc-lv req" title="${skExTxt(id)}">${t("skt_exS")}</span>`:rq?`<button class="skc-lv req lock" data-act="skpick" data-id="${id}" title="${fmt("skt_req",{s:skReqTxt(id)})}" aria-label="${fmt("skt_req",{s:skReqTxt(id)})}">${svg("lock")}</button>`:arw?low:L?`<span class="skc-lv${pas?" pas":""}">${L}</span>`:BASIC_UNLOCK[id]?`<span class="skc-lv req">${t("bs_short")} ${BASIC_UNLOCK[id]}</span>`:`<span class="skc-lv none"></span>`;
   return `<div class="skc${on?"":" off"}" style="--ac:${ARC_COL[a]};--ag:${SKG[a]}"><span class="skc-n" title="${name}">${name}</span><button class="sk-tile${pas?" pas":""}${on?"":" off"}${sel?" sel":""}" data-act="skpick" data-id="${id}"${dnd} aria-label="${name}">${skSvg(id)}${pend?`<em class="skc-plus">+${v-L}</em>`:""}</button>${pill}</div>`}
 const slotLv=sl=>sl&&sl.id&&REOC.SKLV[sl.id]?(sl.lv>0?Math.min(sl.lv,skLvOf(sl.id)):skLvOf(sl.id)):0;   // lv 0 on a slot = the highest level learned
 function lvFor(id){   // level Idle uses: the level set on the first hotbar slot that holds the skill, else the highest learned
