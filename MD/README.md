@@ -51,7 +51,10 @@
 - Equipment: 5 classes × 10 slots × 10 tiers × 5 rarities = **2,500** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
 
-## Changes in v23b (this update)
+## Changes in v23c (this update)
+- **Spellcaster skills: no cast, no Global Delay (NIIQ).** Every Spellcaster skill goes off at once: VCT, FCT and Global Delay are gone, only the Skill Cooldown is left. **Fire Bolt** CD 2 s, Lv 2 gap 0.4 s, every fireball splashes a flat 70% MATK on a 5 × 5 square (was 50% of the fireball on 3 × 3). **Freezer** is now Self Cast: 1–5 waves of cold 0.3 s apart on the 5 × 5 square round the caster, 110 / 230 / 350 / 470 / 600% MATK in total, CD 1 s (its Frozen-only splash is gone). **Lightning Spear** 2–10 spears of 60% MATK (120–600% in total), CD 3 s. **Petrifaction** 1–5 waves 0.1 s apart on the 7 × 7 round the caster, 110–600% MATK in total, CD 1.5 s. **Overload Energy** keeps CD = duration, no cast. Mana Flow and Elemental Attunement unchanged. The Skill Info "In details" table now shows only the columns a skill uses (CD, plus Gap for multi-hit spells). Simulator, Lv 30: kills 62 → 68 alone, 162 → 186 in packs of 3; CP 1,024 → 818 (`SKILL-SPEC.md` §3h). Docs: `SKILL-SPEC.md` §1, §3–3h, §5, §7; `ARCHETYPES.md`; `COMBAT-FORMULAS.md` §2b, §5; `UI-UX.md` §26; wiki.
+
+## Changes in v23b
 - **Damage-number font presets.** Settings > Graphic > Damage numbers has two presets, Combo (first button) and Classic (default), plus Small / Medium / Large and a live preview. Saved as `S.dmgFont` / `S.dmgSize`; unknown values fall back to Classic / Medium. **Combo:** chunky slanted Lilita One digits drawn one by one with a white and a dark rim and a gradient by hit colour (pink normal, gold critical, orange Overload, blue weak point, purple damage taken); quick hits on the same monster stack upward in rows, and the CRITICAL! / OVERLOAD! word sits over the top of its number in the same style, in all three languages. `UI-UX.md` §14a, wiki.
 
 ## Changes in v23a
