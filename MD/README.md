@@ -50,7 +50,10 @@
 - Equipment: 5 classes × 10 slots × 10 tiers × 5 rarities = **2,500** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
 
-## Changes in v22n (this update)
+## Changes in v22o (this update)
+- **Combo: the CRITICAL! / OVERLOAD! word now sits over the top of the number** (it was beside it and made the row too long). Rows with a word leave a little more space above them. `UI-UX.md` §14a.
+
+## Changes in v22n
 - **Combo: CRITICAL! / OVERLOAD! labels are back.** The word sits left of the number in the same row and is drawn in the Combo style (slanted letters, rims, gradient), in all three languages. `UI-UX.md` §14a.
 
 ## Changes in v22m
