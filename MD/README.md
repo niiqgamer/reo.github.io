@@ -44,6 +44,7 @@
 | PIXEL-HEROES.md | Pixel-art heroes (Settings > Graphic > Pixel hero, test): 5 jobs × 2 sexes × 8 directions, walk and attack frames, colour swaps |
 | COMBAT-TEST-REPORT.md | Simulator results and balance evidence (historical) |
 | `../hero-poses.html` | Preview sheet of the code-drawn hero: 8 poses × 8 directions, gender / hairstyle / colour pickers. Re-sync with `python3 hero-poses-sync.py` after any `drawHero8` change |
+| `../hero-3d.html` | 3D hero prototype (Three.js, `lib/three-reo.min.js`): same creator options and 8 poses, orbit view and 8-direction view. Not used by the game; its palettes are a copy of the creator's `APP_*` tables |
 
 ## Key numbers (single source)
 - Recommended CP: Field 01 **150**, Field 02 **450**, Field 03 **900**, Path to the Geosyncline **2,000**, Road to the Ruins **3,000**, Ashfall Ruins **9,000**.
@@ -51,7 +52,10 @@
 - Equipment: 5 classes × 10 slots × 10 tiers × 5 rarities = **2,500** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
 
-## Changes in v23d (this update)
+## Changes in hero-3d (prototype, not in the game)
+- **3D hero prototype (NIIQ).** New preview page `hero-3d.html` (repo root): the main character rebuilt in 3D from primitive shapes with Three.js (`lib/three-reo.min.js`, a trimmed r187 build, global `THREE`). Toon shading with an outline, a face painted on a canvas and wrapped on the head, the creator's gender / 14 hairstyles / hair, eye and outfit colours and goggles, the same 8 poses as `drawHero8`, an orbit view (drag / zoom, 8 facing buttons) and an "8 directions" view from a game-like camera. The game itself is unchanged. `UI-UX.md` §28.
+
+## Changes in v23d
 - **Combo damage numbers stay packed.** Rows of a stack now share the first row's spot and rise together, so the gap no longer grows when the monster walks between hits. `UI-UX.md` §14a.
 
 ## Changes in v23c

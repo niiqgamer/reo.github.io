@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>REO Hero 3D (prototype)</title>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d1130;--card:#161b44;--line:rgba(170,160,255,.25);--tx:#e7e9ff;--mu:#a7abd6;--ac:#e9c46a;--on:#5b4fd6}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#262a6e,var(--bg) 60%);background-color:var(--bg);color:var(--tx);font:15px Kanit,system-ui,sans-serif;min-height:100vh}
+header{padding:18px 16px 6px;max-width:1400px;margin:0 auto}
+header small{color:var(--ac);letter-spacing:.04em}
+h1{margin:2px 0 4px;font-size:24px}
+header p{margin:0;color:var(--mu);font-size:13px}
+.ctl{max-width:1400px;margin:8px auto;padding:0 16px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.ctl label{display:flex;gap:6px;align-items:center;color:var(--mu);font-size:13px}
+.grp{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.grp b{font-weight:400;color:var(--mu);font-size:13px;margin-right:2px}
+select,button{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--line);border-radius:9px;padding:5px 9px;cursor:pointer}
+button.on{background:var(--on);border-color:#8f86ff}
+input[type=range]{accent-color:#8f86ff;width:100px}
+#stage{position:relative;max-width:1400px;height:min(70vh,660px);margin:6px auto 8px;padding:0 16px}
+#gl{display:block;width:100%;height:100%;border:1px solid var(--line);border-radius:16px;background:radial-gradient(ellipse at 50% 35%,#2b2f78,#141846 70%);touch-action:none;cursor:grab}
+#gl:active{cursor:grabbing}
+#tags{position:absolute;inset:0 16px;pointer-events:none}
+#tags span{position:absolute;color:var(--mu);font-size:12px;transform:translateX(-50%)}
+.hint{max-width:1400px;margin:0 auto 20px;padding:0 16px;color:var(--mu);font-size:12px}
+</style>
+<script src="lib/three-reo.min.js"></script>
+</head><body>
+<header><small>Rare Earth Online · ต้นแบบตัวละคร 3D</small><h1>ตัวละคร 3D (ทดลอง)</h1><p>สร้างจากรูปทรงพื้นฐานด้วยโค้ดทั้งหมด (Three.js) ใช้ตัวเลือกเพศ ทรงผม และสีชุดเดียวกับหน้าสร้างตัวละครในเกม</p></header>
+<div class="ctl">
+  <span id="sex" class="grp"></span>
+  <label>ทรงผม <select id="style"></select></label>
+  <label>สีผม <select id="hc"></select></label>
+  <label>สีตา <select id="ec"></select></label>
+  <label>สีชุด <select id="suit"></select></label>
+  <button id="gog" class="on">แว่นกันลม</button>
+</div>
+<div class="ctl">
+  <span id="poses" class="grp"><b>ท่า</b></span>
+</div>
+<div class="ctl">
+  <span id="mode" class="grp"><b>มุมมอง</b></span>
+  <span id="dirs" class="grp"><b>หันไปทาง</b></span>
+  <button id="auto">หมุนกล้องเอง</button>
+  <label>ความเร็ว <input type="range" id="spd" min="0" max="2" step=".1" value="1"></label>
+  <button id="pause">หยุด</button>
+</div>
+<div id="stage"><canvas id="gl"></canvas><div id="tags"></div></div>
+<p class="hint">ลากเพื่อหมุนกล้อง · เลื่อนลูกกลิ้ง (หรือบีบสองนิ้ว) เพื่อซูม · โหมด "8 ทิศ" ใช้มุมกล้องแบบในเกม</p>
+<script>
+/* Creator palettes: same values as APP_HAIR / APP_EYE / APP_STYLES / APP_SUITS / APP_DEF in index.html (see hero-poses.html) */
+const APP_HAIR={silver:["#ffffff","#e3def2","#a59cc6"],pink:["#ffe3f1","#f59ac4","#b8558a"],black:["#7a7f96","#3a3d4e","#16171f"],brown:["#ecc6a0","#9a6338","#4e2c14"],
+  blonde:["#fff6c8","#f2cc5a","#b07a1a"],red:["#ffb8a8","#e0483a","#7a1418"],blue:["#d8f2ff","#5cb8f0","#1f5a9a"],mint:["#e0fff2","#6fdcb0","#1f7a5a"]};
+const APP_EYE={blue:["#bff4ff","#3fb3f0","#0c4a8c"],purple:["#f6dcff","#b45ff0","#4a1a8c"],green:["#d8ffe0","#3fc47a","#0e5a30"],
+  amber:["#fff0b8","#e8a020","#7a4204"],red:["#ffd0d0","#e8384a","#6a0a18"],grey:["#eef0f6","#8a93a8","#2e3444"]};
+const APP_STYLES={m:["spiky","bald","student","upright","long","fluffy","curly"],f:["ponytail","bobS","bobL","straight","longcurly","afro","twin"]};
+const APP_SUITS=[["def","#f3f0f7","#e8811f"],["silver","#cfd6e2","#5d6b82"],["copper","#e8a878","#8a3a1a"],["green","#8fcf9e","#e9c46a"],["purple","#b9a2f0","#6a3ac8"]];
+const APP_DEF={m:{style:"spiky",hc:"silver",ec:"blue"},f:{style:"ponytail",hc:"pink",ec:"purple"}};
+
+const HN={silver:"เงิน",pink:"ชมพู",black:"ดำ",brown:"น้ำตาล",blonde:"บลอนด์",red:"แดง",blue:"ฟ้า",mint:"มินต์"};
+const EN={blue:"ฟ้า",purple:"ม่วง",green:"เขียว",amber:"อำพัน",red:"แดง",grey:"เทา"};
+const STN={spiky:"ผมฟูหนาม",bald:"หัวโล้น",student:"ทรงนักเรียน",upright:"ผมตั้ง",long:"ผมยาว",fluffy:"ผมฟู",curly:"ผมหยิก",ponytail:"หางม้า",bobS:"บ็อบสั้น",bobL:"บ็อบยาว",straight:"ยาวตรง",longcurly:"ยาวหยิก",afro:"แอฟโฟร",twin:"แกละ"};
+const SN={def:"มาตรฐาน",silver:"เงิน",copper:"ทองแดง",green:"เขียว",purple:"ม่วง"};
+const POSES=[["idle","ยืน"],["walk","เดิน"],["attack","ฟัน"],["cast","ร่าย"],["bow","ยิงธนู"],["sit","นั่ง"],["hit","โดนตี"],["death","ล้ม"]];
+const DIRS=["S","SE","E","NE","N","NW","W","SW"];
+const DIRY=[0,1,2,3,4,-3,-2,-1].map(k=>k*Math.PI/4);   // yaw per direction: S faces the camera, E faces screen right
+
+const SKIN="#ffe6d6",INK="#2a1a28",PANTS="#383b5e",TAU=Math.PI*2;
+const A={sex:"m",style:"spiky",hc:"silver",ec:"blue",suit:"def",gog:true,pose:"idle",dir:0,mode:"orbit",auto:false};
+const $=s=>document.querySelector(s);
+const V3=THREE.Vector3;
+
+/* ---------- renderer ---------- */
+const cv=$("#gl");
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+R.setPixelRatio(Math.min(2,devicePixelRatio||1));
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(28,1,.1,100);
+scene.add(new THREE.HemisphereLight(0xe6e8ff,0x5a4a7a,1.6));
+const key=new THREE.DirectionalLight(0xffffff,2.0);key.position.set(2.5,4,4);scene.add(key);
+const rim=new THREE.DirectionalLight(0xb9a8ff,1.4);rim.position.set(-3,2.5,-3.5);scene.add(rim);
+
+/* toon shading: 3 flat bands, plus an inverted-hull outline pushed out in view space */
+const grad=v=>{const g=new THREE.DataTexture(new Uint8Array(v),v.length,1,THREE.RedFormat);g.minFilter=g.magFilter=THREE.NearestFilter;g.needsUpdate=true;return g};
+const GRAD=grad([110,185,255]),GRADF=grad([175,220,255]);   // the face gets softer bands so the chin does not read as a mask
+const MATS=new Map();
+const T=(c,o)=>{const k=c+(o?JSON.stringify(o):"");if(!MATS.has(k))MATS.set(k,new THREE.MeshToonMaterial(Object.assign({color:c,gradientMap:GRAD},o||{})));return MATS.get(k)};
+const OLW={value:.012};
+const OLM=new THREE.MeshBasicMaterial({color:INK,side:THREE.BackSide});
+OLM.onBeforeCompile=s=>{s.uniforms.olw=OLW;s.vertexShader="uniform float olw;\n"+s.vertexShader.replace("#include <project_vertex>",
+  "#include <project_vertex>\nmvPosition.xyz+=normalize(normalMatrix*normal)*olw;\ngl_Position=projectionMatrix*mvPosition;")};
+function M(geo,mat,par,o={}){const m=new THREE.Mesh(geo,mat);if(o.ol!==false)m.add(new THREE.Mesh(geo,OLM));
+  if(o.p)m.position.set(...o.p);if(o.r)m.rotation.set(...o.r);if(o.s)m.scale.set(...o.s);if(par)par.add(m);return m}
+
+/* shared geometry */
+const BALL=new THREE.SphereGeometry(1,22,16),BOX=new THREE.BoxGeometry(1,1,1);
+const CONE=new THREE.ConeGeometry(1,1,12,1).translate(0,.5,0);          // base at 0, tip at 1
+const PANEL=new THREE.CylinderGeometry(1,.8,1,16,1).translate(0,.5,0);   // a lock that widens toward its end
+const LOBE=new THREE.SphereGeometry(1,18,12).translate(0,1,0);            // a rounded lock, base at 0
+const HEADR=.6,HEADGEO=new THREE.SphereGeometry(HEADR,64,40);
+
+/* head-space helpers: yaw 0 = front (+z), positive toward +x; th = angle from the top */
+const S3=(yw,th,r)=>new V3(r*Math.sin(th)*Math.sin(yw),r*Math.cos(th),r*Math.sin(th)*Math.cos(yw));
+const DN=(yw,th)=>new V3(Math.cos(th)*Math.sin(yw),-Math.sin(th),Math.cos(th)*Math.cos(yw));
+const sm=(a,b,x)=>{const u=Math.max(0,Math.min(1,(x-a)/(b-a)));return u*u*(3-2*u)};
+
+/* a sphere shell whose lower edge follows tmax(yaw) (the hairline); flare widens it below th 1.3 */
+function shell(r,tmax,flare=0){const g=new THREE.SphereGeometry(r,64,40),P=g.attributes.position;
+  for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i),L=Math.hypot(x,y,z)||1;
+    let th=Math.acos(Math.max(-1,Math.min(1,y/L)));const yw=Math.atan2(x,z),tm=tmax(yw);if(th>tm)th=tm;
+    const rr=r*(1+flare*Math.max(0,th-1.3));P.setXYZ(i,rr*Math.sin(th)*Math.sin(yw),rr*Math.cos(th),rr*Math.sin(th)*Math.cos(yw))}
+  g.computeVertexNormals();return g}
+/* hairline that is high at the front and low at the back */
+const line=(front,back,p=1)=>yw=>front+(back-front)*Math.pow((1-Math.cos(yw))/2,p);
+/* hairline with a face opening: front value inside |yaw|<a0, side/back value past a1 */
+const open=(front,side,a0=.65,a1=1.1)=>yw=>front+(side-front)*sm(a0,a1,Math.abs(yw));
+
+/* one lock of hair rooted on the head: it points out along the normal, bent down the surface by `down` */
+function lock(par,mat,yw,th,o={}){const len=o.len||.3,w=o.w||.1,t=o.t||w*.5,down=o.down??1,r=o.r||HEADR,geo=o.geo||CONE;
+  const n=S3(yw,th,1),d=DN(yw,th),y=n.clone().addScaledVector(d,down).normalize();
+  let z=n.clone().addScaledVector(y,-n.dot(y));if(z.lengthSq()<1e-4)z=d.clone().addScaledVector(y,-d.dot(y));z.normalize();
+  const x=new V3().crossVectors(y,z),m=M(geo,mat,par);
+  m.position.copy(S3(yw,th,r));m.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x,y,z));
+  if(o.twist)m.rotateY(o.twist);m.scale.set(w,len,t);return m}
+/* a chain of balls along a curve (tails, curls); returns a group pivoting at the first point so it can sway */
+function chain(par,mat,pts,r0,r1,n,stretch=1.4){const g=new THREE.Group(),p0=new V3(...pts[0]);g.position.copy(p0);par.add(g);
+  const c=new THREE.CatmullRomCurve3(pts.map(p=>new V3(...p).sub(p0)));
+  for(let i=0;i<n;i++){const u=i/(n-1),p=c.getPoint(u),tg=c.getTangent(u),r=r0+(r1-r0)*u,m=M(BALL,mat,g);
+    m.position.copy(p);m.quaternion.setFromUnitVectors(new V3(0,1,0),tg);m.scale.set(r,r*stretch,r)}
+  return g}
+
+/* ---------- face: drawn on a canvas, wrapped on the head sphere (equirectangular) ---------- */
+function faceTex(eye,hair,F){const W=2048,H=1024,c=document.createElement("canvas");c.width=W;c.height=H;
+  const g=c.getContext("2d"),k=W/TAU,P=(a,e)=>[W*.25+a*k,H/2+e*k];
+  const ell=(x,y,rx,ry,f=1)=>{g.beginPath();g.ellipse(x,y,rx,ry,0,0,TAU);f?g.fill():g.stroke()};
+  g.fillStyle=SKIN;g.fillRect(0,0,W,H);
+  for(const s of[-1,1]){const[x,y]=P(s*.46,.3),rg=g.createRadialGradient(x,y,0,x,y,.1*k);
+    rg.addColorStop(0,"rgba(255,120,150,.5)");rg.addColorStop(1,"rgba(255,120,150,0)");g.fillStyle=rg;ell(x,y,.12*k,.075*k)}
+  for(const s of[-1,1]){const[x,y]=P(s*.31,.13),rx=.14*k,ry=.185*k;
+    g.fillStyle="#fff";ell(x,y,rx*1.04,ry);
+    const lg=g.createLinearGradient(0,y-ry,0,y+ry);lg.addColorStop(0,eye[2]);lg.addColorStop(.5,eye[1]);lg.addColorStop(1,eye[0]);
+    g.fillStyle=lg;ell(x,y+ry*.06,rx*.9,ry*.92);
+    g.strokeStyle=eye[2];g.lineWidth=5;ell(x,y+ry*.06,rx*.9,ry*.92,0);
+    g.fillStyle=eye[2];ell(x,y-ry*.02,rx*.42,ry*.5);
+    g.fillStyle="#fff";ell(x-rx*.32,y-ry*.38,rx*.3,rx*.3);ell(x+rx*.34,y+ry*.36,rx*.14,rx*.14);
+    g.lineCap="round";g.strokeStyle=INK;g.lineWidth=.03*k;
+    g.beginPath();g.ellipse(x,y,rx*1.14,ry*1.06,0,Math.PI*1.1,Math.PI*1.9);g.stroke();
+    if(F){g.beginPath();const ex=x+s*rx*1.08,ey=y-ry*.35;g.moveTo(ex,ey);g.lineTo(ex+s*.05*k,ey-.045*k);g.stroke()}
+    g.lineWidth=4;g.strokeStyle="rgba(42,26,40,.55)";g.beginPath();g.ellipse(x,y,rx*1.02,ry*1.02,0,Math.PI*.3,Math.PI*.7);g.stroke();
+    g.strokeStyle=hair[2];g.lineWidth=.017*k;g.beginPath();g.ellipse(x,y-ry*1.05,rx*.95,ry*.5,0,Math.PI*1.25,Math.PI*1.75);g.stroke()}
+  {const[x,y]=P(0,.37);g.strokeStyle="#9a4a52";g.lineWidth=7;g.beginPath();g.arc(x,y-.03*k,.04*k,Math.PI*.2,Math.PI*.8);g.stroke();
+   const[nx,ny]=P(0,.26);g.fillStyle="rgba(200,120,110,.5)";ell(nx,ny,5,4)}
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t}
+
+/* ---------- hair styles ---------- */
+function buildHair(hc,st,hair,F,sway){if(st==="bald")return;
+  const H=T(hair[1]),HS={side:THREE.DoubleSide},Hd=T(hair[1],HS),Tie=T(hair[2]);
+  const cap=(front,back,p)=>M(shell(.636,line(front,back,p)),Hd,hc);
+  const bangs=(n,len,spread,th=1.02,w=.14,down=3.4,geo)=>{for(let i=0;i<n;i++){const f=n>1?i/(n-1)*2-1:0;
+    lock(hc,H,f*spread,th+Math.abs(f)*.08,{len:len*(1-.3*Math.abs(f))*(i%2?.82:1),w,t:w*.42,down,r:.615,geo})}};
+  /* "angel ring" shine across the top-front, as on the 2D hero */
+  const ring=()=>{const pts=[];for(let i=0;i<=16;i++){const yw=-1.15+i/16*2.3;pts.push(S3(yw,.62,.641))}
+    hc.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),40,.018,6,false),T(hair[0])))};
+  switch(st){
+  case"spiky":cap(1.12,2.0);
+    for(let i=0;i<14;i++){const yw=.45+i/13*(TAU-.9),c=(1-Math.cos(yw))/2;lock(hc,H,yw,.62+c*.78,{len:.25+.1*c,w:.2,t:.15,down:-.1+c*1.3,r:.6})}
+    for(let i=0;i<5;i++)lock(hc,H,Math.PI+(i-2)*.55,.36,{len:.2,w:.18,t:.14,down:-1.1});
+    bangs(7,.4,.8,1.0,.13,2.6);break;
+  case"student":cap(1.12,2.05,.8);bangs(9,.24,.85,1.0,.14,4.5,LOBE);
+    for(const s of[-1,1])lock(hc,H,s*1.45,1.4,{len:.2,w:.1,t:.05,down:6,geo:LOBE});break;
+  case"upright":cap(1.2,2.0);
+    for(let i=0;i<9;i++){const yw=(i/9)*TAU;lock(hc,H,yw,.42,{len:.36,w:.14,t:.11,down:-.9})}
+    lock(hc,H,0,.12,{len:.34,w:.16,t:.12,down:0});bangs(5,.22,.55,1.0,.12,3);break;
+  case"long":cap(1.12,2.05);M(shell(.648,open(1.18,2.3),.1),Hd,hc);
+    lock(hc,H,Math.PI,1.95,{len:.6,w:.44,t:.12,down:7,geo:PANEL,r:.6});bangs(7,.38,.8,1.0,.13,3);break;
+  case"fluffy":cap(1.12,2.0);
+    for(let i=0;i<30;i++){const yw=i*2.39996,th=.35+((i*.618)%1)*1.55;if(th>line(1.0,2.0)(yw))continue;
+      const m=M(BALL,H,hc);m.position.copy(S3(yw,th,.63));m.scale.setScalar(.12+.04*((i*.37)%1))}
+    bangs(7,.2,.8,1.0,.15,3.5,LOBE);break;
+  case"curly":cap(1.12,2.0);
+    for(let i=0;i<46;i++){const yw=i*2.39996,th=.25+((i*.618)%1)*1.75;if(th>line(1.0,2.0)(yw))continue;
+      const m=M(BALL,H,hc);m.position.copy(S3(yw,th,.645));m.scale.setScalar(.085+.03*((i*.37)%1))}
+    for(let i=0;i<7;i++){const f=i/6*2-1,m=M(BALL,H,hc);m.position.copy(S3(f*.75,1.0+Math.abs(f)*.15,.64));m.scale.setScalar(.09)}break;
+  case"ponytail":cap(1.12,1.9);bangs(7,.34,.78);
+    M(BALL,Tie,hc,{p:S3(Math.PI,.8,.66).toArray(),s:[.1,.1,.1]});
+    sway.push(chain(hc,H,[S3(Math.PI,.8,.7).toArray(),[0,.42,-.88],[0,-.05,-.98],[0,-.6,-.86]],.17,.06,18,1.6));break;
+  case"twin":cap(1.12,1.95);bangs(7,.34,.78);
+    for(const s of[-1,1]){const tie=S3(s*1.5,.95,.65);M(BALL,Tie,hc,{p:tie.toArray(),s:[.09,.09,.09]});
+      sway.push(chain(hc,H,[tie.toArray(),[s*.86,.0,-.1],[s*.82,-.5,-.08],[s*.7,-.95,-.02]],.15,.05,18,1.6))}break;
+  case"bobS":cap(1.12,1.85);M(shell(.662,open(1.2,2.05),.28),Hd,hc);bangs(7,.32,.78,1.0,.14,3.6);break;
+  case"bobL":cap(1.12,1.85);M(shell(.662,open(1.2,2.4,.6,1.0),.32),Hd,hc);bangs(7,.34,.78,1.0,.14,3.6);break;
+  case"straight":cap(1.12,1.9);M(shell(.65,open(1.2,2.35,.6,1.0),.08),Hd,hc);
+    lock(hc,H,Math.PI,2.0,{len:1.05,w:.46,t:.12,down:9,geo:PANEL,r:.6});
+    for(const s of[-1,1])lock(hc,H,s*1.2,1.75,{len:.75,w:.13,t:.08,down:9,geo:PANEL,r:.62});
+    bangs(7,.36,.78,1.0,.13,3.6);break;
+  case"longcurly":cap(1.12,1.9);M(shell(.652,open(1.2,2.2,.6,1.0),.1),Hd,hc);
+    for(const a of[-2.5,-1.9,-1.3,1.3,1.9,2.5,Math.PI]){const b=S3(a,1.85,.66),o=new V3(b.x,0,b.z).normalize();
+      sway.push(chain(hc,H,[b.toArray(),[b.x+o.x*.1,b.y-.35,b.z+o.z*.1],[b.x+o.x*.04,b.y-.7,b.z+o.z*.04],[b.x+o.x*.12,b.y-1.0,b.z+o.z*.12]],.13,.08,8,1.1))}
+    bangs(7,.34,.78,1.0,.14,3.6,LOBE);break;
+  case"afro":{const g=new THREE.Group();g.position.set(0,.14,-.1);hc.add(g);M(shell(.82,line(1.05,Math.PI)),Hd,g);
+    for(let i=0;i<34;i++){const yw=i*2.39996,th=.2+((i*.618)%1)*2.2;if(Math.abs(Math.atan2(Math.sin(yw),Math.cos(yw)))<.8&&th>.8)continue;
+      const m=M(BALL,H,g);m.position.copy(S3(yw,th,.82));m.scale.setScalar(.13+.05*((i*.37)%1))}
+    bangs(7,.22,.75,1.0,.14,3.6,LOBE);break}
+  }
+  ring()}
+
+/* goggles on the forehead (the 2D hero's default accessory) */
+function goggles(hc,accent){const pts=[];for(let i=0;i<32;i++){const yw=i/32*TAU;pts.push(S3(yw,.7+(1-Math.cos(yw))/2*.6,.668))}
+  M(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts,true),96,.032,8,true),T("#3a2f3c"),hc);
+  for(const s of[-1,1]){const g=new THREE.Group(),n=S3(s*.3,.72,1);g.position.copy(S3(s*.3,.72,.66));
+    g.quaternion.setFromUnitVectors(new V3(0,1,0),n);hc.add(g);
+    M(new THREE.CylinderGeometry(.115,.125,.09,24),T("#3a2f3c"),g,{p:[0,.04,0]});
+    M(new THREE.CylinderGeometry(.09,.09,.03,24),T(accent),g,{p:[0,.095,0],ol:false});
+    M(BALL,T("#ffffff"),g,{p:[-.04,.11,-.03],s:[.03,.012,.03],ol:false})}}
+
+/* ---------- character ---------- */
+let rig=null;const HIPY=.6;
+function build(){if(rig)scene.remove(rig.root);
+  const suit=APP_SUITS.find(s=>s[0]===A.suit),BODY=T(suit[1]),ACC=T(suit[2]),DARK=T(PANTS),SK=T(SKIN);
+  const hair=APP_HAIR[A.hc],eye=APP_EYE[A.ec],F=A.sex==="f",sway=[];
+  const root=new THREE.Group();root.rotation.order="YXZ";scene.add(root);
+  const hips=new THREE.Group();hips.position.y=HIPY;root.add(hips);
+  const legs=[1,-1].map(s=>{const g=new THREE.Group();g.position.set(s*.12,0,0);hips.add(g);
+    M(new THREE.CapsuleGeometry(.1,.3,6,14),F?SK:DARK,g,{p:[0,-.24,0]});
+    M(new THREE.CylinderGeometry(.115,.115,.16,16),BODY,g,{p:[0,-.42,0]});
+    M(new THREE.CylinderGeometry(.122,.122,.04,16),ACC,g,{p:[0,-.34,0]});
+    M(BALL,BODY,g,{p:[0,-.51,.05],s:[.13,.095,.19]});
+    M(BALL,DARK,g,{p:[0,-.565,.05],s:[.125,.04,.18],ol:false});return g});
+  const torso=new THREE.Group();hips.add(torso);
+  M(new THREE.CapsuleGeometry(.24,.32,8,18),BODY,torso,{p:[0,.32,0],s:[1.15,1,.86]});
+  M(BALL,ACC,torso,{p:[0,.48,.2],s:[.06,.06,.03]});M(BALL,T("#ffffff"),torso,{p:[-.015,.495,.226],s:[.018,.018,.008],ol:false});
+  M(new THREE.TorusGeometry(.268,.045,8,28),ACC,torso,{p:[0,.1,0],r:[Math.PI/2,0,0],s:[1.13,.86,1]});
+  M(BOX,ACC,torso,{p:[0,.1,.245],s:[.11,.09,.04]});
+  M(BOX,T("#ffe9b0"),torso,{p:[0,.1,.268],s:[.05,.04,.01],ol:false});
+  for(const s of[-1,1])M(BALL,ACC,torso,{p:[s*.29,.57,0],s:[.125,.1,.125]});
+  M(new THREE.TorusGeometry(.13,.045,8,22),ACC,torso,{p:[0,.7,0],r:[Math.PI/2,0,0]});
+  if(F){M(new THREE.CylinderGeometry(.27,.42,.28,24,1,true),T(suit[1],{side:THREE.DoubleSide}),torso,{p:[0,-.05,0],s:[1.1,1,.9]});
+    M(new THREE.TorusGeometry(.42,.03,6,28),ACC,torso,{p:[0,-.19,0],r:[Math.PI/2,0,0],s:[1.1,.9,1]})}
+  else M(new THREE.CapsuleGeometry(.23,.06,6,16),DARK,torso,{p:[0,-.02,0],s:[1.12,1,.84]});
+  M(new THREE.CylinderGeometry(.075,.085,.16,12),SK,torso,{p:[0,.77,0],ol:false});
+  const arms=[1,-1].map(s=>{const g=new THREE.Group();g.rotation.order="YXZ";g.position.set(s*.34,.56,0);torso.add(g);
+    M(new THREE.CapsuleGeometry(.078,.26,6,12),BODY,g,{p:[0,-.19,0]});
+    M(new THREE.CylinderGeometry(.088,.088,.05,14),ACC,g,{p:[0,-.35,0]});
+    M(BALL,SK,g,{p:[0,-.44,0],s:[.095,.1,.095]});return g});
+  const head=new THREE.Group();head.position.y=.8;torso.add(head);
+  const hc=new THREE.Group();hc.position.y=.5;hc.scale.set(1.07,1,1);head.add(hc);
+  M(HEADGEO,new THREE.MeshToonMaterial({map:faceTex(eye,hair,F),gradientMap:GRADF}),hc);
+  for(const s of[-1,1])M(BALL,SK,hc,{p:[s*.6,-.02,-.02],s:[.06,.1,.08]});
+  buildHair(hc,A.style,hair,F,sway);
+  if(A.gog)goggles(hc,suit[2]);
+  /* props */
+  const sword=new THREE.Group();sword.position.y=-.46;arms[1].add(sword);
+  M(new THREE.CylinderGeometry(.03,.03,.18,10),T("#4a3a4e"),sword,{r:[Math.PI/2,0,0]});
+  M(BOX,ACC,sword,{p:[0,0,.11],s:[.2,.05,.05]});
+  M(BOX,T("#e4ecf8"),sword,{p:[0,0,.58],s:[.1,.02,.9]});
+  M(new THREE.ConeGeometry(.07,.16,4),T("#e4ecf8"),sword,{p:[0,0,1.11],r:[Math.PI/2,0,Math.PI/4],s:[1,1,.3]});
+  const bow=new THREE.Group();bow.position.y=-.46;arms[0].add(bow);
+  const arc=new THREE.Group();arc.position.y=.46;bow.add(arc);
+  M(new THREE.TorusGeometry(.46,.028,6,30,Math.PI),T("#8a5a32"),arc,{r:[0,-Math.PI/2,Math.PI]});
+  M(new THREE.CylinderGeometry(.006,.006,.92,4),T("#f4f0e0"),arc,{r:[Math.PI/2,0,0],ol:false});
+  const orb=new THREE.Mesh(new THREE.SphereGeometry(1,24,16),new THREE.MeshBasicMaterial({color:eye[1],transparent:true,opacity:.85,blending:THREE.AdditiveBlending,depthWrite:false}));
+  orb.position.set(0,.48,.62);torso.add(orb);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(.8,.025,6,64),new THREE.MeshBasicMaterial({color:eye[0],transparent:true,opacity:.8,blending:THREE.AdditiveBlending,depthWrite:false}));
+  ring.rotation.x=-Math.PI/2;ring.position.y=.02;root.add(ring);
+  rig={root,hips,torso,head,armL:arms[0],armR:arms[1],legL:legs[0],legR:legs[1],sway,sword,bow,orb,ring}}
+
+/* ground disc + soft shadow (not part of the rig, so it stays flat when the hero falls) */
+{const c=document.createElement("canvas");c.width=c.height=128;const g=c.getContext("2d"),rg=g.createRadialGradient(64,64,0,64,64,64);
+  rg.addColorStop(0,"rgba(8,6,30,.55)");rg.addColorStop(1,"rgba(8,6,30,0)");g.fillStyle=rg;g.fillRect(0,0,128,128);
+  const sh=new THREE.Mesh(new THREE.PlaneGeometry(1.5,1.5),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));
+  sh.rotation.x=-Math.PI/2;sh.position.y=.005;scene.add(sh);
+  const disc=new THREE.Mesh(new THREE.CircleGeometry(1.25,48),new THREE.MeshBasicMaterial({color:0x3a3f9a,transparent:true,opacity:.35,depthWrite:false}));
+  disc.rotation.x=-Math.PI/2;scene.add(disc)}
+
+/* ---------- poses ---------- */
+const ease=u=>u*u*(3-2*u);
+const kf=(p,K)=>{for(let i=1;i<K.length;i++)if(p<=K[i][0]){const[a0,v0]=K[i-1],[a1,v1]=K[i];return v0+(v1-v0)*ease((p-a0)/(a1-a0))}return K[K.length-1][1]};
+function animate(r,pose,t){const{root,hips,torso,head,armL,armR,legL,legR}=r;
+  root.rotation.x=0;root.position.set(0,0,0);hips.position.y=HIPY;hips.rotation.set(0,0,0);torso.rotation.set(0,0,0);head.rotation.set(0,0,0);
+  for(const a of[armL,armR,legL,legR])a.rotation.set(0,0,0);
+  armL.rotation.z=.12;armR.rotation.z=-.12;
+  r.sword.visible=pose==="attack";r.bow.visible=pose==="bow";r.orb.visible=r.ring.visible=pose==="cast";
+  const sw=v=>{for(const g of r.sway)g.rotation.x=v};
+  const b=Math.sin(t*2.4);
+  switch(pose){
+  case"idle":hips.position.y+=b*.012;head.rotation.x=b*.03;head.rotation.z=Math.sin(t*1.1)*.035;armL.rotation.z+=b*.03;armR.rotation.z-=b*.03;sw(b*.05);break;
+  case"walk":{const s=Math.sin(t*7),c=Math.cos(t*7);legL.rotation.x=s*.65;legR.rotation.x=-s*.65;armL.rotation.x=-s*.7;armR.rotation.x=s*.7;
+    hips.position.y+=Math.abs(c)*.06-.02;torso.rotation.y=s*.1;torso.rotation.x=.06;head.rotation.x=-.04;sw(.15+Math.abs(c)*.12);break}
+  case"attack":{const p=(t*1.3)%1;
+    armR.rotation.x=kf(p,[[0,0],[.4,-2.7],[.52,1.0],[.75,.85],[1,0]]);armR.rotation.z=-.25;
+    torso.rotation.y=kf(p,[[0,0],[.4,-.35],[.52,.35],[1,0]]);armL.rotation.x=-.45;armL.rotation.z=.35;
+    legL.rotation.x=-.35;legR.rotation.x=.3;hips.position.y-=.04;sw(kf(p,[[0,0],[.45,-.1],[.6,.25],[1,0]]));break}
+  case"cast":{const w=Math.sin(t*3);armL.rotation.set(-1.25+w*.06,-.38,0);armR.rotation.set(-1.25+w*.06,.38,0);
+    head.rotation.x=-.06;hips.position.y+=b*.01;r.orb.scale.setScalar(.12*(1+.18*Math.sin(t*7)));r.ring.rotation.z=t*1.5;sw(.12+w*.06);break}
+  case"bow":{const p=(t*.9)%1,pull=kf(p,[[0,0],[.55,1],[.7,1],[.72,0],[1,0]]);
+    torso.rotation.y=-.9;head.rotation.y=.85;armL.rotation.set(-1.5,.9,0);armR.rotation.set(-1.35-.12*(1-pull),.9-.75*pull,0);
+    legL.rotation.x=-.25;legR.rotation.x=.25;sw(b*.04);break}
+  case"sit":hips.position.y=.3;legL.rotation.set(-1.5,0,.08);legR.rotation.set(-1.5,0,-.08);torso.rotation.x=-.08;
+    armL.rotation.x=armR.rotation.x=-.45;head.rotation.x=b*.03;head.rotation.z=Math.sin(t*1.1)*.05;sw(b*.04);break;
+  case"hit":{const p=(t*1.2)%1,k=p<.12?p/.12:Math.max(0,1-(p-.12)/.4);torso.rotation.x=-.4*k;head.rotation.x=-.25*k;
+    armL.rotation.x=armR.rotation.x=-.6*k;armL.rotation.z+=.5*k;armR.rotation.z-=.5*k;root.position.z=-.12*k;sw(.3*k);break}
+  case"death":{const p=(t*.45)%1,f=kf(p,[[0,0],[.3,1],[.85,1],[1,0]]);root.rotation.x=-f*1.45;root.position.y=f*.22;
+    armL.rotation.z+=f*1.2;armR.rotation.z-=f*1.2;head.rotation.x=f*.2;legL.rotation.z=f*.15;legR.rotation.z=-f*.15;sw(-f*.4);break}
+  }}
+
+/* ---------- camera + view modes ---------- */
+const orb={az:.35,el:.18,dist:7.4};
+function aim(c,az,el,dist,asp){c.aspect=asp;c.updateProjectionMatrix();const ty=1.2;
+  c.position.set(dist*Math.cos(el)*Math.sin(az),ty+dist*Math.sin(el),dist*Math.cos(el)*Math.cos(az));c.lookAt(0,ty,0)}
+let drag=null;const pts=new Map();
+cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);drag={x:e.clientX,y:e.clientY}});
+cv.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId))return;
+  if(pts.size===2){const[a,b2]=[...pts.values()],d0=Math.hypot(a[0]-b2[0],a[1]-b2[1]);pts.set(e.pointerId,[e.clientX,e.clientY]);
+    const[c2,d2]=[...pts.values()],d1=Math.hypot(c2[0]-d2[0],c2[1]-d2[1]);orb.dist=Math.max(3.5,Math.min(14,orb.dist*d0/(d1||1)));return}
+  pts.set(e.pointerId,[e.clientX,e.clientY]);if(A.mode!=="orbit"||!drag)return;
+  orb.az-=(e.clientX-drag.x)*.01;orb.el=Math.max(-.3,Math.min(1.35,orb.el+(e.clientY-drag.y)*.008));drag={x:e.clientX,y:e.clientY}});
+const up=e=>{pts.delete(e.pointerId);if(!pts.size)drag=null};
+cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
+cv.addEventListener("wheel",e=>{e.preventDefault();orb.dist=Math.max(3.5,Math.min(14,orb.dist*Math.exp(e.deltaY*.001)))},{passive:false});
+
+/* ---------- UI ---------- */
+const opt=(el,list,names,v)=>{el.innerHTML=list.map(k=>`<option value="${k}"${k===v?" selected":""}>${names[k]||k}</option>`).join("")};
+const btns=(el,label,list,key)=>{el.innerHTML=`<b>${label}</b>`+list.map(([k,n])=>`<button data-k="${k}" class="${String(A[key])===String(k)?"on":""}">${n}</button>`).join("")};
+function ui(){btns($("#sex"),"",[["m","♂ ชาย"],["f","♀ หญิง"]],"sex");
+  opt($("#style"),APP_STYLES[A.sex],STN,A.style);opt($("#hc"),Object.keys(APP_HAIR),HN,A.hc);opt($("#ec"),Object.keys(APP_EYE),EN,A.ec);opt($("#suit"),APP_SUITS.map(s=>s[0]),SN,A.suit);
+  btns($("#poses"),"ท่า",POSES,"pose");btns($("#mode"),"มุมมอง",[["orbit","หมุนดู"],["eight","8 ทิศ"]],"mode");
+  btns($("#dirs"),"หันไปทาง",DIRS.map((d,i)=>[i,d]),"dir");$("#dirs").style.display=A.mode==="orbit"?"":"none";
+  $("#gog").classList.toggle("on",A.gog);$("#auto").classList.toggle("on",A.auto);$("#auto").style.display=A.mode==="orbit"?"":"none"}
+const onBtn=(id,fn)=>$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(b.dataset.k)});
+onBtn("#sex",k=>{if(k===A.sex)return;A.sex=k;Object.assign(A,APP_DEF[k]);ui();build()});
+onBtn("#poses",k=>{A.pose=k;ui()});
+onBtn("#mode",k=>{A.mode=k;OLW.value=k==="eight"?.02:.012;ui()});
+onBtn("#dirs",k=>{A.dir=+k;ui()});
+for(const k of["style","hc","ec","suit"])$("#"+k).addEventListener("change",e=>{A[k]=e.target.value;build()});
+$("#gog").onclick=()=>{A.gog=!A.gog;ui();build()};
+$("#auto").onclick=()=>{A.auto=!A.auto;ui()};
+let paused=false;$("#pause").onclick=()=>{paused=!paused;$("#pause").textContent=paused?"เล่น":"หยุด";$("#pause").classList.toggle("on",paused)};
+
+/* ---------- loop ---------- */
+let TT=0,last=performance.now(),tagKey="";
+function frame(now){const dt=Math.min(.1,(now-last)/1000);last=now;if(!paused)TT+=dt*+$("#spd").value;
+  const w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==Math.round(w*R.getPixelRatio())||cv.height!==Math.round(h*R.getPixelRatio()))R.setSize(w,h,false);
+  animate(rig,A.pose,TT);
+  if(A.mode==="orbit"){if(A.auto)orb.az+=dt*.5;rig.root.rotation.y=DIRY[A.dir];
+    R.setScissorTest(false);R.setViewport(0,0,w,h);aim(cam,orb.az,orb.el,orb.dist,w/h);R.render(scene,cam);setTags([])}
+  else{const cols=w>=720?4:2,rows=8/cols,cw=w/cols,ch=h/rows,tags=[];R.setScissorTest(true);
+    for(let i=0;i<8;i++){const x=(i%cols)*cw,y=h-(Math.floor(i/cols)+1)*ch;R.setViewport(x,y,cw,ch);R.setScissor(x,y,cw,ch);
+      rig.root.rotation.y=DIRY[i];aim(cam,0,.32,9,cw/ch);R.render(scene,cam);tags.push([x+cw/2,Math.floor(i/cols)*ch+6,DIRS[i]])}
+    setTags(tags)}
+  requestAnimationFrame(frame)}
+function setTags(list){const k=JSON.stringify(list);if(k===tagKey)return;tagKey=k;$("#tags").innerHTML=list.map(([x,y,n])=>`<span style="left:${x}px;top:${y}px">${n}</span>`).join("")}
+ui();build();requestAnimationFrame(frame);
+</script></body></html>

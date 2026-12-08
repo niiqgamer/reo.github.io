@@ -7,6 +7,7 @@ Talk to the user in Thai. Code, comments and commit messages stay in English.
 - `wiki.html` is the player wiki.
 - `MD/` holds the design docs. Start with `MD/README.md` (the index) and `MD/REO-INSTRUCTIONS.md` (the rulebook). Read the rulebook before big changes.
 - `hero-poses.html` is the preview sheet of the main character (`drawHero8`): 8 poses × 8 directions, with gender, hairstyle and colour pickers. Its hero code is a copy kept in sync by `python3 hero-poses-sync.py`.
+- `hero-3d.html` is a 3D prototype of the same hero (Three.js from `lib/three-reo.min.js`, not loaded by the game). Its creator palettes are a hand copy of the `APP_*` tables.
 - `images/` holds item, monster and map images used by the wiki. `reo/` is an unused Godot stub.
 
 ## Rules for every change (do these yourself; the user should never have to)
