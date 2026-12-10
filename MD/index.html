@@ -6009,7 +6009,11 @@ const GATE={geo:{lv:25,cp:2000},ruins:{lv:30,cp:3000},ashfall:{lv:40,cp:6000}};
 function gateCheck(id){const q=GATE[id];if(!q)return {ok:true};const cp=cpV();return {ok:S.lv>=q.lv&&cp>=q.cp,lv:q.lv,cp:q.cp,myCp:cp}}
 const gateMsg=q=>fmt("gate_block",{l:q.lv,c:num(q.cp),a:S.lv,d:num(q.myCp)});
 const statFree=()=>REOC.statPointsTotal(S.lv)-REOC.spent(S.stats);
-const need=lv=>Math.round(60*Math.pow(lv,1.5)),jneed=jl=>Math.round(20*Math.pow(jl,1.5));
+/* v23e: EXP-to-next tables. Base: hand-set Lv 1-9, then from Lv 10 each band of ten starts at 200*3^k and adds 100*3^(k-1) per level (k = floor(lv/10)).
+   Job: 0.6*jl^3 + 6*jl^2 + 125*jl - 70, rounded to the nearest 10; 0 at Job Lv 50 (the cap). */
+const EXP_EARLY=[0,55,90,150,220,320,380,420,455,500];
+function need(lv){if(lv>=1&&lv<=9)return EXP_EARLY[lv];const k=Math.floor(lv/10),r=lv%10;return 200*Math.pow(3,k)+r*100*Math.pow(3,k-1)}
+function jneed(jl){if(jl<1||jl>=50)return 0;return Math.round((0.6*jl*jl*jl+6*jl*jl+125*jl-70)/10)*10}
 const jcap=()=>S.arch==="beginner"?10:50;
 const ZL=[.6,.8,1,1.25,1.55];
 let stillT=0,autoIdleBlock=false;
@@ -9011,7 +9015,7 @@ function gainBase(n){S.exp+=n;let up=false;while(S.exp>=need(S.lv)){S.exp-=need(
   if(up&&S.autoStat)S.stats=REOC.autoStats(S.arch,S.lv,S.stats);
   if(up&&winId)renderWin();   // open windows (character) show the new stats right away
   if(up){S.hp=hpMax();S.sp=spMax();fx.push({k:"pillar",x:player.x,y:player.y,t:0,d:1.4,c:"#ffd76a",follow:true});save()}}
-function gainJob(n){if(S.jlv>=jcap()){S.jexp=0;return}S.jexp+=n;while(S.jlv<jcap()&&S.jexp>=jneed(S.jlv)){S.jexp-=jneed(S.jlv);S.jlv++;toast(fmt("jobUp",{n:S.jlv}),true);fx.push({k:"ring",x:player.x,y:player.y,t:0,d:.8,c:"#7cf0a8",r:70,follow:true})}
+function gainJob(n){if(S.jlv>=jcap()){S.jexp=0;return}S.jexp+=n;while(S.jlv<jcap()&&jneed(S.jlv)>0&&S.jexp>=jneed(S.jlv)){S.jexp-=jneed(S.jlv);S.jlv++;toast(fmt("jobUp",{n:S.jlv}),true);fx.push({k:"ring",x:player.x,y:player.y,t:0,d:.8,c:"#7cf0a8",r:70,follow:true})}
   if(S.jlv>=jcap()){S.jexp=0;toast(t(S.arch==="beginner"?"jobMax":"jobMaxC1"))}autoArchTrial()}
 
 /* ================= combat (REOC formulas) ================= */
