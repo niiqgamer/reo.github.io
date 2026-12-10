@@ -71,7 +71,9 @@ Each kill grants:
 - Job change requirements are in `JOBS.md`.
 - Code must read caps from data (`levelCaps.json` or equivalent), never hard-code `99`.
 
-**Prototype formula (placeholder):** Base EXP to next level `round(60 × baseLv^1.5)`. Job EXP curve is **to be defined**.
+**EXP to next level (v23e, `need` / `jneed` in `index.html`):**
+- **Base:** Lv 1–9 are hand-set: 55, 90, 150, 220, 320, 380, 420, 455, 500. From Lv 10, with `k = floor(lv / 10)` and `r = lv % 10`: `200 × 3^k + r × 100 × 3^(k−1)`. Examples: Lv 10 = 600, 11 = 700, 19 = 1,500, 20 = 1,800, 30 = 5,400, 50 = 48,600, 99 = 9,841,500.
+- **Job:** `0.6 × jl³ + 6 × jl² + 125 × jl − 70`, rounded to the nearest 10; 0 at Job Lv 50 (the cap). Examples: Job Lv 1 = 60, 2 = 210, 5 = 780, 9 = 1,980, 10 = 2,380, 20 = 9,630, 30 = 25,280, 49 = 91,050.
 
 ---
 

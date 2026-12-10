@@ -151,7 +151,7 @@ Points are spent in the **Skills Tree** window (`UI-UX.md` §26): one tab for th
 
 ## 6. Progression
 
-- Base EXP to next level: `round(60 × lv^1.5)` (placeholder, see `CORE-LOOP.md`).
+- Base and Job EXP to next level: hand-set Lv 1–9 then `200 × 3^k + (lv % 10) × 100 × 3^(k−1)` (Base), `round10(0.6·jl³ + 6·jl² + 125·jl − 70)` (Job). Full rule and examples in `CORE-LOOP.md` §3.
 - Stat points, HP/SP growth and combat numbers: `COMBAT-FORMULAS.md` and `ARCHETYPES.md`.
 - Idle rules and offline rewards: `IDLE.md`.
 - Job Lv caps: Beginner 10, archetype 50 (`JOBS.md`).
