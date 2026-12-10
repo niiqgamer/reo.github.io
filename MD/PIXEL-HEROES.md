@@ -29,7 +29,7 @@ Outfit and hairstyle are fixed by the job (`S.arch` → sprite job: `spellcaster
 | melee wind-up (`physCast`) | attack key 0 |
 | casting a spell | attack key 1 for Spellcaster / Supporter (circle / halo), key 0 for others |
 | walking | walk frame |
-| attack / cast flash (`poseT`, 0.36 s) | the job's attack keys played through in proportion to their timings |
+| attack / cast flash (`poseT` over `poseD`, 0.36 s; Beginner basic swing 0.22 s, keys 50 / 75 / 95 / 80 ms) | the job's attack keys played through in proportion to their timings |
 | hurt (`hurtT`, 0.4 s) | `hit` 0 for the first 0.12 s (white flash on the light pixels, red hit sparks), then `hit` 1 (recoil) |
 | sitting | `sit` (blinks too) |
 | idle | idle (blink) |

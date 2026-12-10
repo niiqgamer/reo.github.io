@@ -52,6 +52,8 @@
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
 
 ## Changes in v23d (this update)
+- **Beginner basic attack is snappier (NIIQ).** The melee swing now plays in 0.22 s (was 0.32 s, starting partway through a 0.36 s clip): a 50 ms wind-up, 75 ms strike, 95 ms follow-through and 80 ms recovery (was 220 / 90 / 120 / 220). The step-in lunge is quicker and longer (0.16 s, 10 px, fast in and eased back) and a small white impact spark pops on a hit; the 5 × 5 splash square flashes for 0.22 s. Other archetypes keep their timings. `PIXEL-HEROES.md`, `UI-UX.md` §hero poses.
+- **Skill Info no longer crashes on Basic Skill or a passive.** Tapping Basic Skill (or any skill with no active data) threw "Cannot read properties of undefined (reading 'vct')" and left the panel empty; the timing table is now built only for active skills. `UI-UX.md` Skill Info.
 - **Combo damage numbers stay packed.** Rows of a stack now share the first row's spot and rise together, so the gap no longer grows when the monster walks between hits. `UI-UX.md` §14a.
 
 ## Changes in v23c

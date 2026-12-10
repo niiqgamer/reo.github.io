@@ -6918,7 +6918,7 @@ function drawHeroApp(c,X,Y,sc,o){
   else if(physCast(c)){const u=Math.max(0,Math.min(1,1-c.casting.t/c.casting.total));q.pose="attack";q.p=.04+.34*u*(2-u)}   // v22e wind-up: the weapon rises overhead, no spell circle
   else if(c.casting)q.pose="cast";
   else if(c.moving){q.pose="walk";q.phase=c.phase||0}
-  else if(c.poseT>0){const u=Math.max(0,Math.min(1,1-c.poseT/.36));if(c.pose==="cast")q.pose="cast";else if(S.arch==="ranger"){q.pose="bow";q.p=.5+u*.35}else{q.pose="attack";q.p=.4+u*.3}}
+  else if(c.poseT>0){const u=Math.max(0,Math.min(1,1-c.poseT/(c.poseD||.36)));if(c.pose==="cast")q.pose="cast";else if(S.arch==="ranger"){q.pose="bow";q.p=.5+u*.35}else{q.pose="attack";q.p=.4+u*.3}}
   else if(c.hurtT>0){q.pose="hit";q.p=(1-c.hurtT/.4)*.6}
   else q.pose=sit?"sit":"idle";
   drawHero8(g,X,Y,sc*HERO_K,q);return true;
@@ -7644,10 +7644,10 @@ const r_=p=>p.map(Math.round);
 function ATK(job,sex){const T=Math.PI,sk=SKIP[job],F=(o,extra={})=>({...extra,atk:{...o,skip:sk}});
   const Rv=V=>V.R,Lv=V=>V.L,tipOf=(V,a,w,l1,l2)=>add(add(Rv(V),pj(V,a,l1)),pj(V,w,l2));
   if(job==="beginner")return[
-    {f:F({a:2.2,over:1,k:"up"}),fx:V=>V===VW.S?spark(4,14,"#cfe8ff",2):spark(...r_(tipOf(V,2.2,2.45,9,8)),"#cfe8ff"),ms:220},
-    {f:F({a:1.0,k:"hit"},{st:1}),fx:V=>V===VW.S?swoosh([2,12],[6,46],[40,48],5,["#ffffff","#cfe8ff","#7fb0ff"]):arcV(V,Rv(V),15,.3,2.8,3,["#ffffff","#cfe8ff","#7fb0ff"]),ms:90},
-    {f:F({a:.55,k:"follow"},{st:1}),fx:V=>V===VW.S?swoosh([2,12],[6,46],[40,48],3,["#cfe8ff","#7fb0ff"],.45,1).concat(spark(42,47,"#cfe8ff",2)):arcV(V,Rv(V),15,.2,1.4,2,["#cfe8ff","#7fb0ff"]).concat(spark(...r_(add(Rv(V),pj(V,1.0,15))),"#cfe8ff")),ms:120},
-    {f:F({a:.15,k:"rest"}),fx:V=>[],ms:220}];
+    {f:F({a:2.2,over:1,k:"up"}),fx:V=>V===VW.S?spark(4,14,"#cfe8ff",2):spark(...r_(tipOf(V,2.2,2.45,9,8)),"#cfe8ff"),ms:50},   // v23d: snappy, front-loaded swing (short wind-up, long strike)
+    {f:F({a:1.0,k:"hit"},{st:1}),fx:V=>V===VW.S?swoosh([2,12],[6,46],[40,48],5,["#ffffff","#cfe8ff","#7fb0ff"]):arcV(V,Rv(V),15,.3,2.8,3,["#ffffff","#cfe8ff","#7fb0ff"]),ms:75},
+    {f:F({a:.55,k:"follow"},{st:1}),fx:V=>V===VW.S?swoosh([2,12],[6,46],[40,48],3,["#cfe8ff","#7fb0ff"],.45,1).concat(spark(42,47,"#cfe8ff",2)):arcV(V,Rv(V),15,.2,1.4,2,["#cfe8ff","#7fb0ff"]).concat(spark(...r_(add(Rv(V),pj(V,1.0,15))),"#cfe8ff")),ms:95},
+    {f:F({a:.15,k:"rest"}),fx:V=>[],ms:80}];
   if(job==="fighter")return[
     {f:F({a:-2.6},{bob:1}),fx:V=>[],ms:260},
     {f:F({a:2.6,over:1},{bob:-1}),fx:V=>[],ms:90},
@@ -7757,7 +7757,7 @@ function drawHeroPx(c,X,Y,sc,o){
   else if(physCast(c))kind="atk";
   else if(c.casting){kind="atk";i=L.job==="caster"||L.job==="support"?1:0}
   else if(c.moving&&!c.sit){kind="walk";i=Math.floor((c.phase||0)/TAU*4)%4}
-  else if(c.poseT>0){const u=Math.max(0,Math.min(.999,1-c.poseT/.36)),tot=ms.reduce((a,b)=>a+b,0);let acc=0;kind="atk";
+  else if(c.poseT>0){const u=Math.max(0,Math.min(.999,1-c.poseT/(c.poseD||.36))),tot=ms.reduce((a,b)=>a+b,0);let acc=0;kind="atk";
     for(i=0;i<ms.length-1;i++){acc+=ms[i];if(u*tot<acc)break}}
   else if(c.hurtT>0){kind="hit";i=c.hurtT>.28?0:1}
   else if(c.sit){kind="sit";i=!o.still&&(T+(c.seed||0))%4<.14?1:0}
@@ -9048,14 +9048,16 @@ function shootArrow(mo,dur,o){o=o||{};const f=o.from||[player.x,player.y];
   fx.push({k:"arrow",x:f[0],y:f[1],tx:mo.x,ty:mo.y,m:mo,t:-(o.t0||0),d:dur,sc:arrowCost()>0,arc:o.arc==null?22:o.arc,z0:o.from?o.z0||40:26,c:o.c||null})}
 function basicAttack(mo){
   const d=pd(),b=d.basic||REOC.ARCH[S.arch].basic,x=player.x,y=player.y;
-  player.pose=b.kind==="phys"?"attack":"cast";player.poseT=.32;   // hero sprite pose
+  const snap=S.arch==="beginner"&&b.kind==="phys"&&!d.ranged;   // v23d: the Beginner's basic swing is quicker and punchier
+  player.pose=b.kind==="phys"?"attack":"cast";player.poseD=snap?.22:.36;player.poseT=snap?.22:.32;   // hero sprite pose
   if(b.radiance){fx.push({k:"radiance",x,y,tx:mo.x,ty:mo.y,t:0,d:.3});later(280,()=>{if(alive(mo)){magicAttack(mo,{ratio:b.ratio,elem:"holy",c:"#ffe9a0"});fx.push({k:"radhit",x:mo.x,y:mo.y,t:0,d:.45})}});return}   // v22i Edict of Radiance
-  if(b.matk){player.lunge=.2;const res=physAttack(mo,{ratio:b.ratio,matk:true,c:"#ffe9a0"});if(!res.miss)fx.push({k:"collapse",x:mo.x,y:mo.y,t:0,d:.42,dir:player.dir});return}   // v22i Edict of Collapse
+  if(b.matk){player.lunge=player.lungeD=.2;player.lungeL=7;const res=physAttack(mo,{ratio:b.ratio,matk:true,c:"#ffe9a0"});if(!res.miss)fx.push({k:"collapse",x:mo.x,y:mo.y,t:0,d:.42,dir:player.dir});return}   // v22i Edict of Collapse
   if(b.kind==="phys"){
     if(d.ranged){if(!payArrows(1))return;
       shootArrow(mo,.2);later(190,()=>{if(alive(mo))physAttack(mo,{ratio:b.ratio})})}   // v21f: an arrow (No Arrow: Scandium arrow)
-    else{player.lunge=.2;const res=physAttack(mo,{ratio:b.ratio});   // v22g: no Momentum any more
-      if(b.splash&&!res.miss){fx.push({k:"sqarea",x:mo.x,y:mo.y,t:0,d:.3,c:"#ffd9a0",r:b.splashR});   // v23 Beginner: 100% on the target + 60% ATK on every other monster in the 5x5 square round it
+    else{player.lungeD=snap?.16:.2;player.lunge=player.lungeD;player.lungeL=snap?10:7;const res=physAttack(mo,{ratio:b.ratio});   // v22g: no Momentum any more
+      if(snap&&!res.miss)fx.push({k:"burst",x:mo.x,y:mo.y,t:0,d:.22,c:"#ffffff",n:8,z:4});   // v23d: a quick impact spark
+      if(b.splash&&!res.miss){fx.push({k:"sqarea",x:mo.x,y:mo.y,t:0,d:snap?.22:.3,c:"#ffd9a0",r:b.splashR});   // v23 Beginner: 100% on the target + 60% ATK on every other monster in the 5x5 square round it
         for(const m of liveMon())if(m!==mo&&Math.max(Math.abs(m.x-mo.x),Math.abs(m.y-mo.y))<=b.splashR)physAttack(m,{ratio:b.ratio*b.splash,canCrit:false})}}
   }else{fx.push({k:"proj",x,y,tx:mo.x,ty:mo.y,t:0,d:.24,c:ELC[b.elem]||"#c9b8ff"});later(220,()=>{if(alive(mo))magicAttack(mo,{ratio:b.ratio,elem:b.elem,c:b.elem==="holy"?"#ffe9a0":null})})}
 }
@@ -9557,7 +9559,7 @@ function finishSkill(id,tg,lv,gp){
   CD[id]=k.cd*d.cdMul;   // cooldown and Global Delay both start when the cast ends
   if(k.gd){player.gd=k.gd*d.gdMul;player.gdMax=player.gd}
   if(tg&&!alive(tg))tg=null;
-  player.pose=k.kind==="phys"?"attack":"cast";player.poseT=.36;if(tg)faceToward(player,tg.x,tg.y);   // hero sprite pose
+  player.pose=k.kind==="phys"?"attack":"cast";player.poseT=player.poseD=.36;if(tg)faceToward(player,tg.x,tg.y);   // hero sprite pose
   const inA=(m,cx,cy)=>k.sq?Math.max(Math.abs(m.x-cx),Math.abs(m.y-cy))<=k.aoe:Math.hypot(m.x-cx,m.y-cy)<=k.aoe;   // sq: a square area (7x7, 5x5 tiles)
   const area=k.aoe?(k.at==="self"?liveMon().filter(m=>inA(m,player.x,player.y)):(tg?liveMon().filter(m=>inA(m,tg.x,tg.y)):[])):(tg?[tg]:[]);
   switch(k.kind){
@@ -9574,7 +9576,7 @@ function finishSkill(id,tg,lv,gp){
        area.forEach(m=>{for(let h=0;h<(k.hits||1);h++){shootArrow(m,.18,{t0:h*.09,c:col});later(170+h*90,()=>{if(alive(m))physAttack(m,o)})}});
      }else{
        if(k.aoe)fx.push({k:"ring",x,y,t:0,d:.45,c:col,r:k.aoe*55});else fx.push({k:"slash",x:tg.x,y:tg.y,t:0,d:.35,c:col,dir:player.dir});
-       player.lunge=.2;
+       player.lunge=player.lungeD=.2;player.lungeL=7;
        if(k.splashAll&&tg){timber(tg,k,o,col);break}   // v22e Timber!!
        area.forEach(m=>{for(let h=0;h<(k.hits||1);h++)physAttack(m,o)});
      }
@@ -10262,7 +10264,7 @@ function render(){
       case "mon":drawMon(o.c,o.sx,o.sy);break;
       case "scn":drawScn(o);break;
       case "char":{const c=o.c;let sx=o.sx,sy=o.sy;
-        if(c.me&&c.lunge>0&&c.target){const [tx,ty]=P(c.target.x,c.target.y),l=Math.sin((1-c.lunge/.2)*Math.PI)*7,d=Math.hypot(tx-sx,ty-sy)||1;sx+=(tx-sx)/d*l;sy+=(ty-sy)/d*l}
+        if(c.me&&c.lunge>0&&c.target){const [tx,ty]=P(c.target.x,c.target.y),u=1-c.lunge/(c.lungeD||.2),l=(c.lungeD<.2?(u<.3?Math.sin(u/.3*Math.PI/2):Math.cos((u-.3)/.7*Math.PI/2)):Math.sin(u*Math.PI))*(c.lungeL||7),d=Math.hypot(tx-sx,ty-sy)||1;sx+=(tx-sx)/d*l;sy+=(ty-sy)/d*l}
         if(c.me&&c.dead&&!heroDeath()){g.save();g.globalAlpha=.65;g.translate(sx,sy-4);g.rotate(-1.35*c.dir);drawChibi(c,0,0);g.restore()}else drawChibi(c,sx,sy);break}
     }
   }
@@ -10923,8 +10925,8 @@ WIN.skinfo=()=>{
   const lvls=pas&&mx<2&&id!==BASIC_T?[]:Array.from({length:mx},(_,i)=>i+1);
   const lvHtml=lvls.map(n=>`<div class="si-lv${n===L?" on":""}${n>L?" dim":""}"><span class="si-tag">${fmt("si_lv",{n})}</span><p>${siLevel(id,n)}</p></div>`).join("");
   const rowK=n=>REOC.SKLV[id]?REOC.skAt(id,n):k0;   // v23c: only the columns this skill uses (CD always; Gap for multi-hit spells)
-  const cols=[["VCT","vct"],["FCT","fct"],["CD","cd"],[t("si_delay"),"gd"],[t("si_gap"),"gap"]].filter(([,f])=>f==="cd"||lvls.some(n=>{const k=rowK(n);return k[f]&&(f!=="gap"||(k.hits||1)>1)}));
-  const tb=pas?"":`<span class="si-tag">${t("si_det")}</span><table class="si-tb"><thead><tr><th></th>${cols.map(([h])=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${lvls.map(n=>{const k=rowK(n);
+  const cols=pas||!k0?[]:[["VCT","vct"],["FCT","fct"],["CD","cd"],[t("si_delay"),"gd"],[t("si_gap"),"gap"]].filter(([,f])=>f==="cd"||lvls.some(n=>{const k=rowK(n);return k[f]&&(f!=="gap"||(k.hits||1)>1)}));
+  const tb=pas||!k0?"":`<span class="si-tag">${t("si_det")}</span><table class="si-tb"><thead><tr><th></th>${cols.map(([h])=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${lvls.map(n=>{const k=rowK(n);
     return `<tr${n===L?' class="on"':""}><td>Lv.${n}</td>${cols.map(([,f])=>`<td>${k[f]&&(f!=="gap"||(k.hits||1)>1)?k[f]+" "+sec:"–"}</td>`).join("")}</tr>`}).join("")}</tbody></table>`;
   return `<div class="si" style="--ac:${ARC_COL[a]};--ag:${SKG[a]}">
    <div class="si-top"><span class="sk-tile big${pas?" pas":""}${L?"":" off"}">${skSvg(id)}</span><div class="si-head"><b>${name} Lv.${L}/${mx}</b><div class="si-chips">${chips.map((c,i)=>`<span class="skt-chip${i?" pas":""}">${c}</span>`).join("")}</div></div></div>
