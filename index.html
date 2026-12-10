@@ -5674,9 +5674,12 @@ const LOOT={
 };
 const REFINE_CH={lumite:.02,crawlix:.03,oculoth:.04,nebulite:.03,shardback:.04,cryoculus:.05,glacilite:.04,rimeback:.05,magnoculus:.06,faultcrawler:.06,tidewraith:.07,stratagolem:.08,cinderling:.08,magmaback:.09,ashsentinel:.10,scoriahound:.09,cinderbow:.10,pyromagus:.11,magmagk:0};
 function rollRarity(kind){const w=kind==="boss"?[10,30,35,20,5]:kind==="elite"?[45,30,15,8,2]:[70,22,6,1.8,.2];let x=Math.random()*100;for(let i=0;i<5;i++){x-=w[i];if(x<0)return i+1}return 1}
-/* a random piece of gear for a tier: random class, slot, rarity and one of its 3 sets */
-function rollDropGear(L,kind){
-  const arch=GEAR_ARCH[(Math.random()*4)|0],slot=ITEM_SLOTS[(Math.random()*ITEM_SLOTS.length)|0],r=rollRarity(kind),k=(Math.random()*3)|0;
+/* a random piece of gear for a tier: random class, slot, rarity and one of its 3 sets.
+   v23f: monsters Lv 1-20 (lv = the monster's level, Elite +2) drop Beginner gear for 25% of their pieces; the other 75% split
+   evenly over the four archetypes. Above Lv 20 only archetype gear drops. */
+const BEG_DROP_LV=20,BEG_DROP_CH=.25;
+function rollDropGear(L,kind,lv){
+  const arch=(lv==null?L:lv)<=BEG_DROP_LV&&Math.random()<BEG_DROP_CH?"beginner":GEAR_ARCH[(Math.random()*4)|0],slot=ITEM_SLOTS[(Math.random()*ITEM_SLOTS.length)|0],r=rollRarity(kind),k=(Math.random()*3)|0;
   return newGearItem(arch,slot,L,r,k);
 }
 function rollDrops(mk,kind,lv){
@@ -5685,7 +5688,7 @@ function rollDrops(mk,kind,lv){
   if(B)items.push(["refine_ore",2+Math.floor(Math.random()*3)]);
   else if(Math.random()<Math.min(1,(REFINE_CH[mk]||.02)*(E?3:1)))items.push(["refine_ore",1]);
   const n=B?2:(Math.random()<(E?.12:.03)?1:0);
-  for(let i=0;i<n;i++)gear.push(rollDropGear(tierOf(lv),kind));
+  for(let i=0;i<n;i++)gear.push(rollDropGear(tierOf(lv),kind,lv));
   if(B)items.push([MON[mk].heart||"mat_gheart",1],["mat_core",3],["mat_ore",5]);
   return {items,gear};
 }
@@ -6046,7 +6049,7 @@ function offlineCalc(mapId,secs){
   const gearN=Math.round(kills*.03);
   const maxLv=Math.max(...types.map(k=>MON[k].lv));
   const arrowSc=Math.round(secs/3600*(sim.aph||0)*arrowCost());   // v21f No Arrow: the Scandium arrows shot while away (net Scandium may go below 0)
-  return {map:mapId,secs,kills,kph:sim.kph,eff,tier:tierOf(maxLv),gearN,arrowSc,
+  return {map:mapId,secs,kills,kph:sim.kph,eff,tier:tierOf(maxLv),mlv:maxLv,gearN,arrowSc,
     base:Math.round(kills*avg(d=>d.exp[0])),job:Math.round(kills*avg(d=>d.exp[1])),sc:Math.round(kills*avg(d=>(d.sc[0]+d.sc[1])/2))-arrowSc,items};
 }
 
@@ -9089,7 +9092,7 @@ function killMon(mo){
   const dr=rollDrops(mo.type,kind,lvM),L={items:[],gear:[]};
   if(PR.mul>1){   // bonus on drops: item quantities are rounded stochastically (average kept exact); an extra gear piece with chance = bonus
     for(const it of dr.items){const x=it[1]*PR.mul,f=Math.floor(x);it[1]=f+(Math.random()<x-f?1:0)}
-    if(Math.random()<PR.mul-1)dr.gear.push(rollDropGear(tierOf(lvM),kind));
+    if(Math.random()<PR.mul-1)dr.gear.push(rollDropGear(tierOf(lvM),kind,lvM));
   }
   let got=0;
   for(const [id,q] of dr.items){if(!lootOk(id)||!ptTake(PR.shI,itemName(id)))continue;if(gainItem(id,q)){got+=q;L.items.push([id,q]);floatText(`+ ${itemName(id)}${q>1?" x"+q:""}`,itemColor(id))}}
@@ -11500,7 +11503,7 @@ function grantIdle(f,mult){
   S.sc=Math.max(0,S.sc+Math.round(f.sc*mult));S.kills+=Math.round(f.kills*mult);
   gainBase(Math.round(f.base*mult));gainJob(Math.round(f.job*mult));
   for(const k in f.items){const q=Math.round(f.items[k]*mult);if(q>0)gainItem(k,q)}
-  for(let i=0;i<Math.round((f.gearN||0)*mult);i++){const g=rollDropGear(f.tier||1,"normal");if(lootOk(g.id))gainGear(g)}
+  for(let i=0;i<Math.round((f.gearN||0)*mult);i++){const g=rollDropGear(f.tier||1,"normal",f.mlv);if(lootOk(g.id))gainGear(g)}
   checkInstant();renderHotbar();
 }
 /* up=true: pay Yttrium (1 per hour, rounded up) to upgrade. VIP 100%→120%, others 80%→100%. */

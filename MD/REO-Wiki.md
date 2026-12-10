@@ -482,6 +482,7 @@ Lv 20 · Earth · HP 8,000 · ATK 58 · Hard DEF 25% · MDEF 20% · โจมต
 - Weapon ATK = m×2.2 · Armor DEF = m×0.9, HP = m×6 · Shield DEF = m×0.7 · Shoes DEF = m×0.6, HP = m×3 · Ring CRIT = m×0.08, HIT = m×0.3 · Bracelet HP = m×10, SP = m×2 · ทุกช่อง สเตตัสหลัก +m×0.35 · Headgear/Garment: *Coming Soon*
 - เงื่อนไขสวมใส่: เลเวล ≥ Tier · อาชีพตรงชุด · (Uncommon+ ไม่นับ Beginner) สเตตัสหลัก ≥ Lv×0.5+6
 - ค่าสเตตัสสุ่ม ×0.85–1.15 ตอนดรอป
+- อาชีพของชิ้นที่ดรอป: มอนสเตอร์ Lv 1–20 ดรอปอุปกรณ์ Beginner 25% ของชิ้นที่ดรอป (อีก 75% แบ่งเท่ากันให้ 4 Archetype) · มอนสเตอร์ Lv 21 ขึ้นไปดรอปเฉพาะของ Archetype
 
 **ชุดอุปกรณ์ (3 ชุดต่ออาชีพ × 10 Tier):**
 

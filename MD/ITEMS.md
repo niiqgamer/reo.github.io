@@ -151,6 +151,8 @@ Every monster has a loot table (`LOOT`). Elites roll their table at ×1.6 chance
 Gear rarity odds (normal / Elite / boss): ✪ 70 / 45 / 10, ✪✪ 22 / 30 / 30, ✪✪✪ 6 / 15 / 35, ✪✪✪✪ 1.8 / 8 / 20, ✪✪✪✪✪ 0.2 / 2 / 5.
 A drop's tier = the monster's level rounded down to a multiple of 10 (minimum Lv 1).
 
+**Class of a dropped piece (v23f):** monsters **Lv 1–20** (the monster's level, Elite +2; Fields 01–03 and Gadolith) give **Beginner gear for 25%** of their pieces; the other 75% split evenly over Fighter, Ranger, Spellcaster and Supporter (18.75% each). Above Lv 20 only archetype gear drops (25% each). Before v23f Beginner gear never dropped (only the starter set existed). The same split applies to the party drop bonus and to offline idle (by the map's highest monster level). Code: `rollDropGear(L,kind,lv)`, `BEG_DROP_LV` = 20, `BEG_DROP_CH` = 0.25.
+
 ## 5. Inventory window (renamed from Bag)
 
 - **Capacity:** 60 slots. Each stack and each equipment piece uses one slot. *(Superseded: see Inventory v17.)*

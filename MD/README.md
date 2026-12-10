@@ -51,7 +51,10 @@
 - Equipment: 5 classes × 10 slots × 10 tiers × 5 rarities = **2,500** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
 
-## Changes in v23e (this update)
+## Changes in v23f (this update)
+- **Beginner gear now drops (NIIQ).** Before this, gear drops picked only the four archetypes, so Beginner gear never dropped. Monsters Lv 1–20 (Elite +2; Fields 01–03 and Gadolith) now give Beginner gear for 25% of their gear pieces; the other 75% split evenly over the archetypes. Above Lv 20 nothing changes. Also applies to the party drop bonus and offline idle. Gear drop chances (3% / 12% / boss 2) are unchanged. `ITEMS.md` §4, wiki Items.
+
+## Changes in v23e
 - **New EXP tables (NIIQ).** Base EXP to next level is hand-set for Lv 1–9 (55 → 500), then grows by bands of ten: `200 × 3^k + (lv % 10) × 100 × 3^(k−1)` (Lv 10 = 600, 20 = 1,800, 30 = 5,400). Job EXP to next is `0.6·jl³ + 6·jl² + 125·jl − 70` rounded to 10 (Job Lv 1 = 60, 10 = 2,380, 49 = 91,050). Replaces `60 × lv^1.5` and `20 × jl^1.5`. Saved EXP is kept; extra EXP levels up on the next kill. `CORE-LOOP.md` §3.
 
 ## Changes in v23d
