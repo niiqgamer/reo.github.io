@@ -1224,6 +1224,7 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 .pad-line{position:absolute;inset:0;z-index:3;pointer-events:none;background:#04060f;opacity:0}
 .pad-line::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:#cfe0ff;box-shadow:0 0 12px 3px #8fb0ff;transform:scaleX(0);opacity:0}
 #botR.menu-off #pad{display:none}
+.L #pad .mb[data-w=status]{display:none}
 #pad.lift{animation:padUp .62s cubic-bezier(.22,.9,.3,1.12) both}
 #pad.lift .pad-line{animation:scrOff .5s ease-out .2s both reverse}
 #pad.lift .pad-line::after{animation:scrLine .5s ease-out .2s both reverse}
@@ -1248,13 +1249,26 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 #wins.tablet.closing{animation:tabBgOut .45s ease both;pointer-events:none}
 @keyframes tabBgIn{from{background:rgba(16,12,44,0);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0)}}
 @keyframes tabBgOut{to{background:rgba(16,12,44,0);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0)}}
-#tabDev{position:relative;flex:none;pointer-events:auto;width:min(1180px,calc(100% - 150px));height:min(700px,100%);display:flex;flex-direction:column;padding:8px 18px 20px;border-radius:46px;transform-origin:50% 100%;
- background:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1.7px) 0 0/22px 22px,linear-gradient(180deg,#46528c,#2e386c 60%,#29315f);
- border:8px solid #c9b9ea;box-shadow:0 0 0 3px #9482c6,0 6px 0 3px #7a69ac,0 30px 70px rgba(8,6,30,.6),inset 0 0 0 2px rgba(255,255,255,.1),inset 0 10px 24px rgba(255,255,255,.06)}
+#tabDev{--fc:#c9b9ea;--fr:#9482c6;--fbg:var(--fc);--sc:#2e386c;--sp:none;position:relative;flex:none;pointer-events:auto;width:min(1180px,calc(100% - 150px));height:min(700px,100%);display:flex;flex-direction:column;padding:8px 18px 20px;border-radius:46px;transform-origin:50% 100%;
+ background:var(--fbg);border:8px solid transparent;box-shadow:0 0 0 3px var(--fr),0 6px 0 3px color-mix(in srgb,var(--fr),#000 18%),0 30px 70px rgba(8,6,30,.6)}
+.tab-bg{position:absolute;inset:0;border-radius:38px;pointer-events:none;background:var(--sp),linear-gradient(180deg,color-mix(in srgb,var(--sc),#fff 12%),var(--sc) 60%,color-mix(in srgb,var(--sc),#000 10%));box-shadow:inset 0 0 0 2px rgba(255,255,255,.1),inset 0 10px 24px rgba(255,255,255,.06)}
+.tab-head,#tabScr{position:relative;z-index:1}
+.tab-head{z-index:3}
+.tab-cus{flex:none;width:34px;height:34px;margin-left:2px;border-radius:11px;border:0;display:grid;place-items:center;background:rgba(255,255,255,.14);color:#fff;cursor:pointer}
+.tab-cus:hover,.tab-cus.on{background:rgba(255,255,255,.28)}
+.tab-cus svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tab-skin{position:absolute;left:46px;top:56px;z-index:8;width:330px;padding:14px 16px;border-radius:20px;background:#fffaf5;color:#3d3354;box-shadow:0 18px 40px rgba(10,6,30,.45),0 0 0 1px #eadfd4;animation:tbInfo .18s ease both}
+.tab-skin.hidden{display:none}
+.tab-skin h4{margin:0 0 10px;font-size:15px;font-weight:800}
+.tab-skin h5{margin:10px 0 6px;font-size:12px;font-weight:800;color:#8a7f9c}
+.tab-skin .sw-row{display:flex;flex-wrap:wrap;gap:7px}
+.tab-skin .sw{width:30px;height:30px;border-radius:9px;border:0;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15);padding:0}
+.tab-skin .sw.on{box-shadow:0 0 0 2px #fffaf5,0 0 0 4px #5b4a80}
+.tab-skin .sw.none{background:#fff;color:#8a7f9c;font-size:16px;line-height:30px}
 #tabDev.hidden{display:none}
 #tabDev::before{content:"";position:absolute;top:-8px;left:18%;right:18%;height:4px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,transparent,#f4edff 12%,#f4edff 88%,transparent)}
 #tabDev::after{content:"";position:absolute;bottom:-6px;left:50%;width:120px;height:4px;margin-left:-60px;border-radius:3px;background:#efe6ff;box-shadow:0 1px 0 #8e7cc0}
-.tab-head{display:flex;align-items:center;gap:10px;height:58px;flex:none;padding:0 2px 4px}
+.tab-head{display:flex;align-items:center;gap:8px;height:58px;flex:none;padding:0 2px 4px}
 .tab-logo{width:36px;height:36px;flex:none;border-radius:50%;background:radial-gradient(circle at 35% 32%,#ffd8a8,#f08a5d 46%,#c4503a 80%);box-shadow:0 2px 0 rgba(0,0,0,.25);position:relative}
 .tab-logo::after{content:"";position:absolute;left:-7px;right:-7px;top:15px;height:7px;border-radius:50%;border:2.5px solid #ffcf6a;border-top-color:transparent;transform:rotate(-16deg)}
 #tabTitle{font-size:25px;font-weight:800;color:#fff;letter-spacing:.01em;text-shadow:0 2px 0 rgba(10,8,40,.35);white-space:nowrap}
@@ -1276,11 +1290,11 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 .tb-lv{flex:none;padding:3px 11px;border-radius:11px;background:#6c5b92;color:#fff;font-weight:800;font-size:13px}
 .tb-stage{flex:1 1 auto;min-height:0;display:flex;align-items:stretch;gap:6px;margin:8px 0}
 .tb-card.slots .tb-halo{width:min(100%,150px)}
-.tb-sl{flex:none;display:flex;flex-direction:column;justify-content:space-between;gap:6px}
-.tb-eq{position:relative;width:56px;flex:1 1 0;max-height:62px;min-height:44px;border-radius:14px;border:0;cursor:pointer;display:grid;place-items:center;padding:0;background:linear-gradient(#fffaf4,#f3e8dc);box-shadow:0 3px 0 #d7c3b0,inset 0 1px 0 #fff;color:#b3a6c4}
+.tb-sl{flex:none;display:flex;flex-direction:column;justify-content:space-between;gap:4px}
+.tb-eq{position:relative;width:56px;height:56px;flex:none;aspect-ratio:1;border-radius:14px;border:0;cursor:pointer;display:grid;place-items:center;padding:0;background:linear-gradient(#fffaf4,#f3e8dc);box-shadow:0 3px 0 #d7c3b0,inset 0 1px 0 #fff;color:#b3a6c4}
 .tb-eq svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tb-eq.empty{background:rgba(255,255,255,.28);box-shadow:none;border:2px dashed rgba(122,104,160,.35)}
-.tb-eq-ic{width:36px;height:36px;display:block}.tb-eq-ic svg{width:100%;height:100%}
+.tb-eq-ic{width:34px;height:34px;display:block;margin-top:2px}.tb-eq-ic svg{width:100%;height:100%}
 .tb-eq:not(.empty)::after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:3px;border-radius:2px;background:var(--rc);pointer-events:none}
 .tb-eq-lv{position:absolute;left:5px;top:3px;font-size:9px;font-weight:800;color:#7b6c99}
 .tb-eq-rf{position:absolute;right:5px;top:4px;font-size:10px;font-weight:800;color:#c0751a}
@@ -1319,15 +1333,15 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 .tb-btn.red{background:#e0646f;color:#fff;box-shadow:0 2px 0 #a8404a}
 .tb-btn.gold{background:linear-gradient(#ffe29a,#f2b84b);color:#5a3a06;box-shadow:0 2px 0 #b9852a}
 /* inventory */
-#tabScr .tb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:10px;padding:0;background:none;border:0}
-#tabScr .tb-it{position:relative;width:auto;height:auto;aspect-ratio:1;border-radius:18px;border:1.5px solid #eadccf;padding:0;cursor:pointer;display:grid;place-items:center;background:#fffcf8;box-shadow:0 3px 0 #e6d6c8;filter:none}
-#tabScr .tb-it .ii-ic{width:58%;height:58%;display:block}#tabScr .tb-it .ii-ic svg{width:100%;height:100%}
+#tabScr .tb-grid{display:grid;grid-template-columns:repeat(auto-fill,72px);justify-content:start;gap:9px;padding:0;background:none;border:0}
+#tabScr .tb-it{position:relative;width:72px;height:72px;aspect-ratio:1;border-radius:15px;border:1.5px solid #eadccf;padding:0;cursor:pointer;display:grid;place-items:center;background:#fffcf8;box-shadow:0 3px 0 #e6d6c8;filter:none}
+#tabScr .tb-it .ii-ic{width:62%;height:62%;display:block}#tabScr .tb-it .ii-ic svg{width:100%;height:100%}
 #tabScr .tb-it .ii-ic svg{filter:none}
 #tabScr .tb-it:hover{border-color:#cdb9e6;filter:none}
 #tabScr .tb-it.sel{border-color:var(--tp);box-shadow:0 3px 0 #e6d6c8,0 0 0 2px var(--tp)}
 #tabScr .tb-it.pick{border-color:#e0646f;box-shadow:0 3px 0 #e6d6c8,0 0 0 2px #e0646f;background:#fff4f5}
-#tabScr .tb-it-q{position:absolute;right:8px;bottom:5px;font-size:13px;font-weight:800;color:var(--ti);background:none;text-shadow:none}
-.tb-it-st{position:absolute;left:7px;bottom:4px;font-size:9px;color:var(--sc);letter-spacing:-1px;text-shadow:0 1px 0 rgba(0,0,0,.25)}
+#tabScr .tb-it-q{position:absolute;right:6px;bottom:3px;font-size:11.5px;font-weight:800;color:var(--ti);background:none;text-shadow:none}
+#tabScr .tb-it-st{position:absolute;left:0;right:0;bottom:2px;text-align:center;font-size:12px;line-height:1;letter-spacing:0;color:var(--sc);-webkit-text-stroke:.6px #4a3d66;text-shadow:0 1px 0 rgba(40,30,70,.45);font-weight:700}
 .tb-it-rf{position:absolute;right:7px;top:5px;font-size:11px;font-weight:800;color:#c0751a}
 .tb-it-lk{position:absolute;left:6px;top:6px;width:14px;height:14px;color:var(--ti2)}.tb-it-lk svg{width:100%;height:100%;stroke:currentColor;fill:none;stroke-width:2}
 .tb-empty{grid-column:1/-1;margin:30px 0;text-align:center;color:var(--ti2)}
@@ -2019,7 +2033,7 @@ svg.ski{fill:none!important;stroke:#1b2030!important;stroke-width:1.6!important;
       <div id="wsp" class="panel hidden"><div class="wsp-h" id="wspH"><span class="wsp-dot"></span><span class="grow" id="wspT"></span><button class="win-x" id="wspX" aria-label="Close">×</button></div><div id="wspLog"></div><div class="wsp-in"><input id="wspIn" maxlength="80" autocomplete="off"><button class="btn pri" id="wspSend"></button></div></div>
       <div id="stBar" class="panel hidden"><label for="stIn" id="stLbl"></label><div class="st-row"><input id="stIn" maxlength="60" autocomplete="off"><span class="st-n" id="stN"></span><button class="btn pri" id="stOk"></button><button class="btn" id="stNo"></button></div></div>
       <div id="wins" class="hidden">
-        <div id="tabDev" class="hidden"><div class="tab-head"><span class="tab-logo"></span><b id="tabTitle"></b><div id="tabTabs"></div><button id="tabX" class="tab-x" aria-label="Close">×</button></div><div id="tabScr"></div><i class="tab-hand l"></i><i class="tab-hand r"></i></div>
+        <div id="tabDev" class="hidden"><i class="tab-bg"></i><div class="tab-head"><span class="tab-logo"></span><b id="tabTitle"></b><button id="tabCus" class="tab-cus" aria-label="Customize"></button><div id="tabSkin" class="tab-skin hidden"></div><div id="tabTabs"></div><button id="tabX" class="tab-x" aria-label="Close">×</button></div><div id="tabScr"></div><i class="tab-hand l"></i><i class="tab-hand r"></i></div>
         <section id="win" class="win panel hidden" data-w="">
           <div class="win-h" id="winH"><span id="winT"></span><button id="winX" class="win-x" aria-label="Close">×</button></div>
           <div id="winB" class="win-b"></div>
@@ -3136,6 +3150,12 @@ D2.en.menu_open="Menu";D2.th.menu_open="เมนู";
 D2.en.menu_hide="Hide menu";D2.th.menu_hide="ซ่อนเมนู";
 D2.en.pad_name="REO Pad";D2.th.pad_name="REO Pad";
 D2.en.tab_title="My Tablet";D2.th.tab_title="แท็บเล็ตของฉัน";
+D2.en.m_charstat="Character Stats";D2.th.m_charstat="สถานะตัวละคร";
+D2.en.tab_skin="Customize tablet";D2.th.tab_skin="ปรับแต่งแท็บเล็ต";
+D2.en.tab_frame="Frame";D2.th.tab_frame="ขอบแท็บเล็ต";
+D2.en.tab_bg="Background";D2.th.tab_bg="พื้นหลัง";
+D2.en.tab_plain="Plain";D2.th.tab_plain="สีเพลน";
+D2.en.tab_pattern="Pattern";D2.th.tab_pattern="ลวดลาย";
 D2.en.inv_t_all="All";D2.th.inv_t_all="ทั้งหมด";
 D2.en.tb_items="{n} items";D2.th.tb_items="{n} รายการ";
 D2.en.tb_empty="Nothing here yet";D2.th.tb_empty="ยังไม่มีไอเทม";
@@ -4031,6 +4051,12 @@ D.jp={
   "menu_hide":"メニューを隠す",
   "pad_name":"REOパッド",
   "tab_title":"マイタブレット",
+  "m_charstat":"キャラクターステータス",
+  "tab_skin":"タブレットをカスタマイズ",
+  "tab_frame":"フレーム",
+  "tab_bg":"背景",
+  "tab_plain":"単色",
+  "tab_pattern":"柄",
   "inv_t_all":"すべて",
   "tb_items":"{n} 件",
   "tb_empty":"アイテムがありません",
@@ -4699,6 +4725,7 @@ const IC={
  rock:'<path d="M4 17l4-9 5 3 3-6 4 12z"/>',
  bars:'<path d="M5 20v-8M10 20V5M15 20v-10M20 20V8"/>',
  menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
+ palette:'<path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.7-1 1.2-1.9-.6-1.1 0-2.3 1.3-2.3H17a4 4 0 0 0 4-4c0-5.4-4-9.8-9-9.8z"/><circle cx="7.5" cy="11" r="1.1"/><circle cx="10" cy="7" r="1.1"/><circle cx="14.6" cy="7.2" r="1.1"/><circle cx="17" cy="11" r="1.1"/>',
  tablet:'<rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M10.5 18.5h3"/><path d="M8.5 7h7M8.5 10.5h7M8.5 14h4"/>',
  chevD:'<path d="m6 9 6 6 6-6"/>',
  signal:'<path d="M4 20v-3M9 20v-6M14 20v-9M19 20v-12"/>',
@@ -10890,6 +10917,7 @@ const winTitle=id=>t(WTITLES[id]||"m_"+id);
 function openWin(k,o){
   AUD.sfx("open");
   o=o||{};if(k==="char"&&o.view==="status")k="status";
+  if(k==="status"&&!stage.classList.contains("P"))k="char";   // v23g: on the tablet Character and Status are one page, Character Stats
   accArm=false;resetArm=false;pickArm=null;eqSel=null;invSel=null;invArm=null;invMulti=false;invPick.clear();mapSel=null;winSide=null;winDet=null;
   if(k==="char"){charView="equip";winId="char"}else winId=k;
   winSide=null;for(const sl of WSLOT){const e=$("#"+sl.el);e.dataset.dx=0;e.dataset.dy=0;e.style.transform=""}
@@ -10947,17 +10975,45 @@ const TAB_HAND=`<svg viewBox="0 0 230 350"><defs><linearGradient id="thg" x1="0"
  <path d="M206 118c6-4 13-1 12 6c-1 5-6 9-11 8c-4-2-5-10-1-14z" fill="#ffd9d0" opacity=".9"/>
  <path d="M146 214c10 10 22 12 32 6" stroke="var(--skD)" stroke-width="2" fill="none" stroke-linecap="round" opacity=".6"/>
 </svg>`;
+const tbName=k=>t(k==="char"?"m_charstat":"m_"+k);
+/* tablet colours: frame and screen, each a plain colour and a pattern (S.tabSkin) */
+const TB_FC={lilac:["#c9b9ea","#9482c6"],mint:["#a8e3cf","#5fae94"],peach:["#f7c6a8","#d48d66"],sky:["#a9d3f5","#5f97c9"],rose:["#f3b3c8","#c9708f"],lemon:["#f3e39a","#c4a83f"],graphite:["#6a6f7e","#3c3f4c"]};
+const TB_FP={none:c=>c,stripe:c=>`repeating-linear-gradient(45deg,${c} 0 6px,color-mix(in srgb,${c},#fff 45%) 6px 12px)`,dots:c=>`radial-gradient(circle,rgba(255,255,255,.75) 1.6px,transparent 2.1px) 0 0/9px 9px,${c}`,
+ check:c=>`conic-gradient(${c} 25%,color-mix(in srgb,${c},#fff 40%) 0 50%,${c} 0 75%,color-mix(in srgb,${c},#fff 40%) 0) 0 0/12px 12px`,rainbow:()=>"linear-gradient(90deg,#f7a8b8,#f9d68a,#a8e3cf,#a9d3f5,#c9b9ea,#f7a8b8)"};
+const TB_SC={navy:"#2e386c",plum:"#4a2f66",berry:"#682a4e",forest:"#22504a",ocean:"#1f4d78",cocoa:"#4b3530",night:"#23252f"};
+const TB_SP={none:"linear-gradient(transparent,transparent)",dots:"radial-gradient(rgba(255,255,255,.1) 1px,transparent 1.7px) 0 0/22px 22px",
+ grid:"linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px) 0 0/26px 26px,linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px) 0 0/26px 26px",
+ stars:"radial-gradient(rgba(255,255,255,.5) 1px,transparent 1.5px) 0 0/90px 70px,radial-gradient(rgba(255,255,255,.28) 1.2px,transparent 1.7px) 40px 30px/70px 90px,radial-gradient(rgba(255,240,200,.4) 1.5px,transparent 2px) 20px 50px/130px 110px",
+ stripe:"repeating-linear-gradient(135deg,rgba(255,255,255,.045) 0 14px,transparent 14px 28px)",
+ wave:"radial-gradient(circle at 50% 120%,transparent 14px,rgba(255,255,255,.07) 15px 17px,transparent 18px) 0 0/36px 18px"};
+const TB_SPV={none:"linear-gradient(transparent,transparent)",dots:"radial-gradient(rgba(255,255,255,.55) 1.2px,transparent 1.8px) 0 0/7px 7px",grid:"linear-gradient(rgba(255,255,255,.35) 1px,transparent 1px) 0 0/8px 8px,linear-gradient(90deg,rgba(255,255,255,.35) 1px,transparent 1px) 0 0/8px 8px",
+ stars:"radial-gradient(rgba(255,255,255,.9) 1px,transparent 1.6px) 3px 4px/14px 11px,radial-gradient(rgba(255,240,200,.8) 1.2px,transparent 1.8px) 9px 9px/17px 15px",stripe:"repeating-linear-gradient(135deg,rgba(255,255,255,.25) 0 4px,transparent 4px 8px)",
+ wave:"radial-gradient(circle at 50% 120%,transparent 4px,rgba(255,255,255,.45) 5px 6px,transparent 7px) 0 0/10px 6px"};   // swatch previews: the same patterns, smaller and stronger
+const tbSkin=()=>{const k=S.tabSkin||{};return {fc:TB_FC[k.fc]?k.fc:"lilac",fp:TB_FP[k.fp]?k.fp:"none",sc:TB_SC[k.sc]?k.sc:"navy",sp:TB_SP[k.sp]?k.sp:"dots"}};
+function tabSkinApply(){const k=tbSkin(),d=$("#tabDev"),[c,r]=TB_FC[k.fc];d.style.setProperty("--fbg",TB_FP[k.fp](c));d.style.setProperty("--fr",k.fp==="rainbow"?"#a48ad0":r);d.style.setProperty("--sc",TB_SC[k.sc]);d.style.setProperty("--sp",TB_SP[k.sp])}
+function tabSkinUI(){
+  const k=tbSkin(),[c]=TB_FC[k.fc],sw=(g,v,bg,on)=>`<button class="sw${on?" on":""}${v==="none"?" none":""}" data-g="${g}" data-v="${v}" style="background:${bg}" aria-label="${v}">${v==="none"?"—":""}</button>`;
+  $("#tabSkin").innerHTML=`<h4>${t("tab_skin")}</h4><h5>${t("tab_frame")} · ${t("tab_plain")}</h5><div class="sw-row">${Object.entries(TB_FC).map(([v,[fc]])=>sw("fc",v,fc,k.fc===v)).join("")}</div>
+   <h5>${t("tab_frame")} · ${t("tab_pattern")}</h5><div class="sw-row">${Object.keys(TB_FP).map(v=>sw("fp",v,v==="none"?"#fff":TB_FP[v](c),k.fp===v)).join("")}</div>
+   <h5>${t("tab_bg")} · ${t("tab_plain")}</h5><div class="sw-row">${Object.entries(TB_SC).map(([v,sc])=>sw("sc",v,sc,k.sc===v)).join("")}</div>
+   <h5>${t("tab_bg")} · ${t("tab_pattern")}</h5><div class="sw-row">${Object.keys(TB_SP).map(v=>sw("sp",v,v==="none"?"#fff":`${TB_SPV[v]},${TB_SC[k.sc]}`,k.sp===v)).join("")}</div>`;
+}
+$("#tabCus").addEventListener("click",e=>{e.stopPropagation();const p=$("#tabSkin"),open=p.classList.contains("hidden");if(open)tabSkinUI();p.classList.toggle("hidden",!open);$("#tabCus").classList.toggle("on",open)});
+$("#tabSkin").addEventListener("click",e=>{e.stopPropagation();const b=e.target.closest(".sw");if(!b)return;S.tabSkin=Object.assign(tbSkin(),{[b.dataset.g]:b.dataset.v});tabSkinApply();tabSkinUI();save()});
+$("#tabDev").addEventListener("click",()=>{if(!$("#tabSkin").classList.contains("hidden")){$("#tabSkin").classList.add("hidden");$("#tabCus").classList.remove("on")}});
 function tabHead(){
   $("#tabTitle").textContent=t("tab_title");
-  $("#tabTabs").innerHTML=MENU.map(([k,ic])=>`<button class="tab-t${winId===k?" on":""}" data-w="${k}" title="${t("m_"+k)}">${svg(ic)}<span>${t("m_"+k)}</span></button>`).join("");
+  $("#tabTabs").innerHTML=MENU.filter(m=>m[0]!=="status").map(([k,ic])=>`<button class="tab-t${winId===k?" on":""}" data-w="${k}" title="${tbName(k)}">${svg(ic)}<span>${tbName(k)}</span></button>`).join("");
+  const cb=$("#tabCus");cb.innerHTML=svg("palette");cb.title=t("tab_skin");
 }
 function tabMount(on){
   if(on===tabOn)return;tabOn=on;const dev=$("#tabDev"),wins=$("#wins");
   for(const sl of WSLOT){$("#"+sl.el).classList.add("hidden");$("#"+sl.b).innerHTML="";_wkey[sl.k]="";_wsig[sl.k]=""}   // the old windows stay empty while the tablet is up
   if(!on)$("#tabScr").innerHTML="";$("#ui").classList.toggle("tab-up",on);
   dev.classList.toggle("hidden",!on);wins.classList.toggle("tablet",on);wins.classList.remove("closing");dev.classList.remove("lift","drop");
+  $("#tabSkin").classList.add("hidden");$("#tabCus").classList.remove("on");
   if(on){
-    const P=PAL.player||{};dev.style.setProperty("--sk",P.skin||"#ffe1cf");dev.style.setProperty("--skL",P.skinL||"#fff4ec");dev.style.setProperty("--skD","#e3a988");
+    tabSkinApply();const P=PAL.player||{};dev.style.setProperty("--sk",P.skin||"#ffe1cf");dev.style.setProperty("--skL",P.skinL||"#fff4ec");dev.style.setProperty("--skD","#e3a988");
     for(const h of dev.querySelectorAll(".tab-hand"))if(!h.firstChild)h.innerHTML=TAB_HAND;
     void dev.offsetWidth;dev.classList.add("lift");AUD.sfx("padUp");
   }
@@ -10974,7 +11030,7 @@ $("#wins").addEventListener("click",e=>{if(tabOn&&!tabDropping&&e.target===e.cur
 /* ---- tablet pages: [top strip, scrolling body, footer]; pages not listed here show their window content in the tablet's style ---- */
 let _tabSig="",_tabKey="";
 const TB_STC={str:"#e0663a",agi:"#2f9fd6",vit:"#c9962a",int:"#9a6ae8",dex:"#4aa35a",luk:"#e0569a"};
-function tabSig(){try{return [winId,winSig(winId),winSig("char"),winDet||"",winDet?winSig(winDet):"",invTab,invSel,eqSel,invMulti?[...invPick].join():"",lang,S.sc,S.y,S.hp|0,S.sp|0,S.exp|0,S.jexp|0].join("~")}catch(e){return ""}}
+function tabSig(){try{return [winId,winSig(winId),winSig("char"),winId==="char"?winSig("status"):"",S.tabSkin&&JSON.stringify(S.tabSkin),winDet||"",winDet?winSig(winDet):"",invTab,invSel,eqSel,invMulti?[...invPick].join():"",lang,S.sc,S.y,S.hp|0,S.sp|0,S.exp|0,S.jexp|0].join("~")}catch(e){return ""}}
 function tbSlot(sl){
   const it=S.equip&&S.equip[sl],sel=eqSel===sl?" sel":"";
   if(!it)return `<button class="tb-eq empty${sel}" data-act="eqsel" data-s="${sl}" title="${t("sl_"+sl)}">${svg(SLOT_EIC[sl]||"plus")}</button>`;
@@ -10991,13 +11047,13 @@ function tbChar(slots){
 const tbCur=()=>`<div class="tb-cur"><span><i class="tb-coin sc"></i><b>${num(S.sc)}</b> Scandium</span><em></em><span><i class="tb-coin y"></i><b>${num(S.y)}</b> Yttrium</span></div>`;
 const tbBar=(lbl,v,a,b,c,txt)=>`<div class="tb-lvrow"><span>${lbl}</span><b>${v}</b><div class="tb-xp" style="--xc:${c}"><i style="width:${Math.max(0,Math.min(100,a/b*100))}%"></i></div><em>${txt}</em></div>`;
 const TB_PAGE={
- char:()=>{
-  const d=pd(),jmax=S.jlv>=jcap(),en=need(S.lv),jn=jneed(S.jlv);
-  const body=`<div class="tb-box">${tbBar("Base Lv",S.lv,S.exp,en,"#7a63c8",(S.exp/en*100).toFixed(1)+"%")}${tbBar("Job Lv",S.jlv,jmax?1:S.jexp,jmax?1:jn,"#d98a3a",jmax?"MAX":(S.jexp/jn*100).toFixed(1)+"%")}
-    ${tbBar("HP","",S.hp,d.maxHP,"#e0566a",`${num(Math.round(S.hp))} / ${num(d.maxHP)}`)}${tbBar("SP","",S.sp,d.maxSP,"#3f8fe0",`${num(Math.round(S.sp))} / ${num(d.maxSP)}`)}</div>
-   <div class="tb-list"><button class="tb-li" data-act="title"><span>${svg("sparkle")}${t("lt_notitle")}</span><em>${t("soon")}</em></button>
+ char:()=>{   /* v23g: Character Stats = the old Character and Status pages in one */
+  const d=pd(),jmax=S.jlv>=jcap(),en=need(S.lv),jn=jneed(S.jlv),[top,stats,foot]=TB_PAGE.status();
+  const box=`<div class="tb-box">${tbBar("Base Lv",S.lv,S.exp,en,"#7a63c8",(S.exp/en*100).toFixed(1)+"%")}${tbBar("Job Lv",S.jlv,jmax?1:S.jexp,jmax?1:jn,"#d98a3a",jmax?"MAX":(S.jexp/jn*100).toFixed(1)+"%")}
+    ${tbBar("HP","",S.hp,d.maxHP,"#e0566a",`${num(Math.round(S.hp))} / ${num(d.maxHP)}`)}${tbBar("SP","",S.sp,d.maxSP,"#3f8fe0",`${num(Math.round(S.sp))} / ${num(d.maxSP)}`)}</div>`;
+  const list=`<div class="tb-list"><button class="tb-li" data-act="title"><span>${svg("sparkle")}${t("lt_notitle")}</span><em>${t("soon")}</em></button>
     ${S.guild?`<button class="tb-li" data-act="nav" data-w="social"><span>${svg("castle")}${esc(S.guild.name)}</span></button>`:`<button class="tb-li" data-act="guildsoon"><span>${svg("castle")}${t("lt_noguild")}</span><em>${t("soon")}</em></button>`}</div>`;
-  return ["",body,`<span class="tb-hint">${t("tb_char_hint")}</span>`]},
+  return [top,box+`<div class="tb-sec">${t("lt_basic_st")}</div>`+stats+list,foot]},
  inv:()=>{
   const all=invEntries(),x=invPickTotal(),used=invSlots(),mx=invMax();
   const chips=[["all"],...INV_TABS].map(([k])=>`<button class="tb-chip${invTab===k?" on":""}" data-act="invtab" data-v="${k}">${t("inv_t_"+k)}</button>`).join("");
@@ -11033,11 +11089,11 @@ const TB_PAGE={
 function tabRender(){
   tabHead();
   const scr=$("#tabScr"),old=scr.querySelector(".tb-body"),key=winId+"|"+(winId==="inv"?invTab:""),top=old&&_tabKey===key?old.scrollTop:0;
-  const own=TB_PAGE[winId],[strip,body,foot]=own?own():["",WIN[winId](),""];
+  const own=TB_PAGE[winId==="status"?"char":winId],[strip,body,foot]=own?own():["",WIN[winId](),""];
   const inv=winId==="inv",de=inv&&detEntry();
   const info=inv?`<aside class="tb-col win lt tb-embed"><div class="tb-ih"><b>${esc(winTitle("itemdet"))}</b>${de?`<button class="tb-ix" data-act="tbx" aria-label="Close">×</button>`:""}</div>${de?`<div class="tb-ib">${WIN.itemdet()}</div>`:`<div class="tb-ph">${svg("bag")}<span>${t("inv_pick")}</span></div>`}</aside>`
     :winDet&&detOk()?`<aside class="tb-info win lt tb-embed" data-d="${winDet}"><div class="tb-ih"><b>${esc(winTitle(winDet))}</b><button class="tb-ix" data-act="tbx" aria-label="Close">×</button></div><div class="tb-ib">${WIN[winDet]()}</div></aside>`:"";
-  scr.innerHTML=`${tbChar(winId==="inv"||winId==="char")}<section class="tb-main ${winId}"><div class="tb-mh"><h2>${esc(winTitle(winId))}</h2>${tbCur()}</div>${strip?`<div class="tb-strip">${strip}</div>`:""}
+  scr.innerHTML=`${tbChar(winId==="inv"||winId==="char")}<section class="tb-main ${winId}"><div class="tb-mh"><h2>${esc(TB_PAGE[winId]?tbName(winId):winTitle(winId))}</h2>${tbCur()}</div>${strip?`<div class="tb-strip">${strip}</div>`:""}
    <div class="tb-body${own?"":" win lt tb-embed"}" data-p="${winId}">${body}</div>${foot?`<div class="tb-foot">${foot}</div>`:""}</section>${info}`;
   const nb=scr.querySelector(".tb-body");if(nb)nb.scrollTop=top;_tabKey=key;_tabSig=tabSig();dmgPrev();
 }
