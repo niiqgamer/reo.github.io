@@ -1243,6 +1243,141 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 .P #pad,.P .pad-scr,.P #botR.menu-off #pad{display:contents}
 .P .pad-top,.P .pad-line,.P #pad::before,.P #pad::after,.P .pad-scr::after{display:none}
 .P #pad #menu{background:var(--panel);border:1px solid var(--line);border-bottom:0;box-shadow:var(--shadow);border-radius:16px 16px 0 0;padding:4px 4px 6px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+/* ---- tablet windows (v23g, test): in landscape the menu windows open on a big tablet held in both hands ---- */
+#wins.tablet{z-index:40;pointer-events:auto;background:rgba(16,12,44,.36);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:tabBgIn .3s ease both;padding:8px 0 76px}
+#wins.tablet.closing{animation:tabBgOut .45s ease both;pointer-events:none}
+@keyframes tabBgIn{from{background:rgba(16,12,44,0);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0)}}
+@keyframes tabBgOut{to{background:rgba(16,12,44,0);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0)}}
+#tabDev{position:relative;flex:none;pointer-events:auto;width:min(1180px,calc(100% - 150px));height:min(700px,100%);display:flex;flex-direction:column;padding:8px 18px 20px;border-radius:46px;transform-origin:50% 100%;
+ background:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1.7px) 0 0/22px 22px,linear-gradient(180deg,#46528c,#2e386c 60%,#29315f);
+ border:8px solid #c9b9ea;box-shadow:0 0 0 3px #9482c6,0 6px 0 3px #7a69ac,0 30px 70px rgba(8,6,30,.6),inset 0 0 0 2px rgba(255,255,255,.1),inset 0 10px 24px rgba(255,255,255,.06)}
+#tabDev.hidden{display:none}
+#tabDev::before{content:"";position:absolute;top:-8px;left:18%;right:18%;height:4px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,transparent,#f4edff 12%,#f4edff 88%,transparent)}
+#tabDev::after{content:"";position:absolute;bottom:-6px;left:50%;width:120px;height:4px;margin-left:-60px;border-radius:3px;background:#efe6ff;box-shadow:0 1px 0 #8e7cc0}
+.tab-head{display:flex;align-items:center;gap:10px;height:58px;flex:none;padding:0 2px 4px}
+.tab-logo{width:36px;height:36px;flex:none;border-radius:50%;background:radial-gradient(circle at 35% 32%,#ffd8a8,#f08a5d 46%,#c4503a 80%);box-shadow:0 2px 0 rgba(0,0,0,.25);position:relative}
+.tab-logo::after{content:"";position:absolute;left:-7px;right:-7px;top:15px;height:7px;border-radius:50%;border:2.5px solid #ffcf6a;border-top-color:transparent;transform:rotate(-16deg)}
+#tabTitle{font-size:25px;font-weight:800;color:#fff;letter-spacing:.01em;text-shadow:0 2px 0 rgba(10,8,40,.35);white-space:nowrap}
+#tabTabs{display:flex;gap:7px;margin-left:auto;min-width:0;overflow-x:auto;scrollbar-width:none;padding:4px 2px 6px}
+.tab-t{display:flex;align-items:center;gap:6px;flex:none;height:38px;padding:0 13px 0 10px;border-radius:13px;border:0;background:linear-gradient(#6f5f9a,#56497f);color:#fff;font:inherit;font-weight:700;font-size:13px;cursor:pointer;box-shadow:0 3px 0 #3a2f5e,inset 0 1px 0 rgba(255,255,255,.25);transition:transform .12s}
+.tab-t svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tab-t:hover{transform:translateY(-1px);filter:brightness(1.1)}
+.tab-t.on{background:linear-gradient(#fff6e6,#f3dfbf);color:#4b3a66;box-shadow:0 3px 0 #c6a274,inset 0 1px 0 #fff}
+.tab-x{flex:none;width:40px;height:40px;margin-left:4px;border-radius:50%;border:0;background:linear-gradient(#6f5f9a,#56497f);color:#fff;font-size:24px;line-height:1;cursor:pointer;box-shadow:0 3px 0 #3a2f5e,inset 0 1px 0 rgba(255,255,255,.25)}
+.tab-x:hover{filter:brightness(1.15)}
+#tabScr{position:relative;flex:1 1 auto;min-height:0;display:flex;gap:16px;--ti:#3d3354;--ti2:#8a7f9c;--tl:#eadfd4;--tp:#5b4a80;color:var(--ti)}
+#ui.tab-up #botC{z-index:41}
+/* character card */
+.tb-card{flex:none;width:300px;display:flex;flex-direction:column;border-radius:24px;padding:14px 16px 14px;background:linear-gradient(170deg,#cdbfe9,#e9d9ec 55%,#f6e6e8);box-shadow:0 4px 0 rgba(20,14,50,.25),inset 0 1px 0 rgba(255,255,255,.6);min-height:0}
+.tb-card.slots{width:400px}
+.tb-ch{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex:none}
+.tb-nm b{display:block;font-size:21px;font-weight:800;line-height:1.1;color:#3a2f55}
+.tb-nm small{display:flex;align-items:center;gap:4px;margin-top:3px;font-size:12.5px;color:#7b6c99}
+.tb-nm small svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tb-lv{flex:none;padding:3px 11px;border-radius:11px;background:#6c5b92;color:#fff;font-weight:800;font-size:13px}
+.tb-stage{flex:1 1 auto;min-height:0;display:flex;align-items:stretch;gap:8px;margin:8px 0}
+.tb-sl{flex:none;display:flex;flex-direction:column;justify-content:space-between;gap:6px}
+.tb-eq{position:relative;width:66px;flex:1 1 0;max-height:72px;min-height:48px;border-radius:16px;border:0;cursor:pointer;display:grid;place-items:center;padding:0;background:linear-gradient(#fffaf4,#f3e8dc);box-shadow:0 3px 0 #d7c3b0,inset 0 1px 0 #fff;color:#b3a6c4}
+.tb-eq svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tb-eq.empty{background:rgba(255,255,255,.28);box-shadow:none;border:2px dashed rgba(122,104,160,.35)}
+.tb-eq-ic{width:44px;height:44px;display:block}.tb-eq-ic svg{width:100%;height:100%}
+.tb-eq:not(.empty)::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 2px var(--rc);opacity:.55;pointer-events:none}
+.tb-eq-lv{position:absolute;left:5px;top:4px;font-size:9.5px;font-weight:800;color:#7b6c99}
+.tb-eq-rf{position:absolute;right:5px;top:4px;font-size:10px;font-weight:800;color:#c0751a}
+.tb-eq.sel,.tb-eq:hover{transform:translateY(-1px);box-shadow:0 3px 0 #d7c3b0,0 0 0 3px #8f7bc8}
+.tb-doll{position:relative;flex:1 1 auto;min-width:0;display:grid;place-items:center}
+.tb-doll canvas{position:relative;width:100%;max-width:230px;max-height:100%;aspect-ratio:260/340;display:block}
+.tb-halo{position:absolute;left:50%;top:50%;width:min(92%,230px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:2px solid rgba(255,255,255,.55);background:radial-gradient(circle,rgba(255,255,255,.35),transparent 70%)}
+.tb-cf{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tb-cp{display:flex;align-items:baseline;gap:6px;padding:5px 12px;border-radius:12px;background:rgba(255,255,255,.55)}
+.tb-cp em{font-style:normal;font-size:11px;font-weight:800;color:#7b6c99}.tb-cp b{font-size:20px;font-weight:800;color:#3a2f55}
+.tb-job{font-size:12.5px;font-weight:700;color:#7b6c99}
+/* page card */
+.tb-main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;border-radius:24px;padding:16px 20px 12px;background:linear-gradient(#fffaf5,#f9efe7);box-shadow:0 4px 0 rgba(20,14,50,.25),inset 0 1px 0 #fff}
+.tb-mh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:none}
+.tb-mh h2{margin:0;font-size:23px;font-weight:800;color:var(--ti)}
+.tb-cur{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--ti2)}
+.tb-cur span{display:flex;align-items:center;gap:5px}.tb-cur b{font-size:13.5px;color:var(--ti)}
+.tb-cur em{width:1px;height:14px;background:var(--tl)}
+.tb-coin{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18)}
+.tb-coin.sc{background:radial-gradient(circle at 35% 30%,#fff2b0,#f2b62c 60%,#c98612)}
+.tb-coin.y{background:radial-gradient(circle at 35% 30%,#d6fff4,#36c9b0 60%,#1b8c80)}
+.tb-strip{flex:none;margin-top:12px}
+.tb-body{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;margin-top:12px;padding:2px 4px 6px 2px;scrollbar-width:thin}
+.tb-foot{flex:none;display:flex;align-items:center;gap:8px;margin-top:8px;padding-top:8px;border-top:1px solid var(--tl)}
+.tb-hint{flex:1 1 auto;min-width:0;font-size:12px;color:var(--ti2)}.tb-hint.on{color:var(--tp);font-weight:700}
+.tb-chips{display:flex;gap:6px;flex-wrap:wrap}
+.tb-chip{height:32px;padding:0 14px;border-radius:12px;border:0;background:#efe5ea;color:#5d5072;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.tb-chip:hover{background:#e6d9e2}.tb-chip.on{background:var(--tp);color:#fff;box-shadow:0 2px 0 #3d3060}
+.tb-bar{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:12.5px;color:var(--ti2)}
+.tb-cap{padding:2px 9px;border-radius:9px;background:#f1e7df;font-weight:700}.tb-cap.full{background:#fde3e6;color:#c8364a}
+.tb-btn{height:34px;padding:0 14px;border-radius:12px;border:0;background:#fff;color:var(--tp);font:inherit;font-weight:700;font-size:13px;cursor:pointer;box-shadow:0 2px 0 #dccbbd,inset 0 0 0 1px #eadccf;white-space:nowrap}
+.tb-btn.sm{height:30px;padding:0 12px;font-size:12.5px}
+.tb-btn:hover{filter:brightness(.97)}
+.tb-btn.on,.tb-btn.pri{background:var(--tp);color:#fff;box-shadow:0 2px 0 #3d3060}
+.tb-btn.green{background:#4fae76;color:#fff;box-shadow:0 2px 0 #2f7b50}
+.tb-btn.red{background:#e0646f;color:#fff;box-shadow:0 2px 0 #a8404a}
+.tb-btn.gold{background:linear-gradient(#ffe29a,#f2b84b);color:#5a3a06;box-shadow:0 2px 0 #b9852a}
+/* inventory */
+#tabScr .tb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:10px;padding:0;background:none;border:0}
+#tabScr .tb-it{position:relative;width:auto;height:auto;aspect-ratio:1;border-radius:18px;border:0;padding:0;cursor:pointer;display:grid;place-items:center;background:linear-gradient(#fffdf9,#f6ece2);box-shadow:0 3px 0 #e0cfc0,inset 0 1px 0 #fff}
+#tabScr .tb-it .ii-ic{width:58%;height:58%;display:block}#tabScr .tb-it .ii-ic svg{width:100%;height:100%}
+#tabScr .tb-it::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 2px var(--rc);opacity:.35;pointer-events:none}
+#tabScr .tb-it:hover{transform:translateY(-2px)}
+#tabScr .tb-it.sel{box-shadow:0 3px 0 #e0cfc0,0 0 0 3px var(--tp)}
+#tabScr .tb-it.pick{box-shadow:0 3px 0 #e0cfc0,0 0 0 3px #e0646f;background:#fff0f1}
+#tabScr .tb-it-q{position:absolute;right:8px;bottom:5px;font-size:13px;font-weight:800;color:var(--ti);background:none;text-shadow:none}
+.tb-it-st{position:absolute;left:7px;bottom:4px;font-size:9px;color:var(--sc);letter-spacing:-1px;text-shadow:0 1px 0 rgba(0,0,0,.25)}
+.tb-it-rf{position:absolute;right:7px;top:5px;font-size:11px;font-weight:800;color:#c0751a}
+.tb-it-lk{position:absolute;left:6px;top:6px;width:14px;height:14px;color:var(--ti2)}.tb-it-lk svg{width:100%;height:100%;stroke:currentColor;fill:none;stroke-width:2}
+.tb-empty{grid-column:1/-1;margin:30px 0;text-align:center;color:var(--ti2)}
+/* status */
+.tb-pts{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1px var(--tl);font-size:13.5px;font-weight:700}
+.tb-pts>b{font-size:20px;color:var(--tp)}
+.tb-sts{display:flex;flex-direction:column;gap:7px}
+.tb-st{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1px var(--tl)}
+.tb-badge{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--bc);color:#fff;font-weight:800;font-size:15px;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18)}
+.tb-stn{flex:1 1 auto;min-width:0}.tb-stn b{font-size:14.5px}.tb-stn b em{font-style:normal;font-weight:600;font-size:12px;color:var(--ti2);margin-left:3px}
+.tb-stn small{display:block;font-size:11.5px;color:var(--ti2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-stv{flex:none;min-width:58px;text-align:right;font-size:21px;font-weight:800}.tb-stv em{font-style:normal;font-size:12px;color:#2f9a5e;margin-left:2px}
+.tb-stc{flex:none;width:48px;font-size:11.5px;color:var(--ti2)}
+.tb-add{flex:none;height:30px;min-width:40px;padding:0 8px;border-radius:10px;border:0;background:var(--tp);color:#fff;font:inherit;font-weight:800;font-size:13px;cursor:pointer;box-shadow:0 2px 0 #3d3060}
+.tb-add:disabled{opacity:.35;cursor:default;box-shadow:none}
+.tb-sec{margin:16px 0 8px;font-size:16px;font-weight:800}
+.tb-sds{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tb-sd{display:flex;justify-content:space-between;gap:8px;padding:6px 11px;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1px var(--tl);font-size:12.5px}
+.tb-sd span{color:var(--ti2)}.tb-sd b{font-weight:800}
+/* character page */
+.tb-box{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1px var(--tl)}
+.tb-lvrow{display:grid;grid-template-columns:62px 34px 1fr 110px;align-items:center;gap:8px;font-size:13px}
+.tb-lvrow span{color:var(--ti2);font-weight:700}.tb-lvrow b{font-size:17px}.tb-lvrow em{font-style:normal;text-align:right;color:var(--ti2);font-weight:700}
+.tb-xp{height:12px;border-radius:6px;background:#efe5ea;overflow:hidden}.tb-xp i{display:block;height:100%;border-radius:inherit;background:var(--xc)}
+.tb-list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.tb-li{display:flex;align-items:center;justify-content:space-between;height:44px;padding:0 14px;border-radius:14px;border:0;background:#fff;box-shadow:inset 0 0 0 1px var(--tl);color:var(--ti);font:inherit;font-weight:700;cursor:pointer}
+.tb-li span{display:flex;align-items:center;gap:8px}.tb-li svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tb-li em{font-style:normal;font-size:11.5px;padding:2px 9px;border-radius:9px;background:#efe5ea;color:var(--ti2)}
+/* pages that still use their window content, and the item / skill info drawer: same look, no window frame */
+#tabScr .tb-embed.win{position:static;transform:none;display:block;width:auto;min-width:0;max-height:none;padding:0;border:0;border-radius:0;background:none;box-shadow:none;zoom:1;flex:none;
+ --w-bg:#fbf4ee;--w-card:#fff;--w-edge:#fff;--w-line:#eadfd4;--w-grey:#d8cabd;--w-ink:#3d3354;--w-ink2:#8a7f9c;--w-blue:#6a58a0;--w-blue2:#54457f;--w-hover:#f4ecf9;--w-soft:#efe6f7;--w-sec2:#8a76b6;
+ --w-row:#b4a6c8;--w-rowh:#a596bb;--w-stripe1:#eadfd4;--w-stripe2:#f3ebe3;--w-pill:#5b4a80;--w-btn-dark:#4b3d6e}
+#tabScr .tb-body.tb-embed.win{flex:1 1 auto;overflow:auto}
+#tabScr .tb-info.win{position:absolute;right:0;top:0;bottom:0;width:350px;display:flex;flex-direction:column;padding:12px 14px;border-radius:24px;background:linear-gradient(#fffaf5,#f6ece4);box-shadow:-10px 0 30px rgba(20,14,50,.25),0 4px 0 rgba(20,14,50,.25);z-index:2;animation:tbInfo .22s ease both}
+@keyframes tbInfo{from{opacity:0;transform:translateX(24px)}}
+.tb-ih{display:flex;align-items:center;justify-content:space-between;flex:none;margin-bottom:8px}.tb-ih b{font-size:18px;font-weight:800}
+.tb-ix{width:32px;height:32px;border-radius:50%;border:0;background:#efe5ea;color:var(--ti);font-size:20px;line-height:1;cursor:pointer}
+.tb-ib{flex:1 1 auto;min-height:0;overflow:auto}
+.tab-hand{position:absolute;bottom:26px;width:230px;height:350px;pointer-events:none;z-index:6}
+.tab-hand svg{width:100%;height:100%;display:block;filter:drop-shadow(0 8px 10px rgba(10,6,30,.35))}
+.tab-hand.l{left:-182px}
+.tab-hand.r{right:-182px;transform:scaleX(-1)}
+#tabDev.lift{animation:tabUp .62s cubic-bezier(.2,.9,.3,1.06) both}
+#tabDev.lift .tab-head,#tabDev.lift #tabScr{animation:tabScrIn .35s ease .38s both}
+#tabDev.drop{animation:tabDown .45s cubic-bezier(.55,0,.8,.35) both}
+@keyframes tabUp{0%{transform:perspective(1500px) translateY(92%) rotateX(40deg) scale(.86);opacity:0}22%{opacity:1}74%{transform:perspective(1500px) translateY(-1.6%) rotateX(-3deg) scale(1.005)}100%{transform:none;opacity:1}}
+@keyframes tabDown{0%{transform:none;opacity:1}20%{transform:perspective(1500px) translateY(-1.4%) rotateX(-2deg)}85%{opacity:1}100%{transform:perspective(1500px) translateY(95%) rotateX(40deg) scale(.86);opacity:0}}
+@keyframes tabScrIn{from{opacity:0;transform:translateY(8px)}}
+.cmp #tabDev .tab-t span{display:none}.cmp #tabDev .tab-t{padding:0 10px}
+@media (prefers-reduced-motion:reduce){#tabDev.lift,#tabDev.drop,#tabDev .tab-head,#tabDev #tabScr,#wins.tablet{animation-duration:.01s !important;animation-delay:0s !important}}
 @media (prefers-reduced-motion:reduce){#pad.lift,#pad.drop,#pad .pad-line,#pad .pad-line::after,#pad .mb,#pad .pad-top{animation-duration:.01s !important;animation-delay:0s !important}}
 
 /* idle: the size of a hotbar slot, gold, with a passing glint; the gear is a small badge on its corner */
@@ -1879,6 +2014,7 @@ svg.ski{fill:none!important;stroke:#1b2030!important;stroke-width:1.6!important;
       <div id="wsp" class="panel hidden"><div class="wsp-h" id="wspH"><span class="wsp-dot"></span><span class="grow" id="wspT"></span><button class="win-x" id="wspX" aria-label="Close">×</button></div><div id="wspLog"></div><div class="wsp-in"><input id="wspIn" maxlength="80" autocomplete="off"><button class="btn pri" id="wspSend"></button></div></div>
       <div id="stBar" class="panel hidden"><label for="stIn" id="stLbl"></label><div class="st-row"><input id="stIn" maxlength="60" autocomplete="off"><span class="st-n" id="stN"></span><button class="btn pri" id="stOk"></button><button class="btn" id="stNo"></button></div></div>
       <div id="wins" class="hidden">
+        <div id="tabDev" class="hidden"><div class="tab-head"><span class="tab-logo"></span><b id="tabTitle"></b><div id="tabTabs"></div><button id="tabX" class="tab-x" aria-label="Close">×</button></div><div id="tabScr"></div><i class="tab-hand l"></i><i class="tab-hand r"></i></div>
         <section id="win" class="win panel hidden" data-w="">
           <div class="win-h" id="winH"><span id="winT"></span><button id="winX" class="win-x" aria-label="Close">×</button></div>
           <div id="winB" class="win-b"></div>
@@ -2994,6 +3130,27 @@ D2.en.net_map="Players on this map";D2.th.net_map="ผู้เล่นใน�
 D2.en.menu_open="Menu";D2.th.menu_open="เมนู";
 D2.en.menu_hide="Hide menu";D2.th.menu_hide="ซ่อนเมนู";
 D2.en.pad_name="REO Pad";D2.th.pad_name="REO Pad";
+D2.en.tab_title="My Tablet";D2.th.tab_title="แท็บเล็ตของฉัน";
+D2.en.inv_t_all="All";D2.th.inv_t_all="ทั้งหมด";
+D2.en.tb_items="{n} items";D2.th.tb_items="{n} รายการ";
+D2.en.tb_empty="Nothing here yet";D2.th.tb_empty="ยังไม่มีไอเทม";
+D2.en.tb_inv_hint="Tap for info · double-tap to use or equip · hold to pick items to sell";D2.th.tb_inv_hint="แตะเพื่อดูข้อมูล · แตะสองครั้งเพื่อใช้หรือสวมใส่ · กดค้างเพื่อเลือกขายหลายชิ้น";
+D2.en.tb_st_hint="The higher a stat, the more points the next +1 costs. Reset is free while testing.";D2.th.tb_st_hint="ยิ่งค่าสูง ยิ่งใช้แต้มมากขึ้นต่อการอัพ 1 ขั้น รีเซ็ตได้ฟรีระหว่างทดลองระบบ";
+D2.en.tb_sub="Sub-stats";D2.th.tb_sub="ค่าสถานะย่อย";
+D2.en.tb_cost="Cost {n}";D2.th.tb_cost="ใช้ {n}";
+D2.en.tb_char_hint="Tap a worn piece for its info. Change gear from Inventory.";D2.th.tb_char_hint="แตะอุปกรณ์ที่สวมอยู่เพื่อดูข้อมูล เปลี่ยนอุปกรณ์ได้ที่หน้าคลังของ";
+D2.en.tb_st_str="Strength";D2.th.tb_st_str="ความแข็งแรง";
+D2.en.tb_st_agi="Agility";D2.th.tb_st_agi="ความว่องไว";
+D2.en.tb_st_vit="Vitality";D2.th.tb_st_vit="ความอดทน";
+D2.en.tb_st_int="Intelligence";D2.th.tb_st_int="สติปัญญา";
+D2.en.tb_st_dex="Dexterity";D2.th.tb_st_dex="ความแม่นยำ";
+D2.en.tb_st_luk="Luck";D2.th.tb_st_luk="โชค";
+D2.en.tb_sd_str="Melee ATK · Bow ATK (a little)";D2.th.tb_sd_str="พลังโจมตีระยะใกล้ · พลังโจมตีธนู (เล็กน้อย)";
+D2.en.tb_sd_agi="FLEE · Attack speed";D2.th.tb_sd_agi="หลบหลีก · ความเร็วโจมตี";
+D2.en.tb_sd_vit="Max HP · DEF · HP regen · Red Potion";D2.th.tb_sd_vit="HP สูงสุด · ป้องกัน · ฟื้น HP · ยาแดง";
+D2.en.tb_sd_int="MATK · Max SP · MDEF · SP regen";D2.th.tb_sd_int="พลังเวท · SP สูงสุด · ป้องกันเวท · ฟื้น SP";
+D2.en.tb_sd_dex="HIT · Bow ATK · Attack speed (a little)";D2.th.tb_sd_dex="แม่นยำ · พลังโจมตีธนู · ความเร็วโจมตี (เล็กน้อย)";
+D2.en.tb_sd_luk="CRIT · Perfect dodge · ATK (a little)";D2.th.tb_sd_luk="คริติคอล · หลบสมบูรณ์ · พลังโจมตี (เล็กน้อย)";
 D2.en.ann_sys="System";D2.th.ann_sys="ระบบ";
 D2.en.ann_gm="GM";D2.th.ann_gm="GM";
 D2.en.ann_1="Welcome to Rare Earth Online! Gadolith, the Crystal Warden, waits in Gadolinium Field 03.";D2.th.ann_1="ยินดีต้อนรับสู่ Rare Earth Online! กาโดลิธ ผู้พิทักษ์คริสตัล รออยู่ที่ทุ่งแกโดลิเนียม 03";
@@ -3868,6 +4025,27 @@ D.jp={
   "menu_open":"メニュー",
   "menu_hide":"メニューを隠す",
   "pad_name":"REOパッド",
+  "tab_title":"マイタブレット",
+  "inv_t_all":"すべて",
+  "tb_items":"{n} 件",
+  "tb_empty":"アイテムがありません",
+  "tb_inv_hint":"タップで詳細・ダブルタップで使用/装備・長押しでまとめて売却",
+  "tb_st_hint":"数値が高いほど次の+1に必要なポイントが増えます。テスト中はリセット無料。",
+  "tb_sub":"サブステータス",
+  "tb_cost":"消費 {n}",
+  "tb_char_hint":"装備中のアイテムをタップで詳細。装備の変更はインベントリから。",
+  "tb_st_str":"筋力",
+  "tb_st_agi":"素早さ",
+  "tb_st_vit":"体力",
+  "tb_st_int":"知力",
+  "tb_st_dex":"器用さ",
+  "tb_st_luk":"運",
+  "tb_sd_str":"近接ATK・弓ATK（少し）",
+  "tb_sd_agi":"回避・攻撃速度",
+  "tb_sd_vit":"最大HP・DEF・HP回復・赤ポーション",
+  "tb_sd_int":"MATK・最大SP・MDEF・SP回復",
+  "tb_sd_dex":"命中・弓ATK・攻撃速度（少し）",
+  "tb_sd_luk":"クリティカル・完全回避・ATK（少し）",
   "ann_sys":"システム",
   "ann_gm":"GM",
   "ann_1":"Rare Earth Onlineへようこそ！クリスタルの番人ガドリスが、ガドリニウム・フィールド03で待っています。",
@@ -10750,9 +10928,121 @@ function drawSlot(sl,id,portrait){
   $("#"+sl.n).classList.add("hidden");
   _wsig[sl.k]=winSig(id);
 }
+/* v23g (test): in landscape the menu windows open on a tablet held in both hands, with their own layout (UI-UX.md §32):
+   the character card on the left, the open page on the right. The old window sections stay hidden while it is up.
+   Closing lowers it first, then hides. */
+const TAB_KEYS=new Set(MENU.map(m=>m[0]));
+let tabOn=false,tabDropping=false;
+const tabWant=()=>!!winId&&TAB_KEYS.has(winId)&&!stage.classList.contains("P");
+const TAB_HAND=`<svg viewBox="0 0 230 350"><defs><linearGradient id="thg" x1="0" x2="1"><stop offset="0" stop-color="var(--skD)"/><stop offset=".55" stop-color="var(--sk)"/><stop offset="1" stop-color="var(--skL)"/></linearGradient>
+<linearGradient id="thb" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="var(--sk)"/><stop offset="1" stop-color="var(--skL)"/></linearGradient></defs>
+ <path d="M18 350C34 306 56 276 78 246C68 206 80 164 112 144C138 128 168 134 176 166L180 252C181 288 156 308 130 318C120 330 114 340 110 350Z" fill="url(#thg)"/>
+ <path d="M178 196c10-2 20 2 22 10c2 8-6 14-16 14l-6-1zM179 230c10-1 19 3 20 11c1 8-6 13-15 12l-6-1zM179 262c9 0 16 4 17 11c0 7-6 11-14 10l-4-1z" fill="var(--sk)" stroke="var(--skD)" stroke-width="1.5" stroke-linejoin="round"/>
+ <path d="M150 190C166 160 186 130 202 114C214 102 232 112 225 128C213 154 194 182 172 210Z" fill="url(#thb)" stroke="var(--skD)" stroke-width="1.5" stroke-linejoin="round"/>
+ <path d="M206 118c6-4 13-1 12 6c-1 5-6 9-11 8c-4-2-5-10-1-14z" fill="#ffd9d0" opacity=".9"/>
+ <path d="M146 214c10 10 22 12 32 6" stroke="var(--skD)" stroke-width="2" fill="none" stroke-linecap="round" opacity=".6"/>
+</svg>`;
+function tabHead(){
+  $("#tabTitle").textContent=t("tab_title");
+  $("#tabTabs").innerHTML=MENU.map(([k,ic])=>`<button class="tab-t${winId===k?" on":""}" data-w="${k}" title="${t("m_"+k)}">${svg(ic)}<span>${t("m_"+k)}</span></button>`).join("");
+}
+function tabMount(on){
+  if(on===tabOn)return;tabOn=on;const dev=$("#tabDev"),wins=$("#wins");
+  for(const sl of WSLOT){$("#"+sl.el).classList.add("hidden");$("#"+sl.b).innerHTML="";_wkey[sl.k]="";_wsig[sl.k]=""}   // the old windows stay empty while the tablet is up
+  if(!on)$("#tabScr").innerHTML="";$("#ui").classList.toggle("tab-up",on);
+  dev.classList.toggle("hidden",!on);wins.classList.toggle("tablet",on);wins.classList.remove("closing");dev.classList.remove("lift","drop");
+  if(on){
+    const P=PAL.player||{};dev.style.setProperty("--sk",P.skin||"#ffe1cf");dev.style.setProperty("--skL",P.skinL||"#fff4ec");dev.style.setProperty("--skD","#e3a988");
+    for(const h of dev.querySelectorAll(".tab-hand"))if(!h.firstChild)h.innerHTML=TAB_HAND;
+    void dev.offsetWidth;dev.classList.add("lift");AUD.sfx("padUp");
+  }
+}
+function tabDrop(){
+  tabDropping=true;const dev=$("#tabDev");dev.classList.remove("lift");void dev.offsetWidth;dev.classList.add("drop");$("#wins").classList.add("closing");AUD.sfx("padDown");
+}
+$("#tabDev").addEventListener("animationend",e=>{if(e.target!==e.currentTarget)return;const dev=e.currentTarget;
+  if(e.animationName==="tabUp")dev.classList.remove("lift");
+  else if(e.animationName==="tabDown"&&tabDropping){tabDropping=false;tabMount(false);renderWin()}});
+$("#tabTabs").addEventListener("click",e=>{const b=e.target.closest(".tab-t");if(b&&winId!==b.dataset.w)openWin(b.dataset.w)});
+$("#tabX").addEventListener("click",()=>closeWin());
+$("#wins").addEventListener("click",e=>{if(tabOn&&!tabDropping&&e.target===e.currentTarget)closeWin()});   // a tap beside the tablet lowers it
+/* ---- tablet pages: [top strip, scrolling body, footer]; pages not listed here show their window content in the tablet's style ---- */
+let _tabSig="",_tabKey="";
+const TB_STC={str:"#e0663a",agi:"#2f9fd6",vit:"#c9962a",int:"#9a6ae8",dex:"#4aa35a",luk:"#e0569a"};
+function tabSig(){try{return [winId,winSig(winId),winSig("char"),winDet||"",winDet?winSig(winDet):"",invTab,invSel,eqSel,invMulti?[...invPick].join():"",lang,S.sc,S.y,S.hp|0,S.sp|0,S.exp|0,S.jexp|0].join("~")}catch(e){return ""}}
+function tbSlot(sl){
+  const it=S.equip&&S.equip[sl],sel=eqSel===sl?" sel":"";
+  if(!it)return `<button class="tb-eq empty${sel}" data-act="eqsel" data-s="${sl}" title="${t("sl_"+sl)}">${svg(SLOT_EIC[sl]||"plus")}</button>`;
+  const p=gParse(it.id);
+  return `<button class="tb-eq${sel}" style="--rc:${RARN[p.r-1][2]}" data-act="eqsel" data-s="${sl}" data-dnd="e:${sl}" title="${itemName(it.id)}"><span class="tb-eq-ic">${itemArt(it.id)}</span><span class="tb-eq-lv">Lv ${p.L}</span>${it.ref?`<span class="tb-eq-rf">+${it.ref}</span>`:""}</button>`;
+}
+function tbChar(slots){
+  const c1=S.arch!=="beginner",trial=!c1&&S.jlv>=10;
+  const side=L=>slots?`<div class="tb-sl">${L.map(tbSlot).join("")}</div>`:"";
+  return `<section class="tb-card${slots?" slots":""}"><div class="tb-ch"><div class="tb-nm"><b>${esc(player.name)}</b><small>${svg(ARCH_IC[S.arch]||"user")}${t("ar_"+S.arch)} · ${c1?"C1":"C0"}</small></div><span class="tb-lv">Lv. ${S.lv}</span></div>
+   <div class="tb-stage">${side(SLOT_LAYOUT.left)}<div class="tb-doll"><i class="tb-halo"></i><canvas id="dollCv" width="260" height="340"></canvas></div>${side(SLOT_LAYOUT.right)}</div>
+   <div class="tb-cf"><span class="tb-cp"><em>CP</em><b>${num(cpV())}</b></span>${trial?`<button class="tb-btn gold" data-act="trial">${t("lt_trial")}</button>`:`<span class="tb-job">Job Lv. ${S.jlv}</span>`}</div></section>`;
+}
+const tbCur=()=>`<div class="tb-cur"><span><i class="tb-coin sc"></i><b>${num(S.sc)}</b> Scandium</span><em></em><span><i class="tb-coin y"></i><b>${num(S.y)}</b> Yttrium</span></div>`;
+const tbBar=(lbl,v,a,b,c,txt)=>`<div class="tb-lvrow"><span>${lbl}</span><b>${v}</b><div class="tb-xp" style="--xc:${c}"><i style="width:${Math.max(0,Math.min(100,a/b*100))}%"></i></div><em>${txt}</em></div>`;
+const TB_PAGE={
+ char:()=>{
+  const d=pd(),jmax=S.jlv>=jcap(),en=need(S.lv),jn=jneed(S.jlv);
+  const body=`<div class="tb-box">${tbBar("Base Lv",S.lv,S.exp,en,"#7a63c8",(S.exp/en*100).toFixed(1)+"%")}${tbBar("Job Lv",S.jlv,jmax?1:S.jexp,jmax?1:jn,"#d98a3a",jmax?"MAX":(S.jexp/jn*100).toFixed(1)+"%")}
+    ${tbBar("HP","",S.hp,d.maxHP,"#e0566a",`${num(Math.round(S.hp))} / ${num(d.maxHP)}`)}${tbBar("SP","",S.sp,d.maxSP,"#3f8fe0",`${num(Math.round(S.sp))} / ${num(d.maxSP)}`)}</div>
+   <div class="tb-list"><button class="tb-li" data-act="title"><span>${svg("sparkle")}${t("lt_notitle")}</span><em>${t("soon")}</em></button>
+    ${S.guild?`<button class="tb-li" data-act="nav" data-w="social"><span>${svg("castle")}${esc(S.guild.name)}</span></button>`:`<button class="tb-li" data-act="guildsoon"><span>${svg("castle")}${t("lt_noguild")}</span><em>${t("soon")}</em></button>`}</div>`;
+  return ["",body,`<span class="tb-hint">${t("tb_char_hint")}</span>`]},
+ inv:()=>{
+  const all=invEntries(),x=invPickTotal(),used=invSlots(),mx=invMax();
+  const chips=[["all"],...INV_TABS].map(([k])=>`<button class="tb-chip${invTab===k?" on":""}" data-act="invtab" data-v="${k}">${t("inv_t_"+k)}</button>`).join("");
+  const sortL=invSortMode?fmt("lt_sort",{m:t("lt_m_"+invSortMode)}):t("lt_sort0");
+  const cells=all.map(e=>{const p=e.cat==="gear"?gParse(e.id):null;
+    return `<button class="ii tb-it${invSel===e.k?" sel":""}${invPick.has(e.k)?" pick":""}" data-act="invsel" data-k="${e.k}" data-dnd="${e.k}" style="--rc:${itemColor(e.id)}" title="${itemName(e.id)}"><span class="ii-ic">${itemArt(e.id)}</span>${p?`<span class="tb-it-st" style="--sc:${RARN[p.r-1][2]}">${"★".repeat(p.r)}</span>`:""}${e.cat!=="gear"&&e.qty>1?`<b class="tb-it-q">× ${num(e.qty)}</b>`:""}${e.ref?`<span class="tb-it-rf">+${e.ref}</span>`:""}${e.lock?`<span class="tb-it-lk">${svg("lock")}</span>`:""}</button>`}).join("");
+  const top=`<div class="tb-chips">${chips}</div><div class="tb-bar"><span>${fmt("tb_items",{n:all.length})}</span><span class="tb-cap${used>=mx?" full":""}">${fmt("inv_slots",{u:used,m:mx})}</span><span class="grow"></span><button class="tb-btn sm" data-act="invsort" title="${t("inv_sort_tip")}">${sortL}</button></div>`;
+  const foot=(invMulti?`<span class="tb-hint on">${fmt("lt_sel",{n:x.n,t:num(x.total)})}</span><button class="tb-btn sm" data-act="invmulti">${t("lt_cancel")}</button>`:`<span class="tb-hint">${t("tb_inv_hint")}</span>`)
+    +`<button class="tb-btn sm green" data-act="invexp">${t("lt_expand")}</button><button class="tb-btn sm red" data-act="invsellbtn">${t("lt_sell")}</button>`;
+  return [top,`<div class="tb-grid inv-grid${invMulti?" multi":""}">${cells||`<p class="tb-empty">${t("tb_empty")}</p>`}</div>`,foot]},
+ status:()=>{
+  const d=pd(),free=statFree();
+  const top=`<div class="tb-pts"><span>${t("lt_left")}</span><b>${free}</b><span class="grow"></span><button class="tb-btn sm${S.autoStat?" on":""}" data-act="stAuto" title="${t(S.autoStat?"stAutoOn":"stAutoOff")}">${t("lt_auto")}</button><button class="tb-btn sm red" data-act="stReset">${t("lt_reset")}</button></div>`;
+  const row=k=>{const v=S.stats[k],c=REOC.raiseCost(v),can=v<99&&free>=c,b=Math.round((d.s[k]-v)*10)/10;
+    return `<div class="tb-st"><span class="tb-badge" style="--bc:${TB_STC[k]}">${ST_NM[k][0]}</span><div class="tb-stn"><b>${ST_NM[k]} <em>${t("tb_st_"+k)}</em></b><small>${t("tb_sd_"+k)}</small></div>
+     <span class="tb-stv">${v}${b?`<em>+${b}</em>`:""}</span><span class="tb-stc">${v>=99?"MAX":fmt("tb_cost",{n:c})}</span>
+     <button class="tb-add" data-act="st" data-k="${k}" data-n="1"${can?"":" disabled"}>+1</button><button class="tb-add" data-act="st" data-k="${k}" data-n="10"${can?"":" disabled"}>+10</button></div>`};
+  const none=t("lt_tip_none"),cell=(k,v,tip)=>`<div class="tb-sd"${tip?` title="${tip}"`:""}><span>${t(k)}</span><b>${v}</b></div>`;
+  const vcast=Math.round((1-d.vctMul)*100),fcast=Math.round((1-d.fctMul)*100),gdcut=Math.round((1-d.gdMul)*100);
+  const sub=`<div class="tb-sec">${t("tb_sub")}</div><div class="tb-sds">
+    ${cell("lt_atk",num(Math.round(d.statusAtk+d.watk+d.mastery)),`${Math.round(d.statusAtk)} + ${Math.round(d.watk+d.mastery)}`)}${cell("lt_matk",`${num(Math.round(d.matkMin))} ~ ${num(Math.round(d.matkMax))}`)}
+    ${cell("lt_def",`${Math.round(d.hardDef*100)}% +${Math.round(d.softDef)}`)}${cell("lt_mdef",`${Math.round(d.mdef*100)}% +${Math.round(d.softMdef)}`)}
+    ${cell("lt_hp",num(d.maxHP))}${cell("lt_sp",num(d.maxSP))}
+    ${cell("lt_aspd",`${d.aspd} (${d.interval.toFixed(2)} ${t("lt_sec")})`)}${cell("lt_gd",(gdcut?"-":"")+gdcut+"%",gdcut?"":none)}
+    ${cell("lt_flee",num(Math.round(d.flee)))}${cell("lt_pdodge",d.pdodge.toFixed(1)+"%")}
+    ${cell("lt_hit",num(Math.round(d.hit)))}${cell("lt_phit","0%",none)}
+    ${cell("lt_crit",d.crit.toFixed(1)+"%")}${cell("lt_critd","+40%")}
+    ${cell("lt_over",(d.crit+(d.over||0)).toFixed(1)+"%",t("lt_tip_over"))}${cell("lt_overd","+30%")}
+    ${cell("lt_vcast",(vcast?"-":"")+vcast+"%")}${cell("lt_fcast",(fcast?"-":"")+fcast+"%",fcast?"":none)}
+    ${cell("lt_idef","0%",none)}${cell("lt_imdef","0%",none)}</div>`;
+  return [top,`<div class="tb-sts">${["str","agi","vit","int","dex","luk"].map(row).join("")}</div>${sub}`,`<span class="tb-hint">${t("tb_st_hint")}</span>`]}
+};
+function tabRender(){
+  tabHead();
+  const scr=$("#tabScr"),old=scr.querySelector(".tb-body"),key=winId+"|"+(winId==="inv"?invTab:""),top=old&&_tabKey===key?old.scrollTop:0;
+  const own=TB_PAGE[winId],[strip,body,foot]=own?own():["",WIN[winId](),""];
+  const info=winDet&&detOk()?`<aside class="tb-info win lt tb-embed" data-d="${winDet}"><div class="tb-ih"><b>${esc(winTitle(winDet))}</b><button class="tb-ix" data-act="tbx" aria-label="Close">×</button></div><div class="tb-ib">${WIN[winDet]()}</div></aside>`:"";
+  scr.innerHTML=`${tbChar(winId==="inv"||winId==="char")}<section class="tb-main"><div class="tb-mh"><h2>${esc(winTitle(winId))}</h2>${tbCur()}</div>${strip?`<div class="tb-strip">${strip}</div>`:""}
+   <div class="tb-body${own?"":" win lt tb-embed"}" data-p="${winId}">${body}</div>${foot?`<div class="tb-foot">${foot}</div>`:""}</section>${info}`;
+  const nb=scr.querySelector(".tb-body");if(nb)nb.scrollTop=top;_tabKey=key;_tabSig=tabSig();dmgPrev();
+}
+$("#tabScr").addEventListener("click",winClick);
+$("#tabScr").addEventListener("click",e=>{if(e.target.closest("[data-act=tbx]"))closeSlot("C")});
 function renderWin(){
   const wins=$("#wins");
+  if(tabDropping){if(!winId)return;tabDropping=false;wins.classList.remove("closing");const dev=$("#tabDev");dev.classList.remove("drop");void dev.offsetWidth;dev.classList.add("lift");AUD.sfx("padUp")}
   if(winDet&&!detOk())winDet=null;
+  if(!winId&&tabOn){tabDrop();return}
+  if(tabWant()!==tabOn)tabMount(tabWant());
+  if(tabOn){wins.classList.remove("pair","three","hidden");tabRender();return}
   if(!winId){winSide=winDet=null;wins.classList.add("hidden");for(const sl of WSLOT)$("#"+sl.el).classList.add("hidden");return}
   wins.classList.remove("hidden");const portrait=stage.classList.contains("P");
   wins.classList.toggle("three",!!(winSide&&winDet));wins.classList.toggle("pair",!!winSide);
@@ -10791,6 +11081,7 @@ function watchWins(dt){
   if(!winId||ptrDown)return;
   const ae=document.activeElement;if(ae&&ae.closest&&ae.closest("#wins")&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))return;   // never redraw under a text field
   if(winDet&&!detOk()){winDet=null;renderWin();return}
+  if(tabOn){if(!tabDropping&&tabSig()!==_tabSig)tabRender();return}
   const portrait=stage.classList.contains("P");
   let red=false;for(const sl of WSLOT){const id=slotWin(sl.k);if(id&&_wsig[sl.k]!==winSig(id)){drawSlot(sl,id,portrait);red=true}}
   if(red)dmgPrev();

@@ -53,6 +53,7 @@
 
 ## Changes in v23g (this update)
 - **Menu tablet (NIIQ, test).** In landscape the 3 × 3 menu now sits on a tablet, REO Pad. Lifting it swings it up from the screen edge, the screen turns on and the buttons pop in; lowering it turns the screen off and swings it down, leaving a "Menu" button. New sounds `padUp` / `padDown`. Portrait keeps the bottom bar. `UI-UX.md` §32, wiki.
+- **Tablet windows (NIIQ, test).** In landscape the eight menu pages open on one big tablet held in both hands ("My Tablet"): tabs along the top, character card on the left (worn slots on Character and Inventory), the page on the right. New layouts for Inventory, Status and Character; Skills, Quests, Social, Shop and Settings keep their content in the tablet's colours for now. It swings up on open and down on close; the hotbar stays usable. Portrait keeps the old windows. `UI-UX.md` §32b, wiki.
 
 ## Changes in v23f
 - **Beginner gear now drops (NIIQ).** Before this, gear drops picked only the four archetypes, so Beginner gear never dropped. Monsters Lv 1–20 (Elite +2; Fields 01–03 and Gadolith) now give Beginner gear for 25% of their gear pieces; the other 75% split evenly over the archetypes. Above Lv 20 nothing changes. Also applies to the party drop bonus and offline idle. Gear drop chances (3% / 12% / boss 2) are unchanged. `ITEMS.md` §4, wiki Items.

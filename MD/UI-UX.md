@@ -777,3 +777,17 @@ In landscape the 3 × 3 menu sits on a handheld tablet, **REO Pad** (`#pad` → 
 - Loading a save shows the saved state with no animation. `prefers-reduced-motion` skips the animation.
 - Portrait is unchanged: `#pad` and `.pad-scr` are `display: contents`, so the menu is still the 8-button bottom bar.
 
+### 32b. Tablet windows (v23g, test, after the user's reference images)
+
+In landscape the eight menu pages (Character, Status, Inventory, Skills, Quests, Social, Shop, Settings) no longer open as separate windows. They open on one big tablet, **My Tablet** (`#tabDev`), held in both hands, centred above the hotbar. Portrait still uses the old windows.
+
+- **Frame:** lilac bezel, navy dotted screen, home bar. Header: planet logo, title (`t("tab_title")`), one tab per menu page (icon + name; icons only on compact screens) and a round close button. Two cartoon hands (SVG, skin colour from `PAL.player`) hold the sides, thumbs on the front; they never take clicks.
+- **Screen:** character card on the left, page card on the right (`#tabScr`, built by `tabRender`).
+  - Character card: name, archetype and class, Lv chip, the hero (`dollCv`) on a halo, CP, Job Lv (or the gold Archetype Trial button once a Beginner reaches Job Lv 10). On Character and Inventory the 10 worn slots sit in two columns beside the hero (tap = item info, drag = hotkey bar).
+  - Page card: page title and Scandium / Yttrium, then the page. Own layouts (`TB_PAGE`): **Inventory** (filter chips All / Usable / Equipments / Other / Quest / Cash, item count, slot count, sort, one scrolling grid of item cards with "× qty", stars, +refine and lock; footer hint, Expand, Sell; hold an item to pick items to sell), **Status** (points left with Auto and Reset, six stat rows: coloured letter badge, name, what it raises, value + bonus, cost, +1 / +10; then the sub-stats grid), **Character** (Base / Job EXP, HP / SP bars, title and guild rows). Skills, Quests, Social, Shop and Settings show their old window content without the window frame, in the tablet's colours (next to be redesigned).
+  - Item Info and Skill Info open as a drawer over the right side of the screen, with its own close button.
+- **Lift** (opening any menu page while nothing is open): the tablet swings up from below (`tabUp`, about 0.6 s), the screen content fades in, the game behind dims and blurs. Switching tabs does not animate the tablet.
+- **Lower** (close button, Escape, or a tap beside the tablet): `tabDown` (about 0.45 s), then it hides. Opening a page while it is going down lifts it again.
+- The hotbar stays above the dimmed backdrop, so potions and skills can be used and items or skills dragged onto it while the tablet is up.
+- Opening a non-menu window (World Map, Idle settings, Pocket Dimension…) takes the tablet away at once and uses the old window.
+
