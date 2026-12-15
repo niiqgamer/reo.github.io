@@ -1268,21 +1268,21 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 #tabScr{position:relative;flex:1 1 auto;min-height:0;display:flex;gap:16px;--ti:#3d3354;--ti2:#8a7f9c;--tl:#eadfd4;--tp:#5b4a80;color:var(--ti)}
 #ui.tab-up #botC{z-index:41}
 /* character card */
-.tb-card{flex:none;width:300px;display:flex;flex-direction:column;border-radius:24px;padding:14px 16px 14px;background:linear-gradient(170deg,#cdbfe9,#e9d9ec 55%,#f6e6e8);box-shadow:0 4px 0 rgba(20,14,50,.25),inset 0 1px 0 rgba(255,255,255,.6);min-height:0}
-.tb-card.slots{width:400px}
+.tb-card{flex:none;width:300px;display:flex;flex-direction:column;border-radius:24px;padding:14px 12px 12px;background:linear-gradient(170deg,#cdbfe9,#e9d9ec 55%,#f6e6e8);box-shadow:0 4px 0 rgba(20,14,50,.25),inset 0 1px 0 rgba(255,255,255,.6);min-height:0}
 .tb-ch{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex:none}
 .tb-nm b{display:block;font-size:21px;font-weight:800;line-height:1.1;color:#3a2f55}
 .tb-nm small{display:flex;align-items:center;gap:4px;margin-top:3px;font-size:12.5px;color:#7b6c99}
 .tb-nm small svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tb-lv{flex:none;padding:3px 11px;border-radius:11px;background:#6c5b92;color:#fff;font-weight:800;font-size:13px}
-.tb-stage{flex:1 1 auto;min-height:0;display:flex;align-items:stretch;gap:8px;margin:8px 0}
+.tb-stage{flex:1 1 auto;min-height:0;display:flex;align-items:stretch;gap:6px;margin:8px 0}
+.tb-card.slots .tb-halo{width:min(100%,150px)}
 .tb-sl{flex:none;display:flex;flex-direction:column;justify-content:space-between;gap:6px}
-.tb-eq{position:relative;width:66px;flex:1 1 0;max-height:72px;min-height:48px;border-radius:16px;border:0;cursor:pointer;display:grid;place-items:center;padding:0;background:linear-gradient(#fffaf4,#f3e8dc);box-shadow:0 3px 0 #d7c3b0,inset 0 1px 0 #fff;color:#b3a6c4}
+.tb-eq{position:relative;width:56px;flex:1 1 0;max-height:62px;min-height:44px;border-radius:14px;border:0;cursor:pointer;display:grid;place-items:center;padding:0;background:linear-gradient(#fffaf4,#f3e8dc);box-shadow:0 3px 0 #d7c3b0,inset 0 1px 0 #fff;color:#b3a6c4}
 .tb-eq svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tb-eq.empty{background:rgba(255,255,255,.28);box-shadow:none;border:2px dashed rgba(122,104,160,.35)}
-.tb-eq-ic{width:44px;height:44px;display:block}.tb-eq-ic svg{width:100%;height:100%}
-.tb-eq:not(.empty)::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 2px var(--rc);opacity:.55;pointer-events:none}
-.tb-eq-lv{position:absolute;left:5px;top:4px;font-size:9.5px;font-weight:800;color:#7b6c99}
+.tb-eq-ic{width:36px;height:36px;display:block}.tb-eq-ic svg{width:100%;height:100%}
+.tb-eq:not(.empty)::after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:3px;border-radius:2px;background:var(--rc);pointer-events:none}
+.tb-eq-lv{position:absolute;left:5px;top:3px;font-size:9px;font-weight:800;color:#7b6c99}
 .tb-eq-rf{position:absolute;right:5px;top:4px;font-size:10px;font-weight:800;color:#c0751a}
 .tb-eq.sel,.tb-eq:hover{transform:translateY(-1px);box-shadow:0 3px 0 #d7c3b0,0 0 0 3px #8f7bc8}
 .tb-doll{position:relative;flex:1 1 auto;min-width:0;display:grid;place-items:center}
@@ -1320,12 +1320,12 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 .tb-btn.gold{background:linear-gradient(#ffe29a,#f2b84b);color:#5a3a06;box-shadow:0 2px 0 #b9852a}
 /* inventory */
 #tabScr .tb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:10px;padding:0;background:none;border:0}
-#tabScr .tb-it{position:relative;width:auto;height:auto;aspect-ratio:1;border-radius:18px;border:0;padding:0;cursor:pointer;display:grid;place-items:center;background:linear-gradient(#fffdf9,#f6ece2);box-shadow:0 3px 0 #e0cfc0,inset 0 1px 0 #fff}
+#tabScr .tb-it{position:relative;width:auto;height:auto;aspect-ratio:1;border-radius:18px;border:1.5px solid #eadccf;padding:0;cursor:pointer;display:grid;place-items:center;background:#fffcf8;box-shadow:0 3px 0 #e6d6c8;filter:none}
 #tabScr .tb-it .ii-ic{width:58%;height:58%;display:block}#tabScr .tb-it .ii-ic svg{width:100%;height:100%}
-#tabScr .tb-it::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 2px var(--rc);opacity:.35;pointer-events:none}
-#tabScr .tb-it:hover{transform:translateY(-2px)}
-#tabScr .tb-it.sel{box-shadow:0 3px 0 #e0cfc0,0 0 0 3px var(--tp)}
-#tabScr .tb-it.pick{box-shadow:0 3px 0 #e0cfc0,0 0 0 3px #e0646f;background:#fff0f1}
+#tabScr .tb-it .ii-ic svg{filter:none}
+#tabScr .tb-it:hover{border-color:#cdb9e6;filter:none}
+#tabScr .tb-it.sel{border-color:var(--tp);box-shadow:0 3px 0 #e6d6c8,0 0 0 2px var(--tp)}
+#tabScr .tb-it.pick{border-color:#e0646f;box-shadow:0 3px 0 #e6d6c8,0 0 0 2px #e0646f;background:#fff4f5}
 #tabScr .tb-it-q{position:absolute;right:8px;bottom:5px;font-size:13px;font-weight:800;color:var(--ti);background:none;text-shadow:none}
 .tb-it-st{position:absolute;left:7px;bottom:4px;font-size:9px;color:var(--sc);letter-spacing:-1px;text-shadow:0 1px 0 rgba(0,0,0,.25)}
 .tb-it-rf{position:absolute;right:7px;top:5px;font-size:11px;font-weight:800;color:#c0751a}
@@ -1361,6 +1361,11 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
  --w-bg:#fbf4ee;--w-card:#fff;--w-edge:#fff;--w-line:#eadfd4;--w-grey:#d8cabd;--w-ink:#3d3354;--w-ink2:#8a7f9c;--w-blue:#6a58a0;--w-blue2:#54457f;--w-hover:#f4ecf9;--w-soft:#efe6f7;--w-sec2:#8a76b6;
  --w-row:#b4a6c8;--w-rowh:#a596bb;--w-stripe1:#eadfd4;--w-stripe2:#f3ebe3;--w-pill:#5b4a80;--w-btn-dark:#4b3d6e}
 #tabScr .tb-body.tb-embed.win{flex:1 1 auto;overflow:auto}
+#tabScr .tb-col.win{position:relative;flex:none;width:320px;display:flex;flex-direction:column;padding:14px 14px 12px;border-radius:24px;background:linear-gradient(#fffaf5,#f9efe7);box-shadow:0 4px 0 rgba(20,14,50,.25),inset 0 1px 0 #fff}
+.tb-ph{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;color:var(--ti2);font-size:13px;padding:0 20px}
+.tb-ph svg{width:42px;height:42px;stroke:#cdb9e6;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tb-main.inv .tb-chip{padding:0 11px;height:30px;font-size:12.5px}
+.tb-main.inv .tb-hint{font-size:11.5px}
 #tabScr .tb-info.win{position:absolute;right:0;top:0;bottom:0;width:350px;display:flex;flex-direction:column;padding:12px 14px;border-radius:24px;background:linear-gradient(#fffaf5,#f6ece4);box-shadow:-10px 0 30px rgba(20,14,50,.25),0 4px 0 rgba(20,14,50,.25);z-index:2;animation:tbInfo .22s ease both}
 @keyframes tbInfo{from{opacity:0;transform:translateX(24px)}}
 .tb-ih{display:flex;align-items:center;justify-content:space-between;flex:none;margin-bottom:8px}.tb-ih b{font-size:18px;font-weight:800}
@@ -11029,8 +11034,10 @@ function tabRender(){
   tabHead();
   const scr=$("#tabScr"),old=scr.querySelector(".tb-body"),key=winId+"|"+(winId==="inv"?invTab:""),top=old&&_tabKey===key?old.scrollTop:0;
   const own=TB_PAGE[winId],[strip,body,foot]=own?own():["",WIN[winId](),""];
-  const info=winDet&&detOk()?`<aside class="tb-info win lt tb-embed" data-d="${winDet}"><div class="tb-ih"><b>${esc(winTitle(winDet))}</b><button class="tb-ix" data-act="tbx" aria-label="Close">×</button></div><div class="tb-ib">${WIN[winDet]()}</div></aside>`:"";
-  scr.innerHTML=`${tbChar(winId==="inv"||winId==="char")}<section class="tb-main"><div class="tb-mh"><h2>${esc(winTitle(winId))}</h2>${tbCur()}</div>${strip?`<div class="tb-strip">${strip}</div>`:""}
+  const inv=winId==="inv",de=inv&&detEntry();
+  const info=inv?`<aside class="tb-col win lt tb-embed"><div class="tb-ih"><b>${esc(winTitle("itemdet"))}</b>${de?`<button class="tb-ix" data-act="tbx" aria-label="Close">×</button>`:""}</div>${de?`<div class="tb-ib">${WIN.itemdet()}</div>`:`<div class="tb-ph">${svg("bag")}<span>${t("inv_pick")}</span></div>`}</aside>`
+    :winDet&&detOk()?`<aside class="tb-info win lt tb-embed" data-d="${winDet}"><div class="tb-ih"><b>${esc(winTitle(winDet))}</b><button class="tb-ix" data-act="tbx" aria-label="Close">×</button></div><div class="tb-ib">${WIN[winDet]()}</div></aside>`:"";
+  scr.innerHTML=`${tbChar(winId==="inv"||winId==="char")}<section class="tb-main ${winId}"><div class="tb-mh"><h2>${esc(winTitle(winId))}</h2>${tbCur()}</div>${strip?`<div class="tb-strip">${strip}</div>`:""}
    <div class="tb-body${own?"":" win lt tb-embed"}" data-p="${winId}">${body}</div>${foot?`<div class="tb-foot">${foot}</div>`:""}</section>${info}`;
   const nb=scr.querySelector(".tb-body");if(nb)nb.scrollTop=top;_tabKey=key;_tabSig=tabSig();dmgPrev();
 }
