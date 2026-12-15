@@ -51,7 +51,10 @@
 - Equipment: 5 classes × 10 slots × 10 tiers × 5 rarities = **2,500** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
 
-## Changes in v23g (this update)
+## Changes in v23h (this update)
+- **Pixel hero faces redrawn at the fine resolution (NIIQ).** Eyes, nose, mouth and blush now use the 96 × 128 grid instead of 2 × 2 blocks: arched lashes, catch-lights on both eyes, a 4-tone iris, a small nose and a mouth with a lip, in the front, SE / SW and side views (blinks too). See PIXEL-HEROES.md.
+
+## Changes in v23g
 - **Pixel hero drawn at 2× resolution (NIIQ picked option B: thin outline).** The `PXH` sprites keep their 48 × 64 design but are rasterised at 96 × 128 (`R` = 2), so helmets, pauldrons, hats, staffs and shields have smooth curves and the outline is half as thick. Eyes, mouths and trims are still 2 × 2 blocks. On-screen size is unchanged. Frames build in about 6 ms (masks scan only their bounding box); the frame cache is capped at 300. See PIXEL-HEROES.md.
 
 ## Changes in v23f
