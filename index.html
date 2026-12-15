@@ -6936,25 +6936,27 @@ function drawHeroApp(c,X,Y,sc,o){
    side-view angles and projected into each view (VW). Hair style is fixed per job and sex; hair / eye colours can be
    swapped through HR() / EY(). Frames are cached as 120x112 stage canvases. See MD/PIXEL-HEROES.md. */
 const PXH=(()=>{
-const W=48,H=64;
+const R=2,LW=48,LH=64,W=LW*R,H=LH*R;   // v23g: art is written on the 48x64 grid and rasterised R x finer
 function Spr(){return {c:new Array(W*H).fill(null),ol:new Array(W*H).fill(null)}}
 let S;
-const I=(x,y)=>y*W+x,inb=(x,y)=>x>=0&&y>=0&&x<W&&y<H;
-const px=(x,y,c)=>{x|=0;y|=0;if(inb(x,y)){S.c[I(x,y)]=c;if(!S.ol[I(x,y)])S.ol[I(x,y)]="#2b2233"}};
+const J=(x,y)=>y*W+x,inb=(x,y)=>x>=0&&y>=0&&x<W&&y<H,linb=(x,y)=>x>=0&&y>=0&&x<LW&&y<LH;
+const I=(x,y)=>(Math.floor(y*R)+(R>>1))*W+Math.floor(x*R)+(R>>1);   // logical pixel -> its block centre
+const px=(x,y,c)=>{x|=0;y|=0;if(linb(x,y))for(let b=0;b<R;b++)for(let a=0;a<R;a++){const k=J(x*R+a,y*R+b);S.c[k]=c;if(!S.ol[k])S.ol[k]="#2b2233"}};
 /* ---------- masks ---------- */
 const M=()=>new Uint8Array(W*H);
-function mEll(cx,cy,rx,ry,m=M()){for(let y=0;y<H;y++)for(let x=0;x<W;x++){const u=(x+.5-cx)/rx,v=(y+.5-cy)/ry;if(u*u+v*v<=1)m[I(x,y)]=1}return m}
-function mRect(x0,y0,w,h,m=M()){for(let y=y0;y<y0+h;y++)for(let x=x0;x<x0+w;x++)if(inb(x,y))m[I(x,y)]=1;return m}
-function mPoly(p,m=M()){for(let y=0;y<H;y++)for(let x=0;x<W;x++){const X=x+.5,Y=y+.5;let ins=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const [xi,yi]=p[i],[xj,yj]=p[j];if((yi>Y)!==(yj>Y)&&X<(xj-xi)*(Y-yi)/(yj-yi)+xi)ins=!ins}if(ins)m[I(x,y)]=1}return m}
+const bb=(a,b,n)=>[Math.max(0,Math.floor(a*R)),Math.min(n,Math.ceil(b*R)+1)];
+function mEll(cx,cy,rx,ry,m=M()){const [y0,y1]=bb(cy-ry,cy+ry,H),[x0,x1]=bb(cx-rx,cx+rx,W);for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const u=((x+.5)/R-cx)/rx,v=((y+.5)/R-cy)/ry;if(u*u+v*v<=1)m[J(x,y)]=1}return m}
+function mRect(x0,y0,w,h,m=M()){for(let y=Math.round(y0*R);y<Math.round((y0+h)*R);y++)for(let x=Math.round(x0*R);x<Math.round((x0+w)*R);x++)if(inb(x,y))m[J(x,y)]=1;return m}
+function mPoly(p,m=M()){const xs=p.map(q=>q[0]),ys=p.map(q=>q[1]),[y0,y1]=bb(Math.min(...ys),Math.max(...ys),H),[x0,x1]=bb(Math.min(...xs),Math.max(...xs),W);for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const X=(x+.5)/R,Y=(y+.5)/R;let ins=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const [xi,yi]=p[i],[xj,yj]=p[j];if((yi>Y)!==(yj>Y)&&X<(xj-xi)*(Y-yi)/(yj-yi)+xi)ins=!ins}if(ins)m[J(x,y)]=1}return m}
 const mOr=(...a)=>{const m=M();for(const q of a)for(let i=0;i<m.length;i++)if(q[i])m[i]=1;return m};
 const mSub=(a,b)=>{const m=M();for(let i=0;i<m.length;i++)m[i]=a[i]&&!b[i]?1:0;return m};
-const mFlip=a=>{const m=M();for(let y=0;y<H;y++)for(let x=0;x<W;x++)m[I(W-1-x,y)]=a[I(x,y)];return m};
+const mFlip=a=>{const m=M();for(let y=0;y<H;y++)for(let x=0;x<W;x++)m[J(W-1-x,y)]=a[J(x,y)];return m};
 /* run length inside the mask from p in direction (dx,dy) */
-const run=(m,x,y,dx,dy)=>{let n=0;while(inb(x+dx,y+dy)&&m[I(x+dx,y+dy)]){x+=dx;y+=dy;n++}return n};
+const run=(m,x,y,dx,dy)=>{let n=0;while(inb(x+dx,y+dy)&&m[J(x+dx,y+dy)]){x+=dx;y+=dy;n++}return Math.floor(n/R)};
 /* paint a mask with rim light from the top-left, shade toward the bottom-right */
 function paint(m,r,o={}){const sr=o.sr??1,sd=o.sd??1,hu=o.hu??0,hl=o.hl??0,deep=o.deep??true,edge=o.edge??true;
   const out=[];
-  for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(!m[I(x,y)])continue;
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(!m[J(x,y)])continue;
     const dU=run(m,x,y,0,-1),dD=run(m,x,y,0,1),dL=run(m,x,y,-1,0),dR=run(m,x,y,1,0);
     let c=r.b;
     if(o.flat){c=r.b}
@@ -6964,21 +6966,21 @@ function paint(m,r,o={}){const sr=o.sr??1,sd=o.sd??1,hu=o.hu??0,hl=o.hl??0,deep=
       if(c===r.b&&((dU<=hu&&dL>0)||(dL<=hl&&dU>0)))c=r.h;
     }
     let ce=null;
-    if(edge){for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy;if(inb(nx,ny)&&!m[I(nx,ny)]&&S.c[I(nx,ny)]&&(o.edgeIf?o.edgeIf(dx,dy):true)){ce=r.ol;break}}}
+    if(edge){for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy;if(inb(nx,ny)&&!m[J(nx,ny)]&&S.c[J(nx,ny)]&&(o.edgeIf?o.edgeIf(dx,dy):true)){ce=r.ol;break}}}
     out.push([x,y,ce||c])}
-  for(const [x,y,c] of out){S.c[I(x,y)]=c;S.ol[I(x,y)]=r.ol}}
+  for(const [x,y,c] of out){S.c[J(x,y)]=c;S.ol[J(x,y)]=r.ol}}
 /* sphere shading for round parts */
 function sphere(cx,cy,rx,ry,r,o={}){const m=o.mask||mEll(cx,cy,rx,ry),lx=o.lx??-.55,ly=o.ly??-.65,out=[];
-  for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(!m[I(x,y)])continue;let u=(x+.5-cx)/rx,v=(y+.5-cy)/ry;const q=Math.hypot(u,v);if(q>1){u/=q;v/=q}const z=Math.sqrt(Math.max(0,1-u*u-v*v));
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(!m[J(x,y)])continue;let u=((x+.5)/R-cx)/rx,v=((y+.5)/R-cy)/ry;const q=Math.hypot(u,v);if(q>1){u/=q;v/=q}const z=Math.sqrt(Math.max(0,1-u*u-v*v));
     const l=u*lx+v*ly+z*.55,t=o.t||[.78,.42,.05];let c=l>t[0]?r.h:l>t[1]?r.b:l>t[2]?r.s:r.d;
-    if(o.edge!==false){for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy;if(inb(nx,ny)&&!m[I(nx,ny)]&&S.c[I(nx,ny)]){c=r.ol;break}}}
+    if(o.edge!==false){for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy;if(inb(nx,ny)&&!m[J(nx,ny)]&&S.c[J(nx,ny)]){c=r.ol;break}}}
     out.push([x,y,c])}
-  for(const [x,y,c] of out){S.c[I(x,y)]=c;S.ol[I(x,y)]=r.ol}}
+  for(const [x,y,c] of out){S.c[J(x,y)]=c;S.ol[J(x,y)]=r.ol}}
 /* outer outline: each empty pixel next to the sprite takes its neighbour's outline colour */
 let XF=null;   // v22l: a pixel remap (sit / hit lean) run on the finished body just before the outer outline
-function outline(){if(XF){const f=XF;XF=null;f()}const add=[];for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(S.c[I(x,y)])continue;
-  for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy;if(inb(nx,ny)&&S.c[I(nx,ny)]){add.push([x,y,S.ol[I(nx,ny)]]);break}}}
-  for(const [x,y,c] of add)S.c[I(x,y)]=c}
+function outline(){if(XF){const f=XF;XF=null;f()}const add=[];for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(S.c[J(x,y)])continue;
+  for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy;if(inb(nx,ny)&&S.c[J(nx,ny)]){add.push([x,y,S.ol[J(nx,ny)]]);break}}}
+  for(const [x,y,c] of add)S.c[J(x,y)]=c}
 const line=(pts,c)=>{for(let i=1;i<pts.length;i++){let [x0,y0]=pts[i-1],[x1,y1]=pts[i];const n=Math.max(Math.abs(x1-x0),Math.abs(y1-y0));for(let k=0;k<=n;k++)px(Math.round(x0+(x1-x0)*k/n),Math.round(y0+(y1-y0)*k/n),c)}};
 
 /* ======================= hair pieces ======================= */
@@ -7024,18 +7026,27 @@ const poly=(p,hy=0)=>mPoly(p.map(([x,y])=>[x,y+hy]));
 /* ---------- shared body parts ---------- */
 function head(skin,hy){paint(mRect(22,24+hy,4,4),skin,{flat:true,edge:false});for(let x=22;x<26;x++)px(x,25+hy,skin.s);
   sphere(24,17+hy,8.6,8.6,skin,{mask:mOr(mEll(24,16.6+hy,8.6,8.1),poly([[17,21],[31,21],[27,26.5],[21,26.5]],hy)),lx:-.35,ly:-.45})}
-function eyes(c,hy,o={}){const y=(o.y??18)+hy;
-  const one=(x0,m)=>{const X=k=>m?MX(x0+k):x0+k;
-    if(o.blink){for(let k=-1;k<3;k++)px(X(k),y+2,OL);return}
-    for(let k=-1;k<3;k++)px(X(k),y,o.lash||OL);
-    px(X(0),y+1,c.w||"#ffffff");px(X(1),y+1,c.k);px(X(2),y+1,c.d);
-    px(X(0),y+2,c.d);px(X(1),y+2,c.k);px(X(2),y+2,c.m);
-    px(X(0),y+3,c.m);px(X(1),y+3,c.l);px(X(2),y+3,c.l);
-    if(o.brow)for(let k=0;k<3;k++)px(X(k),y-2,o.brow)};
-  one(19,false);one(19,true)}
-function face(skin,hy,o={}){px(23,21+hy,skin.s);
-  if(o.mouth!=="none"){px(23,23+hy,o.mc||"#9a3a3a");px(24,23+hy,o.mc||"#9a3a3a");if(o.smile){px(22,22+hy,o.mc||"#9a3a3a");px(25,22+hy,o.mc||"#9a3a3a")}}
-  if(o.blush){px(18,22+hy,o.blush);px(19,22+hy,o.blush);px(MX(18),22+hy,o.blush);px(MX(19),22+hy,o.blush)}}
+/* ---- v23h: faces on the fine grid. Bitmaps are in fine pixels (R = 2: 2 x 2 per 48-grid pixel), '.' leaves the pixel.
+   Eye keys: o lash, h catch-light, w white, k pupil, d / m / l iris dark / mid / light ---- */
+const fpx=(x,y,c)=>{if(inb(x,y)){const k=J(x,y);S.c[k]=c;if(!S.ol[k])S.ol[k]=OL}};
+function bmp(x0,y0,rows,key){rows.forEach((r,j)=>{for(let i=0;i<r.length;i++){const c=key[r[i]];if(c)fpx(x0+i,y0+j,c)}})}
+const eyeKey=c=>({o:OL,h:"#ffffff",w:c.w||"#f2f4ff",k:c.k,d:c.d,m:c.m,l:c.l});
+const fl=rows=>rows.map(r=>[...r].reverse().join(""));
+/* front eyes: the screen-left eye (outer corner on the left); the right one has the lash mirrored, the iris the same way round so both catch-lights sit top-left */
+const EYE_L=["..ooooo.","oooooooo","..hhkkdd","..hhkkkd","..dkkkkm","..mkkkhm","..lmmmml","...llll."];
+const EYE_R=[...fl(EYE_L.slice(0,2)),...EYE_L.slice(2).map(r=>r.slice(2)+"..")];
+const EYE_SHUT=["","","","","oo....oo","..oooo.."];
+const SEFAR=["..ooo.","oooooo","..hkkd","..kkkd","..dkkm","..mkmm","..lmml","...ll."],SEFAR_SHUT=["","","","","o...oo",".ooo.."];
+const SIDE_E=["...oooo.","oooooooo","whhkkd..","whkkkd..","dkkkkm..","mkkkmm..",".lmmml..","..lll..."],SIDE_SHUT=["","","","","o.....oo",".ooooo.."];
+const WING_L=[[35,37],[34,36],[34,35],[33,34]],WING_R=WING_L.map(([x,y])=>[95-x,y]);
+const BLUSH=[[37,44],[38,44],[39,44],[40,44],[38,45],[39,45]];
+const lipOf=mc=>mix(mc,"#ffc8c8",.45);
+function eyes(c,hy,o={}){const y=((o.y??18)+hy)*R,K=eyeKey(c);
+  if(o.blink){bmp(36,y,EYE_SHUT,K);bmp(52,y,EYE_SHUT,K);return}
+  bmp(36,y,EYE_L,K);bmp(52,y,EYE_R,K)}
+function face(skin,hy,o={}){const Y=hy*R,mc=o.mc||"#9a3a3a";fpx(47,43+Y,skin.s);fpx(47,44+Y,skin.d);
+  if(o.mouth!=="none"){for(let x=46;x<50;x++)fpx(x,46+Y,mc);fpx(47,47+Y,lipOf(mc));fpx(48,47+Y,lipOf(mc));if(o.smile){fpx(45,45+Y,mc);fpx(50,45+Y,mc)}}
+  if(o.blush)for(const [x,y] of BLUSH){fpx(x,y+Y,o.blush);fpx(95-x,y+Y,o.blush)}}
 /* legs: pants + boots, lift raises a foot while walking */
 function legs(pant,boot,hy,f,o={}){const top=o.top??38,bt=o.bootTop??50;
   for(let [x0,lift] of [[17,f.ll||0],[25,f.rl||0]]){const far=o.farUp&&x0<24;if(far){lift+=1}const lw=far?5:6;if(far)x0+=1;
@@ -7094,7 +7105,7 @@ function hairFront(st,r,hy){const cap=mEll(24,13+hy,9.8,6.2);let m;
   if(st==="pony"||st==="braid")m=mOr(cap,poly([[15,11],[33,11],[32,16],[28,14],[24,17],[22,14],[18,17],[16,16]],hy),both([[15,12],[17,12],[17,23],[15,22]],hy));
   sphere(24,14+hy,12,11,r,{mask:m,lx:-.5,ly:-.7,t:[.9,.45,0]});
   L2([[20,8],[19,11]],r.h,hy);L2([[27,8],[28,11]],r.s,hy)}
-function eyes2(c,hy,f,G){eyes(c,hy,{blink:f.blink});if(G&&!f.blink){const y=18+hy;px(17,y-1,OL);px(MX(17),y-1,OL);px(17,y,OL);px(MX(17),y,OL)}}
+function eyes2(c,hy,f,G){eyes(c,hy,{blink:f.blink});if(G&&!f.blink)for(const [x,y] of [...WING_L,...WING_R])fpx(x,y+hy*R,OL)}
 function faceL(skin,hy,G){face(skin,hy,{blush:G?"#ffb0b8":null,mc:G?"#c0505a":"#9a4a40"})}
 const GLOW=(x,y,c="#ffffff")=>px(x,y,c);
 function seam(x,y0,y1,r){for(let y=y0;y<=y1;y++){const v=S.c[I(x,y)];if(v===r.b||v===r.h)px(x,y,r.s)}}
@@ -7360,12 +7371,10 @@ function sideR(job,sex,f={}){S=Spr();const c=spec(job,sex),G=c.G,hy=f.bob||0,st=
   /* ---- headwear, profile ---- */
   hatSide(c,hy);
   /* eye + mouth */
-  const ey=18+hy;
-  if(f.blink){for(let k=28;k<32;k++)px(k,ey+2,OL)}else{
-    for(let k=28;k<32;k++)px(k,ey,OL);px(28,ey+1,"#ffffff");px(29,ey+1,EY(job).k);px(30,ey+1,EY(job).d);
-    px(28,ey+2,EY(job).d);px(29,ey+2,EY(job).k);px(30,ey+2,EY(job).m);px(28,ey+3,EY(job).m);px(29,ey+3,EY(job).l);px(30,ey+3,EY(job).l);
-    if(G)px(27,ey-1,OL)}
-  px(31,23+hy,G?"#c0505a":"#9a4a40");if(G){px(27,22+hy,"#ffb0b8");px(28,22+hy,"#ffb0b8")}
+  const ey=(18+hy)*R,Y=hy*R,K=eyeKey(EY(job)),mc=G?"#c0505a":"#9a4a40";
+  if(f.blink)bmp(56,ey,SIDE_SHUT,K);else{bmp(56,ey,SIDE_E,K);if(G)for(const [x,y] of [[55,37],[54,36],[53,35]])fpx(x,y+Y,OL)}
+  fpx(62,46+Y,mc);fpx(63,46+Y,mc);fpx(63,47+Y,lipOf(mc));
+  if(G)for(const [x,y] of [[55,44],[56,44],[57,44],[56,45],[57,45]])fpx(x,y+Y,"#ffb0b8")
   if(f.atk&&f.atk.over)atkDraw(c,job,hy,f.atk);
   outline();return S}
 
@@ -7518,13 +7527,12 @@ function seR(job,sex,f={}){S=Spr();const c=spec(job,sex),G=c.G,hy=f.bob||0,hr=c.
   sphere(18,20+hy,1.7,2.4,c.skin,{});px(18,20+hy,c.skin.d);
   hatSE(c,hy);
   /* eyes: the far one narrower */
-  const E=EY(job),ey=18+hy;
-  if(f.blink){for(const x of[20,21,22,26,27,28,29])px(x,ey+2,OL)}else{
-    for(const x of[20,21,22])px(x,ey,OL);px(21,ey+1,E.k);px(22,ey+1,E.d);px(21,ey+2,E.k);px(22,ey+2,E.m);px(21,ey+3,E.l);px(22,ey+3,E.l);
-    for(const x of[26,27,28,29])px(x,ey,OL);px(26,ey+1,"#ffffff");px(27,ey+1,E.k);px(28,ey+1,E.d);px(26,ey+2,E.d);px(27,ey+2,E.k);px(28,ey+2,E.m);px(26,ey+3,E.m);px(27,ey+3,E.l);px(28,ey+3,E.l);
-    if(G){px(30,ey-1,OL);px(30,ey,OL);px(19,ey,OL)}}
-  px(25,21+hy,c.skin.s);px(25,23+hy,G?"#c0505a":"#9a4a40");px(26,23+hy,G?"#c0505a":"#9a4a40");
-  if(G){px(20,22+hy,"#ffb0b8");px(29,22+hy,"#ffb0b8");px(30,22+hy,"#ffb0b8")}
+  const K=eyeKey(EY(job)),ey=(18+hy)*R,Y=hy*R,mc=G?"#c0505a":"#9a4a40";
+  if(f.blink){bmp(40,ey,SEFAR_SHUT,K);bmp(52,ey,EYE_SHUT,K)}else{
+    bmp(40,ey,SEFAR,K);bmp(52,ey,EYE_R,K);
+    if(G)for(const [x,y] of [...WING_R,[39,37],[38,36]])fpx(x,y+Y,OL)}
+  fpx(51,43+Y,c.skin.s);fpx(51,44+Y,c.skin.d);for(let x=50;x<54;x++)fpx(x,46+Y,mc);fpx(51,47+Y,lipOf(mc));fpx(52,47+Y,lipOf(mc));
+  if(G)for(const [x,y] of [[40,44],[41,44],[40,45],[58,44],[59,44],[60,44],[61,44],[59,45],[60,45]])fpx(x,y+Y,"#ffb0b8")
   if(f.atk)atkG("SE",job,sex,hy,f.atk,"post");
   outline();return S}
 
@@ -7697,16 +7705,16 @@ const VIEWS=[["S",(j,s,f)=>FRONT[j](s,f),0],["SE",seR,0],["E",sideR,0],["NE",(j,
   ["N",(j,s,f)=>backR(j,s,f),0],["NE",(j,s,f)=>backR(j,s,f,1),1],["E",sideR,1],["SE",seR,1]];
 const SW=120,SH=112,OX=36,OY=26;   // stage: the 48x64 sprite sits at (OX,OY) so effects fit in every direction; feet at sprite row 60
 /* o.pix: a pixel list in sprite coordinates drawn instead of spr (rotated death frames); o.tint: [colour, amount] flash over the body */
-function stageC(spr,fx,flip,o={}){const c=document.createElement("canvas");c.width=SW;c.height=SH;const g=c.getContext("2d"),X=x=>flip?SW-1-(x+OX):x+OX;
-  const dot=(x,y,col)=>{g.fillStyle=col;g.fillRect(X(x),y+OY,1,1)},lum=v=>{const [r,gg,b]=hex(v);return (r*.3+gg*.59+b*.11)/255},tn=o.tint?v=>mix(v,o.tint[0],o.tint[1]*Math.min(1,lum(v)*1.6)):v=>v;   // dark outline pixels keep their colour
+function stageC(spr,fx,flip,o={}){const c=document.createElement("canvas");c.width=SW*R;c.height=SH*R;const g=c.getContext("2d"),X=x=>flip?SW-1-(x+OX):x+OX,XF2=x=>flip?SW*R-1-(x+OX*R):x+OX*R;
+  const dot=(x,y,col)=>{g.fillStyle=col;g.fillRect(X(x)*R,(y+OY)*R,R,R)},fdot=(x,y,col)=>{g.fillStyle=col;g.fillRect(XF2(x),y+OY*R,1,1)},lum=v=>{const [r,gg,b]=hex(v);return (r*.3+gg*.59+b*.11)/255},tn=o.tint?v=>mix(v,o.tint[0],o.tint[1]*Math.min(1,lum(v)*1.6)):v=>v;   // dark outline pixels keep their colour
   for(const [x,y,col] of fx)if(y>=57)dot(x,y,col);
-  if(o.pix)for(const [x,y,v] of o.pix)dot(x,y,tn(v));
-  else for(let y=0;y<H;y++)for(let x=0;x<W;x++){const v=spr.c[I(x,y)];if(v)dot(x,y,tn(v))}
+  if(o.pix)for(const [x,y,v] of o.pix)fdot(x,y,tn(v));
+  else for(let y=0;y<H;y++)for(let x=0;x<W;x++){const v=spr.c[J(x,y)];if(v)fdot(x,y,tn(v))}
   for(const [x,y,col] of fx)if(y<57)dot(x,y,col);return c}
 /* ---- v22l: sit, hit and death are remaps of the standing body ---- */
 const HIP=40;
 function remap(fn){const c=new Array(W*H).fill(null),o=new Array(W*H).fill(null);
-  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const q=fn(x,y);if(!q)continue;const sx=Math.round(q[0]),sy=Math.round(q[1]);if(!inb(sx,sy))continue;c[I(x,y)]=S.c[I(sx,sy)];o[I(x,y)]=S.ol[I(sx,sy)]}
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const q=fn((x+.5)/R-.5,(y+.5)/R-.5);if(!q)continue;const sx=Math.round((q[0]+.5)*R-.5),sy=Math.round((q[1]+.5)*R-.5);if(!inb(sx,sy))continue;c[J(x,y)]=S.c[J(sx,sy)];o[J(x,y)]=S.ol[J(sx,sy)]}
   S.c=c;S.ol=o}
 /* sitting: the body drops; front views fold the legs into a wide lap, the side view pushes the knees forward. slump bows the head (dying) */
 const sitXF=(side,slump=0)=>()=>remap((x,y)=>{
@@ -7718,9 +7726,9 @@ const sitXF=(side,slump=0)=>()=>remap((x,y)=>{
 const hitXF=(side,L)=>()=>remap((x,y)=>{if(y>=HIP)return [x,y];const t=(HIP-y)/HIP;return side?[x+L*t,y]:[x-Math.round(L*.5*t),y-(y<HIP-6?1:0)]});
 /* rotate a finished sprite about the feet (24,60): a = -PI/2 lays it on its back, head toward the back; lifted so it rests on row 60 */
 function rotPix(spr,a,dx){const ca=Math.cos(a),sa=Math.sin(a),out=[];
-  for(let ty=-26;ty<86;ty++)for(let tx=-36;tx<84;tx++){const u=(tx-24)*ca+(ty-60)*sa,v=-(tx-24)*sa+(ty-60)*ca,sx=Math.round(24+u),sy=Math.round(60+v);
-    if(inb(sx,sy)&&spr.c[I(sx,sy)])out.push([tx,ty,spr.c[I(sx,sy)]])}
-  const bot=Math.max(...out.map(p=>p[1]));return out.map(([x,y,c])=>[x+dx,y+60-bot,c])}
+  for(let ty=-26*R;ty<86*R;ty++)for(let tx=-36*R;tx<84*R;tx++){const u=(tx-24*R)*ca+(ty-60*R)*sa,v=-(tx-24*R)*sa+(ty-60*R)*ca,sx=Math.round(24*R+u),sy=Math.round(60*R+v);
+    if(inb(sx,sy)&&spr.c[J(sx,sy)])out.push([tx,ty,spr.c[J(sx,sy)]])}
+  let bot=-1e9;for(const p of out)if(p[1]>bot)bot=p[1];return out.map(([x,y,c])=>[x+dx*R,y+60*R+R-1-bot,c])}
 const HITFX=()=>spark(27,30,"#ff8a8a",2).concat([[21,27,"#ffffff"],[32,34,"#ff6a6a"],[19,35,"#ffb0b0"],[34,25,"#ffb0b0"]]);
 const DUST=["#e8dcc8","#c8b8a0","#a89880"];
 const dustFx=k=>{const o=[];for(let i=0;i<14;i++){const x=-20+i*3.6+Math.sin(i*2.3)*2,y=59-Math.abs(Math.sin(i*1.7))*3*k-k;o.push([Math.round(x),Math.round(y),DUST[i%3]],[Math.round(x)+1,Math.round(y),DUST[(i+1)%3]])}return o};
@@ -7745,7 +7753,7 @@ function frame(job,sex,hair,eye,dir,kind,i){const key=[job,sex,hair,eye,dir,kind
     else rend=sideR}
   try{const spr=rend(job,sex,f);if(kind==="die"&&i>=2){so.pix=rotPix(spr,i===2?-Math.PI/4:-Math.PI/2,i===2?6:14);if(i===4)fx=dustFx(1);if(i===5)fx=dustFx(2)}
     c=stageC(spr,fx,flip,so)}finally{HOV=EOV=null;XF=null}
-  if(cache.size>600)cache.clear();cache.set(key,c);return c}
+  if(cache.size>300)cache.clear();cache.set(key,c);return c}
 const atkMs=(job,sex)=>ATK(job,sex).map(o=>o.ms);
 return {frame,atkMs,SW,SH,OX,OY,FEET:60.5};
 })();
