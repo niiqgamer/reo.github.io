@@ -51,7 +51,10 @@
 - Equipment: 5 classes × 10 slots × 10 tiers × 5 rarities = **2,500** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
 
-## Changes in v23f (this update)
+## Changes in v23g (this update)
+- **Pixel hero drawn at 2× resolution (NIIQ picked option B: thin outline).** The `PXH` sprites keep their 48 × 64 design but are rasterised at 96 × 128 (`R` = 2), so helmets, pauldrons, hats, staffs and shields have smooth curves and the outline is half as thick. Eyes, mouths and trims are still 2 × 2 blocks. On-screen size is unchanged. Frames build in about 6 ms (masks scan only their bounding box); the frame cache is capped at 300. See PIXEL-HEROES.md.
+
+## Changes in v23f
 - **Beginner gear now drops (NIIQ).** Before this, gear drops picked only the four archetypes, so Beginner gear never dropped. Monsters Lv 1–20 (Elite +2; Fields 01–03 and Gadolith) now give Beginner gear for 25% of their gear pieces; the other 75% split evenly over the archetypes. Above Lv 20 nothing changes. Also applies to the party drop bonus and offline idle. Gear drop chances (3% / 12% / boss 2) are unchanged. `ITEMS.md` §4, wiki Items.
 
 ## Changes in v23e

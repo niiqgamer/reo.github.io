@@ -6936,25 +6936,27 @@ function drawHeroApp(c,X,Y,sc,o){
    side-view angles and projected into each view (VW). Hair style is fixed per job and sex; hair / eye colours can be
    swapped through HR() / EY(). Frames are cached as 120x112 stage canvases. See MD/PIXEL-HEROES.md. */
 const PXH=(()=>{
-const W=48,H=64;
+const R=2,LW=48,LH=64,W=LW*R,H=LH*R;   // v23g: art is written on the 48x64 grid and rasterised R x finer
 function Spr(){return {c:new Array(W*H).fill(null),ol:new Array(W*H).fill(null)}}
 let S;
-const I=(x,y)=>y*W+x,inb=(x,y)=>x>=0&&y>=0&&x<W&&y<H;
-const px=(x,y,c)=>{x|=0;y|=0;if(inb(x,y)){S.c[I(x,y)]=c;if(!S.ol[I(x,y)])S.ol[I(x,y)]="#2b2233"}};
+const J=(x,y)=>y*W+x,inb=(x,y)=>x>=0&&y>=0&&x<W&&y<H,linb=(x,y)=>x>=0&&y>=0&&x<LW&&y<LH;
+const I=(x,y)=>(Math.floor(y*R)+(R>>1))*W+Math.floor(x*R)+(R>>1);   // logical pixel -> its block centre
+const px=(x,y,c)=>{x|=0;y|=0;if(linb(x,y))for(let b=0;b<R;b++)for(let a=0;a<R;a++){const k=J(x*R+a,y*R+b);S.c[k]=c;if(!S.ol[k])S.ol[k]="#2b2233"}};
 /* ---------- masks ---------- */
 const M=()=>new Uint8Array(W*H);
-function mEll(cx,cy,rx,ry,m=M()){for(let y=0;y<H;y++)for(let x=0;x<W;x++){const u=(x+.5-cx)/rx,v=(y+.5-cy)/ry;if(u*u+v*v<=1)m[I(x,y)]=1}return m}
-function mRect(x0,y0,w,h,m=M()){for(let y=y0;y<y0+h;y++)for(let x=x0;x<x0+w;x++)if(inb(x,y))m[I(x,y)]=1;return m}
-function mPoly(p,m=M()){for(let y=0;y<H;y++)for(let x=0;x<W;x++){const X=x+.5,Y=y+.5;let ins=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const [xi,yi]=p[i],[xj,yj]=p[j];if((yi>Y)!==(yj>Y)&&X<(xj-xi)*(Y-yi)/(yj-yi)+xi)ins=!ins}if(ins)m[I(x,y)]=1}return m}
+const bb=(a,b,n)=>[Math.max(0,Math.floor(a*R)),Math.min(n,Math.ceil(b*R)+1)];
+function mEll(cx,cy,rx,ry,m=M()){const [y0,y1]=bb(cy-ry,cy+ry,H),[x0,x1]=bb(cx-rx,cx+rx,W);for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const u=((x+.5)/R-cx)/rx,v=((y+.5)/R-cy)/ry;if(u*u+v*v<=1)m[J(x,y)]=1}return m}
+function mRect(x0,y0,w,h,m=M()){for(let y=Math.round(y0*R);y<Math.round((y0+h)*R);y++)for(let x=Math.round(x0*R);x<Math.round((x0+w)*R);x++)if(inb(x,y))m[J(x,y)]=1;return m}
+function mPoly(p,m=M()){const xs=p.map(q=>q[0]),ys=p.map(q=>q[1]),[y0,y1]=bb(Math.min(...ys),Math.max(...ys),H),[x0,x1]=bb(Math.min(...xs),Math.max(...xs),W);for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const X=(x+.5)/R,Y=(y+.5)/R;let ins=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const [xi,yi]=p[i],[xj,yj]=p[j];if((yi>Y)!==(yj>Y)&&X<(xj-xi)*(Y-yi)/(yj-yi)+xi)ins=!ins}if(ins)m[J(x,y)]=1}return m}
 const mOr=(...a)=>{const m=M();for(const q of a)for(let i=0;i<m.length;i++)if(q[i])m[i]=1;return m};
 const mSub=(a,b)=>{const m=M();for(let i=0;i<m.length;i++)m[i]=a[i]&&!b[i]?1:0;return m};
-const mFlip=a=>{const m=M();for(let y=0;y<H;y++)for(let x=0;x<W;x++)m[I(W-1-x,y)]=a[I(x,y)];return m};
+const mFlip=a=>{const m=M();for(let y=0;y<H;y++)for(let x=0;x<W;x++)m[J(W-1-x,y)]=a[J(x,y)];return m};
 /* run length inside the mask from p in direction (dx,dy) */
-const run=(m,x,y,dx,dy)=>{let n=0;while(inb(x+dx,y+dy)&&m[I(x+dx,y+dy)]){x+=dx;y+=dy;n++}return n};
+const run=(m,x,y,dx,dy)=>{let n=0;while(inb(x+dx,y+dy)&&m[J(x+dx,y+dy)]){x+=dx;y+=dy;n++}return Math.floor(n/R)};
 /* paint a mask with rim light from the top-left, shade toward the bottom-right */
 function paint(m,r,o={}){const sr=o.sr??1,sd=o.sd??1,hu=o.hu??0,hl=o.hl??0,deep=o.deep??true,edge=o.edge??true;
   const out=[];
-  for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(!m[I(x,y)])continue;
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(!m[J(x,y)])continue;
     const dU=run(m,x,y,0,-1),dD=run(m,x,y,0,1),dL=run(m,x,y,-1,0),dR=run(m,x,y,1,0);
     let c=r.b;
     if(o.flat){c=r.b}
@@ -6964,21 +6966,21 @@ function paint(m,r,o={}){const sr=o.sr??1,sd=o.sd??1,hu=o.hu??0,hl=o.hl??0,deep=
       if(c===r.b&&((dU<=hu&&dL>0)||(dL<=hl&&dU>0)))c=r.h;
     }
     let ce=null;
-    if(edge){for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy;if(inb(nx,ny)&&!m[I(nx,ny)]&&S.c[I(nx,ny)]&&(o.edgeIf?o.edgeIf(dx,dy):true)){ce=r.ol;break}}}
+    if(edge){for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy;if(inb(nx,ny)&&!m[J(nx,ny)]&&S.c[J(nx,ny)]&&(o.edgeIf?o.edgeIf(dx,dy):true)){ce=r.ol;break}}}
     out.push([x,y,ce||c])}
-  for(const [x,y,c] of out){S.c[I(x,y)]=c;S.ol[I(x,y)]=r.ol}}
+  for(const [x,y,c] of out){S.c[J(x,y)]=c;S.ol[J(x,y)]=r.ol}}
 /* sphere shading for round parts */
 function sphere(cx,cy,rx,ry,r,o={}){const m=o.mask||mEll(cx,cy,rx,ry),lx=o.lx??-.55,ly=o.ly??-.65,out=[];
-  for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(!m[I(x,y)])continue;let u=(x+.5-cx)/rx,v=(y+.5-cy)/ry;const q=Math.hypot(u,v);if(q>1){u/=q;v/=q}const z=Math.sqrt(Math.max(0,1-u*u-v*v));
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(!m[J(x,y)])continue;let u=((x+.5)/R-cx)/rx,v=((y+.5)/R-cy)/ry;const q=Math.hypot(u,v);if(q>1){u/=q;v/=q}const z=Math.sqrt(Math.max(0,1-u*u-v*v));
     const l=u*lx+v*ly+z*.55,t=o.t||[.78,.42,.05];let c=l>t[0]?r.h:l>t[1]?r.b:l>t[2]?r.s:r.d;
-    if(o.edge!==false){for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy;if(inb(nx,ny)&&!m[I(nx,ny)]&&S.c[I(nx,ny)]){c=r.ol;break}}}
+    if(o.edge!==false){for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy;if(inb(nx,ny)&&!m[J(nx,ny)]&&S.c[J(nx,ny)]){c=r.ol;break}}}
     out.push([x,y,c])}
-  for(const [x,y,c] of out){S.c[I(x,y)]=c;S.ol[I(x,y)]=r.ol}}
+  for(const [x,y,c] of out){S.c[J(x,y)]=c;S.ol[J(x,y)]=r.ol}}
 /* outer outline: each empty pixel next to the sprite takes its neighbour's outline colour */
 let XF=null;   // v22l: a pixel remap (sit / hit lean) run on the finished body just before the outer outline
-function outline(){if(XF){const f=XF;XF=null;f()}const add=[];for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(S.c[I(x,y)])continue;
-  for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy;if(inb(nx,ny)&&S.c[I(nx,ny)]){add.push([x,y,S.ol[I(nx,ny)]]);break}}}
-  for(const [x,y,c] of add)S.c[I(x,y)]=c}
+function outline(){if(XF){const f=XF;XF=null;f()}const add=[];for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(S.c[J(x,y)])continue;
+  for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy;if(inb(nx,ny)&&S.c[J(nx,ny)]){add.push([x,y,S.ol[J(nx,ny)]]);break}}}
+  for(const [x,y,c] of add)S.c[J(x,y)]=c}
 const line=(pts,c)=>{for(let i=1;i<pts.length;i++){let [x0,y0]=pts[i-1],[x1,y1]=pts[i];const n=Math.max(Math.abs(x1-x0),Math.abs(y1-y0));for(let k=0;k<=n;k++)px(Math.round(x0+(x1-x0)*k/n),Math.round(y0+(y1-y0)*k/n),c)}};
 
 /* ======================= hair pieces ======================= */
@@ -7697,16 +7699,16 @@ const VIEWS=[["S",(j,s,f)=>FRONT[j](s,f),0],["SE",seR,0],["E",sideR,0],["NE",(j,
   ["N",(j,s,f)=>backR(j,s,f),0],["NE",(j,s,f)=>backR(j,s,f,1),1],["E",sideR,1],["SE",seR,1]];
 const SW=120,SH=112,OX=36,OY=26;   // stage: the 48x64 sprite sits at (OX,OY) so effects fit in every direction; feet at sprite row 60
 /* o.pix: a pixel list in sprite coordinates drawn instead of spr (rotated death frames); o.tint: [colour, amount] flash over the body */
-function stageC(spr,fx,flip,o={}){const c=document.createElement("canvas");c.width=SW;c.height=SH;const g=c.getContext("2d"),X=x=>flip?SW-1-(x+OX):x+OX;
-  const dot=(x,y,col)=>{g.fillStyle=col;g.fillRect(X(x),y+OY,1,1)},lum=v=>{const [r,gg,b]=hex(v);return (r*.3+gg*.59+b*.11)/255},tn=o.tint?v=>mix(v,o.tint[0],o.tint[1]*Math.min(1,lum(v)*1.6)):v=>v;   // dark outline pixels keep their colour
+function stageC(spr,fx,flip,o={}){const c=document.createElement("canvas");c.width=SW*R;c.height=SH*R;const g=c.getContext("2d"),X=x=>flip?SW-1-(x+OX):x+OX,XF2=x=>flip?SW*R-1-(x+OX*R):x+OX*R;
+  const dot=(x,y,col)=>{g.fillStyle=col;g.fillRect(X(x)*R,(y+OY)*R,R,R)},fdot=(x,y,col)=>{g.fillStyle=col;g.fillRect(XF2(x),y+OY*R,1,1)},lum=v=>{const [r,gg,b]=hex(v);return (r*.3+gg*.59+b*.11)/255},tn=o.tint?v=>mix(v,o.tint[0],o.tint[1]*Math.min(1,lum(v)*1.6)):v=>v;   // dark outline pixels keep their colour
   for(const [x,y,col] of fx)if(y>=57)dot(x,y,col);
-  if(o.pix)for(const [x,y,v] of o.pix)dot(x,y,tn(v));
-  else for(let y=0;y<H;y++)for(let x=0;x<W;x++){const v=spr.c[I(x,y)];if(v)dot(x,y,tn(v))}
+  if(o.pix)for(const [x,y,v] of o.pix)fdot(x,y,tn(v));
+  else for(let y=0;y<H;y++)for(let x=0;x<W;x++){const v=spr.c[J(x,y)];if(v)fdot(x,y,tn(v))}
   for(const [x,y,col] of fx)if(y<57)dot(x,y,col);return c}
 /* ---- v22l: sit, hit and death are remaps of the standing body ---- */
 const HIP=40;
 function remap(fn){const c=new Array(W*H).fill(null),o=new Array(W*H).fill(null);
-  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const q=fn(x,y);if(!q)continue;const sx=Math.round(q[0]),sy=Math.round(q[1]);if(!inb(sx,sy))continue;c[I(x,y)]=S.c[I(sx,sy)];o[I(x,y)]=S.ol[I(sx,sy)]}
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const q=fn((x+.5)/R-.5,(y+.5)/R-.5);if(!q)continue;const sx=Math.round((q[0]+.5)*R-.5),sy=Math.round((q[1]+.5)*R-.5);if(!inb(sx,sy))continue;c[J(x,y)]=S.c[J(sx,sy)];o[J(x,y)]=S.ol[J(sx,sy)]}
   S.c=c;S.ol=o}
 /* sitting: the body drops; front views fold the legs into a wide lap, the side view pushes the knees forward. slump bows the head (dying) */
 const sitXF=(side,slump=0)=>()=>remap((x,y)=>{
@@ -7718,9 +7720,9 @@ const sitXF=(side,slump=0)=>()=>remap((x,y)=>{
 const hitXF=(side,L)=>()=>remap((x,y)=>{if(y>=HIP)return [x,y];const t=(HIP-y)/HIP;return side?[x+L*t,y]:[x-Math.round(L*.5*t),y-(y<HIP-6?1:0)]});
 /* rotate a finished sprite about the feet (24,60): a = -PI/2 lays it on its back, head toward the back; lifted so it rests on row 60 */
 function rotPix(spr,a,dx){const ca=Math.cos(a),sa=Math.sin(a),out=[];
-  for(let ty=-26;ty<86;ty++)for(let tx=-36;tx<84;tx++){const u=(tx-24)*ca+(ty-60)*sa,v=-(tx-24)*sa+(ty-60)*ca,sx=Math.round(24+u),sy=Math.round(60+v);
-    if(inb(sx,sy)&&spr.c[I(sx,sy)])out.push([tx,ty,spr.c[I(sx,sy)]])}
-  const bot=Math.max(...out.map(p=>p[1]));return out.map(([x,y,c])=>[x+dx,y+60-bot,c])}
+  for(let ty=-26*R;ty<86*R;ty++)for(let tx=-36*R;tx<84*R;tx++){const u=(tx-24*R)*ca+(ty-60*R)*sa,v=-(tx-24*R)*sa+(ty-60*R)*ca,sx=Math.round(24*R+u),sy=Math.round(60*R+v);
+    if(inb(sx,sy)&&spr.c[J(sx,sy)])out.push([tx,ty,spr.c[J(sx,sy)]])}
+  let bot=-1e9;for(const p of out)if(p[1]>bot)bot=p[1];return out.map(([x,y,c])=>[x+dx*R,y+60*R+R-1-bot,c])}
 const HITFX=()=>spark(27,30,"#ff8a8a",2).concat([[21,27,"#ffffff"],[32,34,"#ff6a6a"],[19,35,"#ffb0b0"],[34,25,"#ffb0b0"]]);
 const DUST=["#e8dcc8","#c8b8a0","#a89880"];
 const dustFx=k=>{const o=[];for(let i=0;i<14;i++){const x=-20+i*3.6+Math.sin(i*2.3)*2,y=59-Math.abs(Math.sin(i*1.7))*3*k-k;o.push([Math.round(x),Math.round(y),DUST[i%3]],[Math.round(x)+1,Math.round(y),DUST[(i+1)%3]])}return o};
@@ -7745,7 +7747,7 @@ function frame(job,sex,hair,eye,dir,kind,i){const key=[job,sex,hair,eye,dir,kind
     else rend=sideR}
   try{const spr=rend(job,sex,f);if(kind==="die"&&i>=2){so.pix=rotPix(spr,i===2?-Math.PI/4:-Math.PI/2,i===2?6:14);if(i===4)fx=dustFx(1);if(i===5)fx=dustFx(2)}
     c=stageC(spr,fx,flip,so)}finally{HOV=EOV=null;XF=null}
-  if(cache.size>600)cache.clear();cache.set(key,c);return c}
+  if(cache.size>300)cache.clear();cache.set(key,c);return c}
 const atkMs=(job,sex)=>ATK(job,sex).map(o=>o.ms);
 return {frame,atkMs,SW,SH,OX,OY,FEET:60.5};
 })();
