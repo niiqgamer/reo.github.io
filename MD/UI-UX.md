@@ -767,3 +767,13 @@ Status effects on monsters are drawn in `drawMon` (helpers `stRecolor`, `stIceBa
 
 **Logging effects (v22h), green hologram (`HOLO_G`, drawn without additive blending so it stays green on any ground; Timber!! is cyan).** The 5 s cast is a melee wind-up too (`melee: true` → `physCast`, no spell circle): green motes rise and up to six green hologram logs appear one by one round the Fighter (`logCharge`). While the buff lasts, the Timber Logging built so far circle the Fighter as small green logs, faster and brighter near the limit (`logOrbit`); each log pops "Logging n/m". At the limit `fx` "bundle" (1.3 s): the logs fly together over the Fighter and are bound by two glowing ropes (0–0.35 s), the bundle (`holoBundle`) is hurled in an arc with a trail (to 0.7 s), then the 5 × 5 square lights green, three shockwave rings, two crack patterns, green and gold shards, a 0.4 s screen shake and "TIMBER LOGGING ×n!"; the damage lands on impact. The buff column shows Logging with the log count as its badge.
 
+## 32. Menu tablet (v23g, test)
+
+In landscape the 3 × 3 menu sits on a handheld tablet, **REO Pad** (`#pad` → `.pad-scr` → `#menu`). The bezel is always dark navy; the screen uses `--panel`, so it follows Light / Dim. The screen's top line shows the name (`t("pad_name")`), the clock (same text as the clock island) and a battery.
+
+- **Lift** (`S.menuHide` false, `#pad.lift`, about 1 s): the tablet swings up from below the screen edge (`padUp`: perspective rotateX 64° → −7° → 0, small overshoot), the screen turns on with a CRT line (`.pad-line`), then the top line and the 8 buttons pop in one by one (45 ms apart). Sound `padUp`.
+- **Lower** (`#pad.drop`, about 0.6 s): the screen collapses to a line and goes dark, then the tablet swings back down (`padDown`). Only then does `#botR` get `menu-off`; the toggle is hidden while it drops. Sound `padDown`.
+- The toggle above the tablet is a chevron; when the tablet is down it becomes a tablet icon with "Menu".
+- Loading a save shows the saved state with no animation. `prefers-reduced-motion` skips the animation.
+- Portrait is unchanged: `#pad` and `.pad-scr` are `display: contents`, so the menu is still the 8-button bottom bar.
+

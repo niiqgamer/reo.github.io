@@ -51,7 +51,10 @@
 - Equipment: 5 classes × 10 slots × 10 tiers × 5 rarities = **2,500** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
 
-## Changes in v23f (this update)
+## Changes in v23g (this update)
+- **Menu tablet (NIIQ, test).** In landscape the 3 × 3 menu now sits on a tablet, REO Pad. Lifting it swings it up from the screen edge, the screen turns on and the buttons pop in; lowering it turns the screen off and swings it down, leaving a "Menu" button. New sounds `padUp` / `padDown`. Portrait keeps the bottom bar. `UI-UX.md` §32, wiki.
+
+## Changes in v23f
 - **Beginner gear now drops (NIIQ).** Before this, gear drops picked only the four archetypes, so Beginner gear never dropped. Monsters Lv 1–20 (Elite +2; Fields 01–03 and Gadolith) now give Beginner gear for 25% of their gear pieces; the other 75% split evenly over the archetypes. Above Lv 20 nothing changes. Also applies to the party drop bonus and offline idle. Gear drop chances (3% / 12% / boss 2) are unchanged. `ITEMS.md` §4, wiki Items.
 
 ## Changes in v23e

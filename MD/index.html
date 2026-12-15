@@ -1208,6 +1208,43 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 .P #menu{grid-template-columns:repeat(8,1fr)}
 .P .mb span{font-size:8.6px}
 
+/* ---- menu tablet (v23g, test): the menu sits on a handheld tablet that is lifted up and lowered ---- */
+#pad{position:relative;padding:8px 8px 13px;border-radius:20px;background:linear-gradient(165deg,#3a4170,#1a1f3d 46%,#0d1028);border:1px solid rgba(160,175,255,.28);box-shadow:0 16px 34px rgba(4,6,20,.5),0 2px 0 rgba(255,255,255,.08) inset,0 -2px 0 rgba(0,0,0,.35) inset;transform-origin:50% 100%;pointer-events:auto}
+#pad::before{content:"";position:absolute;top:3px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#7fa2ff,#1b2350 70%)}
+#pad::after{content:"";position:absolute;bottom:5px;left:50%;width:30px;height:3px;margin-left:-15px;border-radius:2px;background:rgba(190,200,255,.35)}
+.pad-scr{position:relative;overflow:hidden;border-radius:13px;background:var(--panel);box-shadow:0 0 0 1px rgba(0,0,0,.4),0 0 14px rgba(110,140,255,.25)}
+.pad-scr::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(118deg,rgba(255,255,255,.16) 0,rgba(255,255,255,.05) 30%,transparent 31%,transparent 100%)}
+.pad-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 9px 0;font-size:9.5px;line-height:12px;color:var(--ink2)}
+.pad-top b{font-weight:600;letter-spacing:.06em;color:var(--accent)}
+.pad-top span{display:flex;align-items:center;gap:5px}.pad-top i{font-style:normal}
+.pad-bat{position:relative;width:14px;height:7px;border:1px solid currentColor;border-radius:2px;opacity:.8}
+.pad-bat::before{content:"";position:absolute;inset:1px 3px 1px 1px;border-radius:1px;background:#3ec27a}
+.pad-bat::after{content:"";position:absolute;right:-3px;top:1.5px;width:1.5px;height:2.5px;background:currentColor}
+#pad #menu{background:none;border:0;box-shadow:none;border-radius:0;-webkit-backdrop-filter:none;backdrop-filter:none;padding:6px 8px 8px}
+.pad-line{position:absolute;inset:0;z-index:3;pointer-events:none;background:#04060f;opacity:0}
+.pad-line::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:#cfe0ff;box-shadow:0 0 12px 3px #8fb0ff;transform:scaleX(0);opacity:0}
+#botR.menu-off #pad{display:none}
+#pad.lift{animation:padUp .62s cubic-bezier(.22,.9,.3,1.12) both}
+#pad.lift .pad-line{animation:scrOff .5s ease-out .2s both reverse}
+#pad.lift .pad-line::after{animation:scrLine .5s ease-out .2s both reverse}
+#pad.lift .mb,#pad.lift .pad-top{animation:mbIn .32s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(.5s + var(--i,0) * 45ms)}
+#pad.drop{animation:padDown .46s cubic-bezier(.55,0,.8,.3) .14s both}
+#pad.drop .pad-line{animation:scrOff .3s ease-in both}
+#pad.drop .pad-line::after{animation:scrLine .3s ease-in both}
+@keyframes padUp{0%{transform:perspective(760px) translateY(118%) rotateX(64deg) scale(.8);opacity:0}18%{opacity:1}68%{transform:perspective(760px) translateY(-5%) rotateX(-7deg) scale(1.02)}86%{transform:perspective(760px) translateY(1%) rotateX(2deg) scale(1)}100%{transform:none;opacity:1}}
+@keyframes padDown{0%{transform:none;opacity:1}22%{transform:perspective(760px) translateY(-4%) rotateX(-5deg)}82%{opacity:1}100%{transform:perspective(760px) translateY(118%) rotateX(64deg) scale(.8);opacity:0}}
+@keyframes scrOff{0%{opacity:0}40%{opacity:.9}100%{opacity:1}}
+@keyframes scrLine{0%{opacity:0;transform:scaleX(1) scaleY(18)}45%{opacity:1;transform:scaleX(1) scaleY(1)}85%{opacity:1;transform:scaleX(.04) scaleY(1)}100%{opacity:0;transform:scaleX(0)}}
+@keyframes mbIn{from{opacity:0;transform:translateY(7px) scale(.78)}}
+#botR.pad-dropping #menuTog{visibility:hidden}
+#menuTog.pad-tog{height:30px;padding:0 11px 0 9px;font-weight:600;color:var(--ink)}
+#menuTog.pad-tog svg{width:17px;height:17px}
+#botR:not(.menu-off) #menuTog.pad-tog{height:24px;padding:0 8px}
+.P #pad,.P .pad-scr,.P #botR.menu-off #pad{display:contents}
+.P .pad-top,.P .pad-line,.P #pad::before,.P #pad::after,.P .pad-scr::after{display:none}
+.P #pad #menu{background:var(--panel);border:1px solid var(--line);border-bottom:0;box-shadow:var(--shadow);border-radius:16px 16px 0 0;padding:4px 4px 6px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+@media (prefers-reduced-motion:reduce){#pad.lift,#pad.drop,#pad .pad-line,#pad .pad-line::after,#pad .mb,#pad .pad-top{animation-duration:.01s !important;animation-delay:0s !important}}
+
 /* idle: the size of a hotbar slot, gold, with a passing glint; the gear is a small badge on its corner */
 #idleDock{position:relative;display:block;width:46px;height:46px;flex:none}
 #idleDock .id-row{position:relative;display:block;width:46px;height:46px}
@@ -1827,7 +1864,7 @@ svg.ski{fill:none!important;stroke:#1b2030!important;stroke-width:1.6!important;
 
       <div id="botC"><div id="hotbar"></div><div id="idleDock"><button id="claimBtn" class="btn gold"></button><div class="id-row"><button id="idleBtn" class="idle-btn" aria-pressed="false"></button><button id="idleCfg" class="idle-cfg" aria-label="Idle settings"><svg viewBox="0 0 24 24"><g fill="currentColor"><circle cx="12" cy="12" r="6.3"/><rect x="10.4" y="1.6" width="3.2" height="5.2" rx="1" transform="rotate(0 12 12)"/><rect x="10.4" y="1.6" width="3.2" height="5.2" rx="1" transform="rotate(45 12 12)"/><rect x="10.4" y="1.6" width="3.2" height="5.2" rx="1" transform="rotate(90 12 12)"/><rect x="10.4" y="1.6" width="3.2" height="5.2" rx="1" transform="rotate(135 12 12)"/><rect x="10.4" y="1.6" width="3.2" height="5.2" rx="1" transform="rotate(180 12 12)"/><rect x="10.4" y="1.6" width="3.2" height="5.2" rx="1" transform="rotate(225 12 12)"/><rect x="10.4" y="1.6" width="3.2" height="5.2" rx="1" transform="rotate(270 12 12)"/><rect x="10.4" y="1.6" width="3.2" height="5.2" rx="1" transform="rotate(315 12 12)"/></g><circle cx="12" cy="12" r="2.7" fill="var(--gbg,#16207a)"/></svg></button></div></div></div>
 
-      <div id="botR"><button id="menuTog" class="menu-tog" aria-label="Menu"></button><div id="menu"></div></div>
+      <div id="botR"><button id="menuTog" class="menu-tog" aria-label="Menu"></button><div id="pad"><div class="pad-scr"><div class="pad-top"><b id="padName"></b><span><i id="padClock"></i><em class="pad-bat"></em></span></div><div id="menu"></div><span class="pad-line"></span></div></div></div>
 
       <div id="dlg" class="panel hidden">
         <canvas class="d-por" id="dPor" width="152" height="152"></canvas>
@@ -2956,6 +2993,7 @@ D2.en.net_on="Players online";D2.th.net_on="ผู้เล่นออนไล
 D2.en.net_map="Players on this map";D2.th.net_map="ผู้เล่นในแมพนี้";
 D2.en.menu_open="Menu";D2.th.menu_open="เมนู";
 D2.en.menu_hide="Hide menu";D2.th.menu_hide="ซ่อนเมนู";
+D2.en.pad_name="REO Pad";D2.th.pad_name="REO Pad";
 D2.en.ann_sys="System";D2.th.ann_sys="ระบบ";
 D2.en.ann_gm="GM";D2.th.ann_gm="GM";
 D2.en.ann_1="Welcome to Rare Earth Online! Gadolith, the Crystal Warden, waits in Gadolinium Field 03.";D2.th.ann_1="ยินดีต้อนรับสู่ Rare Earth Online! กาโดลิธ ผู้พิทักษ์คริสตัล รออยู่ที่ทุ่งแกโดลิเนียม 03";
@@ -3829,6 +3867,7 @@ D.jp={
   "net_map":"このマップのプレイヤー",
   "menu_open":"メニュー",
   "menu_hide":"メニューを隠す",
+  "pad_name":"REOパッド",
   "ann_sys":"システム",
   "ann_gm":"GM",
   "ann_1":"Rare Earth Onlineへようこそ！クリスタルの番人ガドリスが、ガドリニウム・フィールド03で待っています。",
@@ -4477,6 +4516,7 @@ const IC={
  rock:'<path d="M4 17l4-9 5 3 3-6 4 12z"/>',
  bars:'<path d="M5 20v-8M10 20V5M15 20v-10M20 20V8"/>',
  menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
+ tablet:'<rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M10.5 18.5h3"/><path d="M8.5 7h7M8.5 10.5h7M8.5 14h4"/>',
  chevD:'<path d="m6 9 6 6 6-6"/>',
  signal:'<path d="M4 20v-3M9 20v-6M14 20v-9M19 20v-12"/>',
  wifi:'<path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/>',
@@ -4685,6 +4725,8 @@ const AUD=(()=>{
     warn:t=>{tone(t,220,.14,"square",.2,sfxG);tone(t+.2,220,.14,"square",.2,sfxG)},
     slam:t=>{tone(t,110,.5,"sine",.6,sfxG,35);noise(t,.3,.4,200,sfxG)},
     err:t=>tone(t,160,.14,"square",.16,sfxG),
+    padUp:t=>{noise(t,.2,.06,2400,sfxG);tone(t+.34,880,.05,"square",.09,sfxG);tone(t+.4,1319,.09,"triangle",.12,sfxG)},   // v23g: tablet lifted (whoosh, screen boots)
+    padDown:t=>{tone(t,1175,.05,"square",.08,sfxG);tone(t+.05,659,.07,"square",.08,sfxG);noise(t+.14,.22,.05,1600,sfxG)},
     absorb:t=>{noise(t,.22,.07,4500,sfxG);tone(t+.12,1175,.16,"triangle",.16,sfxG,1760);[1568,2093,2637].forEach((f,i)=>tone(t+.2+i*.05,f,.12,"triangle",.11,sfxG))},   // v21d: crumble shards reach the player (whoosh, rising sparkle)
     absorbbig:t=>{noise(t,.3,.09,3500,sfxG);tone(t+.12,880,.22,"triangle",.18,sfxG,1760);[1319,1568,2093,2637,3136].forEach((f,i)=>tone(t+.2+i*.05,f,.16,"triangle",.12,sfxG))}
   };
@@ -10543,7 +10585,7 @@ $("#cin").addEventListener("keydown",e=>{e.stopPropagation();if(e.key==="Enter")
 
 /* ================= menu + windows ================= */
 const MENU=[["char","user"],["status","bars"],["inv","bag"],["skill","star"],["quest","scroll"],["social","users"],["shop","store"],["set","gear"]];
-function renderMenu(){$("#menu").innerHTML=MENU.map(([k,ic])=>`<button class="mb" data-w="${k}" title="${t("m_"+k)}">${svg(ic)}<span>${t("m_"+k)}</span></button>`).join("")}
+function renderMenu(){$("#padName").textContent=t("pad_name");$("#menu").innerHTML=MENU.map(([k,ic],i)=>`<button class="mb" data-w="${k}" style="--i:${i+1}" title="${t("m_"+k)}">${svg(ic)}<span>${t("m_"+k)}</span></button>`).join("")}
 $("#menu").addEventListener("click",e=>{const b=e.target.closest(".mb");if(!b)return;const k=b.dataset.w;if(winId===k)closeWin();else openWin(k)});
 const ITEMC={qi_scan:"#8ff0ff",red:"#e8475f",blue:"#3d7fe0",wing:"#e8f2ff",apple:"#e63b3b",mat_gel:"#b98cff",mat_shell:"#5fd8e8",mat_lens:"#ff8a3a",mat_ore:"#d8d2ff",mat_gel2:"#6cc8ff",mat_amber:"#ffb84a",mat_frost:"#bff0ff",mat_core:"#ffd76a",mat_gel3:"#9fe0ff",mat_rime:"#c8dcf0",mat_mag:"#9aa8ff",mat_gheart:"#bff4ff",mat_fault:"#c9b08a",mat_seismic:"#e8a85a",mat_tide:"#6ab8f0",mat_glyph:"#9fe8ff",mat_strata:"#a89478",mat_press:"#7fb8ff",mat_cinder:"#d8683a",mat_embercore:"#ff8a2a",mat_magma:"#c8401a",mat_lavaglass:"#ffb040",mat_relic:"#8a7060",mat_infernoshard:"#ff5a1a"};
 const SHOP=[["red",50],["blue",120],["wing",60],["apple",15]];
@@ -11459,7 +11501,7 @@ function renderNet(){
   const fc=NET.fps>=50?"g":NET.fps>=30?"y":"r",pc=NET.ping==null?"n":NET.ping<40?"g":NET.ping<120?"y":"r";
   const key=[NET.fps,NET.ping,tm,online,lang].join("|");if(key===renderNet.key)return;renderNet.key=key;
   const set=(k,v,c)=>{const e=$("#nsx_"+k);if(!e)return;const b=e.querySelector("b");b.textContent=v;b.className=c||"";const l=e.querySelector("em");if(l){const tt=t(l.dataset.l);if(l.textContent!==tt)l.textContent=tt}};
-  set("fps",NET.fps,fc);set("ping",NET.ping==null?"—":NET.ping,pc);set("on",num(online),"g");set("time",tm,"");
+  set("fps",NET.fps,fc);set("ping",NET.ping==null?"—":NET.ping,pc);set("on",num(online),"g");set("time",tm,"");const pc2=$("#padClock");if(pc2)pc2.textContent=tm;
   $("#netBar").title=NET.pingSim?t("st_sim"):"";
 }
 renderNet.key="";
@@ -11483,9 +11525,19 @@ function updateAnn(dt){
 
 /* ---- menu: collapsible in landscape ---- */
 function applyUiMode(){const r=document.documentElement;if(S.uiMode==="light")r.dataset.theme="light";else if(S.uiMode==="dim")r.dataset.theme="dark";else delete r.dataset.theme}
-function applyMenuState(){const r=$("#botR");r.classList.toggle("menu-off",!!S.menuHide);const b=$("#menuTog");b.innerHTML=S.menuHide?`${svg("menu")}<span>${t("menu_open")}</span>`:svg("chevD");b.title=t(S.menuHide?"menu_open":"menu_hide")}
+function applyMenuState(anim){
+  const r=$("#botR"),p=$("#pad"),b=$("#menuTog");
+  b.classList.add("pad-tog");b.innerHTML=S.menuHide?`${svg("tablet")}<span>${t("menu_open")}</span>`:svg("chevD");b.title=t(S.menuHide?"menu_open":"menu_hide");
+  if(!anim){p.classList.remove("lift","drop");r.classList.remove("pad-dropping");r.classList.toggle("menu-off",!!S.menuHide);return}
+  p.classList.remove("lift","drop");r.classList.remove("pad-dropping");void p.offsetWidth;
+  if(!S.menuHide){r.classList.remove("menu-off");p.classList.add("lift");AUD.sfx("padUp")}
+  else{p.classList.add("drop");r.classList.add("pad-dropping");AUD.sfx("padDown")}
+}
+$("#pad").addEventListener("animationend",e=>{if(e.target!==e.currentTarget)return;const p=e.currentTarget;
+  if(e.animationName==="padDown"){p.classList.remove("drop");$("#botR").classList.remove("pad-dropping");if(S.menuHide)$("#botR").classList.add("menu-off")}
+  else if(e.animationName==="padUp")setTimeout(()=>p.classList.remove("lift"),700)});
 $("#mmWorld").addEventListener("click",()=>{if(winId==="worldmap")closeWin();else openWin("worldmap")});
-$("#menuTog").addEventListener("click",()=>{S.menuHide=!S.menuHide;applyMenuState();save()});
+$("#menuTog").addEventListener("click",()=>{S.menuHide=!S.menuHide;applyMenuState(true);save()});
 
 /* ---- closing the game: save state, and remember when idle was left running ---- */
 function onLeave(){
