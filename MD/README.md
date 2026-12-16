@@ -51,7 +51,20 @@
 - Equipment: 12 gear types (14 worn positions) × 5 rarities × tiers (Beginner Lv 1 and 10; archetypes Lv 10–50 in steps of 10) = **1,320** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
 
-## Changes in v24 (this update)
+## Changes in v24b (this update)
+- **My Tablet button.** In landscape the REO Pad (3 × 3 menu) is gone because it repeated the tablet tabs. The button at the bottom right is now called **My Tablet** (แท็บเล็ตของฉัน), is the same size as the Chat pill, and lifts the tablet straight away on the last tab used. Portrait keeps the bottom bar. See `UI-UX.md` §32.
+- **Faster tablet.** It lifts in 0.42 s (was 0.62 s) and lowers at the same speed.
+- **Idle Settings tab.** Idle Settings is a tablet tab just before Settings; the gear badge on the Idle button opens it (landscape). See `IDLE.md`.
+
+## Changes in v24a
+- **Character Stats:** the Base Lv / Job Lv / HP / SP bar box is gone; the page now starts with stat points, then the basic stats. Level and Job Lv still show on the character card.
+- **Character Stats:** the title and guild rows at the bottom are gone. Reset sits alone at the far right and asks first; the first reset is free, then 1,000,000 Scandium each (`S.stResets`).
+- **Titles (mockup):** four titles; tap the Title pill to pick one in a small pop-up. The shown title goes in front of the name as "[Title] Name" on the card and on the hero's name tag (`S.title`). Bonuses do not apply yet.
+- **Costume:** the four slots are Head, Clothes, Weapon and Wings (still mockups).
+- **Skills:** the tree is a 5 × 4 frame (20 tiles) that fits the tablet page. Skill Info for a tile in column 4 or 5 opens on the left so it does not cover the tile.
+- **Light / Dim tablet:** every tablet page follows Settings > UI mode; a sun / moon button next to the palette switches it. See `UI-UX.md` (My Tablet).
+
+## Changes in v24
 - **Gear tiers every 10 levels.** Beginner gear at Lv 1 and Lv 10 only. Archetype gear at Lv 10, 20, 30, 40 and 50, with all five star rarities at each tier. Drops use the monster's level rounded down to a multiple of 10. The wiki Equipment tab has tier pills per class. Count: 1,320 pieces.
 - **Affixes follow the base.** Physical gear (Beginner, Fighter, Ranger) rolls ATK / ATK% / CRIT / HIT and STR-DEX-AGI; magic gear (Spellcaster, Supporter) rolls MATK / MATK% / INT / SP / HP. The class's primary stat is weighted ×3. `affWeights()`, `pickAff()`.
 - **Icons redesigned.** All 56 stackable items and all 60 gear designs (12 types × 5 classes) are new. Gear shows its part (head, body, weapon …) in its class palette, and the potions are coloured by what they restore. `images/items/` and `wiki.html` are regenerated from the same art.
