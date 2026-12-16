@@ -1337,10 +1337,13 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 .tb-btn.gold{background:linear-gradient(#ffe29a,#f2b84b);color:#5a3a06;box-shadow:0 2px 0 #b9852a}
 /* inventory */
 #tabScr .tb-body[data-p=inv]{container-type:size}
-#tabScr .tb-grid{--cell:min(calc((100cqw - 36px) / 5),calc((100cqh - 27px) / 4),96px);display:grid;grid-template-columns:repeat(5,var(--cell));grid-auto-rows:var(--cell);justify-content:start;gap:9px;padding:0;background:none;border:0}
-#tabScr .tb-it{position:relative;width:auto;height:auto;aspect-ratio:1;border-radius:15px;border:1.5px solid #eadccf;padding:0;cursor:pointer;display:grid;place-items:center;background:#fffcf8;box-shadow:0 3px 0 #e6d6c8;filter:none}
-#tabScr .tb-it .ii-ic{width:62%;height:62%;display:block}#tabScr .tb-it .ii-ic svg{width:100%;height:100%}
+#tabScr .tb-body[data-p=inv]{padding:3px 4px 5px 3px}
+/* v23g: five columns share the width and four rows share the height, so 20 items fill the page edge to edge */
+#tabScr .tb-grid{--gap:10px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:max(48px,calc((100cqh - 3 * var(--gap)) / 4));gap:var(--gap);padding:0;background:none;border:0}
+#tabScr .tb-it{position:relative;width:auto;height:auto;aspect-ratio:auto;border-radius:15px;border:1.5px solid #eadccf;padding:0;cursor:pointer;display:grid;place-items:center;background:#fffcf8;box-shadow:0 3px 0 #e6d6c8;filter:none}
+#tabScr .tb-it .ii-ic{width:34px;height:34px;display:block}#tabScr .tb-it .ii-ic svg{width:100%;height:100%}
 #tabScr .tb-it .ii-ic svg{filter:none}
+#tabScr .tb-it:has(.tb-it-st) .ii-ic{transform:translateY(-5px)}
 #tabScr .tb-it:hover{border-color:#cdb9e6;filter:none}
 #tabScr .tb-it.sel{border-color:var(--tp);box-shadow:0 3px 0 #e6d6c8,0 0 0 2px var(--tp)}
 #tabScr .tb-it.pick{border-color:#e0646f;box-shadow:0 3px 0 #e6d6c8,0 0 0 2px #e0646f;background:#fff4f5}
@@ -1348,6 +1351,7 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 #tabScr .tb-it-st{position:absolute;left:0;right:0;bottom:2px;text-align:center;font-size:12px;line-height:1;letter-spacing:0;color:var(--sc);-webkit-text-stroke:.6px #4a3d66;text-shadow:0 1px 0 rgba(40,30,70,.45);font-weight:700}
 .tb-it-rf{position:absolute;right:7px;top:5px;font-size:11px;font-weight:800;color:#c0751a}
 .tb-it-lk{position:absolute;left:6px;top:6px;width:14px;height:14px;color:var(--ti2)}.tb-it-lk svg{width:100%;height:100%;stroke:currentColor;fill:none;stroke-width:2}
+.tb-ph{border-radius:15px;border:1.5px dashed #eadccf;background:rgba(255,252,248,.45)}
 .tb-empty{grid-column:1/-1;margin:30px 0;text-align:center;color:var(--ti2)}
 /* status */
 .tb-pts{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1px var(--tl);font-size:13.5px;font-weight:700}
@@ -1375,17 +1379,18 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 .tb-li span{display:flex;align-items:center;gap:8px}.tb-li svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tb-li em{font-style:normal;font-size:11.5px;padding:2px 9px;border-radius:9px;background:#efe5ea;color:var(--ti2)}
 /* pages that still use their window content, and the item / skill info drawer: same look, no window frame */
-#tabScr .tb-embed.win{position:static;transform:none;display:block;width:auto;min-width:0;max-height:none;padding:0;border:0;border-radius:0;background:none;box-shadow:none;zoom:1;flex:none;
+#wins #tabScr .tb-embed.win{position:static;transform:none;display:block;width:auto;min-width:0;max-height:none;padding:0;border:0;border-radius:0;background:none;box-shadow:none;zoom:1;flex:none;
  --w-bg:#fbf4ee;--w-card:#fff;--w-edge:#fff;--w-line:#eadfd4;--w-grey:#d8cabd;--w-ink:#3d3354;--w-ink2:#8a7f9c;--w-blue:#6a58a0;--w-blue2:#54457f;--w-hover:#f4ecf9;--w-soft:#efe6f7;--w-sec2:#8a76b6;
  --w-row:#b4a6c8;--w-rowh:#a596bb;--w-stripe1:#eadfd4;--w-stripe2:#f3ebe3;--w-pill:#5b4a80;--w-btn-dark:#4b3d6e}
-#tabScr .tb-body.tb-embed.win{flex:1 1 auto;overflow:auto}
-#tabScr .tb-col.win{position:relative;flex:none;width:clamp(250px,29%,320px);display:flex;flex-direction:column;padding:14px 14px 12px;border-radius:24px;background:linear-gradient(#fffaf5,#f9efe7);box-shadow:0 4px 0 rgba(20,14,50,.25),inset 0 1px 0 #fff}
+#wins #tabScr .tb-body.tb-embed.win{flex:1 1 auto;overflow:auto}
+#wins #tabScr .tb-col.win{position:relative;flex:none;width:clamp(250px,29%,320px);display:flex;flex-direction:column;padding:14px 14px 12px;border-radius:24px;background:#fffaf5;box-shadow:none}
+#tabScr .tb-col .inf-act{flex-wrap:wrap;justify-content:flex-end;row-gap:6px}
 .tb-ph{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;color:var(--ti2);font-size:13px;padding:0 20px}
 .tb-ph svg{width:42px;height:42px;stroke:#cdb9e6;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .tb-main.inv .tb-chip{padding:0 11px;height:30px;font-size:12.5px}
 .tb-main.inv .tb-hint{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tb-main.inv .tb-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.tb-main.inv .tb-chip{flex:none}
-#tabScr .tb-info.win{position:absolute;right:0;top:0;bottom:0;width:350px;display:flex;flex-direction:column;padding:12px 14px;border-radius:24px;background:linear-gradient(#fffaf5,#f6ece4);box-shadow:-10px 0 30px rgba(20,14,50,.25),0 4px 0 rgba(20,14,50,.25);z-index:2;animation:tbInfo .22s ease both}
+#wins #tabScr .tb-info.win{position:absolute;right:0;top:0;bottom:0;width:350px;display:flex;flex-direction:column;padding:12px 14px;border-radius:24px;background:linear-gradient(#fffaf5,#f6ece4);box-shadow:-10px 0 30px rgba(20,14,50,.25),0 4px 0 rgba(20,14,50,.25);z-index:2;animation:tbInfo .22s ease both}
 @keyframes tbInfo{from{opacity:0;transform:translateX(24px)}}
 .tb-ih{display:flex;align-items:center;justify-content:space-between;flex:none;margin-bottom:8px}.tb-ih b{font-size:18px;font-weight:800}
 .tb-ix{width:32px;height:32px;border-radius:50%;border:0;background:#efe5ea;color:var(--ti);font-size:20px;line-height:1;cursor:pointer}
@@ -3026,8 +3031,8 @@ D2.en.at_fighter="Plate Armor";D2.th.at_fighter="เกราะแผ่น";
 D2.en.at_ranger="Leather Armor";D2.th.at_ranger="เกราะหนัง";
 D2.en.at_spellcaster="Robe";D2.th.at_spellcaster="ชุดคลุม";
 D2.en.at_supporter="Cleric Vestment";D2.th.at_supporter="ชุดนักบวช";
-D2.en.m_inv="Inventory";D2.th.m_inv="คลังของ";
-D2.en.w_inv="Inventory";D2.th.w_inv="คลังของ";
+D2.en.m_inv="Inventory";D2.th.m_inv="ไอเท็ม";
+D2.en.w_inv="Inventory";D2.th.w_inv="ไอเท็ม";
 D2.en.cat_gear="Equipment";D2.th.cat_gear="อุปกรณ์";
 D2.en.cat_use="Consumable";D2.th.cat_use="ใช้ได้";
 D2.en.cat_mat="Material";D2.th.cat_mat="วัสดุ";
@@ -3047,7 +3052,7 @@ D2.en.quest_nosell="Quest items cannot be sold or discarded.";D2.th.quest_nosell
 D2.en.rq_lv="Level {n}";D2.th.rq_lv="เลเวล {n}";
 D2.en.rq_arch="Class: {a}";D2.th.rq_arch="อาชีพ: {a}";
 D2.en.rq_stat="{k} {n} (you have {c})";D2.th.rq_stat="{k} {n} (คุณมี {c})";
-D2.en.inv_full="Inventory is full.";D2.th.inv_full="คลังของเต็มแล้ว";
+D2.en.inv_full="Inventory is full.";D2.th.inv_full="ช่องไอเท็มเต็มแล้ว";
 D2.en.eq_cannot="You don't meet the requirements.";D2.th.eq_cannot="ยังไม่ตรงตามเงื่อนไข";
 D2.en.eq_done="Equipped {n}";D2.th.eq_done="สวมใส่ {n} แล้ว";
 D2.en.eq_off="Unequipped.";D2.th.eq_off="ถอดแล้ว";
@@ -3164,7 +3169,7 @@ D2.en.tb_inv_hint="Tap for info · double-tap to use or equip · hold to pick it
 D2.en.tb_st_hint="The higher a stat, the more points the next +1 costs. Reset is free while testing.";D2.th.tb_st_hint="ยิ่งค่าสูง ยิ่งใช้แต้มมากขึ้นต่อการอัพ 1 ขั้น รีเซ็ตได้ฟรีระหว่างทดลองระบบ";
 D2.en.tb_sub="Sub-stats";D2.th.tb_sub="ค่าสถานะย่อย";
 D2.en.tb_cost="Cost {n}";D2.th.tb_cost="ใช้ {n}";
-D2.en.tb_char_hint="Tap a worn piece for its info. Change gear from Inventory.";D2.th.tb_char_hint="แตะอุปกรณ์ที่สวมอยู่เพื่อดูข้อมูล เปลี่ยนอุปกรณ์ได้ที่หน้าคลังของ";
+D2.en.tb_char_hint="Tap a worn piece for its info. Change gear from Inventory.";D2.th.tb_char_hint="แตะอุปกรณ์ที่สวมอยู่เพื่อดูข้อมูล เปลี่ยนอุปกรณ์ได้ที่หน้าไอเท็ม";
 D2.en.tb_st_str="Strength";D2.th.tb_st_str="ความแข็งแรง";
 D2.en.tb_st_agi="Agility";D2.th.tb_st_agi="ความว่องไว";
 D2.en.tb_st_vit="Vitality";D2.th.tb_st_vit="ความอดทน";
@@ -11055,7 +11060,8 @@ const TB_PAGE={
   const top=`<div class="tb-chips">${chips}</div><div class="tb-bar"><span>${fmt("tb_items",{n:all.length})}</span><span class="tb-cap${used>=mx?" full":""}">${fmt("inv_slots",{u:used,m:mx})}</span><span class="grow"></span><button class="tb-btn sm" data-act="invsort" title="${t("inv_sort_tip")}">${sortL}</button></div>`;
   const foot=(invMulti?`<span class="tb-hint on">${fmt("lt_sel",{n:x.n,t:num(x.total)})}</span><button class="tb-btn sm" data-act="invmulti">${t("lt_cancel")}</button>`:`<span class="tb-hint" title="${t("tb_inv_hint")}">${t("tb_inv_hint")}</span>`)
     +`<button class="tb-btn sm green" data-act="invexp">${t("lt_expand")}</button><button class="tb-btn sm red" data-act="invsellbtn">${t("lt_sell")}</button>`;
-  return [top,`<div class="tb-grid inv-grid${invMulti?" multi":""}">${cells||`<p class="tb-empty">${t("tb_empty")}</p>`}</div>`,foot]},
+  const ph=cells?`<i class="tb-ph"></i>`.repeat(Math.max(20,Math.ceil(all.length/5)*5)-all.length):"";
+  return [top,`<div class="tb-grid inv-grid${invMulti?" multi":""}">${cells?cells+ph:`<p class="tb-empty">${t("tb_empty")}</p>`}</div>`,foot]},
  status:()=>{
   const d=pd(),free=statFree();
   const top=`<div class="tb-pts"><span>${t("lt_left")}</span><b>${free}</b><span class="grow"></span><button class="tb-btn sm${S.autoStat?" on":""}" data-act="stAuto" title="${t(S.autoStat?"stAutoOn":"stAutoOff")}">${t("lt_auto")}</button><button class="tb-btn sm red" data-act="stReset">${t("lt_reset")}</button></div>`;
