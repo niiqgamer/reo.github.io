@@ -77,4 +77,13 @@ With `m` as above: Mainhand ATK m×2.2 (Spellcaster: MATK); Body DEF m×0.9, HP 
 
 ## 6. Open questions
 1. Overhead and Aura are drawn only as icons; the hero sprite does not show them yet.
-2. Costume and Title on the tablet character card are mockups (see `UI-UX.md` §32b).
+2. Title on the tablet character card is a mockup (see `UI-UX.md` §32b). Costume slots work since v24d (Wings only so far; see "Costumes" below).
+
+## 7. Costumes (v24d)
+- Four costume slots: **Head, Clothes, Weapon, Wings** (`COS_SLOTS`). Costumes are looks only: no stats, no CP, not in the bag.
+- Catalog `COS` (id → slot, price, icon). State `S.cos = {own:{id:1}, on:{slot:id}}` (old saves get it empty).
+- Bought once in the Shop (Scandium tab, "Costumes" heading; `cosBuy`) and worn at once. `cosWear` toggles; a costume slot (`cosSlot`) takes the worn one off, or wears the first owned one, or points to the Shop.
+- | Costume | Slot | Price | Drawn by |
+  |---|---|---|---|
+  | Wings of Pure Light / ปีกแห่งแสงบริสุทธิ์ (`wingWhite`) | Wings | 1,000 Scandium (placeholder) | `PXW` on the pixel hero (`PIXEL-HEROES.md`) |
+- Shown only on the pixel hero (Settings > Pixel hero on). The code-drawn hero, the sprite sheets and other players do not show costumes yet.

@@ -27,7 +27,7 @@ if n != 1:
 page.write_text(new, encoding="utf-8")
 print(f"hero-poses.html: copied {code.count(chr(10)) + 1} lines from index.html")
 
-# v24 costume test sheet: the pixel hero module (PXH) goes into costume-wings.html
+# costume test sheet: the pixel hero (PXH) and the costume wings (PXW) go into costume-wings.html
 p0 = find(lambda l: l.startswith("const PXH=(()=>{"))
 p1 = find(lambda l: l == "})();", p0)
 pxh = "\n".join(src[p0:p1 + 1])
@@ -38,5 +38,12 @@ if page2.exists():
                        lambda m: m.group(1) + pxh + "\n" + m.group(2), html2, flags=re.S)
     if n2 != 1:
         raise SystemExit("hero-poses-sync: BEGIN/END PXH markers not found in costume-wings.html")
+    w0 = find(lambda l: l.startswith("const PXW=(()=>{"))
+    w1 = find(lambda l: l == "})();", w0)
+    pxw = "\n".join(src[w0:w1 + 1])
+    new2, n3 = re.subn(r"(/\* BEGIN PXW CODE[^\n]*\*/\n).*?(/\* END PXW CODE \*/)",
+                       lambda m: m.group(1) + pxw + "\n" + m.group(2), new2, flags=re.S)
+    if n3 != 1:
+        raise SystemExit("hero-poses-sync: BEGIN/END PXW markers not found in costume-wings.html")
     page2.write_text(new2, encoding="utf-8")
-    print(f"costume-wings.html: copied {pxh.count(chr(10)) + 1} lines of PXH from index.html")
+    print(f"costume-wings.html: copied {pxh.count(chr(10)) + 1} lines of PXH and {pxw.count(chr(10)) + 1} of PXW from index.html")

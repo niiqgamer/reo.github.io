@@ -871,6 +871,14 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 .cos-soon{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.07);text-align:center}
 .cos-soon svg{width:22px;height:22px;stroke:var(--pv2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .cos-soon span{color:var(--ink2);font-size:12.5px}
+.cos-soon .btn{margin-top:6px}.cos-list{width:100%}
+.cos-ic{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
+.cos-dot{background:linear-gradient(160deg,#3a3f86,#232657)!important;padding:3px;overflow:hidden}
+.cos-row.on .cos-dot{box-shadow:0 0 0 2px #e9c46a}
+.shop-h{margin:12px 2px 4px;font-weight:800;font-size:13px;color:var(--pv2,#b9a8ff);letter-spacing:.03em}
+.shop-note{margin-top:6px;font-size:12px}
+.tb-cs.on{border-style:solid;border-color:#e9c46a;background:linear-gradient(160deg,#3a3f86,#232657);color:#ffe7a8}
+.tb-cs.on .cos-ic{width:88%;height:auto;flex:1;min-height:0}
 .st-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .st-top>b{flex:1;text-align:center;font-size:18px;letter-spacing:.03em;text-transform:uppercase;color:#fff}
 .st-panel .rec-row{border-bottom-color:rgba(150,165,240,.3)}
@@ -4728,6 +4736,15 @@ let lang=(window.REO_AUTH&&window.REO_AUTH.lang)||"th";
  "skd_forbear":["Make the mind steady as a bear, afraid of no blow. Physical hits do not make you flinch, so you can run or strike back. After 7 hits Forbear breaks.","ทำจิตใจให้มั่นคงดั่งหมี ไม่เกรงกลัวต่อการโจมตีใดใด เมื่อถูกโจมตีโดย Physical Attack ร่างกายจะไม่ชะงัก ทำให้สามารถหนี หรือโจมตีกลับได้อย่างง่าย แต่หากถูกโจมตีมากกว่า 7 ครั้ง Forbear จะหายไป","熊のように揺るがぬ心。物理攻撃を受けても怯まず、逃げることも反撃することもたやすい。7回を超えて攻撃を受けるとフォーベアは解ける。"],
  "si_fbr":["{a} s, MDEF +{b}% · no flinch for 7 hits · SP {c}","ระยะเวลา {a} วินาที, MDEF +{b}% · ไม่ชะงัก 7 ครั้ง · SP {c}","{a} 秒、MDEF +{b}% · 7回まで怯まない · SP {c}"],
  "fx_fb_end":["Forbear broke","Forbear หายไป","フォーベア解除"]};for(const k in L){D.en[k]=L[k][0];D.th[k]=L[k][1];D.jp[k]=L[k][2]}}
+/* v24d: costumes (shop, slots, Wear / Remove) */
+{const L={cos_wingWhite:["Wings of Pure Light","ปีกแห่งแสงบริสุทธิ์","純光の翼"],shop_cos:["Costumes","คอสตูม","コスチューム"],
+ cos_wear:["Wear","สวม","着る"],cos_off:["Remove","ถอด","外す"],cos_owned:["Owned","มีแล้ว","所持"],cos_wearing:["Wearing","กำลังสวม","着用中"],
+ cos_bought:["Bought {i}! You are wearing it now. Change it in the Costume slots.","ซื้อ{i}แล้ว! สวมให้เลย เปลี่ยนได้ที่ช่องคอสตูม","{i}を購入しました！今着ています。コスチューム欄で変えられます。"],
+ cos_on_t:["Wearing {i}","สวม{i}แล้ว","{i}を着ました"],cos_off_t:["Took off {i}","ถอด{i}แล้ว","{i}を外しました"],
+ cos_get_shop:["Buy costumes in the Shop (Scandium tab).","ซื้อคอสตูมได้ที่ร้านค้า (แท็บ Scandium)","コスチュームはショップ（スカンジウム）で買えます。"],
+ cos_none_t:["No costumes yet","ยังไม่มีคอสตูม","コスチュームはまだありません"],cos_none_d:["Buy one in the Shop, then wear it here.","ซื้อที่ร้านค้า แล้วมาสวมที่นี่","ショップで買って、ここで着られます。"],
+ cos_to_shop:["Go to Shop","ไปร้านค้า","ショップへ"],cos_note:["Costumes change your look only (no stats). Shown on the pixel hero.","คอสตูมเปลี่ยนแค่หน้าตา (ไม่มีค่าสถานะ) · แสดงบนตัวละครพิกเซล","コスチュームは見た目だけ（ステータスなし）。ピクセルヒーローに表示されます。"]
+};for(const k in L){D.en[k]=L[k][0];D.th[k]=L[k][1];D.jp[k]=L[k][2]}}
 /* v24a: costume slots, stat reset confirm, title picker, light / dim tablet panels */
 {const L={tb_cos_head:["Head","หัว","頭"],tb_cos_body:["Clothes","เสื้อผ้า","服"],tb_cos_weapon:["Weapon","อาวุธ","武器"],tb_cos_wing:["Wings","ปีก","翼"],
  tb_st_hint:["The higher a stat, the more points the next +1 costs. The first reset is free; each one after costs 1,000,000 Scandium.","ยิ่งค่าสูง ยิ่งใช้แต้มมากขึ้นต่อการอัพ 1 ขั้น · รีเซ็ตครั้งแรกฟรี ครั้งต่อไปครั้งละ 1,000,000 Scandium","数値が高いほど次の+1に必要なポイントが増えます。初回リセットは無料、2回目以降は1回1,000,000スカンジウム。"],
@@ -6639,7 +6656,7 @@ const SAVE_KEY=AUTH.saveKey,OLD_KEY=AUTH.oldKey;
 const gameState={lv:1,exp:0,jlv:1,jexp:0,hp:420,sp:120,sc:1250,y:0,la:0,arch:"beginner",basicLv:1,stats:REOC.autoStats("beginner",1),autoStat:true,
   inv:{red:50,blue:50,wing:2,apple:8,mat_gel:0,mat_shell:0,mat_lens:0,mat_ore:0,mat_gel2:0,mat_amber:0,mat_frost:0,mat_core:0,mat_gel3:0,mat_rime:0,mat_mag:0,mat_gheart:0},
   q:{main:{s:"active",st:0,p:0,n:0}},pins:["main"],kills:0,deaths:0,idle:false,vip:false,sess:{t:0,kills:0,base:0,job:0,sc:0,mats:0,items:{},gear:0},offline:null,visited:{town:1},uiMode:"system",invPacks:0,menuHide:false,gm:false,
-  sound:true,music:true,gfx:"hi",dmgFont:"classic",dmgSize:"m",look:"custom",app:null,pxHero:true,autoIdle:true,bag:[],equip:null,uidN:1,skLv:{},hot:null,hotArch:"",store:{inv:{},bag:[]}};
+  sound:true,music:true,gfx:"hi",dmgFont:"classic",dmgSize:"m",look:"custom",app:null,pxHero:true,autoIdle:true,bag:[],equip:null,cos:{own:{},on:{}},uidN:1,skLv:{},hot:null,hotArch:"",store:{inv:{},bag:[]}};
 const S=gameState;
 /* ---- combat state: buffs, cooldowns, derived stats (REOC) ---- */
 const BF={accel:0,accelV:null,star:0,starV:0,logging:0,logN:0,logPer:0,logMax:0,forbear:0,fbV:0,fbN:0,focus:0,focusV:0,overEn:0,overEnV:0,warCry:0,blessing:0,leap:0,leapShot:false,shield:0,momentum:0,momT:0,zone:null,regen:0,herbAtk:0,herbDef:0,sage:0,burn:0,burnDps:0,burnAcc:0,slow:0};
@@ -8415,9 +8432,83 @@ const atkMs=(job,sex)=>ATK(job,sex).map(o=>o.ms);
 return {frame,atkMs,SW,SH,OX,OY,FEET:60.5};
 })();
 
+/* ================= v24d costume wings (Wings of Pure Light): pixel renderer =================
+   Also copied into costume-wings.html by hero-poses-sync.py (that sheet adds an SVG renderer on the same geometry).
+   Units are 48-grid sprite pixels; layers are rasterised on the hero's fine grid (RF = 2). A wing is flat: local u runs out
+   along the span, v down, root on the shoulder blade. Each view turns the wing plane about the body (facing psi, sweep beta):
+   an affine map, so projected polygons are rasterised. Far parts sit a little higher on screen (TILT, the top-down camera). */
+const PXW=(()=>{
+const RF=2,TILT=.35,ROOT_Y=33,DEG=Math.PI/180;
+const ARM=q=>[1.5+13*q,-1.5-11*q];   // wing bone: q 0 = root, 1 = wrist
+function tier(n,a0,a1,L0,L1,w0,w1,q0,q1,tone){const o=[];for(let i=0;i<n;i++){const k=i/(n-1),q=q0+(q1-q0)*k;o.push({r:ARM(q),a:(a0+(a1-a0)*k)*DEG,L:L0+(L1-L0)*k,w:w0+(w1-w0)*k,tone})}return o.reverse()}   // bottom feather first, so upper feathers lie on top
+const TIERS=[tier(11,-40,86,32,16,8.6,6.6,1,.05,0),tier(9,-27,78,22,11.5,7.6,5.6,.86,.05,1),tier(7,-14,70,12.5,7.5,6.4,4.6,.72,.05,2)];
+function feather(f){const p=[],q=[],N=12;for(let i=0;i<=N;i++){const t=i/N,a=f.a+14*DEG*t,
+    hw=f.w/2*(t<.2?Math.pow(Math.sin(t/.2*Math.PI/2),.7):Math.pow(1-Math.pow((t-.2)/.8,2.2),.75)),
+    x=f.r[0]+Math.cos(f.a+11*DEG*t)*f.L*t,y=f.r[1]+Math.sin(f.a+11*DEG*t)*f.L*t,nx=-Math.sin(a),ny=Math.cos(a);
+    p.push([x-nx*hw*.8,y-ny*hw*.8]);q.push([x+nx*hw*1.15,y+ny*hw*1.15])}
+  return p.concat(q.reverse())}
+const BAND=(()=>{const p=[],q=[];for(let i=0;i<=10;i++){const k=i/10,[x,y]=ARM(k*1.06),w=2.6*(1-k*.35);p.push([x-w*.45,y-w*.9]);q.push([x+w*.45,y+w*.9])}return p.concat(q.reverse())})();
+const HORN=[[-.5,5],[1,0],[3,-4.5],[6,-9],[9.5,-12.5],[15,-19.5],[11.5,-11],[8,-6.5],[5,-2],[3,2.5],[1.5,6.5]];
+const STAR=(cx,cy,w,h)=>{const o=[];for(let i=0;i<8;i++){const a=i*Math.PI/4-Math.PI/2,r=i%2?.28:1;o.push([cx+Math.cos(a)*w*r,cy+Math.sin(a)*h*r])}return o};
+/* parts in draw order: 3 feather tiers (tone 0 long, 1 middle, 2 coverts), the white band over the roots (3), the gold horn (4) */
+const WING=[...TIERS.map((T,i)=>({tier:i,parts:T.map(feather),tones:T.map(f=>f.tone)})),{tier:3,parts:[BAND],tones:[3]},{tier:4,parts:[HORN],tones:[4]}];
+/* the view: dir 0..7 = S,SE,E,NE,N,NW,W,SW, flap phase ph 0..1, bob = sprite rows the shoulders move (walk -1, sit +9 / +11) */
+function wingRig(dir,ph,bob=0){const psi=dir*Math.PI/4,sp=Math.sin(psi),cp=Math.cos(psi),F=[sp,cp],RC=[-cp,sp],
+  side=Math.pow(Math.abs(sp),6),fl=Math.sin(ph*Math.PI*2),beta=(18+50*side-9*fl)*DEG,out=[];   // side views sweep the wings back so they read as wings
+  for(const s of [1,-1]){const d=[s*Math.cos(beta)*RC[0]-Math.sin(beta)*F[0],s*Math.cos(beta)*RC[1]-Math.sin(beta)*F[1]],
+    rx=24+s*3*RC[0]-2.5*F[0],rz=s*3*RC[1]-2.5*F[1];
+    out.push({s,dx:d[0],dz:d[1],rx,rz,ry:ROOT_Y+bob-TILT*rz-fl*.6,mz:rz+12*d[1]})}
+  out.sort((a,b)=>a.mz-b.mz);   // far wing first
+  return {wings:out,fl,ph,bob,zb:3.5+3*Math.abs(sp),back:F[1]<-.3,psi}}   // zb: parts nearer than this are drawn over the hero
+const tierTh=(r,tier)=>(14*r.fl+(tier===0?4*Math.sin((r.ph-.12)*Math.PI*2):tier===1?2*Math.sin((r.ph-.06)*Math.PI*2):0))*DEG;   // flap ±14°, outer feathers trail
+function mat(w,th){const c=Math.cos(th),s=Math.sin(th),t=TILT*w.dz;return [w.dx*c,-s+t*c,w.dx*s,c+t*s,w.rx,w.ry]}   // (u,v) -> sprite (X,Y): a,b,c,d,e,f
+const ap=(m,[u,v])=>[m[0]*u+m[2]*v+m[4],m[1]*u+m[3]*v+m[5]];
+const uRot=(th,[u,v])=>u*Math.cos(th)+v*Math.sin(th);
+/* ---- pixel layers: a PW x PH (48-grid) work area with the sprite's (0,0) at (SPX,SPY) ---- */
+const PW=160,PH=128,SPX=56,SPY=40,W=PW*RF,H=PH*RF;
+/* palette: 1-4 white ramp (h b s d), 5 line between feathers, 6 outer outline; 7-10 gold ramp, 11 gold outline */
+const PAL=[null,"#ffffff","#eceef9","#d0d2e8","#a6a8cc","#9a9cc4","#34324f","#fff2b0","#f0c75a","#c69232","#8a5e1c","#3a2608"].map(h=>h&&[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)));
+const col=new Uint8Array(W*H),lay=new Uint8Array(W*H),mark=new Int32Array(W*H);let mid=0;
+function put(poly,tone,front){const xs=poly.map(p=>p[0]*RF),ys=poly.map(p=>p[1]*RF),n=xs.length,list=[];mid++;
+  const x0=Math.max(0,Math.floor(Math.min(...xs))),x1=Math.min(W,Math.ceil(Math.max(...xs))+1),y0=Math.max(0,Math.floor(Math.min(...ys))),y1=Math.min(H,Math.ceil(Math.max(...ys))+1);
+  for(let y=y0;y<y1;y++){const Y=y+.5;for(let x=x0;x<x1;x++){const X=x+.5;let ins=false;
+    for(let i=0,j=n-1;i<n;j=i++)if((ys[i]>Y)!==(ys[j]>Y)&&X<(xs[j]-xs[i])*(Y-ys[i])/(ys[j]-ys[i])+xs[i])ins=!ins;
+    if(ins){const k=y*W+x;mark[k]=mid;list.push(k)}}}
+  const run=(x,y,dx,dy)=>{let c=0;while(c<3){x+=dx;y+=dy;if(x<0||y<0||x>=W||y>=H||mark[y*W+x]!==mid)break;c++}return c};
+  const g=tone===4,o=g?6:0,out=new Uint8Array(list.length);
+  list.forEach((k,i)=>{const x=k%W,y=(k/W)|0,dU=run(x,y,0,-1),dD=run(x,y,0,1),dL=run(x,y,-1,0),dR=run(x,y,1,0);let c;
+    if(tone===0){c=3;if(dU<2)c=2;if(dD<1)c=4}
+    else if(tone===1){c=2;if(dU<1||dL<1)c=1;if(dD<1)c=3}
+    else if(tone<4){c=1;if(dD<1)c=2}
+    else{c=2;if(dU<1||dL<1)c=1;if(dD<1||dR<1)c=3;if(dD<1&&dR<1)c=4}
+    c+=o;
+    for(const [ax,ay] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+ax,ny=y+ay;if(nx<0||ny<0||nx>=W||ny>=H)continue;const q=ny*W+nx;if(mark[q]!==mid&&col[q]){c=g?10:5;break}}   // edge against an earlier part
+    out[i]=c});
+  list.forEach((k,i)=>{col[k]=out[i];lay[k]=front?1:0})}
+function layer(L){let x0=W,y0=H,x1=-1,y1=-1;for(let y=0;y<H;y++)for(let x=0;x<W;x++){const k=y*W+x;if(col[k]&&lay[k]===L){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}}
+  if(x1<0)return null;const w=x1-x0+1,h=y1-y0+1,cv=document.createElement("canvas");cv.width=w;cv.height=h;const cx=cv.getContext("2d"),im=cx.createImageData(w,h),d=im.data;
+  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const k=y*W+x;if(!col[k]||lay[k]!==L)continue;const p=PAL[col[k]],o=((y-y0)*w+x-x0)*4;d[o]=p[0];d[o+1]=p[1];d[o+2]=p[2];d[o+3]=255}
+  cx.putImageData(im,0,0);return {cv,x:x0/RF-SPX,y:y0/RF-SPY,w:w/RF,h:h/RF}}   // placement in sprite px (48-grid) from the sprite's (0,0)
+const cache=new Map();
+/* one flap frame: fi 0..7 (8 per beat). Returns {b, f}: the layers behind and in front of the hero, or null */
+function frame(dir,fi,bob=0){const key=dir+"|"+fi+"|"+bob;let c=cache.get(key);if(c)return c;
+  col.fill(0);lay.fill(0);const r=wingRig(dir,fi/8,bob);
+  for(const w of r.wings)for(const P of WING){const th=tierTh(r,P.tier),m=mat(w,th);
+    P.parts.forEach((poly,i)=>{const cu=poly.reduce((a,p)=>a+uRot(th,p),0)/poly.length;
+      put(poly.map(p=>{const [X,Y]=ap(m,p);return [X+SPX,Y+SPY]}),P.tones[i],w.rz+cu*w.dz>r.zb)})}
+  if(r.back)put(STAR(SPX+24,ROOT_Y+bob+SPY+2,2.6,5),4,true);   // gold star on the back
+  const add=[];for(let y=0;y<H;y++)for(let x=0;x<W;x++){const k=y*W+x;if(col[k])continue;   // outer outline, on the layer of the pixel it touches
+    for(const [ax,ay] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+ax,ny=y+ay;if(nx<0||ny<0||nx>=W||ny>=H)continue;const q=ny*W+nx;if(col[q]){add.push(k,col[q]>=7?11:6,lay[q]);break}}}
+  for(let i=0;i<add.length;i+=3){col[add[i]]=add[i+1];lay[add[i]]=add[i+2]}
+  c={b:layer(0),f:layer(1)};if(cache.size>160)cache.clear();cache.set(key,c);return c}
+/* draws one layer for a hero whose sprite (0,0) is at screen (X0,Y0), p screen px per sprite px */
+function draw(g,L,X0,Y0,p){if(!L)return;const sm=g.imageSmoothingEnabled;g.imageSmoothingEnabled=false;
+  g.drawImage(L.cv,Math.round(X0+L.x*p),Math.round(Y0+L.y*p),Math.round(L.w*p),Math.round(L.h*p));g.imageSmoothingEnabled=sm}
+return {frame,draw,wingRig,tierTh,mat,WING,TIERS,STAR,ROOT_Y,TILT,DEG};
+})();
 const PXJ={beginner:"beginner",fighter:"fighter",ranger:"ranger",spellcaster:"caster",supporter:"support"};
 const PX_K=3.6;   // sprite px -> 256 px hero-frame units, so the pixel hero stands as tall as the code-drawn one
-let pxWarm=null;   // frames still to pre-render for the current look: one is built per drawn frame so turning never stalls
+let pxWarm=null,wingWarm={k:null,q:[]};   // frames still to pre-render for the current look: one is built per drawn frame so turning never stalls
 /* hair style follows the job; with the "custom" look the creator's hair and eye colours recolour it, otherwise the job's own colours */
 function pxLook(){const job=PXJ[S.arch]||"beginner",cust=heroCustom(),sex=cust?S.app.sex:S.look==="female"?"f":S.look==="male"?"m":(S.app?S.app.sex:"m");
   return {job,sex,hair:cust?APP_HAIR[S.app.hc]:null,eye:cust?APP_EYE[S.app.ec]:null}}
@@ -8438,12 +8529,19 @@ function drawHeroPx(c,X,Y,sc,o){
   if(!pxWarm||pxWarm.key!==key){pxWarm={key,q:[]};for(let d=0;d<8;d++){pxWarm.q.push([d,"idle",0],[d,"blink",0],[d,"sit",0],[d,"sit",1],[d,"hit",0],[d,"hit",1]);for(let w=0;w<4;w++)pxWarm.q.push([d,"walk",w]);ms.forEach((_,a)=>pxWarm.q.push([d,"atk",a]))}}
   const cv=PXH.frame(L.job,L.sex,L.hair,L.eye,dir,kind,i);
   if(pxWarm.q.length){const [d,k,n]=pxWarm.q.shift();PXH.frame(L.job,L.sex,L.hair,L.eye,d,k,n)}
+  /* v24d costume wings: flap 8 frames a beat (0.55 beats/s); the shoulders follow the walk bob and the sit / kneel drop; hidden while lying dead */
+  let WL=null;if(!o.noWing&&cosOn("wing")&&!(kind==="die"&&i>=2)){const side=dir===2||dir===6,bob=kind==="walk"?(i%2?-1:0):kind==="sit"||(kind==="die"&&i===1)?(side?11:9):0;
+    WL=PXW.frame(dir,o.still?2:Math.floor((((T+(c.seed||0))*.55)%1)*8),bob);
+    if(!wingWarm.q.length&&wingWarm.k!==bob){wingWarm.k=bob;for(let d=0;d<8;d++)for(let f=0;f<8;f++)wingWarm.q.push([d,f,bob])}
+    else if(wingWarm.q.length){const [d,f,b]=wingWarm.q.shift();PXW.frame(d,f,b)}}
   const p=sc*HERO_K*PX_K;
   const lie=kind==="die"&&i>=2,fl=dir>=5?-1:1;   // a body on the ground gets a long shadow under it
   if(!o.noShadow){g.beginPath();g.ellipse(lie?X-fl*(i===2?6:12)*p:X,Y-.5*p,(lie&&i!==2?28:13)*p,2.6*p,0,0,TAU);g.fillStyle="rgba(0,0,0,.28)";g.fill()}
+  const hx=Math.round(X-(PXH.OX+24)*p),hy=Math.round(Y-(PXH.OY+PXH.FEET)*p);
+  if(WL)PXW.draw(g,WL.b,hx+PXH.OX*p,hy+PXH.OY*p,p);
   const sm=g.imageSmoothingEnabled;g.imageSmoothingEnabled=false;
-  g.drawImage(cv,Math.round(X-(PXH.OX+24)*p),Math.round(Y-(PXH.OY+PXH.FEET)*p),Math.round(PXH.SW*p),Math.round(PXH.SH*p));
-  g.imageSmoothingEnabled=sm;return true;
+  g.drawImage(cv,hx,hy,Math.round(PXH.SW*p),Math.round(PXH.SH*p));
+  g.imageSmoothingEnabled=sm;if(WL)PXW.draw(g,WL.f,hx+PXH.OX*p,hy+PXH.OY*p,p);return true;
 }
 const ccNameOK=n=>AUTH.nameOK?AUTH.nameOK(n):/^[\p{L}\p{M}\p{N}_\- ]{2,12}$/u.test(n)&&n.replace(/[\s_-]/g,"").length>=1;
 const CC_NAMES=["Arin","Kael","Nova","Rin","Sora","Mika","Lumi","Taro","Yuki","Ezra","Ploy","Fah","Ton","Mew","Kira","Zen"];
@@ -11252,7 +11350,8 @@ function eqSlot(sl,col,row){
   return `<button class="eqs${sel}" style="${pos};--rc:${c};--rb:${RARBG_N[p.r-1]}" data-dnd="e:${sl}" data-act="eqsel" data-s="${sl}" title="${itemName(it.id)}"><span class="eqi art">${itemArt(it.id)}</span><span class="lvt">Lv ${p.L}</span>${it.ref?`<span class="rf">+${it.ref}</span>`:""}<span class="cs" style="--sc:${c}">${"★".repeat(p.r)}</span></button>`;
 }
 function costumeView(){
-  return `<div class="cos"><div class="eq-doll"><canvas id="dollCv" width="260" height="340"></canvas></div><div class="cos-soon">${svg("lock")}<b>${t("cos_soon_t")}</b><span>${t("cos_soon_d")}</span></div></div>`;
+  const own=Object.keys(COS).filter(k=>S.cos&&S.cos.own&&S.cos.own[k]);   // v24d: the costumes you own, with Wear / Remove
+  return `<div class="cos"><div class="eq-doll"><canvas id="dollCv" width="260" height="340"></canvas></div>${own.length?`<div class="rows cos-list">${own.map(k=>cosRow(k)+"</div>").join("")}</div>`:`<div class="cos-soon">${svg("wing")}<b>${t("cos_none_t")}</b><span>${t("cos_none_d")}</span><button class="btn pri" data-act="cosShop">${t("cos_to_shop")}</button></div>`}</div>`;
 }
 function trialGo(){
   const h=town.npcs.find(n=>n.id==="helper");closeWin();
@@ -11266,10 +11365,10 @@ function drawDoll(){
     dg.setTransform(1,0,0,1,0,0);dg.clearRect(0,0,cvs.width,cvs.height);
     dg.fillStyle="rgba(10,111,200,.10)";dg.beginPath();dg.ellipse(130,298,100,28,0,0,TAU);dg.fill();
     dg.fillStyle="rgba(10,111,200,.16)";dg.beginPath();dg.ellipse(130,296,76,20,0,0,TAU);dg.fill();
-    if(!(heroOn()&&drawHero({f8:0,moving:false,phase:0,seed:0},130,300,3.75,{noShadow:1})))drawChibi({pal:PAL.player,dir:1,back:false,moving:false,phase:0,seed:0},130,292,4.4)}
+    if(!(heroOn()&&drawHero({f8:0,moving:false,phase:0,seed:0},130,300,cosOn("wing")&&S.pxHero?2.6:3.75,{noShadow:1})))drawChibi({pal:PAL.player,dir:1,back:false,moving:false,phase:0,seed:0},130,292,4.4)}
   if(pc){const dg=pc.getContext("2d");g=dg;   // Status portrait: head and shoulders
     dg.setTransform(1,0,0,1,0,0);dg.clearRect(0,0,pc.width,pc.height);
-    if(!(heroOn()&&drawHero({f8:0,moving:false,phase:0,seed:0},100,318,4.4,{noShadow:1})))drawChibi({pal:PAL.player,dir:1,back:false,moving:false,phase:0,seed:0},100,300,4.6)}
+    if(!(heroOn()&&drawHero({f8:0,moving:false,phase:0,seed:0},100,318,4.4,{noShadow:1,noWing:1})))drawChibi({pal:PAL.player,dir:1,back:false,moving:false,phase:0,seed:0},100,300,4.6)}
   g=old;
 }
 const bsLocked=k=>`<div class="rows"><div class="row"><span class="dot" style="--c:#8a84a8">${svg("lock")}</span><div class="grow"><b>${t("bs_u_"+k)}</b><small>${basicNeed(k)}</small></div></div></div>`;
@@ -11377,14 +11476,14 @@ function morphKids(a,b){
 function setHTML(el,html){const tp=document.createElement("template");tp.innerHTML=html;morphKids(el,tp.content)}
 function winSig(id){
   try{switch(id){
-    case "char":return eqKey()+"|"+S.lv+"|"+S.arch+"|"+cpV()+"|"+player.name+"|"+S.sc+"|"+S.y+"|"+S.la;
+    case "char":return eqKey()+"|"+S.lv+"|"+S.arch+"|"+cpV()+"|"+player.name+"|"+S.sc+"|"+S.y+"|"+S.la+"|"+JSON.stringify(S.cos||0);
     case "status":pd();return [S.lv,Math.floor(S.exp),S.jlv,Math.floor(S.jexp),S.kills,S.deaths,_pdKey,statFree(),S.autoStat?1:0,S.arch].join("|");
     case "inv":return invSig();
     case "storage":return invSig()+"|"+stoTab+"|"+stoPage.bag+"|"+stoPage.store+"|"+JSON.stringify(S.store)+"|"+lang;
     case "skill":return S.arch+"|"+S.lv+"|"+S.jlv+"|"+basicLv()+"|"+JSON.stringify(S.skLv)+"|"+JSON.stringify(S.hot)+"|"+lang+"|"+skTabNow()+"|"+skSel+"|"+JSON.stringify(skCur);
     case "quest":return JSON.stringify(S.q)+"|"+S.pins.join();
     case "social":return socTab+"|"+(S.friends||[]).join()+"|"+frArm+"|"+ptArm+"|"+ptRen+"|"+S.lv+"|"+JSON.stringify(S.party)+"|"+JSON.stringify(S.guild);
-    case "shop":return [S.sc,S.y,S.la,shopTab,S.invPacks,SHOP.map(([k])=>S.inv[k]).join()].join("|");
+    case "shop":return [S.sc,S.y,S.la,shopTab,S.invPacks,SHOP.map(([k])=>S.inv[k]).join(),JSON.stringify(S.cos||0)].join("|");
     case "set":return [S.sound,S.music,S.vip,S.autoIdle,S.gfx,S.look,lang,layoutMode,zIdx,S.gm,S.pxHero,setTab,Math.floor(lastSave/30000)].join("|");
     case "idleset":return [S.vip,S.arch,lang,cur.id,basicLv(),isTab,JSON.stringify(isPick)].join("|");
     case "skinfo":return skSel+"|"+(skSel?skLearned(skSel):0)+"|"+S.arch+"|"+lang+"|"+_pdKey;
@@ -11493,6 +11592,21 @@ function tbSlot(sl){
 }
 /* v24a: costume slots (mockup) and titles (mockup: the bonuses do not apply yet; the title shown goes in front of the name as "[Title] Name") */
 const COS_SLOTS=[["head","crown"],["body","shirt"],["weapon","sword"],["wing","wing"]];
+/* v24d costumes: bought once in the Shop (Scandium tab), worn in a costume slot. Looks only (no stats). The wings are drawn on the pixel hero (PXW). */
+const COS={wingWhite:{slot:"wing",price:1000,img:"images/costume/wings-white.svg"}};
+function cosOK(){if(!S.cos||typeof S.cos!=="object")S.cos={own:{},on:{}};if(!S.cos.own||typeof S.cos.own!=="object")S.cos.own={};if(!S.cos.on||typeof S.cos.on!=="object")S.cos.on={};return S.cos}
+const cosOn=sl=>{const k=S.cos&&S.cos.on&&S.cos.on[sl];return k&&COS[k]&&S.cos.own&&S.cos.own[k]?k:null};
+const cosImg=k=>`<img class="cos-ic" src="${COS[k].img}" alt="" draggable="false">`;
+function cosBuy(k){const C=cosOK(),c=COS[k];if(!c)return;if(C.own[k]){cosWear(k);return}
+  if(S.sc<c.price){AUD.sfx("err");toast(t("noGold"));return}
+  AUD.sfx("coin");S.sc-=c.price;C.own[k]=1;C.on[c.slot]=k;toast(fmt("cos_bought",{i:t("cos_"+k)}),true);renderWin();save()}
+function cosWear(k){const C=cosOK(),c=COS[k];if(!c||!C.own[k])return;const on=C.on[c.slot]===k;if(on)delete C.on[c.slot];else C.on[c.slot]=k;
+  AUD.sfx("click");toast(fmt(on?"cos_off_t":"cos_on_t",{i:t("cos_"+k)}));renderWin();save()}
+/* a costume slot: worn -> take it off; nothing worn -> wear the first one owned for it; none owned -> point to the Shop */
+function cosSlot(sl){const w=cosOn(sl);if(w){cosWear(w);return}const k=Object.keys(COS).find(x=>COS[x].slot===sl&&S.cos&&S.cos.own&&S.cos.own[x]);
+  if(k){cosWear(k);return}AUD.sfx("click");toast(t(Object.values(COS).some(c=>c.slot===sl)?"cos_get_shop":"tb_mock_t"))}
+const cosRow=k=>{const c=COS[k],own=S.cos&&S.cos.own&&S.cos.own[k],on=cosOn(c.slot)===k;
+  return `<div class="row cos-row${on?" on":""}"><span class="dot art cos-dot">${cosImg(k)}</span><div class="grow">${t("cos_"+k)}<small>${t("tb_cos_"+c.slot)} · ${own?t(on?"cos_wearing":"cos_owned"):num(c.price)+" Scandium"}</small></div>${own?`<button class="btn${on?"":" pri"}" data-act="cosWear" data-k="${k}">${t(on?"cos_off":"cos_wear")}</button>`:""}`;};
 const TITLES={horizon:["tb_title_mock","tb_title_mock_b"],hunter:["ttl_hunter","ttl_hunter_b"],guard:["ttl_guard","ttl_guard_b"],star:["ttl_star","ttl_star_b"]};
 const titleOn=()=>!!(S.title&&TITLES[S.title]);
 function titleSet(v){S.title=TITLES[v]?v:"";AUD.sfx("click");toast(S.title?fmt("ttl_set",{s:t(TITLES[S.title][0])}):t("ttl_off"));popOpen(null);renderWin();save()}
@@ -11521,12 +11635,12 @@ function tbChar(slots){
   const head=`<div class="tb-ch"><div class="tb-nm"><b>${titleOn()?`<i class="tb-nt">[${t(TITLES[S.title][0])}]</i> `:""}${esc(player.name)}</b><small>${svg(ARCH_IC[S.arch]||"user")}${t("ar_"+S.arch)} · ${c1?"C1":"C0"}</small></div><div class="tb-lvb"><span class="tb-lv">Lv. ${S.lv}</span><span class="tb-job">Job Lv. ${S.jlv}</span></div></div>`;
   const cp=`<span class="tb-cp"><em>CP</em><b>${num(cpV())}</b></span>`,tr=trial?`<button class="tb-btn gold" data-act="trial">${t("lt_trial")}</button>`:"";
   if(!slots)return `<section class="tb-card">${head}<div class="tb-stage"><div class="tb-doll"><i class="tb-halo"></i><canvas id="dollCv" width="260" height="340"></canvas></div></div><div class="tb-cf">${cp}${tr}</div></section>`;
-  /* v23k (NIIQ reference): 14 worn slots around the hero (4 top, 3 + 3 sides, 4 bottom), CP under the hero, then Costume and Title (both mockups for now) */
+  /* v23k (NIIQ reference): 14 worn slots around the hero (4 top, 3 + 3 sides, 4 bottom), CP under the hero, then Costume (v24d: works, Wings only) and Title (mockup) */
   const Y=SLOT_LAYOUT,at=(sl,c,r)=>tbSlot(sl).replace("<button ",`<button style="grid-column:${c};grid-row:${r}" `);
   const g=[...Y.top.map((x,i)=>at(x,i+1,1)),...Y.left.map((x,i)=>at(x,1,i+2)),...Y.right.map((x,i)=>at(x,4,i+2)),...Y.bottom.map((x,i)=>at(x,i+1,5))].join("");
   return `<section class="tb-card slots">${head}
    <div class="tb-eqg">${g}<div class="tb-doll"><i class="tb-halo"></i><canvas id="dollCv" width="260" height="340"></canvas><div class="tb-dollf">${cp}${tr}</div></div></div>
-   <div class="tb-cos"><b>${t("tb_costume")}</b>${COS_SLOTS.map(([k,ic])=>`<button class="tb-cs" data-act="tbmock" title="${t("tb_cos_"+k)} · ${t("tb_mock_t")}">${svg(ic)}<span>${t("tb_cos_"+k)}</span></button>`).join("")}</div>
+   <div class="tb-cos"><b>${t("tb_costume")}</b>${COS_SLOTS.map(([k,ic])=>{const w=cosOn(k);return w?`<button class="tb-cs on" data-act="cosSlot" data-s="${k}" title="${t("cos_"+w)} · ${t("cos_off")}">${cosImg(w)}<span>${t("tb_cos_"+k)}</span></button>`:`<button class="tb-cs" data-act="cosSlot" data-s="${k}" title="${t("tb_cos_"+k)}">${svg(ic)}<span>${t("tb_cos_"+k)}</span></button>`}).join("")}</div>
    <div class="tb-ttl"><span>${t("tb_title")}</span><button class="tb-ttl-v${titleOn()?"":" none"}" data-act="ttlpick" title="${t("ttl_pick")}"><b>${titleOn()?t(TITLES[S.title][0]):t("ttl_none")}</b><small>${titleOn()?t(TITLES[S.title][1]):t("ttl_tap")}</small></button></div></section>`;
 }
 const tbCur=()=>`<div class="tb-cur"><span><i class="tb-coin sc"></i><b>${num(S.sc)}</b> Scandium</span><em></em><span><i class="tb-coin y"></i><b>${num(S.y)}</b> Yttrium</span></div>`;
@@ -12014,7 +12128,8 @@ WIN.shop=()=>{
      <div class="w-dev"><button class="btn pri" data-act="buyPack" data-c="y" ${maxed||S.y<PACK.y?"disabled":""}>${fmt("pack_buy_y",{n:PACK.y})}</button><button class="btn pri" data-act="buyPack" data-c="la" ${maxed||S.la<PACK.la?"disabled":""}>${fmt("pack_buy_la",{n:PACK.la})}</button></div>
      <p class="muted" style="margin-top:8px">${maxed?t("pack_max"):t("pack_mock")}</p>`;
   }
-  return tabs+`<div class="rows">${SHOP.map(([k,p],i)=>`<div class="row"><span class="dot art">${itemArt(k)}</span><div class="grow">${t(k)}<small>${num(p)} Scandium · x${num(S.inv[k])}</small></div><button class="btn" data-act="buy" data-i="${i}">${t("shopBuy")}</button></div>`).join("")}</div>`;
+  return tabs+`<div class="rows">${SHOP.map(([k,p],i)=>`<div class="row"><span class="dot art">${itemArt(k)}</span><div class="grow">${t(k)}<small>${num(p)} Scandium · x${num(S.inv[k])}</small></div><button class="btn" data-act="buy" data-i="${i}">${t("shopBuy")}</button></div>`).join("")}</div>`
+   +`<div class="shop-h">${t("shop_cos")}</div><div class="rows">${Object.keys(COS).map(k=>{const own=S.cos&&S.cos.own&&S.cos.own[k];return own?cosRow(k)+"</div>":cosRow(k)+`<button class="btn" data-act="cosBuy" data-k="${k}">${t("shopBuy")}</button></div>`}).join("")}</div><p class="muted shop-note">${t("cos_note")}</p>`;
 };
 
 /* ---------- Settings: Graphic | Sound | Other | Account ---------- */
@@ -12113,6 +12228,8 @@ function winClick(e){if(_lpEat){_lpEat=false;return}const b=e.target.closest("[d
   else if(a==="unequip")unequipSlot(b.dataset.s)
   else if(a==="eqrefine"){if(S.equip[b.dataset.s])refineUid(S.equip[b.dataset.s].uid)}
   else if(a==="tbmock"){AUD.sfx("click");toast(t("tb_mock_t"))}
+  else if(a==="cosBuy")cosBuy(b.dataset.k);else if(a==="cosWear")cosWear(b.dataset.k);else if(a==="cosSlot")cosSlot(b.dataset.s);
+  else if(a==="cosShop"){shopTab="sc";openWin("shop")}
   else if(a==="eqsel"){const sl=b.dataset.s,now=performance.now();
     if(_dblK==="e:"+sl&&now-_dblT<380&&S.equip[sl]){_dblK=null;_dblT=0;unequipSlot(sl);renderWin();return}   // v23k: double-click (double-tap) a worn piece takes it off
     _dblK=S.equip[sl]?"e:"+sl:null;_dblT=now;_dblXY=[e.clientX,e.clientY];
@@ -12510,7 +12627,7 @@ document.addEventListener("keydown",e=>{
 });
 
 /* ================= avatar ================= */
-function drawAvatar(){const c=$("#av"),a=c.getContext("2d");a.setTransform(1,0,0,1,0,0);a.clearRect(0,0,128,128);const old=g;g=a;if(!(heroOn()&&drawHero({f8:0,moving:false,phase:0,seed:0},64,238,3.3,{noShadow:1,still:1})))drawChibi({pal:PAL.player,dir:1,back:false,moving:false,phase:0,seed:0},64,190,3.05);g=old}
+function drawAvatar(){const c=$("#av"),a=c.getContext("2d");a.setTransform(1,0,0,1,0,0);a.clearRect(0,0,128,128);const old=g;g=a;if(!(heroOn()&&drawHero({f8:0,moving:false,phase:0,seed:0},64,238,3.3,{noShadow:1,still:1,noWing:1})))drawChibi({pal:PAL.player,dir:1,back:false,moving:false,phase:0,seed:0},64,190,3.05);g=old}
 
 /* ================= boot ================= */
 let saved=loadSave();
@@ -12608,7 +12725,7 @@ window.addEventListener("error",e=>showErr(e.error||e.message));
 function monPortrait(k,W,H,sc,o){const c=document.createElement("canvas");c.width=W;c.height=H;const A=c.getContext("2d"),g0=g;
   const fake=Object.assign({type:k,phase:1.3,dir:-1,moving:false,aggro:false,tele:null,rage:false,elite:false},o||{});
   g=A;A.translate(W/2,H-14);A.scale(sc,sc);try{MDRAW[MON[k].sprite](fake,MPAL[k])}finally{g=g0}return c.toDataURL("image/png")}
-window.__reo={get fx(){return fx},get scn(){return scnList},get me(){return player},PXH,drawAvatar,damagePlayer,liveMon,applyHit,dmgRow,dmgDraw,monPortrait,openCreator,closeCreator,basicLv,basicRaise,hasBasic,stoMove,stoSlots,sitDown,createParty,helperTalk,narvisTalk,skAvail,skRaise,skLvOf,lvFor,slotLv,buildSlots,skFix,volleys,balls,GATE,gateCheck,MON,MSK,castMonSkill,updateMon,gainItem,AUD,npcBlocked,staticBox,netExpand,applyUiMode,acceptQuest,closeWin,t,tpCost,doTeleport,announce,sortInventory,invMax,stopIdle,mapDist,gFull,GBASE,itemArt,GEAR_TINT,RARN,ITEMDB,equipSlotOf,equipUid,gainBase,rollDropGear,gParse,gearMods,pd,setName,rollDrops,gReqs,setArch,cpV,inv:()=>S.inv,QD,getStill:()=>stillT,setStill:v=>{stillT=v},stopIdleManual:()=>{autoIdleBlock=true;setIdle(false)},talkTo,chooseArchetype,openWin,REOC,setLang,WIN,setArch,BF,CD,pd,useSkill,get SLOTS(){return SLOTS},LITE,S,player,goMap,MAPS,town,setIdle,get cur(){return cur},save,hitMon,useSlot,startNav,acceptQuest,offlineCalc,processAway,settleIdle,simClose,onLeave,whenReady};
+window.__reo={get fx(){return fx},get scn(){return scnList},get me(){return player},PXH,PXW,cosBuy,cosWear,drawAvatar,damagePlayer,liveMon,applyHit,dmgRow,dmgDraw,monPortrait,openCreator,closeCreator,basicLv,basicRaise,hasBasic,stoMove,stoSlots,sitDown,createParty,helperTalk,narvisTalk,skAvail,skRaise,skLvOf,lvFor,slotLv,buildSlots,skFix,volleys,balls,GATE,gateCheck,MON,MSK,castMonSkill,updateMon,gainItem,AUD,npcBlocked,staticBox,netExpand,applyUiMode,acceptQuest,closeWin,t,tpCost,doTeleport,announce,sortInventory,invMax,stopIdle,mapDist,gFull,GBASE,itemArt,GEAR_TINT,RARN,ITEMDB,equipSlotOf,equipUid,gainBase,rollDropGear,gParse,gearMods,pd,setName,rollDrops,gReqs,setArch,cpV,inv:()=>S.inv,QD,getStill:()=>stillT,setStill:v=>{stillT=v},stopIdleManual:()=>{autoIdleBlock=true;setIdle(false)},talkTo,chooseArchetype,openWin,REOC,setLang,WIN,setArch,BF,CD,pd,useSkill,get SLOTS(){return SLOTS},LITE,S,player,goMap,MAPS,town,setIdle,get cur(){return cur},save,hitMon,useSlot,startNav,acceptQuest,offlineCalc,processAway,settleIdle,simClose,onLeave,whenReady};
 requestAnimationFrame(frame);
 };
 

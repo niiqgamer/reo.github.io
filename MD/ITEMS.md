@@ -70,6 +70,9 @@ Stackable items total **56** (14 consumables, 42 materials/ores/quest items; v24
 | Greater Blue Potion / ยาฟ้าชั้นสูง | +200 SP | 110 | Cryoculus, shop |
 | Apple / แอปเปิล | +30 HP | 8 | start (8) |
 | Fly Wing / ปีกบิน | random teleport on this map | 60 | start (2), shop |
+
+**Costumes (v24d):** sold under a "Costumes" heading in the Shop's Scandium tab, bought once and kept (not bag items). Wings of Pure Light / ปีกแห่งแสงบริสุทธิ์: Wings slot, 1,000 Scandium (placeholder). See `EQUIPMENT-SLOTS.md` §7.
+
 | Glowmoss Herb / สมุนไพรเรืองแสง | +1.5% Max HP per second, 15 s | 40 | Crawlix, Nebulite |
 | Ember Root / รากเอมเบอร์ | **+10% ATK**, 60 s | 50 | Shardback |
 | Frost Bloom / ดอกไม้น้ำแข็ง | **+15% DEF**, 60 s | 50 | Glacilite |

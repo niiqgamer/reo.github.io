@@ -51,7 +51,11 @@
 - Equipment: 12 gear types (14 worn positions) × 5 rarities × tiers (Beginner Lv 1 and 10; archetypes Lv 10–50 in steps of 10) = **1,320** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
 
-## Changes in costume test 1 (this update)
+## Changes in v24d (this update)
+- **First costume in the game: Wings of Pure Light (pixel).** Sold in the Shop's Scandium tab under a new **Costumes** heading for 1,000 Scandium (placeholder); bought once, worn at once. The **COSTUME** box on the tablet character card works now: the Wings slot shows the worn wings and a tap takes them off or puts them back on; the old Character window's Costume tab lists owned costumes with Wear / Remove. Looks only, no stats. State `S.cos`. See `EQUIPMENT-SLOTS.md` §7.
+- **Wings on the pixel hero (`PXW`).** The pixel style chosen from the costume test is now a module in `index.html`: 8 directions, flapping 8 frames a beat, following the walk bob and the sit / kneel drop, hidden while lying dead, layered behind and in front of the hero by depth; frames are cached (about 13 ms each) and pre-built one per drawn frame. Not drawn on the code-drawn hero or the head portraits. `costume-wings.html` now takes `PXW` from `index.html` too (`hero-poses-sync.py`). See `PIXEL-HEROES.md`.
+
+## Changes in costume test 1
 - **First costume test: White Wings.** `costume-wings.html` is a preview sheet (not in the game yet) that puts one wing design on the real pixel hero (`PXH`, copied in by `hero-poses-sync.py`) in two styles, to decide which style costumes use: **Pixel** (rasterised on the hero's fine grid, 5-tone white ramp + gold, dark outer outline, 8-frame flap) and **SVG** (soft gradients, thin lines, smooth flap). All 8 directions, idle / walk, every job and sex, zoomed and at game size. Assets: `images/costume/wings-white.svg` (front view), `wings-white-idle.gif`, `wings-white-walk.gif`. See `PIXEL-HEROES.md` "Costume test".
 
 ## Changes in v24c

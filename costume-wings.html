@@ -867,14 +867,11 @@ return {frame,atkMs,SW,SH,OX,OY,FEET:60.5};
 })();
 /* END PXH CODE */
 
-/* ====================== wings: one geometry, two renderers ======================
-   Units are 48-grid sprite pixels (fine pixels = half of one). A wing is flat: local u runs out along the span, v down;
-   its root sits on the shoulder blade. Each view turns the wing plane about the body (facing psi, sweep beta), which is
-   an affine map, so the pixel renderer rasterises projected polygons and the SVG renderer draws an SVG image through
-   the same matrix. Far parts sit a little higher on screen (TILT), like the game's top-down camera. */
+/* BEGIN PXW CODE: copied from index.html by hero-poses-sync.py, do not edit here */
+const PXW=(()=>{
 const RF=2,TILT=.35,ROOT_Y=33,DEG=Math.PI/180;
 const ARM=q=>[1.5+13*q,-1.5-11*q];   // wing bone: q 0 = root, 1 = wrist
-function tier(n,a0,a1,L0,L1,w0,w1,q0,q1,tone){const o=[];for(let i=0;i<n;i++){const k=i/(n-1),q=q0+(q1-q0)*k;o.push({r:ARM(q),a:(a0+(a1-a0)*k)*DEG,L:L0+(L1-L0)*k,w:w0+(w1-w0)*k,tone})}return o.reverse()}   // drawn bottom feather first, so upper feathers lie on top
+function tier(n,a0,a1,L0,L1,w0,w1,q0,q1,tone){const o=[];for(let i=0;i<n;i++){const k=i/(n-1),q=q0+(q1-q0)*k;o.push({r:ARM(q),a:(a0+(a1-a0)*k)*DEG,L:L0+(L1-L0)*k,w:w0+(w1-w0)*k,tone})}return o.reverse()}   // bottom feather first, so upper feathers lie on top
 const TIERS=[tier(11,-40,86,32,16,8.6,6.6,1,.05,0),tier(9,-27,78,22,11.5,7.6,5.6,.86,.05,1),tier(7,-14,70,12.5,7.5,6.4,4.6,.72,.05,2)];
 function feather(f){const p=[],q=[],N=12;for(let i=0;i<=N;i++){const t=i/N,a=f.a+14*DEG*t,
     hw=f.w/2*(t<.2?Math.pow(Math.sin(t/.2*Math.PI/2),.7):Math.pow(1-Math.pow((t-.2)/.8,2.2),.75)),
@@ -884,51 +881,65 @@ function feather(f){const p=[],q=[],N=12;for(let i=0;i<=N;i++){const t=i/N,a=f.a
 const BAND=(()=>{const p=[],q=[];for(let i=0;i<=10;i++){const k=i/10,[x,y]=ARM(k*1.06),w=2.6*(1-k*.35);p.push([x-w*.45,y-w*.9]);q.push([x+w*.45,y+w*.9])}return p.concat(q.reverse())})();
 const HORN=[[-.5,5],[1,0],[3,-4.5],[6,-9],[9.5,-12.5],[15,-19.5],[11.5,-11],[8,-6.5],[5,-2],[3,2.5],[1.5,6.5]];
 const STAR=(cx,cy,w,h)=>{const o=[];for(let i=0;i<8;i++){const a=i*Math.PI/4-Math.PI/2,r=i%2?.28:1;o.push([cx+Math.cos(a)*w*r,cy+Math.sin(a)*h*r])}return o};
+/* parts in draw order: 3 feather tiers (tone 0 long, 1 middle, 2 coverts), the white band over the roots (3), the gold horn (4) */
 const WING=[...TIERS.map((T,i)=>({tier:i,parts:T.map(feather),tones:T.map(f=>f.tone)})),{tier:3,parts:[BAND],tones:[3]},{tier:4,parts:[HORN],tones:[4]}];
-/* the view: facing psi (dir 0..7 = S,SE,E,NE,N,NW,W,SW), flap phase ph (0..1) -> per wing a matrix and depth line */
+/* the view: dir 0..7 = S,SE,E,NE,N,NW,W,SW, flap phase ph 0..1, bob = sprite rows the shoulders move (walk -1, sit +9 / +11) */
 function wingRig(dir,ph,bob=0){const psi=dir*Math.PI/4,sp=Math.sin(psi),cp=Math.cos(psi),F=[sp,cp],RC=[-cp,sp],
-  side=Math.pow(Math.abs(sp),6),fl=Math.sin(ph*Math.PI*2),beta=(18+50*side-9*fl)*DEG,out=[];
+  side=Math.pow(Math.abs(sp),6),fl=Math.sin(ph*Math.PI*2),beta=(18+50*side-9*fl)*DEG,out=[];   // side views sweep the wings back so they read as wings
   for(const s of [1,-1]){const d=[s*Math.cos(beta)*RC[0]-Math.sin(beta)*F[0],s*Math.cos(beta)*RC[1]-Math.sin(beta)*F[1]],
     rx=24+s*3*RC[0]-2.5*F[0],rz=s*3*RC[1]-2.5*F[1];
     out.push({s,dx:d[0],dz:d[1],rx,rz,ry:ROOT_Y+bob-TILT*rz-fl*.6,mz:rz+12*d[1]})}
   out.sort((a,b)=>a.mz-b.mz);   // far wing first
-  return {wings:out,fl,ph,bob,zb:3.5+3*Math.abs(sp),back:F[1]<-.3,psi}}
-const tierTh=(r,tier)=>(14*r.fl+(tier===0?4*Math.sin((r.ph-.12)*Math.PI*2):tier===1?2*Math.sin((r.ph-.06)*Math.PI*2):0))*DEG;   // outer feathers trail a little
-function mat(w,th){const c=Math.cos(th),s=Math.sin(th),t=TILT*w.dz;return [w.dx*c,-s+t*c,w.dx*s,c+t*s,w.rx,w.ry]}   // (u,v) -> (X,Y): a,b,c,d,e,f
+  return {wings:out,fl,ph,bob,zb:3.5+3*Math.abs(sp),back:F[1]<-.3,psi}}   // zb: parts nearer than this are drawn over the hero
+const tierTh=(r,tier)=>(14*r.fl+(tier===0?4*Math.sin((r.ph-.12)*Math.PI*2):tier===1?2*Math.sin((r.ph-.06)*Math.PI*2):0))*DEG;   // flap ±14°, outer feathers trail
+function mat(w,th){const c=Math.cos(th),s=Math.sin(th),t=TILT*w.dz;return [w.dx*c,-s+t*c,w.dx*s,c+t*s,w.rx,w.ry]}   // (u,v) -> sprite (X,Y): a,b,c,d,e,f
 const ap=(m,[u,v])=>[m[0]*u+m[2]*v+m[4],m[1]*u+m[3]*v+m[5]];
 const uRot=(th,[u,v])=>u*Math.cos(th)+v*Math.sin(th);
-
-/* ---------------- pixel renderer ---------------- */
-const PW=160,PH=128,SPX=56,SPY=40;   // composite canvas in 48-grid px; the sprite's (0,0) sits at (SPX,SPY)
-const WR={h:"#ffffff",b:"#eceef9",s:"#d0d2e8",d:"#a6a8cc",ln:"#9a9cc4",ol:"#34324f"},GR={h:"#fff2b0",b:"#f0c75a",s:"#c69232",d:"#8a5e1c",ol:"#3a2608"};
-function rasterPoly(poly,cb){const W=PW*RF,H=PH*RF,xs=poly.map(p=>p[0]*RF),ys=poly.map(p=>p[1]*RF);
+/* ---- pixel layers: a PW x PH (48-grid) work area with the sprite's (0,0) at (SPX,SPY) ---- */
+const PW=160,PH=128,SPX=56,SPY=40,W=PW*RF,H=PH*RF;
+/* palette: 1-4 white ramp (h b s d), 5 line between feathers, 6 outer outline; 7-10 gold ramp, 11 gold outline */
+const PAL=[null,"#ffffff","#eceef9","#d0d2e8","#a6a8cc","#9a9cc4","#34324f","#fff2b0","#f0c75a","#c69232","#8a5e1c","#3a2608"].map(h=>h&&[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)));
+const col=new Uint8Array(W*H),lay=new Uint8Array(W*H),mark=new Int32Array(W*H);let mid=0;
+function put(poly,tone,front){const xs=poly.map(p=>p[0]*RF),ys=poly.map(p=>p[1]*RF),n=xs.length,list=[];mid++;
   const x0=Math.max(0,Math.floor(Math.min(...xs))),x1=Math.min(W,Math.ceil(Math.max(...xs))+1),y0=Math.max(0,Math.floor(Math.min(...ys))),y1=Math.min(H,Math.ceil(Math.max(...ys))+1);
-  for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const X=x+.5,Y=y+.5;let ins=false;
-    for(let i=0,j=xs.length-1;i<xs.length;j=i++)if((ys[i]>Y)!==(ys[j]>Y)&&X<(xs[j]-xs[i])*(Y-ys[i])/(ys[j]-ys[i])+xs[i])ins=!ins;if(ins)cb(x,y)}}
-const pxCache=new Map();
-function pixelWings(dir,fi,bob){const key=dir+"|"+fi+"|"+bob;let c=pxCache.get(key);if(c)return c;
-  const W=PW*RF,H=PH*RF,col=new Array(W*H).fill(null),lay=new Uint8Array(W*H),r=wingRig(dir,fi/8,bob),ox=SPX;
-  const put=(poly,tone,front)=>{const m=new Set();rasterPoly(poly,(x,y)=>m.add(y*W+x));
-    const R=tone===4?GR:WR,inM=k=>m.has(k),runN=(k,dx,dy,max)=>{let x=k%W,y=(k/W)|0,n=0;while(n<max){x+=dx;y+=dy;if(x<0||y<0||x>=W||y>=H||!inM(y*W+x))break;n++}return n};
-    const out=[];for(const k of m){const x=k%W,y=(k/W)|0;let c=R.b;
-      const dU=runN(k,0,-1,3),dD=runN(k,0,1,3),dL=runN(k,-1,0,3),dR=runN(k,1,0,3);
-      if(tone===0){c=R.s;if(dU<2)c=R.b;if(dD<1)c=R.d}
-      else if(tone===1){c=R.b;if(dU<1||dL<1)c=R.h;if(dD<1)c=R.s}
-      else if(tone===2||tone===3){c=R.h;if(dD<1)c=R.b}
-      else{c=R.b;if(dU<1||dL<1)c=R.h;if(dD<1||dR<1)c=R.s;if(dD<1&&dR<1)c=R.d}
-      for(const [ax,ay] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+ax,ny=y+ay;if(nx<0||ny<0||nx>=W||ny>=H)continue;const n=ny*W+nx;if(!inM(n)&&col[n]){c=tone===4?R.d:WR.ln;break}}
-      out.push([k,c])}
-    for(const [k,c] of out){col[k]=c;lay[k]=front?1:0}};
+  for(let y=y0;y<y1;y++){const Y=y+.5;for(let x=x0;x<x1;x++){const X=x+.5;let ins=false;
+    for(let i=0,j=n-1;i<n;j=i++)if((ys[i]>Y)!==(ys[j]>Y)&&X<(xs[j]-xs[i])*(Y-ys[i])/(ys[j]-ys[i])+xs[i])ins=!ins;
+    if(ins){const k=y*W+x;mark[k]=mid;list.push(k)}}}
+  const run=(x,y,dx,dy)=>{let c=0;while(c<3){x+=dx;y+=dy;if(x<0||y<0||x>=W||y>=H||mark[y*W+x]!==mid)break;c++}return c};
+  const g=tone===4,o=g?6:0,out=new Uint8Array(list.length);
+  list.forEach((k,i)=>{const x=k%W,y=(k/W)|0,dU=run(x,y,0,-1),dD=run(x,y,0,1),dL=run(x,y,-1,0),dR=run(x,y,1,0);let c;
+    if(tone===0){c=3;if(dU<2)c=2;if(dD<1)c=4}
+    else if(tone===1){c=2;if(dU<1||dL<1)c=1;if(dD<1)c=3}
+    else if(tone<4){c=1;if(dD<1)c=2}
+    else{c=2;if(dU<1||dL<1)c=1;if(dD<1||dR<1)c=3;if(dD<1&&dR<1)c=4}
+    c+=o;
+    for(const [ax,ay] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+ax,ny=y+ay;if(nx<0||ny<0||nx>=W||ny>=H)continue;const q=ny*W+nx;if(mark[q]!==mid&&col[q]){c=g?10:5;break}}   // edge against an earlier part
+    out[i]=c});
+  list.forEach((k,i)=>{col[k]=out[i];lay[k]=front?1:0})}
+function layer(L){let x0=W,y0=H,x1=-1,y1=-1;for(let y=0;y<H;y++)for(let x=0;x<W;x++){const k=y*W+x;if(col[k]&&lay[k]===L){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}}
+  if(x1<0)return null;const w=x1-x0+1,h=y1-y0+1,cv=document.createElement("canvas");cv.width=w;cv.height=h;const cx=cv.getContext("2d"),im=cx.createImageData(w,h),d=im.data;
+  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const k=y*W+x;if(!col[k]||lay[k]!==L)continue;const p=PAL[col[k]],o=((y-y0)*w+x-x0)*4;d[o]=p[0];d[o+1]=p[1];d[o+2]=p[2];d[o+3]=255}
+  cx.putImageData(im,0,0);return {cv,x:x0/RF-SPX,y:y0/RF-SPY,w:w/RF,h:h/RF}}   // placement in sprite px (48-grid) from the sprite's (0,0)
+const cache=new Map();
+/* one flap frame: fi 0..7 (8 per beat). Returns {b, f}: the layers behind and in front of the hero, or null */
+function frame(dir,fi,bob=0){const key=dir+"|"+fi+"|"+bob;let c=cache.get(key);if(c)return c;
+  col.fill(0);lay.fill(0);const r=wingRig(dir,fi/8,bob);
   for(const w of r.wings)for(const P of WING){const th=tierTh(r,P.tier),m=mat(w,th);
-    P.parts.forEach((poly,i)=>{const cu=poly.reduce((a,p)=>a+uRot(th,p),0)/poly.length,front=w.rz+cu*w.dz>r.zb;
-      put(poly.map(p=>{const [X,Y]=ap(m,p);return [X+ox-24+24,Y+SPY]}),P.tones[i],front)})}
-  if(r.back){const sy=ROOT_Y+bob+SPY+2;put(STAR(SPX+24,sy,2.6,5),4,true)}
-  /* outer outline, on the layer of the wing pixel it touches */
-  const add=[];for(let y=0;y<H;y++)for(let x=0;x<W;x++){const k=y*W+x;if(col[k])continue;
-    for(const [ax,ay] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+ax,ny=y+ay;if(nx<0||ny<0||nx>=W||ny>=H)continue;const n=ny*W+nx;if(col[n]){add.push([k,col[n]===GR.b||col[n]===GR.h||col[n]===GR.s||col[n]===GR.d?GR.ol:WR.ol,lay[n]]);break}}}
-  for(const [k,c,l] of add){col[k]=c;lay[k]=l}
-  const mk=L=>{const cv=document.createElement("canvas");cv.width=W;cv.height=H;const g=cv.getContext("2d");for(let k=0;k<W*H;k++)if(col[k]&&lay[k]===L){g.fillStyle=col[k];g.fillRect(k%W,(k/W)|0,1,1)}return cv};
-  c={back:mk(0),front:mk(1)};if(pxCache.size>400)pxCache.clear();pxCache.set(key,c);return c}
+    P.parts.forEach((poly,i)=>{const cu=poly.reduce((a,p)=>a+uRot(th,p),0)/poly.length;
+      put(poly.map(p=>{const [X,Y]=ap(m,p);return [X+SPX,Y+SPY]}),P.tones[i],w.rz+cu*w.dz>r.zb)})}
+  if(r.back)put(STAR(SPX+24,ROOT_Y+bob+SPY+2,2.6,5),4,true);   // gold star on the back
+  const add=[];for(let y=0;y<H;y++)for(let x=0;x<W;x++){const k=y*W+x;if(col[k])continue;   // outer outline, on the layer of the pixel it touches
+    for(const [ax,ay] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+ax,ny=y+ay;if(nx<0||ny<0||nx>=W||ny>=H)continue;const q=ny*W+nx;if(col[q]){add.push(k,col[q]>=7?11:6,lay[q]);break}}}
+  for(let i=0;i<add.length;i+=3){col[add[i]]=add[i+1];lay[add[i]]=add[i+2]}
+  c={b:layer(0),f:layer(1)};if(cache.size>160)cache.clear();cache.set(key,c);return c}
+/* draws one layer for a hero whose sprite (0,0) is at screen (X0,Y0), p screen px per sprite px */
+function draw(g,L,X0,Y0,p){if(!L)return;const sm=g.imageSmoothingEnabled;g.imageSmoothingEnabled=false;
+  g.drawImage(L.cv,Math.round(X0+L.x*p),Math.round(Y0+L.y*p),Math.round(L.w*p),Math.round(L.h*p));g.imageSmoothingEnabled=sm}
+return {frame,draw,wingRig,tierTh,mat,WING,TIERS,STAR,ROOT_Y,TILT,DEG};
+})();
+/* END PXW CODE */
+/* the shared wing geometry (PXW) drives both renderers: PXW draws the pixel layers, the SVG renderer below draws SVG images through the same matrices */
+const {wingRig,tierTh,mat,WING,TIERS,STAR,ROOT_Y,TILT,DEG}=PXW;
 
 /* ---------------- SVG renderer ---------------- */
 const VB=[-8,-50,62,76],SVGK=14;
@@ -965,8 +976,7 @@ function heroFrame(dir,t){const walk=SEL.pose==="walk",i=walk?Math.floor(t*6)%4:
 /* draw hero + wings with sprite (0,0) at screen (X0,Y0) and k screen px per 48-grid px. mode: "px" | "svg" | "none" */
 function drawSet(g,mode,dir,t,k,X0,Y0){const h=heroFrame(dir,t),fp=(t*SEL.spd*.55)%1;
   const hero=()=>{g.imageSmoothingEnabled=false;g.drawImage(h.cv,Math.round(X0-PXH.OX*k),Math.round(Y0-PXH.OY*k),Math.round(PXH.SW*k),Math.round(PXH.SH*k))};
-  if(mode==="px"){const pw=pixelWings(dir,Math.floor(fp*8)%8,h.bob),dx=Math.round(X0-SPX*k),dy=Math.round(Y0-SPY*k),w=Math.round(PW*k),hh=Math.round(PH*k);
-    g.imageSmoothingEnabled=false;g.drawImage(pw.back,dx,dy,w,hh);hero();g.imageSmoothingEnabled=false;g.drawImage(pw.front,dx,dy,w,hh)}
+  if(mode==="px"){const L=PXW.frame(dir,Math.floor(fp*8)%8,h.bob);PXW.draw(g,L.b,X0,Y0,k);hero();PXW.draw(g,L.f,X0,Y0,k)}
   else if(mode==="svg"){const r=wingRig(dir,fp,h.bob);drawSvgWings(g,r,0,k,X0,Y0);hero();drawSvgWings(g,r,1,k,X0,Y0)}
   else hero()}
 /* a canvas showing one set; size in CSS px, k per 48-grid px, sprite feet near the bottom */
@@ -988,7 +998,7 @@ function build(){views.length=0;for(const id of ["big","real","grid"])document.g
     for(let d=0;d<8;d++){const cv=addView(grid,null,m,d,1.75,170,150);cv.style.width="100%";cv.style.height="auto"}}}
 let last=performance.now();
 function loop(now){const dt=Math.min(.1,(now-last)/1000);last=now;if(!SEL.paused)T+=dt;for(const v of views)paintView(v,T);requestAnimationFrame(loop)}
-for(const id of ["job","sex","pose","bg"])document.getElementById(id).onchange=e=>{SEL[id]=e.target.value;pxCache.clear()};
+for(const id of ["job","sex","pose","bg"])document.getElementById(id).onchange=e=>{SEL[id]=e.target.value};
 document.getElementById("spd").oninput=e=>{SEL.spd=+e.target.value};
 document.getElementById("pause").onclick=e=>{SEL.paused=!SEL.paused;e.target.classList.toggle("on",SEL.paused);e.target.textContent=SEL.paused?"เล่น":"หยุด"};
 build();requestAnimationFrame(loop);
