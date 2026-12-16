@@ -51,7 +51,10 @@
 - Equipment: 12 gear types (14 worn positions) × 5 rarities × tiers (Beginner Lv 1 and 10; archetypes Lv 10–50 in steps of 10) = **1,320** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
 
-## Changes in v24g (this update)
+## Changes in v24h (this update)
+- **Wings in back views (NE / N / NW)** lie over the cape and clothes (NIIQ): the wings grow out of the back that faces the camera, so both wings are drawn wholly over the hero instead of partly behind the cape (no gaps of cape between the far wing's feathers in any flap frame). Front and side views are unchanged.
+
+## Changes in v24g
 - **Costumes are cash items** (NIIQ). Each costume is an item (`cos_wingWhite`, `cos_staffCrystal`; `cash:1`) bought in the Shop's **Cash Shop** tab for Yttrium (wings 60, staff 80, placeholders). It goes into the bag's **Cash** tab, can be kept in storage and cannot be sold. Wear it by double-click or the **Wear** button in Item Info (it leaves the bag; the one it replaces comes back); take it off from the costume slot or the Costume tab and it goes back into the bag. Old saves: bought-but-not-worn costumes become bag items.
 - **Job rule:** Head, Clothes and Wings costumes fit every job; a weapon costume fits only its job, which alone can buy and wear it ("Please buy it on a Spellcaster character."). A job change sends a worn weapon costume of the old job back to the bag.
 - **Wings in NE / NW** spread beside the body instead of folding over the back (the wing plane turns 25° toward the back view).
