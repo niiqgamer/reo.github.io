@@ -52,7 +52,9 @@
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
 
 ## Changes in v24b (this update)
-- **Menu button opens the tablet.** In landscape the REO Pad (3 × 3 menu) is gone because it repeated the tablet tabs. The **Menu** button at the bottom right stays (bigger) and lifts My Tablet straight away, on the last tab used. Portrait keeps the bottom bar. See `UI-UX.md` §32.
+- **My Tablet button.** In landscape the REO Pad (3 × 3 menu) is gone because it repeated the tablet tabs. The button at the bottom right is now called **My Tablet** (แท็บเล็ตของฉัน), is the same size as the Chat pill, and lifts the tablet straight away on the last tab used. Portrait keeps the bottom bar. See `UI-UX.md` §32.
+- **Faster tablet.** It lifts in 0.42 s (was 0.62 s) and lowers at the same speed.
+- **Idle Settings tab.** Idle Settings is a tablet tab just before Settings; the gear badge on the Idle button opens it (landscape). See `IDLE.md`.
 
 ## Changes in v24a
 - **Character Stats:** the Base Lv / Job Lv / HP / SP bar box is gone; the page now starts with stat points, then the basic stats. Level and Job Lv still show on the character card.

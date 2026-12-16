@@ -1244,14 +1244,14 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 #menuTog.pad-tog{height:30px;padding:0 11px 0 9px;font-weight:600;color:var(--ink)}
 #menuTog.pad-tog svg{width:17px;height:17px}
 #botR:not(.menu-off) #menuTog.pad-tog{height:24px;padding:0 8px}
-#menuTog.pad-tog.big{height:44px;padding:0 18px 0 14px;gap:8px;border-radius:16px;font-size:14px;font-weight:700}   /* v24b: the one menu entry in landscape */
-#menuTog.pad-tog.big svg{width:21px;height:21px}
+#menuTog.pad-tog.big{height:40px;padding:0 15px;gap:7px;border-radius:20px;font-size:13px;font-weight:400;color:var(--ink);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}   /* v24b: the one menu entry in landscape, the same size as the Chat pill */
+#menuTog.pad-tog.big svg{width:17px;height:17px;stroke-width:1.9}
 .P #pad,.P .pad-scr,.P #botR.menu-off #pad{display:contents}
 .P .pad-top,.P .pad-line,.P #pad::before,.P #pad::after,.P .pad-scr::after{display:none}
 .P #pad #menu{background:var(--panel);border:1px solid var(--line);border-bottom:0;box-shadow:var(--shadow);border-radius:16px 16px 0 0;padding:4px 4px 6px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 /* ---- tablet windows (v23i, test): in landscape the menu windows open on a big tablet held in both hands ---- */
-#wins.tablet{z-index:40;pointer-events:auto;background:rgba(16,12,44,.36);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:tabBgIn .3s ease both;padding:8px 0 76px}
-#wins.tablet.closing{animation:tabBgOut .45s ease .3s both;pointer-events:none}
+#wins.tablet{z-index:40;pointer-events:auto;background:rgba(16,12,44,.36);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:tabBgIn .25s ease both;padding:8px 0 76px}
+#wins.tablet.closing{animation:tabBgOut .3s ease .22s both;pointer-events:none}
 @keyframes tabBgIn{from{background:rgba(16,12,44,0);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0)}}
 @keyframes tabBgOut{to{background:rgba(16,12,44,0);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0)}}
 #tabDev{--fc:#c9b9ea;--fr:#9482c6;--fbg:var(--fc);--sc:#2e386c;--sp:none;--pc:255,255,255;--tt:#fff;--tb:color-mix(in srgb,var(--sc),#fff 20%);--tbs:color-mix(in srgb,var(--sc),#000 35%);position:relative;flex:none;pointer-events:auto;width:min(1180px,calc(100% - 40px));height:min(700px,100%);display:flex;flex-direction:column;padding:8px 18px 20px;border-radius:46px;transform-origin:50% 100%;
@@ -1276,10 +1276,10 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 /* v23j: lifting the tablet turns its screen on (a bright line opens up, then the dark fades); lowering turns it off first (dark, the line collapses), like the menu pad */
 .tab-line{position:absolute;inset:0;z-index:6;border-radius:38px;pointer-events:none;background:#04060f;opacity:0;overflow:hidden}
 .tab-line::after{content:"";position:absolute;left:0;right:0;top:50%;height:3px;margin-top:-1.5px;background:#cfe0ff;box-shadow:0 0 16px 4px #8fb0ff;transform:scaleX(0);opacity:0}
-#tabDev.lift .tab-line{animation:scrOff .22s ease-out .3s both reverse}
-#tabDev.lift .tab-line::after{animation:scrLine .22s ease-out .3s both reverse}   /* v23j: lifting turns the screen on, faster than it turns off */
-#tabDev.drop .tab-line{animation:scrOff .32s ease-in both}
-#tabDev.drop .tab-line::after{animation:scrLine .32s ease-in both}
+#tabDev.lift .tab-line{animation:scrOff .18s ease-out .18s both reverse}
+#tabDev.lift .tab-line::after{animation:scrLine .18s ease-out .18s both reverse}   /* v23j: lifting turns the screen on, faster than it turns off */
+#tabDev.drop .tab-line{animation:scrOff .18s ease-in both}
+#tabDev.drop .tab-line::after{animation:scrLine .18s ease-in both}
 #tabDev::before{content:"";position:absolute;top:-8px;left:18%;right:18%;height:4px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,transparent,#f4edff 12%,#f4edff 88%,transparent)}
 #tabDev::after{content:"";position:absolute;bottom:-6px;left:50%;width:120px;height:4px;margin-left:-60px;border-radius:3px;background:#efe6ff;box-shadow:0 1px 0 #8e7cc0}
 .tab-head{display:flex;align-items:center;gap:8px;height:58px;flex:none;padding:0 2px 4px}
@@ -1543,9 +1543,9 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 #uiPop.dim .pop-ttl{background:#36344a;box-shadow:inset 0 0 0 1px #4a4762}#uiPop.dim .pop-ttl:hover{background:#3d3a52}#uiPop.dim .pop-ttl small{color:#a59fbb}
 #uiPop.dim .pop-ttl.on{background:#3a3554;box-shadow:inset 0 0 0 2px #8f7bd8}#uiPop.dim .pop-ttl em{background:#8f7bd8}#uiPop.dim .pop-ttl.on em{background:#4fae76}
 #uiPop.dim .tb-btn:not(.red){background:#3d3b52;color:#e6dcff;box-shadow:0 2px 0 #1e1c2a,inset 0 0 0 1px #4a4762}
-#tabDev.lift{animation:tabUp .62s cubic-bezier(.2,.9,.3,1.06) both}
-#tabDev.lift .tab-head,#tabDev.lift #tabScr{animation:tabScrIn .35s ease .38s both}
-#tabDev.drop{animation:tabDown .45s cubic-bezier(.55,0,.8,.35) .3s both}
+#tabDev.lift{animation:tabUp .42s cubic-bezier(.2,.9,.3,1.06) both}   /* v24b: faster (was .62 s); lowering moves at the same .42 s */
+#tabDev.lift .tab-head,#tabDev.lift #tabScr{animation:tabScrIn .24s ease .24s both}
+#tabDev.drop{animation:tabDown .42s cubic-bezier(.55,0,.8,.35) .14s both}
 @keyframes tabUp{0%{transform:perspective(1500px) translateY(92%) rotateX(40deg) scale(.86);opacity:0}22%{opacity:1}74%{transform:perspective(1500px) translateY(-1.6%) rotateX(-3deg) scale(1.005)}100%{transform:none;opacity:1}}
 @keyframes tabDown{0%{transform:none;opacity:1}20%{transform:perspective(1500px) translateY(-1.4%) rotateX(-2deg)}85%{opacity:1}100%{transform:perspective(1500px) translateY(95%) rotateX(40deg) scale(.86);opacity:0}}
 @keyframes tabScrIn{from{opacity:0;transform:translateY(8px)}}
@@ -11315,10 +11315,11 @@ function drawSlot(sl,id,portrait){
 /* v23i (test): in landscape the menu windows open on a tablet that swings up, with their own layout (UI-UX.md §32):
    the character card on the left, the open page on the right. The old window sections stay hidden while it is up.
    Closing lowers it first, then hides. */
-const TAB_KEYS=new Set(MENU.map(m=>m[0]));
+const TAB_LIST=()=>{const L=MENU.filter(m=>m[0]!=="status"),i=L.findIndex(m=>m[0]==="set");L.splice(i<0?L.length:i,0,["idleset","auto"]);return L};   // v24b: Idle Settings is a tablet tab, just before Settings
+const TAB_KEYS=new Set([...MENU.map(m=>m[0]),"idleset"]);
 let tabOn=false,tabDropping=false;
 const tabWant=()=>!!winId&&TAB_KEYS.has(winId)&&!stage.classList.contains("P");
-const tbName=k=>t(k==="char"?"m_charstat":"m_"+k);
+const tbName=k=>t(k==="char"?"m_charstat":k==="idleset"?"w_idleset":"m_"+k);
 /* tablet colours: frame and screen, each a plain colour and a pattern (S.tabSkin) */
 const TB_FC={lilac:["#c9b9ea","#9482c6"],mint:["#a8e3cf","#5fae94"],peach:["#f7c6a8","#d48d66"],sky:["#a9d3f5","#5f97c9"],rose:["#f3b3c8","#c9708f"],lemon:["#f3e39a","#c4a83f"],graphite:["#6a6f7e","#3c3f4c"]};
 const TB_FP={none:c=>c,stripe:c=>`repeating-linear-gradient(45deg,${c} 0 6px,color-mix(in srgb,${c},#fff 45%) 6px 12px)`,dots:c=>`radial-gradient(circle,rgba(255,255,255,.75) 1.6px,transparent 2.1px) 0 0/9px 9px,${c}`,
@@ -11351,7 +11352,7 @@ $("#tabSkin").addEventListener("click",e=>{e.stopPropagation();const pb=e.target
 $("#tabDev").addEventListener("click",()=>{if(!$("#tabSkin").classList.contains("hidden")){$("#tabSkin").classList.add("hidden");$("#tabCus").classList.remove("on")}});
 function tabHead(){
   $("#tabTitle").textContent=t("tab_title");
-  $("#tabTabs").innerHTML=MENU.filter(m=>m[0]!=="status").map(([k,ic])=>`<button class="tab-t${winId===k?" on":""}" data-w="${k}" title="${tbName(k)}">${svg(ic)}<span>${tbName(k)}</span></button>`).join("");
+  $("#tabTabs").innerHTML=TAB_LIST().map(([k,ic])=>`<button class="tab-t${winId===k?" on":""}" data-w="${k}" title="${tbName(k)}">${svg(ic)}<span>${tbName(k)}</span></button>`).join("");
   const cb=$("#tabCus");cb.innerHTML=svg("palette");cb.title=t("tab_skin");$("#tabPm").title=t("tb_pm_t");
 }
 function tabMount(on){
@@ -12308,7 +12309,7 @@ if(window.matchMedia){const mq=matchMedia("(prefers-color-scheme: dark)");const 
 let tabLast="char";
 function applyMenuState(){
   const r=$("#botR"),p=$("#pad"),b=$("#menuTog");
-  b.classList.add("pad-tog","big");b.innerHTML=`${svg("tablet")}<span>${t("menu_open")}</span>`;b.title=t("menu_open");
+  b.classList.add("pad-tog","big");b.innerHTML=`${svg("tablet")}<span>${t("tab_title")}</span>`;b.title=t("tab_title");   // v24b: "My Tablet", not "Menu"
   p.classList.remove("lift","drop");r.classList.remove("pad-dropping");r.classList.add("menu-off");
 }
 $("#pad").addEventListener("animationend",e=>{if(e.target!==e.currentTarget)return;const p=e.currentTarget;

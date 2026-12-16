@@ -28,7 +28,7 @@ Idle **never auto-targets bosses** (and still skips Elites that are too strong, 
 
 ## Idle Settings (v21)
 
-The gear badge on the Idle button opens **Idle Settings**. Rows whose buttons do not fit put the buttons on a second line; on phones the sub-option indent is removed and every button row sits under its label. Settings are saved per character in `S.iset` (`isetFix` cleans old or broken saves). Tabs: **Target · Combat · Recovery · Warp · Loot · VIP** (the VIP tab is shown only to VIP players).
+The gear badge on the Idle button opens **Idle Settings**. In landscape (v24b) it opens as a **My Tablet tab** ("Idle Settings", just before Settings; `TAB_LIST`), so it can also be reached from the tablet's tab row; portrait keeps the window. Rows whose buttons do not fit put the buttons on a second line; on phones the sub-option indent is removed and every button row sits under its label. Settings are saved per character in `S.iset` (`isetFix` cleans old or broken saves). Tabs: **Target · Combat · Recovery · Warp · Loot · VIP** (the VIP tab is shown only to VIP players).
 
 ### 1. Target
 | Setting | Values | Rule |
