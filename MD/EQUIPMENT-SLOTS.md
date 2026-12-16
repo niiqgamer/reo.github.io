@@ -77,4 +77,15 @@ With `m` as above: Mainhand ATK m×2.2 (Spellcaster: MATK); Body DEF m×0.9, HP 
 
 ## 6. Open questions
 1. Overhead and Aura are drawn only as icons; the hero sprite does not show them yet.
-2. Costume and Title on the tablet character card are mockups (see `UI-UX.md` §32b).
+2. Title on the tablet character card is a mockup (see `UI-UX.md` §32b). Costume slots work since v24d (Wings only so far; see "Costumes" below).
+
+## 7. Costumes (v24d)
+- Four costume slots: **Head, Clothes, Weapon, Wings** (`COS_SLOTS`). Costumes are looks only: no stats, no CP, not in the bag.
+- Catalog `COS` (id → slot, price, icon, and `job` for a weapon costume that only fits one job). State `S.cos = {own:{id:1}, on:{slot:id}}` (old saves get it empty).
+- Bought once in the Shop (Scandium tab, "Costumes" heading; `cosBuy`) and worn at once. `cosWear` toggles; a costume slot (`cosSlot`) takes the worn one off, or wears the first owned one, or points to the Shop.
+- | Costume | Slot | Price | Drawn by |
+  |---|---|---|---|
+  | Wings of Pure Light / ปีกแห่งแสงบริสุทธิ์ (`wingWhite`) | Wings | 1,000 Scandium (placeholder) | `PXW` on the pixel hero (`PIXEL-HEROES.md`) |
+  | Frost Crystal Staff / คทาคริสตัลน้ำแข็ง (`staffCrystal`, v24f) | Weapon | 1,500 Scandium (placeholder) | `PXS` on the pixel hero; shown only while the player is a Spellcaster (`job:"caster"`), in place of the job's staff |
+- Drawn on the pixel hero, which every player is since v24e, so **other players see your costumes** and you see theirs (the simulated players in town carry their own `cos`; every third wears the wings and every Spellcaster carries the crystal staff). Not drawn on the head portraits.
+- Anyone can buy and wear the staff, but it is drawn only on a Spellcaster (the Shop row says so); on other jobs their own weapon shows. Preview sheet: `costume-staff.html`.

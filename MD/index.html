@@ -871,6 +871,14 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 .cos-soon{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.07);text-align:center}
 .cos-soon svg{width:22px;height:22px;stroke:var(--pv2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .cos-soon span{color:var(--ink2);font-size:12.5px}
+.cos-soon .btn{margin-top:6px}.cos-list{width:100%}
+.cos-ic{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}.cos-ic[src$=".png"]{image-rendering:pixelated}
+.cos-dot{background:linear-gradient(160deg,#3a3f86,#232657)!important;padding:3px;overflow:hidden}
+.cos-row.on .cos-dot{box-shadow:0 0 0 2px #e9c46a}
+.shop-h{margin:12px 2px 4px;font-weight:800;font-size:13px;color:var(--pv2,#b9a8ff);letter-spacing:.03em}
+.shop-note{margin-top:6px;font-size:12px}
+.tb-cs.on{border-style:solid;border-color:#e9c46a;background:linear-gradient(160deg,#3a3f86,#232657);color:#ffe7a8}
+.tb-cs.on .cos-ic{width:88%;height:auto;flex:1;min-height:0}
 .st-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .st-top>b{flex:1;text-align:center;font-size:18px;letter-spacing:.03em;text-transform:uppercase;color:#fff}
 .st-panel .rec-row{border-bottom-color:rgba(150,165,240,.3)}
@@ -3488,7 +3496,7 @@ D2.en.set_gfx_d="Lower it on slow devices.";D2.th.set_gfx_d="ลดลงถ้�
 D2.en.set_lay_d="Auto follows your screen.";D2.th.set_lay_d="อัตโนมัติตามหน้าจอ";
 D2.en.set_zoom_d="How close the camera is.";D2.th.set_zoom_d="ระยะของกล้อง";
 D2.en.set_look="Character look";D2.th.set_look="รูปลักษณ์ตัวละคร";
-D2.en.set_look_d="Your own character, the male or female sprite (test), or the classic drawing.";D2.th.set_look_d="ตัวละครที่สร้างเอง สไปรต์ชายหรือหญิง (ทดสอบ) หรือแบบวาดเดิม";
+D2.en.set_look_d="Your own character, or the default male or female hero.";D2.th.set_look_d="ตัวละครที่สร้างเอง หรือตัวชาย/หญิงแบบพื้นฐาน";
 D2.en.look_male="Male";D2.th.look_male="ชาย";
 D2.en.look_female="Female";D2.th.look_female="หญิง";
 D2.en.look_classic="Classic";D2.th.look_classic="แบบเดิม";
@@ -4390,7 +4398,7 @@ D.jp={
   "set_lay_d":"自動は画面に合わせて変わります。",
   "set_zoom_d":"カメラの寄り具合です。",
   "set_look":"キャラの見た目",
-  "set_look_d":"自分で作ったキャラ、男性・女性のスプライト（テスト）、従来の絵から選べます。",
+  "set_look_d":"自分で作ったキャラ、または標準の男性・女性ヒーローから選べます。",
   "look_male":"男性",
   "look_female":"女性",
   "look_classic":"従来",
@@ -4728,6 +4736,15 @@ let lang=(window.REO_AUTH&&window.REO_AUTH.lang)||"th";
  "skd_forbear":["Make the mind steady as a bear, afraid of no blow. Physical hits do not make you flinch, so you can run or strike back. After 7 hits Forbear breaks.","ทำจิตใจให้มั่นคงดั่งหมี ไม่เกรงกลัวต่อการโจมตีใดใด เมื่อถูกโจมตีโดย Physical Attack ร่างกายจะไม่ชะงัก ทำให้สามารถหนี หรือโจมตีกลับได้อย่างง่าย แต่หากถูกโจมตีมากกว่า 7 ครั้ง Forbear จะหายไป","熊のように揺るがぬ心。物理攻撃を受けても怯まず、逃げることも反撃することもたやすい。7回を超えて攻撃を受けるとフォーベアは解ける。"],
  "si_fbr":["{a} s, MDEF +{b}% · no flinch for 7 hits · SP {c}","ระยะเวลา {a} วินาที, MDEF +{b}% · ไม่ชะงัก 7 ครั้ง · SP {c}","{a} 秒、MDEF +{b}% · 7回まで怯まない · SP {c}"],
  "fx_fb_end":["Forbear broke","Forbear หายไป","フォーベア解除"]};for(const k in L){D.en[k]=L[k][0];D.th[k]=L[k][1];D.jp[k]=L[k][2]}}
+/* v24d: costumes (shop, slots, Wear / Remove) */
+{const L={cos_wingWhite:["Wings of Pure Light","ปีกแห่งแสงบริสุทธิ์","純光の翼"],cos_staffCrystal:["Frost Crystal Staff","คทาคริสตัลน้ำแข็ง","氷晶の杖"],cos_job_caster:["Shown while you are a Spellcaster","แสดงเมื่อเป็น Spellcaster","スペルキャスターのときに表示"],shop_cos:["Costumes","คอสตูม","コスチューム"],
+ cos_wear:["Wear","สวม","着る"],cos_off:["Remove","ถอด","外す"],cos_owned:["Owned","มีแล้ว","所持"],cos_wearing:["Wearing","กำลังสวม","着用中"],
+ cos_bought:["Bought {i}! You are wearing it now. Change it in the Costume slots.","ซื้อ{i}แล้ว! สวมให้เลย เปลี่ยนได้ที่ช่องคอสตูม","{i}を購入しました！今着ています。コスチューム欄で変えられます。"],
+ cos_on_t:["Wearing {i}","สวม{i}แล้ว","{i}を着ました"],cos_off_t:["Took off {i}","ถอด{i}แล้ว","{i}を外しました"],
+ cos_get_shop:["Buy costumes in the Shop (Scandium tab).","ซื้อคอสตูมได้ที่ร้านค้า (แท็บ Scandium)","コスチュームはショップ（スカンジウム）で買えます。"],
+ cos_none_t:["No costumes yet","ยังไม่มีคอสตูม","コスチュームはまだありません"],cos_none_d:["Buy one in the Shop, then wear it here.","ซื้อที่ร้านค้า แล้วมาสวมที่นี่","ショップで買って、ここで着られます。"],
+ cos_to_shop:["Go to Shop","ไปร้านค้า","ショップへ"],cos_note:["Costumes change your look only (no stats). Other players see what you wear.","คอสตูมเปลี่ยนแค่หน้าตา (ไม่มีค่าสถานะ) · ผู้เล่นคนอื่นเห็นคอสตูมที่เราใส่","コスチュームは見た目だけ（ステータスなし）。ほかのプレイヤーにも見えます。"]
+};for(const k in L){D.en[k]=L[k][0];D.th[k]=L[k][1];D.jp[k]=L[k][2]}}
 /* v24a: costume slots, stat reset confirm, title picker, light / dim tablet panels */
 {const L={tb_cos_head:["Head","หัว","頭"],tb_cos_body:["Clothes","เสื้อผ้า","服"],tb_cos_weapon:["Weapon","อาวุธ","武器"],tb_cos_wing:["Wings","ปีก","翼"],
  tb_st_hint:["The higher a stat, the more points the next +1 costs. The first reset is free; each one after costs 1,000,000 Scandium.","ยิ่งค่าสูง ยิ่งใช้แต้มมากขึ้นต่อการอัพ 1 ขั้น · รีเซ็ตครั้งแรกฟรี ครั้งต่อไปครั้งละ 1,000,000 Scandium","数値が高いほど次の+1に必要なポイントが増えます。初回リセットは無料、2回目以降は1回1,000,000スカンジウム。"],
@@ -6639,7 +6656,7 @@ const SAVE_KEY=AUTH.saveKey,OLD_KEY=AUTH.oldKey;
 const gameState={lv:1,exp:0,jlv:1,jexp:0,hp:420,sp:120,sc:1250,y:0,la:0,arch:"beginner",basicLv:1,stats:REOC.autoStats("beginner",1),autoStat:true,
   inv:{red:50,blue:50,wing:2,apple:8,mat_gel:0,mat_shell:0,mat_lens:0,mat_ore:0,mat_gel2:0,mat_amber:0,mat_frost:0,mat_core:0,mat_gel3:0,mat_rime:0,mat_mag:0,mat_gheart:0},
   q:{main:{s:"active",st:0,p:0,n:0}},pins:["main"],kills:0,deaths:0,idle:false,vip:false,sess:{t:0,kills:0,base:0,job:0,sc:0,mats:0,items:{},gear:0},offline:null,visited:{town:1},uiMode:"system",invPacks:0,menuHide:false,gm:false,
-  sound:true,music:true,gfx:"hi",dmgFont:"classic",dmgSize:"m",look:"custom",app:null,pxHero:true,autoIdle:true,bag:[],equip:null,uidN:1,skLv:{},hot:null,hotArch:"",store:{inv:{},bag:[]}};
+  sound:true,music:true,gfx:"hi",dmgFont:"classic",dmgSize:"m",look:"custom",app:null,pxHero:true,autoIdle:true,bag:[],equip:null,cos:{own:{},on:{}},uidN:1,skLv:{},hot:null,hotArch:"",store:{inv:{},bag:[]}};
 const S=gameState;
 /* ---- combat state: buffs, cooldowns, derived stats (REOC) ---- */
 const BF={accel:0,accelV:null,star:0,starV:0,logging:0,logN:0,logPer:0,logMax:0,forbear:0,fbV:0,fbN:0,focus:0,focusV:0,overEn:0,overEnV:0,warCry:0,blessing:0,leap:0,leapShot:false,shield:0,momentum:0,momT:0,zone:null,regen:0,herbAtk:0,herbDef:0,sage:0,burn:0,burnDps:0,burnAcc:0,slow:0};
@@ -7090,449 +7107,15 @@ function drawCrystal(){
 
 /* ================= chibi ================= */
 const OL="rgba(42,26,40,.6)";
-/* ================= hero sprite (main character) =================
-   Sheets live in images/hero/<set>/: rows = 8 directions (S,SE,E,NE,N,NW,W,SW), columns = frames,
-   256px frames with the feet at (128,236). Falls back to drawChibi while loading or when S.look==="classic". */
-const HERO={
-  male:{fw:256,ax:128,ay:236,sc:.34,idle:{src:"images/hero/male/idle.webp",n:1,fps:3},walk:{src:"images/hero/male/walk.webp",n:4},
-    sit:{src:"images/hero/male/sit.webp",n:1},attack:{src:"images/hero/male/attack.webp",n:1},cast:{src:"images/hero/male/cast.webp",n:1},
-    death:{src:"images/hero/male/death.webp",n:8,fps:10,fw:240,ax:120,ay:222,res:.75}},   // stored at 3/4 size
-  female:{fw:256,ax:128,ay:236,sc:.34,idle:{src:"images/hero/female/idle.webp",n:3,fps:3},walk:{src:"images/hero/female/walk.webp",n:3},
-    sit:{src:"images/hero/female/sit.webp",n:1},attack:{src:"images/hero/female/attack.webp",n:1},cast:{src:"images/hero/female/cast.webp",n:1},
-    death:{src:"images/hero/female/death.webp",n:3,fps:5,fw:320,ax:160,ay:296}}};
-const HERO_ANIMS=["idle","walk","sit","attack","cast","death"];   // a set may leave out any but idle and walk; an anim may override fw/ax/ay and store frames at res× size
-/* a set's sheets load the first time it is drawn */
-function heroLoad(H){if(H.ld)return;H.ld=1;for(const a of HERO_ANIMS){const o=H[a];if(!o)continue;const im=new Image();im.onload=()=>{o.ok=true;try{drawAvatar();drawDoll()}catch(e){}};im.src=o.src;o.img=im}}
 const DIR8=[2,1,0,7,6,5,4,3];   // screen octant (0=E, clockwise) -> sheet row
 function face8(c,dx,dy){const sx=(dx-dy)*HW,sy=(dx+dy)*HH;if(sx*sx+sy*sy<1e-6)return;c.f8=DIR8[((Math.round(Math.atan2(sy,sx)/(Math.PI/4))%8)+8)%8]}
-const heroOn=()=>!!S.pxHero||S.look!=="classic";
-const heroDeath=()=>{if(S.pxHero)return true;if(heroCustom())return true;const d=heroOn()&&HERO[heroSet()].death;return !!(d&&d.ok)};   // the death sheet replaces the tipped-over rotation
-const heroSet=()=>S.look==="female"?"female":"male";   // old saves may hold "new" = male
-/* v20.18 casting circles for the sprite heroes (the sheet's own small hand ring stays under them), in screen px at sc = 1 */
-function castFeetFx(T,r){g.save();g.scale(1,.32);
-  g.fillStyle="rgba(170,140,255,.18)";g.beginPath();g.arc(0,0,r*1.04,0,TAU);g.fill();
-  g.strokeStyle="rgba(190,170,255,.9)";g.lineWidth=2.4;g.setLineDash([r*.2,r*.11]);g.lineDashOffset=-T*30;g.beginPath();g.arc(0,0,r,0,TAU);g.stroke();g.setLineDash([]);
-  g.lineWidth=1.4;g.strokeStyle="rgba(220,205,255,.75)";g.beginPath();g.arc(0,0,r*.89,0,TAU);g.stroke();
-  for(let i=0;i<16;i++){const a=-T*.5+i*TAU/16;g.beginPath();g.moveTo(Math.cos(a)*r*.89,Math.sin(a)*r*.89);g.lineTo(Math.cos(a)*r*(i%2?.94:.98),Math.sin(a)*r*(i%2?.94:.98));g.stroke()}
-  g.strokeStyle="rgba(255,226,150,.9)";g.lineWidth=1.8;g.beginPath();g.arc(0,0,r*.76,0,TAU);g.stroke();
-  for(let k=0;k<2;k++){g.beginPath();for(let i=0;i<3;i++){const a=T*.8+k*Math.PI/3+i*TAU/3;g.lineTo(Math.cos(a)*r*.76,Math.sin(a)*r*.76)}g.closePath();g.stroke()}
-  g.lineWidth=1.3;g.beginPath();g.arc(0,0,r*.37,0,TAU);g.stroke();g.restore()}
-function castHandFx(T,r,flat){
-  g.save();g.globalCompositeOperation="lighter";const gl=g.createRadialGradient(0,0,0,0,0,r*1.3);gl.addColorStop(0,"rgba(255,255,255,.75)");gl.addColorStop(.35,"rgba(200,180,255,.45)");gl.addColorStop(1,"rgba(140,110,255,0)");
-  g.fillStyle=gl;g.beginPath();g.arc(0,0,r*1.3+Math.sin(T*6),0,TAU);g.fill();g.restore();
-  g.save();g.scale(flat,1);g.rotate(T*1.5);g.strokeStyle="rgba(235,222,255,.95)";g.lineWidth=1.4;g.setLineDash([r*.22,r*.14]);g.beginPath();g.arc(0,0,r,0,TAU);g.stroke();g.setLineDash([]);
-  g.lineWidth=1.2;g.beginPath();g.arc(0,0,r*.78,0,TAU);g.stroke();
-  for(let i=0;i<12;i++){const an=i*TAU/12;g.beginPath();g.moveTo(Math.cos(an)*r*.78,Math.sin(an)*r*.78);g.lineTo(Math.cos(an)*r*.9,Math.sin(an)*r*.9);g.stroke()}
-  g.strokeStyle="rgba(255,236,170,.95)";g.beginPath();for(let i=0;i<5;i++){const an=-T*3+i*TAU*2/5;g.lineTo(Math.cos(an)*r*.78,Math.sin(an)*r*.78)}g.closePath();g.stroke();g.restore();
-  for(let i=0;i<8;i++){const ph=(T*.9+i/8)%1,an=i*2.3;g.fillStyle=`rgba(255,250,220,${(1-ph).toFixed(2)})`;g.beginPath();g.arc(Math.cos(an)*ph*r*1.25,Math.sin(an)*ph*r*1.25-ph*5,1.1,0,TAU);g.fill()}}
-const OCT_OF_ROW=DIR8.map((_,r)=>DIR8.indexOf(r));   // sheet row -> screen octant (0 = E, clockwise)
-/* draws the hero with its feet at (X,Y); sc is in drawChibi units. Returns false if the sheet is not ready. */
+const heroOn=()=>true;   // v24e: the pixel hero is the only player look (the sprite sheets and the code-drawn hero were removed)
+const heroDeath=()=>true;   // the pixel hero has its own death frames
 const physCast=c=>!!(c&&c.casting&&REOC.SK[c.casting.id]&&(REOC.SK[c.casting.id].kind==="phys"||REOC.SK[c.casting.id].melee));   // v22e: a melee skill with a cast time (Timber!!) winds up instead of casting a spell
-function drawHero(c,X,Y,sc=1,o={}){
-  if(S.pxHero)return drawHeroPx(c,X,Y,sc,o);
-  if(heroCustom())return drawHeroApp(c,X,Y,sc,o);
-  const H=HERO[heroSet()];heroLoad(H);const sit=!!c.sit&&!c.moving,mv=!!c.moving&&!sit,ok=x=>x&&x.ok;
-  /* pose: dead > casting > walking > attack/cast flash (c.pose for c.poseT s) > sitting > idle */
-  let a=c.dead&&ok(H.death)?H.death:physCast(c)&&ok(H.attack)?H.attack:ok(H.cast)&&c.casting&&!physCast(c)?H.cast:mv?H.walk:c.poseT>0&&ok(H[c.pose])?H[c.pose]:sit&&ok(H.sit)?H.sit:H.idle;
-  if(!a.ok)return false;const squash=sit&&a===H.idle;
-  const row=c.f8!=null?c.f8:(c.back?(c.dir>0?3:5):(c.dir>0?1:7));
-  const fr=a===H.death?Math.min(a.n-1,Math.floor(Math.max(0,T-(c.dieAt||0))*a.fps)):a===H.walk?Math.floor((c.phase||0)/TAU*a.n)%a.n:(o.still||a.n<2?0:Math.floor(T*a.fps+(c.seed||0))%a.n),bob=a!==H.idle||a.n>1?0:Math.sin(T*2.4+(c.seed||0))*.7,fw=a.fw||H.fw,ax=a.ax||H.ax,ay=a.ay||H.ay,rs=a.res||1;
-  const cst=a===H.cast&&!!c.casting&&!o.still,oct=OCT_OF_ROW[row]*Math.PI/4;   // v20.18: casting circles under the feet and at the hands
-  g.save();g.translate(X,Y);g.scale(sc,sc);
-  if(!o.noShadow)ell(0,0,sit?15:13,5,"rgba(12,16,28,.3)");
-  if(cst)castFeetFx(T,46);
-  const back=cst&&Math.sin(oct)<-.2;   // facing away: the hand circle is behind the body
-  const hand=()=>{g.save();g.translate(Math.cos(oct)*27,-31+Math.sin(oct)*8);castHandFx(T,19,Math.max(.25,Math.abs(Math.cos(oct))));g.restore()};
-  if(back)hand();
-  g.save();g.translate(0,bob+(squash?2:0));g.scale(H.sc,H.sc*(squash?.86:1));g.imageSmoothingEnabled=true;g.imageSmoothingQuality="high";
-  g.drawImage(a.img,fr*fw,row*fw,fw,fw,-ax/rs,-ay/rs,fw/rs,fw/rs);g.restore();
-  if(cst&&!back)hand();
-  g.restore();return true;
-}
-/* ================= code-drawn hero (v20.17) =================
-   The player's own character, drawn in code: 8 directions by turning the face and bangs on an ellipsoid head and the
-   jacket trim on an elliptic-cylinder body, a hand-made profile for E / W, and jointed arms and legs for each pose. */
-/* suit palettes: body = the jacket/boot whites, acc = the orange trim. Each is [dark, light]; source shades keep their brightness. */
-const HERO_SUITS={def:null,silver:{body:["#7d8594","#f2f5fa"],acc:["#3c4656","#9fb0c8"]},copper:{body:["#8a4a2a","#ffd9b8"],acc:["#5a2410","#c8643a"]},
-  green:{body:["#2f6a44","#d8f5de"],acc:["#1d4a2c","#e9c46a"]},purple:{body:["#4f3a8a","#e8dcff"],acc:["#3a1d6e","#b27cff"]}};
-const HERO_ACC=new Set(["#e8811f","#f08a24","#f5a540","#ffd58a","#ffcf7a","#c66d14"]);
-const HERO_BODY=new Set(["#cfc9d9","#fbf9fd","#f3f0f7","#b9b2c8","#d6d0e0","#ffffff","#b4adc4","#cdc7d8","#f7f5fa","#aea7bf","#d9d5e2","#b7b0c6","#f2eff6","#c9c3d6","#8d86a0","#efeaf3","#e9e4ee","#d7d2e2"]);
-function heroHex(h){h=h.slice(1);return [0,2,4].map(i=>parseInt(h.substr(i,2),16))}
-function heroMix(a,b,k){const A=heroHex(a),B=heroHex(b);return "rgb("+A.map((v,i)=>Math.round(v+(B[i]-v)*k)).join(",")+")"}
-function heroLum(h){const [r,g,b]=heroHex(h);return (r*.3+g*.59+b*.11)/255}
-const HERO_DEF={m:{style:"spiky",hair:["#ffffff","#e3def2","#a59cc6"],eye:["#bff4ff","#3fb3f0","#0c4a8c"]},
-  f:{style:"ponytail",hair:["#ffe3f1","#f59ac4","#b8558a"],eye:["#f6dcff","#b45ff0","#4a1a8c"]}};
-const heroEase=u=>u*u*(3-2*u);
-/* pose = joint angles at time t. Arms/legs: phi = swing forward from hanging down (PI/2 = straight ahead, PI = straight up),
-   al = spread out to the side, ext = arm reach (1 = straight). Side +1 = the character's left, -1 = right (the weapon hand). */
-function heroPose(pose,t,o={}){
-  const arm=()=>({phi:.06,al:.14,ext:1}),leg=()=>({phi:0,al:.03});
-  const P={bob:0,lean:0,drop:0,push:0,fall:0,arms:{1:arm(),"-1":arm()},legs:{1:leg(),"-1":leg()},eyes:"open",mouth:"smile",fx:null};
-  const A=P.arms,L=P.legs;
-  switch(pose){
-    case "idle":{const b=Math.sin(t*2.2);P.bob=b*1.2;A[1].al=A[-1].al=.14+b*.02;if((t%3.6)>3.45)P.eyes="closed";break}
-    case "walk":{const ph=o.phase!=null?o.phase:t*9,sw=Math.sin(ph);P.bob=-Math.abs(Math.sin(ph))*3.5;L[1].phi=sw*.5;L[-1].phi=-sw*.5;A[1].phi=-sw*.55;A[-1].phi=sw*.55;break}
-    case "attack":{const p=o.p!=null?o.p:(t*1.25)%1;let ph;
-      if(p<.4)ph=.2+heroEase(p/.4)*3.2;else if(p<.55)ph=3.4-(p-.4)/.15*2.7;else ph=.7-(p-.55)/.45*.5;
-      const k=p<.4?0:p<.6?(p-.4)/.2:Math.max(0,1-(p-.6)/.4);
-      A[-1].phi=ph;A[-1].al=.12;A[1].phi=.45+k*.3;A[1].al=.35;P.lean=.16*k;L[1].phi=.38*k;L[-1].phi=-.32*k;P.bob=k*3;
-      const hitPhase=p>.38&&p<.7;P.mouth=hitPhase?"open":"smile";P.eyes=hitPhase?"focus":"open";
-      P.fx={type:"sword",trail:p>.4&&p<.62?[Math.min(3.4,ph+1.4),ph]:null};break}
-    case "cast":{const p=(t*.7)%1,w=Math.sin(t*3);A[1].phi=A[-1].phi=1.25+w*.08;A[1].al=A[-1].al=.34;P.bob=w;P.mouth="open";P.eyes="focus";P.fx={type:"cast",p,t};break}
-    case "bow":{const p=o.p!=null?o.p:(t*.8)%1,dr=p<.6?heroEase(p/.6):p<.72?1:0;
-      A[1].phi=Math.PI/2;A[1].al=0;A[-1].phi=Math.PI/2;A[-1].al=.18;A[-1].ext=1-.62*dr;L[1].phi=.22;L[-1].phi=-.22;L[1].al=L[-1].al=.08;
-      P.eyes=dr>.4?"focus":"open";P.fx={type:"bow",dr,p};break}
-    case "sit":{const b=Math.sin(t*1.8);P.drop=30;P.bob=b*.8;L[1].phi=L[-1].phi=1.42;L[1].al=L[-1].al=.34;A[1].phi=A[-1].phi=.6;A[1].al=A[-1].al=.32;if((t%4)>3.85)P.eyes="closed";break}
-    case "hit":{const p=o.p!=null?o.p:(t*1.5)%1,k=p<.12?p/.12:Math.max(0,1-(p-.12)/.5);P.lean=-.28*k;P.push=-7*k;A[1].phi=A[-1].phi=.75*k;A[1].al=A[-1].al=.14+.5*k;
-      P.eyes=k>.15?"squint":"open";P.mouth=k>.15?"open":"smile";P.fx={type:"hit",k};break}
-    case "death":{const p=Math.min(1,(o.dt!=null?o.dt:t%3.2)/1.1),u=heroEase(p);P.fall=u;P.lean=-.2*u;A[1].al=A[-1].al=.14+.7*u;A[1].phi=A[-1].phi=.3*u;
-      L[1].al=L[-1].al=.03+.12*u;P.eyes=p>.3?"x":"squint";P.mouth="open";break}
-  }
-  return P;
-}
-/* o = {dir:0..7 (S,SE,E,NE,N,NW,W,SW, the same order as the sprite sheet rows), pose, t, sex:'m'|'f', style, hair:[3], eye:[3], suit,
-   phase (walk), p (0..1 progress for attack / bow / hit), dt (seconds since death), noShadow}. Feet at (X,Y), units of a 256 px sprite frame. */
-function drawHero8(g,X,Y,sc,o={}){
-  const F=o.sex==="f",D=HERO_DEF[F?"f":"m"],style=o.style||D.style,HC=o.hair||D.hair,EY=o.eye||D.eye,SU=HERO_SUITS[o.suit||"def"];
-  const psi=(o.dir||0)*Math.PI/4,cl=v=>Math.abs(v)<1e-6?0:v,S=cl(Math.sin(psi)),Cc=cl(Math.cos(psi)),s0=Math.sign(S);
-  const pz=heroPose(o.pose||"idle",o.t||0,o);
-  const OL="#2b2233",LW=2.6,TAU=Math.PI*2;
-  const C=h=>{if(!SU||typeof h!=="string"||h[0]!=="#"||h.length!==7)return h;const k=h.toLowerCase();
-    if(HERO_ACC.has(k))return heroMix(SU.acc[0],SU.acc[1],Math.min(1,Math.max(0,(heroLum(k)-.35)/.6)));
-    if(HERO_BODY.has(k))return heroMix(SU.body[0],SU.body[1],Math.min(1,Math.max(0,(heroLum(k)-.5)/.5)));return h};
-  /* ---- warp: front-view coordinates wrapped onto a turning sphere (head) or elliptic cylinder (torso) ---- */
-  let WARP=null;const W=(x,y,z)=>WARP?WARP(x,y,z):[x,y,1];
-  const HR=46,FL=1,HX=40,HY=52,HZ=42,HW=(x,y,z)=>{const zz=z!==undefined?z:HZ*Math.sqrt(Math.max(0,1-(x/HX)**2-((y+4)/HY)**2));return [x*Cc+zz*S-(FEAT?S*7:0),y,-x*S+zz*Cc]};let FEAT=0;
-  const TA=F?27:30,TB=20,tw=Math.sqrt(TA*TA*Cc*Cc+TB*TB*S*S)/TA;
-  const TW=(x,y,back)=>{const u=Math.max(-1,Math.min(1,x/TA)),th=Math.asin(u),zz=(back?-1:1)*TB*Math.cos(th);return [TA*u*Cc+zz*S,y,-TA*u*S+zz*Cc]};
-  const TWB=(x,y)=>TW(-x,y,true);   // back of the torso, x seen from behind
-  const kx=(x,y,r)=>{if(!WARP)return 1;const a=W(x-r,y),b=W(x+r,y);return Math.max(.14,Math.abs(b[0]-a[0])/(2*r))};
-  const vz=pts=>{if(!WARP)return 1;let z=0;for(const p of pts)z+=W(p[0],p[1])[2];return z/pts.length};
-  const fs=(fill,stroke,lw)=>{if(fill){g.fillStyle=fill;g.fill()}if(stroke){g.strokeStyle=stroke;g.lineWidth=lw;g.stroke()}};
-  const path=(pts,close=true)=>{g.beginPath();pts.forEach((p,i)=>{const q=W(p[0],p[1]);i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])});if(close)g.closePath()};
-  const P=(pts,fill,stroke=OL,lw=LW)=>{path(pts);fs(fill,stroke,lw)};
-  const E=(x,y,rx,ry,fill,stroke=OL,lw=LW,rot=0)=>{const q=W(x,y),k=kx(x,y,rx);g.beginPath();g.ellipse(q[0],q[1],Math.max(.1,rx*k),ry,rot,0,TAU);fs(fill,stroke,lw)};
-  const RR=(x,y,w,h,r,fill,stroke=OL,lw=LW)=>{if(WARP){P([[x,y],[x+w,y],[x+w,y+h],[x,y+h]],fill,stroke,lw);return}g.beginPath();g.roundRect(x,y,w,h,r);fs(fill,stroke,lw)};
-  const Q=(a,c,b,stroke,lw)=>{const A=W(a[0],a[1]),Cq=W(c[0],c[1]),B=W(b[0],b[1]);g.beginPath();g.moveTo(A[0],A[1]);g.quadraticCurveTo(Cq[0],Cq[1],B[0],B[1]);g.strokeStyle=stroke;g.lineWidth=lw;g.stroke()};
-  const LG=(x0,y0,x1,y1,st)=>{const q=g.createLinearGradient(x0,y0,x1,y1);st.forEach(([o,c])=>q.addColorStop(o,c));return q};
-  const RG=(x,y,r0,r1,st)=>{const q=g.createRadialGradient(x,y,r0,x,y,r1);st.forEach(([o,c])=>q.addColorStop(o,c));return q};
-  /* ---- hair kit ---- */
-  const hairG=(y0=-60,y1=30)=>LG(0,y0,0,y1,[[0,HC[0]],[.4,HC[1]],[1,HC[2]]]);
-  const curve=(pts,fill,lw=2.2)=>{const q=pts.map(p=>W(p[0],p[1]));g.beginPath();g.moveTo(q[0][0],q[0][1]);for(let i=1;i<=q.length;i++){const a=q[i-1],b=q[i%q.length];g.quadraticCurveTo((a[0]+b[0])/2+(b[1]-a[1])*.12,(a[1]+b[1])/2-(b[0]-a[0])*.12,b[0],b[1])}fs(fill,OL,lw)};
-  const spikes=(cx,cy,rx,ry,n,len,a0,a1,seed,fill)=>{const pts=[];for(let i=0;i<=n;i++){const a=a0+(a1-a0)*i/n,tip=i%2==0,r=tip?1+len*(.7+.6*Math.abs(Math.sin(i*seed))):.92;pts.push([cx+Math.cos(a+(tip?.05:0))*rx*r,cy+Math.sin(a+(tip?.05:0))*ry*r,a])}
-    g.beginPath();g.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++){const [x0,y0]=pts[i-1],[x1,y1,a]=pts[i];g.quadraticCurveTo((x0+x1)/2+Math.cos(a)*4,(y0+y1)/2+Math.sin(a)*4,x1,y1)}g.closePath();fs(fill,OL,2.2)};
-  const strands=arr=>{g.strokeStyle="rgba(255,255,255,.7)";g.lineWidth=1.4;for(const [x0,y0,x1,y1,cx,cy] of arr){g.beginPath();g.moveTo(x0,y0);g.quadraticCurveTo(cx,cy,x1,y1);g.stroke()}};
-  const blob=(list,fill)=>{const L=list.map(([x,y,r])=>{const q=W(x,y);return [q[0],q[1],r*(WARP?Math.max(.5,kx(x,y,r)):1)]});
-    g.strokeStyle=OL;g.lineWidth=4.4;for(const [x,y,r] of L){g.beginPath();g.arc(x,y,r,0,TAU);g.stroke()}g.fillStyle=fill;for(const [x,y,r] of L){g.beginPath();g.arc(x,y,r,0,TAU);g.fill()}};
-  const curls=(list,k=.45)=>{g.strokeStyle=HC[2];g.lineWidth=1.3;for(const [x,y,r] of list){const q=W(x,y);g.beginPath();g.arc(q[0],q[1],r*k,.4,Math.PI*1.7);g.stroke()}};
-  const puffs=(list,fill)=>{for(const [x,y,r] of list)E(x,y,r,r,fill,OL,2)};
-  const cap=()=>curve([[-44,16],[-45,-20],[-30,-50],[0,-58],[30,-50],[45,-20],[44,16]],hairG());
-  const tie=(x,y)=>{E(x,y,6,5,"#f08a24",OL,1.6);E(x-1.5,y-1.5,2,1.4,"rgba(255,255,255,.6)",null)};
-  const tail=(x0,y0,cx,cy,x1,y1,r0,r1,n,hg)=>{const L=[];for(let i=0;i<n;i++){const u=i/(n-1),w=Math.sin(u*Math.PI*3)*5;L.push([(1-u)*(1-u)*x0+2*(1-u)*u*cx+u*u*x1+w,(1-u)*(1-u)*y0+2*(1-u)*u*cy+u*u*y1,r0+(r1-r0)*u])}blob(L,hg);
-    g.strokeStyle="rgba(255,255,255,.55)";g.lineWidth=1.3;g.beginPath();L.forEach(([x,y,r],i)=>i?g.lineTo(x-r*.35,y):g.moveTo(x-r*.35,y));g.stroke()};
-  const afroMass=()=>{const L=[];for(let i=0;i<14;i++){const a=i/14*TAU;L.push([Math.cos(a)*48,-14+Math.sin(a)*46,16])}L.push([0,-14,45]);blob(L,hairG(-80,40));curls(L.slice(0,14),.5)};
-  const CURTAIN={long:1,straight:1,bobL:1,longcurly:1};
-  /* hair hanging behind the head; ph = "back" (before the body) or "front" (after the head, when the hair is nearer the camera) */
-  const hairBehind=ph=>{const hg=hairG(-60,100);
-    if(CURTAIN[style]){if((Cc<-.25?"front":"back")!==ph)return;g.save();g.translate(-S*HR*.42,0);g.scale(.62+.38*Math.abs(Cc),1);
-      const fr=ph==="front";
-      if(style==="long")curve(fr?[[-40,-20],[-30,-50],[0,-58],[30,-50],[40,-20],[48,30],[46,74],[30,66],[14,72],[0,66],[-14,72],[-30,66],[-46,74],[-48,30]]:[[-40,-20],[-30,-50],[0,-58],[30,-50],[40,-20],[48,30],[46,74],[32,62],[20,44],[-20,44],[-32,62],[-46,74],[-48,30]],hg);
-      if(style==="bobL")curve(fr?[[-46,0],[-48,-20],[-30,-52],[0,-58],[30,-52],[48,-20],[46,0],[50,46],[58,56],[38,58],[0,54],[-38,58],[-58,56],[-50,46]]:[[-46,0],[-48,-20],[-30,-52],[0,-58],[30,-52],[48,-20],[46,0],[50,46],[58,56],[38,58],[30,36],[-30,36],[-38,58],[-58,56],[-50,46]],hg);
-      if(style==="straight"){curve(fr?[[-42,-20],[-30,-50],[0,-58],[30,-50],[42,-20],[47,40],[46,82],[34,88],[22,82],[10,88],[0,82],[-10,88],[-22,82],[-34,88],[-46,82],[-47,40]]:[[-42,-20],[-30,-50],[0,-58],[30,-50],[42,-20],[47,40],[48,98],[30,96],[22,40],[-22,40],[-30,96],[-48,98],[-47,40]],hg);strands(fr?[[-30,-30,-34,78,-38,20],[-12,-40,-14,80,-14,20],[8,-42,10,80,10,20],[28,-32,32,78,36,20]]:[[-38,0,-40,86,-46,40],[38,0,40,86,46,40]])}
-      if(style==="longcurly"){if(ph==="front")cap();const L=[];for(let i=0;i<7;i++){const y=-8+i*14,w=44+Math.sin(i*1.3)*5;L.push([-w,y,13],[w,y,13],[-w+14,y+6,11],[w-14,y+6,11])}blob(L,hg);curls(L)}
-      g.restore();return}
-    const anch=(ax,ay,az,draw)=>{const x=ax*Cc+az*S,z=-ax*S+az*Cc;if((z>4?"front":"back")!==ph)return;const m=Math.abs(x)<3?1:Math.sign(x)*Math.sign(ax);
-      g.save();g.translate(x-m*ax-S*6,0);g.scale(m,1);draw();g.restore()};
-    if(style==="ponytail")anch(-40,-46,-26,()=>{tail(-40,-46,-72,-30,-54,58,19,7,14,hairG(-70,70));tie(-36,-44)});
-    if(style==="twin")for(const sd of[-1,1])anch(sd*44,-24,-16,()=>{tail(sd*44,-24,sd*66,-6,sd*54,52,14,6,12,hairG(-40,60));tie(sd*42,-24)});
-    if(style==="afro"&&ph==="back")afroMass();
-  };
-  /* the hair mass around the skull, as a silhouette (it is the same from every side) */
-  const hairMass=()=>{g.save();if(Math.abs(S)>.25&&Cc>-.3){const lim=HZ*Math.abs(S)-14;g.beginPath();g.rect(-200,-200,400,400);g.moveTo(s0*lim,-12);g.lineTo(s0*200,-12);g.lineTo(s0*200,200);g.lineTo(s0*lim,200);g.closePath();g.clip("evenodd")}g.translate(-S*4,0);hairMass0();g.restore()};
-  let DOME=null;   // v22k: the bald dome takes the face's skin gradient (set by the head drawers) so no seam shows
-  const hairMass0=()=>{const st=style;
-    if(st==="ponytail"||st==="twin"||st==="bobL"||st==="straight"||st==="long"||st==="longcurly"){cap();strands([[-12,-50,-26,-22,-22,-42],[12,-50,26,-22,22,-42]]);return}
-    if(st==="bobS"){curve([[-46,30],[-48,-20],[-30,-52],[0,-58],[30,-52],[48,-20],[46,30],[38,38],[32,22],[-32,22],[-38,38]],hairG());return}
-    if(st==="afro")return;
-    if(st==="bald"){E(0,-8,38,42,DOME||RG(-12,-30,2,46,[[0,"#ffeadb"],[1,"#eeb999"]]));E(-12-S*10,-34,10,5,"rgba(255,255,255,.55)",null,0,-.4);return}
-    if(st==="spiky")return spikes(0,-8,47,46,28,.2,Math.PI*.86,Math.PI*2.14,1.7,hairG());
-    if(st==="student"){curve([[-44,14],[-46,-20],[-30,-48],[0,-56],[30,-48],[46,-20],[44,14],[36,22],[-36,22]],hairG());return}
-    if(st==="upright"){spikes(0,-8,46,44,22,.12,Math.PI*.9,Math.PI*2.1,1.3,hairG());
-      for(const [a,b,c,d,e,f] of [[-38,-26,-44,-66,-22,-40],[-24,-38,-22,-80,-6,-46],[-6,-44,4,-86,14,-46],[10,-42,26,-80,28,-38],[24,-34,46,-64,40,-22]])curve([[a,b],[c,d],[e,f]],hairG(-100,-20),2);return}
-    if(st==="fluffy"){puffs([[-38,8,14],[38,8,14],[-40,-14,16],[40,-14,16],[-30,-38,18],[30,-38,18],[-10,-50,19],[12,-50,19]],hairG());E(0,-14,40,40,hairG(),null);return}
-    if(st==="curly"){const L=[];for(let i=0;i<16;i++){const a=Math.PI*.8+i/15*Math.PI*1.4;L.push([Math.cos(a)*42,-10+Math.sin(a)*44,10.5])}puffs(L,hairG());E(0,-12,40,40,hairG(),null);curls(L);return}
-  };
-  /* v22k: short styles whose silhouette stops high (spiky, upright) get a few hair tips over the nape, seen behind the ear; xe = ear x, b = -1/+1 the back */
-  const napeHair=(xe,b)=>{if(style!=="spiky"&&style!=="upright")return;const X=u=>xe+b*u,hg=hairG();
-    const low=[[15,-4],[8,12],[4,6],[0,20],[-4,12],[-8,24],[-12,16],[-16,26],[-20,14]];
-    g.beginPath();g.moveTo(X(-14),-24);g.lineTo(X(16),-24);low.forEach(([u,y])=>g.lineTo(X(u),y));g.closePath();g.fillStyle=hg;g.fill();
-    g.beginPath();low.forEach(([u,y],i)=>i?g.lineTo(X(u),y):g.moveTo(X(u),y));g.strokeStyle=OL;g.lineWidth=2.2;g.stroke()};
-  /* bangs, wrapped onto the head; pieces turned away from the camera are skipped */
-  const hairFront=()=>{const st=style,fg=hairG(-40,10),fr=p=>{if(vz(p)>-4)curve(p,fg,2)};
-    const sideLock=(len,w=8)=>{fr([[-36,-8],[-41-w*.2,len*.5],[-38,len],[-31,len-4],[-31,0]]);fr([[36,-8],[41+w*.2,len*.5],[38,len],[31,len-4],[31,0]])};
-    const blunt=()=>fr([[-38,-30],[-14,-46],[14,-46],[38,-30],[38,-6],[28,-4],[19,-7],[10,-4],[0,-7],[-10,-4],[-19,-7],[-28,-4],[-38,-6]]);
-    const bl=p=>{p=p.filter(c=>W(c[0],c[1])[2]>6);if(p.length){blob(p,fg);curls(p)}};
-    switch(st){
-      case "spiky":fr([[-40,-14],[-30,-34],[-20,-12],[-26,6]]);fr([[-28,-24],[-14,-40],[-4,-14],[-12,4],[-18,-6]]);fr([[-8,-28],[4,-40],[12,-12],[2,8],[-2,-8]]);fr([[6,-26],[22,-38],[24,-10],[16,2],[12,-8]]);fr([[20,-22],[36,-30],[38,-4],[30,10],[28,-4]]);fr([[-38,-6],[-46,10],[-34,18],[-32,2]]);fr([[38,-6],[46,10],[34,18],[32,2]]);break;
-      case "student":fr([[-38,-30],[-14,-44],[14,-46],[38,-30],[38,-6],[30,-4],[24,-10],[16,-2],[8,-8],[-2,-2],[-10,-8],[-18,-2],[-26,-8],[-38,-4]]);fr([[-38,-6],[-42,12],[-35,16],[-33,0]]);fr([[38,-6],[42,12],[35,16],[33,0]]);break;
-      case "upright":fr([[-32,-26],[-20,-48],[-10,-22],[-22,-10]]);fr([[-12,-30],[2,-54],[10,-26],[0,-14]]);fr([[8,-28],[24,-50],[30,-20],[18,-12]]);fr([[-38,-6],[-42,10],[-34,14],[-33,0]]);fr([[38,-6],[42,10],[34,14],[33,0]]);break;
-      case "long":fr([[0,-44],[-30,-34],[-40,-6],[-42,40],[-34,52],[-30,20],[-26,-4],[-10,-18]]);fr([[0,-44],[30,-34],[40,-6],[42,40],[34,52],[30,20],[26,-4],[10,-18]]);fr([[-6,-42],[-20,-12],[-8,2],[0,-30]]);fr([[6,-42],[18,-10],[8,2],[0,-30]]);break;
-      case "fluffy":bl([[-28,-22,13],[-10,-28,14],[10,-28,14],[28,-22,13],[-36,0,10],[36,0,10]]);break;
-      case "curly":bl([[-30,-22,8.5],[-18,-30,8.5],[-5,-33,8.5],[8,-33,8.5],[21,-30,8.5],[32,-22,8.5],[-38,-4,8.5],[38,-4,8.5]]);break;
-      case "ponytail":fr([[-38,-28],[6,-50],[38,-30],[38,-2],[30,-10],[22,-2],[14,-14],[4,-4],[-4,-16],[-16,-6],[-22,-18],[-32,-4],[-38,-6]]);sideLock(30);break;
-      case "bobS":blunt();fr([[-38,-8],[-44,26],[-34,32],[-31,0]]);fr([[38,-8],[44,26],[34,32],[31,0]]);break;
-      case "bobL":fr([[-38,-28],[-6,-48],[30,-36],[38,-14],[24,-6],[12,-18],[0,-4],[-14,-12],[-26,-2],[-38,-4]]);sideLock(44,10);break;
-      case "straight":blunt();fr([[-37,-8],[-38,40],[-30,40],[-30,0]]);fr([[37,-8],[38,40],[30,40],[30,0]]);break;
-      case "longcurly":fr([[-38,-30],[4,-48],[38,-30],[36,-8],[22,-14],[8,-4],[-6,-16],[-22,-6],[-38,-6]]);bl([[-38,6,8],[-40,22,8],[38,6,8],[40,22,8]]);break;
-      case "afro":bl([[-30,-24,9],[-17,-31,9],[-4,-34,9],[9,-34,9],[22,-30,9],[33,-22,9],[-38,-8,8],[38,-8,8]]);break;
-      case "twin":fr([[0,-46],[-30,-38],[-38,-8],[-26,-4],[-20,-14],[-10,-6],[-4,-20]]);fr([[0,-46],[30,-38],[38,-8],[26,-4],[20,-14],[10,-6],[4,-20]]);break;
-    }
-  };
-  /* ---- limb direction in screen space (y down) + depth (toward camera) ---- */
-  const dirv=(phi,al,s)=>{const cp=Math.cos(phi),sp=Math.sin(phi),ca=Math.cos(al),sa=Math.sin(al);return [S*sp+s*Cc*sa*cp,cp*ca,Cc*sp-s*S*sa*cp]};
-  const hipY=-46+pz.drop+pz.bob,lean=pz.lean*(s0||0);
+/* draws the player (pixel hero) with its feet at (X,Y); sc is in drawChibi units */
+function drawHero(c,X,Y,sc=1,o={}){return drawHeroPx(c,X,Y,sc,o)}
 
-  g.save();g.translate(X,Y);g.scale(sc,sc);g.lineJoin="round";g.lineCap="round";
-  /* ground: shadow + cast circle */
-  if(!o.noShadow){g.beginPath();g.ellipse(pz.fall?-(s0||1)*60*pz.fall:0,-2,40+pz.fall*40+(pz.drop?10:0),9,0,0,TAU);g.fillStyle="rgba(0,0,0,.28)";g.fill()}
-  if(pz.fx&&pz.fx.type==="cast"){const T=pz.fx.t;g.save();g.translate(0,-2);g.scale(1,.28);
-    /* v20.18: a bigger circle under the feet: soft glow, outer dashed ring with rune ticks, inner ring with a turning hexagram */
-    g.fillStyle="rgba(170,140,255,.16)";g.beginPath();g.arc(0,0,112,0,TAU);g.fill();
-    g.strokeStyle="rgba(190,170,255,.85)";g.lineWidth=5;g.setLineDash([22,12]);g.lineDashOffset=-T*60;g.beginPath();g.arc(0,0,108,0,TAU);g.stroke();
-    g.setLineDash([]);g.lineWidth=3;g.strokeStyle="rgba(220,205,255,.7)";g.beginPath();g.arc(0,0,96,0,TAU);g.stroke();
-    for(let i=0;i<16;i++){const a=-T*.5+i*TAU/16,r0=96,r1=i%2?102:106;g.beginPath();g.moveTo(Math.cos(a)*r0,Math.sin(a)*r0);g.lineTo(Math.cos(a)*r1,Math.sin(a)*r1);g.stroke()}
-    g.strokeStyle="rgba(255,226,150,.85)";g.lineWidth=3.5;g.beginPath();g.arc(0,0,82,0,TAU);g.stroke();
-    for(let k=0;k<2;k++){g.beginPath();for(let i=0;i<3;i++){const a=T*.8+k*Math.PI/3+i*TAU/3;g.lineTo(Math.cos(a)*82,Math.sin(a)*82)}g.closePath();g.stroke()}
-    g.lineWidth=2.5;g.beginPath();g.arc(0,0,40,0,TAU);g.stroke();g.restore()}
-  if(pz.fall){g.translate(0,-24*pz.fall);g.rotate(-(s0||1)*pz.fall*Math.PI/2*.94)}
-  g.translate(pz.push*(s0||0),pz.push&&!s0?0:0);
-  const headXf=()=>{g.translate(0,hipY);g.rotate(lean);g.translate(S*3,-94+(pz.fall?0:0));g.scale(1.28,1.28)};
-
-  /* hair behind everything */
-  g.save();headXf();hairBehind("back");g.restore();
-
-  /* ---------- legs ---------- */
-  const shortsG=LG(0,-2,0,18,[[0,"#2d2c3a"],[1,"#1c1b26"]]);
-  const drawLeg=s=>{const L=pz.legs[s],d=dirv(L.phi,L.al,s),len=Math.max(.24,Math.hypot(d[0],d[1])),ang=Math.atan2(-d[0],d[1]);
-    g.save();g.translate(s*12*Cc,hipY);g.rotate(ang);
-    g.save();g.scale(1,len);
-    P([[-10,-4],[10,-4],[9,18],[-9,18]],shortsG);
-    RR(-9,15,18,6,3,C("#e9e4ee"));
-    RR(-10,20,20,18,5,LG(-10,0,10,0,[[0,C("#d9d5e2")],[.5,C("#ffffff")],[1,C("#b7b0c6")]]));
-    RR(-10,26,20,5,2,C("#f08a24"),OL,1.6);
-    g.restore();
-    g.translate(0,38*len);g.rotate(-ang-lean*0);
-    const tx=S*8,fw=12;   // toe points the way the hero faces
-    P([[-fw+Math.min(0,tx)*.4,-4],[fw+Math.max(0,tx)*.4,-4],[fw+1+Math.max(0,tx),5],[fw-1+Math.max(0,tx),9],[-fw+1+Math.min(0,tx),9],[-fw-1+Math.min(0,tx),5]],
-      LG(0,-4,0,9,[[0,C("#f2eff6")],[.6,C("#c9c3d6")],[1,C("#8d86a0")]]));
-    RR(-fw+Math.min(0,tx)-1,5,2*fw+Math.abs(tx)+2,4,2,"#2b2233",null);
-    g.restore()};
-  const legs=[1,-1].map(s=>({s,z:-s*12*S+dirv(pz.legs[s].phi,pz.legs[s].al,s)[2]*20})).sort((a,b)=>a.z-b.z);
-  for(const l of legs)drawLeg(l.s);
-
-  /* ---------- upper body ---------- */
-  g.save();g.translate(0,hipY);g.rotate(lean);
-  if(F){ // short pleated skirt
-    const sk=[[-27,-12],[27,-12],[36,12],[24,15],[12,11],[0,15],[-12,11],[-24,15],[-36,12]].map(([x,y])=>[x*tw,y]);
-    P(sk,LG(0,-12,0,14,[[0,"#4a4458"],[1,"#2a2634"]]));RR(-34*tw,10,68*tw,3,1.5,C("#f08a24"),null)}
-  // arms: work out where each goes in the draw order
-  const armInfo=s=>{const A=pz.arms[s],d=dirv(A.phi,A.al,s),sx=s*(TA-1)*Cc,sz=-s*(TA-1)*S,len=Math.max(.2,Math.hypot(d[0],d[1]))*A.ext,ang=Math.atan2(-d[0],d[1]);
-    const r=8+32*len,hx=sx-Math.sin(ang)*r,hy=-40+Math.cos(ang)*r;return {s,A,d,sx,sz,len,ang,hx,hy,z:sz+d[2]*24*A.ext}};
-  const arms={1:armInfo(1),"-1":armInfo(-1)};
-  const drawArm=a=>{g.save();g.translate(a.sx,-40);g.rotate(a.ang);
-    E(0,2,13,11,LG(-13,0,13,0,[[0,C("#d6d0e0")],[.5,C("#ffffff")],[1,C("#b4adc4")]]));
-    if(a.s*S<.5)RR(-6,-3,12,6,2,"#8b9a6a",OL,1.4);
-    g.save();g.scale(1,a.len);P([[-10,6],[10,6],[9,32],[-9,32]],LG(-10,0,10,0,[[0,C("#cdc7d8")],[.5,C("#f7f5fa")],[1,C("#aea7bf")]]));RR(-10,22,20,6,2,C("#f08a24"),OL,1.6);g.restore();
-    g.translate(0,8+32*a.len);E(0,0,10.5,10,LG(0,-10,0,10,[[0,"#3d3a46"],[1,"#191820"]]));RR(-8.5,-10,17,6,2,"#4a4655",OL,1.4);
-    g.restore();weapon(a)};
-  /* weapons + effects held in a hand */
-  const fx=pz.fx||{};
-  const weapon=a=>{
-    if(fx.type==="sword"&&a.s===-1){const tipAt=phi=>{const b=dirv(phi+.35,a.A.al,-1),l=Math.hypot(b[0],b[1])||1;return [b[0],b[1],l]};
-      if(fx.trail){const pts=[];for(let i=0;i<=10;i++){const ph=fx.trail[0]+(fx.trail[1]-fx.trail[0])*i/10,ai=armInfo(-1);
-          const A2={...a.A,phi:ph},d=dirv(ph,A2.al,-1),ln=Math.max(.2,Math.hypot(d[0],d[1])),an=Math.atan2(-d[0],d[1]),r=8+32*ln,hx=a.sx-Math.sin(an)*r,hy=-40+Math.cos(an)*r,[bx,by]=tipAt(ph);
-          pts.push([hx+bx*54,hy+by*54,hx+bx*20,hy+by*20])}
-        g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));for(let i=pts.length-1;i>=0;i--)g.lineTo(pts[i][2],pts[i][3]);g.closePath();
-        g.fillStyle="rgba(255,250,235,.62)";g.fill()}
-      const [bx,by,bl]=tipAt(a.A.phi),nx=-by/bl,ny=bx/bl,hx=a.hx,hy=a.hy;
-      g.beginPath();g.moveTo(hx-bx*10,hy-by*10);g.lineTo(hx+bx*4,hy+by*4);g.strokeStyle="#5a3a1e";g.lineWidth=5;g.stroke();
-      g.beginPath();g.moveTo(hx+bx*5+nx*10,hy+by*5+ny*10);g.lineTo(hx+bx*5-nx*10,hy+by*5-ny*10);g.strokeStyle="#e9b44a";g.lineWidth=4.5;g.stroke();
-      g.beginPath();g.moveTo(hx+bx*6+nx*4,hy+by*6+ny*4);g.lineTo(hx+bx*56,hy+by*56);g.lineTo(hx+bx*6-nx*4,hy+by*6-ny*4);g.closePath();
-      g.fillStyle=LG(hx,hy,hx+bx*56,hy+by*56,[[0,"#e8eefc"],[1,"#ffffff"]]);g.fill();g.strokeStyle=OL;g.lineWidth=1.8;g.stroke();
-      E(hx-bx*11,hy-by*11,3,3,"#e9b44a",OL,1.2)}
-    if(fx.type==="bow"&&a.s===1){const hx=a.hx,hy=a.hy,B=30,bulge=S*12;
-      g.beginPath();for(let i=0;i<=16;i++){const u=-1+i/8;g.lineTo(hx+bulge*(1-u*u)*.9-S*2,hy+u*B)}g.strokeStyle="#6b3e1c";g.lineWidth=5;g.stroke();g.strokeStyle="#c98a4a";g.lineWidth=2;g.stroke();
-      const r=arms[-1],pull=fx.dr>0;const sx=pull?r.hx:hx-S*2,sy=pull?r.hy:hy;
-      g.beginPath();g.moveTo(hx-S*2,hy-B);g.lineTo(sx,sy);g.lineTo(hx-S*2,hy+B);g.strokeStyle="rgba(240,240,255,.9)";g.lineWidth=1.2;g.stroke();
-      if(fx.dr>0){g.beginPath();g.moveTo(r.hx-S*4,r.hy);g.lineTo(hx+S*22,hy);g.strokeStyle="#7a5230";g.lineWidth=2.2;g.stroke();
-        P([[hx+S*28,hy],[hx+S*20,hy-4],[hx+S*20,hy+4]],"#d8dde8",OL,1);if(!S)E(hx,hy,3,3,"#d8dde8",OL,1)}
-      else if(fx.p>.72){const u=(fx.p-.72)/.28,ax=hx+S*(30+u*420);g.globalAlpha=1-u;g.beginPath();g.moveTo(ax-S*30,hy);g.lineTo(ax,hy);g.strokeStyle="#7a5230";g.lineWidth=2.2;g.stroke();
-        g.strokeStyle="rgba(255,240,200,.8)";g.lineWidth=1;g.beginPath();g.moveTo(ax-S*60,hy);g.lineTo(ax-S*32,hy);g.stroke();g.globalAlpha=1}}
-  };
-  const castOrb=()=>{if(fx.type!=="cast")return;const a=arms[1],b=arms[-1],T=fx.t,ox=(a.hx+b.hx)/2+S*22,oy=(a.hy+b.hy)/2-8;
-    g.save();g.translate(ox,oy);   // v20.18: a bigger magic circle at the hands (glow, two turning rings, a pentagram, rune ticks)
-    g.fillStyle=RG(0,0,0,46,[[0,"rgba(255,255,255,1)"],[.3,"rgba(200,180,255,.9)"],[1,"rgba(140,110,255,0)"]]);g.beginPath();g.arc(0,0,46+Math.sin(T*6)*4,0,TAU);g.fill();
-    g.save();g.translate(S*12,0);g.scale(Math.max(.45,Math.abs(Cc)),1);g.rotate(T*1.5);g.strokeStyle="rgba(230,215,255,.95)";g.lineWidth=2.6;g.setLineDash([8,5]);g.beginPath();g.arc(0,0,42,0,TAU);g.stroke();g.setLineDash([]);
-    g.lineWidth=2.2;g.beginPath();g.arc(0,0,33,0,TAU);g.stroke();
-    for(let i=0;i<12;i++){const an=i*TAU/12;g.beginPath();g.moveTo(Math.cos(an)*33,Math.sin(an)*33);g.lineTo(Math.cos(an)*38,Math.sin(an)*38);g.stroke()}
-    g.strokeStyle="rgba(255,236,170,.95)";g.beginPath();for(let i=0;i<5;i++){const an=-T*3+i*TAU*2/5;g.lineTo(Math.cos(an)*33,Math.sin(an)*33)}g.closePath();g.stroke();g.restore();
-    for(let i=0;i<10;i++){const ph=(T*.9+i/10)%1,an=i*2.3;g.fillStyle=`rgba(255,250,220,${1-ph})`;g.beginPath();g.arc(Math.cos(an)*ph*52,Math.sin(an)*ph*52-ph*14,2.4,0,TAU);g.fill()}
-    g.restore()};
-  const backpack=()=>{const z=-(TB+8),cx=z*S,dz=z*Cc,w=40*Math.abs(Cc)+14*Math.abs(S);
-    RR(cx-w/2,-38,w,36,7,LG(cx-w/2,0,cx+w/2,0,[[0,"#3a2c22"],[1,"#c9782a"]]));
-    if(dz>0){RR(cx-w*.3,-32,w*.6,22,5,"#2a2030",OL,1.6);P([[cx,-30],[cx+6*Math.abs(Cc),-21],[cx,-12],[cx-6*Math.abs(Cc),-21]],RG(cx,-21,1,10,[[0,"#ffffff"],[.4,"#bfa8ff"],[1,"#6a4ad8"]]),OL,1.2)}
-    const rx=-36*Cc+z*S*.6,rk=.35+.65*Math.abs(Cc);
-    if(-(-36)*S+z*Cc>-30||Math.abs(S)>.2){g.beginPath();g.ellipse(rx,-22,11*rk,13,0,0,TAU);g.fillStyle="#16202e";g.fill();g.strokeStyle=OL;g.lineWidth=2;g.stroke();
-      g.beginPath();g.ellipse(rx,-22,8*rk,10,0,0,TAU);g.strokeStyle=RG(rx,-22,2,10,[[0,"#e8ffff"],[.6,"#38c8ff"],[1,"#0a5aa8"]]);g.lineWidth=3.2;g.stroke()}};
-  const torso=()=>{
-    // neck
-    RR(-8+S*3,-54,16,14,4,LG(0,-54,0,-40,[[0,"#d9a387"],[.4,"#f1c2a4"],[1,"#f4c9ad"]]),OL,2);
-    const sil=(F?[[-28,-46],[28,-46],[25,-26],[30,-6],[24,0],[-24,0],[-30,-6],[-25,-26]]:[[-30,-46],[30,-46],[34,-6],[26,2],[-26,2],[-34,-6]]).map(([x,y])=>[x*tw,y]);
-    P(sil,LG(-34*tw,0,34*tw,0,[[0,C("#cfc9d9")],[.35,C("#fbf9fd")],[.7,C("#f3f0f7")],[1,C("#b9b2c8")]]));
-    g.save();path(sil);g.clip();
-    WARP=TW;
-    const dec=(pts,fill,lw=1.8)=>{if(vz(pts)>0)P(pts,fill,OL,lw)};
-    dec([[-33,-24],[-22,-28],[-20,-1],[-27,1],[-34,-6]],C("#e8811f"));dec([[33,-24],[22,-28],[20,-1],[27,1],[34,-6]],C("#e8811f"));
-    if(vz([[0,-30]])>0){P([[-15,-46],[15,-46],[13,-4],[-13,-4]],LG(0,-46,0,-4,[[0,"#3a3646"],[1,"#22202c"]]),OL,1.8);
-      g.strokeStyle=C("#d7d2e2");g.lineWidth=3.2;path([[-13,-41],[12,-17]],false);g.stroke();path([[13,-41],[-12,-17]],false);g.stroke();E(0,-29,3.4,3.4,C("#f5a540"),OL,1.4)}
-    dec([[-30,-46],[-15,-46],[-8,-34],[-22,-32]],C("#efeaf3"),2.2);dec([[30,-46],[15,-46],[8,-34],[22,-32]],C("#efeaf3"),2.2);
-    // back of the jacket: two trim stripes and a crystal badge
-    WARP=TWB;dec([[-16,-44],[-11,-44],[-11,-6],[-16,-6]],C("#e8811f"),1.4);dec([[11,-44],[16,-44],[16,-6],[11,-6]],C("#e8811f"),1.4);
-    WARP=null;g.restore();
-    // belt all the way round
-    RR(-28*tw,-9,56*tw,8,3,"#3b2a1e");
-    WARP=TW;if(vz([[0,-5]])>0){RR(-6,-10,12,10,2,C("#ffcf7a"),OL,1.6);RR(-26,-7,10,10,2,"#6b4a2a",OL,1.6);RR(16,-7,10,10,2,"#6b4a2a",OL,1.6)}WARP=null;
-  };
-  /* ---------- head ---------- */
-  const R=HR;
-  const eyeDraw=(x,flip)=>{const mode=pz.eyes,p=W(x,11);if(p[2]<2)return;const k=kx(x,11,6.4);
-    if(mode==="closed"){Q([x-6,12],[x,15],[x+6,12],"#1c1424",2.4);return}
-    if(mode==="squint"){const a=W(x-5*flip,8),b=W(x+4*flip,12),c=W(x-5*flip,16);g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.lineTo(c[0],c[1]);g.strokeStyle="#1c1424";g.lineWidth=2.6;g.stroke();return}
-    if(mode==="x"){const a=W(x-5,7),b=W(x+5,16),c=W(x+5,7),d=W(x-5,16);g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.moveTo(c[0],c[1]);g.lineTo(d[0],d[1]);g.strokeStyle="#1c1424";g.lineWidth=2.6;g.stroke();return}
-    const ex=p[0];g.save();g.translate(ex,0);g.scale(Math.max(.45,k),1);
-    g.beginPath();g.ellipse(0,11,6.4,8,0,0,TAU);g.fillStyle="#fff";g.fill();g.strokeStyle=OL;g.lineWidth=1.2;g.stroke();
-    g.beginPath();g.ellipse(flip*.3+S*1.5,12.2,5.2,6.7,0,0,TAU);g.fillStyle=RG(0,9,1,8,[[0,EY[0]],[.45,EY[1]],[1,EY[2]]]);g.fill();
-    g.beginPath();g.ellipse(flip*.3+S*2,13,2.2,2.9,0,0,TAU);g.fillStyle="#0a1c3a";g.fill();
-    g.fillStyle="#fff";g.beginPath();g.ellipse(-2,9,1.9,2.2,0,0,TAU);g.fill();g.fillStyle="rgba(255,255,255,.85)";g.beginPath();g.ellipse(2.2,14.8,1,1,0,0,TAU);g.fill();
-    g.strokeStyle="#1c1424";g.lineWidth=F?3.2:2.7;const lid=mode==="focus"?[1.25,1.75]:[1.1,1.9];g.beginPath();g.ellipse(0,11,6.8,8.2,0,Math.PI*lid[0],Math.PI*lid[1]);g.stroke();
-    if(F){g.lineWidth=1.8;g.beginPath();g.moveTo(flip*6,7.5);g.lineTo(flip*9.5,5);g.moveTo(flip*6.6,9.5);g.lineTo(flip*10,8.4);g.stroke()}
-    g.restore();
-    const by=mode==="focus"?1:-2;Q([x-5*flip,by],[x,by-3+(mode==="focus"?2:0)],[x+6*flip,by-1+(mode==="focus"?2:0)],"#1c1424",F?1.6:2)};
-  const PROFILE=Math.abs(S)>.95;
-
-  /* ---- pure side view (E / W): a hand-made profile, drawn facing +x and mirrored for W ---- */
-  const KIND={spiky:"spk",upright:"spk",student:"blunt",bobS:"blunt",straight:"blunt",long:"swept",bobL:"swept",ponytail:"swept",twin:"swept",longcurly:"swept",fluffy:"puff",curly:"puff",afro:"puff",bald:"none"};
-  const LOCK={long:40,straight:40,bobL:30,bobS:24,ponytail:18,twin:14,longcurly:36};
-  const profileHead=()=>{const k=KIND[style]||"spk",skinG=RG(10,6,4,44,[[0,"#ffe9d8"],[1,"#f4c3a6"]]);
-    g.save();g.scale(s0,1);
-    // hair silhouette behind, pushed back, with the face area cut away
-    const massCut=()=>{g.save();g.beginPath();g.rect(-200,-200,400,400);g.moveTo(14,-16);g.lineTo(200,-16);g.lineTo(200,200);g.lineTo(14,200);g.closePath();g.clip("evenodd");g.translate(-8,0);hairMass0();g.restore()};
-    DOME=RG(18,6,4,44,[[0,"#ffe9d8"],[1,"#f4c3a6"]]);massCut();
-    // skull + profile face
-    // v22k: skull + face share one outline and one gradient (no seam between the cheek and the back of the head)
-    const facePath=()=>{g.beginPath();g.moveTo(-6,-30);g.quadraticCurveTo(18,-36,26,-22);g.quadraticCurveTo(31,-10,30,4);g.lineTo(35,13);g.lineTo(31,17);
-      g.quadraticCurveTo(33,22,31,25);g.quadraticCurveTo(32,29,29,31);g.quadraticCurveTo(26,38,16,38);g.quadraticCurveTo(4,38,-6,28);g.lineTo(-10,0);g.closePath()};
-    g.strokeStyle=OL;g.lineWidth=4.4;g.save();g.beginPath();if(style==="bald"){g.rect(-200,-200,400,400);g.ellipse(-8,-8,38,42,0,0,TAU)}else g.rect(-200,-8,400,300);g.clip("evenodd");g.beginPath();g.ellipse(-4,4,31,32,0,0,TAU);g.stroke();g.restore();
-    g.beginPath();g.ellipse(-4,4,31,32,0,0,TAU);g.fillStyle=skinG;g.fill();
-    facePath();g.fill();
-    g.beginPath();g.moveTo(26,-22);g.quadraticCurveTo(31,-10,30,4);g.lineTo(35,13);g.lineTo(31,17);g.quadraticCurveTo(33,22,31,25);g.quadraticCurveTo(32,29,29,31);g.quadraticCurveTo(26,38,16,38);g.quadraticCurveTo(6,38,0,32);
-    g.strokeStyle=OL;g.lineWidth=2.2;g.stroke();
-    // blush, eye, brow, mouth
-    E(15,21,6,3,F?"rgba(255,110,140,.42)":"rgba(255,120,120,.32)",null);
-    const m=pz.eyes;g.strokeStyle="#1c1424";
-    if(m==="closed"){g.lineWidth=2.4;g.beginPath();g.moveTo(14,12);g.quadraticCurveTo(19,15,24,12);g.stroke()}
-    else if(m==="squint"){g.lineWidth=2.6;g.beginPath();g.moveTo(24,7);g.lineTo(16,11);g.lineTo(24,15);g.stroke()}
-    else if(m==="x"){g.lineWidth=2.6;g.beginPath();g.moveTo(15,7);g.lineTo(23,15);g.moveTo(23,7);g.lineTo(15,15);g.stroke()}
-    else{g.beginPath();g.moveTo(15,4);g.quadraticCurveTo(25,5,25,12);g.quadraticCurveTo(24,19,16,19);g.quadraticCurveTo(13,12,15,4);g.fillStyle="#fff";g.fill();g.strokeStyle=OL;g.lineWidth=1.2;g.stroke();
-      g.beginPath();g.ellipse(20.5,12,3.6,6.2,0,0,TAU);g.fillStyle=RG(21,9,1,7,[[0,EY[0]],[.45,EY[1]],[1,EY[2]]]);g.fill();
-      g.beginPath();g.ellipse(21.5,12.8,1.6,2.8,0,0,TAU);g.fillStyle="#0a1c3a";g.fill();g.beginPath();g.ellipse(20,9.5,1.3,1.7,0,0,TAU);g.fillStyle="#fff";g.fill();
-      g.strokeStyle="#1c1424";g.lineWidth=F?3:2.6;g.beginPath();g.moveTo(14,m==="focus"?6:4);g.quadraticCurveTo(21,m==="focus"?4:2,26,6);g.stroke();
-      if(F){g.lineWidth=1.7;g.beginPath();g.moveTo(15,5);g.lineTo(11,2);g.moveTo(15,7);g.lineTo(11,6);g.stroke()}}
-    g.strokeStyle="#1c1424";g.lineWidth=F?1.6:2;g.beginPath();g.moveTo(14,m==="focus"?-2:-4);g.quadraticCurveTo(20,-7,26,m==="focus"?-3:-5);g.stroke();
-    if(pz.mouth==="open"){E(28,27,2.6,3,"#7a2a34",OL,1.2)}else{g.strokeStyle=F?"#d9506e":"#7a3a3a";g.lineWidth=F?2.4:2;g.beginPath();g.moveTo(24,26);g.quadraticCurveTo(27,28,30,26);g.stroke()}
-    // back of the head: hair over the skull, hairline curving in front of the ear
-    if(style!=="bald"){g.save();g.beginPath();g.moveTo(-200,-200);g.lineTo(14,-200);g.lineTo(12,-34);g.quadraticCurveTo(2,-22,6,-6);g.quadraticCurveTo(8,10,-2,22);g.lineTo(-4,200);g.lineTo(-200,200);g.closePath();g.clip();
-      g.translate(-8,0);if(style==="afro")afroMass();else{hairMass0();napeHair(4,-1)}g.restore();
-      if(style!=="bald"){g.beginPath();g.moveTo(12,-34);g.quadraticCurveTo(2,-22,6,-6);if(style==="afro"){g.quadraticCurveTo(8,10,-2,22);g.lineTo(-4,46)}else g.quadraticCurveTo(8,10,0,18);g.strokeStyle=OL;g.lineWidth=2;g.stroke()}}
-    // ear
-    E(-4,8,6,9,"#f6cdb2",OL,2);E(-3,8,2.4,4.5,"rgba(200,120,100,.35)",null);
-    // bangs seen from the side
-    const hg=hairG(-50,20),c=p=>curve(p,hg,2);
-    if(k==="spk"){c([[-4,-48],[22,-44],[36,-30],[24,-30],[34,-14],[20,-18],[24,-2],[10,-12],[4,-24]]);c([[5,-24],[13,-10],[10,8],[4,2]])}
-    if(k==="blunt"){c([[-6,-48],[24,-44],[33,-28],[34,-6],[24,-6],[14,-8],[4,-6],[0,-26]]);if(style!=="student")c([[4,-14],[12,-12],[13,LOCK[style]||20],[6,(LOCK[style]||20)-4]]);else c([[5,-20],[12,-12],[10,6],[4,2]])}
-    if(k==="swept"){c([[-6,-50],[22,-46],[34,-30],[33,-10],[24,-18],[20,-8],[12,-16],[2,-22]]);c([[4,-18],[12,-12],[14,LOCK[style]||20],[9,(LOCK[style]||20)+4],[5,(LOCK[style]||20)-6]])}
-    if(k==="puff"){const r=style==="curly"?8:10;blob([[4,-44,r+1],[18,-40,r],[28,-28,r-1],[30,-16,r-3],[4,-28,r]],hg);curls([[18,-40,r],[28,-28,r-1]])}
-    // goggles: strap round the head, one lens on the front
-    const gy={bald:-30,student:-40,upright:-34,fluffy:-46,curly:-44,long:-40,ponytail:-40,bobS:-42,bobL:-42,straight:-42,longcurly:-42,afro:-48,twin:-40}[style]??-38;
-    P([[-44,gy-3],[20,gy-6],[20,gy],[-44,gy+3]],"#1f1c26",OL,1.4);
-    g.beginPath();g.ellipse(22,gy-3,8,12.5,0,0,TAU);g.fillStyle="#4a4552";g.fill();g.strokeStyle=OL;g.lineWidth=2;g.stroke();
-    g.beginPath();g.ellipse(25,gy-3,5,9.5,0,0,TAU);g.fillStyle=RG(23,gy-7,1,11,[[0,"#fff6c0"],[.35,"#ffb43a"],[.8,"#e0620c"],[1,"#7a2a04"]]);g.fill();g.strokeStyle=OL;g.lineWidth=1.4;g.stroke();
-    g.fillStyle="rgba(255,255,255,.85)";g.beginPath();g.ellipse(24,gy-8,1.6,3,0,0,TAU);g.fill();
-    g.restore()};
-  const head=()=>{
-    g.save();headXf();
-    if(PROFILE){profileHead();hairBehind("front");DOME=null;g.restore();return}
-    DOME=RG(-6+S*24,6,4,46,[[0,"#ffe9d8"],[1,"#f4c3a6"]]);
-    if(!(CURTAIN[style]&&Cc<-.25))hairMass();
-    // skull + jaw (skin), then the face wrapped on the sphere
-    // v22k: skull and face are one skin shape (outline both, then fill both with one gradient), so no mask-like seam runs down the cheek
-    const skinG=RG(-6+S*20,6,4,46,[[0,"#ffe9d8"],[1,"#f4c3a6"]]),faceP=Cc>-.6?(F?[[-33,-10],[-32,10],[-23,27],[-8,35],[8,35],[23,27],[32,10],[33,-10],[0,-30]]:[[-34,-10],[-33,10],[-24,28],[-10,36],[10,36],[24,28],[33,10],[34,-10],[0,-30]]):null;
-    g.strokeStyle=OL;g.lineWidth=4.4;
-    g.save();g.beginPath();if(style==="bald"){g.rect(-200,-200,400,400);g.ellipse(-S*4,-8,38,42,0,0,TAU)}else g.rect(-200,-8,400,300);g.clip("evenodd");g.beginPath();g.ellipse(0,4,32,32,0,0,TAU);g.stroke();g.restore();
-    WARP=HW;if(faceP){path(faceP);g.stroke()}
-    WARP=null;g.beginPath();g.ellipse(0,4,32,32,0,0,TAU);g.fillStyle=skinG;g.fill();
-    WARP=HW;if(faceP){path(faceP);g.fill()}
-    for(const sd of[-1,1]){const q=HW(sd*36,6,0);if(q[2]>-14){g.beginPath();g.ellipse(q[0],6,6*(.45+.55*Math.abs(S))+.5,9,0,0,TAU);g.fillStyle="#f6cdb2";g.fill();g.strokeStyle=OL;g.lineWidth=2;g.stroke()}}
-    FEAT=1;const bl=F?"rgba(255,110,140,.42)":"rgba(255,120,120,.32)";for(const sd of[-1,1])if(W(sd*20,22)[2]>4)E(sd*20,22,F?7:6,3,bl,null);
-    eyeDraw(-14,-1);eyeDraw(14,1);
-    if(W(0,20)[2]>0)E(0,20,1.4,1,"rgba(200,120,100,.55)",null);
-    if(W(0,28)[2]>-2){if(pz.mouth==="open"){E(0,29,3.6,3,"#7a2a34",OL,1.2);E(0,30.6,2,1.2,"#e87a8a",null)}
-      else if(F){const a=W(-4,26.5),c=W(0,31.5),b=W(4,26.5),m=W(0,28);g.beginPath();g.moveTo(a[0],a[1]);g.quadraticCurveTo(c[0],c[1],b[0],b[1]);g.quadraticCurveTo(m[0],m[1],a[0],a[1]);g.fillStyle="#d9506e";g.fill()}
-      else Q([-5,27],[0,31],[5,27],"#7a3a3a",2)}
-    FEAT=0;
-    if(false){const fx0=HW(0,19)[0];g.beginPath();g.moveTo(fx0-s0*1,13);g.lineTo(fx0+s0*4,19);g.lineTo(fx0-s0*1,22);g.fillStyle="#f6cdb2";g.fill();g.strokeStyle=OL;g.lineWidth=1.6;g.beginPath();g.moveTo(fx0,13);g.lineTo(fx0+s0*4,19);g.lineTo(fx0,22);g.stroke()}
-    hairFront();
-    WARP=null;
-    // the far side of the head is hair (or the bald skull)
-    if(s0&&Cc>0&&style!=="bald"){
-      // v22k: 3/4 front view: hair covers the back of the skull, the hairline curves round in front of the ear (as in the side view)
-      const f=s0,b=-s0,xe=b*36*Cc,a=.5+.5*Math.abs(S),X=u=>xe+f*u*a;
-      g.save();g.beginPath();g.moveTo(b*200,-200);g.lineTo(X(16),-200);g.lineTo(X(16),-34);g.quadraticCurveTo(X(6),-22,X(10),-6);g.quadraticCurveTo(X(12),10,X(2),22);g.lineTo(X(0),200);g.lineTo(b*200,200);g.closePath();g.clip();
-      if(style==="afro")afroMass();else{hairMass();napeHair(xe,b)}
-      g.restore();
-      g.beginPath();g.moveTo(X(16),-34);g.quadraticCurveTo(X(6),-22,X(10),-6);if(style==="afro"){g.quadraticCurveTo(X(12),10,X(2),22);g.lineTo(X(0),46)}else g.quadraticCurveTo(X(11.6),6,X(8),12);g.strokeStyle=OL;g.lineWidth=2;g.stroke();
-      for(const sd of[-1,1]){const q=HW(sd*36,6,0);if(q[2]>-2){g.beginPath();g.ellipse(q[0],6,6*(.45+.55*Math.abs(S))+.5,9,0,0,TAU);g.fillStyle="#f6cdb2";g.fill();g.strokeStyle=OL;g.lineWidth=2;g.stroke();
-        g.beginPath();g.ellipse(q[0],6,2.4,4.5,0,0,TAU);g.fillStyle="rgba(200,120,100,.35)";g.fill()}}}
-    else if(s0||Cc<0){const sg=s0||1,full=!s0,bnd=[];for(let y=-60;y<=60;y+=6){const k=Math.sqrt(Math.max(0,1-((y+4)/R)**2));bnd.push([sg*((-HX*Cc-5)*k),y])}
-      g.save();g.beginPath();if(full)g.rect(-200,-200,400,400);else{g.moveTo(-sg*200,-200);bnd.forEach(p=>g.lineTo(p[0],p[1]));g.lineTo(-sg*200,200)}g.closePath();g.clip();
-      if(style==="afro")afroMass();else if(!(CURTAIN[style]&&Cc<-.25))hairMass();
-      if(!full&&style!=="bald"&&style!=="afro"){g.beginPath();bnd.filter(p=>p[1]<16).forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.strokeStyle=OL;g.lineWidth=2.2;g.stroke()}
-      g.restore();
-      for(const sd of[-1,1]){const q=HW(sd*36,6,0);if(q[2]>-2&&Math.abs(S)>.3){g.beginPath();g.ellipse(q[0],6,6*(.45+.55*Math.abs(S))+.5,9,0,0,TAU);g.fillStyle="#f6cdb2";g.fill();g.strokeStyle=OL;g.lineWidth=2;g.stroke();
-        g.beginPath();g.ellipse(q[0],6,2.4,4.5,0,0,TAU);g.fillStyle="rgba(200,120,100,.35)";g.fill()}}}
-    if(style==="afro"&&Cc<0){/* afro mass already in back */}
-    // goggles
-    const gy={bald:-30,student:-40,upright:-34,fluffy:-46,curly:-44,long:-40,ponytail:-40,bobS:-42,bobL:-42,straight:-42,longcurly:-42,afro:-48,twin:-40}[style]??-38;
-    P([[-44,gy-3],[44,gy-6],[44,gy],[-44,gy+3]],"#1f1c26",OL,1.4);
-    WARP=HW;
-    for(const lx of[-16,16]){const q=HW(lx,gy-3);if(q[2]>-4){E(lx,gy-3,17,12.5,"#4a4552");const k=kx(lx,gy-3,13.4);g.beginPath();g.ellipse(q[0],gy-3,13.4*k,9.2,0,0,TAU);g.fillStyle=RG(q[0]-4*k,gy-7,1,16,[[0,"#fff6c0"],[.35,"#ffb43a"],[.8,"#e0620c"],[1,"#7a2a04"]]);g.fill();g.strokeStyle=OL;g.lineWidth=1.6;g.stroke();
-      g.fillStyle="rgba(255,255,255,.85)";g.beginPath();g.ellipse(q[0]-6*k,gy-7,4*k,2.2,-.4,0,TAU);g.fill()}}
-    if(HW(0,gy-3)[2]>0)RR(-4,gy-6,8,6,2,"#4a4552",OL,1.6);
-    WARP=null;
-    hairBehind("front");DOME=null;
-    g.restore()};
-
-  // draw order inside the upper body, back to front
-  const items=[{z:-(TB+8)*Cc,f:backpack},{z:0,f:torso},{z:Cc<-.25?30:.5,f:()=>{g.restore();head();g.save();g.translate(0,hipY);g.rotate(lean)}},
-    {z:arms[1].z>8?9:arms[1].z<-3?-1:.2,f:()=>drawArm(arms[1])},{z:arms[-1].z>8?9.1:arms[-1].z<-3?-1.1:.21,f:()=>drawArm(arms[-1])},{z:Cc>-.2?9.5:-2,f:castOrb}];
-  items.sort((a,b)=>a.z-b.z);for(const it of items)it.f();
-  if(fx.type==="hit"&&fx.k>.05&&Cc>-.3){const k=fx.k,x=S*18,y=-26;g.save();g.translate(x,y);g.scale(k,k);g.fillStyle="rgba(255,90,90,.85)";g.beginPath();for(let i=0;i<16;i++){const r=i%2?7:20,a=i*Math.PI/8;g.lineTo(Math.cos(a)*r,Math.sin(a)*r)}g.closePath();g.fill();
-    g.fillStyle="#fff";g.beginPath();for(let i=0;i<16;i++){const r=i%2?3:10,a=i*Math.PI/8;g.lineTo(Math.cos(a)*r,Math.sin(a)*r)}g.closePath();g.fill();g.restore()}
-  g.restore();
-  g.restore();
-}
-
-/* v20.17 character creator + code-drawn hero */
+/* v20.17 character creator (v24e: it shows the pixel hero; the code-drawn hero is gone) */
 Object.assign(D.en,{set_px:"Pixel hero (test)",set_px_d:"Draws your character as pixel art. The outfit and hairstyle follow your job; with the My character look your hair and eye colours are kept.",look_custom:"My character",set_app:"Appearance",set_app_d:"Gender, hairstyle, colours and name.",cc_edit:"Edit",
   cc_title:"Create your character",cc_title_e:"Edit appearance",cc_sub:"Choose your look before you set out from Gadolinium.",cc_sex:"Gender",cc_hair:"Hairstyle",cc_hair_job:"Your hairstyle comes with your job and changes when you pick an archetype.",cc_hc:"Hair colour",cc_ec:"Eye colour",cc_suit:"Outfit colour",cc_def:"Default",
   cc_name:"Character name",cc_name_h:"2–12 characters: letters, numbers, _ - or space",cc_name_bad:"Use 2–12 letters or numbers (_ - and spaces are allowed).",cc_dice:"Random name",cc_rand:"Randomise all",
@@ -7572,21 +7155,7 @@ const APP_DEF={m:{style:"spiky",hc:"silver",ec:"blue"},f:{style:"ponytail",hc:"p
 /* a saved appearance is kept only if every field is known */
 function appClean(a){if(!a||typeof a!=="object")return null;const sex=a.sex==="f"?"f":a.sex==="m"?"m":null;if(!sex)return null;
   return {sex,style:APP_STYLES[sex].includes(a.style)?a.style:APP_DEF[sex].style,hc:APP_HAIR[a.hc]?a.hc:APP_DEF[sex].hc,ec:APP_EYE[a.ec]?a.ec:APP_DEF[sex].ec,suit:APP_SUITS.some(s=>s[0]===a.suit)?a.suit:"def"}}
-const appOpts=a=>({sex:a.sex,style:a.style,hair:APP_HAIR[a.hc],eye:APP_EYE[a.ec],suit:a.suit});
 const heroCustom=()=>S.look==="custom"&&!!S.app;
-/* game state -> code-drawn pose: dead > casting > walking > attack/cast flash > hurt > sitting > idle */
-function drawHeroApp(c,X,Y,sc,o){
-  const sit=!!c.sit&&!c.moving,dir=c.f8!=null?c.f8:(c.back?(c.dir>0?3:5):(c.dir>0?1:7));
-  const q=Object.assign(appOpts(S.app),{dir,t:o.still?0:T+(c.seed||0),noShadow:o.noShadow});
-  if(c.dead){q.pose="death";q.dt=Math.max(0,T-(c.dieAt||0))}
-  else if(physCast(c)){const u=Math.max(0,Math.min(1,1-c.casting.t/c.casting.total));q.pose="attack";q.p=.04+.34*u*(2-u)}   // v22e wind-up: the weapon rises overhead, no spell circle
-  else if(c.casting)q.pose="cast";
-  else if(c.moving){q.pose="walk";q.phase=c.phase||0}
-  else if(c.poseT>0){const u=Math.max(0,Math.min(1,1-c.poseT/(c.poseD||.36)));if(c.pose==="cast")q.pose="cast";else if(S.arch==="ranger"){q.pose="bow";q.p=.5+u*.35}else{q.pose="attack";q.p=.4+u*.3}}
-  else if(c.hurtT>0){q.pose="hit";q.p=(1-c.hurtT/.4)*.6}
-  else q.pose=sit?"sit":"idle";
-  drawHero8(g,X,Y,sc*HERO_K,q);return true;
-}
 /* ================= v23 pixel-art heroes (Settings > Graphic > Pixel hero) =================
    One 48x64 sprite per job (Beginner + 4 archetypes) x sex, drawn pixel by pixel from masks with ramp shading and a
    selective outline. Views S, SE, E, NE, N are drawn; SW, W, NW mirror SE, E, NE. Attack poses are written once as
@@ -7872,10 +7441,10 @@ function ranger2(sex,f={}){S=Spr();const G=sex==="f",hy=f.bob||0,hair=HR(G?P.blo
 function caster(sex,f={}){S=Spr();const G=sex==="f",hy=f.bob||0,hair=HR(G?P.pinkS:P.silver);
   hairBack(G?"long":"short",hair,hy);
   if(!f.atk){
-  /* crystal staff */
-  paint(mRect(12,9+hy,2,51),P.wood,{sr:1,sd:0,deep:false});
+  /* crystal staff (f.nogear: a weapon costume is drawn instead) */
+  if(!f.nogear){paint(mRect(12,9+hy,2,51),P.wood,{sr:1,sd:0,deep:false});
   sphere(13,6+hy,3,3.8,P.purp,{});px(12,4+hy,"#ffffff");px(12,5+hy,"#f0dcff");
-  for(const [x,y] of [[9,3],[17,5],[10,10],[16,1]])px(x,y+hy,"#f0dcff");
+  for(const [x,y] of [[9,3],[17,5],[10,10],[16,1]])px(x,y+hy,"#f0dcff")}
   }
   if(G){legs(P.black,P.purpD,hy,f,{top:44,bootTop:52});
     paint(poly([[17,27],[31,27],[30,33],[34,48],[27,47],[24,49],[21,47],[14,48],[18,33]],hy),P.purp,{sr:3,sd:1,hl:1});
@@ -7971,7 +7540,7 @@ function sideR(job,sex,f={}){S=Spr();const c=spec(job,sex),G=c.G,hy=f.bob||0,st=
   const farA=()=>{const y=28+hy-sw;
     if(c.arm.bell)paint(poly([[24,y],[28,y],[30,y+10],[23,y+10]]),c.arm.s,{sr:2,sd:1});else paint(mRect(24,y,4,10),c.arm.s,{sr:2,sd:1});
     sphere(26,y+11.6,2.4,2.2,c.arm.h,{})};
-  if(c.gear==="staff"&&!f.atk){paint(mRect(29,8+hy-sw,2,52),P.wood,{sr:1,sd:0,deep:false});sphere(30,6+hy-sw,3,3.8,P.purp,{});px(29,4+hy-sw,"#ffffff")}
+  if(c.gear==="staff"&&!f.atk&&!f.nogear){paint(mRect(29,8+hy-sw,2,52),P.wood,{sr:1,sd:0,deep:false});sphere(30,6+hy-sw,3,3.8,P.purp,{});px(29,4+hy-sw,"#ffffff")}
   if(!f.atk)farA();
   if(c.gear==="mace"&&!f.atk){const y=hy-sw;paint(mRect(25,30+y,2,14),P.wood,{sr:1,sd:0,deep:false});sphere(26,29+y,3,3,P.yel,{})}
   /* ---- legs ---- */
@@ -8051,7 +7620,7 @@ function haloCrown(hy,k=1){paint(poly([[24-6*k,9],[24+6*k,9],[24+6*k,5],[24+4*k,
 /* ================= BACK (facing north) ================= */
 function backR(job,sex,f={},d=0){S=Spr();const c=spec(job,sex),G=c.G,hy=f.bob||0,hr=c.hr,T={t:[.9,.4,0]};
   /* held gear seen at the sides */
-  if(c.gear==="staff"&&!f.atk){paint(mRect(34,9+hy+(f.la||0),2,51),P.wood,{sr:1,sd:0,deep:false});sphere(35,6+hy+(f.la||0),3,3.8,P.purp,{})}
+  if(c.gear==="staff"&&!f.atk&&!f.nogear){paint(mRect(34,9+hy+(f.la||0),2,51),P.wood,{sr:1,sd:0,deep:false});sphere(35,6+hy+(f.la||0),3,3.8,P.purp,{})}
   if(c.gear==="bow"&&!f.atk){for(let y=12;y<56;y++){const t=(y-34)/22,x=Math.round(14-5*(1-t*t));px(x,y+hy+(f.ra||0),P.wood.b);px(x-1,y+hy+(f.ra||0),P.wood.s)}L2([[14,12],[14,55]],"#efe6cc",hy+(f.ra||0))}
   /* legs */
   const L=c.legs;
@@ -8123,7 +7692,7 @@ function seR(job,sex,f={}){S=Spr();const c=spec(job,sex),G=c.G,hy=f.bob||0,hr=c.
   if(c.hair==="pony")sphere(15,22+hy,9,14,hr,{mask:poly(mir([[27,9],[34,7],[38,13],[38,27],[35,37],[33,31],[31,22]]),hy),...T});
   if(c.hair==="twin")for(const p of[[[15,15],[18,16],[17,33],[13,36],[11,29]],[[30,16],[33,15],[35,29],[33,35],[30,32]]])sphere(24,22+hy,15,15,hr,{mask:poly(p,hy),...T});
   if(c.cape)paint(poly([[15,26],[32,26],[35,c.cape.len],[29,c.cape.len-2],[23,c.cape.len],[17,c.cape.len-2],[11,c.cape.len]],hy),c.cape.r,{sr:3,sd:2,hl:1});
-  if(c.gear==="staff"&&!f.atk){paint(mRect(12,9+hy+la,2,51),P.wood,{sr:1,sd:0,deep:false});sphere(13,6+hy+la,3,3.8,P.purp,{});px(12,4+hy+la,"#ffffff");for(const [x,y] of [[9,3],[17,5],[16,1]])px(x,y+hy+la,"#f0dcff")}
+  if(c.gear==="staff"&&!f.atk&&!f.nogear){paint(mRect(12,9+hy+la,2,51),P.wood,{sr:1,sd:0,deep:false});sphere(13,6+hy+la,3,3.8,P.purp,{});px(12,4+hy+la,"#ffffff");for(const [x,y] of [[9,3],[17,5],[16,1]])px(x,y+hy+la,"#f0dcff")}
   /* far arm (viewer's left), slimmer */
   if(!f.atk){const y=28+hy+la,x=14;
     if(c.arm.bell)paint(poly([[x+3,y],[x,y],[x-2,y+10],[x+4,y+10]]),c.arm.s,{sr:1,sd:1,hl:1});else paint(mRect(x,y,3,10),c.arm.s,{sr:1,sd:1,hl:1});
@@ -8232,7 +7801,7 @@ function atkDraw(c,job,hy,A){const sh=[24,29+hy];
   if(job==="ranger"){const h=handOf([23,29+hy],A.a,10);const sx=A.pull?h[0]-9:h[0];bowAt(Math.round(h[0]),Math.round(h[1]),Math.round(sx));
     if(A.arrow)bar(sx,h[1],Math.PI/2,0,h[0]-sx+6,1,P.wood,{edge:false}),px(Math.round(h[0]+6),Math.round(h[1]),P.steel.b),px(Math.round(sx),Math.round(h[1]-1),"#ffffff");
     const r=A.ra??1.4,rl=A.rl??9;limb(25,29+hy,r,rl,c);limb(23,29+hy,A.a,10,c)}
-  if(job==="caster"){const h=handOf(sh,A.a,9);weapon("staff",h[0],h[1],A.w);limb(sh[0],sh[1],A.a,9,c)}
+  if(job==="caster"){const h=handOf(sh,A.a,9);if(NGR)WPN={x:h[0],y:h[1],a:A.w,k:1,front:!!A.over};else weapon("staff",h[0],h[1],A.w);limb(sh[0],sh[1],A.a,9,c)}
   if(job==="support"){const h=handOf(sh,A.a,9);weapon("mace",h[0],h[1],A.w);limb(sh[0],sh[1],A.a,9,c)}}
 function handOf(sh,a,len){const [dx,dy]=dirA(a);return [sh[0]+dx*len,sh[1]+dy*len]}
 
@@ -8275,7 +7844,7 @@ function atkG(view,job,sex,hy,A,ph){const V=VW[view],c=spec(job,sex),R=[V.R[0],V
   if(job==="beginner"){const h=add(R,pj(V,A.a,9));weaponV(V,"knife",h,A.a+.25);limbV(V,R,A.a,9,c)}
   if(job==="fighter"){const h=add(R,pj(V,A.a,9));weaponV(V,"greatsword",h,A.a);limb(L[0],L[1],Math.atan2(h[0]-L[0],h[1]-L[1]),Math.hypot(h[0]-L[0],h[1]-L[1]),c,{noHand:true});limbV(V,R,A.a,9,c)}
   if(job==="ranger"){const h=add(L,pj(V,A.a,10));bowV(V,h,A.pull?9:0,A.arrow);limbV(V,R,A.ra??1.4,A.rl??9,c);limbV(V,L,A.a,10,c)}
-  if(job==="caster"){const h=add(R,pj(V,A.a,9));weaponV(V,"staff",h,A.w);limbV(V,R,A.a,9,c)}
+  if(job==="caster"){const h=add(R,pj(V,A.a,9));if(NGR){const [dx,dy]=pj(V,A.w,1);WPN={x:h[0],y:h[1],a:Math.atan2(dx,dy),k:Math.max(.3,Math.hypot(dx,dy)),front:ph==="post"}}else weaponV(V,"staff",h,A.w);limbV(V,R,A.a,9,c)}
   if(job==="support"){const h=add(R,pj(V,A.a,9));weaponV(V,"mace",h,A.w);limbV(V,R,A.a,9,c)}}
 
 /* ---- hand-placed poses where the projection reads badly ---- */
@@ -8332,7 +7901,7 @@ function ATK(job,sex){const T=Math.PI,sk=SKIP[job],F=(o,extra={})=>({...extra,at
     {f:F({a:T/2,ra:-2.2,rl:8,k:"rel"}),fx:V=>{const d=Fn(V),p=V===VW.S?[24,50]:V===VW.N?[24,10]:add(bh(V),[d[0]*12,d[1]*12]);if(V===VW.S||V===VW.N)return arrowFx(p,d,15).concat(spark(24,V===VW.S?45:18,"#d8f0c8"));return arrowFx(p,d,16).concat(spark(...r_(add(bh(V),[d[0]*7,d[1]*7])),"#d8f0c8"))},ms:110},
     {f:F({a:T/2,ra:-2.0,rl:8,k:"rel2"}),fx:V=>{const d=Fn(V);if(V===VW.S)return arrowFx([24,70],d,14);if(V===VW.N)return arrowFx([24,-12],d,14);return arrowFx(add(bh(V),[d[0]*33,d[1]*33]),d,14)},ms:110},
     {f:F({a:1.3,ra:1.2,rl:9,k:"rest"}),fx:V=>[],ms:220}]}
-  if(job==="caster"){const orb=(V,a,w)=>tipOf(V,a,w,9,16.5);return[
+  if(job==="caster"){const orb=(V,a,w)=>tipOf(V,a,w,9,NGR?40:16.5);return[   // the spell leaves the staff head (the crystal staff costume is longer)
     {f:F({a:2.4,w:2.8,over:1}),fx:V=>{const o=r_(orb(V,2.4,2.8));return spark(o[0]+2,o[1]-4,"#e0c0ff").concat(spark(o[0]-5,o[1]-1,"#c090ff"),spark(o[0]+5,o[1]+3,"#e0c0ff"))},ms:240},
     {f:F({a:1.75,w:1.85}),fx:V=>{const d=Fn(V),o=orb(V,1.75,1.85);return ring(24,60,15,3.2,"#c090ff").concat(ring(24,60,11,2.3,"#ffd27a"),blob(...r_(add(o,[d[0]*5,d[1]*5])),3,["#ffffff","#ffd27a","#ff8a3a"]))},ms:140},
     {f:F({a:1.65,w:1.8}),fx:V=>{const d=Fn(V),o=orb(V,1.65,1.8),c=r_(add(o,[d[0]*12,d[1]*12]));return ring(24,60,15,3.2,"#a070e0").concat(streak(add(o,[d[0]*4,d[1]*4]),d,6,["#c0302a","#ff6a2a","#ffb040"]),blob(c[0],c[1],4,FIRE))},ms:100},
@@ -8390,16 +7959,26 @@ const HITFX=()=>spark(27,30,"#ff8a8a",2).concat([[21,27,"#ffffff"],[32,34,"#ff6a
 const DUST=["#e8dcc8","#c8b8a0","#a89880"];
 const dustFx=k=>{const o=[];for(let i=0;i<14;i++){const x=-20+i*3.6+Math.sin(i*2.3)*2,y=59-Math.abs(Math.sin(i*1.7))*3*k-k;o.push([Math.round(x),Math.round(y),DUST[i%3]],[Math.round(x)+1,Math.round(y),DUST[(i+1)%3]])}return o};
 const hex=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),mix=(a,b,k)=>"#"+hex(a).map((v,i)=>Math.round(v+(hex(b)[i]-v)*k).toString(16).padStart(2,"0")).join("");
-let HOV=null,EOV=null;
+let HOV=null,EOV=null,NGR=false,WPN=null;   // NGR: weapon costume worn (skip the job weapon); WPN: where the attack pose holds it
 function HR(r){return HOV||r}
 function EY(j){return EOV||EYEC[j]}
 const cache=new Map();
 /* one cached frame. kind: idle | blink | walk (i 0..3) | atk (i = attack key) | sit (i 1 = blink) | hit (i 0 flash, 1 recoil) | die (0 hit, 1 knees, 2 falling, 3 lying, 4-5 lying + dust). hair / eye: [light, mid, dark] or null for the job's own colours */
-function frame(job,sex,hair,eye,dir,kind,i){const key=[job,sex,hair,eye,dir,kind,i].join("|");let c=cache.get(key);if(c)return c;
+/* v24e: frames are cropped to their pixels (ox, oy = offset in the stage, fine px) so many looks fit in memory (other players use them too) */
+function crop(c){const w=c.width,h=c.height,d=c.getContext("2d").getImageData(0,0,w,h).data;let x0=w,y0=h,x1=-1,y1=-1;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(d[(y*w+x)*4+3]){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+  const o=document.createElement("canvas");if(x1<0){o.width=o.height=1;o.ox=o.oy=0;return o}
+  o.width=x1-x0+1;o.height=y1-y0+1;o.getContext("2d").drawImage(c,-x0,-y0);o.ox=x0;o.oy=y0;return o}
+/* draws a frame whose stage (0,0) is at screen (X0,Y0); p = screen px per 48-grid px */
+function blit(g,c,X0,Y0,p){const sm=g.imageSmoothingEnabled;g.imageSmoothingEnabled=false;
+  g.drawImage(c,Math.round(X0+c.ox/R*p),Math.round(Y0+c.oy/R*p),Math.round(c.width/R*p),Math.round(c.height/R*p));g.imageSmoothingEnabled=sm}
+const fkey=(job,sex,hair,eye,dir,kind,i)=>[job,sex,hair,eye,dir,kind,i].join("|");
+const has=(job,sex,hair,eye,dir,kind,i,ng)=>cache.has(fkey(job,sex,hair,eye,dir,kind,i)+(ng?"|ng":""));
+function frame(job,sex,hair,eye,dir,kind,i,ng){const key=fkey(job,sex,hair,eye,dir,kind,i)+(ng?"|ng":"");let c=cache.get(key);if(c){cache.delete(key);cache.set(key,c);return c}   // least recently used goes first
   const [vk,render,flip]=VIEWS[dir];
   HOV=hair?rp(hair[0],hair[1],mix(hair[1],hair[2],.5),hair[2],mix(hair[2],"#000000",.55)):null;
   EOV=eye?{k:mix(eye[2],"#000000",.6),d:eye[2],m:eye[1],l:eye[0]}:null;
-  let f={},fx=[],so={},rend=render,side=vk==="E";
+  let f={},fx=[],so={},rend=render,side=vk==="E";NGR=!!ng;
   if(kind==="walk")f={...(vk==="E"?WE:WS)[i]};else if(kind==="blink")f={blink:true};
   else if(kind==="atk"){const A=ATK(job,sex)[i];f={...A.f};fx=A.fx(VW[vk])}
   else if(kind==="sit"){f={blink:!!i};XF=sitXF(side)}
@@ -8408,22 +7987,180 @@ function frame(job,sex,hair,eye,dir,kind,i){const key=[job,sex,hair,eye,dir,kind
     if(i===0){XF=hitXF(side,2);so.tint=["#ff6a6a",.35];fx=HITFX()}
     else if(i===1)XF=sitXF(side,1);
     else rend=sideR}
+  if(ng)f.nogear=true;WPN=null;
   try{const spr=rend(job,sex,f);if(kind==="die"&&i>=2){so.pix=rotPix(spr,i===2?-Math.PI/4:-Math.PI/2,i===2?6:14);if(i===4)fx=dustFx(1);if(i===5)fx=dustFx(2)}
-    c=stageC(spr,fx,flip,so)}finally{HOV=EOV=null;XF=null}
-  if(cache.size>300)cache.clear();cache.set(key,c);return c}
+    c=crop(stageC(spr,fx,flip,so));
+    /* a weapon costume held in an attack pose: hand point on the stage (48-grid px), weapon angle (mirrored views flip it), length scale, in front or behind */
+    if(WPN)c.wpn={x:flip?SW-(WPN.x+OX):WPN.x+OX,y:WPN.y+OY,a:flip?-WPN.a:WPN.a,k:WPN.k,front:WPN.front}}finally{HOV=EOV=null;XF=null;NGR=false;WPN=null}
+  while(cache.size>=900)cache.delete(cache.keys().next().value);cache.set(key,c);return c}
 const atkMs=(job,sex)=>ATK(job,sex).map(o=>o.ms);
-return {frame,atkMs,SW,SH,OX,OY,FEET:60.5};
+/* how far the weapon hand moves in a walk frame (a held weapon costume follows it): front = bob; SE / NE / N = bob + arm swing; E / W = bob - sway */
+const hand=(dir,kind,i)=>{if(kind!=="walk")return 0;const v=[0,1,2,1,1,1,2,1][dir];return v===2?(WE[i].bob||0)-(WE[i].sw||0):(WS[i].bob||0)+(v===1?(WS[i].la||0):0)};
+return {frame,has,blit,atkMs,hand,SW,SH,OX,OY,FEET:60.5};
 })();
 
+/* ================= v24d costume wings (Wings of Pure Light): pixel renderer =================
+   Also copied into costume-wings.html / costume-staff.html by costume-sync.py (the wings sheet adds an SVG renderer on the same geometry).
+   Units are 48-grid sprite pixels; layers are rasterised on the hero's fine grid (RF = 2). A wing is flat: local u runs out
+   along the span, v down, root on the shoulder blade. Each view turns the wing plane about the body (facing psi, sweep beta):
+   an affine map, so projected polygons are rasterised. Far parts sit a little higher on screen (TILT, the top-down camera). */
+const PXW=(()=>{
+const RF=2,TILT=.35,ROOT_Y=33,DEG=Math.PI/180;
+const ARM=q=>[1.5+13*q,-1.5-11*q];   // wing bone: q 0 = root, 1 = wrist
+function tier(n,a0,a1,L0,L1,w0,w1,q0,q1,tone){const o=[];for(let i=0;i<n;i++){const k=i/(n-1),q=q0+(q1-q0)*k;o.push({r:ARM(q),a:(a0+(a1-a0)*k)*DEG,L:L0+(L1-L0)*k,w:w0+(w1-w0)*k,tone})}return o.reverse()}   // bottom feather first, so upper feathers lie on top
+const TIERS=[tier(11,-40,86,32,16,8.6,6.6,1,.05,0),tier(9,-27,78,22,11.5,7.6,5.6,.86,.05,1),tier(7,-14,70,12.5,7.5,6.4,4.6,.72,.05,2)];
+function feather(f){const p=[],q=[],N=12;for(let i=0;i<=N;i++){const t=i/N,a=f.a+14*DEG*t,
+    hw=f.w/2*(t<.2?Math.pow(Math.sin(t/.2*Math.PI/2),.7):Math.pow(1-Math.pow((t-.2)/.8,2.2),.75)),
+    x=f.r[0]+Math.cos(f.a+11*DEG*t)*f.L*t,y=f.r[1]+Math.sin(f.a+11*DEG*t)*f.L*t,nx=-Math.sin(a),ny=Math.cos(a);
+    p.push([x-nx*hw*.8,y-ny*hw*.8]);q.push([x+nx*hw*1.15,y+ny*hw*1.15])}
+  return p.concat(q.reverse())}
+const BAND=(()=>{const p=[],q=[];for(let i=0;i<=10;i++){const k=i/10,[x,y]=ARM(k*1.06),w=2.6*(1-k*.35);p.push([x-w*.45,y-w*.9]);q.push([x+w*.45,y+w*.9])}return p.concat(q.reverse())})();
+const HORN=[[-.5,5],[1,0],[3,-4.5],[6,-9],[9.5,-12.5],[15,-19.5],[11.5,-11],[8,-6.5],[5,-2],[3,2.5],[1.5,6.5]];
+const STAR=(cx,cy,w,h)=>{const o=[];for(let i=0;i<8;i++){const a=i*Math.PI/4-Math.PI/2,r=i%2?.28:1;o.push([cx+Math.cos(a)*w*r,cy+Math.sin(a)*h*r])}return o};
+/* parts in draw order: 3 feather tiers (tone 0 long, 1 middle, 2 coverts), the white band over the roots (3), the gold horn (4) */
+const WING=[...TIERS.map((T,i)=>({tier:i,parts:T.map(feather),tones:T.map(f=>f.tone)})),{tier:3,parts:[BAND],tones:[3]},{tier:4,parts:[HORN],tones:[4]}];
+/* the view: dir 0..7 = S,SE,E,NE,N,NW,W,SW, flap phase ph 0..1, bob = sprite rows the shoulders move (walk -1, sit +9 / +11) */
+function wingRig(dir,ph,bob=0){const psi=dir*Math.PI/4,sp=Math.sin(psi),cp=Math.cos(psi),F=[sp,cp],RC=[-cp,sp],
+  side=Math.pow(Math.abs(sp),6),fl=Math.sin(ph*Math.PI*2),beta=(18+50*side-9*fl)*DEG,out=[];   // side views sweep the wings back so they read as wings
+  for(const s of [1,-1]){const d=[s*Math.cos(beta)*RC[0]-Math.sin(beta)*F[0],s*Math.cos(beta)*RC[1]-Math.sin(beta)*F[1]],
+    rx=24+s*3*RC[0]-2.5*F[0],rz=s*3*RC[1]-2.5*F[1];
+    out.push({s,dx:d[0],dz:d[1],rx,rz,ry:ROOT_Y+bob-TILT*rz-fl*.6,mz:rz+12*d[1]})}
+  out.sort((a,b)=>a.mz-b.mz);   // far wing first
+  return {wings:out,fl,ph,bob,zb:3.5+3*Math.abs(sp),back:F[1]<-.3,psi}}   // zb: parts nearer than this are drawn over the hero
+const tierTh=(r,tier)=>(14*r.fl+(tier===0?4*Math.sin((r.ph-.12)*Math.PI*2):tier===1?2*Math.sin((r.ph-.06)*Math.PI*2):0))*DEG;   // flap ±14°, outer feathers trail
+function mat(w,th){const c=Math.cos(th),s=Math.sin(th),t=TILT*w.dz;return [w.dx*c,-s+t*c,w.dx*s,c+t*s,w.rx,w.ry]}   // (u,v) -> sprite (X,Y): a,b,c,d,e,f
+const ap=(m,[u,v])=>[m[0]*u+m[2]*v+m[4],m[1]*u+m[3]*v+m[5]];
+const uRot=(th,[u,v])=>u*Math.cos(th)+v*Math.sin(th);
+/* ---- pixel layers: a PW x PH (48-grid) work area with the sprite's (0,0) at (SPX,SPY) ---- */
+const PW=160,PH=128,SPX=56,SPY=40,W=PW*RF,H=PH*RF;
+/* palette: 1-4 white ramp (h b s d), 5 line between feathers, 6 outer outline; 7-10 gold ramp, 11 gold outline */
+const PAL=[null,"#ffffff","#eceef9","#d0d2e8","#a6a8cc","#9a9cc4","#34324f","#fff2b0","#f0c75a","#c69232","#8a5e1c","#3a2608"].map(h=>h&&[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)));
+const col=new Uint8Array(W*H),lay=new Uint8Array(W*H),mark=new Int32Array(W*H);let mid=0;
+function put(poly,tone,front){const xs=poly.map(p=>p[0]*RF),ys=poly.map(p=>p[1]*RF),n=xs.length,list=[];mid++;
+  const x0=Math.max(0,Math.floor(Math.min(...xs))),x1=Math.min(W,Math.ceil(Math.max(...xs))+1),y0=Math.max(0,Math.floor(Math.min(...ys))),y1=Math.min(H,Math.ceil(Math.max(...ys))+1);
+  for(let y=y0;y<y1;y++){const Y=y+.5;for(let x=x0;x<x1;x++){const X=x+.5;let ins=false;
+    for(let i=0,j=n-1;i<n;j=i++)if((ys[i]>Y)!==(ys[j]>Y)&&X<(xs[j]-xs[i])*(Y-ys[i])/(ys[j]-ys[i])+xs[i])ins=!ins;
+    if(ins){const k=y*W+x;mark[k]=mid;list.push(k)}}}
+  const run=(x,y,dx,dy)=>{let c=0;while(c<3){x+=dx;y+=dy;if(x<0||y<0||x>=W||y>=H||mark[y*W+x]!==mid)break;c++}return c};
+  const g=tone===4,o=g?6:0,out=new Uint8Array(list.length);
+  list.forEach((k,i)=>{const x=k%W,y=(k/W)|0,dU=run(x,y,0,-1),dD=run(x,y,0,1),dL=run(x,y,-1,0),dR=run(x,y,1,0);let c;
+    if(tone===0){c=3;if(dU<2)c=2;if(dD<1)c=4}
+    else if(tone===1){c=2;if(dU<1||dL<1)c=1;if(dD<1)c=3}
+    else if(tone<4){c=1;if(dD<1)c=2}
+    else{c=2;if(dU<1||dL<1)c=1;if(dD<1||dR<1)c=3;if(dD<1&&dR<1)c=4}
+    c+=o;
+    for(const [ax,ay] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+ax,ny=y+ay;if(nx<0||ny<0||nx>=W||ny>=H)continue;const q=ny*W+nx;if(mark[q]!==mid&&col[q]){c=g?10:5;break}}   // edge against an earlier part
+    out[i]=c});
+  list.forEach((k,i)=>{col[k]=out[i];lay[k]=front?1:0})}
+function layer(L){let x0=W,y0=H,x1=-1,y1=-1;for(let y=0;y<H;y++)for(let x=0;x<W;x++){const k=y*W+x;if(col[k]&&lay[k]===L){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}}
+  if(x1<0)return null;const w=x1-x0+1,h=y1-y0+1,cv=document.createElement("canvas");cv.width=w;cv.height=h;const cx=cv.getContext("2d"),im=cx.createImageData(w,h),d=im.data;
+  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const k=y*W+x;if(!col[k]||lay[k]!==L)continue;const p=PAL[col[k]],o=((y-y0)*w+x-x0)*4;d[o]=p[0];d[o+1]=p[1];d[o+2]=p[2];d[o+3]=255}
+  cx.putImageData(im,0,0);return {cv,x:x0/RF-SPX,y:y0/RF-SPY,w:w/RF,h:h/RF}}   // placement in sprite px (48-grid) from the sprite's (0,0)
+const cache=new Map();
+/* one flap frame: fi 0..7 (8 per beat). Returns {b, f}: the layers behind and in front of the hero, or null */
+function frame(dir,fi,bob=0){const key=dir+"|"+fi+"|"+bob;let c=cache.get(key);if(c){cache.delete(key);cache.set(key,c);return c}
+  col.fill(0);lay.fill(0);const r=wingRig(dir,fi/8,bob);
+  for(const w of r.wings)for(const P of WING){const th=tierTh(r,P.tier),m=mat(w,th);
+    P.parts.forEach((poly,i)=>{const cu=poly.reduce((a,p)=>a+uRot(th,p),0)/poly.length;
+      put(poly.map(p=>{const [X,Y]=ap(m,p);return [X+SPX,Y+SPY]}),P.tones[i],w.rz+cu*w.dz>r.zb)})}
+  if(r.back)put(STAR(SPX+24,ROOT_Y+bob+SPY+2,2.6,5),4,true);   // gold star on the back
+  const add=[];for(let y=0;y<H;y++)for(let x=0;x<W;x++){const k=y*W+x;if(col[k])continue;   // outer outline, on the layer of the pixel it touches
+    for(const [ax,ay] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+ax,ny=y+ay;if(nx<0||ny<0||nx>=W||ny>=H)continue;const q=ny*W+nx;if(col[q]){add.push(k,col[q]>=7?11:6,lay[q]);break}}}
+  for(let i=0;i<add.length;i+=3){col[add[i]]=add[i+1];lay[add[i]]=add[i+2]}
+  c={b:layer(0),f:layer(1)};while(cache.size>=260)cache.delete(cache.keys().next().value);cache.set(key,c);return c}
+const has=(dir,fi,bob=0)=>cache.has(dir+"|"+fi+"|"+bob);
+/* draws one layer for a hero whose sprite (0,0) is at screen (X0,Y0), p screen px per sprite px */
+function draw(g,L,X0,Y0,p){if(!L)return;const sm=g.imageSmoothingEnabled;g.imageSmoothingEnabled=false;
+  g.drawImage(L.cv,Math.round(X0+L.x*p),Math.round(Y0+L.y*p),Math.round(L.w*p),Math.round(L.h*p));g.imageSmoothingEnabled=sm}
+return {frame,has,draw,wingRig,tierTh,mat,WING,TIERS,STAR,ROOT_Y,TILT,DEG};
+})();
+/* ================= v24f weapon costume: Frost Crystal Staff (PXS), pixel renderer =================
+   Also copied into costume-staff.html by costume-sync.py.
+   Drawn on the hero's fine grid (RF = 2) in sprite px (48-grid), vertical in every view, centred on the column where
+   the Spellcaster's own staff stands. Two layers: the shaft goes behind the hero (the hand grips over it), the head goes
+   in front. Side views narrow the crescent blades (they turn edge-on). 6 animation frames: the floating shards bob,
+   the sparkles twinkle and a glint runs up the big crystal. */
+const PXS=(()=>{
+const RF=2,X0=-26,Y0=-44,GW=100,GH=114,W=GW*RF,H=GH*RF;   // layer area in sprite px: x X0..X0+GW, y Y0..Y0+GH
+/* palette: 1-5 ice (light -> deep), 6-9 lavender facets, 10-13 silver, 14 line between parts, 15 outline, 16 glint */
+const PAL=[null,"#ffffff","#d8eeff","#a4ccff","#6f98ec","#4a62c6","#f6eeff","#d9c8ff","#ae96f2","#7d66d2","#ffffff","#e3e7f4","#b4bcd8","#7c86a8","#7f93d8","#1c2862","#fffbe0"].map(h=>h&&[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)));
+const col=new Uint8Array(W*H),lay=new Uint8Array(W*H),mark=new Int32Array(W*H);let mid=0;
+const J=(x,y)=>y*W+x,gx=x=>(x+.5)/RF+X0,gy=y=>(y+.5)/RF+Y0;
+/* fill a polygon (sprite px) with colour fn(px, py) -> palette index */
+function poly(pts,fn,L){const xs=pts.map(p=>(p[0]-X0)*RF),ys=pts.map(p=>(p[1]-Y0)*RF),n=xs.length,list=[];mid++;
+  const x0=Math.max(0,Math.floor(Math.min(...xs))),x1=Math.min(W,Math.ceil(Math.max(...xs))+1),y0=Math.max(0,Math.floor(Math.min(...ys))),y1=Math.min(H,Math.ceil(Math.max(...ys))+1);
+  for(let y=y0;y<y1;y++){const Y=y+.5;for(let x=x0;x<x1;x++){const X=x+.5;let ins=false;
+    for(let i=0,j=n-1;i<n;j=i++)if((ys[i]>Y)!==(ys[j]>Y)&&X<(xs[j]-xs[i])*(Y-ys[i])/(ys[j]-ys[i])+xs[i])ins=!ins;
+    if(ins){mark[J(x,y)]=mid;list.push(J(x,y))}}}
+  const out=list.map(k=>{const x=k%W,y=(k/W)|0;let c=fn(gx(x),gy(y));
+    for(const [ax,ay] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+ax,ny=y+ay;if(nx<0||ny<0||nx>=W||ny>=H)continue;const q=J(nx,ny);if(mark[q]!==mid&&col[q]&&lay[q]===L){c=14;break}}
+    return c});
+  list.forEach((k,i)=>{col[k]=out[i];lay[k]=L})}
+const dot=(x,y,c,L)=>{const X=Math.floor((x-X0)*RF),Y=Math.floor((y-Y0)*RF);if(X>=0&&Y>=0&&X<W&&Y<H){col[J(X,Y)]=c;lay[J(X,Y)]=L}};
+/* a faceted gem: 4 points around (cx, cy), half width hw, half height hh, turned by rot; facets lit from the top-left */
+function gem(cx,cy,hw,hh,rot,L,o={}){const c=Math.cos(rot),s=Math.sin(rot),P=(u,v)=>[cx+u*c-v*s,cy+u*s+v*c];
+  const pts=[P(0,-hh),P(hw,o.mid||0),P(0,hh),P(-hw,o.mid||0)];
+  poly(pts,(x,y)=>{const u=(x-cx)*c+(y-cy)*s,v=-(x-cx)*s+(y-cy)*c,top=v<(o.mid||0);
+    if(o.glint!=null&&Math.abs(v-o.glint)<.6&&Math.abs(u)<hw*.8)return 16;
+    if(Math.abs(u)<.45&&top)return 1;
+    if(top)return u<0?(u>-hw*.45?2:3):(u<hw*.45?4:5);
+    return u<0?(o.pur?7:3):(o.pur?8:4)},L)}
+/* a crescent blade from the collar out and up: side +1 / -1, ws = width scale for the view */
+function blade(cx,cy,side,ws,L){const P=(x,y)=>[cx+side*x*ws,cy+y];
+  const outer=[[.6,1.4],[4.5,-.6],[8,-4.5],[10.2,-9.5],[10.6,-14.5]],inner=[[8.2,-9.6],[6,-5.6],[3.2,-2.8],[.6,-1.8]];
+  poly([...outer,...inner].map(([x,y])=>P(x,y)),(x,y)=>{const d=(x-cx)*side/ws;return d>7?12:d>4.5?11:10},L)}
+function star(x,y,r,L){dot(x,y,1,L);for(let k=1;k<=r;k++){const c=k===r?3:2;dot(x+k*.5,y,c,L);dot(x-k*.5,y,c,L);dot(x,y+k*.5,c,L);dot(x,y-k*.5,c,L)}}
+const CX=[13,13,30,35,35,13,18,35];   // shaft centre per view (S,SE,E,NE,N,NW,W,SW), where the Spellcaster's staff stands
+const cache=new Map(),has=(dir,fi,dy)=>cache.has(dir+"|"+fi+"|"+dy);
+/* one frame: fi 0..5, dy = how far the hand moved (walk) */
+function frame(dir,fi,dy=0){const key=dir+"|"+fi+"|"+dy;let c=cache.get(key);if(c){cache.delete(key);cache.set(key,c);return c}
+  col.fill(0);lay.fill(0);const cx=CX[dir],side=dir===2||dir===6,ws=side?.5:(dir%2?.8:1),ph=fi/6*Math.PI*2;
+  /* back layer: shaft with a silver ribbon, lower guard and tip */
+  poly([[cx-1.5,6+dy],[cx+1.5,6+dy],[cx+1.5,55+dy],[cx-1.5,55+dy]],(x,y)=>x<cx-1?2:x<cx?3:x<cx+1?4:5,0);
+  for(let y=8;y<53;y+=.5){const s=Math.sin(y*.36+ph),k=Math.cos(y*.36+ph);if(k>0)dot(cx+s*1.75,y+dy,k>.55?10:11,0)}
+  gem(cx,56.5+dy,2.2,3.8,0,0);gem(cx,61.2+dy,1.4,2.6,0,0);
+  blade(cx,51+dy,1,ws*.5,0);blade(cx,51+dy,-1,ws*.5,0);
+  /* front layer: collar, crescent blades, the big crystal, two side crystals, floating shards, sparkles */
+  blade(cx,4+dy,1,ws*1.35,1);blade(cx,4+dy,-1,ws*1.35,1);blade(cx,9+dy,1,ws*.7,1);blade(cx,9+dy,-1,ws*.7,1);
+  gem(cx-5.6*ws,-9+dy,2.6,7.5,-.45*ws,1,{pur:1});gem(cx+5.6*ws,-9+dy,2.6,7.5,.45*ws,1,{pur:1});
+  const gl=((fi/6)*40)%40-20;   // glint height on the big crystal
+  gem(cx,-12+dy,6.2*Math.max(.7,ws),15.5,0,1,{mid:3,glint:gl>-13&&gl<13?gl:null});
+  gem(cx,5.5+dy,3.6,3.2,0,1);gem(cx,5.5+dy,1.7,1.5,0,1);
+  const SH=[[-14,-19,1.5,3.4],[13,-24,1.4,3.2],[-12,-4,1.3,2.8],[14,-7,1.5,3.2],[0,-32,1.2,2.6],[-17,-29,1,2.2],[16,6,1,2.2],[-15,9,1.1,2.4]];
+  SH.forEach(([x,y,w,h],k)=>gem(cx+x*ws,y+dy+Math.round(Math.sin(ph+k*1.7)*1.2*2)/2,w,h,x*.035,1));
+  const SP=[[-18,-12,3],[18,-16,3],[-6,-36,2],[8,-34,3],[18,2,2],[-18,2,2],[-9,-27,2]];
+  SP.forEach(([x,y,r],k)=>{const on=(fi+k)%3;if(on)star(cx+x*ws,y+dy,on===1?r:r-1,1)});
+  /* outline, on the layer it touches */
+  const add=[];for(let y=0;y<H;y++)for(let x=0;x<W;x++){const k=J(x,y);if(col[k])continue;
+    for(const [ax,ay] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+ax,ny=y+ay;if(nx<0||ny<0||nx>=W||ny>=H)continue;const q=J(nx,ny);if(col[q]&&col[q]!==16&&!(col[q]<=3&&isStar(q))){add.push(k,lay[q]);break}}}
+  for(let i=0;i<add.length;i+=2){col[add[i]]=15;lay[add[i]]=add[i+1]}
+  c={b:layer(0),f:layer(1)};while(cache.size>=240)cache.delete(cache.keys().next().value);cache.set(key,c);return c}
+const isStar=()=>false;
+function layer(L){let x0=W,y0=H,x1=-1,y1=-1;for(let y=0;y<H;y++)for(let x=0;x<W;x++){const k=J(x,y);if(col[k]&&lay[k]===L){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}}
+  if(x1<0)return null;const w=x1-x0+1,h=y1-y0+1,cv=document.createElement("canvas");cv.width=w;cv.height=h;const g=cv.getContext("2d"),im=g.createImageData(w,h),d=im.data;
+  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const k=J(x,y);if(!col[k]||lay[k]!==L)continue;const p=PAL[col[k]],o=((y-y0)*w+x-x0)*4;d[o]=p[0];d[o+1]=p[1];d[o+2]=p[2];d[o+3]=255}
+  g.putImageData(im,0,0);return {cv,x:x0/RF+X0,y:y0/RF+Y0,w:w/RF,h:h/RF}}
+/* the staff held in an attack pose: grip (shaft row GRIP) on the hand at screen (hx, hy), pointing along angle a (0 = down, PI = up), length scale k */
+const GRIP=30;
+function held(g,fi,hx,hy,a,k,p){const S=frame(0,fi,0),cx=CX[0];g.save();g.translate(hx,hy);g.rotate(Math.PI-a);g.scale(1,Math.max(.55,k));
+  draw(g,S.b,-cx*p,-GRIP*p,p);draw(g,S.f,-cx*p,-GRIP*p,p);g.restore()}
+function draw(g,L,X0s,Y0s,p){if(!L)return;const sm=g.imageSmoothingEnabled;g.imageSmoothingEnabled=false;
+  g.drawImage(L.cv,Math.round(X0s+L.x*p),Math.round(Y0s+L.y*p),Math.round(L.w*p),Math.round(L.h*p));g.imageSmoothingEnabled=sm}
+return {frame,has,draw,held};
+})();
 const PXJ={beginner:"beginner",fighter:"fighter",ranger:"ranger",spellcaster:"caster",supporter:"support"};
 const PX_K=3.6;   // sprite px -> 256 px hero-frame units, so the pixel hero stands as tall as the code-drawn one
-let pxWarm=null;   // frames still to pre-render for the current look: one is built per drawn frame so turning never stalls
+let pxWarm=null,wingWarm={k:null,q:[]},staffWarm=null;   // frames still to pre-render for the current look: one is built per drawn frame so turning never stalls
 /* hair style follows the job; with the "custom" look the creator's hair and eye colours recolour it, otherwise the job's own colours */
 function pxLook(){const job=PXJ[S.arch]||"beginner",cust=heroCustom(),sex=cust?S.app.sex:S.look==="female"?"f":S.look==="male"?"m":(S.app?S.app.sex:"m");
   return {job,sex,hair:cust?APP_HAIR[S.app.hc]:null,eye:cust?APP_EYE[S.app.ec]:null}}
-/* game state -> pixel frame: dead > casting > walking > attack/cast flash > hurt > sitting > idle (blinks now and then) */
+/* worn costume of a slot: the player's from S.cos, another player's from its look (c.px.cos) */
+const cosOf=(c,sl)=>{if(!c.px)return cosOn(sl);const k=c.px.cos&&c.px.cos[sl];return k&&COS[k]?k:null};
+let pxBT=-1,pxBuilt=0;   // frames built for other players this render frame (at most 2, so a crowd turning never stalls)
+/* game state -> pixel frame: dead > casting > walking > attack/cast flash > hurt > sitting > idle (blinks now and then).
+   c.px = another player's look {job, sex, hair, eye, cos}; without it this is the player (pxLook, S.cos) */
 function drawHeroPx(c,X,Y,sc,o){
-  const L=pxLook(),dir=c.f8!=null?c.f8:(c.back?(c.dir>0?3:5):(c.dir>0?1:7)),ms=PXH.atkMs(L.job,L.sex);
+  const me=!c.px,L=c.px||pxLook(),dir=c.f8!=null?c.f8:(c.back?(c.dir>0?3:5):(c.dir>0?1:7)),ms=PXH.atkMs(L.job,L.sex);
   let kind="idle",i=0;
   if(c.dead){const dt=Math.max(0,T-(c.dieAt||0));kind="die";i=dt<.15?0:dt<.4?1:dt<.55?2:dt<.7?5:dt<.85?4:3}
   else if(physCast(c))kind="atk";
@@ -8434,16 +8171,37 @@ function drawHeroPx(c,X,Y,sc,o){
   else if(c.hurtT>0){kind="hit";i=c.hurtT>.28?0:1}
   else if(c.sit){kind="sit";i=!o.still&&(T+(c.seed||0))%4<.14?1:0}
   else if(!o.still&&(T+(c.seed||0))%4<.14)kind="blink";
-  const key=[L.job,L.sex,L.hair,L.eye].join("|");
-  if(!pxWarm||pxWarm.key!==key){pxWarm={key,q:[]};for(let d=0;d<8;d++){pxWarm.q.push([d,"idle",0],[d,"blink",0],[d,"sit",0],[d,"sit",1],[d,"hit",0],[d,"hit",1]);for(let w=0;w<4;w++)pxWarm.q.push([d,"walk",w]);ms.forEach((_,a)=>pxWarm.q.push([d,"atk",a]))}}
-  const cv=PXH.frame(L.job,L.sex,L.hair,L.eye,dir,kind,i);
-  if(pxWarm.q.length){const [d,k,n]=pxWarm.q.shift();PXH.frame(L.job,L.sex,L.hair,L.eye,d,k,n)}
+  /* v24f weapon costume: drawn only for the job it is made for (the staff: Spellcaster); the job's own weapon is then left out (ng) */
+  const wk=o.noWing?null:cosOf(c,"weapon"),stf=wk&&COS[wk].job===L.job?wk:null,ng=!!stf;
+  if(!me){if(pxBT!==T){pxBT=T;pxBuilt=0}
+    if(!PXH.has(L.job,L.sex,L.hair,L.eye,dir,kind,i,ng)){if(pxBuilt>=2){kind="idle";i=0}else pxBuilt++}}
+  const key=[L.job,L.sex,L.hair,L.eye,ng].join("|");
+  if(me&&(!pxWarm||pxWarm.key!==key)){pxWarm={key,q:[]};for(let d=0;d<8;d++){pxWarm.q.push([d,"idle",0],[d,"blink",0],[d,"sit",0],[d,"sit",1],[d,"hit",0],[d,"hit",1]);for(let w=0;w<4;w++)pxWarm.q.push([d,"walk",w]);ms.forEach((_,a)=>pxWarm.q.push([d,"atk",a]))}}
+  const cv=PXH.frame(L.job,L.sex,L.hair,L.eye,dir,kind,i,ng);
+  if(me&&pxWarm.q.length){const [d,k,n]=pxWarm.q.shift();PXH.frame(L.job,L.sex,L.hair,L.eye,d,k,n,ng)}
+  /* v24d costume wings: flap 8 frames a beat (0.55 beats/s); the shoulders follow the walk bob and the sit / kneel drop; hidden while lying dead */
+  let WL=null;if(!o.noWing&&cosOf(c,"wing")&&!(kind==="die"&&i>=2)){const side=dir===2||dir===6,bob=kind==="walk"?(i%2?-1:0):kind==="sit"||(kind==="die"&&i===1)?(side?11:9):0;
+    let fi=o.still?2:Math.floor((((T+(c.seed||0))*.55)%1)*8);if(!me&&!PXW.has(dir,fi,bob)){if(pxBuilt>=2)fi=-1;else pxBuilt++}
+    WL=fi<0?null:PXW.frame(dir,fi,bob);
+    if(!me){}else if(!wingWarm.q.length&&wingWarm.k!==bob){wingWarm.k=bob;for(let d=0;d<8;d++)for(let f=0;f<8;f++)wingWarm.q.push([d,f,bob])}
+    else if(wingWarm.q.length){const [d,f,b]=wingWarm.q.shift();PXW.frame(d,f,b)}}
+  /* the staff costume: 6 frames (shards bob, sparkles twinkle); it follows the hand in walk frames and the sit / kneel drop,
+     is swung with the hand in attack and cast poses (cv.wpn), and is hidden while lying dead */
+  let SL=null,SH=null;
+  if(stf&&!(kind==="die"&&i>=2)){const side=dir===2||dir===6;let fs=o.still?0:Math.floor((T+(c.seed||0))*7)%6;
+    if(kind==="atk"){SH=cv.wpn||null;if(SH&&!me&&!PXS.has(0,fs,0)){if(pxBuilt>=2)SH=null;else pxBuilt++}if(SH)SH={...SH,fs}}
+    else{const dy=kind==="walk"?PXH.hand(dir,kind,i):kind==="sit"||(kind==="die"&&i===1)?(side?11:9):0;
+      if(me||PXS.has(dir,fs,dy)||pxBuilt++<2)SL=PXS.frame(dir,fs,dy)}
+    if(me){if(!staffWarm){const q=new Set();for(let d=0;d<8;d++){[0,1,2,3].forEach(w=>q.add(d+","+PXH.hand(d,"walk",w)));q.add(d+","+(d===2||d===6?11:9))}
+        staffWarm=[];for(const k of q){const [d,dy]=k.split(",").map(Number);for(let f=0;f<6;f++)staffWarm.push([d,f,dy])}}
+      if(staffWarm.length){const [d,f,dy]=staffWarm.shift();PXS.frame(d,f,dy)}}}
   const p=sc*HERO_K*PX_K;
   const lie=kind==="die"&&i>=2,fl=dir>=5?-1:1;   // a body on the ground gets a long shadow under it
   if(!o.noShadow){g.beginPath();g.ellipse(lie?X-fl*(i===2?6:12)*p:X,Y-.5*p,(lie&&i!==2?28:13)*p,2.6*p,0,0,TAU);g.fillStyle="rgba(0,0,0,.28)";g.fill()}
-  const sm=g.imageSmoothingEnabled;g.imageSmoothingEnabled=false;
-  g.drawImage(cv,Math.round(X-(PXH.OX+24)*p),Math.round(Y-(PXH.OY+PXH.FEET)*p),Math.round(PXH.SW*p),Math.round(PXH.SH*p));
-  g.imageSmoothingEnabled=sm;return true;
+  const hx=Math.round(X-(PXH.OX+24)*p),hy=Math.round(Y-(PXH.OY+PXH.FEET)*p);
+  const sx=hx+PXH.OX*p,sy=hy+PXH.OY*p,held=()=>PXS.held(g,SH.fs,hx+SH.x*p,hy+SH.y*p,SH.a,SH.k,p);
+  if(WL)PXW.draw(g,WL.b,sx,sy,p);if(SL)PXS.draw(g,SL.b,sx,sy,p);if(SH&&!SH.front)held();
+  PXH.blit(g,cv,hx,hy,p);if(WL)PXW.draw(g,WL.f,sx,sy,p);if(SL)PXS.draw(g,SL.f,sx,sy,p);if(SH&&SH.front)held();return true;
 }
 const ccNameOK=n=>AUTH.nameOK?AUTH.nameOK(n):/^[\p{L}\p{M}\p{N}_\- ]{2,12}$/u.test(n)&&n.replace(/[\s_-]/g,"").length>=1;
 const CC_NAMES=["Arin","Kael","Nova","Rin","Sora","Mika","Lumi","Taro","Yuki","Ezra","Ploy","Fah","Ton","Mew","Kira","Zen"];
@@ -8521,12 +8279,11 @@ function ccPx(x,X,Y,t2){const A=cc.a,job=PXJ[S.arch]||"beginner",hair=APP_HAIR[A
   const kind=cc.pose==="walk"?"walk":t2%3.5<.14?"blink":"idle",i=kind==="walk"?Math.floor(t2*6)%4:0;
   const cv=PXH.frame(job,A.sex,hair,eye,cc.dir,kind,i),p=7.2;
   x.fillStyle="rgba(0,0,0,.3)";x.beginPath();x.ellipse(X,Y-2,15*p,3*p,0,0,TAU);x.fill();
-  const sm=x.imageSmoothingEnabled;x.imageSmoothingEnabled=false;
-  x.drawImage(cv,Math.round(X-(PXH.OX+24)*p),Math.round(Y-(PXH.OY+PXH.FEET)*p),Math.round(PXH.SW*p),Math.round(PXH.SH*p));
-  x.imageSmoothingEnabled=sm}
+  PXH.blit(x,cv,Math.round(X-(PXH.OX+24)*p),Math.round(Y-(PXH.OY+PXH.FEET)*p),p)}
 $("#cc").addEventListener("click",ccClick);
 
 function drawChibi(c,X,Y,sc=1){
+  if(c.px){drawHeroPx(c,X,Y,sc,{});return}   // v24e: other players are pixel heroes with their own look and costumes
   if(c.me&&heroOn()&&drawHero(c,X,Y,sc))return;
   const p=c.pal,d=c.dir||1,back=c.back,mv=c.moving,ph=c.phase,sit=!!c.sit&&!mv;
   g.save();g.translate(X,Y);g.scale(sc,sc);g.lineJoin="round";g.lineCap="round";
@@ -9395,6 +9152,9 @@ const PARTY_MAX=6,PT_NAME_MAX=10,PT_LV_GAP=20,ptPending=new Set(),gdPending=new 
 // PT_BONUS[n-1] = party bonus (%) for n members, cumulative: 2nd member +5, 3rd +7, 4th +9, 5th +11, 6th +15
 const PT_BONUS=[0,5,12,21,32,47];
 town.wanderers.forEach((w,i)=>{w.hasParty=i%4===1;w.hasGuild=i%3===0});
+/* v24e: other players are drawn as pixel heroes: a job, a sex and the job's own colours each (shared frames), and their costumes (every third wears the wings; v24f: every Spellcaster carries the crystal staff) */
+{const SX=["f","m","f","m","m","f","f","f","f","m","m","f"],JB=["support","fighter","caster","ranger","beginner"];
+ town.wanderers.forEach((w,i)=>{w.px={job:JB[(i*3+1)%5],sex:SX[i]||"m",hair:null,eye:null,cos:Object.assign(i%3===0?{wing:"wingWhite"}:{},JB[(i*3+1)%5]==="caster"?{weapon:"staffCrystal"}:{})}})}
 const inMyParty=n=>!!(S.party&&S.party.members.some(m=>m.name===n));
 const guildCanInvite=()=>!!(S.guild&&(S.guild.rank==="master"||S.guild.rank==="officer"||S.guild.canInvite));
 const ptClean=s=>graphemes(String(s||"").replace(/\s+/g," ").trim()).slice(0,PT_NAME_MAX).join("");
@@ -11252,7 +11012,8 @@ function eqSlot(sl,col,row){
   return `<button class="eqs${sel}" style="${pos};--rc:${c};--rb:${RARBG_N[p.r-1]}" data-dnd="e:${sl}" data-act="eqsel" data-s="${sl}" title="${itemName(it.id)}"><span class="eqi art">${itemArt(it.id)}</span><span class="lvt">Lv ${p.L}</span>${it.ref?`<span class="rf">+${it.ref}</span>`:""}<span class="cs" style="--sc:${c}">${"★".repeat(p.r)}</span></button>`;
 }
 function costumeView(){
-  return `<div class="cos"><div class="eq-doll"><canvas id="dollCv" width="260" height="340"></canvas></div><div class="cos-soon">${svg("lock")}<b>${t("cos_soon_t")}</b><span>${t("cos_soon_d")}</span></div></div>`;
+  const own=Object.keys(COS).filter(k=>S.cos&&S.cos.own&&S.cos.own[k]);   // v24d: the costumes you own, with Wear / Remove
+  return `<div class="cos"><div class="eq-doll"><canvas id="dollCv" width="260" height="340"></canvas></div>${own.length?`<div class="rows cos-list">${own.map(k=>cosRow(k)+"</div>").join("")}</div>`:`<div class="cos-soon">${svg("wing")}<b>${t("cos_none_t")}</b><span>${t("cos_none_d")}</span><button class="btn pri" data-act="cosShop">${t("cos_to_shop")}</button></div>`}</div>`;
 }
 function trialGo(){
   const h=town.npcs.find(n=>n.id==="helper");closeWin();
@@ -11266,10 +11027,10 @@ function drawDoll(){
     dg.setTransform(1,0,0,1,0,0);dg.clearRect(0,0,cvs.width,cvs.height);
     dg.fillStyle="rgba(10,111,200,.10)";dg.beginPath();dg.ellipse(130,298,100,28,0,0,TAU);dg.fill();
     dg.fillStyle="rgba(10,111,200,.16)";dg.beginPath();dg.ellipse(130,296,76,20,0,0,TAU);dg.fill();
-    if(!(heroOn()&&drawHero({f8:0,moving:false,phase:0,seed:0},130,300,3.75,{noShadow:1})))drawChibi({pal:PAL.player,dir:1,back:false,moving:false,phase:0,seed:0},130,292,4.4)}
+    if(!(heroOn()&&drawHero({f8:0,moving:false,phase:0,seed:0},130,300,cosOn("weapon")&&PXJ[S.arch]===COS[cosOn("weapon")].job?2.3:cosOn("wing")?2.6:3.75,{noShadow:1})))drawChibi({pal:PAL.player,dir:1,back:false,moving:false,phase:0,seed:0},130,292,4.4)}
   if(pc){const dg=pc.getContext("2d");g=dg;   // Status portrait: head and shoulders
     dg.setTransform(1,0,0,1,0,0);dg.clearRect(0,0,pc.width,pc.height);
-    if(!(heroOn()&&drawHero({f8:0,moving:false,phase:0,seed:0},100,318,4.4,{noShadow:1})))drawChibi({pal:PAL.player,dir:1,back:false,moving:false,phase:0,seed:0},100,300,4.6)}
+    if(!(heroOn()&&drawHero({f8:0,moving:false,phase:0,seed:0},100,318,4.4,{noShadow:1,noWing:1})))drawChibi({pal:PAL.player,dir:1,back:false,moving:false,phase:0,seed:0},100,300,4.6)}
   g=old;
 }
 const bsLocked=k=>`<div class="rows"><div class="row"><span class="dot" style="--c:#8a84a8">${svg("lock")}</span><div class="grow"><b>${t("bs_u_"+k)}</b><small>${basicNeed(k)}</small></div></div></div>`;
@@ -11377,14 +11138,14 @@ function morphKids(a,b){
 function setHTML(el,html){const tp=document.createElement("template");tp.innerHTML=html;morphKids(el,tp.content)}
 function winSig(id){
   try{switch(id){
-    case "char":return eqKey()+"|"+S.lv+"|"+S.arch+"|"+cpV()+"|"+player.name+"|"+S.sc+"|"+S.y+"|"+S.la;
+    case "char":return eqKey()+"|"+S.lv+"|"+S.arch+"|"+cpV()+"|"+player.name+"|"+S.sc+"|"+S.y+"|"+S.la+"|"+JSON.stringify(S.cos||0);
     case "status":pd();return [S.lv,Math.floor(S.exp),S.jlv,Math.floor(S.jexp),S.kills,S.deaths,_pdKey,statFree(),S.autoStat?1:0,S.arch].join("|");
     case "inv":return invSig();
     case "storage":return invSig()+"|"+stoTab+"|"+stoPage.bag+"|"+stoPage.store+"|"+JSON.stringify(S.store)+"|"+lang;
     case "skill":return S.arch+"|"+S.lv+"|"+S.jlv+"|"+basicLv()+"|"+JSON.stringify(S.skLv)+"|"+JSON.stringify(S.hot)+"|"+lang+"|"+skTabNow()+"|"+skSel+"|"+JSON.stringify(skCur);
     case "quest":return JSON.stringify(S.q)+"|"+S.pins.join();
     case "social":return socTab+"|"+(S.friends||[]).join()+"|"+frArm+"|"+ptArm+"|"+ptRen+"|"+S.lv+"|"+JSON.stringify(S.party)+"|"+JSON.stringify(S.guild);
-    case "shop":return [S.sc,S.y,S.la,shopTab,S.invPacks,SHOP.map(([k])=>S.inv[k]).join()].join("|");
+    case "shop":return [S.sc,S.y,S.la,shopTab,S.invPacks,SHOP.map(([k])=>S.inv[k]).join(),JSON.stringify(S.cos||0)].join("|");
     case "set":return [S.sound,S.music,S.vip,S.autoIdle,S.gfx,S.look,lang,layoutMode,zIdx,S.gm,S.pxHero,setTab,Math.floor(lastSave/30000)].join("|");
     case "idleset":return [S.vip,S.arch,lang,cur.id,basicLv(),isTab,JSON.stringify(isPick)].join("|");
     case "skinfo":return skSel+"|"+(skSel?skLearned(skSel):0)+"|"+S.arch+"|"+lang+"|"+_pdKey;
@@ -11493,6 +11254,22 @@ function tbSlot(sl){
 }
 /* v24a: costume slots (mockup) and titles (mockup: the bonuses do not apply yet; the title shown goes in front of the name as "[Title] Name") */
 const COS_SLOTS=[["head","crown"],["body","shirt"],["weapon","sword"],["wing","wing"]];
+/* v24d costumes: bought once in the Shop (Scandium tab), worn in a costume slot. Looks only (no stats). The wings are drawn on the pixel hero (PXW). */
+/* job: the weapon costume is drawn only while the player is that job (the staff is a Spellcaster's) */
+const COS={wingWhite:{slot:"wing",price:1000,img:"images/costume/wings-white.svg"},staffCrystal:{slot:"weapon",price:1500,img:"images/costume/staff-crystal.png",job:"caster"}};
+function cosOK(){if(!S.cos||typeof S.cos!=="object")S.cos={own:{},on:{}};if(!S.cos.own||typeof S.cos.own!=="object")S.cos.own={};if(!S.cos.on||typeof S.cos.on!=="object")S.cos.on={};return S.cos}
+const cosOn=sl=>{const k=S.cos&&S.cos.on&&S.cos.on[sl];return k&&COS[k]&&S.cos.own&&S.cos.own[k]?k:null};
+const cosImg=k=>`<img class="cos-ic" src="${COS[k].img}" alt="" draggable="false">`;
+function cosBuy(k){const C=cosOK(),c=COS[k];if(!c)return;if(C.own[k]){cosWear(k);return}
+  if(S.sc<c.price){AUD.sfx("err");toast(t("noGold"));return}
+  AUD.sfx("coin");S.sc-=c.price;C.own[k]=1;C.on[c.slot]=k;toast(fmt("cos_bought",{i:t("cos_"+k)}),true);renderWin();save()}
+function cosWear(k){const C=cosOK(),c=COS[k];if(!c||!C.own[k])return;const on=C.on[c.slot]===k;if(on)delete C.on[c.slot];else C.on[c.slot]=k;
+  AUD.sfx("click");toast(fmt(on?"cos_off_t":"cos_on_t",{i:t("cos_"+k)}));renderWin();save()}
+/* a costume slot: worn -> take it off; nothing worn -> wear the first one owned for it; none owned -> point to the Shop */
+function cosSlot(sl){const w=cosOn(sl);if(w){cosWear(w);return}const k=Object.keys(COS).find(x=>COS[x].slot===sl&&S.cos&&S.cos.own&&S.cos.own[x]);
+  if(k){cosWear(k);return}AUD.sfx("click");toast(t(Object.values(COS).some(c=>c.slot===sl)?"cos_get_shop":"tb_mock_t"))}
+const cosRow=k=>{const c=COS[k],own=S.cos&&S.cos.own&&S.cos.own[k],on=cosOn(c.slot)===k;
+  return `<div class="row cos-row${on?" on":""}"><span class="dot art cos-dot">${cosImg(k)}</span><div class="grow">${t("cos_"+k)}<small>${t("tb_cos_"+c.slot)}${c.job?" · "+t("cos_job_"+c.job):""} · ${own?t(on?"cos_wearing":"cos_owned"):num(c.price)+" Scandium"}</small></div>${own?`<button class="btn${on?"":" pri"}" data-act="cosWear" data-k="${k}">${t(on?"cos_off":"cos_wear")}</button>`:""}`;};
 const TITLES={horizon:["tb_title_mock","tb_title_mock_b"],hunter:["ttl_hunter","ttl_hunter_b"],guard:["ttl_guard","ttl_guard_b"],star:["ttl_star","ttl_star_b"]};
 const titleOn=()=>!!(S.title&&TITLES[S.title]);
 function titleSet(v){S.title=TITLES[v]?v:"";AUD.sfx("click");toast(S.title?fmt("ttl_set",{s:t(TITLES[S.title][0])}):t("ttl_off"));popOpen(null);renderWin();save()}
@@ -11521,12 +11298,12 @@ function tbChar(slots){
   const head=`<div class="tb-ch"><div class="tb-nm"><b>${titleOn()?`<i class="tb-nt">[${t(TITLES[S.title][0])}]</i> `:""}${esc(player.name)}</b><small>${svg(ARCH_IC[S.arch]||"user")}${t("ar_"+S.arch)} · ${c1?"C1":"C0"}</small></div><div class="tb-lvb"><span class="tb-lv">Lv. ${S.lv}</span><span class="tb-job">Job Lv. ${S.jlv}</span></div></div>`;
   const cp=`<span class="tb-cp"><em>CP</em><b>${num(cpV())}</b></span>`,tr=trial?`<button class="tb-btn gold" data-act="trial">${t("lt_trial")}</button>`:"";
   if(!slots)return `<section class="tb-card">${head}<div class="tb-stage"><div class="tb-doll"><i class="tb-halo"></i><canvas id="dollCv" width="260" height="340"></canvas></div></div><div class="tb-cf">${cp}${tr}</div></section>`;
-  /* v23k (NIIQ reference): 14 worn slots around the hero (4 top, 3 + 3 sides, 4 bottom), CP under the hero, then Costume and Title (both mockups for now) */
+  /* v23k (NIIQ reference): 14 worn slots around the hero (4 top, 3 + 3 sides, 4 bottom), CP under the hero, then Costume (v24d: works, Wings only) and Title (mockup) */
   const Y=SLOT_LAYOUT,at=(sl,c,r)=>tbSlot(sl).replace("<button ",`<button style="grid-column:${c};grid-row:${r}" `);
   const g=[...Y.top.map((x,i)=>at(x,i+1,1)),...Y.left.map((x,i)=>at(x,1,i+2)),...Y.right.map((x,i)=>at(x,4,i+2)),...Y.bottom.map((x,i)=>at(x,i+1,5))].join("");
   return `<section class="tb-card slots">${head}
    <div class="tb-eqg">${g}<div class="tb-doll"><i class="tb-halo"></i><canvas id="dollCv" width="260" height="340"></canvas><div class="tb-dollf">${cp}${tr}</div></div></div>
-   <div class="tb-cos"><b>${t("tb_costume")}</b>${COS_SLOTS.map(([k,ic])=>`<button class="tb-cs" data-act="tbmock" title="${t("tb_cos_"+k)} · ${t("tb_mock_t")}">${svg(ic)}<span>${t("tb_cos_"+k)}</span></button>`).join("")}</div>
+   <div class="tb-cos"><b>${t("tb_costume")}</b>${COS_SLOTS.map(([k,ic])=>{const w=cosOn(k);return w?`<button class="tb-cs on" data-act="cosSlot" data-s="${k}" title="${t("cos_"+w)} · ${t("cos_off")}">${cosImg(w)}<span>${t("tb_cos_"+k)}</span></button>`:`<button class="tb-cs" data-act="cosSlot" data-s="${k}" title="${t("tb_cos_"+k)}">${svg(ic)}<span>${t("tb_cos_"+k)}</span></button>`}).join("")}</div>
    <div class="tb-ttl"><span>${t("tb_title")}</span><button class="tb-ttl-v${titleOn()?"":" none"}" data-act="ttlpick" title="${t("ttl_pick")}"><b>${titleOn()?t(TITLES[S.title][0]):t("ttl_none")}</b><small>${titleOn()?t(TITLES[S.title][1]):t("ttl_tap")}</small></button></div></section>`;
 }
 const tbCur=()=>`<div class="tb-cur"><span><i class="tb-coin sc"></i><b>${num(S.sc)}</b> Scandium</span><em></em><span><i class="tb-coin y"></i><b>${num(S.y)}</b> Yttrium</span></div>`;
@@ -12014,7 +11791,8 @@ WIN.shop=()=>{
      <div class="w-dev"><button class="btn pri" data-act="buyPack" data-c="y" ${maxed||S.y<PACK.y?"disabled":""}>${fmt("pack_buy_y",{n:PACK.y})}</button><button class="btn pri" data-act="buyPack" data-c="la" ${maxed||S.la<PACK.la?"disabled":""}>${fmt("pack_buy_la",{n:PACK.la})}</button></div>
      <p class="muted" style="margin-top:8px">${maxed?t("pack_max"):t("pack_mock")}</p>`;
   }
-  return tabs+`<div class="rows">${SHOP.map(([k,p],i)=>`<div class="row"><span class="dot art">${itemArt(k)}</span><div class="grow">${t(k)}<small>${num(p)} Scandium · x${num(S.inv[k])}</small></div><button class="btn" data-act="buy" data-i="${i}">${t("shopBuy")}</button></div>`).join("")}</div>`;
+  return tabs+`<div class="rows">${SHOP.map(([k,p],i)=>`<div class="row"><span class="dot art">${itemArt(k)}</span><div class="grow">${t(k)}<small>${num(p)} Scandium · x${num(S.inv[k])}</small></div><button class="btn" data-act="buy" data-i="${i}">${t("shopBuy")}</button></div>`).join("")}</div>`
+   +`<div class="shop-h">${t("shop_cos")}</div><div class="rows">${Object.keys(COS).map(k=>{const own=S.cos&&S.cos.own&&S.cos.own[k];return own?cosRow(k)+"</div>":cosRow(k)+`<button class="btn" data-act="cosBuy" data-k="${k}">${t("shopBuy")}</button></div>`}).join("")}</div><p class="muted shop-note">${t("cos_note")}</p>`;
 };
 
 /* ---------- Settings: Graphic | Sound | Other | Account ---------- */
@@ -12025,8 +11803,7 @@ WIN.set=()=>{
     +sRow(t("set_gfx"),t("set_gfx_d"),sSeg([["hi",t("gfx_hi")],["lo",t("gfx_lo")]],S.gfx,"gfx"))
     +sRow(t("layout"),t("set_lay_d"),sSeg([["auto",t("lay_auto")],["h",t("lay_h")],["v",t("lay_v")]],layoutMode,"lay"))
     +sRow(t("set_zoom"),t("set_zoom_d"),sSeg(ZL.map((z,i)=>[i,z+"×"]),zIdx,"zoomL"))
-    +sRow(t("set_look"),t("set_look_d"),sSeg([["custom",t("look_custom")],["male",t("look_male")],["female",t("look_female")],["classic",t("look_classic")]],heroCustom()?"custom":heroOn()?heroSet():"classic","look"))
-    +sRow(t("set_px"),t("set_px_d"),swTog(!!S.pxHero,"pxHero"))
+    +sRow(t("set_look"),t("set_look_d"),sSeg([["custom",t("look_custom")],["male",t("look_male")],["female",t("look_female")]],heroCustom()?"custom":S.look==="female"?"female":"male","look"))
     +sRow(t("set_app"),t("set_app_d"),`<button class="btn pri" data-act="ccEdit">${t("cc_edit")}</button>`)
     +`<div class="w-sec">${t("set_dmgf")}</div><p class="muted" style="margin:0 0 8px">${t("set_dmgf_d")}</p>
       <div class="dmgf-grid">${Object.keys(DMGF).map(k=>`<button class="dmgf-b${S.dmgFont===k?" on":""}" data-act="dmgf" data-v="${k}"><canvas class="dmgf-c" data-p="${k}" width="200" height="60"></canvas><span>${t("dmgf_"+k)}</span></button>`).join("")}</div>`
@@ -12113,6 +11890,8 @@ function winClick(e){if(_lpEat){_lpEat=false;return}const b=e.target.closest("[d
   else if(a==="unequip")unequipSlot(b.dataset.s)
   else if(a==="eqrefine"){if(S.equip[b.dataset.s])refineUid(S.equip[b.dataset.s].uid)}
   else if(a==="tbmock"){AUD.sfx("click");toast(t("tb_mock_t"))}
+  else if(a==="cosBuy")cosBuy(b.dataset.k);else if(a==="cosWear")cosWear(b.dataset.k);else if(a==="cosSlot")cosSlot(b.dataset.s);
+  else if(a==="cosShop"){shopTab="sc";openWin("shop")}
   else if(a==="eqsel"){const sl=b.dataset.s,now=performance.now();
     if(_dblK==="e:"+sl&&now-_dblT<380&&S.equip[sl]){_dblK=null;_dblT=0;unequipSlot(sl);renderWin();return}   // v23k: double-click (double-tap) a worn piece takes it off
     _dblK=S.equip[sl]?"e:"+sl:null;_dblT=now;_dblXY=[e.clientX,e.clientY];
@@ -12139,7 +11918,6 @@ function winClick(e){if(_lpEat){_lpEat=false;return}const b=e.target.closest("[d
   else if(a==="rwYes")settleIdle(true);
   else if(a==="rwNo")settleIdle(false);
   else if(a==="vip"){S.vip=!S.vip;renderWin();renderIdle();save()}
-  else if(a==="pxHero"){S.pxHero=!S.pxHero;drawAvatar();renderWin();save()}
   else if(a==="autoIdle"){S.autoIdle=!S.autoIdle;stillT=0;renderWin();save()}
   else if(a==="zoomL"){setZoom(+b.dataset.v);renderWin()}
   else if(a==="accept"){acceptQuest(b.dataset.q);renderWin()}
@@ -12510,7 +12288,7 @@ document.addEventListener("keydown",e=>{
 });
 
 /* ================= avatar ================= */
-function drawAvatar(){const c=$("#av"),a=c.getContext("2d");a.setTransform(1,0,0,1,0,0);a.clearRect(0,0,128,128);const old=g;g=a;if(!(heroOn()&&drawHero({f8:0,moving:false,phase:0,seed:0},64,238,3.3,{noShadow:1,still:1})))drawChibi({pal:PAL.player,dir:1,back:false,moving:false,phase:0,seed:0},64,190,3.05);g=old}
+function drawAvatar(){const c=$("#av"),a=c.getContext("2d");a.setTransform(1,0,0,1,0,0);a.clearRect(0,0,128,128);const old=g;g=a;if(!(heroOn()&&drawHero({f8:0,moving:false,phase:0,seed:0},64,238,3.3,{noShadow:1,still:1,noWing:1})))drawChibi({pal:PAL.player,dir:1,back:false,moving:false,phase:0,seed:0},64,190,3.05);g=old}
 
 /* ================= boot ================= */
 let saved=loadSave();
@@ -12529,7 +12307,7 @@ try{if(saved){
   {const st={};for(const k of REOC.STATS)st[k]=Math.max(1,Math.min(99,Math.floor(+(S.stats&&S.stats[k])||1)));S.stats=st}
   if(typeof S.autoStat!=="boolean")S.autoStat=true;
   if(typeof S.autoIdle!=="boolean")S.autoIdle=true;
-  S.app=appClean(S.app);if(!["custom","male","female","classic","new"].includes(S.look))S.look="custom";
+  S.app=appClean(S.app);if(S.look==="new")S.look="male";if(!["custom","male","female"].includes(S.look))S.look="custom";S.pxHero=true;   // v24e: Classic and the Pixel hero switch are gone
   sanitizeGear();
   if(S.autoStat||REOC.spent(S.stats)>REOC.statPointsTotal(Math.max(1,Math.floor(+S.lv||1))))S.stats=REOC.autoStats(S.arch,Math.max(1,Math.floor(+S.lv||1)));
   for(const k of ["lv","jlv"])S[k]=Math.max(1,Math.floor(+S[k]||1));S.jlv=Math.min(jcap(),S.jlv);
@@ -12608,7 +12386,7 @@ window.addEventListener("error",e=>showErr(e.error||e.message));
 function monPortrait(k,W,H,sc,o){const c=document.createElement("canvas");c.width=W;c.height=H;const A=c.getContext("2d"),g0=g;
   const fake=Object.assign({type:k,phase:1.3,dir:-1,moving:false,aggro:false,tele:null,rage:false,elite:false},o||{});
   g=A;A.translate(W/2,H-14);A.scale(sc,sc);try{MDRAW[MON[k].sprite](fake,MPAL[k])}finally{g=g0}return c.toDataURL("image/png")}
-window.__reo={get fx(){return fx},get scn(){return scnList},get me(){return player},PXH,drawAvatar,damagePlayer,liveMon,applyHit,dmgRow,dmgDraw,monPortrait,openCreator,closeCreator,basicLv,basicRaise,hasBasic,stoMove,stoSlots,sitDown,createParty,helperTalk,narvisTalk,skAvail,skRaise,skLvOf,lvFor,slotLv,buildSlots,skFix,volleys,balls,GATE,gateCheck,MON,MSK,castMonSkill,updateMon,gainItem,AUD,npcBlocked,staticBox,netExpand,applyUiMode,acceptQuest,closeWin,t,tpCost,doTeleport,announce,sortInventory,invMax,stopIdle,mapDist,gFull,GBASE,itemArt,GEAR_TINT,RARN,ITEMDB,equipSlotOf,equipUid,gainBase,rollDropGear,gParse,gearMods,pd,setName,rollDrops,gReqs,setArch,cpV,inv:()=>S.inv,QD,getStill:()=>stillT,setStill:v=>{stillT=v},stopIdleManual:()=>{autoIdleBlock=true;setIdle(false)},talkTo,chooseArchetype,openWin,REOC,setLang,WIN,setArch,BF,CD,pd,useSkill,get SLOTS(){return SLOTS},LITE,S,player,goMap,MAPS,town,setIdle,get cur(){return cur},save,hitMon,useSlot,startNav,acceptQuest,offlineCalc,processAway,settleIdle,simClose,onLeave,whenReady};
+window.__reo={get fx(){return fx},get scn(){return scnList},get me(){return player},PXH,PXW,PXS,heroShot:(cv,c,X,Y,sc,o)=>{const old=g;g=cv.getContext("2d");try{drawHero(c,X,Y,sc,o||{})}finally{g=old}},cosBuy,cosWear,drawAvatar,damagePlayer,liveMon,applyHit,dmgRow,dmgDraw,monPortrait,openCreator,closeCreator,basicLv,basicRaise,hasBasic,stoMove,stoSlots,sitDown,createParty,helperTalk,narvisTalk,skAvail,skRaise,skLvOf,lvFor,slotLv,buildSlots,skFix,volleys,balls,GATE,gateCheck,MON,MSK,castMonSkill,updateMon,gainItem,AUD,npcBlocked,staticBox,netExpand,applyUiMode,acceptQuest,closeWin,t,tpCost,doTeleport,announce,sortInventory,invMax,stopIdle,mapDist,gFull,GBASE,itemArt,GEAR_TINT,RARN,ITEMDB,equipSlotOf,equipUid,gainBase,rollDropGear,gParse,gearMods,pd,setName,rollDrops,gReqs,setArch,cpV,inv:()=>S.inv,QD,getStill:()=>stillT,setStill:v=>{stillT=v},stopIdleManual:()=>{autoIdleBlock=true;setIdle(false)},talkTo,chooseArchetype,openWin,REOC,setLang,WIN,setArch,BF,CD,pd,useSkill,get SLOTS(){return SLOTS},LITE,S,player,goMap,MAPS,town,setIdle,get cur(){return cur},save,hitMon,useSlot,startNav,acceptQuest,offlineCalc,processAway,settleIdle,simClose,onLeave,whenReady};
 requestAnimationFrame(frame);
 };
 
