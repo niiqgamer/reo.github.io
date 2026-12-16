@@ -51,7 +51,11 @@
 - Equipment: 12 gear types (14 worn positions) × 5 rarities × tiers (Beginner Lv 1 and 10; archetypes Lv 10–50 in steps of 10) = **1,320** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
 
-## Changes in v24e (this update)
+## Changes in v24f (this update)
+- **Frost Crystal Staff / คทาคริสตัลน้ำแข็ง in the Shop.** The weapon-costume test from v24e is now sold in the Shop's Costumes list (1,500 Scandium, placeholder) and worn from the Weapon costume slot. It is drawn only while the player is a Spellcaster (`COS.staffCrystal.job`), in place of the job's wooden staff, in all 8 directions, walking, sitting and hurt. In attack and cast poses it is swung with the hand (`frame.wpn` + `PXS.held`) and the spell flash leaves from its crystal head. Every simulated Spellcaster in town carries it.
+- `PXS` moved from `costume-staff.html` into `index.html` (the sheet gets it from `costume-sync.py`). `PXH.hand` gives the hand drop of a walk frame. Shop icon: `images/costume/staff-crystal.png`; in-game GIF: `images/costume/staff-crystal-game.gif`. The Character look setting text no longer mentions the removed classic drawing.
+
+## Changes in v24e
 - **One character look: the pixel hero.** The old code-drawn hero (`drawHero8`), the v20.11 sprite sheets (`images/hero/`) and the Classic chibi option are removed, with the **Pixel hero** switch in Settings. Character look keeps My character / Male / Female. Old saves with Classic load as My character. `hero-poses.html` is gone; `hero-poses-sync.py` is now `costume-sync.py`.
 - **Other players see costumes.** The 12 other players in town are drawn as pixel heroes (each a job and sex, the job's own colours) and wear costumes from their own look (`c.px.cos`); every third one wears the Wings of Pure Light. Pixel frames are cropped to their pixels and kept in a 900-frame least-recently-used cache; other players build at most 2 new frames per drawn frame (idle stands in until the rest are ready). NPCs keep the chibi.
 - **Weapon costume test: Crystal Staff** (`costume-staff.html`, not in the game yet). A pixel ice-crystal staff as tall as the character for the Spellcaster: the shaft behind the hand, the crystal head with crescent blades, floating shards and sparkles in front, 6 animation frames, 8 directions. `PXH.frame` takes a new `ng` flag that hides the job's own staff. Preview GIF: `images/costume/staff-crystal.gif`.

@@ -683,7 +683,7 @@ function atkDraw(c,job,hy,A){const sh=[24,29+hy];
   if(job==="ranger"){const h=handOf([23,29+hy],A.a,10);const sx=A.pull?h[0]-9:h[0];bowAt(Math.round(h[0]),Math.round(h[1]),Math.round(sx));
     if(A.arrow)bar(sx,h[1],Math.PI/2,0,h[0]-sx+6,1,P.wood,{edge:false}),px(Math.round(h[0]+6),Math.round(h[1]),P.steel.b),px(Math.round(sx),Math.round(h[1]-1),"#ffffff");
     const r=A.ra??1.4,rl=A.rl??9;limb(25,29+hy,r,rl,c);limb(23,29+hy,A.a,10,c)}
-  if(job==="caster"){const h=handOf(sh,A.a,9);weapon("staff",h[0],h[1],A.w);limb(sh[0],sh[1],A.a,9,c)}
+  if(job==="caster"){const h=handOf(sh,A.a,9);if(NGR)WPN={x:h[0],y:h[1],a:A.w,k:1,front:!!A.over};else weapon("staff",h[0],h[1],A.w);limb(sh[0],sh[1],A.a,9,c)}
   if(job==="support"){const h=handOf(sh,A.a,9);weapon("mace",h[0],h[1],A.w);limb(sh[0],sh[1],A.a,9,c)}}
 function handOf(sh,a,len){const [dx,dy]=dirA(a);return [sh[0]+dx*len,sh[1]+dy*len]}
 
@@ -726,7 +726,7 @@ function atkG(view,job,sex,hy,A,ph){const V=VW[view],c=spec(job,sex),R=[V.R[0],V
   if(job==="beginner"){const h=add(R,pj(V,A.a,9));weaponV(V,"knife",h,A.a+.25);limbV(V,R,A.a,9,c)}
   if(job==="fighter"){const h=add(R,pj(V,A.a,9));weaponV(V,"greatsword",h,A.a);limb(L[0],L[1],Math.atan2(h[0]-L[0],h[1]-L[1]),Math.hypot(h[0]-L[0],h[1]-L[1]),c,{noHand:true});limbV(V,R,A.a,9,c)}
   if(job==="ranger"){const h=add(L,pj(V,A.a,10));bowV(V,h,A.pull?9:0,A.arrow);limbV(V,R,A.ra??1.4,A.rl??9,c);limbV(V,L,A.a,10,c)}
-  if(job==="caster"){const h=add(R,pj(V,A.a,9));weaponV(V,"staff",h,A.w);limbV(V,R,A.a,9,c)}
+  if(job==="caster"){const h=add(R,pj(V,A.a,9));if(NGR){const [dx,dy]=pj(V,A.w,1);WPN={x:h[0],y:h[1],a:Math.atan2(dx,dy),k:Math.max(.3,Math.hypot(dx,dy)),front:ph==="post"}}else weaponV(V,"staff",h,A.w);limbV(V,R,A.a,9,c)}
   if(job==="support"){const h=add(R,pj(V,A.a,9));weaponV(V,"mace",h,A.w);limbV(V,R,A.a,9,c)}}
 
 /* ---- hand-placed poses where the projection reads badly ---- */
@@ -783,7 +783,7 @@ function ATK(job,sex){const T=Math.PI,sk=SKIP[job],F=(o,extra={})=>({...extra,at
     {f:F({a:T/2,ra:-2.2,rl:8,k:"rel"}),fx:V=>{const d=Fn(V),p=V===VW.S?[24,50]:V===VW.N?[24,10]:add(bh(V),[d[0]*12,d[1]*12]);if(V===VW.S||V===VW.N)return arrowFx(p,d,15).concat(spark(24,V===VW.S?45:18,"#d8f0c8"));return arrowFx(p,d,16).concat(spark(...r_(add(bh(V),[d[0]*7,d[1]*7])),"#d8f0c8"))},ms:110},
     {f:F({a:T/2,ra:-2.0,rl:8,k:"rel2"}),fx:V=>{const d=Fn(V);if(V===VW.S)return arrowFx([24,70],d,14);if(V===VW.N)return arrowFx([24,-12],d,14);return arrowFx(add(bh(V),[d[0]*33,d[1]*33]),d,14)},ms:110},
     {f:F({a:1.3,ra:1.2,rl:9,k:"rest"}),fx:V=>[],ms:220}]}
-  if(job==="caster"){const orb=(V,a,w)=>tipOf(V,a,w,9,16.5);return[
+  if(job==="caster"){const orb=(V,a,w)=>tipOf(V,a,w,9,NGR?40:16.5);return[   // the spell leaves the staff head (the crystal staff costume is longer)
     {f:F({a:2.4,w:2.8,over:1}),fx:V=>{const o=r_(orb(V,2.4,2.8));return spark(o[0]+2,o[1]-4,"#e0c0ff").concat(spark(o[0]-5,o[1]-1,"#c090ff"),spark(o[0]+5,o[1]+3,"#e0c0ff"))},ms:240},
     {f:F({a:1.75,w:1.85}),fx:V=>{const d=Fn(V),o=orb(V,1.75,1.85);return ring(24,60,15,3.2,"#c090ff").concat(ring(24,60,11,2.3,"#ffd27a"),blob(...r_(add(o,[d[0]*5,d[1]*5])),3,["#ffffff","#ffd27a","#ff8a3a"]))},ms:140},
     {f:F({a:1.65,w:1.8}),fx:V=>{const d=Fn(V),o=orb(V,1.65,1.8),c=r_(add(o,[d[0]*12,d[1]*12]));return ring(24,60,15,3.2,"#a070e0").concat(streak(add(o,[d[0]*4,d[1]*4]),d,6,["#c0302a","#ff6a2a","#ffb040"]),blob(c[0],c[1],4,FIRE))},ms:100},
@@ -841,7 +841,7 @@ const HITFX=()=>spark(27,30,"#ff8a8a",2).concat([[21,27,"#ffffff"],[32,34,"#ff6a
 const DUST=["#e8dcc8","#c8b8a0","#a89880"];
 const dustFx=k=>{const o=[];for(let i=0;i<14;i++){const x=-20+i*3.6+Math.sin(i*2.3)*2,y=59-Math.abs(Math.sin(i*1.7))*3*k-k;o.push([Math.round(x),Math.round(y),DUST[i%3]],[Math.round(x)+1,Math.round(y),DUST[(i+1)%3]])}return o};
 const hex=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),mix=(a,b,k)=>"#"+hex(a).map((v,i)=>Math.round(v+(hex(b)[i]-v)*k).toString(16).padStart(2,"0")).join("");
-let HOV=null,EOV=null;
+let HOV=null,EOV=null,NGR=false,WPN=null;   // NGR: weapon costume worn (skip the job weapon); WPN: where the attack pose holds it
 function HR(r){return HOV||r}
 function EY(j){return EOV||EYEC[j]}
 const cache=new Map();
@@ -860,7 +860,7 @@ function frame(job,sex,hair,eye,dir,kind,i,ng){const key=fkey(job,sex,hair,eye,d
   const [vk,render,flip]=VIEWS[dir];
   HOV=hair?rp(hair[0],hair[1],mix(hair[1],hair[2],.5),hair[2],mix(hair[2],"#000000",.55)):null;
   EOV=eye?{k:mix(eye[2],"#000000",.6),d:eye[2],m:eye[1],l:eye[0]}:null;
-  let f={},fx=[],so={},rend=render,side=vk==="E";
+  let f={},fx=[],so={},rend=render,side=vk==="E";NGR=!!ng;
   if(kind==="walk")f={...(vk==="E"?WE:WS)[i]};else if(kind==="blink")f={blink:true};
   else if(kind==="atk"){const A=ATK(job,sex)[i];f={...A.f};fx=A.fx(VW[vk])}
   else if(kind==="sit"){f={blink:!!i};XF=sitXF(side)}
@@ -869,12 +869,16 @@ function frame(job,sex,hair,eye,dir,kind,i,ng){const key=fkey(job,sex,hair,eye,d
     if(i===0){XF=hitXF(side,2);so.tint=["#ff6a6a",.35];fx=HITFX()}
     else if(i===1)XF=sitXF(side,1);
     else rend=sideR}
-  if(ng)f.nogear=true;
+  if(ng)f.nogear=true;WPN=null;
   try{const spr=rend(job,sex,f);if(kind==="die"&&i>=2){so.pix=rotPix(spr,i===2?-Math.PI/4:-Math.PI/2,i===2?6:14);if(i===4)fx=dustFx(1);if(i===5)fx=dustFx(2)}
-    c=crop(stageC(spr,fx,flip,so))}finally{HOV=EOV=null;XF=null}
+    c=crop(stageC(spr,fx,flip,so));
+    /* a weapon costume held in an attack pose: hand point on the stage (48-grid px), weapon angle (mirrored views flip it), length scale, in front or behind */
+    if(WPN)c.wpn={x:flip?SW-(WPN.x+OX):WPN.x+OX,y:WPN.y+OY,a:flip?-WPN.a:WPN.a,k:WPN.k,front:WPN.front}}finally{HOV=EOV=null;XF=null;NGR=false;WPN=null}
   while(cache.size>=900)cache.delete(cache.keys().next().value);cache.set(key,c);return c}
 const atkMs=(job,sex)=>ATK(job,sex).map(o=>o.ms);
-return {frame,has,blit,atkMs,SW,SH,OX,OY,FEET:60.5};
+/* how far the weapon hand moves in a walk frame (a held weapon costume follows it): front = bob; SE / NE / N = bob + arm swing; E / W = bob - sway */
+const hand=(dir,kind,i)=>{if(kind!=="walk")return 0;const v=[0,1,2,1,1,1,2,1][dir];return v===2?(WE[i].bob||0)-(WE[i].sw||0):(WS[i].bob||0)+(v===1?(WS[i].la||0):0)};
+return {frame,has,blit,atkMs,hand,SW,SH,OX,OY,FEET:60.5};
 })();
 /* END PXH CODE */
 

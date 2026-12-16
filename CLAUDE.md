@@ -6,7 +6,7 @@ Talk to the user in Thai. Code, comments and commit messages stay in English.
 - The whole game is one file: `index.html` (HTML + CSS + JS, art drawn in canvas). There is no build step.
 - `wiki.html` is the player wiki.
 - `MD/` holds the design docs. Start with `MD/README.md` (the index) and `MD/REO-INSTRUCTIONS.md` (the rulebook). Read the rulebook before big changes.
-- The player and the other players in town are the **pixel hero** (`PXH` module in `index.html`, see `MD/PIXEL-HEROES.md`); the old code-drawn hero and sprite sheets were removed in v24e. Costume preview sheets: `costume-wings.html` (wings, pixel vs SVG) and `costume-staff.html` (crystal staff test). Their copies of `PXH` / `PXW` are kept in sync by `python3 costume-sync.py`.
+- The player and the other players in town are the **pixel hero** (`PXH` module in `index.html`, see `MD/PIXEL-HEROES.md`); the old code-drawn hero and sprite sheets were removed in v24e. Costume preview sheets: `costume-wings.html` (wings, pixel vs SVG) and `costume-staff.html` (crystal staff). Their copies of `PXH` / `PXW` / `PXS` are kept in sync by `python3 costume-sync.py`.
 - `images/` holds item, monster and map images used by the wiki. `reo/` is an unused Godot stub.
 
 ## Rules for every change (do these yourself; the user should never have to)
@@ -14,7 +14,7 @@ Talk to the user in Thai. Code, comments and commit messages stay in English.
 2. **Update the docs in the same commit as the code.** Find the doc for the area you changed in the `MD/README.md` index (towns → `GADOLINIUM.md` / `TOWN-ALIEN.md`, fields → `FIELD-*.md`, items → `ITEMS.md`, quests → `QUESTS.md`, combat → `COMBAT-FORMULAS.md`, UI → `UI-UX.md`, and so on). Fix every number, coordinate and rule that changed. If player-facing info changed, update `wiki.html` (and `MD/REO-Wiki.md`) too.
 3. **If a request conflicts with `MD/REO-INSTRUCTIONS.md`,** follow the request, then update that file so it stays accurate.
 4. **Log the change** in a short "Changes in …" entry at the top of the changes list in `MD/README.md`.
-5. **Pixel hero / costume work:** after any change to `PXH` (the pixel hero), `PXW` (costume wings) or another costume renderer, run `python3 costume-sync.py`, commit the updated preview sheets with the change, and show the user screenshots or a GIF of what changed (the directions and poses you touched). The user reviews character and costume art on those sheets.
+5. **Pixel hero / costume work:** after any change to `PXH` (the pixel hero), `PXW` (costume wings), `PXS` (crystal staff) or another costume renderer, run `python3 costume-sync.py`, commit the updated preview sheets with the change, and show the user screenshots or a GIF of what changed (the directions and poses you touched). The user reviews character and costume art on those sheets.
 6. **Every user-facing string goes through `t(key)`,** with `en`, `th` and `jp` text (`D.en` / `D.th` / `D.jp`; the auth screen uses `I.en` / `I.th` / `I.jp`). Pair data (`[en, th]` arrays, `{en, th}` objects) gets its Japanese in the `JPX` table, keyed by the English text, and is read with `LP` / `LO` / `PT`. Never hard-code UI text.
 7. **No scroll bars.** Anything that scrolls is swiped (touch, mouse / pen drag, wheel); scroll bars are hidden globally and two scrollers must never nest in the same direction. See `MD/UI-UX.md` §33.
 

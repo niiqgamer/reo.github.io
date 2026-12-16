@@ -872,7 +872,7 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 .cos-soon svg{width:22px;height:22px;stroke:var(--pv2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .cos-soon span{color:var(--ink2);font-size:12.5px}
 .cos-soon .btn{margin-top:6px}.cos-list{width:100%}
-.cos-ic{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
+.cos-ic{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}.cos-ic[src$=".png"]{image-rendering:pixelated}
 .cos-dot{background:linear-gradient(160deg,#3a3f86,#232657)!important;padding:3px;overflow:hidden}
 .cos-row.on .cos-dot{box-shadow:0 0 0 2px #e9c46a}
 .shop-h{margin:12px 2px 4px;font-weight:800;font-size:13px;color:var(--pv2,#b9a8ff);letter-spacing:.03em}
@@ -4737,7 +4737,7 @@ let lang=(window.REO_AUTH&&window.REO_AUTH.lang)||"th";
  "si_fbr":["{a} s, MDEF +{b}% · no flinch for 7 hits · SP {c}","ระยะเวลา {a} วินาที, MDEF +{b}% · ไม่ชะงัก 7 ครั้ง · SP {c}","{a} 秒、MDEF +{b}% · 7回まで怯まない · SP {c}"],
  "fx_fb_end":["Forbear broke","Forbear หายไป","フォーベア解除"]};for(const k in L){D.en[k]=L[k][0];D.th[k]=L[k][1];D.jp[k]=L[k][2]}}
 /* v24d: costumes (shop, slots, Wear / Remove) */
-{const L={cos_wingWhite:["Wings of Pure Light","ปีกแห่งแสงบริสุทธิ์","純光の翼"],shop_cos:["Costumes","คอสตูม","コスチューム"],
+{const L={cos_wingWhite:["Wings of Pure Light","ปีกแห่งแสงบริสุทธิ์","純光の翼"],cos_staffCrystal:["Frost Crystal Staff","คทาคริสตัลน้ำแข็ง","氷晶の杖"],cos_job_caster:["Shown while you are a Spellcaster","แสดงเมื่อเป็น Spellcaster","スペルキャスターのときに表示"],shop_cos:["Costumes","คอสตูม","コスチューム"],
  cos_wear:["Wear","สวม","着る"],cos_off:["Remove","ถอด","外す"],cos_owned:["Owned","มีแล้ว","所持"],cos_wearing:["Wearing","กำลังสวม","着用中"],
  cos_bought:["Bought {i}! You are wearing it now. Change it in the Costume slots.","ซื้อ{i}แล้ว! สวมให้เลย เปลี่ยนได้ที่ช่องคอสตูม","{i}を購入しました！今着ています。コスチューム欄で変えられます。"],
  cos_on_t:["Wearing {i}","สวม{i}แล้ว","{i}を着ました"],cos_off_t:["Took off {i}","ถอด{i}แล้ว","{i}を外しました"],
@@ -7801,7 +7801,7 @@ function atkDraw(c,job,hy,A){const sh=[24,29+hy];
   if(job==="ranger"){const h=handOf([23,29+hy],A.a,10);const sx=A.pull?h[0]-9:h[0];bowAt(Math.round(h[0]),Math.round(h[1]),Math.round(sx));
     if(A.arrow)bar(sx,h[1],Math.PI/2,0,h[0]-sx+6,1,P.wood,{edge:false}),px(Math.round(h[0]+6),Math.round(h[1]),P.steel.b),px(Math.round(sx),Math.round(h[1]-1),"#ffffff");
     const r=A.ra??1.4,rl=A.rl??9;limb(25,29+hy,r,rl,c);limb(23,29+hy,A.a,10,c)}
-  if(job==="caster"){const h=handOf(sh,A.a,9);weapon("staff",h[0],h[1],A.w);limb(sh[0],sh[1],A.a,9,c)}
+  if(job==="caster"){const h=handOf(sh,A.a,9);if(NGR)WPN={x:h[0],y:h[1],a:A.w,k:1,front:!!A.over};else weapon("staff",h[0],h[1],A.w);limb(sh[0],sh[1],A.a,9,c)}
   if(job==="support"){const h=handOf(sh,A.a,9);weapon("mace",h[0],h[1],A.w);limb(sh[0],sh[1],A.a,9,c)}}
 function handOf(sh,a,len){const [dx,dy]=dirA(a);return [sh[0]+dx*len,sh[1]+dy*len]}
 
@@ -7844,7 +7844,7 @@ function atkG(view,job,sex,hy,A,ph){const V=VW[view],c=spec(job,sex),R=[V.R[0],V
   if(job==="beginner"){const h=add(R,pj(V,A.a,9));weaponV(V,"knife",h,A.a+.25);limbV(V,R,A.a,9,c)}
   if(job==="fighter"){const h=add(R,pj(V,A.a,9));weaponV(V,"greatsword",h,A.a);limb(L[0],L[1],Math.atan2(h[0]-L[0],h[1]-L[1]),Math.hypot(h[0]-L[0],h[1]-L[1]),c,{noHand:true});limbV(V,R,A.a,9,c)}
   if(job==="ranger"){const h=add(L,pj(V,A.a,10));bowV(V,h,A.pull?9:0,A.arrow);limbV(V,R,A.ra??1.4,A.rl??9,c);limbV(V,L,A.a,10,c)}
-  if(job==="caster"){const h=add(R,pj(V,A.a,9));weaponV(V,"staff",h,A.w);limbV(V,R,A.a,9,c)}
+  if(job==="caster"){const h=add(R,pj(V,A.a,9));if(NGR){const [dx,dy]=pj(V,A.w,1);WPN={x:h[0],y:h[1],a:Math.atan2(dx,dy),k:Math.max(.3,Math.hypot(dx,dy)),front:ph==="post"}}else weaponV(V,"staff",h,A.w);limbV(V,R,A.a,9,c)}
   if(job==="support"){const h=add(R,pj(V,A.a,9));weaponV(V,"mace",h,A.w);limbV(V,R,A.a,9,c)}}
 
 /* ---- hand-placed poses where the projection reads badly ---- */
@@ -7901,7 +7901,7 @@ function ATK(job,sex){const T=Math.PI,sk=SKIP[job],F=(o,extra={})=>({...extra,at
     {f:F({a:T/2,ra:-2.2,rl:8,k:"rel"}),fx:V=>{const d=Fn(V),p=V===VW.S?[24,50]:V===VW.N?[24,10]:add(bh(V),[d[0]*12,d[1]*12]);if(V===VW.S||V===VW.N)return arrowFx(p,d,15).concat(spark(24,V===VW.S?45:18,"#d8f0c8"));return arrowFx(p,d,16).concat(spark(...r_(add(bh(V),[d[0]*7,d[1]*7])),"#d8f0c8"))},ms:110},
     {f:F({a:T/2,ra:-2.0,rl:8,k:"rel2"}),fx:V=>{const d=Fn(V);if(V===VW.S)return arrowFx([24,70],d,14);if(V===VW.N)return arrowFx([24,-12],d,14);return arrowFx(add(bh(V),[d[0]*33,d[1]*33]),d,14)},ms:110},
     {f:F({a:1.3,ra:1.2,rl:9,k:"rest"}),fx:V=>[],ms:220}]}
-  if(job==="caster"){const orb=(V,a,w)=>tipOf(V,a,w,9,16.5);return[
+  if(job==="caster"){const orb=(V,a,w)=>tipOf(V,a,w,9,NGR?40:16.5);return[   // the spell leaves the staff head (the crystal staff costume is longer)
     {f:F({a:2.4,w:2.8,over:1}),fx:V=>{const o=r_(orb(V,2.4,2.8));return spark(o[0]+2,o[1]-4,"#e0c0ff").concat(spark(o[0]-5,o[1]-1,"#c090ff"),spark(o[0]+5,o[1]+3,"#e0c0ff"))},ms:240},
     {f:F({a:1.75,w:1.85}),fx:V=>{const d=Fn(V),o=orb(V,1.75,1.85);return ring(24,60,15,3.2,"#c090ff").concat(ring(24,60,11,2.3,"#ffd27a"),blob(...r_(add(o,[d[0]*5,d[1]*5])),3,["#ffffff","#ffd27a","#ff8a3a"]))},ms:140},
     {f:F({a:1.65,w:1.8}),fx:V=>{const d=Fn(V),o=orb(V,1.65,1.8),c=r_(add(o,[d[0]*12,d[1]*12]));return ring(24,60,15,3.2,"#a070e0").concat(streak(add(o,[d[0]*4,d[1]*4]),d,6,["#c0302a","#ff6a2a","#ffb040"]),blob(c[0],c[1],4,FIRE))},ms:100},
@@ -7959,7 +7959,7 @@ const HITFX=()=>spark(27,30,"#ff8a8a",2).concat([[21,27,"#ffffff"],[32,34,"#ff6a
 const DUST=["#e8dcc8","#c8b8a0","#a89880"];
 const dustFx=k=>{const o=[];for(let i=0;i<14;i++){const x=-20+i*3.6+Math.sin(i*2.3)*2,y=59-Math.abs(Math.sin(i*1.7))*3*k-k;o.push([Math.round(x),Math.round(y),DUST[i%3]],[Math.round(x)+1,Math.round(y),DUST[(i+1)%3]])}return o};
 const hex=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),mix=(a,b,k)=>"#"+hex(a).map((v,i)=>Math.round(v+(hex(b)[i]-v)*k).toString(16).padStart(2,"0")).join("");
-let HOV=null,EOV=null;
+let HOV=null,EOV=null,NGR=false,WPN=null;   // NGR: weapon costume worn (skip the job weapon); WPN: where the attack pose holds it
 function HR(r){return HOV||r}
 function EY(j){return EOV||EYEC[j]}
 const cache=new Map();
@@ -7978,7 +7978,7 @@ function frame(job,sex,hair,eye,dir,kind,i,ng){const key=fkey(job,sex,hair,eye,d
   const [vk,render,flip]=VIEWS[dir];
   HOV=hair?rp(hair[0],hair[1],mix(hair[1],hair[2],.5),hair[2],mix(hair[2],"#000000",.55)):null;
   EOV=eye?{k:mix(eye[2],"#000000",.6),d:eye[2],m:eye[1],l:eye[0]}:null;
-  let f={},fx=[],so={},rend=render,side=vk==="E";
+  let f={},fx=[],so={},rend=render,side=vk==="E";NGR=!!ng;
   if(kind==="walk")f={...(vk==="E"?WE:WS)[i]};else if(kind==="blink")f={blink:true};
   else if(kind==="atk"){const A=ATK(job,sex)[i];f={...A.f};fx=A.fx(VW[vk])}
   else if(kind==="sit"){f={blink:!!i};XF=sitXF(side)}
@@ -7987,12 +7987,16 @@ function frame(job,sex,hair,eye,dir,kind,i,ng){const key=fkey(job,sex,hair,eye,d
     if(i===0){XF=hitXF(side,2);so.tint=["#ff6a6a",.35];fx=HITFX()}
     else if(i===1)XF=sitXF(side,1);
     else rend=sideR}
-  if(ng)f.nogear=true;
+  if(ng)f.nogear=true;WPN=null;
   try{const spr=rend(job,sex,f);if(kind==="die"&&i>=2){so.pix=rotPix(spr,i===2?-Math.PI/4:-Math.PI/2,i===2?6:14);if(i===4)fx=dustFx(1);if(i===5)fx=dustFx(2)}
-    c=crop(stageC(spr,fx,flip,so))}finally{HOV=EOV=null;XF=null}
+    c=crop(stageC(spr,fx,flip,so));
+    /* a weapon costume held in an attack pose: hand point on the stage (48-grid px), weapon angle (mirrored views flip it), length scale, in front or behind */
+    if(WPN)c.wpn={x:flip?SW-(WPN.x+OX):WPN.x+OX,y:WPN.y+OY,a:flip?-WPN.a:WPN.a,k:WPN.k,front:WPN.front}}finally{HOV=EOV=null;XF=null;NGR=false;WPN=null}
   while(cache.size>=900)cache.delete(cache.keys().next().value);cache.set(key,c);return c}
 const atkMs=(job,sex)=>ATK(job,sex).map(o=>o.ms);
-return {frame,has,blit,atkMs,SW,SH,OX,OY,FEET:60.5};
+/* how far the weapon hand moves in a walk frame (a held weapon costume follows it): front = bob; SE / NE / N = bob + arm swing; E / W = bob - sway */
+const hand=(dir,kind,i)=>{if(kind!=="walk")return 0;const v=[0,1,2,1,1,1,2,1][dir];return v===2?(WE[i].bob||0)-(WE[i].sw||0):(WS[i].bob||0)+(v===1?(WS[i].la||0):0)};
+return {frame,has,blit,atkMs,hand,SW,SH,OX,OY,FEET:60.5};
 })();
 
 /* ================= v24d costume wings (Wings of Pure Light): pixel renderer =================
@@ -8070,9 +8074,83 @@ function draw(g,L,X0,Y0,p){if(!L)return;const sm=g.imageSmoothingEnabled;g.image
   g.drawImage(L.cv,Math.round(X0+L.x*p),Math.round(Y0+L.y*p),Math.round(L.w*p),Math.round(L.h*p));g.imageSmoothingEnabled=sm}
 return {frame,has,draw,wingRig,tierTh,mat,WING,TIERS,STAR,ROOT_Y,TILT,DEG};
 })();
+/* ================= v24f weapon costume: Frost Crystal Staff (PXS), pixel renderer =================
+   Also copied into costume-staff.html by costume-sync.py.
+   Drawn on the hero's fine grid (RF = 2) in sprite px (48-grid), vertical in every view, centred on the column where
+   the Spellcaster's own staff stands. Two layers: the shaft goes behind the hero (the hand grips over it), the head goes
+   in front. Side views narrow the crescent blades (they turn edge-on). 6 animation frames: the floating shards bob,
+   the sparkles twinkle and a glint runs up the big crystal. */
+const PXS=(()=>{
+const RF=2,X0=-26,Y0=-44,GW=100,GH=114,W=GW*RF,H=GH*RF;   // layer area in sprite px: x X0..X0+GW, y Y0..Y0+GH
+/* palette: 1-5 ice (light -> deep), 6-9 lavender facets, 10-13 silver, 14 line between parts, 15 outline, 16 glint */
+const PAL=[null,"#ffffff","#d8eeff","#a4ccff","#6f98ec","#4a62c6","#f6eeff","#d9c8ff","#ae96f2","#7d66d2","#ffffff","#e3e7f4","#b4bcd8","#7c86a8","#7f93d8","#1c2862","#fffbe0"].map(h=>h&&[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)));
+const col=new Uint8Array(W*H),lay=new Uint8Array(W*H),mark=new Int32Array(W*H);let mid=0;
+const J=(x,y)=>y*W+x,gx=x=>(x+.5)/RF+X0,gy=y=>(y+.5)/RF+Y0;
+/* fill a polygon (sprite px) with colour fn(px, py) -> palette index */
+function poly(pts,fn,L){const xs=pts.map(p=>(p[0]-X0)*RF),ys=pts.map(p=>(p[1]-Y0)*RF),n=xs.length,list=[];mid++;
+  const x0=Math.max(0,Math.floor(Math.min(...xs))),x1=Math.min(W,Math.ceil(Math.max(...xs))+1),y0=Math.max(0,Math.floor(Math.min(...ys))),y1=Math.min(H,Math.ceil(Math.max(...ys))+1);
+  for(let y=y0;y<y1;y++){const Y=y+.5;for(let x=x0;x<x1;x++){const X=x+.5;let ins=false;
+    for(let i=0,j=n-1;i<n;j=i++)if((ys[i]>Y)!==(ys[j]>Y)&&X<(xs[j]-xs[i])*(Y-ys[i])/(ys[j]-ys[i])+xs[i])ins=!ins;
+    if(ins){mark[J(x,y)]=mid;list.push(J(x,y))}}}
+  const out=list.map(k=>{const x=k%W,y=(k/W)|0;let c=fn(gx(x),gy(y));
+    for(const [ax,ay] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+ax,ny=y+ay;if(nx<0||ny<0||nx>=W||ny>=H)continue;const q=J(nx,ny);if(mark[q]!==mid&&col[q]&&lay[q]===L){c=14;break}}
+    return c});
+  list.forEach((k,i)=>{col[k]=out[i];lay[k]=L})}
+const dot=(x,y,c,L)=>{const X=Math.floor((x-X0)*RF),Y=Math.floor((y-Y0)*RF);if(X>=0&&Y>=0&&X<W&&Y<H){col[J(X,Y)]=c;lay[J(X,Y)]=L}};
+/* a faceted gem: 4 points around (cx, cy), half width hw, half height hh, turned by rot; facets lit from the top-left */
+function gem(cx,cy,hw,hh,rot,L,o={}){const c=Math.cos(rot),s=Math.sin(rot),P=(u,v)=>[cx+u*c-v*s,cy+u*s+v*c];
+  const pts=[P(0,-hh),P(hw,o.mid||0),P(0,hh),P(-hw,o.mid||0)];
+  poly(pts,(x,y)=>{const u=(x-cx)*c+(y-cy)*s,v=-(x-cx)*s+(y-cy)*c,top=v<(o.mid||0);
+    if(o.glint!=null&&Math.abs(v-o.glint)<.6&&Math.abs(u)<hw*.8)return 16;
+    if(Math.abs(u)<.45&&top)return 1;
+    if(top)return u<0?(u>-hw*.45?2:3):(u<hw*.45?4:5);
+    return u<0?(o.pur?7:3):(o.pur?8:4)},L)}
+/* a crescent blade from the collar out and up: side +1 / -1, ws = width scale for the view */
+function blade(cx,cy,side,ws,L){const P=(x,y)=>[cx+side*x*ws,cy+y];
+  const outer=[[.6,1.4],[4.5,-.6],[8,-4.5],[10.2,-9.5],[10.6,-14.5]],inner=[[8.2,-9.6],[6,-5.6],[3.2,-2.8],[.6,-1.8]];
+  poly([...outer,...inner].map(([x,y])=>P(x,y)),(x,y)=>{const d=(x-cx)*side/ws;return d>7?12:d>4.5?11:10},L)}
+function star(x,y,r,L){dot(x,y,1,L);for(let k=1;k<=r;k++){const c=k===r?3:2;dot(x+k*.5,y,c,L);dot(x-k*.5,y,c,L);dot(x,y+k*.5,c,L);dot(x,y-k*.5,c,L)}}
+const CX=[13,13,30,35,35,13,18,35];   // shaft centre per view (S,SE,E,NE,N,NW,W,SW), where the Spellcaster's staff stands
+const cache=new Map(),has=(dir,fi,dy)=>cache.has(dir+"|"+fi+"|"+dy);
+/* one frame: fi 0..5, dy = how far the hand moved (walk) */
+function frame(dir,fi,dy=0){const key=dir+"|"+fi+"|"+dy;let c=cache.get(key);if(c){cache.delete(key);cache.set(key,c);return c}
+  col.fill(0);lay.fill(0);const cx=CX[dir],side=dir===2||dir===6,ws=side?.5:(dir%2?.8:1),ph=fi/6*Math.PI*2;
+  /* back layer: shaft with a silver ribbon, lower guard and tip */
+  poly([[cx-1.5,6+dy],[cx+1.5,6+dy],[cx+1.5,55+dy],[cx-1.5,55+dy]],(x,y)=>x<cx-1?2:x<cx?3:x<cx+1?4:5,0);
+  for(let y=8;y<53;y+=.5){const s=Math.sin(y*.36+ph),k=Math.cos(y*.36+ph);if(k>0)dot(cx+s*1.75,y+dy,k>.55?10:11,0)}
+  gem(cx,56.5+dy,2.2,3.8,0,0);gem(cx,61.2+dy,1.4,2.6,0,0);
+  blade(cx,51+dy,1,ws*.5,0);blade(cx,51+dy,-1,ws*.5,0);
+  /* front layer: collar, crescent blades, the big crystal, two side crystals, floating shards, sparkles */
+  blade(cx,4+dy,1,ws*1.35,1);blade(cx,4+dy,-1,ws*1.35,1);blade(cx,9+dy,1,ws*.7,1);blade(cx,9+dy,-1,ws*.7,1);
+  gem(cx-5.6*ws,-9+dy,2.6,7.5,-.45*ws,1,{pur:1});gem(cx+5.6*ws,-9+dy,2.6,7.5,.45*ws,1,{pur:1});
+  const gl=((fi/6)*40)%40-20;   // glint height on the big crystal
+  gem(cx,-12+dy,6.2*Math.max(.7,ws),15.5,0,1,{mid:3,glint:gl>-13&&gl<13?gl:null});
+  gem(cx,5.5+dy,3.6,3.2,0,1);gem(cx,5.5+dy,1.7,1.5,0,1);
+  const SH=[[-14,-19,1.5,3.4],[13,-24,1.4,3.2],[-12,-4,1.3,2.8],[14,-7,1.5,3.2],[0,-32,1.2,2.6],[-17,-29,1,2.2],[16,6,1,2.2],[-15,9,1.1,2.4]];
+  SH.forEach(([x,y,w,h],k)=>gem(cx+x*ws,y+dy+Math.round(Math.sin(ph+k*1.7)*1.2*2)/2,w,h,x*.035,1));
+  const SP=[[-18,-12,3],[18,-16,3],[-6,-36,2],[8,-34,3],[18,2,2],[-18,2,2],[-9,-27,2]];
+  SP.forEach(([x,y,r],k)=>{const on=(fi+k)%3;if(on)star(cx+x*ws,y+dy,on===1?r:r-1,1)});
+  /* outline, on the layer it touches */
+  const add=[];for(let y=0;y<H;y++)for(let x=0;x<W;x++){const k=J(x,y);if(col[k])continue;
+    for(const [ax,ay] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+ax,ny=y+ay;if(nx<0||ny<0||nx>=W||ny>=H)continue;const q=J(nx,ny);if(col[q]&&col[q]!==16&&!(col[q]<=3&&isStar(q))){add.push(k,lay[q]);break}}}
+  for(let i=0;i<add.length;i+=2){col[add[i]]=15;lay[add[i]]=add[i+1]}
+  c={b:layer(0),f:layer(1)};while(cache.size>=240)cache.delete(cache.keys().next().value);cache.set(key,c);return c}
+const isStar=()=>false;
+function layer(L){let x0=W,y0=H,x1=-1,y1=-1;for(let y=0;y<H;y++)for(let x=0;x<W;x++){const k=J(x,y);if(col[k]&&lay[k]===L){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}}
+  if(x1<0)return null;const w=x1-x0+1,h=y1-y0+1,cv=document.createElement("canvas");cv.width=w;cv.height=h;const g=cv.getContext("2d"),im=g.createImageData(w,h),d=im.data;
+  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const k=J(x,y);if(!col[k]||lay[k]!==L)continue;const p=PAL[col[k]],o=((y-y0)*w+x-x0)*4;d[o]=p[0];d[o+1]=p[1];d[o+2]=p[2];d[o+3]=255}
+  g.putImageData(im,0,0);return {cv,x:x0/RF+X0,y:y0/RF+Y0,w:w/RF,h:h/RF}}
+/* the staff held in an attack pose: grip (shaft row GRIP) on the hand at screen (hx, hy), pointing along angle a (0 = down, PI = up), length scale k */
+const GRIP=30;
+function held(g,fi,hx,hy,a,k,p){const S=frame(0,fi,0),cx=CX[0];g.save();g.translate(hx,hy);g.rotate(Math.PI-a);g.scale(1,Math.max(.55,k));
+  draw(g,S.b,-cx*p,-GRIP*p,p);draw(g,S.f,-cx*p,-GRIP*p,p);g.restore()}
+function draw(g,L,X0s,Y0s,p){if(!L)return;const sm=g.imageSmoothingEnabled;g.imageSmoothingEnabled=false;
+  g.drawImage(L.cv,Math.round(X0s+L.x*p),Math.round(Y0s+L.y*p),Math.round(L.w*p),Math.round(L.h*p));g.imageSmoothingEnabled=sm}
+return {frame,has,draw,held};
+})();
 const PXJ={beginner:"beginner",fighter:"fighter",ranger:"ranger",spellcaster:"caster",supporter:"support"};
 const PX_K=3.6;   // sprite px -> 256 px hero-frame units, so the pixel hero stands as tall as the code-drawn one
-let pxWarm=null,wingWarm={k:null,q:[]};   // frames still to pre-render for the current look: one is built per drawn frame so turning never stalls
+let pxWarm=null,wingWarm={k:null,q:[]},staffWarm=null;   // frames still to pre-render for the current look: one is built per drawn frame so turning never stalls
 /* hair style follows the job; with the "custom" look the creator's hair and eye colours recolour it, otherwise the job's own colours */
 function pxLook(){const job=PXJ[S.arch]||"beginner",cust=heroCustom(),sex=cust?S.app.sex:S.look==="female"?"f":S.look==="male"?"m":(S.app?S.app.sex:"m");
   return {job,sex,hair:cust?APP_HAIR[S.app.hc]:null,eye:cust?APP_EYE[S.app.ec]:null}}
@@ -8093,24 +8171,37 @@ function drawHeroPx(c,X,Y,sc,o){
   else if(c.hurtT>0){kind="hit";i=c.hurtT>.28?0:1}
   else if(c.sit){kind="sit";i=!o.still&&(T+(c.seed||0))%4<.14?1:0}
   else if(!o.still&&(T+(c.seed||0))%4<.14)kind="blink";
+  /* v24f weapon costume: drawn only for the job it is made for (the staff: Spellcaster); the job's own weapon is then left out (ng) */
+  const wk=o.noWing?null:cosOf(c,"weapon"),stf=wk&&COS[wk].job===L.job?wk:null,ng=!!stf;
   if(!me){if(pxBT!==T){pxBT=T;pxBuilt=0}
-    if(!PXH.has(L.job,L.sex,L.hair,L.eye,dir,kind,i)){if(pxBuilt>=2){kind="idle";i=0}else pxBuilt++}}
-  const key=[L.job,L.sex,L.hair,L.eye].join("|");
+    if(!PXH.has(L.job,L.sex,L.hair,L.eye,dir,kind,i,ng)){if(pxBuilt>=2){kind="idle";i=0}else pxBuilt++}}
+  const key=[L.job,L.sex,L.hair,L.eye,ng].join("|");
   if(me&&(!pxWarm||pxWarm.key!==key)){pxWarm={key,q:[]};for(let d=0;d<8;d++){pxWarm.q.push([d,"idle",0],[d,"blink",0],[d,"sit",0],[d,"sit",1],[d,"hit",0],[d,"hit",1]);for(let w=0;w<4;w++)pxWarm.q.push([d,"walk",w]);ms.forEach((_,a)=>pxWarm.q.push([d,"atk",a]))}}
-  const cv=PXH.frame(L.job,L.sex,L.hair,L.eye,dir,kind,i);
-  if(me&&pxWarm.q.length){const [d,k,n]=pxWarm.q.shift();PXH.frame(L.job,L.sex,L.hair,L.eye,d,k,n)}
+  const cv=PXH.frame(L.job,L.sex,L.hair,L.eye,dir,kind,i,ng);
+  if(me&&pxWarm.q.length){const [d,k,n]=pxWarm.q.shift();PXH.frame(L.job,L.sex,L.hair,L.eye,d,k,n,ng)}
   /* v24d costume wings: flap 8 frames a beat (0.55 beats/s); the shoulders follow the walk bob and the sit / kneel drop; hidden while lying dead */
   let WL=null;if(!o.noWing&&cosOf(c,"wing")&&!(kind==="die"&&i>=2)){const side=dir===2||dir===6,bob=kind==="walk"?(i%2?-1:0):kind==="sit"||(kind==="die"&&i===1)?(side?11:9):0;
     let fi=o.still?2:Math.floor((((T+(c.seed||0))*.55)%1)*8);if(!me&&!PXW.has(dir,fi,bob)){if(pxBuilt>=2)fi=-1;else pxBuilt++}
     WL=fi<0?null:PXW.frame(dir,fi,bob);
     if(!me){}else if(!wingWarm.q.length&&wingWarm.k!==bob){wingWarm.k=bob;for(let d=0;d<8;d++)for(let f=0;f<8;f++)wingWarm.q.push([d,f,bob])}
     else if(wingWarm.q.length){const [d,f,b]=wingWarm.q.shift();PXW.frame(d,f,b)}}
+  /* the staff costume: 6 frames (shards bob, sparkles twinkle); it follows the hand in walk frames and the sit / kneel drop,
+     is swung with the hand in attack and cast poses (cv.wpn), and is hidden while lying dead */
+  let SL=null,SH=null;
+  if(stf&&!(kind==="die"&&i>=2)){const side=dir===2||dir===6;let fs=o.still?0:Math.floor((T+(c.seed||0))*7)%6;
+    if(kind==="atk"){SH=cv.wpn||null;if(SH&&!me&&!PXS.has(0,fs,0)){if(pxBuilt>=2)SH=null;else pxBuilt++}if(SH)SH={...SH,fs}}
+    else{const dy=kind==="walk"?PXH.hand(dir,kind,i):kind==="sit"||(kind==="die"&&i===1)?(side?11:9):0;
+      if(me||PXS.has(dir,fs,dy)||pxBuilt++<2)SL=PXS.frame(dir,fs,dy)}
+    if(me){if(!staffWarm){const q=new Set();for(let d=0;d<8;d++){[0,1,2,3].forEach(w=>q.add(d+","+PXH.hand(d,"walk",w)));q.add(d+","+(d===2||d===6?11:9))}
+        staffWarm=[];for(const k of q){const [d,dy]=k.split(",").map(Number);for(let f=0;f<6;f++)staffWarm.push([d,f,dy])}}
+      if(staffWarm.length){const [d,f,dy]=staffWarm.shift();PXS.frame(d,f,dy)}}}
   const p=sc*HERO_K*PX_K;
   const lie=kind==="die"&&i>=2,fl=dir>=5?-1:1;   // a body on the ground gets a long shadow under it
   if(!o.noShadow){g.beginPath();g.ellipse(lie?X-fl*(i===2?6:12)*p:X,Y-.5*p,(lie&&i!==2?28:13)*p,2.6*p,0,0,TAU);g.fillStyle="rgba(0,0,0,.28)";g.fill()}
   const hx=Math.round(X-(PXH.OX+24)*p),hy=Math.round(Y-(PXH.OY+PXH.FEET)*p);
-  if(WL)PXW.draw(g,WL.b,hx+PXH.OX*p,hy+PXH.OY*p,p);
-  PXH.blit(g,cv,hx,hy,p);if(WL)PXW.draw(g,WL.f,hx+PXH.OX*p,hy+PXH.OY*p,p);return true;
+  const sx=hx+PXH.OX*p,sy=hy+PXH.OY*p,held=()=>PXS.held(g,SH.fs,hx+SH.x*p,hy+SH.y*p,SH.a,SH.k,p);
+  if(WL)PXW.draw(g,WL.b,sx,sy,p);if(SL)PXS.draw(g,SL.b,sx,sy,p);if(SH&&!SH.front)held();
+  PXH.blit(g,cv,hx,hy,p);if(WL)PXW.draw(g,WL.f,sx,sy,p);if(SL)PXS.draw(g,SL.f,sx,sy,p);if(SH&&SH.front)held();return true;
 }
 const ccNameOK=n=>AUTH.nameOK?AUTH.nameOK(n):/^[\p{L}\p{M}\p{N}_\- ]{2,12}$/u.test(n)&&n.replace(/[\s_-]/g,"").length>=1;
 const CC_NAMES=["Arin","Kael","Nova","Rin","Sora","Mika","Lumi","Taro","Yuki","Ezra","Ploy","Fah","Ton","Mew","Kira","Zen"];
@@ -9061,9 +9152,9 @@ const PARTY_MAX=6,PT_NAME_MAX=10,PT_LV_GAP=20,ptPending=new Set(),gdPending=new 
 // PT_BONUS[n-1] = party bonus (%) for n members, cumulative: 2nd member +5, 3rd +7, 4th +9, 5th +11, 6th +15
 const PT_BONUS=[0,5,12,21,32,47];
 town.wanderers.forEach((w,i)=>{w.hasParty=i%4===1;w.hasGuild=i%3===0});
-/* v24e: other players are drawn as pixel heroes: a job, a sex and the job's own colours each (shared frames), and their costumes (every third wears the wings) */
+/* v24e: other players are drawn as pixel heroes: a job, a sex and the job's own colours each (shared frames), and their costumes (every third wears the wings; v24f: every Spellcaster carries the crystal staff) */
 {const SX=["f","m","f","m","m","f","f","f","f","m","m","f"],JB=["support","fighter","caster","ranger","beginner"];
- town.wanderers.forEach((w,i)=>{w.px={job:JB[(i*3+1)%5],sex:SX[i]||"m",hair:null,eye:null,cos:i%3===0?{wing:"wingWhite"}:{}}})}
+ town.wanderers.forEach((w,i)=>{w.px={job:JB[(i*3+1)%5],sex:SX[i]||"m",hair:null,eye:null,cos:Object.assign(i%3===0?{wing:"wingWhite"}:{},JB[(i*3+1)%5]==="caster"?{weapon:"staffCrystal"}:{})}})}
 const inMyParty=n=>!!(S.party&&S.party.members.some(m=>m.name===n));
 const guildCanInvite=()=>!!(S.guild&&(S.guild.rank==="master"||S.guild.rank==="officer"||S.guild.canInvite));
 const ptClean=s=>graphemes(String(s||"").replace(/\s+/g," ").trim()).slice(0,PT_NAME_MAX).join("");
@@ -10936,7 +11027,7 @@ function drawDoll(){
     dg.setTransform(1,0,0,1,0,0);dg.clearRect(0,0,cvs.width,cvs.height);
     dg.fillStyle="rgba(10,111,200,.10)";dg.beginPath();dg.ellipse(130,298,100,28,0,0,TAU);dg.fill();
     dg.fillStyle="rgba(10,111,200,.16)";dg.beginPath();dg.ellipse(130,296,76,20,0,0,TAU);dg.fill();
-    if(!(heroOn()&&drawHero({f8:0,moving:false,phase:0,seed:0},130,300,cosOn("wing")&&S.pxHero?2.6:3.75,{noShadow:1})))drawChibi({pal:PAL.player,dir:1,back:false,moving:false,phase:0,seed:0},130,292,4.4)}
+    if(!(heroOn()&&drawHero({f8:0,moving:false,phase:0,seed:0},130,300,cosOn("weapon")&&PXJ[S.arch]===COS[cosOn("weapon")].job?2.3:cosOn("wing")?2.6:3.75,{noShadow:1})))drawChibi({pal:PAL.player,dir:1,back:false,moving:false,phase:0,seed:0},130,292,4.4)}
   if(pc){const dg=pc.getContext("2d");g=dg;   // Status portrait: head and shoulders
     dg.setTransform(1,0,0,1,0,0);dg.clearRect(0,0,pc.width,pc.height);
     if(!(heroOn()&&drawHero({f8:0,moving:false,phase:0,seed:0},100,318,4.4,{noShadow:1,noWing:1})))drawChibi({pal:PAL.player,dir:1,back:false,moving:false,phase:0,seed:0},100,300,4.6)}
@@ -11164,7 +11255,8 @@ function tbSlot(sl){
 /* v24a: costume slots (mockup) and titles (mockup: the bonuses do not apply yet; the title shown goes in front of the name as "[Title] Name") */
 const COS_SLOTS=[["head","crown"],["body","shirt"],["weapon","sword"],["wing","wing"]];
 /* v24d costumes: bought once in the Shop (Scandium tab), worn in a costume slot. Looks only (no stats). The wings are drawn on the pixel hero (PXW). */
-const COS={wingWhite:{slot:"wing",price:1000,img:"images/costume/wings-white.svg"}};
+/* job: the weapon costume is drawn only while the player is that job (the staff is a Spellcaster's) */
+const COS={wingWhite:{slot:"wing",price:1000,img:"images/costume/wings-white.svg"},staffCrystal:{slot:"weapon",price:1500,img:"images/costume/staff-crystal.png",job:"caster"}};
 function cosOK(){if(!S.cos||typeof S.cos!=="object")S.cos={own:{},on:{}};if(!S.cos.own||typeof S.cos.own!=="object")S.cos.own={};if(!S.cos.on||typeof S.cos.on!=="object")S.cos.on={};return S.cos}
 const cosOn=sl=>{const k=S.cos&&S.cos.on&&S.cos.on[sl];return k&&COS[k]&&S.cos.own&&S.cos.own[k]?k:null};
 const cosImg=k=>`<img class="cos-ic" src="${COS[k].img}" alt="" draggable="false">`;
@@ -11177,7 +11269,7 @@ function cosWear(k){const C=cosOK(),c=COS[k];if(!c||!C.own[k])return;const on=C.
 function cosSlot(sl){const w=cosOn(sl);if(w){cosWear(w);return}const k=Object.keys(COS).find(x=>COS[x].slot===sl&&S.cos&&S.cos.own&&S.cos.own[x]);
   if(k){cosWear(k);return}AUD.sfx("click");toast(t(Object.values(COS).some(c=>c.slot===sl)?"cos_get_shop":"tb_mock_t"))}
 const cosRow=k=>{const c=COS[k],own=S.cos&&S.cos.own&&S.cos.own[k],on=cosOn(c.slot)===k;
-  return `<div class="row cos-row${on?" on":""}"><span class="dot art cos-dot">${cosImg(k)}</span><div class="grow">${t("cos_"+k)}<small>${t("tb_cos_"+c.slot)} · ${own?t(on?"cos_wearing":"cos_owned"):num(c.price)+" Scandium"}</small></div>${own?`<button class="btn${on?"":" pri"}" data-act="cosWear" data-k="${k}">${t(on?"cos_off":"cos_wear")}</button>`:""}`;};
+  return `<div class="row cos-row${on?" on":""}"><span class="dot art cos-dot">${cosImg(k)}</span><div class="grow">${t("cos_"+k)}<small>${t("tb_cos_"+c.slot)}${c.job?" · "+t("cos_job_"+c.job):""} · ${own?t(on?"cos_wearing":"cos_owned"):num(c.price)+" Scandium"}</small></div>${own?`<button class="btn${on?"":" pri"}" data-act="cosWear" data-k="${k}">${t(on?"cos_off":"cos_wear")}</button>`:""}`;};
 const TITLES={horizon:["tb_title_mock","tb_title_mock_b"],hunter:["ttl_hunter","ttl_hunter_b"],guard:["ttl_guard","ttl_guard_b"],star:["ttl_star","ttl_star_b"]};
 const titleOn=()=>!!(S.title&&TITLES[S.title]);
 function titleSet(v){S.title=TITLES[v]?v:"";AUD.sfx("click");toast(S.title?fmt("ttl_set",{s:t(TITLES[S.title][0])}):t("ttl_off"));popOpen(null);renderWin();save()}
@@ -12294,7 +12386,7 @@ window.addEventListener("error",e=>showErr(e.error||e.message));
 function monPortrait(k,W,H,sc,o){const c=document.createElement("canvas");c.width=W;c.height=H;const A=c.getContext("2d"),g0=g;
   const fake=Object.assign({type:k,phase:1.3,dir:-1,moving:false,aggro:false,tele:null,rage:false,elite:false},o||{});
   g=A;A.translate(W/2,H-14);A.scale(sc,sc);try{MDRAW[MON[k].sprite](fake,MPAL[k])}finally{g=g0}return c.toDataURL("image/png")}
-window.__reo={get fx(){return fx},get scn(){return scnList},get me(){return player},PXH,PXW,cosBuy,cosWear,drawAvatar,damagePlayer,liveMon,applyHit,dmgRow,dmgDraw,monPortrait,openCreator,closeCreator,basicLv,basicRaise,hasBasic,stoMove,stoSlots,sitDown,createParty,helperTalk,narvisTalk,skAvail,skRaise,skLvOf,lvFor,slotLv,buildSlots,skFix,volleys,balls,GATE,gateCheck,MON,MSK,castMonSkill,updateMon,gainItem,AUD,npcBlocked,staticBox,netExpand,applyUiMode,acceptQuest,closeWin,t,tpCost,doTeleport,announce,sortInventory,invMax,stopIdle,mapDist,gFull,GBASE,itemArt,GEAR_TINT,RARN,ITEMDB,equipSlotOf,equipUid,gainBase,rollDropGear,gParse,gearMods,pd,setName,rollDrops,gReqs,setArch,cpV,inv:()=>S.inv,QD,getStill:()=>stillT,setStill:v=>{stillT=v},stopIdleManual:()=>{autoIdleBlock=true;setIdle(false)},talkTo,chooseArchetype,openWin,REOC,setLang,WIN,setArch,BF,CD,pd,useSkill,get SLOTS(){return SLOTS},LITE,S,player,goMap,MAPS,town,setIdle,get cur(){return cur},save,hitMon,useSlot,startNav,acceptQuest,offlineCalc,processAway,settleIdle,simClose,onLeave,whenReady};
+window.__reo={get fx(){return fx},get scn(){return scnList},get me(){return player},PXH,PXW,PXS,heroShot:(cv,c,X,Y,sc,o)=>{const old=g;g=cv.getContext("2d");try{drawHero(c,X,Y,sc,o||{})}finally{g=old}},cosBuy,cosWear,drawAvatar,damagePlayer,liveMon,applyHit,dmgRow,dmgDraw,monPortrait,openCreator,closeCreator,basicLv,basicRaise,hasBasic,stoMove,stoSlots,sitDown,createParty,helperTalk,narvisTalk,skAvail,skRaise,skLvOf,lvFor,slotLv,buildSlots,skFix,volleys,balls,GATE,gateCheck,MON,MSK,castMonSkill,updateMon,gainItem,AUD,npcBlocked,staticBox,netExpand,applyUiMode,acceptQuest,closeWin,t,tpCost,doTeleport,announce,sortInventory,invMax,stopIdle,mapDist,gFull,GBASE,itemArt,GEAR_TINT,RARN,ITEMDB,equipSlotOf,equipUid,gainBase,rollDropGear,gParse,gearMods,pd,setName,rollDrops,gReqs,setArch,cpV,inv:()=>S.inv,QD,getStill:()=>stillT,setStill:v=>{stillT=v},stopIdleManual:()=>{autoIdleBlock=true;setIdle(false)},talkTo,chooseArchetype,openWin,REOC,setLang,WIN,setArch,BF,CD,pd,useSkill,get SLOTS(){return SLOTS},LITE,S,player,goMap,MAPS,town,setIdle,get cur(){return cur},save,hitMon,useSlot,startNav,acceptQuest,offlineCalc,processAway,settleIdle,simClose,onLeave,whenReady};
 requestAnimationFrame(frame);
 };
 

@@ -508,6 +508,7 @@ Lv 20 · Earth · HP 8,000 · ATK 58 · Hard DEF 25% · MDEF 20% · โจมต
 | คอสตูม | ช่อง | ราคา |
 |---|---|---|
 | ปีกแห่งแสงบริสุทธิ์ (Wings of Pure Light) | ปีก | 1,000 Scandium |
+| คทาคริสตัลน้ำแข็ง (Frost Crystal Staff) | อาวุธ | 1,500 Scandium · แสดงเมื่อเป็น Spellcaster (แทนคทาเดิม) |
 
 ---
 

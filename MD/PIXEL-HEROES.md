@@ -53,12 +53,15 @@ The pixel style won the test, so the wings are drawn in the game by the `PXW` mo
 - **Pixel style (`PXW`):** fine grid (R = 2) like the hero, each layer cropped to its pixels, ramp `#ffffff / #eceef9 / #d0d2e8 / #a6a8cc`, lavender lines between feathers (`#9a9cc4`), outer outline `#34324f`, gold ramp from `PXH` (`P.gold`).
 - **SVG style:** one SVG per tier (gradient fills, 0.3 px lavender strokes, a quill line per feather) drawn through the same matrix; `images/costume/wings-white.svg` is the front view of the pair.
 
-## Crystal Staff costume test (`costume-staff.html`, v24e, not in the game yet)
-A weapon costume for the Spellcaster: an ice-crystal staff as tall as the character (shaft rows 6–55, tip to row 63, crystal head up to row −27 and shards above it), after NIIQ's reference.
-- Renderer `PXS` (in the sheet for now): pixel polygons on the fine grid, ice ramp `#ffffff / #d8eeff / #a4ccff / #6f98ec / #4a62c6`, lavender facets, silver ribbon and blades, outline `#1c2862`. Faceted gems are lit from the top-left with a white ridge.
+## Frost Crystal Staff costume (`PXS`, v24f; test sheet `costume-staff.html`)
+A weapon costume for the Spellcaster, sold in the Shop since v24f (`EQUIPMENT-SLOTS.md` §7): an ice-crystal staff as tall as the character (shaft rows 6–55, tip to row 63, crystal head up to row −27 and shards above it), after NIIQ's reference.
+- Renderer `PXS` in `index.html` (copied into the sheet by `costume-sync.py`): pixel polygons on the fine grid, ice ramp `#ffffff / #d8eeff / #a4ccff / #6f98ec / #4a62c6`, lavender facets, silver ribbon and blades, outline `#1c2862`. Faceted gems are lit from the top-left with a white ridge.
 - Placed on the column where the job's staff stands: x 13 (S, SE, NW), 30 (E), 35 (NE, N, SW), 18 (W); the walk moves it with the hand (bob, left-arm swing or side sway). Side views narrow the crescent blades to half width, diagonal views to 0.8.
 - Two layers: the shaft, ribbon, lower guard and tip behind the hero (so the hand grips over it), the collar, crescent blades, big crystal, side crystals, shards and sparkles in front. The job's own staff is hidden with `PXH.frame(..., ng)`.
-- 6 frames (about 7 fps): the 8 shards bob, the 7 sparkles twinkle, a glint runs up the big crystal, the ribbon turns.
+- 6 frames (about 7 fps): the 8 shards bob, the 7 sparkles twinkle, a glint runs up the big crystal, the ribbon turns. About 4 ms to build a frame; `PXS.frame(dir, fi, dy)` keeps the 240 most recently used.
+- **In the game (v24f):** `drawHeroPx` draws it when the worn weapon costume's `job` matches the hero's job: back layer behind the hero (after the back wing), front layer after the front wing. `dy` = `PXH.hand(dir, "walk", i)` while walking, +9 (+11 for E / W) when sitting or kneeling, 0 otherwise; hidden on the lying death frames.
+- **Attack and cast poses:** with `ng` the attack code (`atkG` for S / SE / NE / N, `atkDraw` for E) skips the wooden staff and records where the hand holds it (`frame.wpn` = hand point on the stage, angle, length scale, in front or behind; mirrored for W-side views). `PXS.held` then draws the whole staff gripped at shaft row 30 and turned to that angle, so it swings with the spell. The caster's spell flash starts at the crystal head (40 px along the staff instead of 16.5).
+- The player pre-builds the staff frames it needs (one per drawn frame); other players share the 2-builds-per-frame budget.
 
 ## Not done yet
 - Sit, hurt and death are remaps, not hand-drawn poses; robes sit as a wide kneel. No skin or outfit colour choices.
