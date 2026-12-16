@@ -1249,13 +1249,15 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 #wins.tablet.closing{animation:tabBgOut .45s ease both;pointer-events:none}
 @keyframes tabBgIn{from{background:rgba(16,12,44,0);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0)}}
 @keyframes tabBgOut{to{background:rgba(16,12,44,0);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0)}}
-#tabDev{--fc:#c9b9ea;--fr:#9482c6;--fbg:var(--fc);--sc:#2e386c;--sp:none;position:relative;flex:none;pointer-events:auto;width:min(1180px,calc(100% - 150px));height:min(700px,100%);display:flex;flex-direction:column;padding:8px 18px 20px;border-radius:46px;transform-origin:50% 100%;
+#tabDev{--fc:#c9b9ea;--fr:#9482c6;--fbg:var(--fc);--sc:#2e386c;--sp:none;--pc:255,255,255;--tt:#fff;--tb:color-mix(in srgb,var(--sc),#fff 20%);--tbs:color-mix(in srgb,var(--sc),#000 35%);position:relative;flex:none;pointer-events:auto;width:min(1180px,calc(100% - 40px));height:min(700px,100%);display:flex;flex-direction:column;padding:8px 18px 20px;border-radius:46px;transform-origin:50% 100%;
  background:var(--fbg);border:8px solid transparent;box-shadow:0 0 0 3px var(--fr),0 6px 0 3px color-mix(in srgb,var(--fr),#000 18%),0 30px 70px rgba(8,6,30,.6)}
 .tab-bg{position:absolute;inset:0;border-radius:38px;pointer-events:none;background:var(--sp),linear-gradient(180deg,color-mix(in srgb,var(--sc),#fff 12%),var(--sc) 60%,color-mix(in srgb,var(--sc),#000 10%));box-shadow:inset 0 0 0 2px rgba(255,255,255,.1),inset 0 10px 24px rgba(255,255,255,.06)}
+#tabDev.lite #tabTitle{text-shadow:none}
+#tabDev.lite{--pc:70,50,100;--tt:#3d3354;--tb:color-mix(in srgb,var(--sc),#000 11%);--tbs:color-mix(in srgb,var(--sc),#000 30%)}
 .tab-head,#tabScr{position:relative;z-index:1}
 .tab-head{z-index:3}
-.tab-cus{flex:none;width:34px;height:34px;margin-left:2px;border-radius:11px;border:0;display:grid;place-items:center;background:rgba(255,255,255,.14);color:#fff;cursor:pointer}
-.tab-cus:hover,.tab-cus.on{background:rgba(255,255,255,.28)}
+.tab-cus{flex:none;width:34px;height:34px;margin-left:2px;border-radius:11px;border:0;display:grid;place-items:center;background:var(--tb);color:var(--tt);cursor:pointer;box-shadow:0 2px 0 var(--tbs)}
+.tab-cus:hover,.tab-cus.on{filter:brightness(1.12)}
 .tab-cus svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tab-skin{position:absolute;left:46px;top:56px;z-index:8;width:330px;padding:14px 16px;border-radius:20px;background:#fffaf5;color:#3d3354;box-shadow:0 18px 40px rgba(10,6,30,.45),0 0 0 1px #eadfd4;animation:tbInfo .18s ease both}
 .tab-skin.hidden{display:none}
@@ -1271,18 +1273,18 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 .tab-head{display:flex;align-items:center;gap:8px;height:58px;flex:none;padding:0 2px 4px}
 .tab-logo{width:36px;height:36px;flex:none;border-radius:50%;background:radial-gradient(circle at 35% 32%,#ffd8a8,#f08a5d 46%,#c4503a 80%);box-shadow:0 2px 0 rgba(0,0,0,.25);position:relative}
 .tab-logo::after{content:"";position:absolute;left:-7px;right:-7px;top:15px;height:7px;border-radius:50%;border:2.5px solid #ffcf6a;border-top-color:transparent;transform:rotate(-16deg)}
-#tabTitle{font-size:25px;font-weight:800;color:#fff;letter-spacing:.01em;text-shadow:0 2px 0 rgba(10,8,40,.35);white-space:nowrap}
+#tabTitle{font-size:25px;font-weight:800;color:var(--tt);letter-spacing:.01em;text-shadow:0 2px 0 rgba(10,8,40,.35);white-space:nowrap}
 #tabTabs{display:flex;gap:7px;margin-left:auto;min-width:0;overflow-x:auto;scrollbar-width:none;padding:4px 2px 6px}
-.tab-t{display:flex;align-items:center;gap:6px;flex:none;height:38px;padding:0 13px 0 10px;border-radius:13px;border:0;background:linear-gradient(#6f5f9a,#56497f);color:#fff;font:inherit;font-weight:700;font-size:13px;cursor:pointer;box-shadow:0 3px 0 #3a2f5e,inset 0 1px 0 rgba(255,255,255,.25);transition:transform .12s}
+.tab-t{display:flex;align-items:center;gap:6px;flex:none;height:38px;padding:0 13px 0 10px;border-radius:13px;border:0;background:linear-gradient(color-mix(in srgb,var(--tb),#fff 10%),var(--tb));color:var(--tt);font:inherit;font-weight:700;font-size:13px;cursor:pointer;box-shadow:0 3px 0 var(--tbs),inset 0 1px 0 rgba(255,255,255,.22);transition:transform .12s}
 .tab-t svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tab-t:hover{transform:translateY(-1px);filter:brightness(1.1)}
-.tab-t.on{background:linear-gradient(#fff6e6,#f3dfbf);color:#4b3a66;box-shadow:0 3px 0 #c6a274,inset 0 1px 0 #fff}
-.tab-x{flex:none;width:40px;height:40px;margin-left:4px;border-radius:50%;border:0;background:linear-gradient(#6f5f9a,#56497f);color:#fff;font-size:24px;line-height:1;cursor:pointer;box-shadow:0 3px 0 #3a2f5e,inset 0 1px 0 rgba(255,255,255,.25)}
+.tab-t.on{background:linear-gradient(color-mix(in srgb,var(--fc),#fff 78%),color-mix(in srgb,var(--fc),#fff 52%));color:color-mix(in srgb,var(--fr),#000 58%);box-shadow:0 3px 0 var(--fr),inset 0 1px 0 #fff}
+.tab-x{flex:none;width:40px;height:40px;margin-left:4px;border-radius:50%;border:0;background:linear-gradient(color-mix(in srgb,var(--tb),#fff 10%),var(--tb));color:var(--tt);font-size:24px;line-height:1;cursor:pointer;box-shadow:0 3px 0 var(--tbs),inset 0 1px 0 rgba(255,255,255,.22)}
 .tab-x:hover{filter:brightness(1.15)}
 #tabScr{position:relative;flex:1 1 auto;min-height:0;display:flex;gap:16px;--ti:#3d3354;--ti2:#8a7f9c;--tl:#eadfd4;--tp:#5b4a80;color:var(--ti)}
 #ui.tab-up #botC{z-index:41}
 /* character card */
-.tb-card{flex:none;width:300px;display:flex;flex-direction:column;border-radius:24px;padding:14px 12px 12px;background:linear-gradient(170deg,#cdbfe9,#e9d9ec 55%,#f6e6e8);box-shadow:0 4px 0 rgba(20,14,50,.25),inset 0 1px 0 rgba(255,255,255,.6);min-height:0}
+.tb-card{flex:none;width:clamp(250px,27%,300px);display:flex;flex-direction:column;border-radius:24px;padding:14px 12px 12px;background:linear-gradient(170deg,#cdbfe9,#e9d9ec 55%,#f6e6e8);box-shadow:0 4px 0 rgba(20,14,50,.25),inset 0 1px 0 rgba(255,255,255,.6);min-height:0}
 .tb-ch{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex:none}
 .tb-nm b{display:block;font-size:21px;font-weight:800;line-height:1.1;color:#3a2f55}
 .tb-nm small{display:flex;align-items:center;gap:4px;margin-top:3px;font-size:12.5px;color:#7b6c99}
@@ -1309,7 +1311,8 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 /* page card */
 .tb-main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;border-radius:24px;padding:16px 20px 12px;background:linear-gradient(#fffaf5,#f9efe7);box-shadow:0 4px 0 rgba(20,14,50,.25),inset 0 1px 0 #fff}
 .tb-mh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:none}
-.tb-mh h2{margin:0;font-size:23px;font-weight:800;color:var(--ti)}
+.tb-mh h2{margin:0;font-size:23px;font-weight:800;color:var(--ti);white-space:nowrap}
+.tb-main.inv .tb-cur span{font-size:0}.tb-main.inv .tb-cur b{font-size:13.5px}
 .tb-cur{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--ti2)}
 .tb-cur span{display:flex;align-items:center;gap:5px}.tb-cur b{font-size:13.5px;color:var(--ti)}
 .tb-cur em{width:1px;height:14px;background:var(--tl)}
@@ -1333,8 +1336,9 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 .tb-btn.red{background:#e0646f;color:#fff;box-shadow:0 2px 0 #a8404a}
 .tb-btn.gold{background:linear-gradient(#ffe29a,#f2b84b);color:#5a3a06;box-shadow:0 2px 0 #b9852a}
 /* inventory */
-#tabScr .tb-grid{display:grid;grid-template-columns:repeat(auto-fill,72px);justify-content:start;gap:9px;padding:0;background:none;border:0}
-#tabScr .tb-it{position:relative;width:72px;height:72px;aspect-ratio:1;border-radius:15px;border:1.5px solid #eadccf;padding:0;cursor:pointer;display:grid;place-items:center;background:#fffcf8;box-shadow:0 3px 0 #e6d6c8;filter:none}
+#tabScr .tb-body[data-p=inv]{container-type:size}
+#tabScr .tb-grid{--cell:min(calc((100cqw - 36px) / 5),calc((100cqh - 27px) / 4),96px);display:grid;grid-template-columns:repeat(5,var(--cell));grid-auto-rows:var(--cell);justify-content:start;gap:9px;padding:0;background:none;border:0}
+#tabScr .tb-it{position:relative;width:auto;height:auto;aspect-ratio:1;border-radius:15px;border:1.5px solid #eadccf;padding:0;cursor:pointer;display:grid;place-items:center;background:#fffcf8;box-shadow:0 3px 0 #e6d6c8;filter:none}
 #tabScr .tb-it .ii-ic{width:62%;height:62%;display:block}#tabScr .tb-it .ii-ic svg{width:100%;height:100%}
 #tabScr .tb-it .ii-ic svg{filter:none}
 #tabScr .tb-it:hover{border-color:#cdb9e6;filter:none}
@@ -1375,20 +1379,17 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
  --w-bg:#fbf4ee;--w-card:#fff;--w-edge:#fff;--w-line:#eadfd4;--w-grey:#d8cabd;--w-ink:#3d3354;--w-ink2:#8a7f9c;--w-blue:#6a58a0;--w-blue2:#54457f;--w-hover:#f4ecf9;--w-soft:#efe6f7;--w-sec2:#8a76b6;
  --w-row:#b4a6c8;--w-rowh:#a596bb;--w-stripe1:#eadfd4;--w-stripe2:#f3ebe3;--w-pill:#5b4a80;--w-btn-dark:#4b3d6e}
 #tabScr .tb-body.tb-embed.win{flex:1 1 auto;overflow:auto}
-#tabScr .tb-col.win{position:relative;flex:none;width:320px;display:flex;flex-direction:column;padding:14px 14px 12px;border-radius:24px;background:linear-gradient(#fffaf5,#f9efe7);box-shadow:0 4px 0 rgba(20,14,50,.25),inset 0 1px 0 #fff}
+#tabScr .tb-col.win{position:relative;flex:none;width:clamp(250px,29%,320px);display:flex;flex-direction:column;padding:14px 14px 12px;border-radius:24px;background:linear-gradient(#fffaf5,#f9efe7);box-shadow:0 4px 0 rgba(20,14,50,.25),inset 0 1px 0 #fff}
 .tb-ph{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;color:var(--ti2);font-size:13px;padding:0 20px}
 .tb-ph svg{width:42px;height:42px;stroke:#cdb9e6;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .tb-main.inv .tb-chip{padding:0 11px;height:30px;font-size:12.5px}
-.tb-main.inv .tb-hint{font-size:11.5px}
+.tb-main.inv .tb-hint{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-main.inv .tb-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.tb-main.inv .tb-chip{flex:none}
 #tabScr .tb-info.win{position:absolute;right:0;top:0;bottom:0;width:350px;display:flex;flex-direction:column;padding:12px 14px;border-radius:24px;background:linear-gradient(#fffaf5,#f6ece4);box-shadow:-10px 0 30px rgba(20,14,50,.25),0 4px 0 rgba(20,14,50,.25);z-index:2;animation:tbInfo .22s ease both}
 @keyframes tbInfo{from{opacity:0;transform:translateX(24px)}}
 .tb-ih{display:flex;align-items:center;justify-content:space-between;flex:none;margin-bottom:8px}.tb-ih b{font-size:18px;font-weight:800}
 .tb-ix{width:32px;height:32px;border-radius:50%;border:0;background:#efe5ea;color:var(--ti);font-size:20px;line-height:1;cursor:pointer}
 .tb-ib{flex:1 1 auto;min-height:0;overflow:auto}
-.tab-hand{position:absolute;bottom:26px;width:230px;height:350px;pointer-events:none;z-index:6}
-.tab-hand svg{width:100%;height:100%;display:block;filter:drop-shadow(0 8px 10px rgba(10,6,30,.35))}
-.tab-hand.l{left:-182px}
-.tab-hand.r{right:-182px;transform:scaleX(-1)}
 #tabDev.lift{animation:tabUp .62s cubic-bezier(.2,.9,.3,1.06) both}
 #tabDev.lift .tab-head,#tabDev.lift #tabScr{animation:tabScrIn .35s ease .38s both}
 #tabDev.drop{animation:tabDown .45s cubic-bezier(.55,0,.8,.35) both}
@@ -2033,7 +2034,7 @@ svg.ski{fill:none!important;stroke:#1b2030!important;stroke-width:1.6!important;
       <div id="wsp" class="panel hidden"><div class="wsp-h" id="wspH"><span class="wsp-dot"></span><span class="grow" id="wspT"></span><button class="win-x" id="wspX" aria-label="Close">×</button></div><div id="wspLog"></div><div class="wsp-in"><input id="wspIn" maxlength="80" autocomplete="off"><button class="btn pri" id="wspSend"></button></div></div>
       <div id="stBar" class="panel hidden"><label for="stIn" id="stLbl"></label><div class="st-row"><input id="stIn" maxlength="60" autocomplete="off"><span class="st-n" id="stN"></span><button class="btn pri" id="stOk"></button><button class="btn" id="stNo"></button></div></div>
       <div id="wins" class="hidden">
-        <div id="tabDev" class="hidden"><i class="tab-bg"></i><div class="tab-head"><span class="tab-logo"></span><b id="tabTitle"></b><button id="tabCus" class="tab-cus" aria-label="Customize"></button><div id="tabSkin" class="tab-skin hidden"></div><div id="tabTabs"></div><button id="tabX" class="tab-x" aria-label="Close">×</button></div><div id="tabScr"></div><i class="tab-hand l"></i><i class="tab-hand r"></i></div>
+        <div id="tabDev" class="hidden"><i class="tab-bg"></i><div class="tab-head"><span class="tab-logo"></span><b id="tabTitle"></b><button id="tabCus" class="tab-cus" aria-label="Customize"></button><div id="tabSkin" class="tab-skin hidden"></div><div id="tabTabs"></div><button id="tabX" class="tab-x" aria-label="Close">×</button></div><div id="tabScr"></div></div>
         <section id="win" class="win panel hidden" data-w="">
           <div class="win-h" id="winH"><span id="winT"></span><button id="winX" class="win-x" aria-label="Close">×</button></div>
           <div id="winB" class="win-b"></div>
@@ -10961,42 +10962,35 @@ function drawSlot(sl,id,portrait){
   $("#"+sl.n).classList.add("hidden");
   _wsig[sl.k]=winSig(id);
 }
-/* v23g (test): in landscape the menu windows open on a tablet held in both hands, with their own layout (UI-UX.md §32):
+/* v23g (test): in landscape the menu windows open on a tablet that swings up, with their own layout (UI-UX.md §32):
    the character card on the left, the open page on the right. The old window sections stay hidden while it is up.
    Closing lowers it first, then hides. */
 const TAB_KEYS=new Set(MENU.map(m=>m[0]));
 let tabOn=false,tabDropping=false;
 const tabWant=()=>!!winId&&TAB_KEYS.has(winId)&&!stage.classList.contains("P");
-const TAB_HAND=`<svg viewBox="0 0 230 350"><defs><linearGradient id="thg" x1="0" x2="1"><stop offset="0" stop-color="var(--skD)"/><stop offset=".55" stop-color="var(--sk)"/><stop offset="1" stop-color="var(--skL)"/></linearGradient>
-<linearGradient id="thb" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="var(--sk)"/><stop offset="1" stop-color="var(--skL)"/></linearGradient></defs>
- <path d="M18 350C34 306 56 276 78 246C68 206 80 164 112 144C138 128 168 134 176 166L180 252C181 288 156 308 130 318C120 330 114 340 110 350Z" fill="url(#thg)"/>
- <path d="M178 196c10-2 20 2 22 10c2 8-6 14-16 14l-6-1zM179 230c10-1 19 3 20 11c1 8-6 13-15 12l-6-1zM179 262c9 0 16 4 17 11c0 7-6 11-14 10l-4-1z" fill="var(--sk)" stroke="var(--skD)" stroke-width="1.5" stroke-linejoin="round"/>
- <path d="M150 190C166 160 186 130 202 114C214 102 232 112 225 128C213 154 194 182 172 210Z" fill="url(#thb)" stroke="var(--skD)" stroke-width="1.5" stroke-linejoin="round"/>
- <path d="M206 118c6-4 13-1 12 6c-1 5-6 9-11 8c-4-2-5-10-1-14z" fill="#ffd9d0" opacity=".9"/>
- <path d="M146 214c10 10 22 12 32 6" stroke="var(--skD)" stroke-width="2" fill="none" stroke-linecap="round" opacity=".6"/>
-</svg>`;
 const tbName=k=>t(k==="char"?"m_charstat":"m_"+k);
 /* tablet colours: frame and screen, each a plain colour and a pattern (S.tabSkin) */
 const TB_FC={lilac:["#c9b9ea","#9482c6"],mint:["#a8e3cf","#5fae94"],peach:["#f7c6a8","#d48d66"],sky:["#a9d3f5","#5f97c9"],rose:["#f3b3c8","#c9708f"],lemon:["#f3e39a","#c4a83f"],graphite:["#6a6f7e","#3c3f4c"]};
 const TB_FP={none:c=>c,stripe:c=>`repeating-linear-gradient(45deg,${c} 0 6px,color-mix(in srgb,${c},#fff 45%) 6px 12px)`,dots:c=>`radial-gradient(circle,rgba(255,255,255,.75) 1.6px,transparent 2.1px) 0 0/9px 9px,${c}`,
  check:c=>`conic-gradient(${c} 25%,color-mix(in srgb,${c},#fff 40%) 0 50%,${c} 0 75%,color-mix(in srgb,${c},#fff 40%) 0) 0 0/12px 12px`,rainbow:()=>"linear-gradient(90deg,#f7a8b8,#f9d68a,#a8e3cf,#a9d3f5,#c9b9ea,#f7a8b8)"};
-const TB_SC={navy:"#2e386c",plum:"#4a2f66",berry:"#682a4e",forest:"#22504a",ocean:"#1f4d78",cocoa:"#4b3530",night:"#23252f"};
-const TB_SP={none:"linear-gradient(transparent,transparent)",dots:"radial-gradient(rgba(255,255,255,.1) 1px,transparent 1.7px) 0 0/22px 22px",
- grid:"linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px) 0 0/26px 26px,linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px) 0 0/26px 26px",
- stars:"radial-gradient(rgba(255,255,255,.5) 1px,transparent 1.5px) 0 0/90px 70px,radial-gradient(rgba(255,255,255,.28) 1.2px,transparent 1.7px) 40px 30px/70px 90px,radial-gradient(rgba(255,240,200,.4) 1.5px,transparent 2px) 20px 50px/130px 110px",
- stripe:"repeating-linear-gradient(135deg,rgba(255,255,255,.045) 0 14px,transparent 14px 28px)",
- wave:"radial-gradient(circle at 50% 120%,transparent 14px,rgba(255,255,255,.07) 15px 17px,transparent 18px) 0 0/36px 18px"};
-const TB_SPV={none:"linear-gradient(transparent,transparent)",dots:"radial-gradient(rgba(255,255,255,.55) 1.2px,transparent 1.8px) 0 0/7px 7px",grid:"linear-gradient(rgba(255,255,255,.35) 1px,transparent 1px) 0 0/8px 8px,linear-gradient(90deg,rgba(255,255,255,.35) 1px,transparent 1px) 0 0/8px 8px",
- stars:"radial-gradient(rgba(255,255,255,.9) 1px,transparent 1.6px) 3px 4px/14px 11px,radial-gradient(rgba(255,240,200,.8) 1.2px,transparent 1.8px) 9px 9px/17px 15px",stripe:"repeating-linear-gradient(135deg,rgba(255,255,255,.25) 0 4px,transparent 4px 8px)",
- wave:"radial-gradient(circle at 50% 120%,transparent 4px,rgba(255,255,255,.45) 5px 6px,transparent 7px) 0 0/10px 6px"};   // swatch previews: the same patterns, smaller and stronger
+const TB_SC={navy:"#2e386c",plum:"#4a2f66",berry:"#682a4e",forest:"#22504a",ocean:"#1f4d78",cocoa:"#4b3530",night:"#23252f",cream:"#eee2d2",blush:"#f2d6df",mintl:"#d3ece2",skyl:"#d5e4f4",lilacl:"#e2daf3"};
+const TB_LITE=new Set(["cream","blush","mintl","skyl","lilacl"]);   // light screens: dark title and tab text, dark patterns
+const TB_SP={none:"linear-gradient(transparent,transparent)",dots:"radial-gradient(rgba(var(--pc),.1) 1px,transparent 1.7px) 0 0/22px 22px",
+ grid:"linear-gradient(rgba(var(--pc),.06) 1px,transparent 1px) 0 0/26px 26px,linear-gradient(90deg,rgba(var(--pc),.06) 1px,transparent 1px) 0 0/26px 26px",
+ stars:"radial-gradient(rgba(var(--pc),.5) 1px,transparent 1.5px) 0 0/90px 70px,radial-gradient(rgba(var(--pc),.28) 1.2px,transparent 1.7px) 40px 30px/70px 90px,radial-gradient(rgba(var(--pc),.4) 1.5px,transparent 2px) 20px 50px/130px 110px",
+ stripe:"repeating-linear-gradient(135deg,rgba(var(--pc),.045) 0 14px,transparent 14px 28px)",
+ wave:"radial-gradient(circle at 50% 120%,transparent 14px,rgba(var(--pc),.07) 15px 17px,transparent 18px) 0 0/36px 18px"};
+const TB_SPV={none:"linear-gradient(transparent,transparent)",dots:"radial-gradient(rgba(var(--pc),.55) 1.2px,transparent 1.8px) 0 0/7px 7px",grid:"linear-gradient(rgba(var(--pc),.35) 1px,transparent 1px) 0 0/8px 8px,linear-gradient(90deg,rgba(var(--pc),.35) 1px,transparent 1px) 0 0/8px 8px",
+ stars:"radial-gradient(rgba(var(--pc),.9) 1px,transparent 1.6px) 3px 4px/14px 11px,radial-gradient(rgba(var(--pc),.8) 1.2px,transparent 1.8px) 9px 9px/17px 15px",stripe:"repeating-linear-gradient(135deg,rgba(var(--pc),.25) 0 4px,transparent 4px 8px)",
+ wave:"radial-gradient(circle at 50% 120%,transparent 4px,rgba(var(--pc),.45) 5px 6px,transparent 7px) 0 0/10px 6px"};   // swatch previews: the same patterns, smaller and stronger
 const tbSkin=()=>{const k=S.tabSkin||{};return {fc:TB_FC[k.fc]?k.fc:"lilac",fp:TB_FP[k.fp]?k.fp:"none",sc:TB_SC[k.sc]?k.sc:"navy",sp:TB_SP[k.sp]?k.sp:"dots"}};
-function tabSkinApply(){const k=tbSkin(),d=$("#tabDev"),[c,r]=TB_FC[k.fc];d.style.setProperty("--fbg",TB_FP[k.fp](c));d.style.setProperty("--fr",k.fp==="rainbow"?"#a48ad0":r);d.style.setProperty("--sc",TB_SC[k.sc]);d.style.setProperty("--sp",TB_SP[k.sp])}
+function tabSkinApply(){const k=tbSkin(),d=$("#tabDev"),[c,r]=TB_FC[k.fc];d.classList.toggle("lite",TB_LITE.has(k.sc));d.style.setProperty("--fc",c);d.style.setProperty("--fbg",TB_FP[k.fp](c));d.style.setProperty("--fr",k.fp==="rainbow"?"#a48ad0":r);d.style.setProperty("--sc",TB_SC[k.sc]);d.style.setProperty("--sp",TB_SP[k.sp])}
 function tabSkinUI(){
   const k=tbSkin(),[c]=TB_FC[k.fc],sw=(g,v,bg,on)=>`<button class="sw${on?" on":""}${v==="none"?" none":""}" data-g="${g}" data-v="${v}" style="background:${bg}" aria-label="${v}">${v==="none"?"—":""}</button>`;
   $("#tabSkin").innerHTML=`<h4>${t("tab_skin")}</h4><h5>${t("tab_frame")} · ${t("tab_plain")}</h5><div class="sw-row">${Object.entries(TB_FC).map(([v,[fc]])=>sw("fc",v,fc,k.fc===v)).join("")}</div>
    <h5>${t("tab_frame")} · ${t("tab_pattern")}</h5><div class="sw-row">${Object.keys(TB_FP).map(v=>sw("fp",v,v==="none"?"#fff":TB_FP[v](c),k.fp===v)).join("")}</div>
    <h5>${t("tab_bg")} · ${t("tab_plain")}</h5><div class="sw-row">${Object.entries(TB_SC).map(([v,sc])=>sw("sc",v,sc,k.sc===v)).join("")}</div>
-   <h5>${t("tab_bg")} · ${t("tab_pattern")}</h5><div class="sw-row">${Object.keys(TB_SP).map(v=>sw("sp",v,v==="none"?"#fff":`${TB_SPV[v]},${TB_SC[k.sc]}`,k.sp===v)).join("")}</div>`;
+   <h5>${t("tab_bg")} · ${t("tab_pattern")}</h5><div class="sw-row">${Object.keys(TB_SP).map(v=>sw("sp",v,v==="none"?"#fff":`${TB_SPV[v].replace(/var\(--pc\)/g,TB_LITE.has(k.sc)?"70,50,100":"255,255,255")},${TB_SC[k.sc]}`,k.sp===v)).join("")}</div>`;
 }
 $("#tabCus").addEventListener("click",e=>{e.stopPropagation();const p=$("#tabSkin"),open=p.classList.contains("hidden");if(open)tabSkinUI();p.classList.toggle("hidden",!open);$("#tabCus").classList.toggle("on",open)});
 $("#tabSkin").addEventListener("click",e=>{e.stopPropagation();const b=e.target.closest(".sw");if(!b)return;S.tabSkin=Object.assign(tbSkin(),{[b.dataset.g]:b.dataset.v});tabSkinApply();tabSkinUI();save()});
@@ -11013,9 +11007,7 @@ function tabMount(on){
   dev.classList.toggle("hidden",!on);wins.classList.toggle("tablet",on);wins.classList.remove("closing");dev.classList.remove("lift","drop");
   $("#tabSkin").classList.add("hidden");$("#tabCus").classList.remove("on");
   if(on){
-    tabSkinApply();const P=PAL.player||{};dev.style.setProperty("--sk",P.skin||"#ffe1cf");dev.style.setProperty("--skL",P.skinL||"#fff4ec");dev.style.setProperty("--skD","#e3a988");
-    for(const h of dev.querySelectorAll(".tab-hand"))if(!h.firstChild)h.innerHTML=TAB_HAND;
-    void dev.offsetWidth;dev.classList.add("lift");AUD.sfx("padUp");
+    tabSkinApply();    void dev.offsetWidth;dev.classList.add("lift");AUD.sfx("padUp");
   }
 }
 function tabDrop(){
@@ -11061,7 +11053,7 @@ const TB_PAGE={
   const cells=all.map(e=>{const p=e.cat==="gear"?gParse(e.id):null;
     return `<button class="ii tb-it${invSel===e.k?" sel":""}${invPick.has(e.k)?" pick":""}" data-act="invsel" data-k="${e.k}" data-dnd="${e.k}" style="--rc:${itemColor(e.id)}" title="${itemName(e.id)}"><span class="ii-ic">${itemArt(e.id)}</span>${p?`<span class="tb-it-st" style="--sc:${RARN[p.r-1][2]}">${"★".repeat(p.r)}</span>`:""}${e.cat!=="gear"&&e.qty>1?`<b class="tb-it-q">× ${num(e.qty)}</b>`:""}${e.ref?`<span class="tb-it-rf">+${e.ref}</span>`:""}${e.lock?`<span class="tb-it-lk">${svg("lock")}</span>`:""}</button>`}).join("");
   const top=`<div class="tb-chips">${chips}</div><div class="tb-bar"><span>${fmt("tb_items",{n:all.length})}</span><span class="tb-cap${used>=mx?" full":""}">${fmt("inv_slots",{u:used,m:mx})}</span><span class="grow"></span><button class="tb-btn sm" data-act="invsort" title="${t("inv_sort_tip")}">${sortL}</button></div>`;
-  const foot=(invMulti?`<span class="tb-hint on">${fmt("lt_sel",{n:x.n,t:num(x.total)})}</span><button class="tb-btn sm" data-act="invmulti">${t("lt_cancel")}</button>`:`<span class="tb-hint">${t("tb_inv_hint")}</span>`)
+  const foot=(invMulti?`<span class="tb-hint on">${fmt("lt_sel",{n:x.n,t:num(x.total)})}</span><button class="tb-btn sm" data-act="invmulti">${t("lt_cancel")}</button>`:`<span class="tb-hint" title="${t("tb_inv_hint")}">${t("tb_inv_hint")}</span>`)
     +`<button class="tb-btn sm green" data-act="invexp">${t("lt_expand")}</button><button class="tb-btn sm red" data-act="invsellbtn">${t("lt_sell")}</button>`;
   return [top,`<div class="tb-grid inv-grid${invMulti?" multi":""}">${cells||`<p class="tb-empty">${t("tb_empty")}</p>`}</div>`,foot]},
  status:()=>{
