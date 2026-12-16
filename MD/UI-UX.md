@@ -398,7 +398,7 @@ These three windows, and the **Item Detail** window that opens from them, now us
 
 **Inventory (440 px wide)**
 - Five tabs: **Usable · Equipments · Other · Quest · Cash** (selected tab blue). Rules in `ITEMS.md` (Inventory v19.2).
-- **Blue well** with a **5 × 6 grid** of white cells (30 per page). Items show their art, count, refine and stars; the frame takes the rarity colour.
+- **Blue well** with a **5 × 6 grid** of white cells (30 per page). Items show their art, count, refine and stars; the frame takes the rarity colour. **(v23j: cells are a fixed 56 × 56 px with a 2 px border, spread across the well's width (`justify-content:space-between`, so the gap grows on wider phones: about 7.5 px at 360 px, 15 px at 390 px, 25 px at 430 px); the art comes out about 43 px. Storage keeps its own 10-column grid.)**
 - Footer row 1: green **Expand Slots** (opens the Cash Shop tab) and `Slots x/y` on the left; `◀ Page x/y ▶` with solid triangles on the right.
 - Footer row 2: **Sort** (`Sort by Name / Rarity / Price`) on the left; the hint "Hold & select items for bulk sell." and a red **Sell** button on the right.
 - **Hold an item 0.45 s** to start selecting (ticked in green, the well darkens a little); then tap to add or remove. While selecting, the hint changes to `n selected · total Sc` with a **Cancel** button. A finger that moves more than 10 px cancels the hold, and the click that follows a hold is ignored. On phones the hint text is hidden to save room.
@@ -416,7 +416,7 @@ These three windows, and the **Item Detail** window that opens from them, now us
 Applies to the **Character** equipment slots and the **Inventory** cells (both use the same rules now).
 
 - **Art fills the cell:** the item art is centred and stretched to the cell, with a 5% margin on the left, right and top and 13% at the bottom (room for the stars). Before, the art was a fixed 42 px (Character) or 70% (Inventory) and in Inventory it sat towards the top-left.
-- **Stars (rarity) bottom-centre** in both windows: 11 px (9.5 px on phones), drawn above the art. Before, Character had them at the bottom-left.
+- **Stars (rarity) bottom-centre** in both windows: 11 px (9.5 px on phones), drawn above the art. Before, Character had them at the bottom-left. **(v23j: Inventory cells use 9 px stars so five fit a 56 px cell.)**
 - `Lv` tag stays top-left, refine `+N` top-right, stack count bottom-right; all drawn above the art. **(v19.7: Lv and refine are now corner islands, see §22.)**
 - **Phones:** the five Inventory tabs use 10.5 px text and less padding so "Equipments" is no longer cut to "Equipme…" (checked at 360 px width).
 - Code: one small CSS block inside the `v19.2 light windows` block, marked `v19.3`. No JavaScript changed.
