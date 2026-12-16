@@ -1768,7 +1768,10 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 .P #wins .win.lt{padding:8px}
 .P .win.lt .win-h{font-size:21px}
 .P .lt-namebar{font-size:14px;gap:5px}
-.P .win.lt .eq-board{grid-template-columns:64px minmax(0,1fr) 64px;grid-template-rows:repeat(5,64px);gap:10px 8px;padding:0}
+.P .win.lt .eq-board{grid-template-columns:56px minmax(0,1fr) 56px;grid-template-rows:repeat(5,56px);gap:10px 8px;padding:0}
+/* 56 px worn slots on phones: the doll fits the shorter rows 1-4 (4 x 56 + 3 x 10 = 254 px) and five 9 px stars fit a slot */
+.P .win.lt .eq-doll canvas{max-width:194px}
+.P .win.lt .eqs .cs{font-size:9px;letter-spacing:-.5px}
 .P .win.lt .eq-ic svg{width:28px;height:28px}
 .P .win.lt .cp-v{font-size:26px}
 .P .lt-tabs button{font-size:12.5px}

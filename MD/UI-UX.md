@@ -405,7 +405,7 @@ These three windows, and the **Item Detail** window that opens from them, now us
 
 **Item Detail:** same content and buttons as before, on the light frame: white header card with the item art and name in its rarity colour, white stat and comparison cards, blue main button, red-tinted Discard.
 
-**Phones:** the windows fill the width as before; Character slots 64 px; Status portrait 118 px and the six stats in one column; the Inventory hint is hidden.
+**Phones:** the windows fill the width as before; Character slots 56 × 56 px (v23j, were 64 px; the doll is capped at 194 px wide so it fits rows 1–4 above the CP box); Status portrait 118 px and the six stats in one column; the Inventory hint is hidden.
 
 **Tested:** desktop 1440 × 860 and phone 390 × 844, English and Thai, Beginner and Ranger Lv 99 with gear, hold-select + Sell (3 pieces sold for the right total), Sell with nothing selected, +1 / +10 stat buttons, item detail beside Character, and the whole game inside a sandboxed iframe (no errors).
 
@@ -416,7 +416,7 @@ These three windows, and the **Item Detail** window that opens from them, now us
 Applies to the **Character** equipment slots and the **Inventory** cells (both use the same rules now).
 
 - **Art fills the cell:** the item art is centred and stretched to the cell, with a 5% margin on the left, right and top and 13% at the bottom (room for the stars). Before, the art was a fixed 42 px (Character) or 70% (Inventory) and in Inventory it sat towards the top-left.
-- **Stars (rarity) bottom-centre** in both windows: 11 px (9.5 px on phones), drawn above the art. Before, Character had them at the bottom-left. **(v23j: Inventory cells use 9 px stars so five fit a 56 px cell.)**
+- **Stars (rarity) bottom-centre** in both windows: 11 px (9.5 px on phones), drawn above the art. Before, Character had them at the bottom-left. **(v23j: Inventory cells and the phone Character slots use 9 px stars so five fit a 56 px cell.)**
 - `Lv` tag stays top-left, refine `+N` top-right, stack count bottom-right; all drawn above the art. **(v19.7: Lv and refine are now corner islands, see §22.)**
 - **Phones:** the five Inventory tabs use 10.5 px text and less padding so "Equipments" is no longer cut to "Equipme…" (checked at 360 px width).
 - Code: one small CSS block inside the `v19.2 light windows` block, marked `v19.3`. No JavaScript changed.
