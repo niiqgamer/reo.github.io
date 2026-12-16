@@ -1397,6 +1397,36 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 #wins #tabScr .tb-body.tb-embed.win{flex:1 1 auto;overflow:auto}
 #wins #tabScr .tb-col.win{position:relative;flex:none;width:clamp(250px,29%,320px);display:flex;flex-direction:column;padding:14px 14px 12px;border-radius:24px;background:#fffaf5;box-shadow:none}
 #tabScr .tb-col .inf-act{flex-wrap:wrap;justify-content:flex-end;row-gap:6px}
+/* v23k: loose Item Info layout (tablet column / drawer only): more air between the parts, same sizes */
+#tabScr .tb-ib{display:flex;flex-direction:column}
+#tabScr .tb-ib>.det{flex:1 0 auto;display:flex;flex-direction:column}
+.inf.loose{flex:1 0 auto;display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:2px 2px 0}
+.inf.loose .inf-top{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center}
+.inf.loose .inf-hd{min-width:0;display:flex;flex-direction:column;gap:6px}
+.inf.loose .inf-name{font-size:17px}
+.inf.loose .inf-tags,.inf.loose .inf-req{margin:0;gap:4px}
+.inf.loose .inf-pill{line-height:16px;padding:0 7px}
+.inf.loose .inf-mid{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center}
+.inf.loose .inf-lock{height:28px}
+.inf.loose .inf-hr{margin:0}
+.inf.loose .inf-body{display:flex;flex-direction:column;gap:6px}
+.inf.loose .inf-cmp-h,.inf.loose .inf-cmp-n{font-size:12px;margin:0}
+.inf.loose .inf-cmp-n{margin-bottom:4px}
+.inf.loose .inf-rows{padding:10px 14px;border:1.5px solid var(--w-line);border-radius:14px;background:var(--w-card);gap:2px}
+.inf.loose .inf-rows>div{font-size:13.5px;line-height:24px;gap:10px}
+.inf.loose .inf-rows .o{font-size:12.5px}
+.inf.loose .inf-rows.cmp>div{grid-template-columns:minmax(0,1fr) auto 52px}
+.inf.loose .inf-rows:not(.cmp)>div{grid-template-columns:minmax(0,1fr) auto}.inf.loose .inf-rows:not(.cmp) i{display:none}
+.inf.loose .inf-body>.inf-hr{display:none}
+.inf.loose .inf-set{margin-top:6px}
+.inf.loose .inf-set{display:flex;flex-direction:column;align-items:flex-start;gap:3px;font-size:12px;line-height:1.5}
+.inf.loose .inf-set .inf-pill{margin-bottom:3px}
+.inf.loose .inf-set>div{max-width:100%}
+.inf.loose .inf-desc{margin:0;font-size:13px;line-height:1.6}
+.inf.loose .inf-price{justify-content:flex-start}
+.inf.loose .inf-price .inf-pill{line-height:24px;padding:0 12px;border-radius:10px;font-size:11.5px}
+.inf.loose .inf-act{margin-top:auto;padding-top:8px;gap:8px}
+.inf.loose .inf-b{height:34px;padding:0 14px;border-radius:9px;font-size:12px}
 .tb-ph{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;color:var(--ti2);font-size:13px;padding:0 20px}
 .tb-ph svg{width:42px;height:42px;stroke:#cdb9e6;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .tb-main.inv .tb-chip{padding:0 11px;height:30px;font-size:12.5px}
@@ -6169,6 +6199,7 @@ function sortInventory(mode){
 }
 /* v19.4: Item Info window (after the user's reference): icon + LOCK on the left, white info card on the right, action row under the card. Fixed 360 x 550, no scroll. */
 let detCmp=false;   // Compare ON / OFF, kept for the session
+let infLoose=false;   // v23k: true while the tablet renders its Item Info column / drawer
 const INF_STAT_K=["atk","matk","def","hp","sp","hit","flee","crit","hardDef"],INF_PCT_K=["atkPct","matkPct","defPct","hpPct","healPct"];
 const ucf=k=>k[0].toUpperCase()+k.slice(1);
 /* rows for the stat table: [{label,val}] or, compared, [{label,old,nw,diff,cls}] (unchanged lines are kept, with "-") */
@@ -6194,13 +6225,13 @@ const infPill=(txt,bg,cls)=>`<span class="inf-pill${cls?" "+cls:""}"${bg?` style
 const INF_CAT={use:"var(--w-blue)",mat:"var(--w-pill)",quest:"#a8780e",cash:"#7a3fc8"};
 function invDetail(e){
   const isG=e.cat==="gear",col=itemColor(e.id),touch=matchMedia("(pointer:coarse)").matches;
-  let card="";
+  let card="",head="";
   if(isG){
     const p=gParse(e.id),rar=RARN[p.r-1],rc=p.r===1?"var(--w-ink2)":rar[2];
     card+=`<div class="inf-name" style="color:${rc}">${esc(itemName(e.id))}${e.ref?` <span class="inf-ref">+${e.ref}</span>`:""}</div>`;
     card+=`<div class="inf-tags"><span class="inf-stars" style="color:${rc}">${"★".repeat(p.r)}</span>${infPill(LP(rar).toUpperCase(),rc)}${infPill(t("sl_"+equipSlotOf(e.id)).toUpperCase(),"#12a39a")}</div>`;
     card+=`<div class="inf-req"><span>${t("inf_req")}</span>${gReqs(e.id).map((r,i)=>infPill(i===0?"LV"+p.L:i===1?t("ar_"+p.arch).toUpperCase():PRIMARY[p.arch].toUpperCase()+Math.round(p.L*.5+6),r.ok||e.equipped?"var(--w-pill)":"#d23a4a")).join("")}</div>`;
-    card+=`<div class="inf-hr"></div>`;
+    head=card;card="";
     const old=e.equipped?null:S.equip[equipSlotOf(e.id)],cmp=detCmp&&!e.equipped;
     if(cmp)card+=`<div class="inf-cmp-h">${t("inf_cmp_with")}</div><div class="inf-cmp-n">${old?esc(itemName(old.id))+(old.ref?" +"+old.ref:""):t("inf_cmp_none")}</div>`;
     const rows=infRows({id:e.id,ref:e.ref||0,roll:e.roll},old,cmp);
@@ -6209,11 +6240,12 @@ function invDetail(e){
   }else{
     const d=ITEMDB[e.id],cc=INF_CAT[e.cat]||"var(--w-pill)";
     card+=`<div class="inf-name" style="color:${e.cat==="use"?"var(--w-blue)":"var(--w-ink)"}">${esc(itemName(e.id))}</div>`;
-    card+=`<div class="inf-tags">${infPill(t("inf_c_"+e.cat).toUpperCase(),cc)}${e.cat==="use"?`<span class="inf-hint">${t(touch?"inf_dtap_use":"inf_dbl_use")}</span>`:""}</div><div class="inf-hr"></div>`;
+    card+=`<div class="inf-tags">${infPill(t("inf_c_"+e.cat).toUpperCase(),cc)}${e.cat==="use"?`<span class="inf-hint">${t(touch?"inf_dtap_use":"inf_dbl_use")}</span>`:""}</div>`;
+    head=card;card="";
     card+=`<p class="inf-desc">${itemDesc(e.id)}</p>`;
   }
   const q=isG?1:Math.max(1,Math.min(invQ,e.qty)),price=itemPrice(e.id,e.ref);
-  card+=`<div class="inf-hr end"></div><div class="inf-price">${infPill(e.cat==="quest"?"—":`${num(price*q)} Scandium`,"#a8780e")}</div>`;
+  const priceH=`<div class="inf-price">${infPill(e.cat==="quest"?"—":`${num(price*q)} Scandium`,"#a8780e")}</div>`;
   const icon=`<button class="inf-ic" data-act="infdbl" data-k="${e.k}" title="${itemName(e.id)}">${itemArt(e.id)}</button>`;
   const lock=isG?`<button class="inf-lock${e.lock?" on":""}" data-act="invlock">${svg("lock")}${t(e.lock?"inf_locked":"inf_lock")}</button>`:"";
   let act;
@@ -6224,7 +6256,10 @@ function invDetail(e){
     act=isG?`<button class="inf-b ${detCmp?"green":"blue"}" data-act="detcmp">${t(detCmp?"inf_cmp_on":"inf_cmp_off")}</button><span class="grow"></span>${sell}`
       :`<span class="grow"></span><div class="inf-qty"><button data-act="invq" data-d="-1">−</button><b>${q}</b><button data-act="invq" data-d="1">+</button><button class="mx" data-act="invq" data-d="max">${t("btn_max")}</button></div>${sell}`;
   }
-  return `<div class="inf"><div class="inf-l">${icon}${lock}</div><div class="inf-r"><div class="inf-card">${card}</div><div class="inf-act">${act}</div></div></div>`;
+  /* v23k: in the tablet's Item Info column the same parts are laid out loosely: icon + name / tags / REQ on top, LOCK under the icon,
+     the stat table in its own box, the price under the set, and the buttons pinned to the bottom */
+  if(infLoose)return `<div class="inf loose"><div class="inf-top">${icon}<div class="inf-hd">${head}</div></div>${lock?`<div class="inf-mid">${lock}<div class="inf-hr"></div></div>`:`<div class="inf-hr"></div>`}<div class="inf-body">${card}</div><div class="inf-hr"></div>${priceH}<div class="inf-act">${act}</div></div>`;
+  return `<div class="inf"><div class="inf-l">${icon}${lock}</div><div class="inf-r"><div class="inf-card">${head}<div class="inf-hr"></div>${card}<div class="inf-hr end"></div>${priceH}</div><div class="inf-act">${act}</div></div></div>`;
 }
 /* double-click (double-tap) on a cell or on the Item Info icon: use a consumable, equip a piece */
 let _dblK=null,_dblT=0,_dblXY=null;
@@ -11135,8 +11170,10 @@ function tabRender(){
   const scr=$("#tabScr"),old=scr.querySelector(".tb-body"),key=winId+"|"+(winId==="inv"?invTab:""),top=old&&_tabKey===key?old.scrollTop:0;
   const own=TB_PAGE[winId==="status"?"char":winId],[strip,body,foot]=own?own():["",WIN[winId](),""];
   const inv=winId==="inv",de=inv&&detEntry();
+  infLoose=true;
   const info=inv?`<aside class="tb-col win lt tb-embed"><div class="tb-ih"><b>${esc(winTitle("itemdet"))}</b>${de?`<button class="tb-ix" data-act="tbx" aria-label="Close">×</button>`:""}</div>${de?`<div class="tb-ib">${WIN.itemdet()}</div>`:`<div class="tb-ph">${svg("bag")}<span>${t("inv_pick")}</span></div>`}</aside>`
     :winDet&&detOk()?`<aside class="tb-info win lt tb-embed" data-d="${winDet}"><div class="tb-ih"><b>${esc(winTitle(winDet))}</b><button class="tb-ix" data-act="tbx" aria-label="Close">×</button></div><div class="tb-ib">${WIN[winDet]()}</div></aside>`:"";
+  infLoose=false;
   const html=`${tbChar(winId==="inv"||winId==="char")}<section class="tb-main ${winId}"><div class="tb-mh"><h2>${esc(TB_PAGE[winId]?tbName(winId):winTitle(winId))}</h2>${tbCur()}</div>${strip?`<div class="tb-strip">${strip}</div>`:""}
    <div class="tb-body${own?"":" win lt tb-embed"}" data-p="${winId}">${body}</div>${foot?`<div class="tb-foot">${foot}</div>`:""}</section>${info}`;
   if(_tabKey===key&&scr.firstChild)setHTML(scr,html);else scr.innerHTML=html;   // v23j: the same page is patched in place (live HP / EXP updates no longer rebuild it)
