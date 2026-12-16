@@ -51,7 +51,11 @@
 - Equipment: 5 classes × 10 slots × 10 tiers × 5 rarities = **2,500** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
 
-## Changes in v23h (this update)
+## Changes in v23i (this update)
+- **Menu tablet (NIIQ, test).** In landscape the 3 × 3 menu now sits on a tablet, REO Pad. Lifting it swings it up from the screen edge, the screen turns on and the buttons pop in; lowering it turns the screen off and swings it down, leaving a "Menu" button. New sounds `padUp` / `padDown`. Portrait keeps the bottom bar. `UI-UX.md` §32, wiki.
+- **Tablet windows (NIIQ, test).** In landscape the eight menu pages open on one big tablet held in both hands ("My Tablet"): tabs along the top, character card on the left (worn slots on Character and Inventory), the page on the right. New layouts for Inventory, Status and Character; Skills, Quests, Social, Shop and Settings keep their content in the tablet's colours for now. It swings up on open and down on close; the hotbar stays usable. Portrait keeps the old windows. `UI-UX.md` §32b, wiki. Follow-up: the character card is the narrow one on every page; Inventory has three columns (worn slots / items / Item Info); item cards lost the rarity-coloured ring. Then: Character and Status merged into one tab, Character Stats; worn slots are rounded squares; item cards back to 72 px with readable stars; a palette button next to "My Tablet" sets the frame and screen colour and pattern (`S.tabSkin`). Last: the hands are gone (the tablet only swings up and down); Inventory always shows 5 × 4 items; the tabs and title follow the colour set, with five light screen colours added. Then: the item grid fills the page (5 columns × 4 rows sharing its width and height, 10 px gaps, dashed empty cells), item icons are 34 px like the worn slots, the Thai name of Inventory is now "ไอเท็ม" (was "คลังของ"), and the Item Info column is flat (no soft shadow).
+
+## Changes in v23h
 - **Pixel hero faces redrawn at the fine resolution (NIIQ).** Eyes, nose, mouth and blush now use the 96 × 128 grid instead of 2 × 2 blocks: arched lashes, catch-lights on both eyes, a 4-tone iris, a small nose and a mouth with a lip, in the front, SE / SW and side views (blinks too). See PIXEL-HEROES.md.
 
 ## Changes in v23g

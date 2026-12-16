@@ -1208,6 +1208,203 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 .P #menu{grid-template-columns:repeat(8,1fr)}
 .P .mb span{font-size:8.6px}
 
+/* ---- menu tablet (v23i, test): the menu sits on a handheld tablet that is lifted up and lowered ---- */
+#pad{position:relative;padding:8px 8px 13px;border-radius:20px;background:linear-gradient(165deg,#3a4170,#1a1f3d 46%,#0d1028);border:1px solid rgba(160,175,255,.28);box-shadow:0 16px 34px rgba(4,6,20,.5),0 2px 0 rgba(255,255,255,.08) inset,0 -2px 0 rgba(0,0,0,.35) inset;transform-origin:50% 100%;pointer-events:auto}
+#pad::before{content:"";position:absolute;top:3px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#7fa2ff,#1b2350 70%)}
+#pad::after{content:"";position:absolute;bottom:5px;left:50%;width:30px;height:3px;margin-left:-15px;border-radius:2px;background:rgba(190,200,255,.35)}
+.pad-scr{position:relative;overflow:hidden;border-radius:13px;background:var(--panel);box-shadow:0 0 0 1px rgba(0,0,0,.4),0 0 14px rgba(110,140,255,.25)}
+.pad-scr::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(118deg,rgba(255,255,255,.16) 0,rgba(255,255,255,.05) 30%,transparent 31%,transparent 100%)}
+.pad-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 9px 0;font-size:9.5px;line-height:12px;color:var(--ink2)}
+.pad-top b{font-weight:600;letter-spacing:.06em;color:var(--accent)}
+.pad-top span{display:flex;align-items:center;gap:5px}.pad-top i{font-style:normal}
+.pad-bat{position:relative;width:14px;height:7px;border:1px solid currentColor;border-radius:2px;opacity:.8}
+.pad-bat::before{content:"";position:absolute;inset:1px 3px 1px 1px;border-radius:1px;background:#3ec27a}
+.pad-bat::after{content:"";position:absolute;right:-3px;top:1.5px;width:1.5px;height:2.5px;background:currentColor}
+#pad #menu{background:none;border:0;box-shadow:none;border-radius:0;-webkit-backdrop-filter:none;backdrop-filter:none;padding:6px 8px 8px}
+.pad-line{position:absolute;inset:0;z-index:3;pointer-events:none;background:#04060f;opacity:0}
+.pad-line::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:#cfe0ff;box-shadow:0 0 12px 3px #8fb0ff;transform:scaleX(0);opacity:0}
+#botR.menu-off #pad{display:none}
+.L #pad .mb[data-w=status]{display:none}
+#pad.lift{animation:padUp .62s cubic-bezier(.22,.9,.3,1.12) both}
+#pad.lift .pad-line{animation:scrOff .5s ease-out .2s both reverse}
+#pad.lift .pad-line::after{animation:scrLine .5s ease-out .2s both reverse}
+#pad.lift .mb,#pad.lift .pad-top{animation:mbIn .32s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(.5s + var(--i,0) * 45ms)}
+#pad.drop{animation:padDown .46s cubic-bezier(.55,0,.8,.3) .14s both}
+#pad.drop .pad-line{animation:scrOff .3s ease-in both}
+#pad.drop .pad-line::after{animation:scrLine .3s ease-in both}
+@keyframes padUp{0%{transform:perspective(760px) translateY(118%) rotateX(64deg) scale(.8);opacity:0}18%{opacity:1}68%{transform:perspective(760px) translateY(-5%) rotateX(-7deg) scale(1.02)}86%{transform:perspective(760px) translateY(1%) rotateX(2deg) scale(1)}100%{transform:none;opacity:1}}
+@keyframes padDown{0%{transform:none;opacity:1}22%{transform:perspective(760px) translateY(-4%) rotateX(-5deg)}82%{opacity:1}100%{transform:perspective(760px) translateY(118%) rotateX(64deg) scale(.8);opacity:0}}
+@keyframes scrOff{0%{opacity:0}40%{opacity:.9}100%{opacity:1}}
+@keyframes scrLine{0%{opacity:0;transform:scaleX(1) scaleY(18)}45%{opacity:1;transform:scaleX(1) scaleY(1)}85%{opacity:1;transform:scaleX(.04) scaleY(1)}100%{opacity:0;transform:scaleX(0)}}
+@keyframes mbIn{from{opacity:0;transform:translateY(7px) scale(.78)}}
+#botR.pad-dropping #menuTog{visibility:hidden}
+#menuTog.pad-tog{height:30px;padding:0 11px 0 9px;font-weight:600;color:var(--ink)}
+#menuTog.pad-tog svg{width:17px;height:17px}
+#botR:not(.menu-off) #menuTog.pad-tog{height:24px;padding:0 8px}
+.P #pad,.P .pad-scr,.P #botR.menu-off #pad{display:contents}
+.P .pad-top,.P .pad-line,.P #pad::before,.P #pad::after,.P .pad-scr::after{display:none}
+.P #pad #menu{background:var(--panel);border:1px solid var(--line);border-bottom:0;box-shadow:var(--shadow);border-radius:16px 16px 0 0;padding:4px 4px 6px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+/* ---- tablet windows (v23i, test): in landscape the menu windows open on a big tablet held in both hands ---- */
+#wins.tablet{z-index:40;pointer-events:auto;background:rgba(16,12,44,.36);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:tabBgIn .3s ease both;padding:8px 0 76px}
+#wins.tablet.closing{animation:tabBgOut .45s ease both;pointer-events:none}
+@keyframes tabBgIn{from{background:rgba(16,12,44,0);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0)}}
+@keyframes tabBgOut{to{background:rgba(16,12,44,0);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0)}}
+#tabDev{--fc:#c9b9ea;--fr:#9482c6;--fbg:var(--fc);--sc:#2e386c;--sp:none;--pc:255,255,255;--tt:#fff;--tb:color-mix(in srgb,var(--sc),#fff 20%);--tbs:color-mix(in srgb,var(--sc),#000 35%);position:relative;flex:none;pointer-events:auto;width:min(1180px,calc(100% - 40px));height:min(700px,100%);display:flex;flex-direction:column;padding:8px 18px 20px;border-radius:46px;transform-origin:50% 100%;
+ background:var(--fbg);border:8px solid transparent;box-shadow:0 0 0 3px var(--fr),0 6px 0 3px color-mix(in srgb,var(--fr),#000 18%),0 30px 70px rgba(8,6,30,.6)}
+.tab-bg{position:absolute;inset:0;border-radius:38px;pointer-events:none;background:var(--sp),linear-gradient(180deg,color-mix(in srgb,var(--sc),#fff 12%),var(--sc) 60%,color-mix(in srgb,var(--sc),#000 10%));box-shadow:inset 0 0 0 2px rgba(255,255,255,.1),inset 0 10px 24px rgba(255,255,255,.06)}
+#tabDev.lite #tabTitle{text-shadow:none}
+#tabDev.lite{--pc:70,50,100;--tt:#3d3354;--tb:color-mix(in srgb,var(--sc),#000 11%);--tbs:color-mix(in srgb,var(--sc),#000 30%)}
+.tab-head,#tabScr{position:relative;z-index:1}
+.tab-head{z-index:3}
+.tab-cus{flex:none;width:34px;height:34px;margin-left:2px;border-radius:11px;border:0;display:grid;place-items:center;background:var(--tb);color:var(--tt);cursor:pointer;box-shadow:0 2px 0 var(--tbs)}
+.tab-cus:hover,.tab-cus.on{filter:brightness(1.12)}
+.tab-cus svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tab-skin{position:absolute;left:46px;top:56px;z-index:8;width:330px;padding:14px 16px;border-radius:20px;background:#fffaf5;color:#3d3354;box-shadow:0 18px 40px rgba(10,6,30,.45),0 0 0 1px #eadfd4;animation:tbInfo .18s ease both}
+.tab-skin.hidden{display:none}
+.tab-skin h4{margin:0 0 10px;font-size:15px;font-weight:800}
+.tab-skin h5{margin:10px 0 6px;font-size:12px;font-weight:800;color:#8a7f9c}
+.tab-skin .sw-row{display:flex;flex-wrap:wrap;gap:7px}
+.tab-skin .sw{width:30px;height:30px;border-radius:9px;border:0;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15);padding:0}
+.tab-skin .sw.on{box-shadow:0 0 0 2px #fffaf5,0 0 0 4px #5b4a80}
+.tab-skin .sw.none{background:#fff;color:#8a7f9c;font-size:16px;line-height:30px}
+#tabDev.hidden{display:none}
+#tabDev::before{content:"";position:absolute;top:-8px;left:18%;right:18%;height:4px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,transparent,#f4edff 12%,#f4edff 88%,transparent)}
+#tabDev::after{content:"";position:absolute;bottom:-6px;left:50%;width:120px;height:4px;margin-left:-60px;border-radius:3px;background:#efe6ff;box-shadow:0 1px 0 #8e7cc0}
+.tab-head{display:flex;align-items:center;gap:8px;height:58px;flex:none;padding:0 2px 4px}
+.tab-logo{width:36px;height:36px;flex:none;border-radius:50%;background:radial-gradient(circle at 35% 32%,#ffd8a8,#f08a5d 46%,#c4503a 80%);box-shadow:0 2px 0 rgba(0,0,0,.25);position:relative}
+.tab-logo::after{content:"";position:absolute;left:-7px;right:-7px;top:15px;height:7px;border-radius:50%;border:2.5px solid #ffcf6a;border-top-color:transparent;transform:rotate(-16deg)}
+#tabTitle{font-size:25px;font-weight:800;color:var(--tt);letter-spacing:.01em;text-shadow:0 2px 0 rgba(10,8,40,.35);white-space:nowrap}
+#tabTabs{display:flex;gap:7px;margin-left:auto;min-width:0;overflow-x:auto;scrollbar-width:none;padding:4px 2px 6px}
+.tab-t{display:flex;align-items:center;gap:6px;flex:none;height:38px;padding:0 13px 0 10px;border-radius:13px;border:0;background:linear-gradient(color-mix(in srgb,var(--tb),#fff 10%),var(--tb));color:var(--tt);font:inherit;font-weight:700;font-size:13px;cursor:pointer;box-shadow:0 3px 0 var(--tbs),inset 0 1px 0 rgba(255,255,255,.22);transition:transform .12s}
+.tab-t svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tab-t:hover{transform:translateY(-1px);filter:brightness(1.1)}
+.tab-t.on{background:linear-gradient(color-mix(in srgb,var(--fc),#fff 78%),color-mix(in srgb,var(--fc),#fff 52%));color:color-mix(in srgb,var(--fr),#000 58%);box-shadow:0 3px 0 var(--fr),inset 0 1px 0 #fff}
+.tab-x{flex:none;width:40px;height:40px;margin-left:4px;border-radius:50%;border:0;background:linear-gradient(color-mix(in srgb,var(--tb),#fff 10%),var(--tb));color:var(--tt);font-size:24px;line-height:1;cursor:pointer;box-shadow:0 3px 0 var(--tbs),inset 0 1px 0 rgba(255,255,255,.22)}
+.tab-x:hover{filter:brightness(1.15)}
+#tabScr{position:relative;flex:1 1 auto;min-height:0;display:flex;gap:16px;--ti:#3d3354;--ti2:#8a7f9c;--tl:#eadfd4;--tp:#5b4a80;color:var(--ti)}
+#ui.tab-up #botC{z-index:41}
+/* character card */
+.tb-card{flex:none;width:clamp(250px,27%,300px);display:flex;flex-direction:column;border-radius:24px;padding:14px 12px 12px;background:linear-gradient(170deg,#cdbfe9,#e9d9ec 55%,#f6e6e8);box-shadow:0 4px 0 rgba(20,14,50,.25),inset 0 1px 0 rgba(255,255,255,.6);min-height:0}
+.tb-ch{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex:none}
+.tb-nm b{display:block;font-size:21px;font-weight:800;line-height:1.1;color:#3a2f55}
+.tb-nm small{display:flex;align-items:center;gap:4px;margin-top:3px;font-size:12.5px;color:#7b6c99}
+.tb-nm small svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tb-lv{flex:none;padding:3px 11px;border-radius:11px;background:#6c5b92;color:#fff;font-weight:800;font-size:13px}
+.tb-stage{flex:1 1 auto;min-height:0;display:flex;align-items:stretch;gap:6px;margin:8px 0}
+.tb-card.slots .tb-halo{width:min(100%,150px)}
+.tb-sl{flex:none;display:flex;flex-direction:column;justify-content:space-between;gap:4px}
+.tb-eq{position:relative;width:56px;height:56px;flex:none;aspect-ratio:1;border-radius:14px;border:0;cursor:pointer;display:grid;place-items:center;padding:0;background:linear-gradient(#fffaf4,#f3e8dc);box-shadow:0 3px 0 #d7c3b0,inset 0 1px 0 #fff;color:#b3a6c4}
+.tb-eq svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tb-eq.empty{background:rgba(255,255,255,.28);box-shadow:none;border:2px dashed rgba(122,104,160,.35)}
+.tb-eq-ic{width:34px;height:34px;display:block;margin-top:2px}.tb-eq-ic svg{width:100%;height:100%}
+.tb-eq:not(.empty)::after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:3px;border-radius:2px;background:var(--rc);pointer-events:none}
+.tb-eq-lv{position:absolute;left:5px;top:3px;font-size:9px;font-weight:800;color:#7b6c99}
+.tb-eq-rf{position:absolute;right:5px;top:4px;font-size:10px;font-weight:800;color:#c0751a}
+.tb-eq.sel,.tb-eq:hover{transform:translateY(-1px);box-shadow:0 3px 0 #d7c3b0,0 0 0 3px #8f7bc8}
+.tb-doll{position:relative;flex:1 1 auto;min-width:0;display:grid;place-items:center}
+.tb-doll canvas{position:relative;width:100%;max-width:230px;max-height:100%;aspect-ratio:260/340;display:block}
+.tb-halo{position:absolute;left:50%;top:50%;width:min(92%,230px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:2px solid rgba(255,255,255,.55);background:radial-gradient(circle,rgba(255,255,255,.35),transparent 70%)}
+.tb-cf{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tb-cp{display:flex;align-items:baseline;gap:6px;padding:5px 12px;border-radius:12px;background:rgba(255,255,255,.55)}
+.tb-cp em{font-style:normal;font-size:11px;font-weight:800;color:#7b6c99}.tb-cp b{font-size:20px;font-weight:800;color:#3a2f55}
+.tb-job{font-size:12.5px;font-weight:700;color:#7b6c99}
+/* page card */
+.tb-main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;border-radius:24px;padding:16px 20px 12px;background:linear-gradient(#fffaf5,#f9efe7);box-shadow:0 4px 0 rgba(20,14,50,.25),inset 0 1px 0 #fff}
+.tb-mh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:none}
+.tb-mh h2{margin:0;font-size:23px;font-weight:800;color:var(--ti);white-space:nowrap}
+.tb-main.inv .tb-cur span{font-size:0}.tb-main.inv .tb-cur b{font-size:13.5px}
+.tb-cur{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--ti2)}
+.tb-cur span{display:flex;align-items:center;gap:5px}.tb-cur b{font-size:13.5px;color:var(--ti)}
+.tb-cur em{width:1px;height:14px;background:var(--tl)}
+.tb-coin{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18)}
+.tb-coin.sc{background:radial-gradient(circle at 35% 30%,#fff2b0,#f2b62c 60%,#c98612)}
+.tb-coin.y{background:radial-gradient(circle at 35% 30%,#d6fff4,#36c9b0 60%,#1b8c80)}
+.tb-strip{flex:none;margin-top:12px}
+.tb-body{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;margin-top:12px;padding:2px 4px 6px 2px;scrollbar-width:thin}
+.tb-foot{flex:none;display:flex;align-items:center;gap:8px;margin-top:8px;padding-top:8px;border-top:1px solid var(--tl)}
+.tb-hint{flex:1 1 auto;min-width:0;font-size:12px;color:var(--ti2)}.tb-hint.on{color:var(--tp);font-weight:700}
+.tb-chips{display:flex;gap:6px;flex-wrap:wrap}
+.tb-chip{height:32px;padding:0 14px;border-radius:12px;border:0;background:#efe5ea;color:#5d5072;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.tb-chip:hover{background:#e6d9e2}.tb-chip.on{background:var(--tp);color:#fff;box-shadow:0 2px 0 #3d3060}
+.tb-bar{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:12.5px;color:var(--ti2)}
+.tb-cap{padding:2px 9px;border-radius:9px;background:#f1e7df;font-weight:700}.tb-cap.full{background:#fde3e6;color:#c8364a}
+.tb-btn{height:34px;padding:0 14px;border-radius:12px;border:0;background:#fff;color:var(--tp);font:inherit;font-weight:700;font-size:13px;cursor:pointer;box-shadow:0 2px 0 #dccbbd,inset 0 0 0 1px #eadccf;white-space:nowrap}
+.tb-btn.sm{height:30px;padding:0 12px;font-size:12.5px}
+.tb-btn:hover{filter:brightness(.97)}
+.tb-btn.on,.tb-btn.pri{background:var(--tp);color:#fff;box-shadow:0 2px 0 #3d3060}
+.tb-btn.green{background:#4fae76;color:#fff;box-shadow:0 2px 0 #2f7b50}
+.tb-btn.red{background:#e0646f;color:#fff;box-shadow:0 2px 0 #a8404a}
+.tb-btn.gold{background:linear-gradient(#ffe29a,#f2b84b);color:#5a3a06;box-shadow:0 2px 0 #b9852a}
+/* inventory */
+#tabScr .tb-body[data-p=inv]{container-type:size}
+#tabScr .tb-body[data-p=inv]{padding:3px 4px 5px 3px}
+/* v23i: five columns share the width and four rows share the height, so 20 items fill the page edge to edge */
+#tabScr .tb-grid{--gap:10px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:max(48px,calc((100cqh - 3 * var(--gap)) / 4));gap:var(--gap);padding:0;background:none;border:0}
+#tabScr .tb-it{position:relative;width:auto;height:auto;aspect-ratio:auto;border-radius:15px;border:1.5px solid #eadccf;padding:0;cursor:pointer;display:grid;place-items:center;background:#fffcf8;box-shadow:0 3px 0 #e6d6c8;filter:none}
+#tabScr .tb-it .ii-ic{width:34px;height:34px;display:block}#tabScr .tb-it .ii-ic svg{width:100%;height:100%}
+#tabScr .tb-it .ii-ic svg{filter:none}
+#tabScr .tb-it:has(.tb-it-st) .ii-ic{transform:translateY(-5px)}
+#tabScr .tb-it:hover{border-color:#cdb9e6;filter:none}
+#tabScr .tb-it.sel{border-color:var(--tp);box-shadow:0 3px 0 #e6d6c8,0 0 0 2px var(--tp)}
+#tabScr .tb-it.pick{border-color:#e0646f;box-shadow:0 3px 0 #e6d6c8,0 0 0 2px #e0646f;background:#fff4f5}
+#tabScr .tb-it-q{position:absolute;right:6px;bottom:3px;font-size:11.5px;font-weight:800;color:var(--ti);background:none;text-shadow:none}
+#tabScr .tb-it-st{position:absolute;left:0;right:0;bottom:2px;text-align:center;font-size:12px;line-height:1;letter-spacing:0;color:var(--sc);-webkit-text-stroke:.6px #4a3d66;text-shadow:0 1px 0 rgba(40,30,70,.45);font-weight:700}
+.tb-it-rf{position:absolute;right:7px;top:5px;font-size:11px;font-weight:800;color:#c0751a}
+.tb-it-lk{position:absolute;left:6px;top:6px;width:14px;height:14px;color:var(--ti2)}.tb-it-lk svg{width:100%;height:100%;stroke:currentColor;fill:none;stroke-width:2}
+.tb-ph{border-radius:15px;border:1.5px dashed #eadccf;background:rgba(255,252,248,.45)}
+.tb-empty{grid-column:1/-1;margin:30px 0;text-align:center;color:var(--ti2)}
+/* status */
+.tb-pts{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1px var(--tl);font-size:13.5px;font-weight:700}
+.tb-pts>b{font-size:20px;color:var(--tp)}
+.tb-sts{display:flex;flex-direction:column;gap:7px}
+.tb-st{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1px var(--tl)}
+.tb-badge{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--bc);color:#fff;font-weight:800;font-size:15px;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18)}
+.tb-stn{flex:1 1 auto;min-width:0}.tb-stn b{font-size:14.5px}.tb-stn b em{font-style:normal;font-weight:600;font-size:12px;color:var(--ti2);margin-left:3px}
+.tb-stn small{display:block;font-size:11.5px;color:var(--ti2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-stv{flex:none;min-width:58px;text-align:right;font-size:21px;font-weight:800}.tb-stv em{font-style:normal;font-size:12px;color:#2f9a5e;margin-left:2px}
+.tb-stc{flex:none;width:48px;font-size:11.5px;color:var(--ti2)}
+.tb-add{flex:none;height:30px;min-width:40px;padding:0 8px;border-radius:10px;border:0;background:var(--tp);color:#fff;font:inherit;font-weight:800;font-size:13px;cursor:pointer;box-shadow:0 2px 0 #3d3060}
+.tb-add:disabled{opacity:.35;cursor:default;box-shadow:none}
+.tb-sec{margin:16px 0 8px;font-size:16px;font-weight:800}
+.tb-sds{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tb-sd{display:flex;justify-content:space-between;gap:8px;padding:6px 11px;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1px var(--tl);font-size:12.5px}
+.tb-sd span{color:var(--ti2)}.tb-sd b{font-weight:800}
+/* character page */
+.tb-box{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1px var(--tl)}
+.tb-lvrow{display:grid;grid-template-columns:62px 34px 1fr 110px;align-items:center;gap:8px;font-size:13px}
+.tb-lvrow span{color:var(--ti2);font-weight:700}.tb-lvrow b{font-size:17px}.tb-lvrow em{font-style:normal;text-align:right;color:var(--ti2);font-weight:700}
+.tb-xp{height:12px;border-radius:6px;background:#efe5ea;overflow:hidden}.tb-xp i{display:block;height:100%;border-radius:inherit;background:var(--xc)}
+.tb-list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.tb-li{display:flex;align-items:center;justify-content:space-between;height:44px;padding:0 14px;border-radius:14px;border:0;background:#fff;box-shadow:inset 0 0 0 1px var(--tl);color:var(--ti);font:inherit;font-weight:700;cursor:pointer}
+.tb-li span{display:flex;align-items:center;gap:8px}.tb-li svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tb-li em{font-style:normal;font-size:11.5px;padding:2px 9px;border-radius:9px;background:#efe5ea;color:var(--ti2)}
+/* pages that still use their window content, and the item / skill info drawer: same look, no window frame */
+#wins #tabScr .tb-embed.win{position:static;transform:none;display:block;width:auto;min-width:0;max-height:none;padding:0;border:0;border-radius:0;background:none;box-shadow:none;zoom:1;flex:none;
+ --w-bg:#fbf4ee;--w-card:#fff;--w-edge:#fff;--w-line:#eadfd4;--w-grey:#d8cabd;--w-ink:#3d3354;--w-ink2:#8a7f9c;--w-blue:#6a58a0;--w-blue2:#54457f;--w-hover:#f4ecf9;--w-soft:#efe6f7;--w-sec2:#8a76b6;
+ --w-row:#b4a6c8;--w-rowh:#a596bb;--w-stripe1:#eadfd4;--w-stripe2:#f3ebe3;--w-pill:#5b4a80;--w-btn-dark:#4b3d6e}
+#wins #tabScr .tb-body.tb-embed.win{flex:1 1 auto;overflow:auto}
+#wins #tabScr .tb-col.win{position:relative;flex:none;width:clamp(250px,29%,320px);display:flex;flex-direction:column;padding:14px 14px 12px;border-radius:24px;background:#fffaf5;box-shadow:none}
+#tabScr .tb-col .inf-act{flex-wrap:wrap;justify-content:flex-end;row-gap:6px}
+.tb-ph{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;color:var(--ti2);font-size:13px;padding:0 20px}
+.tb-ph svg{width:42px;height:42px;stroke:#cdb9e6;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tb-main.inv .tb-chip{padding:0 11px;height:30px;font-size:12.5px}
+.tb-main.inv .tb-hint{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-main.inv .tb-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.tb-main.inv .tb-chip{flex:none}
+#wins #tabScr .tb-info.win{position:absolute;right:0;top:0;bottom:0;width:350px;display:flex;flex-direction:column;padding:12px 14px;border-radius:24px;background:linear-gradient(#fffaf5,#f6ece4);box-shadow:-10px 0 30px rgba(20,14,50,.25),0 4px 0 rgba(20,14,50,.25);z-index:2;animation:tbInfo .22s ease both}
+@keyframes tbInfo{from{opacity:0;transform:translateX(24px)}}
+.tb-ih{display:flex;align-items:center;justify-content:space-between;flex:none;margin-bottom:8px}.tb-ih b{font-size:18px;font-weight:800}
+.tb-ix{width:32px;height:32px;border-radius:50%;border:0;background:#efe5ea;color:var(--ti);font-size:20px;line-height:1;cursor:pointer}
+.tb-ib{flex:1 1 auto;min-height:0;overflow:auto}
+#tabDev.lift{animation:tabUp .62s cubic-bezier(.2,.9,.3,1.06) both}
+#tabDev.lift .tab-head,#tabDev.lift #tabScr{animation:tabScrIn .35s ease .38s both}
+#tabDev.drop{animation:tabDown .45s cubic-bezier(.55,0,.8,.35) both}
+@keyframes tabUp{0%{transform:perspective(1500px) translateY(92%) rotateX(40deg) scale(.86);opacity:0}22%{opacity:1}74%{transform:perspective(1500px) translateY(-1.6%) rotateX(-3deg) scale(1.005)}100%{transform:none;opacity:1}}
+@keyframes tabDown{0%{transform:none;opacity:1}20%{transform:perspective(1500px) translateY(-1.4%) rotateX(-2deg)}85%{opacity:1}100%{transform:perspective(1500px) translateY(95%) rotateX(40deg) scale(.86);opacity:0}}
+@keyframes tabScrIn{from{opacity:0;transform:translateY(8px)}}
+.cmp #tabDev .tab-t span{display:none}.cmp #tabDev .tab-t{padding:0 10px}
+@media (prefers-reduced-motion:reduce){#tabDev.lift,#tabDev.drop,#tabDev .tab-head,#tabDev #tabScr,#wins.tablet{animation-duration:.01s !important;animation-delay:0s !important}}
+@media (prefers-reduced-motion:reduce){#pad.lift,#pad.drop,#pad .pad-line,#pad .pad-line::after,#pad .mb,#pad .pad-top{animation-duration:.01s !important;animation-delay:0s !important}}
+
 /* idle: the size of a hotbar slot, gold, with a passing glint; the gear is a small badge on its corner */
 #idleDock{position:relative;display:block;width:46px;height:46px;flex:none}
 #idleDock .id-row{position:relative;display:block;width:46px;height:46px}
@@ -1827,7 +2024,7 @@ svg.ski{fill:none!important;stroke:#1b2030!important;stroke-width:1.6!important;
 
       <div id="botC"><div id="hotbar"></div><div id="idleDock"><button id="claimBtn" class="btn gold"></button><div class="id-row"><button id="idleBtn" class="idle-btn" aria-pressed="false"></button><button id="idleCfg" class="idle-cfg" aria-label="Idle settings"><svg viewBox="0 0 24 24"><g fill="currentColor"><circle cx="12" cy="12" r="6.3"/><rect x="10.4" y="1.6" width="3.2" height="5.2" rx="1" transform="rotate(0 12 12)"/><rect x="10.4" y="1.6" width="3.2" height="5.2" rx="1" transform="rotate(45 12 12)"/><rect x="10.4" y="1.6" width="3.2" height="5.2" rx="1" transform="rotate(90 12 12)"/><rect x="10.4" y="1.6" width="3.2" height="5.2" rx="1" transform="rotate(135 12 12)"/><rect x="10.4" y="1.6" width="3.2" height="5.2" rx="1" transform="rotate(180 12 12)"/><rect x="10.4" y="1.6" width="3.2" height="5.2" rx="1" transform="rotate(225 12 12)"/><rect x="10.4" y="1.6" width="3.2" height="5.2" rx="1" transform="rotate(270 12 12)"/><rect x="10.4" y="1.6" width="3.2" height="5.2" rx="1" transform="rotate(315 12 12)"/></g><circle cx="12" cy="12" r="2.7" fill="var(--gbg,#16207a)"/></svg></button></div></div></div>
 
-      <div id="botR"><button id="menuTog" class="menu-tog" aria-label="Menu"></button><div id="menu"></div></div>
+      <div id="botR"><button id="menuTog" class="menu-tog" aria-label="Menu"></button><div id="pad"><div class="pad-scr"><div class="pad-top"><b id="padName"></b><span><i id="padClock"></i><em class="pad-bat"></em></span></div><div id="menu"></div><span class="pad-line"></span></div></div></div>
 
       <div id="dlg" class="panel hidden">
         <canvas class="d-por" id="dPor" width="152" height="152"></canvas>
@@ -1842,6 +2039,7 @@ svg.ski{fill:none!important;stroke:#1b2030!important;stroke-width:1.6!important;
       <div id="wsp" class="panel hidden"><div class="wsp-h" id="wspH"><span class="wsp-dot"></span><span class="grow" id="wspT"></span><button class="win-x" id="wspX" aria-label="Close">×</button></div><div id="wspLog"></div><div class="wsp-in"><input id="wspIn" maxlength="80" autocomplete="off"><button class="btn pri" id="wspSend"></button></div></div>
       <div id="stBar" class="panel hidden"><label for="stIn" id="stLbl"></label><div class="st-row"><input id="stIn" maxlength="60" autocomplete="off"><span class="st-n" id="stN"></span><button class="btn pri" id="stOk"></button><button class="btn" id="stNo"></button></div></div>
       <div id="wins" class="hidden">
+        <div id="tabDev" class="hidden"><i class="tab-bg"></i><div class="tab-head"><span class="tab-logo"></span><b id="tabTitle"></b><button id="tabCus" class="tab-cus" aria-label="Customize"></button><div id="tabSkin" class="tab-skin hidden"></div><div id="tabTabs"></div><button id="tabX" class="tab-x" aria-label="Close">×</button></div><div id="tabScr"></div></div>
         <section id="win" class="win panel hidden" data-w="">
           <div class="win-h" id="winH"><span id="winT"></span><button id="winX" class="win-x" aria-label="Close">×</button></div>
           <div id="winB" class="win-b"></div>
@@ -2833,8 +3031,8 @@ D2.en.at_fighter="Plate Armor";D2.th.at_fighter="เกราะแผ่น";
 D2.en.at_ranger="Leather Armor";D2.th.at_ranger="เกราะหนัง";
 D2.en.at_spellcaster="Robe";D2.th.at_spellcaster="ชุดคลุม";
 D2.en.at_supporter="Cleric Vestment";D2.th.at_supporter="ชุดนักบวช";
-D2.en.m_inv="Inventory";D2.th.m_inv="คลังของ";
-D2.en.w_inv="Inventory";D2.th.w_inv="คลังของ";
+D2.en.m_inv="Inventory";D2.th.m_inv="ไอเท็ม";
+D2.en.w_inv="Inventory";D2.th.w_inv="ไอเท็ม";
 D2.en.cat_gear="Equipment";D2.th.cat_gear="อุปกรณ์";
 D2.en.cat_use="Consumable";D2.th.cat_use="ใช้ได้";
 D2.en.cat_mat="Material";D2.th.cat_mat="วัสดุ";
@@ -2854,7 +3052,7 @@ D2.en.quest_nosell="Quest items cannot be sold or discarded.";D2.th.quest_nosell
 D2.en.rq_lv="Level {n}";D2.th.rq_lv="เลเวล {n}";
 D2.en.rq_arch="Class: {a}";D2.th.rq_arch="อาชีพ: {a}";
 D2.en.rq_stat="{k} {n} (you have {c})";D2.th.rq_stat="{k} {n} (คุณมี {c})";
-D2.en.inv_full="Inventory is full.";D2.th.inv_full="คลังของเต็มแล้ว";
+D2.en.inv_full="Inventory is full.";D2.th.inv_full="ช่องไอเท็มเต็มแล้ว";
 D2.en.eq_cannot="You don't meet the requirements.";D2.th.eq_cannot="ยังไม่ตรงตามเงื่อนไข";
 D2.en.eq_done="Equipped {n}";D2.th.eq_done="สวมใส่ {n} แล้ว";
 D2.en.eq_off="Unequipped.";D2.th.eq_off="ถอดแล้ว";
@@ -2956,6 +3154,34 @@ D2.en.net_on="Players online";D2.th.net_on="ผู้เล่นออนไล
 D2.en.net_map="Players on this map";D2.th.net_map="ผู้เล่นในแมพนี้";
 D2.en.menu_open="Menu";D2.th.menu_open="เมนู";
 D2.en.menu_hide="Hide menu";D2.th.menu_hide="ซ่อนเมนู";
+D2.en.pad_name="REO Pad";D2.th.pad_name="REO Pad";
+D2.en.tab_title="My Tablet";D2.th.tab_title="แท็บเล็ตของฉัน";
+D2.en.m_charstat="Character Stats";D2.th.m_charstat="สถานะตัวละคร";
+D2.en.tab_skin="Customize tablet";D2.th.tab_skin="ปรับแต่งแท็บเล็ต";
+D2.en.tab_frame="Frame";D2.th.tab_frame="ขอบแท็บเล็ต";
+D2.en.tab_bg="Background";D2.th.tab_bg="พื้นหลัง";
+D2.en.tab_plain="Plain";D2.th.tab_plain="สีเพลน";
+D2.en.tab_pattern="Pattern";D2.th.tab_pattern="ลวดลาย";
+D2.en.inv_t_all="All";D2.th.inv_t_all="ทั้งหมด";
+D2.en.tb_items="{n} items";D2.th.tb_items="{n} รายการ";
+D2.en.tb_empty="Nothing here yet";D2.th.tb_empty="ยังไม่มีไอเทม";
+D2.en.tb_inv_hint="Tap for info · double-tap to use or equip · hold to pick items to sell";D2.th.tb_inv_hint="แตะเพื่อดูข้อมูล · แตะสองครั้งเพื่อใช้หรือสวมใส่ · กดค้างเพื่อเลือกขายหลายชิ้น";
+D2.en.tb_st_hint="The higher a stat, the more points the next +1 costs. Reset is free while testing.";D2.th.tb_st_hint="ยิ่งค่าสูง ยิ่งใช้แต้มมากขึ้นต่อการอัพ 1 ขั้น รีเซ็ตได้ฟรีระหว่างทดลองระบบ";
+D2.en.tb_sub="Sub-stats";D2.th.tb_sub="ค่าสถานะย่อย";
+D2.en.tb_cost="Cost {n}";D2.th.tb_cost="ใช้ {n}";
+D2.en.tb_char_hint="Tap a worn piece for its info. Change gear from Inventory.";D2.th.tb_char_hint="แตะอุปกรณ์ที่สวมอยู่เพื่อดูข้อมูล เปลี่ยนอุปกรณ์ได้ที่หน้าไอเท็ม";
+D2.en.tb_st_str="Strength";D2.th.tb_st_str="ความแข็งแรง";
+D2.en.tb_st_agi="Agility";D2.th.tb_st_agi="ความว่องไว";
+D2.en.tb_st_vit="Vitality";D2.th.tb_st_vit="ความอดทน";
+D2.en.tb_st_int="Intelligence";D2.th.tb_st_int="สติปัญญา";
+D2.en.tb_st_dex="Dexterity";D2.th.tb_st_dex="ความแม่นยำ";
+D2.en.tb_st_luk="Luck";D2.th.tb_st_luk="โชค";
+D2.en.tb_sd_str="Melee ATK · Bow ATK (a little)";D2.th.tb_sd_str="พลังโจมตีระยะใกล้ · พลังโจมตีธนู (เล็กน้อย)";
+D2.en.tb_sd_agi="FLEE · Attack speed";D2.th.tb_sd_agi="หลบหลีก · ความเร็วโจมตี";
+D2.en.tb_sd_vit="Max HP · DEF · HP regen · Red Potion";D2.th.tb_sd_vit="HP สูงสุด · ป้องกัน · ฟื้น HP · ยาแดง";
+D2.en.tb_sd_int="MATK · Max SP · MDEF · SP regen";D2.th.tb_sd_int="พลังเวท · SP สูงสุด · ป้องกันเวท · ฟื้น SP";
+D2.en.tb_sd_dex="HIT · Bow ATK · Attack speed (a little)";D2.th.tb_sd_dex="แม่นยำ · พลังโจมตีธนู · ความเร็วโจมตี (เล็กน้อย)";
+D2.en.tb_sd_luk="CRIT · Perfect dodge · ATK (a little)";D2.th.tb_sd_luk="คริติคอล · หลบสมบูรณ์ · พลังโจมตี (เล็กน้อย)";
 D2.en.ann_sys="System";D2.th.ann_sys="ระบบ";
 D2.en.ann_gm="GM";D2.th.ann_gm="GM";
 D2.en.ann_1="Welcome to Rare Earth Online! Gadolith, the Crystal Warden, waits in Gadolinium Field 03.";D2.th.ann_1="ยินดีต้อนรับสู่ Rare Earth Online! กาโดลิธ ผู้พิทักษ์คริสตัล รออยู่ที่ทุ่งแกโดลิเนียม 03";
@@ -3829,6 +4055,34 @@ D.jp={
   "net_map":"このマップのプレイヤー",
   "menu_open":"メニュー",
   "menu_hide":"メニューを隠す",
+  "pad_name":"REOパッド",
+  "tab_title":"マイタブレット",
+  "m_charstat":"キャラクターステータス",
+  "tab_skin":"タブレットをカスタマイズ",
+  "tab_frame":"フレーム",
+  "tab_bg":"背景",
+  "tab_plain":"単色",
+  "tab_pattern":"柄",
+  "inv_t_all":"すべて",
+  "tb_items":"{n} 件",
+  "tb_empty":"アイテムがありません",
+  "tb_inv_hint":"タップで詳細・ダブルタップで使用/装備・長押しでまとめて売却",
+  "tb_st_hint":"数値が高いほど次の+1に必要なポイントが増えます。テスト中はリセット無料。",
+  "tb_sub":"サブステータス",
+  "tb_cost":"消費 {n}",
+  "tb_char_hint":"装備中のアイテムをタップで詳細。装備の変更はインベントリから。",
+  "tb_st_str":"筋力",
+  "tb_st_agi":"素早さ",
+  "tb_st_vit":"体力",
+  "tb_st_int":"知力",
+  "tb_st_dex":"器用さ",
+  "tb_st_luk":"運",
+  "tb_sd_str":"近接ATK・弓ATK（少し）",
+  "tb_sd_agi":"回避・攻撃速度",
+  "tb_sd_vit":"最大HP・DEF・HP回復・赤ポーション",
+  "tb_sd_int":"MATK・最大SP・MDEF・SP回復",
+  "tb_sd_dex":"命中・弓ATK・攻撃速度（少し）",
+  "tb_sd_luk":"クリティカル・完全回避・ATK（少し）",
   "ann_sys":"システム",
   "ann_gm":"GM",
   "ann_1":"Rare Earth Onlineへようこそ！クリスタルの番人ガドリスが、ガドリニウム・フィールド03で待っています。",
@@ -4477,6 +4731,8 @@ const IC={
  rock:'<path d="M4 17l4-9 5 3 3-6 4 12z"/>',
  bars:'<path d="M5 20v-8M10 20V5M15 20v-10M20 20V8"/>',
  menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
+ palette:'<path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.7-1 1.2-1.9-.6-1.1 0-2.3 1.3-2.3H17a4 4 0 0 0 4-4c0-5.4-4-9.8-9-9.8z"/><circle cx="7.5" cy="11" r="1.1"/><circle cx="10" cy="7" r="1.1"/><circle cx="14.6" cy="7.2" r="1.1"/><circle cx="17" cy="11" r="1.1"/>',
+ tablet:'<rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M10.5 18.5h3"/><path d="M8.5 7h7M8.5 10.5h7M8.5 14h4"/>',
  chevD:'<path d="m6 9 6 6 6-6"/>',
  signal:'<path d="M4 20v-3M9 20v-6M14 20v-9M19 20v-12"/>',
  wifi:'<path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/>',
@@ -4685,6 +4941,8 @@ const AUD=(()=>{
     warn:t=>{tone(t,220,.14,"square",.2,sfxG);tone(t+.2,220,.14,"square",.2,sfxG)},
     slam:t=>{tone(t,110,.5,"sine",.6,sfxG,35);noise(t,.3,.4,200,sfxG)},
     err:t=>tone(t,160,.14,"square",.16,sfxG),
+    padUp:t=>{noise(t,.2,.06,2400,sfxG);tone(t+.34,880,.05,"square",.09,sfxG);tone(t+.4,1319,.09,"triangle",.12,sfxG)},   // v23i: tablet lifted (whoosh, screen boots)
+    padDown:t=>{tone(t,1175,.05,"square",.08,sfxG);tone(t+.05,659,.07,"square",.08,sfxG);noise(t+.14,.22,.05,1600,sfxG)},
     absorb:t=>{noise(t,.22,.07,4500,sfxG);tone(t+.12,1175,.16,"triangle",.16,sfxG,1760);[1568,2093,2637].forEach((f,i)=>tone(t+.2+i*.05,f,.12,"triangle",.11,sfxG))},   // v21d: crumble shards reach the player (whoosh, rising sparkle)
     absorbbig:t=>{noise(t,.3,.09,3500,sfxG);tone(t+.12,880,.22,"triangle",.18,sfxG,1760);[1319,1568,2093,2637,3136].forEach((f,i)=>tone(t+.2+i*.05,f,.16,"triangle",.12,sfxG))}
   };
@@ -10551,7 +10809,7 @@ $("#cin").addEventListener("keydown",e=>{e.stopPropagation();if(e.key==="Enter")
 
 /* ================= menu + windows ================= */
 const MENU=[["char","user"],["status","bars"],["inv","bag"],["skill","star"],["quest","scroll"],["social","users"],["shop","store"],["set","gear"]];
-function renderMenu(){$("#menu").innerHTML=MENU.map(([k,ic])=>`<button class="mb" data-w="${k}" title="${t("m_"+k)}">${svg(ic)}<span>${t("m_"+k)}</span></button>`).join("")}
+function renderMenu(){$("#padName").textContent=t("pad_name");$("#menu").innerHTML=MENU.map(([k,ic],i)=>`<button class="mb" data-w="${k}" style="--i:${i+1}" title="${t("m_"+k)}">${svg(ic)}<span>${t("m_"+k)}</span></button>`).join("")}
 $("#menu").addEventListener("click",e=>{const b=e.target.closest(".mb");if(!b)return;const k=b.dataset.w;if(winId===k)closeWin();else openWin(k)});
 const ITEMC={qi_scan:"#8ff0ff",red:"#e8475f",blue:"#3d7fe0",wing:"#e8f2ff",apple:"#e63b3b",mat_gel:"#b98cff",mat_shell:"#5fd8e8",mat_lens:"#ff8a3a",mat_ore:"#d8d2ff",mat_gel2:"#6cc8ff",mat_amber:"#ffb84a",mat_frost:"#bff0ff",mat_core:"#ffd76a",mat_gel3:"#9fe0ff",mat_rime:"#c8dcf0",mat_mag:"#9aa8ff",mat_gheart:"#bff4ff",mat_fault:"#c9b08a",mat_seismic:"#e8a85a",mat_tide:"#6ab8f0",mat_glyph:"#9fe8ff",mat_strata:"#a89478",mat_press:"#7fb8ff",mat_cinder:"#d8683a",mat_embercore:"#ff8a2a",mat_magma:"#c8401a",mat_lavaglass:"#ffb040",mat_relic:"#8a7060",mat_infernoshard:"#ff5a1a"};
 const SHOP=[["red",50],["blue",120],["wing",60],["apple",15]];
@@ -10673,6 +10931,7 @@ const winTitle=id=>t(WTITLES[id]||"m_"+id);
 function openWin(k,o){
   AUD.sfx("open");
   o=o||{};if(k==="char"&&o.view==="status")k="status";
+  if(k==="status"&&!stage.classList.contains("P"))k="char";   // v23i: on the tablet Character and Status are one page, Character Stats
   accArm=false;resetArm=false;pickArm=null;eqSel=null;invSel=null;invArm=null;invMulti=false;invPick.clear();mapSel=null;winSide=null;winDet=null;
   if(k==="char"){charView="equip";winId="char"}else winId=k;
   winSide=null;for(const sl of WSLOT){const e=$("#"+sl.el);e.dataset.dx=0;e.dataset.dy=0;e.style.transform=""}
@@ -10716,9 +10975,143 @@ function drawSlot(sl,id,portrait){
   $("#"+sl.n).classList.add("hidden");
   _wsig[sl.k]=winSig(id);
 }
+/* v23i (test): in landscape the menu windows open on a tablet that swings up, with their own layout (UI-UX.md §32):
+   the character card on the left, the open page on the right. The old window sections stay hidden while it is up.
+   Closing lowers it first, then hides. */
+const TAB_KEYS=new Set(MENU.map(m=>m[0]));
+let tabOn=false,tabDropping=false;
+const tabWant=()=>!!winId&&TAB_KEYS.has(winId)&&!stage.classList.contains("P");
+const tbName=k=>t(k==="char"?"m_charstat":"m_"+k);
+/* tablet colours: frame and screen, each a plain colour and a pattern (S.tabSkin) */
+const TB_FC={lilac:["#c9b9ea","#9482c6"],mint:["#a8e3cf","#5fae94"],peach:["#f7c6a8","#d48d66"],sky:["#a9d3f5","#5f97c9"],rose:["#f3b3c8","#c9708f"],lemon:["#f3e39a","#c4a83f"],graphite:["#6a6f7e","#3c3f4c"]};
+const TB_FP={none:c=>c,stripe:c=>`repeating-linear-gradient(45deg,${c} 0 6px,color-mix(in srgb,${c},#fff 45%) 6px 12px)`,dots:c=>`radial-gradient(circle,rgba(255,255,255,.75) 1.6px,transparent 2.1px) 0 0/9px 9px,${c}`,
+ check:c=>`conic-gradient(${c} 25%,color-mix(in srgb,${c},#fff 40%) 0 50%,${c} 0 75%,color-mix(in srgb,${c},#fff 40%) 0) 0 0/12px 12px`,rainbow:()=>"linear-gradient(90deg,#f7a8b8,#f9d68a,#a8e3cf,#a9d3f5,#c9b9ea,#f7a8b8)"};
+const TB_SC={navy:"#2e386c",plum:"#4a2f66",berry:"#682a4e",forest:"#22504a",ocean:"#1f4d78",cocoa:"#4b3530",night:"#23252f",cream:"#eee2d2",blush:"#f2d6df",mintl:"#d3ece2",skyl:"#d5e4f4",lilacl:"#e2daf3"};
+const TB_LITE=new Set(["cream","blush","mintl","skyl","lilacl"]);   // light screens: dark title and tab text, dark patterns
+const TB_SP={none:"linear-gradient(transparent,transparent)",dots:"radial-gradient(rgba(var(--pc),.1) 1px,transparent 1.7px) 0 0/22px 22px",
+ grid:"linear-gradient(rgba(var(--pc),.06) 1px,transparent 1px) 0 0/26px 26px,linear-gradient(90deg,rgba(var(--pc),.06) 1px,transparent 1px) 0 0/26px 26px",
+ stars:"radial-gradient(rgba(var(--pc),.5) 1px,transparent 1.5px) 0 0/90px 70px,radial-gradient(rgba(var(--pc),.28) 1.2px,transparent 1.7px) 40px 30px/70px 90px,radial-gradient(rgba(var(--pc),.4) 1.5px,transparent 2px) 20px 50px/130px 110px",
+ stripe:"repeating-linear-gradient(135deg,rgba(var(--pc),.045) 0 14px,transparent 14px 28px)",
+ wave:"radial-gradient(circle at 50% 120%,transparent 14px,rgba(var(--pc),.07) 15px 17px,transparent 18px) 0 0/36px 18px"};
+const TB_SPV={none:"linear-gradient(transparent,transparent)",dots:"radial-gradient(rgba(var(--pc),.55) 1.2px,transparent 1.8px) 0 0/7px 7px",grid:"linear-gradient(rgba(var(--pc),.35) 1px,transparent 1px) 0 0/8px 8px,linear-gradient(90deg,rgba(var(--pc),.35) 1px,transparent 1px) 0 0/8px 8px",
+ stars:"radial-gradient(rgba(var(--pc),.9) 1px,transparent 1.6px) 3px 4px/14px 11px,radial-gradient(rgba(var(--pc),.8) 1.2px,transparent 1.8px) 9px 9px/17px 15px",stripe:"repeating-linear-gradient(135deg,rgba(var(--pc),.25) 0 4px,transparent 4px 8px)",
+ wave:"radial-gradient(circle at 50% 120%,transparent 4px,rgba(var(--pc),.45) 5px 6px,transparent 7px) 0 0/10px 6px"};   // swatch previews: the same patterns, smaller and stronger
+const tbSkin=()=>{const k=S.tabSkin||{};return {fc:TB_FC[k.fc]?k.fc:"lilac",fp:TB_FP[k.fp]?k.fp:"none",sc:TB_SC[k.sc]?k.sc:"navy",sp:TB_SP[k.sp]?k.sp:"dots"}};
+function tabSkinApply(){const k=tbSkin(),d=$("#tabDev"),[c,r]=TB_FC[k.fc];d.classList.toggle("lite",TB_LITE.has(k.sc));d.style.setProperty("--fc",c);d.style.setProperty("--fbg",TB_FP[k.fp](c));d.style.setProperty("--fr",k.fp==="rainbow"?"#a48ad0":r);d.style.setProperty("--sc",TB_SC[k.sc]);d.style.setProperty("--sp",TB_SP[k.sp])}
+function tabSkinUI(){
+  const k=tbSkin(),[c]=TB_FC[k.fc],sw=(g,v,bg,on)=>`<button class="sw${on?" on":""}${v==="none"?" none":""}" data-g="${g}" data-v="${v}" style="background:${bg}" aria-label="${v}">${v==="none"?"—":""}</button>`;
+  $("#tabSkin").innerHTML=`<h4>${t("tab_skin")}</h4><h5>${t("tab_frame")} · ${t("tab_plain")}</h5><div class="sw-row">${Object.entries(TB_FC).map(([v,[fc]])=>sw("fc",v,fc,k.fc===v)).join("")}</div>
+   <h5>${t("tab_frame")} · ${t("tab_pattern")}</h5><div class="sw-row">${Object.keys(TB_FP).map(v=>sw("fp",v,v==="none"?"#fff":TB_FP[v](c),k.fp===v)).join("")}</div>
+   <h5>${t("tab_bg")} · ${t("tab_plain")}</h5><div class="sw-row">${Object.entries(TB_SC).map(([v,sc])=>sw("sc",v,sc,k.sc===v)).join("")}</div>
+   <h5>${t("tab_bg")} · ${t("tab_pattern")}</h5><div class="sw-row">${Object.keys(TB_SP).map(v=>sw("sp",v,v==="none"?"#fff":`${TB_SPV[v].replace(/var\(--pc\)/g,TB_LITE.has(k.sc)?"70,50,100":"255,255,255")},${TB_SC[k.sc]}`,k.sp===v)).join("")}</div>`;
+}
+$("#tabCus").addEventListener("click",e=>{e.stopPropagation();const p=$("#tabSkin"),open=p.classList.contains("hidden");if(open)tabSkinUI();p.classList.toggle("hidden",!open);$("#tabCus").classList.toggle("on",open)});
+$("#tabSkin").addEventListener("click",e=>{e.stopPropagation();const b=e.target.closest(".sw");if(!b)return;S.tabSkin=Object.assign(tbSkin(),{[b.dataset.g]:b.dataset.v});tabSkinApply();tabSkinUI();save()});
+$("#tabDev").addEventListener("click",()=>{if(!$("#tabSkin").classList.contains("hidden")){$("#tabSkin").classList.add("hidden");$("#tabCus").classList.remove("on")}});
+function tabHead(){
+  $("#tabTitle").textContent=t("tab_title");
+  $("#tabTabs").innerHTML=MENU.filter(m=>m[0]!=="status").map(([k,ic])=>`<button class="tab-t${winId===k?" on":""}" data-w="${k}" title="${tbName(k)}">${svg(ic)}<span>${tbName(k)}</span></button>`).join("");
+  const cb=$("#tabCus");cb.innerHTML=svg("palette");cb.title=t("tab_skin");
+}
+function tabMount(on){
+  if(on===tabOn)return;tabOn=on;const dev=$("#tabDev"),wins=$("#wins");
+  for(const sl of WSLOT){$("#"+sl.el).classList.add("hidden");$("#"+sl.b).innerHTML="";_wkey[sl.k]="";_wsig[sl.k]=""}   // the old windows stay empty while the tablet is up
+  if(!on)$("#tabScr").innerHTML="";$("#ui").classList.toggle("tab-up",on);
+  dev.classList.toggle("hidden",!on);wins.classList.toggle("tablet",on);wins.classList.remove("closing");dev.classList.remove("lift","drop");
+  $("#tabSkin").classList.add("hidden");$("#tabCus").classList.remove("on");
+  if(on){
+    tabSkinApply();    void dev.offsetWidth;dev.classList.add("lift");AUD.sfx("padUp");
+  }
+}
+function tabDrop(){
+  tabDropping=true;const dev=$("#tabDev");dev.classList.remove("lift");void dev.offsetWidth;dev.classList.add("drop");$("#wins").classList.add("closing");AUD.sfx("padDown");
+}
+$("#tabDev").addEventListener("animationend",e=>{if(e.target!==e.currentTarget)return;const dev=e.currentTarget;
+  if(e.animationName==="tabUp")dev.classList.remove("lift");
+  else if(e.animationName==="tabDown"&&tabDropping){tabDropping=false;tabMount(false);renderWin()}});
+$("#tabTabs").addEventListener("click",e=>{const b=e.target.closest(".tab-t");if(b&&winId!==b.dataset.w)openWin(b.dataset.w)});
+$("#tabX").addEventListener("click",()=>closeWin());
+$("#wins").addEventListener("click",e=>{if(tabOn&&!tabDropping&&e.target===e.currentTarget)closeWin()});   // a tap beside the tablet lowers it
+/* ---- tablet pages: [top strip, scrolling body, footer]; pages not listed here show their window content in the tablet's style ---- */
+let _tabSig="",_tabKey="";
+const TB_STC={str:"#e0663a",agi:"#2f9fd6",vit:"#c9962a",int:"#9a6ae8",dex:"#4aa35a",luk:"#e0569a"};
+function tabSig(){try{return [winId,winSig(winId),winSig("char"),winId==="char"?winSig("status"):"",S.tabSkin&&JSON.stringify(S.tabSkin),winDet||"",winDet?winSig(winDet):"",invTab,invSel,eqSel,invMulti?[...invPick].join():"",lang,S.sc,S.y,S.hp|0,S.sp|0,S.exp|0,S.jexp|0].join("~")}catch(e){return ""}}
+function tbSlot(sl){
+  const it=S.equip&&S.equip[sl],sel=eqSel===sl?" sel":"";
+  if(!it)return `<button class="tb-eq empty${sel}" data-act="eqsel" data-s="${sl}" title="${t("sl_"+sl)}">${svg(SLOT_EIC[sl]||"plus")}</button>`;
+  const p=gParse(it.id);
+  return `<button class="tb-eq${sel}" style="--rc:${RARN[p.r-1][2]}" data-act="eqsel" data-s="${sl}" data-dnd="e:${sl}" title="${itemName(it.id)}"><span class="tb-eq-ic">${itemArt(it.id)}</span><span class="tb-eq-lv">Lv ${p.L}</span>${it.ref?`<span class="tb-eq-rf">+${it.ref}</span>`:""}</button>`;
+}
+function tbChar(slots){
+  const c1=S.arch!=="beginner",trial=!c1&&S.jlv>=10;
+  const side=L=>slots?`<div class="tb-sl">${L.map(tbSlot).join("")}</div>`:"";
+  return `<section class="tb-card${slots?" slots":""}"><div class="tb-ch"><div class="tb-nm"><b>${esc(player.name)}</b><small>${svg(ARCH_IC[S.arch]||"user")}${t("ar_"+S.arch)} · ${c1?"C1":"C0"}</small></div><span class="tb-lv">Lv. ${S.lv}</span></div>
+   <div class="tb-stage">${side(SLOT_LAYOUT.left)}<div class="tb-doll"><i class="tb-halo"></i><canvas id="dollCv" width="260" height="340"></canvas></div>${side(SLOT_LAYOUT.right)}</div>
+   <div class="tb-cf"><span class="tb-cp"><em>CP</em><b>${num(cpV())}</b></span>${trial?`<button class="tb-btn gold" data-act="trial">${t("lt_trial")}</button>`:`<span class="tb-job">Job Lv. ${S.jlv}</span>`}</div></section>`;
+}
+const tbCur=()=>`<div class="tb-cur"><span><i class="tb-coin sc"></i><b>${num(S.sc)}</b> Scandium</span><em></em><span><i class="tb-coin y"></i><b>${num(S.y)}</b> Yttrium</span></div>`;
+const tbBar=(lbl,v,a,b,c,txt)=>`<div class="tb-lvrow"><span>${lbl}</span><b>${v}</b><div class="tb-xp" style="--xc:${c}"><i style="width:${Math.max(0,Math.min(100,a/b*100))}%"></i></div><em>${txt}</em></div>`;
+const TB_PAGE={
+ char:()=>{   /* v23i: Character Stats = the old Character and Status pages in one */
+  const d=pd(),jmax=S.jlv>=jcap(),en=need(S.lv),jn=jneed(S.jlv),[top,stats,foot]=TB_PAGE.status();
+  const box=`<div class="tb-box">${tbBar("Base Lv",S.lv,S.exp,en,"#7a63c8",(S.exp/en*100).toFixed(1)+"%")}${tbBar("Job Lv",S.jlv,jmax?1:S.jexp,jmax?1:jn,"#d98a3a",jmax?"MAX":(S.jexp/jn*100).toFixed(1)+"%")}
+    ${tbBar("HP","",S.hp,d.maxHP,"#e0566a",`${num(Math.round(S.hp))} / ${num(d.maxHP)}`)}${tbBar("SP","",S.sp,d.maxSP,"#3f8fe0",`${num(Math.round(S.sp))} / ${num(d.maxSP)}`)}</div>`;
+  const list=`<div class="tb-list"><button class="tb-li" data-act="title"><span>${svg("sparkle")}${t("lt_notitle")}</span><em>${t("soon")}</em></button>
+    ${S.guild?`<button class="tb-li" data-act="nav" data-w="social"><span>${svg("castle")}${esc(S.guild.name)}</span></button>`:`<button class="tb-li" data-act="guildsoon"><span>${svg("castle")}${t("lt_noguild")}</span><em>${t("soon")}</em></button>`}</div>`;
+  return [top,box+`<div class="tb-sec">${t("lt_basic_st")}</div>`+stats+list,foot]},
+ inv:()=>{
+  const all=invEntries(),x=invPickTotal(),used=invSlots(),mx=invMax();
+  const chips=[["all"],...INV_TABS].map(([k])=>`<button class="tb-chip${invTab===k?" on":""}" data-act="invtab" data-v="${k}">${t("inv_t_"+k)}</button>`).join("");
+  const sortL=invSortMode?fmt("lt_sort",{m:t("lt_m_"+invSortMode)}):t("lt_sort0");
+  const cells=all.map(e=>{const p=e.cat==="gear"?gParse(e.id):null;
+    return `<button class="ii tb-it${invSel===e.k?" sel":""}${invPick.has(e.k)?" pick":""}" data-act="invsel" data-k="${e.k}" data-dnd="${e.k}" style="--rc:${itemColor(e.id)}" title="${itemName(e.id)}"><span class="ii-ic">${itemArt(e.id)}</span>${p?`<span class="tb-it-st" style="--sc:${RARN[p.r-1][2]}">${"★".repeat(p.r)}</span>`:""}${e.cat!=="gear"&&e.qty>1?`<b class="tb-it-q">× ${num(e.qty)}</b>`:""}${e.ref?`<span class="tb-it-rf">+${e.ref}</span>`:""}${e.lock?`<span class="tb-it-lk">${svg("lock")}</span>`:""}</button>`}).join("");
+  const top=`<div class="tb-chips">${chips}</div><div class="tb-bar"><span>${fmt("tb_items",{n:all.length})}</span><span class="tb-cap${used>=mx?" full":""}">${fmt("inv_slots",{u:used,m:mx})}</span><span class="grow"></span><button class="tb-btn sm" data-act="invsort" title="${t("inv_sort_tip")}">${sortL}</button></div>`;
+  const foot=(invMulti?`<span class="tb-hint on">${fmt("lt_sel",{n:x.n,t:num(x.total)})}</span><button class="tb-btn sm" data-act="invmulti">${t("lt_cancel")}</button>`:`<span class="tb-hint" title="${t("tb_inv_hint")}">${t("tb_inv_hint")}</span>`)
+    +`<button class="tb-btn sm green" data-act="invexp">${t("lt_expand")}</button><button class="tb-btn sm red" data-act="invsellbtn">${t("lt_sell")}</button>`;
+  const ph=cells?`<i class="tb-ph"></i>`.repeat(Math.max(20,Math.ceil(all.length/5)*5)-all.length):"";
+  return [top,`<div class="tb-grid inv-grid${invMulti?" multi":""}">${cells?cells+ph:`<p class="tb-empty">${t("tb_empty")}</p>`}</div>`,foot]},
+ status:()=>{
+  const d=pd(),free=statFree();
+  const top=`<div class="tb-pts"><span>${t("lt_left")}</span><b>${free}</b><span class="grow"></span><button class="tb-btn sm${S.autoStat?" on":""}" data-act="stAuto" title="${t(S.autoStat?"stAutoOn":"stAutoOff")}">${t("lt_auto")}</button><button class="tb-btn sm red" data-act="stReset">${t("lt_reset")}</button></div>`;
+  const row=k=>{const v=S.stats[k],c=REOC.raiseCost(v),can=v<99&&free>=c,b=Math.round((d.s[k]-v)*10)/10;
+    return `<div class="tb-st"><span class="tb-badge" style="--bc:${TB_STC[k]}">${ST_NM[k][0]}</span><div class="tb-stn"><b>${ST_NM[k]} <em>${t("tb_st_"+k)}</em></b><small>${t("tb_sd_"+k)}</small></div>
+     <span class="tb-stv">${v}${b?`<em>+${b}</em>`:""}</span><span class="tb-stc">${v>=99?"MAX":fmt("tb_cost",{n:c})}</span>
+     <button class="tb-add" data-act="st" data-k="${k}" data-n="1"${can?"":" disabled"}>+1</button><button class="tb-add" data-act="st" data-k="${k}" data-n="10"${can?"":" disabled"}>+10</button></div>`};
+  const none=t("lt_tip_none"),cell=(k,v,tip)=>`<div class="tb-sd"${tip?` title="${tip}"`:""}><span>${t(k)}</span><b>${v}</b></div>`;
+  const vcast=Math.round((1-d.vctMul)*100),fcast=Math.round((1-d.fctMul)*100),gdcut=Math.round((1-d.gdMul)*100);
+  const sub=`<div class="tb-sec">${t("tb_sub")}</div><div class="tb-sds">
+    ${cell("lt_atk",num(Math.round(d.statusAtk+d.watk+d.mastery)),`${Math.round(d.statusAtk)} + ${Math.round(d.watk+d.mastery)}`)}${cell("lt_matk",`${num(Math.round(d.matkMin))} ~ ${num(Math.round(d.matkMax))}`)}
+    ${cell("lt_def",`${Math.round(d.hardDef*100)}% +${Math.round(d.softDef)}`)}${cell("lt_mdef",`${Math.round(d.mdef*100)}% +${Math.round(d.softMdef)}`)}
+    ${cell("lt_hp",num(d.maxHP))}${cell("lt_sp",num(d.maxSP))}
+    ${cell("lt_aspd",`${d.aspd} (${d.interval.toFixed(2)} ${t("lt_sec")})`)}${cell("lt_gd",(gdcut?"-":"")+gdcut+"%",gdcut?"":none)}
+    ${cell("lt_flee",num(Math.round(d.flee)))}${cell("lt_pdodge",d.pdodge.toFixed(1)+"%")}
+    ${cell("lt_hit",num(Math.round(d.hit)))}${cell("lt_phit","0%",none)}
+    ${cell("lt_crit",d.crit.toFixed(1)+"%")}${cell("lt_critd","+40%")}
+    ${cell("lt_over",(d.crit+(d.over||0)).toFixed(1)+"%",t("lt_tip_over"))}${cell("lt_overd","+30%")}
+    ${cell("lt_vcast",(vcast?"-":"")+vcast+"%")}${cell("lt_fcast",(fcast?"-":"")+fcast+"%",fcast?"":none)}
+    ${cell("lt_idef","0%",none)}${cell("lt_imdef","0%",none)}</div>`;
+  return [top,`<div class="tb-sts">${["str","agi","vit","int","dex","luk"].map(row).join("")}</div>${sub}`,`<span class="tb-hint">${t("tb_st_hint")}</span>`]}
+};
+function tabRender(){
+  tabHead();
+  const scr=$("#tabScr"),old=scr.querySelector(".tb-body"),key=winId+"|"+(winId==="inv"?invTab:""),top=old&&_tabKey===key?old.scrollTop:0;
+  const own=TB_PAGE[winId==="status"?"char":winId],[strip,body,foot]=own?own():["",WIN[winId](),""];
+  const inv=winId==="inv",de=inv&&detEntry();
+  const info=inv?`<aside class="tb-col win lt tb-embed"><div class="tb-ih"><b>${esc(winTitle("itemdet"))}</b>${de?`<button class="tb-ix" data-act="tbx" aria-label="Close">×</button>`:""}</div>${de?`<div class="tb-ib">${WIN.itemdet()}</div>`:`<div class="tb-ph">${svg("bag")}<span>${t("inv_pick")}</span></div>`}</aside>`
+    :winDet&&detOk()?`<aside class="tb-info win lt tb-embed" data-d="${winDet}"><div class="tb-ih"><b>${esc(winTitle(winDet))}</b><button class="tb-ix" data-act="tbx" aria-label="Close">×</button></div><div class="tb-ib">${WIN[winDet]()}</div></aside>`:"";
+  scr.innerHTML=`${tbChar(winId==="inv"||winId==="char")}<section class="tb-main ${winId}"><div class="tb-mh"><h2>${esc(TB_PAGE[winId]?tbName(winId):winTitle(winId))}</h2>${tbCur()}</div>${strip?`<div class="tb-strip">${strip}</div>`:""}
+   <div class="tb-body${own?"":" win lt tb-embed"}" data-p="${winId}">${body}</div>${foot?`<div class="tb-foot">${foot}</div>`:""}</section>${info}`;
+  const nb=scr.querySelector(".tb-body");if(nb)nb.scrollTop=top;_tabKey=key;_tabSig=tabSig();dmgPrev();
+}
+$("#tabScr").addEventListener("click",winClick);
+$("#tabScr").addEventListener("click",e=>{if(e.target.closest("[data-act=tbx]"))closeSlot("C")});
 function renderWin(){
   const wins=$("#wins");
+  if(tabDropping){if(!winId)return;tabDropping=false;wins.classList.remove("closing");const dev=$("#tabDev");dev.classList.remove("drop");void dev.offsetWidth;dev.classList.add("lift");AUD.sfx("padUp")}
   if(winDet&&!detOk())winDet=null;
+  if(!winId&&tabOn){tabDrop();return}
+  if(tabWant()!==tabOn)tabMount(tabWant());
+  if(tabOn){wins.classList.remove("pair","three","hidden");tabRender();return}
   if(!winId){winSide=winDet=null;wins.classList.add("hidden");for(const sl of WSLOT)$("#"+sl.el).classList.add("hidden");return}
   wins.classList.remove("hidden");const portrait=stage.classList.contains("P");
   wins.classList.toggle("three",!!(winSide&&winDet));wins.classList.toggle("pair",!!winSide);
@@ -10757,6 +11150,7 @@ function watchWins(dt){
   if(!winId||ptrDown)return;
   const ae=document.activeElement;if(ae&&ae.closest&&ae.closest("#wins")&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))return;   // never redraw under a text field
   if(winDet&&!detOk()){winDet=null;renderWin();return}
+  if(tabOn){if(!tabDropping&&tabSig()!==_tabSig)tabRender();return}
   const portrait=stage.classList.contains("P");
   let red=false;for(const sl of WSLOT){const id=slotWin(sl.k);if(id&&_wsig[sl.k]!==winSig(id)){drawSlot(sl,id,portrait);red=true}}
   if(red)dmgPrev();
@@ -11467,7 +11861,7 @@ function renderNet(){
   const fc=NET.fps>=50?"g":NET.fps>=30?"y":"r",pc=NET.ping==null?"n":NET.ping<40?"g":NET.ping<120?"y":"r";
   const key=[NET.fps,NET.ping,tm,online,lang].join("|");if(key===renderNet.key)return;renderNet.key=key;
   const set=(k,v,c)=>{const e=$("#nsx_"+k);if(!e)return;const b=e.querySelector("b");b.textContent=v;b.className=c||"";const l=e.querySelector("em");if(l){const tt=t(l.dataset.l);if(l.textContent!==tt)l.textContent=tt}};
-  set("fps",NET.fps,fc);set("ping",NET.ping==null?"—":NET.ping,pc);set("on",num(online),"g");set("time",tm,"");
+  set("fps",NET.fps,fc);set("ping",NET.ping==null?"—":NET.ping,pc);set("on",num(online),"g");set("time",tm,"");const pc2=$("#padClock");if(pc2)pc2.textContent=tm;
   $("#netBar").title=NET.pingSim?t("st_sim"):"";
 }
 renderNet.key="";
@@ -11491,9 +11885,19 @@ function updateAnn(dt){
 
 /* ---- menu: collapsible in landscape ---- */
 function applyUiMode(){const r=document.documentElement;if(S.uiMode==="light")r.dataset.theme="light";else if(S.uiMode==="dim")r.dataset.theme="dark";else delete r.dataset.theme}
-function applyMenuState(){const r=$("#botR");r.classList.toggle("menu-off",!!S.menuHide);const b=$("#menuTog");b.innerHTML=S.menuHide?`${svg("menu")}<span>${t("menu_open")}</span>`:svg("chevD");b.title=t(S.menuHide?"menu_open":"menu_hide")}
+function applyMenuState(anim){
+  const r=$("#botR"),p=$("#pad"),b=$("#menuTog");
+  b.classList.add("pad-tog");b.innerHTML=S.menuHide?`${svg("tablet")}<span>${t("menu_open")}</span>`:svg("chevD");b.title=t(S.menuHide?"menu_open":"menu_hide");
+  if(!anim){p.classList.remove("lift","drop");r.classList.remove("pad-dropping");r.classList.toggle("menu-off",!!S.menuHide);return}
+  p.classList.remove("lift","drop");r.classList.remove("pad-dropping");void p.offsetWidth;
+  if(!S.menuHide){r.classList.remove("menu-off");p.classList.add("lift");AUD.sfx("padUp")}
+  else{p.classList.add("drop");r.classList.add("pad-dropping");AUD.sfx("padDown")}
+}
+$("#pad").addEventListener("animationend",e=>{if(e.target!==e.currentTarget)return;const p=e.currentTarget;
+  if(e.animationName==="padDown"){p.classList.remove("drop");$("#botR").classList.remove("pad-dropping");if(S.menuHide)$("#botR").classList.add("menu-off")}
+  else if(e.animationName==="padUp")setTimeout(()=>p.classList.remove("lift"),700)});
 $("#mmWorld").addEventListener("click",()=>{if(winId==="worldmap")closeWin();else openWin("worldmap")});
-$("#menuTog").addEventListener("click",()=>{S.menuHide=!S.menuHide;applyMenuState();save()});
+$("#menuTog").addEventListener("click",()=>{S.menuHide=!S.menuHide;applyMenuState(true);save()});
 
 /* ---- closing the game: save state, and remember when idle was left running ---- */
 function onLeave(){
