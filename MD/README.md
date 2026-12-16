@@ -54,7 +54,7 @@
 ## Changes in v23j (this update)
 - **No more icon flicker on hover (NIIQ).** The tablet page was rebuilt from scratch every few ticks while HP / SP / EXP changed, so the icon under the mouse was replaced and blinked (and lost its tooltip). Live updates now patch only what changed (`setHTML`), on the tablet and in the old windows. `UI-UX.md` §32b.
 - **Swipe, no scroll bars (NIIQ rule).** The tablet Inventory showed two scroll bars (the grid and the page both scrolled); now only the page scrolls. New rule for the whole game: no visible scroll bars; anything that scrolls is swiped (touch natively, mouse / pen by dragging, wheel still works). `UI-UX.md` §33, `REO-INSTRUCTIONS.md` §5, wiki.
-- **Tablet screen turns off when closed (NIIQ).** Lowering My Tablet now first turns its screen off like the REO Pad (dark, a bright line collapses), then it swings down. `UI-UX.md` §32b.
+- **Tablet screen turns off when closed, on when opened (NIIQ).** Lowering My Tablet now first turns its screen off like the REO Pad (dark, a bright line collapses), then it swings down. Lifting it swings it up with a dark screen that turns on the same way, faster (0.22 s). `UI-UX.md` §32b.
 
 ## Changes in v23i
 - **Menu tablet (NIIQ, test).** In landscape the 3 × 3 menu now sits on a tablet, REO Pad. Lifting it swings it up from the screen edge, the screen turns on and the buttons pop in; lowering it turns the screen off and swings it down, leaving a "Menu" button. New sounds `padUp` / `padDown`. Portrait keeps the bottom bar. `UI-UX.md` §32, wiki.

@@ -1271,9 +1271,11 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 .tab-skin .sw.on{box-shadow:0 0 0 2px #fffaf5,0 0 0 4px #5b4a80}
 .tab-skin .sw.none{background:#fff;color:#8a7f9c;font-size:16px;line-height:30px}
 #tabDev.hidden{display:none}
-/* v23j: lowering the tablet turns its screen off first (dark, a bright line collapses), like the menu pad */
+/* v23j: lifting the tablet turns its screen on (a bright line opens up, then the dark fades); lowering turns it off first (dark, the line collapses), like the menu pad */
 .tab-line{position:absolute;inset:0;z-index:6;border-radius:38px;pointer-events:none;background:#04060f;opacity:0;overflow:hidden}
 .tab-line::after{content:"";position:absolute;left:0;right:0;top:50%;height:3px;margin-top:-1.5px;background:#cfe0ff;box-shadow:0 0 16px 4px #8fb0ff;transform:scaleX(0);opacity:0}
+#tabDev.lift .tab-line{animation:scrOff .22s ease-out .3s both reverse}
+#tabDev.lift .tab-line::after{animation:scrLine .22s ease-out .3s both reverse}   /* v23j: lifting turns the screen on, faster than it turns off */
 #tabDev.drop .tab-line{animation:scrOff .32s ease-in both}
 #tabDev.drop .tab-line::after{animation:scrLine .32s ease-in both}
 #tabDev::before{content:"";position:absolute;top:-8px;left:18%;right:18%;height:4px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,transparent,#f4edff 12%,#f4edff 88%,transparent)}
