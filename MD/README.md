@@ -1,6 +1,6 @@
 # REO (Rare Earth Online): Docs Index
 
-> Synced with `index.html` v22m. Read `REO-INSTRUCTIONS.md` first; it is the rulebook.
+> Synced with `index.html` v24. Read `REO-INSTRUCTIONS.md` first; it is the rulebook.
 
 ## Core
 | File | What it covers |
@@ -48,10 +48,17 @@
 ## Key numbers (single source)
 - Recommended CP: Field 01 **150**, Field 02 **450**, Field 03 **900**, Path to the Geosyncline **2,000**, Road to the Ruins **3,000**, Ashfall Ruins **9,000**.
 - Gates: Geosyncline needs Base Lv 25+ and CP 2,000+; Ruins needs Base Lv 30+ and CP 3,000+; Ashfall Ruins needs Base Lv 40+ and CP 6,000+.
-- Equipment: 5 classes × 12 gear types (14 worn positions) × 10 tiers × 5 rarities = **3,000** pieces.
+- Equipment: 5 classes × 12 gear types (14 worn positions) × Lv 1–50 × 5 rarities = **15,000** pieces (Lv 1–50 for now).
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
 
-## Changes in v23k (this update)
+## Changes in v24 (this update)
+- **Gear at every level (Lv 1–50).** Drops give gear of the monster's own level (was rounded down to Lv 10, 20 …). Sets are per level. The wiki Equipment tab has a level stepper for Lv 1–50. Count: 15,000 pieces.
+- **Affixes follow the base.** Physical gear (Beginner, Fighter, Ranger) rolls ATK / ATK% / CRIT / HIT and STR-DEX-AGI; magic gear (Spellcaster, Supporter) rolls MATK / MATK% / INT / SP / HP. The class's primary stat is weighted ×3. `affWeights()`, `pickAff()`.
+- **Icons redesigned.** All 56 stackable items and all 60 gear designs (12 types × 5 classes) are new. Gear shows its part (head, body, weapon …) in its class palette, and the potions are coloured by what they restore. `images/items/` and `wiki.html` are regenerated from the same art.
+- **Two potions:** Super Red Potion (+1,000 HP) and Super Blue Potion (+500 SP), from Ashfall monsters. See `ITEMS.md` (v24 section).
+- **Open:** the Cash tab still has no items (needs a product decision); gear above Lv 50 comes later.
+
+## Changes in v23k
 - **14 equipment positions (NIIQ).** Equipment is now 12 gear types in 14 positions, in screen order: Head, Overhead, Aura, Face / Body, Arm / Mainhand, Offhand / Leg, Foot / Right-Wrist, Left-Wrist, Right-Finger, Left-Finger. Overhead and Aura are new (names, art and stats for all 5 classes, they drop); Lower Headgear became Arm-gear (gloves) and Garment became Leg-gear; bracelets and rings fit either side (the free side first). Old saves are migrated on load (ids and worn keys), stats per piece unchanged. Starter / archetype sets give every type except Overhead and Aura. `EQUIPMENT-SLOTS.md`, `ITEMS.md`, wiki.
 - **Tablet character card redesign (NIIQ reference).** 4 × 5 grid of worn slots around the hero (4 top, 3 + 3 sides, 4 bottom), CP under the hero, Job Lv under the Lv pill, a COSTUME box and a Title row (both mockups). The phone Character window uses the same 4 × 5 board. `UI-UX.md` §17, §32b.
 - **Stars on worn slots (NIIQ).** The tablet's worn slots show their stars along the bottom like the inventory cells (they only had a rarity bar).

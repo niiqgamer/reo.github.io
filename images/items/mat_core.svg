@@ -1,4 +1,2 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="#ffd76a" opacity=".35"/>
-  <circle cx="24" cy="24" r="12" fill="#ffc83a" stroke="#241a2e" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
-  <circle cx="24" cy="24" r="6" fill="#fff3b0"/><path d="M24 4v6M24 38v6M4 24h6M38 24h6" stroke="#ffd76a" stroke-width="2" stroke-linecap="round"/>
-  <path d="M18 18a7 7 0 0 1 4-3" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 48 48" aria-hidden="true"><g stroke="#ffb040" stroke-width="3" stroke-linecap="round"><path d="M24 24L45.0 24.0"/><path d="M24 24L38.8 38.8"/><path d="M24 24L24.0 45.0"/><path d="M24 24L9.2 38.8"/><path d="M24 24L3.0 24.0"/><path d="M24 24L9.2 9.2"/><path d="M24 24L24.0 3.0"/><path d="M24 24L38.8 9.2"/></g>
+  <circle cx="24" cy="24" r="13" fill="#ffd76a" stroke="#241a2e" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="20" cy="20" r="4" fill="#fff6c0" opacity=".9"/></svg>

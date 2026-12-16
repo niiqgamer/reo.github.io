@@ -1,2 +1,2 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l4 14 14 4-14 4-4 14-4-14-14-4 14-4z" fill="#c8a8ff" stroke="#241a2e" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
-  <circle cx="38" cy="36" r="3" fill="#e8dcff" stroke="#241a2e" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="10" cy="38" r="2" fill="#e8dcff"/><circle cx="40" cy="10" r="1.6" fill="#fff"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6l4.6 12.4L41 23l-12.4 4.6L24 40l-4.6-12.4L7 23l12.4-4.6z" fill="#d8c8ff" stroke="#241a2e" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="24" cy="23" r="4" fill="#fff"/><circle cx="36" cy="38" r="1.6" fill="#fff"/><circle cx="10" cy="10" r="1.4" fill="#fff"/><circle cx="40" cy="8" r="1.2" fill="#fff"/></svg>

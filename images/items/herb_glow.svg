@@ -1,3 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40C6 22 16 8 42 6c0 26-12 36-34 34z" fill="#5fd49a" stroke="#241a2e" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M10 38L30 14" stroke="#2a7a5a" stroke-width="2" fill="none"/>
-  <circle cx="34" cy="14" r="5" fill="#eaffd6" opacity=".9"/><circle cx="34" cy="14" r="9" fill="none" stroke="#bfffe0" stroke-width="1.2" opacity=".7"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 48 48" aria-hidden="true"><circle cx="26" cy="22" r="19" fill="#bfffe0" opacity=".3"/><circle cx="26" cy="22" r="14" fill="none" stroke="#bfffe0" stroke-width="1.2" opacity=".8"/>
+  <path d="M24 44V20" stroke="#2a7a5a" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M24 30c-7 0-11-4-11-10 6 0 11 3 11 10z" fill="#5fd49a" stroke="#241a2e" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M24 24c6 0 10-4 10-10-6 0-10 3-10 10z" fill="#7ee6b0" stroke="#241a2e" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M24 18c-3-4-2-8 1-10 2 3 2 7-1 10z" fill="#9ff0c8" stroke="#241a2e" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>
