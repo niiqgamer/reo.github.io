@@ -6,7 +6,7 @@ Talk to the user in Thai. Code, comments and commit messages stay in English.
 - The whole game is one file: `index.html` (HTML + CSS + JS, art drawn in canvas). There is no build step.
 - `wiki.html` is the player wiki.
 - `MD/` holds the design docs. Start with `MD/README.md` (the index) and `MD/REO-INSTRUCTIONS.md` (the rulebook). Read the rulebook before big changes.
-- `hero-poses.html` is the preview sheet of the main character (`drawHero8`): 8 poses × 8 directions, with gender, hairstyle and colour pickers. Its hero code is a copy kept in sync by `python3 hero-poses-sync.py`.
+- `hero-poses.html` is the preview sheet of the main character (`drawHero8`): 8 poses × 8 directions, with gender, hairstyle and colour pickers. Its hero code is a copy kept in sync by `python3 hero-poses-sync.py`, which also copies the pixel hero module (`PXH`) into `costume-wings.html` (the costume test sheet).
 - `images/` holds item, monster and map images used by the wiki. `reo/` is an unused Godot stub.
 
 ## Rules for every change (do these yourself; the user should never have to)

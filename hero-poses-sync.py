@@ -26,3 +26,17 @@ if n != 1:
     raise SystemExit("hero-poses-sync: BEGIN/END markers not found in hero-poses.html")
 page.write_text(new, encoding="utf-8")
 print(f"hero-poses.html: copied {code.count(chr(10)) + 1} lines from index.html")
+
+# v24 costume test sheet: the pixel hero module (PXH) goes into costume-wings.html
+p0 = find(lambda l: l.startswith("const PXH=(()=>{"))
+p1 = find(lambda l: l == "})();", p0)
+pxh = "\n".join(src[p0:p1 + 1])
+page2 = root / "costume-wings.html"
+if page2.exists():
+    html2 = page2.read_text(encoding="utf-8")
+    new2, n2 = re.subn(r"(/\* BEGIN PXH CODE[^\n]*\*/\n).*?(/\* END PXH CODE \*/)",
+                       lambda m: m.group(1) + pxh + "\n" + m.group(2), html2, flags=re.S)
+    if n2 != 1:
+        raise SystemExit("hero-poses-sync: BEGIN/END PXH markers not found in costume-wings.html")
+    page2.write_text(new2, encoding="utf-8")
+    print(f"costume-wings.html: copied {pxh.count(chr(10)) + 1} lines of PXH from index.html")

@@ -44,6 +44,14 @@ Outfit and hairstyle are fixed by the job (`S.arch` → sprite job: `spellcaster
 
 Scale: one 48-grid sprite pixel = `HERO_K × PX_K` (3.6) hero-frame units (one fine pixel = half that), so the pixel hero stands about as tall as the code-drawn one. Shadow 13 × 2.6 sprite px.
 
+## Costume test: White Wings (`costume-wings.html`, not in the game yet)
+A preview sheet to choose the art style for back costumes. One wing geometry, two renderers, on the real `PXH` frames (the module is copied in by `python3 hero-poses-sync.py`; re-run it after any `PXH` change).
+- **Geometry** (48-grid px): a flat wing per side, root on the shoulder blade (row 33, 3 px out, 2.5 px back). Three feather tiers fan out from the wing bone (11 long, 9 middle, 7 short coverts), a white band over the feather roots, a gold horn on the inner edge, and a gold 4-point star on the back (seen in NE / N / NW only).
+- **Views:** the wing plane turns with the facing (psi) and sweeps back by beta = 18° (+50° toward the side views, so E / W show the wing spread backward instead of edge-on). Far parts sit higher on screen (tilt 0.35). A feather (pixel) or the part of a wing (SVG, clipped) nearer than the body (depth 3.5 + 3·|sin psi|) is drawn over the hero, the rest behind it.
+- **Flap:** one beat every 1.8 s: the wing rotates ±14° about its root and its sweep changes ±9°; the long and middle tiers trail by a little. Pixel: 8 frames per beat, cached per direction / frame / walk bob. SVG: every frame.
+- **Pixel style:** fine grid (R = 2) like the hero, ramp `#ffffff / #eceef9 / #d0d2e8 / #a6a8cc`, lavender lines between feathers (`#9a9cc4`), outer outline `#34324f`, gold ramp from `PXH` (`P.gold`).
+- **SVG style:** one SVG per tier (gradient fills, 0.3 px lavender strokes, a quill line per feather) drawn through the same matrix; `images/costume/wings-white.svg` is the front view of the pair.
+
 ## Not done yet
 - Sit, hurt and death are remaps, not hand-drawn poses; robes sit as a wide kneel. No skin or outfit colour choices.
 - Other players and NPCs still use the chibi.
