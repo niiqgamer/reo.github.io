@@ -1349,7 +1349,7 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 #tabScr .tb-body[data-p=inv]{container-type:size}
 #tabScr .tb-body[data-p=inv]{padding:3px 4px 5px 3px}
 /* v23i: five columns share the width and four rows share the height, so 20 items fill the page edge to edge */
-#tabScr .tb-grid{--gap:10px;max-height:none;overflow:visible;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:max(48px,calc((100cqh - 3 * var(--gap)) / 4));gap:var(--gap);padding:0;background:none;border:0}
+#tabScr .tb-grid{--gap:10px;--cell:56px;max-height:none;overflow:visible;display:grid;grid-template-columns:repeat(6,var(--cell));grid-auto-rows:var(--cell);justify-content:space-between;align-content:start;gap:10px var(--gap);padding:0;background:none;border:0}
 #tabScr .tb-it{position:relative;width:auto;height:auto;aspect-ratio:auto;border-radius:15px;border:1.5px solid #eadccf;padding:0;cursor:pointer;display:grid;place-items:center;background:#fffcf8;box-shadow:0 3px 0 #e6d6c8;filter:none}
 #tabScr .tb-it .ii-ic{width:34px;height:34px;display:block}#tabScr .tb-it .ii-ic svg{width:100%;height:100%}
 #tabScr .tb-it .ii-ic svg{filter:none}
@@ -1361,6 +1361,8 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 #tabScr .tb-it-st{position:absolute;left:0;right:0;bottom:2px;text-align:center;font-size:12px;line-height:1;letter-spacing:0;color:var(--sc);-webkit-text-stroke:.6px #4a3d66;text-shadow:0 1px 0 rgba(40,30,70,.45);font-weight:700}
 .tb-it-rf{position:absolute;right:7px;top:5px;font-size:11px;font-weight:800;color:#c0751a}
 .tb-it-lk{position:absolute;left:6px;top:6px;width:14px;height:14px;color:var(--ti2)}.tb-it-lk svg{width:100%;height:100%;stroke:currentColor;fill:none;stroke-width:2}
+/* 56px inventory cells: smaller stars so five fit inside the cell */
+#tabScr .tb-it-st{font-size:9px;letter-spacing:-.5px}
 .tb-ph{border-radius:15px;border:1.5px dashed #eadccf;background:rgba(255,252,248,.45)}
 .tb-empty{grid-column:1/-1;margin:30px 0;text-align:center;color:var(--ti2)}
 /* status */
@@ -1399,7 +1401,7 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 .tb-ph svg{width:42px;height:42px;stroke:#cdb9e6;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .tb-main.inv .tb-chip{padding:0 11px;height:30px;font-size:12.5px}
 .tb-main.inv .tb-hint{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tb-main.inv .tb-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.tb-main.inv .tb-chip{flex:none}
+.tb-main.inv .tb-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:3px;margin-bottom:-3px}.tb-main.inv .tb-chip{flex:none}
 #wins #tabScr .tb-info.win{position:absolute;right:0;top:0;bottom:0;width:350px;display:flex;flex-direction:column;padding:12px 14px;border-radius:24px;background:linear-gradient(#fffaf5,#f6ece4);box-shadow:-10px 0 30px rgba(20,14,50,.25),0 4px 0 rgba(20,14,50,.25);z-index:2;animation:tbInfo .22s ease both}
 @keyframes tbInfo{from{opacity:0;transform:translateX(24px)}}
 .tb-ih{display:flex;align-items:center;justify-content:space-between;flex:none;margin-bottom:8px}.tb-ih b{font-size:18px;font-weight:800}
@@ -11096,7 +11098,7 @@ const TB_PAGE={
   const top=`<div class="tb-chips">${chips}</div><div class="tb-bar"><span>${fmt("tb_items",{n:all.length})}</span><span class="tb-cap${used>=mx?" full":""}">${fmt("inv_slots",{u:used,m:mx})}</span><span class="grow"></span><button class="tb-btn sm" data-act="invsort" title="${t("inv_sort_tip")}">${sortL}</button></div>`;
   const foot=(invMulti?`<span class="tb-hint on">${fmt("lt_sel",{n:x.n,t:num(x.total)})}</span><button class="tb-btn sm" data-act="invmulti">${t("lt_cancel")}</button>`:`<span class="tb-hint" title="${t("tb_inv_hint")}">${t("tb_inv_hint")}</span>`)
     +`<button class="tb-btn sm green" data-act="invexp">${t("lt_expand")}</button><button class="tb-btn sm red" data-act="invsellbtn">${t("lt_sell")}</button>`;
-  const ph=cells?`<i class="tb-ph"></i>`.repeat(Math.max(20,Math.ceil(all.length/5)*5)-all.length):"";
+  const ph=cells?`<i class="tb-ph"></i>`.repeat(Math.max(30,Math.ceil(all.length/6)*6)-all.length):"";
   return [top,`<div class="tb-grid inv-grid${invMulti?" multi":""}">${cells?cells+ph:`<p class="tb-empty">${t("tb_empty")}</p>`}</div>`,foot]},
  status:()=>{
   const d=pd(),free=statFree();

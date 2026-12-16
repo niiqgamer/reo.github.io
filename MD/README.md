@@ -52,6 +52,7 @@
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
 
 ## Changes in v23j (this update)
+- **Inventory cells 56 × 56 (NIIQ).** The tablet Inventory now uses fixed 56 × 56 px item cells in 6 columns (5 rows fit, 30 dashed cells by default) instead of 5 × 4 stretched cards; icons stay 34 px, the stars are smaller (9 px) so five fit, and the selected filter chip no longer loses its bottom shadow. `UI-UX.md` §32b.
 - **No more icon flicker on hover (NIIQ).** The tablet page was rebuilt from scratch every few ticks while HP / SP / EXP changed, so the icon under the mouse was replaced and blinked (and lost its tooltip). Live updates now patch only what changed (`setHTML`), on the tablet and in the old windows. `UI-UX.md` §32b.
 - **Swipe, no scroll bars (NIIQ rule).** The tablet Inventory showed two scroll bars (the grid and the page both scrolled); now only the page scrolls. New rule for the whole game: no visible scroll bars; anything that scrolls is swiped (touch natively, mouse / pen by dragging, wheel still works). `UI-UX.md` §33, `REO-INSTRUCTIONS.md` §5, wiki.
 - **Tablet screen turns off when closed, on when opened (NIIQ).** Lowering My Tablet now first turns its screen off like the REO Pad (dark, a bright line collapses), then it swings down. Lifting it swings it up with a dark screen that turns on the same way, faster (0.22 s). `UI-UX.md` §32b.
