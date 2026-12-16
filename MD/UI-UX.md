@@ -54,7 +54,7 @@
 | Menu | Character, Status, Bag, Skills, Quests, Social, Shop, Settings (+ Dungeons later). Social holds the Friends, Party and Guild tabs |
 | Windows | Centered, draggable in horizontal, Esc closes |
 | Dialog | NPC portrait, name, text, Next / Close |
-| Toasts | Neutral and gold (level-up, quest complete, job change) |
+| Toasts | Neutral and gold (level-up, quest complete, job change). v24g: drawn above the tablet (z-index 65), so messages show while it is open |
 
 ### Changes required by the new design
 - Split EXP into **Base EXP** and **Job EXP** bars.
@@ -170,7 +170,7 @@ Rarity frames keep their colours (white, green, blue, purple, red).
 - Name bar: `Arin [C1] [Fighter] Lv 38`, with the active portrait and two locked character slots at the left.
 - Tabs **Equipment** and **Costume**.
 - Equipment: 10 slots around the character (left: Top Headgear, Lower Headgear, Weapon, Garment, Ring; right: Mid Headgear, Armor, Shield, Shoes, Bracelet), the **Combat Point** box under the character, the quick-item row, and a detail strip (stats, abilities, set, Unequip, Refine) for the selected slot.
-- Costume: the character on its platform, then the costumes you own with **Wear / Remove** (v24d), or "No costumes yet" with a **Go to Shop** button. While wings are worn the character is drawn smaller (2.6 instead of 3.75) so the wings fit the card; with the crystal staff on a Spellcaster it is 2.3 so the staff head fits (v24f).
+- Costume: the character on its platform, then the costumes you wear (**Remove**) and the costumes in your bag (**Wear**, v24g), or "No costumes yet" with a **Go to Shop** button (opens the Cash Shop tab). While wings are worn the character is drawn smaller (2.6 instead of 3.75) so the wings fit the card; with the crystal staff on a Spellcaster it is 2.3 so the staff head fits (v24f). Costumes are cash items: bought in the Cash Shop, kept in the bag's Cash tab, worn by double-click or the **Wear** button in Item Info (`EQUIPMENT-SLOTS.md` §7).
 - **Status** (bottom bar): record, class line and the Archetype Trial button, EXP bars, the six stats with + buttons, total, weapon and armor types, the details table, and Auto-assign and Reset.
 - Bottom bar: **Status, Skill, Items**. Skill opens Skills, Items opens the Inventory. The same bar appears in those two windows, with the current one highlighted.
 

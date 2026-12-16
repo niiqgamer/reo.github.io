@@ -53,6 +53,8 @@ The pixel style won the test, so the wings are drawn in the game by the `PXW` mo
 - **Pixel style (`PXW`):** fine grid (R = 2) like the hero, each layer cropped to its pixels, ramp `#ffffff / #eceef9 / #d0d2e8 / #a6a8cc`, lavender lines between feathers (`#9a9cc4`), outer outline `#34324f`, gold ramp from `PXH` (`P.gold`).
 - **SVG style:** one SVG per tier (gradient fills, 0.3 px lavender strokes, a quill line per feather) drawn through the same matrix; `images/costume/wings-white.svg` is the front view of the pair.
 
+- **v24g NE / NW:** the wing plane is turned 25° toward the back view (`WBK`) in these two views, so the near wing spreads out beside the body instead of folding over the back and looking hidden.
+
 ## Frost Crystal Staff costume (`PXS`, v24f; test sheet `costume-staff.html`)
 A weapon costume for the Spellcaster, sold in the Shop since v24f (`EQUIPMENT-SLOTS.md` §7): an ice-crystal staff as tall as the character (shaft rows 6–55, tip to row 63, crystal head up to row −27 and shards above it), after NIIQ's reference.
 - Renderer `PXS` in `index.html` (copied into the sheet by `costume-sync.py`): pixel polygons on the fine grid, ice ramp `#ffffff / #d8eeff / #a4ccff / #6f98ec / #4a62c6`, lavender facets, silver ribbon and blades, outline `#1c2862`. Faceted gems are lit from the top-left with a white ridge.
