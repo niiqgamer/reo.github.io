@@ -133,7 +133,7 @@ Big two-panel window (dark navy theme in every theme mode). On phones the panels
 ---
 
 ## 7. Inventory (v7, replaces "Bag")
-Title "Inventory" / "ไอเท็ม" (Thai renamed from "คลังของ" in v23g). Full rules in `ITEMS.md` §5. Layout: tabs and capacity on top; a 5-column grid on the left (6 on phones); details on the right (stacked below on phones) with the buttons Use / Equip / Refine / Sell / Discard.
+Title "Inventory" / "ไอเท็ม" (Thai renamed from "คลังของ" in v23i). Full rules in `ITEMS.md` §5. Layout: tabs and capacity on top; a 5-column grid on the left (6 on phones); details on the right (stacked below on phones) with the buttons Use / Equip / Refine / Sell / Discard.
 
 
 ---
@@ -767,7 +767,7 @@ Status effects on monsters are drawn in `drawMon` (helpers `stRecolor`, `stIceBa
 
 **Logging effects (v22h), green hologram (`HOLO_G`, drawn without additive blending so it stays green on any ground; Timber!! is cyan).** The 5 s cast is a melee wind-up too (`melee: true` → `physCast`, no spell circle): green motes rise and up to six green hologram logs appear one by one round the Fighter (`logCharge`). While the buff lasts, the Timber Logging built so far circle the Fighter as small green logs, faster and brighter near the limit (`logOrbit`); each log pops "Logging n/m". At the limit `fx` "bundle" (1.3 s): the logs fly together over the Fighter and are bound by two glowing ropes (0–0.35 s), the bundle (`holoBundle`) is hurled in an arc with a trail (to 0.7 s), then the 5 × 5 square lights green, three shockwave rings, two crack patterns, green and gold shards, a 0.4 s screen shake and "TIMBER LOGGING ×n!"; the damage lands on impact. The buff column shows Logging with the log count as its badge.
 
-## 32. Menu tablet (v23g, test)
+## 32. Menu tablet (v23i, test)
 
 In landscape the 3 × 3 menu sits on a handheld tablet, **REO Pad** (`#pad` → `.pad-scr` → `#menu`). The bezel is always dark navy; the screen uses `--panel`, so it follows Light / Dim. The screen's top line shows the name (`t("pad_name")`), the clock (same text as the clock island) and a battery.
 
@@ -777,7 +777,7 @@ In landscape the 3 × 3 menu sits on a handheld tablet, **REO Pad** (`#pad` → 
 - Loading a save shows the saved state with no animation. `prefers-reduced-motion` skips the animation.
 - Portrait is unchanged: `#pad` and `.pad-scr` are `display: contents`, so the menu is still the 8-button bottom bar.
 
-### 32b. Tablet windows (v23g, test, after the user's reference images)
+### 32b. Tablet windows (v23i, test, after the user's reference images)
 
 In landscape the menu pages no longer open as separate windows. They open on one big tablet, **My Tablet** (`#tabDev`), centred above the hotbar (no hands: removed after review). Portrait still uses the old windows.
 
