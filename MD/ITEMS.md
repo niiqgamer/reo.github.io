@@ -80,8 +80,8 @@ Herbs and potions use the hotbar/inventory "Use" button. A usable item can also 
 ## 3. Equipment
 
 ### Sets
-- **5 class sets:** Beginner, Fighter, Ranger, Spellcaster, Supporter. Finishing the Archetype Trial gives the chosen archetype's full 10-piece set (Lv 10, Common, no random options) and equips it (`giveClassSet`, see `QUESTS.md`).
-- **10 slots per class:** Top / Mid / Lower Headgear, Armor, Weapon, Shield, Garment, Shoes, Ring, Bracelet. Every slot has items for all 5 classes (50 designs). Legacy Off-hand, Legs and Necklace items map to Shield, Shoes and Bracelet. See `EQUIPMENT-SLOTS.md`.
+- **5 class sets:** Beginner, Fighter, Ranger, Spellcaster, Supporter. Finishing the Archetype Trial gives the chosen archetype's starter set of 12 pieces (every type except Overhead and Aura; Lv 10, Common, no random options) and equips it (`giveClassSet`, see `QUESTS.md`).
+- **12 gear types in 14 positions per class (v23k):** Head, Overhead, Aura, Face, Body, Arm, Mainhand, Offhand, Leg, Foot, Wrist (right and left) and Finger (right and left). Every type has items for all 5 classes (60 designs). Overhead and Aura are new; the old slots were renamed (Top Headgear → Head, Mid → Face, Lower Headgear → Arm with gloves, Armor → Body, Weapon → Mainhand, Shield → Offhand, Garment → Leg, Shoes → Foot, Bracelet → Wrist, Ring → Finger). See `EQUIPMENT-SLOTS.md`.
 - **10 tiers:** Lv **1, 10, 20, 30, 40, 50, 60, 70, 80, 90**. Each piece needs its tier level to equip.
 - **5 rarities (tier stars):**
 
@@ -93,7 +93,7 @@ Herbs and potions use the hotbar/inventory "Use" button. A usable item can also 
 | ✪✪✪✪ | Epic / เอปิก | purple |
 | ✪✪✪✪✪ | Legendary / ตำนาน | red |
 
-Total: 5 classes × 10 slots × 10 tiers × 5 rarities = **2,500 pieces**.
+Total: 5 classes × 12 types × 10 tiers × 5 rarities = **3,000 pieces**.
 
 ### Stats of a piece
 Let `m = (3 + Lv × 0.8) × rarity multiplier × (1 + 0.04 × refine)` with multipliers ×1, ×1.4, ×2, ×2.8, ×4.
