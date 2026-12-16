@@ -41,6 +41,9 @@
 html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
 body{height:100%;margin:0;background:var(--bg);color:var(--ink);font-family:Kanit,"Noto Sans Thai","Noto Sans JP",Tahoma,system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
 *,*::before,*::after{box-sizing:border-box}
+/* v23j rule: nothing shows a scroll bar; anything that scrolls is swiped (touch natively, mouse and pen by dragging: dragScroll) or wheeled */
+*{scrollbar-width:none}*::-webkit-scrollbar{display:none;width:0;height:0}
+body.dscr,body.dscr *{cursor:grabbing !important}
 button{font:inherit}
 button:focus-visible,input:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
 #app{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,rgba(110,88,232,.25),transparent 60%),var(--bg)}
@@ -1246,7 +1249,7 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 .P #pad #menu{background:var(--panel);border:1px solid var(--line);border-bottom:0;box-shadow:var(--shadow);border-radius:16px 16px 0 0;padding:4px 4px 6px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 /* ---- tablet windows (v23i, test): in landscape the menu windows open on a big tablet held in both hands ---- */
 #wins.tablet{z-index:40;pointer-events:auto;background:rgba(16,12,44,.36);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:tabBgIn .3s ease both;padding:8px 0 76px}
-#wins.tablet.closing{animation:tabBgOut .45s ease both;pointer-events:none}
+#wins.tablet.closing{animation:tabBgOut .45s ease .3s both;pointer-events:none}
 @keyframes tabBgIn{from{background:rgba(16,12,44,0);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0)}}
 @keyframes tabBgOut{to{background:rgba(16,12,44,0);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0)}}
 #tabDev{--fc:#c9b9ea;--fr:#9482c6;--fbg:var(--fc);--sc:#2e386c;--sp:none;--pc:255,255,255;--tt:#fff;--tb:color-mix(in srgb,var(--sc),#fff 20%);--tbs:color-mix(in srgb,var(--sc),#000 35%);position:relative;flex:none;pointer-events:auto;width:min(1180px,calc(100% - 40px));height:min(700px,100%);display:flex;flex-direction:column;padding:8px 18px 20px;border-radius:46px;transform-origin:50% 100%;
@@ -1268,6 +1271,11 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 .tab-skin .sw.on{box-shadow:0 0 0 2px #fffaf5,0 0 0 4px #5b4a80}
 .tab-skin .sw.none{background:#fff;color:#8a7f9c;font-size:16px;line-height:30px}
 #tabDev.hidden{display:none}
+/* v23j: lowering the tablet turns its screen off first (dark, a bright line collapses), like the menu pad */
+.tab-line{position:absolute;inset:0;z-index:6;border-radius:38px;pointer-events:none;background:#04060f;opacity:0;overflow:hidden}
+.tab-line::after{content:"";position:absolute;left:0;right:0;top:50%;height:3px;margin-top:-1.5px;background:#cfe0ff;box-shadow:0 0 16px 4px #8fb0ff;transform:scaleX(0);opacity:0}
+#tabDev.drop .tab-line{animation:scrOff .32s ease-in both}
+#tabDev.drop .tab-line::after{animation:scrLine .32s ease-in both}
 #tabDev::before{content:"";position:absolute;top:-8px;left:18%;right:18%;height:4px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,transparent,#f4edff 12%,#f4edff 88%,transparent)}
 #tabDev::after{content:"";position:absolute;bottom:-6px;left:50%;width:120px;height:4px;margin-left:-60px;border-radius:3px;background:#efe6ff;box-shadow:0 1px 0 #8e7cc0}
 .tab-head{display:flex;align-items:center;gap:8px;height:58px;flex:none;padding:0 2px 4px}
@@ -1320,7 +1328,7 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 .tb-coin.sc{background:radial-gradient(circle at 35% 30%,#fff2b0,#f2b62c 60%,#c98612)}
 .tb-coin.y{background:radial-gradient(circle at 35% 30%,#d6fff4,#36c9b0 60%,#1b8c80)}
 .tb-strip{flex:none;margin-top:12px}
-.tb-body{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;margin-top:12px;padding:2px 4px 6px 2px;scrollbar-width:thin}
+.tb-body{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;margin-top:12px;padding:2px 4px 6px 2px}
 .tb-foot{flex:none;display:flex;align-items:center;gap:8px;margin-top:8px;padding-top:8px;border-top:1px solid var(--tl)}
 .tb-hint{flex:1 1 auto;min-width:0;font-size:12px;color:var(--ti2)}.tb-hint.on{color:var(--tp);font-weight:700}
 .tb-chips{display:flex;gap:6px;flex-wrap:wrap}
@@ -1339,7 +1347,7 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 #tabScr .tb-body[data-p=inv]{container-type:size}
 #tabScr .tb-body[data-p=inv]{padding:3px 4px 5px 3px}
 /* v23i: five columns share the width and four rows share the height, so 20 items fill the page edge to edge */
-#tabScr .tb-grid{--gap:10px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:max(48px,calc((100cqh - 3 * var(--gap)) / 4));gap:var(--gap);padding:0;background:none;border:0}
+#tabScr .tb-grid{--gap:10px;max-height:none;overflow:visible;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:max(48px,calc((100cqh - 3 * var(--gap)) / 4));gap:var(--gap);padding:0;background:none;border:0}
 #tabScr .tb-it{position:relative;width:auto;height:auto;aspect-ratio:auto;border-radius:15px;border:1.5px solid #eadccf;padding:0;cursor:pointer;display:grid;place-items:center;background:#fffcf8;box-shadow:0 3px 0 #e6d6c8;filter:none}
 #tabScr .tb-it .ii-ic{width:34px;height:34px;display:block}#tabScr .tb-it .ii-ic svg{width:100%;height:100%}
 #tabScr .tb-it .ii-ic svg{filter:none}
@@ -1397,12 +1405,12 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 .tb-ib{flex:1 1 auto;min-height:0;overflow:auto}
 #tabDev.lift{animation:tabUp .62s cubic-bezier(.2,.9,.3,1.06) both}
 #tabDev.lift .tab-head,#tabDev.lift #tabScr{animation:tabScrIn .35s ease .38s both}
-#tabDev.drop{animation:tabDown .45s cubic-bezier(.55,0,.8,.35) both}
+#tabDev.drop{animation:tabDown .45s cubic-bezier(.55,0,.8,.35) .3s both}
 @keyframes tabUp{0%{transform:perspective(1500px) translateY(92%) rotateX(40deg) scale(.86);opacity:0}22%{opacity:1}74%{transform:perspective(1500px) translateY(-1.6%) rotateX(-3deg) scale(1.005)}100%{transform:none;opacity:1}}
 @keyframes tabDown{0%{transform:none;opacity:1}20%{transform:perspective(1500px) translateY(-1.4%) rotateX(-2deg)}85%{opacity:1}100%{transform:perspective(1500px) translateY(95%) rotateX(40deg) scale(.86);opacity:0}}
 @keyframes tabScrIn{from{opacity:0;transform:translateY(8px)}}
 .cmp #tabDev .tab-t span{display:none}.cmp #tabDev .tab-t{padding:0 10px}
-@media (prefers-reduced-motion:reduce){#tabDev.lift,#tabDev.drop,#tabDev .tab-head,#tabDev #tabScr,#wins.tablet{animation-duration:.01s !important;animation-delay:0s !important}}
+@media (prefers-reduced-motion:reduce){#tabDev.lift,#tabDev.drop,#tabDev .tab-head,#tabDev #tabScr,#tabDev .tab-line,#tabDev .tab-line::after,#wins.tablet{animation-duration:.01s !important;animation-delay:0s !important}}
 @media (prefers-reduced-motion:reduce){#pad.lift,#pad.drop,#pad .pad-line,#pad .pad-line::after,#pad .mb,#pad .pad-top{animation-duration:.01s !important;animation-delay:0s !important}}
 
 /* idle: the size of a hotbar slot, gold, with a passing glint; the gear is a small badge on its corner */
@@ -2039,7 +2047,7 @@ svg.ski{fill:none!important;stroke:#1b2030!important;stroke-width:1.6!important;
       <div id="wsp" class="panel hidden"><div class="wsp-h" id="wspH"><span class="wsp-dot"></span><span class="grow" id="wspT"></span><button class="win-x" id="wspX" aria-label="Close">×</button></div><div id="wspLog"></div><div class="wsp-in"><input id="wspIn" maxlength="80" autocomplete="off"><button class="btn pri" id="wspSend"></button></div></div>
       <div id="stBar" class="panel hidden"><label for="stIn" id="stLbl"></label><div class="st-row"><input id="stIn" maxlength="60" autocomplete="off"><span class="st-n" id="stN"></span><button class="btn pri" id="stOk"></button><button class="btn" id="stNo"></button></div></div>
       <div id="wins" class="hidden">
-        <div id="tabDev" class="hidden"><i class="tab-bg"></i><div class="tab-head"><span class="tab-logo"></span><b id="tabTitle"></b><button id="tabCus" class="tab-cus" aria-label="Customize"></button><div id="tabSkin" class="tab-skin hidden"></div><div id="tabTabs"></div><button id="tabX" class="tab-x" aria-label="Close">×</button></div><div id="tabScr"></div></div>
+        <div id="tabDev" class="hidden"><i class="tab-bg"></i><div class="tab-head"><span class="tab-logo"></span><b id="tabTitle"></b><button id="tabCus" class="tab-cus" aria-label="Customize"></button><div id="tabSkin" class="tab-skin hidden"></div><div id="tabTabs"></div><button id="tabX" class="tab-x" aria-label="Close">×</button></div><div id="tabScr"></div><i class="tab-line"></i></div>
         <section id="win" class="win panel hidden" data-w="">
           <div class="win-h" id="winH"><span id="winT"></span><button id="winX" class="win-x" aria-label="Close">×</button></div>
           <div id="winB" class="win-b"></div>
@@ -10947,6 +10955,24 @@ function closeSlot(k){
 function navTo(k){if(k==="char")openWin("char",{alone:true});else openWin(k)}
 /* what each window shows depends on different data; this string changes when something it shows changes */
 function invSig(){let s=invMax()+"|";for(const k in S.inv)if(S.inv[k]>0)s+=k+":"+S.inv[k]+",";s+="|";for(const g of S.bag)s+=g.uid+"#"+(g.ref||0)+",";return s}
+/* v23j: redraw a window in place. The new HTML is compared node by node and only what changed is touched, so the
+   element under the mouse stays the same element: no hover flicker, no tooltip reset, no replayed animations. */
+function morphKids(a,b){
+  const an=a.childNodes,bn=[...b.childNodes];
+  for(let i=0;i<bn.length;i++){
+    const o=an[i],n=bn[i];
+    if(!o){a.appendChild(n);continue}
+    if(o.nodeType!==n.nodeType||o.nodeName!==n.nodeName||(o.nodeType===1&&o.id!==n.id)){a.replaceChild(n,o);continue}
+    if(o.nodeType!==1){if(o.nodeValue!==n.nodeValue)o.nodeValue=n.nodeValue;continue}
+    if(o.isEqualNode(n))continue;
+    for(const at of [...o.attributes])if(!n.hasAttributeNS(at.namespaceURI,at.localName))o.removeAttributeNS(at.namespaceURI,at.localName);
+    for(const at of n.attributes)if(o.getAttributeNS(at.namespaceURI,at.localName)!==at.value)o.setAttributeNS(at.namespaceURI,at.name,at.value);
+    if(o.tagName==="INPUT"&&o!==document.activeElement){if(o.value!==n.value)o.value=n.value;o.checked=n.checked}
+    if(o.tagName!=="CANVAS")morphKids(o,n);
+  }
+  while(an.length>bn.length)a.removeChild(a.lastChild);
+}
+function setHTML(el,html){const tp=document.createElement("template");tp.innerHTML=html;morphKids(el,tp.content)}
 function winSig(id){
   try{switch(id){
     case "char":return eqKey()+"|"+S.lv+"|"+S.arch+"|"+cpV()+"|"+player.name+"|"+S.sc+"|"+S.y+"|"+S.la;
@@ -10971,7 +10997,7 @@ function drawSlot(sl,id,portrait){
   const key=id+"|"+(id==="char"?charView:id==="itemdet"?(eqSel||invSel||""):id==="skinfo"?skSel:id==="mapinfo"?mapSel+"|"+mapTab:id==="idleset"?isTab+"|"+(isPick?isPick.g+isPick.i:""):""),top=B.scrollTop;
   const lt=LIGHT_W.has(id);el.classList.toggle("lt",lt);   // v19.2: light windows with an icon in the title
   $("#"+sl.t).innerHTML=(lt&&W_IC[id]?`<i class="wt-ic">${svg(W_IC[id])}</i>`:"")+esc(winTitle(id));
-  B.innerHTML=WIN[id]();B.scrollTop=_wkey[sl.k]===key?top:0;_wkey[sl.k]=key;   // a new page starts at the top, the same page keeps its place
+  if(_wkey[sl.k]===key)setHTML(B,WIN[id]());else B.innerHTML=WIN[id]();B.scrollTop=_wkey[sl.k]===key?top:0;_wkey[sl.k]=key;   // a new page starts at the top, the same page keeps its place
   $("#"+sl.n).classList.add("hidden");
   _wsig[sl.k]=winSig(id);
 }
@@ -11099,8 +11125,9 @@ function tabRender(){
   const inv=winId==="inv",de=inv&&detEntry();
   const info=inv?`<aside class="tb-col win lt tb-embed"><div class="tb-ih"><b>${esc(winTitle("itemdet"))}</b>${de?`<button class="tb-ix" data-act="tbx" aria-label="Close">×</button>`:""}</div>${de?`<div class="tb-ib">${WIN.itemdet()}</div>`:`<div class="tb-ph">${svg("bag")}<span>${t("inv_pick")}</span></div>`}</aside>`
     :winDet&&detOk()?`<aside class="tb-info win lt tb-embed" data-d="${winDet}"><div class="tb-ih"><b>${esc(winTitle(winDet))}</b><button class="tb-ix" data-act="tbx" aria-label="Close">×</button></div><div class="tb-ib">${WIN[winDet]()}</div></aside>`:"";
-  scr.innerHTML=`${tbChar(winId==="inv"||winId==="char")}<section class="tb-main ${winId}"><div class="tb-mh"><h2>${esc(TB_PAGE[winId]?tbName(winId):winTitle(winId))}</h2>${tbCur()}</div>${strip?`<div class="tb-strip">${strip}</div>`:""}
+  const html=`${tbChar(winId==="inv"||winId==="char")}<section class="tb-main ${winId}"><div class="tb-mh"><h2>${esc(TB_PAGE[winId]?tbName(winId):winTitle(winId))}</h2>${tbCur()}</div>${strip?`<div class="tb-strip">${strip}</div>`:""}
    <div class="tb-body${own?"":" win lt tb-embed"}" data-p="${winId}">${body}</div>${foot?`<div class="tb-foot">${foot}</div>`:""}</section>${info}`;
+  if(_tabKey===key&&scr.firstChild)setHTML(scr,html);else scr.innerHTML=html;   // v23j: the same page is patched in place (live HP / EXP updates no longer rebuild it)
   const nb=scr.querySelector(".tb-body");if(nb)nb.scrollTop=top;_tabKey=key;_tabSig=tabSig();dmgPrev();
 }
 $("#tabScr").addEventListener("click",winClick);
@@ -11757,6 +11784,42 @@ document.addEventListener("click",e=>{if(performance.now()-DND.endT<400){e.stopP
 $("#hotbar").addEventListener("pointerdown",e=>{const el=e.target.closest(".slot[data-dnd]");if(el)dndStart(e,el)});
 $("#wins").addEventListener("pointerdown",e=>{const el=e.target.closest&&e.target.closest("[data-dnd]");if(el)dndStart(e,el)});
 $("#wins").addEventListener("contextmenu",e=>{if(e.target.closest&&e.target.closest(".inv-grid"))e.preventDefault()});
+/* v23j: swipe to scroll with a mouse or pen. Scroll bars are hidden everywhere (UI-UX.md §33); a press-and-drag on anything
+   that scrolls moves it, with a short glide on release. Text fields, sliders and the game canvas keep their own drag. On a draggable
+   item ([data-dnd]) a quick up / down move scrolls; a sideways move, or a move after a 200 ms hold, drags the item. */
+const DS={el:null,pid:0,x:0,y:0,sl:0,st:0,on:false,vx:0,vy:0,t:0,t0:0,dnd:false,endT:0,raf:0};
+function dsScroller(t){
+  for(let e=t;e&&e!==document.body;e=e.parentElement){
+    if(e.nodeType!==1)continue;const cs=getComputedStyle(e);
+    if((/auto|scroll/.test(cs.overflowY)&&e.scrollHeight>e.clientHeight+1)||(/auto|scroll/.test(cs.overflowX)&&e.scrollWidth>e.clientWidth+1))return e;
+  }
+  return null;
+}
+addEventListener("pointerdown",e=>{
+  if(e.pointerType==="touch"||e.button!==0)return;cancelAnimationFrame(DS.raf);
+  const t=e.target;if(!t.closest||t.closest("input,textarea,select,canvas,[contenteditable]"))return;
+  const el=dsScroller(t);if(!el)return;const now=performance.now();
+  Object.assign(DS,{el,pid:e.pointerId,x:e.clientX,y:e.clientY,sl:el.scrollLeft,st:el.scrollTop,on:false,vx:0,vy:0,t:now,t0:now,dnd:!!t.closest("[data-dnd]")});
+},true);
+addEventListener("pointermove",e=>{
+  if(!DS.el||e.pointerId!==DS.pid)return;if(!e.buttons){dsEnd(e);return}const dx=e.clientX-DS.x,dy=e.clientY-DS.y;
+  if(!DS.on){if(Math.hypot(dx,dy)<6)return;
+    if(DS.dnd){const vert=Math.abs(dy)>Math.abs(dx)*1.2&&DS.el.scrollHeight>DS.el.clientHeight+1;if(!vert||performance.now()-DS.t0>200){DS.el=null;return}dndReset();lpCancel()}   // hand it to the item drag, or take it from it
+    DS.on=true;document.body.classList.add("dscr")}
+  const el=DS.el,now=performance.now(),dt=Math.max(1,now-DS.t),pl=el.scrollLeft,pt=el.scrollTop;
+  if(!DS.dnd)el.scrollLeft=DS.sl-dx;el.scrollTop=DS.st-dy;
+  DS.vx=.8*((el.scrollLeft-pl)/dt)+.2*DS.vx;DS.vy=.8*((el.scrollTop-pt)/dt)+.2*DS.vy;DS.t=now;
+},true);   // capture: runs before the item drag's own move handler
+function dsEnd(e){
+  if(!DS.el||e.pointerId!==DS.pid)return;const el=DS.el;DS.el=null;
+  if(!DS.on)return;DS.on=false;DS.endT=performance.now();document.body.classList.remove("dscr");
+  let vx=DS.vx,vy=DS.vy,last=performance.now();if(performance.now()-DS.t>90)return;   // the pointer stopped before release: no glide
+  const step=now=>{const dt=now-last;last=now;el.scrollLeft+=vx*dt;el.scrollTop+=vy*dt;const k=Math.pow(.994,dt);vx*=k;vy*=k;if(Math.abs(vx)+Math.abs(vy)>.02)DS.raf=requestAnimationFrame(step)};
+  DS.raf=requestAnimationFrame(step);
+}
+addEventListener("pointerup",dsEnd,true);addEventListener("pointercancel",dsEnd,true);
+document.addEventListener("click",e=>{if(performance.now()-DS.endT<250){e.stopPropagation();e.preventDefault()}},true);   // the click that ends a swipe does nothing
+addEventListener("wheel",()=>cancelAnimationFrame(DS.raf),{passive:true});
 let resetDone=false;
 (()=>{let d=null;
   for(const sl of WSLOT){const h=$("#"+sl.h),el=$("#"+sl.el);

@@ -790,7 +790,15 @@ In landscape the menu pages no longer open as separate windows. They open on one
   - **Inventory has three columns:** worn slots (character card) / items / Item Info. The Item Info column is always there: it shows the picked bag item or worn piece, or "pick an item" when nothing is picked; its × clears the pick. It is flat: no shadow (the light-window shadow `#wins .win.lt` is overridden), plain cream; its action row wraps when the column is narrow.
   - On the other pages Item Info and Skill Info open as a drawer over the right side of the screen, with its own close button.
 - **Lift** (opening any menu page while nothing is open): the tablet swings up from below (`tabUp`, about 0.6 s), the screen content fades in, the game behind dims and blurs. Switching tabs does not animate the tablet.
-- **Lower** (close button, Escape, or a tap beside the tablet): `tabDown` (about 0.45 s), then it hides. Opening a page while it is going down lifts it again.
+- **Lower** (close button, Escape, or a tap beside the tablet): first the screen turns off like the REO Pad's (`.tab-line`: it goes dark and a bright line collapses, 0.32 s), then `tabDown` (about 0.45 s, starting at 0.3 s) and the backdrop fades; then it hides. Opening a page while it is going down lifts it again.
+- **Live updates** patch the page in place (`setHTML` / `morphKids`): only changed nodes are touched, so the item under the mouse keeps its hover and tooltip while HP, SP or EXP change (before v23j the whole page was rebuilt every few ticks and icons flickered on hover). The old windows use the same patch when the same page redraws.
+- **Inventory scrolling:** the page body (`.tb-body`) is the only scroller; the item grid no longer scrolls on its own (it had a second scroll bar).
 - The hotbar stays above the dimmed backdrop, so potions and skills can be used and items or skills dragged onto it while the tablet is up.
 - Opening a non-menu window (World Map, Idle settings, Pocket Dimension…) takes the tablet away at once and uses the old window.
 
+## 33. Scrolling: swipe, no scroll bars (v23j, NIIQ rule)
+
+- **No scroll bar anywhere** in the game: a global rule hides them (`*{scrollbar-width:none}` and `::-webkit-scrollbar{display:none}`). Do not bring one back for a single panel.
+- **One scroller per page:** never nest two scrollers that move the same way (the tablet Inventory had the grid and the page both scrolling, which showed two bars).
+- **Swipe to scroll:** touch scrolls natively. Mouse and pen: press and drag anything that scrolls (`dragScroll`, the `DS` state); it starts after 6 px, follows the pointer, and glides a little on release if the pointer was still moving. The click that ends a swipe is eaten. The mouse wheel still scrolls. Text fields, sliders and the game canvas keep their own drag.
+- **On a draggable item** (`[data-dnd]`, e.g. a bag item): a quick up / down move (within 200 ms of the press, mostly vertical) scrolls the list; a sideways move, or any move after a 200 ms hold, drags the item as before (§25). Holding still for 450 ms still picks items to sell.
