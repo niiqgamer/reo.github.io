@@ -1,6 +1,6 @@
 # Pixel-art heroes (v22l, test; sit / hit / death v22m)
 
-A second way to draw the player: hand-built pixel art, one sprite per job and sex. Turned on with **Settings > Graphic > Pixel hero** (`S.pxHero`, default **on** since v23a; the character creator also turns it on and previews it), and can be turned off to compare with the code-drawn hero (`drawHero8`, `UI-UX.md` §28).
+Hand-built pixel art, one sprite per job and sex. **Since v24e it is the only player look** (the Pixel hero switch, the code-drawn hero and the sprite sheets were removed), and the 12 other players in town are drawn with it too (`c.px` = their look: job, sex, hair / eye or `null` for the job's own colours, and their costumes `cos`; set in town setup, every third wears the wings). NPCs keep the chibi.
 
 ## Jobs and looks
 Outfit and hairstyle are fixed by the job (`S.arch` → sprite job: `spellcaster` → `caster`, `supporter` → `support`).
@@ -23,7 +23,7 @@ Outfit and hairstyle are fixed by the job (`S.arch` → sprite job: `spellcaster
 - `dir` 0–7 = S, SE, E, NE, N, NW, W, SW (the same order as the hero sheet rows / `c.f8`).
 - Walk: 4 frames (`WS` for S / SE / N / NE, `WE` side step for E / W), one cycle per `TAU` of `c.phase`. Idle blinks for 0.14 s every 4 s.
 - Attacks (`ATK`): poses are written once as side-view angles and projected per view (`VW`, `pj`). Hand-placed overrides: the Ranger's level bow in S / N (`rangerFB`) and the Beginner's front slash (`BEG_S`, `swoosh`). Effects are pixel lists on a 120 × 112 stage (sprite at 36, 26; the stage canvas is 240 × 224 at `R` = 2): knife arc, greatsword arc + sparks, arrow, fireball + magic circle, holy halo + healing crosses.
-- Frames are cached canvases (`PXH.frame(job,sex,hair,eye,dir,kind,i)`, cache cleared over 300 since v23g, as each frame is 4× the pixels). About 6 ms to build one at `R` = 2 (masks scan only their bounding box); `drawHeroPx` builds one more frame of the current look per drawn frame so turning and attacking do not stall.
+- Frames are cached canvases (`PXH.frame(job,sex,hair,eye,dir,kind,i,ng)`). **v24e:** each frame is cropped to its pixels (`ox`, `oy` = offset in the stage) and drawn with `PXH.blit(g, frame, X0, Y0, p)`; the cache keeps the 900 most recently used frames. `ng` (no gear) hides the job's own weapon so a weapon costume can be drawn instead (only the Spellcaster staff so far). Other players build at most 2 new frames (hero or wings) per drawn frame; until theirs are ready they show their idle frame. About 6 ms to build one at `R` = 2 (masks scan only their bounding box); `drawHeroPx` builds one more frame of the current look per drawn frame so turning and attacking do not stall.
 
 ## Game state → frame (`drawHeroPx`)
 | State | Frame |
@@ -35,14 +35,14 @@ Outfit and hairstyle are fixed by the job (`S.arch` → sprite job: `spellcaster
 | hurt (`hurtT`, 0.4 s) | `hit` 0 for the first 0.12 s (white flash on the light pixels, red hit sparks), then `hit` 1 (recoil) |
 | sitting | `sit` (blinks too) |
 | idle | idle (blink) |
-| dead (time since `dieAt`) | `die` 0 hit (red flash) 0–0.15 s → 1 knees 0.15–0.4 → 2 falling (45°) 0.4–0.55 → 5 / 4 lying + dust 0.55–0.85 → 3 lying. `heroDeath()` is true while Pixel hero is on, so the old tipped-over rotation is not used |
+| dead (time since `dieAt`) | `die` 0 hit (red flash) 0–0.15 s → 1 knees 0.15–0.4 → 2 falling (45°) 0.4–0.55 → 5 / 4 lying + dust 0.55–0.85 → 3 lying. `heroDeath()` is always true, so the old tipped-over rotation is not used |
 
 **How sit, hit and death are drawn (v22m).** They reuse the standing body: `XF` is a pixel remap run on the finished body just before the outer outline, so the new shape gets a clean outline.
 - `sitXF(side)`: the body drops 9 px (11 px side view) from the hip line (row 40). Front / back views fold the legs into a lap that widens toward the knees; the side view pushes the knees 8 px forward. Eyes stay open.
 - `hitXF(side,L)`: side views lean the upper body back up to `L` px (3 on the flash frame, 2 on the recoil), front / back views hunch 1 px and sway; eyes shut.
 - Death frames 2–5 are the side view (eyes shut) rotated about the feet (`rotPix`: 45°, then 90° onto its back, head toward the back), slid back 6 / 14 px and set on row 60. Directions S to N fall with the head to the left, NW / W / SW to the right. The shadow stretches under the body (28 sprite px wide).
 
-Scale: one 48-grid sprite pixel = `HERO_K × PX_K` (3.6) hero-frame units (one fine pixel = half that), so the pixel hero stands about as tall as the code-drawn one. Shadow 13 × 2.6 sprite px.
+Scale: one 48-grid sprite pixel = `HERO_K × PX_K` (3.6) hero-frame units (one fine pixel = half that), so the pixel hero stands as tall as the old code-drawn hero did. Shadow 13 × 2.6 sprite px.
 
 ## Costume wings (`PXW`, v24d) and the costume test sheet
 The pixel style won the test, so the wings are drawn in the game by the `PXW` module in `index.html` (worn from the Wings costume slot, `EQUIPMENT-SLOTS.md` §7). `costume-wings.html` still compares it with the SVG style; it takes `PXH` and `PXW` from `index.html` (`python3 hero-poses-sync.py`; re-run it after any `PXH` / `PXW` change).
@@ -53,6 +53,13 @@ The pixel style won the test, so the wings are drawn in the game by the `PXW` mo
 - **Pixel style (`PXW`):** fine grid (R = 2) like the hero, each layer cropped to its pixels, ramp `#ffffff / #eceef9 / #d0d2e8 / #a6a8cc`, lavender lines between feathers (`#9a9cc4`), outer outline `#34324f`, gold ramp from `PXH` (`P.gold`).
 - **SVG style:** one SVG per tier (gradient fills, 0.3 px lavender strokes, a quill line per feather) drawn through the same matrix; `images/costume/wings-white.svg` is the front view of the pair.
 
+## Crystal Staff costume test (`costume-staff.html`, v24e, not in the game yet)
+A weapon costume for the Spellcaster: an ice-crystal staff as tall as the character (shaft rows 6–55, tip to row 63, crystal head up to row −27 and shards above it), after NIIQ's reference.
+- Renderer `PXS` (in the sheet for now): pixel polygons on the fine grid, ice ramp `#ffffff / #d8eeff / #a4ccff / #6f98ec / #4a62c6`, lavender facets, silver ribbon and blades, outline `#1c2862`. Faceted gems are lit from the top-left with a white ridge.
+- Placed on the column where the job's staff stands: x 13 (S, SE, NW), 30 (E), 35 (NE, N, SW), 18 (W); the walk moves it with the hand (bob, left-arm swing or side sway). Side views narrow the crescent blades to half width, diagonal views to 0.8.
+- Two layers: the shaft, ribbon, lower guard and tip behind the hero (so the hand grips over it), the collar, crescent blades, big crystal, side crystals, shards and sparkles in front. The job's own staff is hidden with `PXH.frame(..., ng)`.
+- 6 frames (about 7 fps): the 8 shards bob, the 7 sparkles twinkle, a glint runs up the big crystal, the ribbon turns.
+
 ## Not done yet
 - Sit, hurt and death are remaps, not hand-drawn poses; robes sit as a wide kneel. No skin or outfit colour choices.
-- Other players and NPCs still use the chibi.
+- NPCs still use the chibi.

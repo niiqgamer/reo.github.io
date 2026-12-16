@@ -86,4 +86,5 @@ With `m` as above: Mainhand ATK m×2.2 (Spellcaster: MATK); Body DEF m×0.9, HP 
 - | Costume | Slot | Price | Drawn by |
   |---|---|---|---|
   | Wings of Pure Light / ปีกแห่งแสงบริสุทธิ์ (`wingWhite`) | Wings | 1,000 Scandium (placeholder) | `PXW` on the pixel hero (`PIXEL-HEROES.md`) |
-- Shown only on the pixel hero (Settings > Pixel hero on). The code-drawn hero, the sprite sheets and other players do not show costumes yet.
+- Drawn on the pixel hero, which every player is since v24e, so **other players see your costumes** and you see theirs (the simulated players in town carry their own `cos`; every third wears the wings). Not drawn on the head portraits.
+- Weapon costume test: Crystal Staff for the Spellcaster (`costume-staff.html`, `PIXEL-HEROES.md`), not sold yet.

@@ -678,6 +678,7 @@ SP shown is the real cost (after Mana Flow).
 They are drawn in code (no image files); any entry of `SKI` can be redrawn without touching the rest.
 
 ## 27. Hero sprite for the main character (v20.11, female set v20.12, female poses v20.13, male poses v20.14, death v20.15, test)
+**Removed in v24e:** the sprite sheets, the casting circles drawn for them and the Classic look are gone; the player is always the pixel hero (`PIXEL-HEROES.md`). Kept below as history.
 
 The player is drawn from sprite sheets instead of the canvas chibi. Two sets: **male** and **female**.
 
@@ -698,6 +699,7 @@ The player is drawn from sprite sheets instead of the canvas chibi. Two sets: **
 
 **Timber!! (v22e): a melee wind-up, not a spell.** A physical skill with a cast time (`physCast`) never shows the casting circles: the code-drawn hero holds the sword-attack pose and raises the weapon over the cast (sprite sets play their attack animation). `timberCharge` draws embers rushing to the raised weapon, a gold body aura with rising flames, hopping pebbles and a heat shimmer, and a cyan **hologram log** (scan lines, gold grain, glitch slices while it forms) high over the target. On release `fx` "tlog" drops the log in 0.15 s with speed lines; the damage lands at impact (`timber()`, 150 ms later), with a flash over the 3 × 3 square, a double shockwave ring, cyan / gold light shards, `fx` "crack" (ground cracks and dust) and a 0.2 s screen shake (off with reduced motion). The cast bar stays.
 ## 28. Code-drawn hero and character creator (v20.17)
+**v24e:** the code-drawn hero (`drawHero8`, `drawHeroApp`) and its preview sheet `hero-poses.html` are removed. The character creator (below) stays and previews the pixel hero. **Settings > Graphic > Character look** now offers My character, Male and Female (pixel hero in the creator's colours, or the job's own colours with that sex); a save holding `"classic"` loads as `"custom"`, `"new"` as `"male"`.
 
 The player's own character is now drawn in code (`drawHero8`), with the look chosen in a character creator. It is the default look (`S.look="custom"`); the sprite sets of §27 and the classic chibi stay in Settings.
 
@@ -731,10 +733,8 @@ The player's own character is now drawn in code (`drawHero8`), with the look cho
 - Portraits (player card, Character window doll, Status portrait) use the front view, like the sprites. Other players and NPCs still use the chibi.
 - **Preview sheet:** `hero-poses.html` (repo root) draws all 8 poses × 8 directions with the creator's options. Its hero code is copied from `index.html` by `python3 hero-poses-sync.py`; run it after every change to `drawHero8` and review the sheet.
 
-## 28b. Pixel hero switch (v22l, test)
-- **Settings > Graphic > Pixel hero** (ตัวละคร Pixel (ทดลอง)): an ON/OFF switch under Character look, saved as `S.pxHero` (default `true` since v23a; confirming the character creator also turns it on). Strings `set_px`, `set_px_d` (en / th / jp).
-- When on, `heroOn()` is true for every look and `drawHero` hands the player to `drawHeroPx` (details in `PIXEL-HEROES.md`). The character creator preview uses the pixel hero too (v23a).
-- Switching redraws the HUD avatar at once (`drawAvatar`).
+## 28b. Pixel hero switch (v22l, test; removed in v24e)
+- The **Pixel hero** switch is gone: `S.pxHero` is forced to `true` on load and `drawHero` always hands the player to `drawHeroPx` (`PIXEL-HEROES.md`). The other players in town use `drawHeroPx` too, with their own look (`c.px`).
 
 ## 29. Monster status looks (v21e)
 Status effects on monsters are drawn in `drawMon` (helpers `stRecolor`, `stIceBack`, `stIceFront`, `stStone`, `stFire`, `stStars`). For Freeze, Petrifaction and Burning the monster's own drawing is redrawn off-screen, recoloured with canvas blend modes and masked back to its shape (`stRecolor`: two shared off-screen canvases, so it works with every monster sprite and needs no `ctx.filter`). Shapes use a steady random per monster (`stR`), so crystals and cracks do not jump between frames.

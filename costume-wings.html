@@ -42,7 +42,7 @@ section{max-width:1400px;margin:0 auto 18px;padding:0 16px}
 <section><h2>ขนาดจริงในเกม</h2><p class="note">ตัวละครสูงประมาณ 73 px เท่ากับในเกม (ซูมปกติ)</p><div class="duo" id="real"></div></section>
 <section><h2>ครบ 8 ทิศ</h2><div class="grid" id="grid"></div></section>
 <script>
-/* BEGIN PXH CODE: copied from index.html by hero-poses-sync.py, do not edit here */
+/* BEGIN PXH CODE: copied from index.html by costume-sync.py, do not edit here */
 const PXH=(()=>{
 const R=2,LW=48,LH=64,W=LW*R,H=LH*R;   // v23g: art is written on the 48x64 grid and rasterised R x finer
 function Spr(){return {c:new Array(W*H).fill(null),ol:new Array(W*H).fill(null)}}
@@ -323,10 +323,10 @@ function ranger2(sex,f={}){S=Spr();const G=sex==="f",hy=f.bob||0,hair=HR(G?P.blo
 function caster(sex,f={}){S=Spr();const G=sex==="f",hy=f.bob||0,hair=HR(G?P.pinkS:P.silver);
   hairBack(G?"long":"short",hair,hy);
   if(!f.atk){
-  /* crystal staff */
-  paint(mRect(12,9+hy,2,51),P.wood,{sr:1,sd:0,deep:false});
+  /* crystal staff (f.nogear: a weapon costume is drawn instead) */
+  if(!f.nogear){paint(mRect(12,9+hy,2,51),P.wood,{sr:1,sd:0,deep:false});
   sphere(13,6+hy,3,3.8,P.purp,{});px(12,4+hy,"#ffffff");px(12,5+hy,"#f0dcff");
-  for(const [x,y] of [[9,3],[17,5],[10,10],[16,1]])px(x,y+hy,"#f0dcff");
+  for(const [x,y] of [[9,3],[17,5],[10,10],[16,1]])px(x,y+hy,"#f0dcff")}
   }
   if(G){legs(P.black,P.purpD,hy,f,{top:44,bootTop:52});
     paint(poly([[17,27],[31,27],[30,33],[34,48],[27,47],[24,49],[21,47],[14,48],[18,33]],hy),P.purp,{sr:3,sd:1,hl:1});
@@ -422,7 +422,7 @@ function sideR(job,sex,f={}){S=Spr();const c=spec(job,sex),G=c.G,hy=f.bob||0,st=
   const farA=()=>{const y=28+hy-sw;
     if(c.arm.bell)paint(poly([[24,y],[28,y],[30,y+10],[23,y+10]]),c.arm.s,{sr:2,sd:1});else paint(mRect(24,y,4,10),c.arm.s,{sr:2,sd:1});
     sphere(26,y+11.6,2.4,2.2,c.arm.h,{})};
-  if(c.gear==="staff"&&!f.atk){paint(mRect(29,8+hy-sw,2,52),P.wood,{sr:1,sd:0,deep:false});sphere(30,6+hy-sw,3,3.8,P.purp,{});px(29,4+hy-sw,"#ffffff")}
+  if(c.gear==="staff"&&!f.atk&&!f.nogear){paint(mRect(29,8+hy-sw,2,52),P.wood,{sr:1,sd:0,deep:false});sphere(30,6+hy-sw,3,3.8,P.purp,{});px(29,4+hy-sw,"#ffffff")}
   if(!f.atk)farA();
   if(c.gear==="mace"&&!f.atk){const y=hy-sw;paint(mRect(25,30+y,2,14),P.wood,{sr:1,sd:0,deep:false});sphere(26,29+y,3,3,P.yel,{})}
   /* ---- legs ---- */
@@ -502,7 +502,7 @@ function haloCrown(hy,k=1){paint(poly([[24-6*k,9],[24+6*k,9],[24+6*k,5],[24+4*k,
 /* ================= BACK (facing north) ================= */
 function backR(job,sex,f={},d=0){S=Spr();const c=spec(job,sex),G=c.G,hy=f.bob||0,hr=c.hr,T={t:[.9,.4,0]};
   /* held gear seen at the sides */
-  if(c.gear==="staff"&&!f.atk){paint(mRect(34,9+hy+(f.la||0),2,51),P.wood,{sr:1,sd:0,deep:false});sphere(35,6+hy+(f.la||0),3,3.8,P.purp,{})}
+  if(c.gear==="staff"&&!f.atk&&!f.nogear){paint(mRect(34,9+hy+(f.la||0),2,51),P.wood,{sr:1,sd:0,deep:false});sphere(35,6+hy+(f.la||0),3,3.8,P.purp,{})}
   if(c.gear==="bow"&&!f.atk){for(let y=12;y<56;y++){const t=(y-34)/22,x=Math.round(14-5*(1-t*t));px(x,y+hy+(f.ra||0),P.wood.b);px(x-1,y+hy+(f.ra||0),P.wood.s)}L2([[14,12],[14,55]],"#efe6cc",hy+(f.ra||0))}
   /* legs */
   const L=c.legs;
@@ -574,7 +574,7 @@ function seR(job,sex,f={}){S=Spr();const c=spec(job,sex),G=c.G,hy=f.bob||0,hr=c.
   if(c.hair==="pony")sphere(15,22+hy,9,14,hr,{mask:poly(mir([[27,9],[34,7],[38,13],[38,27],[35,37],[33,31],[31,22]]),hy),...T});
   if(c.hair==="twin")for(const p of[[[15,15],[18,16],[17,33],[13,36],[11,29]],[[30,16],[33,15],[35,29],[33,35],[30,32]]])sphere(24,22+hy,15,15,hr,{mask:poly(p,hy),...T});
   if(c.cape)paint(poly([[15,26],[32,26],[35,c.cape.len],[29,c.cape.len-2],[23,c.cape.len],[17,c.cape.len-2],[11,c.cape.len]],hy),c.cape.r,{sr:3,sd:2,hl:1});
-  if(c.gear==="staff"&&!f.atk){paint(mRect(12,9+hy+la,2,51),P.wood,{sr:1,sd:0,deep:false});sphere(13,6+hy+la,3,3.8,P.purp,{});px(12,4+hy+la,"#ffffff");for(const [x,y] of [[9,3],[17,5],[16,1]])px(x,y+hy+la,"#f0dcff")}
+  if(c.gear==="staff"&&!f.atk&&!f.nogear){paint(mRect(12,9+hy+la,2,51),P.wood,{sr:1,sd:0,deep:false});sphere(13,6+hy+la,3,3.8,P.purp,{});px(12,4+hy+la,"#ffffff");for(const [x,y] of [[9,3],[17,5],[16,1]])px(x,y+hy+la,"#f0dcff")}
   /* far arm (viewer's left), slimmer */
   if(!f.atk){const y=28+hy+la,x=14;
     if(c.arm.bell)paint(poly([[x+3,y],[x,y],[x-2,y+10],[x+4,y+10]]),c.arm.s,{sr:1,sd:1,hl:1});else paint(mRect(x,y,3,10),c.arm.s,{sr:1,sd:1,hl:1});
@@ -846,7 +846,17 @@ function HR(r){return HOV||r}
 function EY(j){return EOV||EYEC[j]}
 const cache=new Map();
 /* one cached frame. kind: idle | blink | walk (i 0..3) | atk (i = attack key) | sit (i 1 = blink) | hit (i 0 flash, 1 recoil) | die (0 hit, 1 knees, 2 falling, 3 lying, 4-5 lying + dust). hair / eye: [light, mid, dark] or null for the job's own colours */
-function frame(job,sex,hair,eye,dir,kind,i){const key=[job,sex,hair,eye,dir,kind,i].join("|");let c=cache.get(key);if(c)return c;
+/* v24e: frames are cropped to their pixels (ox, oy = offset in the stage, fine px) so many looks fit in memory (other players use them too) */
+function crop(c){const w=c.width,h=c.height,d=c.getContext("2d").getImageData(0,0,w,h).data;let x0=w,y0=h,x1=-1,y1=-1;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(d[(y*w+x)*4+3]){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+  const o=document.createElement("canvas");if(x1<0){o.width=o.height=1;o.ox=o.oy=0;return o}
+  o.width=x1-x0+1;o.height=y1-y0+1;o.getContext("2d").drawImage(c,-x0,-y0);o.ox=x0;o.oy=y0;return o}
+/* draws a frame whose stage (0,0) is at screen (X0,Y0); p = screen px per 48-grid px */
+function blit(g,c,X0,Y0,p){const sm=g.imageSmoothingEnabled;g.imageSmoothingEnabled=false;
+  g.drawImage(c,Math.round(X0+c.ox/R*p),Math.round(Y0+c.oy/R*p),Math.round(c.width/R*p),Math.round(c.height/R*p));g.imageSmoothingEnabled=sm}
+const fkey=(job,sex,hair,eye,dir,kind,i)=>[job,sex,hair,eye,dir,kind,i].join("|");
+const has=(job,sex,hair,eye,dir,kind,i,ng)=>cache.has(fkey(job,sex,hair,eye,dir,kind,i)+(ng?"|ng":""));
+function frame(job,sex,hair,eye,dir,kind,i,ng){const key=fkey(job,sex,hair,eye,dir,kind,i)+(ng?"|ng":"");let c=cache.get(key);if(c){cache.delete(key);cache.set(key,c);return c}   // least recently used goes first
   const [vk,render,flip]=VIEWS[dir];
   HOV=hair?rp(hair[0],hair[1],mix(hair[1],hair[2],.5),hair[2],mix(hair[2],"#000000",.55)):null;
   EOV=eye?{k:mix(eye[2],"#000000",.6),d:eye[2],m:eye[1],l:eye[0]}:null;
@@ -859,15 +869,16 @@ function frame(job,sex,hair,eye,dir,kind,i){const key=[job,sex,hair,eye,dir,kind
     if(i===0){XF=hitXF(side,2);so.tint=["#ff6a6a",.35];fx=HITFX()}
     else if(i===1)XF=sitXF(side,1);
     else rend=sideR}
+  if(ng)f.nogear=true;
   try{const spr=rend(job,sex,f);if(kind==="die"&&i>=2){so.pix=rotPix(spr,i===2?-Math.PI/4:-Math.PI/2,i===2?6:14);if(i===4)fx=dustFx(1);if(i===5)fx=dustFx(2)}
-    c=stageC(spr,fx,flip,so)}finally{HOV=EOV=null;XF=null}
-  if(cache.size>300)cache.clear();cache.set(key,c);return c}
+    c=crop(stageC(spr,fx,flip,so))}finally{HOV=EOV=null;XF=null}
+  while(cache.size>=900)cache.delete(cache.keys().next().value);cache.set(key,c);return c}
 const atkMs=(job,sex)=>ATK(job,sex).map(o=>o.ms);
-return {frame,atkMs,SW,SH,OX,OY,FEET:60.5};
+return {frame,has,blit,atkMs,SW,SH,OX,OY,FEET:60.5};
 })();
 /* END PXH CODE */
 
-/* BEGIN PXW CODE: copied from index.html by hero-poses-sync.py, do not edit here */
+/* BEGIN PXW CODE: copied from index.html by costume-sync.py, do not edit here */
 const PXW=(()=>{
 const RF=2,TILT=.35,ROOT_Y=33,DEG=Math.PI/180;
 const ARM=q=>[1.5+13*q,-1.5-11*q];   // wing bone: q 0 = root, 1 = wrist
@@ -922,7 +933,7 @@ function layer(L){let x0=W,y0=H,x1=-1,y1=-1;for(let y=0;y<H;y++)for(let x=0;x<W;
   cx.putImageData(im,0,0);return {cv,x:x0/RF-SPX,y:y0/RF-SPY,w:w/RF,h:h/RF}}   // placement in sprite px (48-grid) from the sprite's (0,0)
 const cache=new Map();
 /* one flap frame: fi 0..7 (8 per beat). Returns {b, f}: the layers behind and in front of the hero, or null */
-function frame(dir,fi,bob=0){const key=dir+"|"+fi+"|"+bob;let c=cache.get(key);if(c)return c;
+function frame(dir,fi,bob=0){const key=dir+"|"+fi+"|"+bob;let c=cache.get(key);if(c){cache.delete(key);cache.set(key,c);return c}
   col.fill(0);lay.fill(0);const r=wingRig(dir,fi/8,bob);
   for(const w of r.wings)for(const P of WING){const th=tierTh(r,P.tier),m=mat(w,th);
     P.parts.forEach((poly,i)=>{const cu=poly.reduce((a,p)=>a+uRot(th,p),0)/poly.length;
@@ -931,11 +942,12 @@ function frame(dir,fi,bob=0){const key=dir+"|"+fi+"|"+bob;let c=cache.get(key);i
   const add=[];for(let y=0;y<H;y++)for(let x=0;x<W;x++){const k=y*W+x;if(col[k])continue;   // outer outline, on the layer of the pixel it touches
     for(const [ax,ay] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+ax,ny=y+ay;if(nx<0||ny<0||nx>=W||ny>=H)continue;const q=ny*W+nx;if(col[q]){add.push(k,col[q]>=7?11:6,lay[q]);break}}}
   for(let i=0;i<add.length;i+=3){col[add[i]]=add[i+1];lay[add[i]]=add[i+2]}
-  c={b:layer(0),f:layer(1)};if(cache.size>160)cache.clear();cache.set(key,c);return c}
+  c={b:layer(0),f:layer(1)};while(cache.size>=260)cache.delete(cache.keys().next().value);cache.set(key,c);return c}
+const has=(dir,fi,bob=0)=>cache.has(dir+"|"+fi+"|"+bob);
 /* draws one layer for a hero whose sprite (0,0) is at screen (X0,Y0), p screen px per sprite px */
 function draw(g,L,X0,Y0,p){if(!L)return;const sm=g.imageSmoothingEnabled;g.imageSmoothingEnabled=false;
   g.drawImage(L.cv,Math.round(X0+L.x*p),Math.round(Y0+L.y*p),Math.round(L.w*p),Math.round(L.h*p));g.imageSmoothingEnabled=sm}
-return {frame,draw,wingRig,tierTh,mat,WING,TIERS,STAR,ROOT_Y,TILT,DEG};
+return {frame,has,draw,wingRig,tierTh,mat,WING,TIERS,STAR,ROOT_Y,TILT,DEG};
 })();
 /* END PXW CODE */
 /* the shared wing geometry (PXW) drives both renderers: PXW draws the pixel layers, the SVG renderer below draws SVG images through the same matrices */
@@ -975,7 +987,7 @@ function heroFrame(dir,t){const walk=SEL.pose==="walk",i=walk?Math.floor(t*6)%4:
   return {cv:PXH.frame(SEL.job,SEL.sex,null,null,dir,kind,i),bob:walk&&i%2?-1:0}}
 /* draw hero + wings with sprite (0,0) at screen (X0,Y0) and k screen px per 48-grid px. mode: "px" | "svg" | "none" */
 function drawSet(g,mode,dir,t,k,X0,Y0){const h=heroFrame(dir,t),fp=(t*SEL.spd*.55)%1;
-  const hero=()=>{g.imageSmoothingEnabled=false;g.drawImage(h.cv,Math.round(X0-PXH.OX*k),Math.round(Y0-PXH.OY*k),Math.round(PXH.SW*k),Math.round(PXH.SH*k))};
+  const hero=()=>PXH.blit(g,h.cv,X0-PXH.OX*k,Y0-PXH.OY*k,k);
   if(mode==="px"){const L=PXW.frame(dir,Math.floor(fp*8)%8,h.bob);PXW.draw(g,L.b,X0,Y0,k);hero();PXW.draw(g,L.f,X0,Y0,k)}
   else if(mode==="svg"){const r=wingRig(dir,fp,h.bob);drawSvgWings(g,r,0,k,X0,Y0);hero();drawSvgWings(g,r,1,k,X0,Y0)}
   else hero()}
