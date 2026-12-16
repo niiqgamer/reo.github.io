@@ -52,7 +52,10 @@
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
 
 ## Changes in v24c (this update)
-- **Icon-only tablet tabs.** The eight tabs at the top of My Tablet overflowed the header, so they are now icon-only buttons with colourful, animated SVG icons (profile card, bag, star, scroll, friends, shop stall, hourglass, gears). The open tab's icon moves, hovering plays a tab's motion, and the icons pop in when the tablet lifts. The page name shows as the tooltip. See `UI-UX.md` §32b.
+- **Icon-only tablet tabs.** The eight tabs at the top of My Tablet overflowed the header, so they are now icon-only buttons with colourful, animated SVG icons (profile card, bag, star, scroll, friends, shop stall, hourglass, gears). Only the open tab's icon moves; all icons are there as soon as the tablet is up. The page name shows as the tooltip. See `UI-UX.md` §32b.
+- **Rare Earth boot screen.** Lifting the tablet turns its screen on to the Rare Earth logo, which flashes into the page; lowering flashes the page into the logo before the screen turns off and the tablet goes down.
+- **Phones keep the old menu.** On a small landscape screen (height ≤ 540 px or width < 760 px) the REO Pad and the old windows come back instead of My Tablet.
+- **Less redrawing.** Lowering the tablet keeps its page and the next lift only patches what changed; the character doll in an open window is drawn at 30 fps instead of every frame. Fixed: the screen content jumped to the centre while the tablet was lowered (a generic `.drop` class).
 
 ## Changes in v24b
 - **My Tablet button.** In landscape the REO Pad (3 × 3 menu) is gone because it repeated the tablet tabs. The button at the bottom right is now called **My Tablet** (แท็บเล็ตของฉัน), is the same size as the Chat pill, and lifts the tablet straight away on the last tab used. Portrait keeps the bottom bar. See `UI-UX.md` §32.
