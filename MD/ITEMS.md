@@ -71,7 +71,7 @@ Stackable items total **56** (14 consumables, 42 materials/ores/quest items; v24
 | Apple / แอปเปิล | +30 HP | 8 | start (8) |
 | Fly Wing / ปีกบิน | random teleport on this map | 60 | start (2), shop |
 
-**Costumes (v24d):** sold under a "Costumes" heading in the Shop's Scandium tab, bought once and kept (not bag items). Wings of Pure Light / ปีกแห่งแสงบริสุทธิ์: Wings slot, 1,000 Scandium (placeholder). Frost Crystal Staff / คทาคริสตัลน้ำแข็ง (v24f): Weapon slot, 1,500 Scandium (placeholder), shown only on a Spellcaster. See `EQUIPMENT-SLOTS.md` §7.
+**Costumes (v24d; cash items since v24g):** sold in the Shop's **Cash Shop** tab for Yttrium and kept in the bag's Cash tab (`cos_wingWhite`, `cos_staffCrystal`; `cash:1`, cannot be sold, can be stored). Wings of Pure Light / ปีกแห่งแสงบริสุทธิ์: Wings slot, every job, 60 Yttrium. Frost Crystal Staff / คทาคริสตัลน้ำแข็ง: Weapon slot, Spellcaster only, 80 Yttrium (prices are placeholders). Head, Clothes and Wings costumes fit every job; weapon costumes fit one job. See `EQUIPMENT-SLOTS.md` §7.
 
 | Glowmoss Herb / สมุนไพรเรืองแสง | +1.5% Max HP per second, 15 s | 40 | Crawlix, Nebulite |
 | Ember Root / รากเอมเบอร์ | **+10% ATK**, 60 s | 50 | Shardback |
@@ -184,7 +184,7 @@ A drop's tier = the monster's level rounded down to a multiple of 10 (v24). Arch
 3. Belt and Bracelet: which stats, and when they unlock.
 4. Gear trade and market (see `ECONOMY.md`, Lanthanum rules).
 5. Card slots: how cards are found and inserted.
-6. **(v19.2, still open at v24)** Which items go in the new **Cash** tab (none are flagged yet). The Cash Shop only sells the Inventory Expansion Pack, and it is applied at once, so it never enters the bag.
+6. **(v19.2; costumes since v24g)** Which other items go in the **Cash** tab. Since v24g the costumes are cash items; the Inventory Expansion Pack is applied at once, so it never enters the bag.
 7. **(v24)** Tiers above Lv 50 (Lv 60–90) come later; drops above Lv 50 give Lv 50 for now.
 
 
@@ -226,7 +226,7 @@ Drop chances, Refine Ore chances (6–10%) and sources are in `FIELD-GEOSYNCLINE
 
 ## Inventory v19.2 (light window; replaces the page size and tabs of v17)
 - **Tabs:** Usable · Equipments · Other · Quest · **Cash** (Thai: ใช้ได้ · อุปกรณ์ · อื่น ๆ · เควสต์ · แคช). Opens on Usable. "Other" is the old Material tab.
-- **Cash tab:** shows items whose `ITEMDB` entry has `cash:true`. **No item has this flag yet**, so the tab is empty for now (the Inventory Expansion Pack is applied at once and never enters the bag).
+- **Cash tab:** shows items whose `ITEMDB` entry has `cash:true`. Since v24g these are the costumes (`cos_*`); the Inventory Expansion Pack is applied at once and never enters the bag.
 - **Pages:** **30 cells per page** (5 × 6 grid, as in the reference), per tab. Capacity rules (100 base, +20 per pack, max 500) are unchanged.
 - **Bulk sell:** **hold an item for 0.45 s** to start selecting (it is ticked). While selecting, tap more items to add or remove them; the footer shows `n selected · total Sc` and a **Cancel** button. **Sell** sells everything ticked in one action (quest items are skipped, as before). Sell with nothing ticked shows the hint "Hold an item to start selecting." The old "Sell in bulk" toggle button is gone.
 - **Sort:** same toggle as before (Name > Rarity in Equipments only > Price); the label reads `Sort by Name / Rarity / Price` (just `Sort` before the first press).
@@ -255,6 +255,6 @@ Window layout: `UI-UX.md` §19. Rule changes:
 - **Icons redesigned.** Every stackable item (56) has a new drawing that names the object (flasks are coloured by what they restore, with a `+` for HP and a star for SP). Every gear piece is drawn by its **type** (which part: head, overhead, aura, face, body, arm, mainhand, offhand, leg, foot, wrist, finger) in its **class palette** (Beginner leather, Fighter steel and red, Ranger green, Spellcaster violet, Supporter white and gold). The Lv 10–50 looks are unchanged (`TIER_FX`, `TIER_AURA`). Code: `ART`, `GEAR_TYPE_ART`, `GEAR_PAL`, `gearArt()`, `itemArt()`. The static copies in `images/items/` are regenerated from the same art.
 - **Two potions for the Lv 40+ range:** Super Red Potion (`red_x`, +1,000 HP) and Super Blue Potion (`blue_x`, +500 SP). Both are in the Usable tab and drop from Ashfall monsters.
 - **Wiki:** the Equipment tab has tier pills per class (Beginner: Lv 1, 10; archetypes: Lv 10–50). The Items count is 1,320.
-- **Cash tab is still empty.** No item has the `cash` flag yet (see §6).
+- **Cash tab:** empty until v24g; now it holds the costumes (see §6).
 - **Superseded:** the "drop tier" rules in the v19, v22 and v23f sections still apply, except that Beginner now drops at Lv 1 or 10 only (not at every level).
 
