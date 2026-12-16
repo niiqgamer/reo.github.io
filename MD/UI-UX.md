@@ -515,7 +515,7 @@ What stays the same in both: the blue title bars and accent (`#0a6fc2`, slightly
 **2. Refine level as a blue island** (after the user's mock), on the **Character** slots and **Inventory** cells:
 - `+N` sits in a **blue island in the top-right corner** (blue gradient, white bold 13 px text, rounded bottom-left corner, small shadow), flush with the cell edge.
 - `Lv N` (Character slots) is the matching **dark island in the top-left corner**.
-- Phones: 11 px (Lv 9.5 px).
+- Phones: 11 px (Lv 9.5 px). **v23j:** on the 56 px phone Character slots the islands are smaller so they no longer overlap: Lv 8 px (padding 2 / 3 px), `+N` 9 px (padding 2 / 3–4 px), 8 px corner radius; even `Lv 100` with `+15` leaves about 5 px between them. Inventory cells keep the 11 px `+N`.
 - **Item Info:** the `+N` after the item name is a small blue pill too.
 - Same in Light and Dim.
 
