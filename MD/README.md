@@ -51,7 +51,10 @@
 - Equipment: 5 classes × 10 slots × 10 tiers × 5 rarities = **2,500** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
 
-## Changes in v23j (this update)
+## Changes in v23k (this update)
+- **Roomier Item Info column (NIIQ).** On the tablet, Item Info (Inventory column and the drawer) no longer packs everything in one tight card: icon + name / tags / REQ on top, LOCK under the icon, the stat table in its own box with taller rows, the set lines, the price on the left and the buttons at the bottom, with 12 px between parts. Sizes are unchanged (not zoomed). `UI-UX.md` §32b.
+
+## Changes in v23j
 - **Inventory cells 56 × 56 (NIIQ).** The tablet Inventory now uses fixed 56 × 56 px item cells in 6 columns (5 rows fit, 30 dashed cells by default) instead of 5 × 4 stretched cards; icons stay 34 px, the stars are smaller (9 px) so five fit, and the selected filter chip no longer loses its bottom shadow. `UI-UX.md` §32b.
 - **Phone Inventory cells 56 × 56 (NIIQ).** The phone Inventory window (light window) now uses fixed 56 × 56 px cells too (still 5 columns, 2 px rarity border, spread across the width), with 9 px stars so five fit; Storage is unchanged. `UI-UX.md` §17, §18.
 - **Phone Character slots 56 × 56 (NIIQ).** The worn-equipment slots in the phone Character window are now 56 × 56 px (were 64), with 9 px stars; the doll is capped at 194 px so it no longer runs into the CP box. The tablet's character card already used 56 px slots. `UI-UX.md` §17, §18.
