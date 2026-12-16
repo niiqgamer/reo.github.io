@@ -784,7 +784,20 @@ In landscape the 3 × 3 menu sits on a handheld tablet, **REO Pad** (`#pad` → 
 
 In landscape the menu pages no longer open as separate windows. They open on one big tablet, **My Tablet** (`#tabDev`), centred above the hotbar (no hands: removed after review). Portrait still uses the old windows.
 
-- **Frame:** lilac bezel, navy dotted screen, home bar. Header: planet logo, title (`t("tab_title")`), a palette button (customise), eight tabs (Character Stats, Inventory (Thai "ไอเท็ม"), Skills, Quests, Social, Shop, **Idle Settings** (v24b, the old Idle Settings window; the gear badge on the Idle button opens this tab), Settings; icons only on compact screens) and a round close button.
+- **Frame:** lilac bezel, navy dotted screen, home bar. Header: planet logo, title (`t("tab_title")`), a palette button (customise), eight tabs (Character Stats, Inventory (Thai "ไอเท็ม"), Skills, Quests, Social, Shop, **Idle Settings** (v24b, the old Idle Settings window; the gear badge on the Idle button opens this tab), Settings) and a round close button.
+- **Icon-only tabs (v24c, NIIQ).** The tabs overflowed the header, so they are now icon-only buttons (50 × 44 px; 44 × 40 on compact screens; 41 × 38 under 900 px wide, where the title drops to 21 px) with colourful, animated SVG icons (`TB_IC`, built by `tbIcon`, 32 × 32 viewBox, CSS classes `.tbi-*`). The page name is the button's tooltip (`title`) and `aria-label`. Each icon has an accent colour (`--ac`) used for the open tab's inner ring and glow.
+  | Tab | Icon | Motion |
+  |---|---|---|
+  | Character Stats | purple profile card, face + three stat bars (pink, gold, mint) | the bars pump in turn, the head nods |
+  | Items | orange bag with buckle, cyan and pink sparkles | the bag hops and squashes, the sparkles twinkle |
+  | Skills | gold star, dashed blue orbit, two sparks | the star pulses and turns, the sparks orbit |
+  | Quests | parchment scroll with red seal, yellow "!" badge | the "!" bounces, the scroll wobbles |
+  | Social | two friends (pink, teal), red heart | the friends bob in turn, the heart floats up |
+  | Shop | stall with red / white awning, gold coin | the coin spins, the awning sways |
+  | Idle Settings | purple-capped hourglass, gold sand, "z" | the sand runs down, then the hourglass flips; a "z" drifts up |
+  | Settings | blue gear meshed with an orange gear | the gears turn against each other |
+
+  Only the **open** tab loops its motion; **hovering** a tab plays it; the others stand still. When the tablet lifts, the icons pop in one by one (`tbiPop`, 45 ms apart, from 0.3 s). The tab row is rebuilt only when its HTML changes (`_tabTH`), so live updates (HP, SP, EXP) do not restart the motion. `prefers-reduced-motion` stops all of it. The icons are full colour on every screen colour (light and dark).
 - **Character Stats** (`m_charstat`) is the old Character and Status pages in one tab (`winId` "char"; opening "status" in landscape opens it). The small REO Pad hides its Status button in landscape.
 - **Customise** (palette button next to the title): a panel with four rows of swatches, frame plain colour (lilac, mint, peach, sky, rose, lemon, graphite), frame pattern (none, stripes, dots, check, rainbow), screen plain colour (dark: navy, plum, berry, forest, ocean, cocoa, night; light: cream, blush, mint, sky, lilac) and screen pattern (none, dots, grid, stars, stripes, waves). Saved in `S.tabSkin` `{fc, fp, sc, sp}`; default lilac / none / navy / dots. The frame is the tablet's own background behind a transparent 8 px border; the screen is `.tab-bg`. The header follows the set: the title and tab text are white on dark screens and dark ink on light ones (`#tabDev.lite`), tabs and the close / palette buttons are a lighter (dark screen) or darker (light screen) shade of the screen colour, and the open tab is a pale shade of the frame colour. Screen patterns are white on dark screens and dark on light ones (`--pc`).
 - **Screen:** character card on the left, page card on the right (`#tabScr`, built by `tabRender`).

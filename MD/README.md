@@ -51,7 +51,10 @@
 - Equipment: 12 gear types (14 worn positions) × 5 rarities × tiers (Beginner Lv 1 and 10; archetypes Lv 10–50 in steps of 10) = **1,320** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
 
-## Changes in v24b (this update)
+## Changes in v24c (this update)
+- **Icon-only tablet tabs.** The eight tabs at the top of My Tablet overflowed the header, so they are now icon-only buttons with colourful, animated SVG icons (profile card, bag, star, scroll, friends, shop stall, hourglass, gears). The open tab's icon moves, hovering plays a tab's motion, and the icons pop in when the tablet lifts. The page name shows as the tooltip. See `UI-UX.md` §32b.
+
+## Changes in v24b
 - **My Tablet button.** In landscape the REO Pad (3 × 3 menu) is gone because it repeated the tablet tabs. The button at the bottom right is now called **My Tablet** (แท็บเล็ตของฉัน), is the same size as the Chat pill, and lifts the tablet straight away on the last tab used. Portrait keeps the bottom bar. See `UI-UX.md` §32.
 - **Faster tablet.** It lifts in 0.42 s (was 0.62 s) and lowers at the same speed.
 - **Idle Settings tab.** Idle Settings is a tablet tab just before Settings; the gear badge on the Idle button opens it (landscape). See `IDLE.md`.
