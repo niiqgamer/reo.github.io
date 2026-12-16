@@ -56,6 +56,7 @@
 - **Tablet character card redesign (NIIQ reference).** 4 × 5 grid of worn slots around the hero (4 top, 3 + 3 sides, 4 bottom), CP under the hero, Job Lv under the Lv pill, a COSTUME box and a Title row (both mockups). The phone Character window uses the same 4 × 5 board. `UI-UX.md` §17, §32b.
 - **Stars on worn slots (NIIQ).** The tablet's worn slots show their stars along the bottom like the inventory cells (they only had a rarity bar).
 - **Double-click to take off (NIIQ).** Double-click (double-tap) a worn piece, on the card or on its Item Info icon, to unequip it.
+- **Redeploy.** The merge of the v23k equipment update reached `main` but GitHub Pages never built it (no Pages run for that commit), so the site kept serving the previous version. This note ships as its own commit so Pages builds and deploys the current `main`.
 - **Roomier Item Info column (NIIQ).** On the tablet, Item Info (Inventory column and the drawer) no longer packs everything in one tight card: icon + name / tags / REQ on top, LOCK under the icon, the stat table in its own box with taller rows, the set lines, the price on the left and the buttons at the bottom, with 12 px between parts. Sizes are unchanged (not zoomed). `UI-UX.md` §32b.
 
 ## Changes in v23j
