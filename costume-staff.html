@@ -881,6 +881,7 @@ return {frame,has,blit,atkMs,hand,SW,SH,OX,OY,FEET:60.5};
 /* BEGIN PXW CODE: copied from index.html by costume-sync.py, do not edit here */
 const PXW=(()=>{
 const RF=2,TILT=.35,ROOT_Y=33,DEG=Math.PI/180;
+const WBK=25*DEG;   // v24g: NE / NW turn the wings this much toward the back view, so the near wing spreads instead of folding over the back
 const ARM=q=>[1.5+13*q,-1.5-11*q];   // wing bone: q 0 = root, 1 = wrist
 function tier(n,a0,a1,L0,L1,w0,w1,q0,q1,tone){const o=[];for(let i=0;i<n;i++){const k=i/(n-1),q=q0+(q1-q0)*k;o.push({r:ARM(q),a:(a0+(a1-a0)*k)*DEG,L:L0+(L1-L0)*k,w:w0+(w1-w0)*k,tone})}return o.reverse()}   // bottom feather first, so upper feathers lie on top
 const TIERS=[tier(11,-40,86,32,16,8.6,6.6,1,.05,0),tier(9,-27,78,22,11.5,7.6,5.6,.86,.05,1),tier(7,-14,70,12.5,7.5,6.4,4.6,.72,.05,2)];
@@ -895,7 +896,7 @@ const STAR=(cx,cy,w,h)=>{const o=[];for(let i=0;i<8;i++){const a=i*Math.PI/4-Mat
 /* parts in draw order: 3 feather tiers (tone 0 long, 1 middle, 2 coverts), the white band over the roots (3), the gold horn (4) */
 const WING=[...TIERS.map((T,i)=>({tier:i,parts:T.map(feather),tones:T.map(f=>f.tone)})),{tier:3,parts:[BAND],tones:[3]},{tier:4,parts:[HORN],tones:[4]}];
 /* the view: dir 0..7 = S,SE,E,NE,N,NW,W,SW, flap phase ph 0..1, bob = sprite rows the shoulders move (walk -1, sit +9 / +11) */
-function wingRig(dir,ph,bob=0){const psi=dir*Math.PI/4,sp=Math.sin(psi),cp=Math.cos(psi),F=[sp,cp],RC=[-cp,sp],
+function wingRig(dir,ph,bob=0){const psi=dir*Math.PI/4+(dir===3?WBK:dir===5?-WBK:0),sp=Math.sin(psi),cp=Math.cos(psi),F=[sp,cp],RC=[-cp,sp],
   side=Math.pow(Math.abs(sp),6),fl=Math.sin(ph*Math.PI*2),beta=(18+50*side-9*fl)*DEG,out=[];   // side views sweep the wings back so they read as wings
   for(const s of [1,-1]){const d=[s*Math.cos(beta)*RC[0]-Math.sin(beta)*F[0],s*Math.cos(beta)*RC[1]-Math.sin(beta)*F[1]],
     rx=24+s*3*RC[0]-2.5*F[0],rz=s*3*RC[1]-2.5*F[1];

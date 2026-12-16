@@ -200,7 +200,7 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 .muted{color:var(--ink2);font-size:12.5px}
 
 /* toasts */
-#toasts{top:34%;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;z-index:9}
+#toasts{top:34%;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;z-index:65}   /* v24g: over the tablet (40) and its pop-ups, so messages show while it is open */
 .toast{padding:7px 18px;border-radius:20px;background:rgba(12,14,32,.8);color:#fff;font-size:13px;animation:tin .3s ease both,tout .5s ease 2.4s forwards;white-space:nowrap;max-width:90vw;overflow:hidden;text-overflow:ellipsis}
 .toast.gold{background:linear-gradient(90deg,#c6912f,#f6dc8c,#c6912f);color:#3a2508;font-weight:600}
 @keyframes tin{from{opacity:0;transform:translateY(8px)}}
@@ -872,7 +872,7 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 .cos-soon svg{width:22px;height:22px;stroke:var(--pv2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .cos-soon span{color:var(--ink2);font-size:12.5px}
 .cos-soon .btn{margin-top:6px}.cos-list{width:100%}
-.cos-ic{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}.cos-ic[src$=".png"]{image-rendering:pixelated}
+.cos-ic{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}.cos-ic[src$=".png"]{image-rendering:pixelated}.inf-ic .cos-ic{width:60px;height:60px}.ii-ic .cos-ic{width:100%;height:100%}
 .cos-dot{background:linear-gradient(160deg,#3a3f86,#232657)!important;padding:3px;overflow:hidden}
 .cos-row.on .cos-dot{box-shadow:0 0 0 2px #e9c46a}
 .shop-h{margin:12px 2px 4px;font-weight:800;font-size:13px;color:var(--pv2,#b9a8ff);letter-spacing:.03em}
@@ -4737,13 +4737,17 @@ let lang=(window.REO_AUTH&&window.REO_AUTH.lang)||"th";
  "si_fbr":["{a} s, MDEF +{b}% · no flinch for 7 hits · SP {c}","ระยะเวลา {a} วินาที, MDEF +{b}% · ไม่ชะงัก 7 ครั้ง · SP {c}","{a} 秒、MDEF +{b}% · 7回まで怯まない · SP {c}"],
  "fx_fb_end":["Forbear broke","Forbear หายไป","フォーベア解除"]};for(const k in L){D.en[k]=L[k][0];D.th[k]=L[k][1];D.jp[k]=L[k][2]}}
 /* v24d: costumes (shop, slots, Wear / Remove) */
-{const L={cos_wingWhite:["Wings of Pure Light","ปีกแห่งแสงบริสุทธิ์","純光の翼"],cos_staffCrystal:["Frost Crystal Staff","คทาคริสตัลน้ำแข็ง","氷晶の杖"],cos_job_caster:["Shown while you are a Spellcaster","แสดงเมื่อเป็น Spellcaster","スペルキャスターのときに表示"],shop_cos:["Costumes","คอสตูม","コスチューム"],
+{const L={cos_wingWhite:["Wings of Pure Light","ปีกแห่งแสงบริสุทธิ์","純光の翼"],cos_staffCrystal:["Frost Crystal Staff","คทาคริสตัลน้ำแข็ง","氷晶の杖"],cos_only:["{j} only","เฉพาะ {j}","{j}専用"],cos_alljobs:["Every job","ทุกอาชีพ","全職業"],cos_inbag:["In bag ×{n}","ในกระเป๋า ×{n}","バッグに×{n}"],
+ cos_job_buy:["Only a {j} can use this costume. Please buy it on a {j} character.","คอสตูมนี้ใช้ได้เฉพาะ {j} · กรุณาใช้ตัวละคร {j} มาซื้อ","このコスチュームは{j}専用です。{j}のキャラクターで購入してください。"],
+ cos_job_wear:["Only a {j} can wear this costume.","คอสตูมนี้สวมได้เฉพาะ {j}","このコスチュームは{j}しか着られません。"],
+ cos_nosell:["Costumes can't be sold.","คอสตูมขายไม่ได้","コスチュームは売れません。"],cos_dbl:["Double-click to wear it.","ดับเบิลคลิกเพื่อสวม","ダブルクリックで着る"],cos_dtap:["Double-tap to wear it.","แตะสองครั้งเพื่อสวม","ダブルタップで着る"],
+ t_y100:["+100 Yttrium (test)","+100 Yttrium (ทดสอบ)","+100 イットリウム（テスト）"],t_y100_t:["Yttrium: {n} (test)","Yttrium: {n} (ทดสอบ)","イットリウム：{n}（テスト）"],shop_cos:["Costumes","คอสตูม","コスチューム"],
  cos_wear:["Wear","สวม","着る"],cos_off:["Remove","ถอด","外す"],cos_owned:["Owned","มีแล้ว","所持"],cos_wearing:["Wearing","กำลังสวม","着用中"],
- cos_bought:["Bought {i}! You are wearing it now. Change it in the Costume slots.","ซื้อ{i}แล้ว! สวมให้เลย เปลี่ยนได้ที่ช่องคอสตูม","{i}を購入しました！今着ています。コスチューム欄で変えられます。"],
+ cos_bought:["Bought {i}! It is in your bag (Cash tab). Double-click it to wear it.","ซื้อ{i}แล้ว! อยู่ในกระเป๋า (แท็บแคช) ดับเบิลคลิกเพื่อสวม","{i}を購入しました！バッグ（キャッシュ）に入っています。ダブルクリックで着られます。"],
  cos_on_t:["Wearing {i}","สวม{i}แล้ว","{i}を着ました"],cos_off_t:["Took off {i}","ถอด{i}แล้ว","{i}を外しました"],
- cos_get_shop:["Buy costumes in the Shop (Scandium tab).","ซื้อคอสตูมได้ที่ร้านค้า (แท็บ Scandium)","コスチュームはショップ（スカンジウム）で買えます。"],
- cos_none_t:["No costumes yet","ยังไม่มีคอสตูม","コスチュームはまだありません"],cos_none_d:["Buy one in the Shop, then wear it here.","ซื้อที่ร้านค้า แล้วมาสวมที่นี่","ショップで買って、ここで着られます。"],
- cos_to_shop:["Go to Shop","ไปร้านค้า","ショップへ"],cos_note:["Costumes change your look only (no stats). Other players see what you wear.","คอสตูมเปลี่ยนแค่หน้าตา (ไม่มีค่าสถานะ) · ผู้เล่นคนอื่นเห็นคอสตูมที่เราใส่","コスチュームは見た目だけ（ステータスなし）。ほかのプレイヤーにも見えます。"]
+ cos_get_shop:["Buy costumes in the Shop (Cash Shop tab).","ซื้อคอสตูมได้ที่ร้านค้า (แท็บ Cash Shop)","コスチュームはショップ（キャッシュショップ）で買えます。"],
+ cos_none_t:["No costumes yet","ยังไม่มีคอสตูม","コスチュームはまだありません"],cos_none_d:["Buy one in the Cash Shop; it goes to your bag. Wear it here or from the bag.","ซื้อที่ Cash Shop แล้วจะเข้ากระเป๋า สวมได้ที่นี่หรือจากกระเป๋า","キャッシュショップで買うとバッグに入ります。ここかバッグから着られます。"],
+ cos_to_shop:["Go to Shop","ไปร้านค้า","ショップへ"],cos_note:["Costumes are cash items and change your look only (no stats). They go to your bag (Cash tab) and can be kept in storage; take one off and it goes back to the bag. Head, Clothes and Wings costumes fit every job; a weapon costume fits one job only. Other players see what you wear.","คอสตูมเป็นไอเทมแคช เปลี่ยนแค่หน้าตา (ไม่มีค่าสถานะ) ซื้อแล้วเข้ากระเป๋า (แท็บแคช) เก็บในคลังได้ ถอดแล้วกลับเข้ากระเป๋า · คอสตูมหมวก ชุด ปีก ใส่ได้ทุกอาชีพ คอสตูมอาวุธใส่ได้เฉพาะอาชีพนั้น · ผู้เล่นคนอื่นเห็นคอสตูมที่เราใส่","コスチュームはキャッシュアイテムで、見た目だけ変わります（ステータスなし）。バッグ（キャッシュ）に入り、倉庫にも預けられます。外すとバッグに戻ります。頭・服・翼は全職業、武器コスチュームはその職業専用です。ほかのプレイヤーにも見えます。"]
 };for(const k in L){D.en[k]=L[k][0];D.th[k]=L[k][1];D.jp[k]=L[k][2]}}
 /* v24a: costume slots, stat reset confirm, title picker, light / dim tablet panels */
 {const L={tb_cos_head:["Head","หัว","頭"],tb_cos_body:["Clothes","เสื้อผ้า","服"],tb_cos_weapon:["Weapon","อาวุธ","武器"],tb_cos_wing:["Wings","ปีก","翼"],
@@ -4968,7 +4972,9 @@ Object.assign(JPX,{"Scoria Fang":"スコリアの牙","A fang of porous volcanic
  "Samarium Ore":"サマリウム鉱石","A rare earth ore that never loses its pull, even in fire.":"炎の中でも磁力を失わない希土類の鉱石。",
  "Pyroclast Glyph":"火砕の刻印","A burning glyph from a Promethean spellbook.":"プロメテアの魔導書から剥がれた燃える刻印。",
  "Promethium Ore":"プロメチウム鉱石","The rarest earth of all. It glows on its own.":"もっとも希少な希土類。ひとりでに光を放つ。",
- "Caldera Heart":"カルデラの心臓","Heart of the Magma Gatekeeper. Keep it for quests.":"マグマ・ゲートキーパーの心臓。クエストのために保管しておこう。"});
+ "Caldera Heart":"カルデラの心臓","Heart of the Magma Gatekeeper. Keep it for quests.":"マグマ・ゲートキーパーの心臓。クエストのために保管しておこう。",
+ "Wings of Pure Light":"純光の翼","Costume for the Wings slot, every job. White wings with gold horns that flap. Looks only.":"翼スロットのコスチューム。全職業で着用可。金の角がついた白い翼が羽ばたく。見た目だけ。",
+ "Frost Crystal Staff":"氷晶の杖","Costume for the Weapon slot, Spellcaster only. A crystal staff as tall as you, shown in place of your staff. Looks only.":"武器スロットのコスチューム。スペルキャスター専用。背丈ほどの水晶の杖が、いつもの杖の代わりに表示される。見た目だけ。"});
 const LOCALE={th:"th-TH",en:"en-US",jp:"ja-JP"};
 const htmlLang=l=>l==="jp"?"ja":l;
 const LP=p=>lang==="jp"?(JPX[p[0]]??p[0]):p[lang==="th"?1:0];                 // [en, th, ...] pair
@@ -6068,6 +6074,7 @@ function itemArt(id){
     const p=id.split("|");
     return gearArt(p[1],GEAR_OLD[p[2]]||p[2],+p[3]||1);
   }
+  if(isCos(id))return cosImg(id.slice(4));
   return ART[id]||artWrap(`<circle cx="24" cy="24" r="14" fill="#888" ${ART_OUT}/>`);
 }
 
@@ -6135,6 +6142,9 @@ const ITEMDB={
  mat_samar:{t:"mat",p:320,c:"#ffd08a",ic:"gem",n:["Samarium Ore","แร่ซาแมเรียม"],d:["A rare earth ore that never loses its pull, even in fire.","แร่หายากที่ไม่สูญเสียแรงดูดแม้อยู่ในไฟ"]},
  mat_pyroglyph:{t:"mat",p:120,c:"#ff8a4a",ic:"star",n:["Pyroclast Glyph","อักขระไพโรคลาสต์"],d:["A burning glyph from a Promethean spellbook.","อักขระลุกไหม้จากตำราเวทพรอมีเธีย"]},
  mat_prometh:{t:"mat",p:400,c:"#7ff0c8",ic:"gem",n:["Promethium Ore","แร่โพรมีเทียม"],d:["The rarest earth of all. It glows on its own.","แร่หายากที่สุด เรืองแสงได้ในตัวเอง"]},
+ /* v24g costumes: cash items (Cash Shop, Yttrium). They sit in the bag's Cash tab or in storage and are worn from the bag into a costume slot (COS) */
+ cos_wingWhite:{t:"cos",cash:1,p:0,c:"#eef0ff",ic:"wing",n:["Wings of Pure Light","ปีกแห่งแสงบริสุทธิ์"],d:["Costume for the Wings slot, every job. White wings with gold horns that flap. Looks only.","คอสตูมช่องปีก ใส่ได้ทุกอาชีพ ปีกขาวเขาทอง กระพือได้ เปลี่ยนแค่หน้าตา"]},
+ cos_staffCrystal:{t:"cos",cash:1,p:0,c:"#a4ccff",ic:"staff",n:["Frost Crystal Staff","คทาคริสตัลน้ำแข็ง"],d:["Costume for the Weapon slot, Spellcaster only. A crystal staff as tall as you, shown in place of your staff. Looks only.","คอสตูมช่องอาวุธ เฉพาะ Spellcaster คทาคริสตัลสูงเท่าตัว แสดงแทนคทาเดิม เปลี่ยนแค่หน้าตา"]},
  mat_calheart:{t:"mat",q:1,p:1500,c:"#ffb060",ic:"gem",n:["Caldera Heart","หัวใจปล่องภูเขาไฟ"],d:["Heart of the Magma Gatekeeper. Keep it for quests.","หัวใจของแมกมา เกทคีปเปอร์ เก็บไว้ทำเควสต์"]}
 };
 /* equipment */
@@ -6406,7 +6416,8 @@ function storageWin(){
 }
 function starterEquip(){const e={};for(const sl of EQ_SLOTS)e[sl]=null;for(const s0 of STARTER_TYPES){const id=gearId("beginner",s0,1,1,0);e[equipSlotOf(id,e)]={uid:"s"+s0,id,ref:0,roll:null}}return e}
 /* class change: pieces of another class move to the bag */
-function reconcileGear(){for(const sl of SLOTS_G){const it=S.equip&&S.equip[sl];if(!it)continue;if(gParse(it.id).arch!==S.arch){S.bag.push(it);S.equip[sl]=null}}}
+function reconcileGear(){const wc=cosOn("weapon");if(wc&&!cosJobOK(wc)){S.inv["cos_"+wc]=cosBag(wc)+1;delete S.cos.on.weapon}
+  for(const sl of SLOTS_G){const it=S.equip&&S.equip[sl];if(!it)continue;if(gParse(it.id).arch!==S.arch){S.bag.push(it);S.equip[sl]=null}}}
 function sanitizeGear(){
   S.bag=(Array.isArray(S.bag)?S.bag:[]).filter(g=>g&&g.id&&isGear(g.id));
   if(!S.equip||typeof S.equip!=="object")S.equip=starterEquip();
@@ -6601,20 +6612,21 @@ function invDetail(e){
   }else{
     const d=ITEMDB[e.id],cc=INF_CAT[e.cat]||"var(--w-pill)";
     card+=`<div class="inf-name" style="color:${e.cat==="use"?"var(--w-blue)":"var(--w-ink)"}">${esc(itemName(e.id))}</div>`;
-    card+=`<div class="inf-tags">${infPill(t("inf_c_"+e.cat).toUpperCase(),cc)}${e.cat==="use"?`<span class="inf-hint">${t(touch?"inf_dtap_use":"inf_dbl_use")}</span>`:""}</div>`;
+    card+=`<div class="inf-tags">${infPill(t("inf_c_"+e.cat).toUpperCase(),cc)}${e.cat==="use"?`<span class="inf-hint">${t(touch?"inf_dtap_use":"inf_dbl_use")}</span>`:isCos(e.id)?`<span class="inf-hint">${t(touch?"cos_dtap":"cos_dbl")}</span>`:""}</div>`;
     head=card;card="";
     card+=`<p class="inf-desc">${itemDesc(e.id)}</p>`;
   }
   const q=isG?1:Math.max(1,Math.min(invQ,e.qty)),price=itemPrice(e.id,e.ref);
-  const priceH=`<div class="inf-price">${infPill(e.cat==="quest"?"—":`${num(price*q)} Scandium`,"#a8780e")}</div>`;
+  const priceH=`<div class="inf-price">${infPill(e.cat==="quest"||isCos(e.id)?"—":`${num(price*q)} Scandium`,"#a8780e")}</div>`;
   const icon=`<button class="inf-ic" data-act="infdbl" data-k="${e.k}" title="${itemName(e.id)}">${itemArt(e.id)}</button>`;
   const lock=isG?`<button class="inf-lock${e.lock?" on":""}" data-act="invlock">${svg("lock")}${t(e.lock?"inf_locked":"inf_lock")}</button>`:"";
   let act;
   if(e.equipped)act=`<button class="inf-b" data-act="unequip" data-s="${e.slot}">${t("btn_unequip")}</button><span class="grow"></span><button class="inf-b blue" data-act="eqrefine" data-s="${e.slot}">${t("btn_refine")} (${num(S.inv.refine_ore||0)})</button>`;
   else{
-    const noSell=e.cat==="quest"||e.lock;
-    const sell=`<button class="inf-b sell" data-act="invsell" data-k="${e.k}" ${noSell?"disabled":""} title="${e.cat==="quest"?t("quest_nosell"):e.lock?t("inf_locked_t"):""}">${t("lt_sell")}</button>`;
+    const noSell=e.cat==="quest"||e.lock||isCos(e.id);
+    const sell=`<button class="inf-b sell" data-act="invsell" data-k="${e.k}" ${noSell?"disabled":""} title="${e.cat==="quest"?t("quest_nosell"):e.lock?t("inf_locked_t"):isCos(e.id)?t("cos_nosell"):""}">${t("lt_sell")}</button>`;
     act=isG?`<button class="inf-b ${detCmp?"green":"blue"}" data-act="detcmp">${t(detCmp?"inf_cmp_on":"inf_cmp_off")}</button><span class="grow"></span>${sell}`
+      :isCos(e.id)?`<button class="inf-b blue" data-act="cosWear" data-k="${e.id.slice(4)}">${t("cos_wear")}</button><span class="grow"></span>${sell}`
       :`<span class="grow"></span><div class="inf-qty"><button data-act="invq" data-d="-1">−</button><b>${q}</b><button data-act="invq" data-d="1">+</button><button class="mx" data-act="invq" data-d="max">${t("btn_max")}</button></div>${sell}`;
   }
   /* v23k: in the tablet's Item Info column the same parts are laid out loosely: icon + name / tags / REQ on top, LOCK under the icon,
@@ -6626,6 +6638,7 @@ function invDetail(e){
 let _dblK=null,_dblT=0,_dblXY=null;
 function invDouble(k){const e=invFind(k);if(!e)return;
   if(e.cat==="use"){invSel=k;invUse();return}
+  if(isCos(e.id)){cosWear(e.id.slice(4));return}
   if(e.cat==="gear"){if(!gReqs(e.id).every(x=>x.ok)){AUD.sfx("err");toast(t("eq_cannot"));return}invSel=null;winDet=null;equipUid(e.uid);renderWin()}}
 function invToggleLock(){const e=detEntry();if(!e||e.cat!=="gear")return;
   const o=e.equipped?S.equip[e.slot]:S.bag.find(g=>g.uid===e.uid);if(!o)return;
@@ -6636,7 +6649,7 @@ function invRemove(e,q){
 }
 function invUse(){const e=invFind(invSel);if(!e||e.cat!=="use")return;invRemove(e,1);useItem(e.id);renderWin();renderHotbar();save()}
 function invSell(){
-  const e=invFind(invSel);if(!e||e.cat==="quest"||e.lock)return;
+  const e=invFind(invSel);if(!e||e.cat==="quest"||e.lock||isCos(e.id))return;
   AUD.sfx("coin");
   const q=e.cat==="gear"?1:Math.max(1,Math.min(invQ,e.qty)),price=itemPrice(e.id,e.ref);
   invRemove(e,q);S.sc+=price*q;toast(fmt("sold_t",{n:num(price*q)}));
@@ -6656,7 +6669,7 @@ const SAVE_KEY=AUTH.saveKey,OLD_KEY=AUTH.oldKey;
 const gameState={lv:1,exp:0,jlv:1,jexp:0,hp:420,sp:120,sc:1250,y:0,la:0,arch:"beginner",basicLv:1,stats:REOC.autoStats("beginner",1),autoStat:true,
   inv:{red:50,blue:50,wing:2,apple:8,mat_gel:0,mat_shell:0,mat_lens:0,mat_ore:0,mat_gel2:0,mat_amber:0,mat_frost:0,mat_core:0,mat_gel3:0,mat_rime:0,mat_mag:0,mat_gheart:0},
   q:{main:{s:"active",st:0,p:0,n:0}},pins:["main"],kills:0,deaths:0,idle:false,vip:false,sess:{t:0,kills:0,base:0,job:0,sc:0,mats:0,items:{},gear:0},offline:null,visited:{town:1},uiMode:"system",invPacks:0,menuHide:false,gm:false,
-  sound:true,music:true,gfx:"hi",dmgFont:"classic",dmgSize:"m",look:"custom",app:null,pxHero:true,autoIdle:true,bag:[],equip:null,cos:{own:{},on:{}},uidN:1,skLv:{},hot:null,hotArch:"",store:{inv:{},bag:[]}};
+  sound:true,music:true,gfx:"hi",dmgFont:"classic",dmgSize:"m",look:"custom",app:null,pxHero:true,autoIdle:true,bag:[],equip:null,cos:{on:{}},uidN:1,skLv:{},hot:null,hotArch:"",store:{inv:{},bag:[]}};
 const S=gameState;
 /* ---- combat state: buffs, cooldowns, derived stats (REOC) ---- */
 const BF={accel:0,accelV:null,star:0,starV:0,logging:0,logN:0,logPer:0,logMax:0,forbear:0,fbV:0,fbN:0,focus:0,focusV:0,overEn:0,overEnV:0,warCry:0,blessing:0,leap:0,leapShot:false,shield:0,momentum:0,momT:0,zone:null,regen:0,herbAtk:0,herbDef:0,sage:0,burn:0,burnDps:0,burnAcc:0,slow:0};
@@ -8006,6 +8019,7 @@ return {frame,has,blit,atkMs,hand,SW,SH,OX,OY,FEET:60.5};
    an affine map, so projected polygons are rasterised. Far parts sit a little higher on screen (TILT, the top-down camera). */
 const PXW=(()=>{
 const RF=2,TILT=.35,ROOT_Y=33,DEG=Math.PI/180;
+const WBK=25*DEG;   // v24g: NE / NW turn the wings this much toward the back view, so the near wing spreads instead of folding over the back
 const ARM=q=>[1.5+13*q,-1.5-11*q];   // wing bone: q 0 = root, 1 = wrist
 function tier(n,a0,a1,L0,L1,w0,w1,q0,q1,tone){const o=[];for(let i=0;i<n;i++){const k=i/(n-1),q=q0+(q1-q0)*k;o.push({r:ARM(q),a:(a0+(a1-a0)*k)*DEG,L:L0+(L1-L0)*k,w:w0+(w1-w0)*k,tone})}return o.reverse()}   // bottom feather first, so upper feathers lie on top
 const TIERS=[tier(11,-40,86,32,16,8.6,6.6,1,.05,0),tier(9,-27,78,22,11.5,7.6,5.6,.86,.05,1),tier(7,-14,70,12.5,7.5,6.4,4.6,.72,.05,2)];
@@ -8020,7 +8034,7 @@ const STAR=(cx,cy,w,h)=>{const o=[];for(let i=0;i<8;i++){const a=i*Math.PI/4-Mat
 /* parts in draw order: 3 feather tiers (tone 0 long, 1 middle, 2 coverts), the white band over the roots (3), the gold horn (4) */
 const WING=[...TIERS.map((T,i)=>({tier:i,parts:T.map(feather),tones:T.map(f=>f.tone)})),{tier:3,parts:[BAND],tones:[3]},{tier:4,parts:[HORN],tones:[4]}];
 /* the view: dir 0..7 = S,SE,E,NE,N,NW,W,SW, flap phase ph 0..1, bob = sprite rows the shoulders move (walk -1, sit +9 / +11) */
-function wingRig(dir,ph,bob=0){const psi=dir*Math.PI/4,sp=Math.sin(psi),cp=Math.cos(psi),F=[sp,cp],RC=[-cp,sp],
+function wingRig(dir,ph,bob=0){const psi=dir*Math.PI/4+(dir===3?WBK:dir===5?-WBK:0),sp=Math.sin(psi),cp=Math.cos(psi),F=[sp,cp],RC=[-cp,sp],
   side=Math.pow(Math.abs(sp),6),fl=Math.sin(ph*Math.PI*2),beta=(18+50*side-9*fl)*DEG,out=[];   // side views sweep the wings back so they read as wings
   for(const s of [1,-1]){const d=[s*Math.cos(beta)*RC[0]-Math.sin(beta)*F[0],s*Math.cos(beta)*RC[1]-Math.sin(beta)*F[1]],
     rx=24+s*3*RC[0]-2.5*F[0],rz=s*3*RC[1]-2.5*F[1];
@@ -11012,8 +11026,8 @@ function eqSlot(sl,col,row){
   return `<button class="eqs${sel}" style="${pos};--rc:${c};--rb:${RARBG_N[p.r-1]}" data-dnd="e:${sl}" data-act="eqsel" data-s="${sl}" title="${itemName(it.id)}"><span class="eqi art">${itemArt(it.id)}</span><span class="lvt">Lv ${p.L}</span>${it.ref?`<span class="rf">+${it.ref}</span>`:""}<span class="cs" style="--sc:${c}">${"★".repeat(p.r)}</span></button>`;
 }
 function costumeView(){
-  const own=Object.keys(COS).filter(k=>S.cos&&S.cos.own&&S.cos.own[k]);   // v24d: the costumes you own, with Wear / Remove
-  return `<div class="cos"><div class="eq-doll"><canvas id="dollCv" width="260" height="340"></canvas></div>${own.length?`<div class="rows cos-list">${own.map(k=>cosRow(k)+"</div>").join("")}</div>`:`<div class="cos-soon">${svg("wing")}<b>${t("cos_none_t")}</b><span>${t("cos_none_d")}</span><button class="btn pri" data-act="cosShop">${t("cos_to_shop")}</button></div>`}</div>`;
+  const on=COS_SLOTS.map(([sl])=>cosOn(sl)).filter(Boolean),bag=Object.keys(COS).filter(k=>cosBag(k)>0);   // v24g: worn costumes (Remove), then the ones in the bag (Wear)
+  return `<div class="cos"><div class="eq-doll"><canvas id="dollCv" width="260" height="340"></canvas></div>${on.length||bag.length?`<div class="rows cos-list">${on.map(k=>cosRow(k,"on")).join("")}${bag.map(k=>cosRow(k,"bag")).join("")}</div>`:`<div class="cos-soon">${svg("wing")}<b>${t("cos_none_t")}</b><span>${t("cos_none_d")}</span><button class="btn pri" data-act="cosShop">${t("cos_to_shop")}</button></div>`}</div>`;
 }
 function trialGo(){
   const h=town.npcs.find(n=>n.id==="helper");closeWin();
@@ -11138,14 +11152,14 @@ function morphKids(a,b){
 function setHTML(el,html){const tp=document.createElement("template");tp.innerHTML=html;morphKids(el,tp.content)}
 function winSig(id){
   try{switch(id){
-    case "char":return eqKey()+"|"+S.lv+"|"+S.arch+"|"+cpV()+"|"+player.name+"|"+S.sc+"|"+S.y+"|"+S.la+"|"+JSON.stringify(S.cos||0);
+    case "char":return eqKey()+"|"+S.lv+"|"+S.arch+"|"+cpV()+"|"+player.name+"|"+S.sc+"|"+S.y+"|"+S.la+"|"+JSON.stringify(S.cos||0)+Object.keys(COS).map(cosBag).join();
     case "status":pd();return [S.lv,Math.floor(S.exp),S.jlv,Math.floor(S.jexp),S.kills,S.deaths,_pdKey,statFree(),S.autoStat?1:0,S.arch].join("|");
     case "inv":return invSig();
     case "storage":return invSig()+"|"+stoTab+"|"+stoPage.bag+"|"+stoPage.store+"|"+JSON.stringify(S.store)+"|"+lang;
     case "skill":return S.arch+"|"+S.lv+"|"+S.jlv+"|"+basicLv()+"|"+JSON.stringify(S.skLv)+"|"+JSON.stringify(S.hot)+"|"+lang+"|"+skTabNow()+"|"+skSel+"|"+JSON.stringify(skCur);
     case "quest":return JSON.stringify(S.q)+"|"+S.pins.join();
     case "social":return socTab+"|"+(S.friends||[]).join()+"|"+frArm+"|"+ptArm+"|"+ptRen+"|"+S.lv+"|"+JSON.stringify(S.party)+"|"+JSON.stringify(S.guild);
-    case "shop":return [S.sc,S.y,S.la,shopTab,S.invPacks,SHOP.map(([k])=>S.inv[k]).join(),JSON.stringify(S.cos||0)].join("|");
+    case "shop":return [S.sc,S.y,S.la,shopTab,S.invPacks,SHOP.map(([k])=>S.inv[k]).join(),JSON.stringify(S.cos||0),Object.keys(COS).map(cosBag).join()].join("|");
     case "set":return [S.sound,S.music,S.vip,S.autoIdle,S.gfx,S.look,lang,layoutMode,zIdx,S.gm,S.pxHero,setTab,Math.floor(lastSave/30000)].join("|");
     case "idleset":return [S.vip,S.arch,lang,cur.id,basicLv(),isTab,JSON.stringify(isPick)].join("|");
     case "skinfo":return skSel+"|"+(skSel?skLearned(skSel):0)+"|"+S.arch+"|"+lang+"|"+_pdKey;
@@ -11254,22 +11268,47 @@ function tbSlot(sl){
 }
 /* v24a: costume slots (mockup) and titles (mockup: the bonuses do not apply yet; the title shown goes in front of the name as "[Title] Name") */
 const COS_SLOTS=[["head","crown"],["body","shirt"],["weapon","sword"],["wing","wing"]];
-/* v24d costumes: bought once in the Shop (Scandium tab), worn in a costume slot. Looks only (no stats). The wings are drawn on the pixel hero (PXW). */
-/* job: the weapon costume is drawn only while the player is that job (the staff is a Spellcaster's) */
-const COS={wingWhite:{slot:"wing",price:1000,img:"images/costume/wings-white.svg"},staffCrystal:{slot:"weapon",price:1500,img:"images/costume/staff-crystal.png",job:"caster"}};
-function cosOK(){if(!S.cos||typeof S.cos!=="object")S.cos={own:{},on:{}};if(!S.cos.own||typeof S.cos.own!=="object")S.cos.own={};if(!S.cos.on||typeof S.cos.on!=="object")S.cos.on={};return S.cos}
-const cosOn=sl=>{const k=S.cos&&S.cos.on&&S.cos.on[sl];return k&&COS[k]&&S.cos.own&&S.cos.own[k]?k:null};
+/* v24g costumes are cash items: bought in the Cash Shop for Yttrium (y), kept in the bag's Cash tab (item id "cos_" + key) or in storage,
+   worn from the bag into a costume slot and taken off back into the bag. Looks only (no stats). Head, Clothes and Wings costumes fit every job;
+   a weapon costume (job) fits only that job: it can only be bought and worn by that job, and it is drawn only on it (wings: PXW, staff: PXS). */
+const COS={wingWhite:{slot:"wing",y:60,img:"images/costume/wings-white.svg"},staffCrystal:{slot:"weapon",y:80,img:"images/costume/staff-crystal.png",job:"caster"}};
+const isCos=id=>typeof id==="string"&&id.startsWith("cos_")&&!!COS[id.slice(4)];
+const JOB_ARCH={beginner:"beginner",fighter:"fighter",ranger:"ranger",caster:"spellcaster",support:"supporter"};
+const cosJobOK=k=>!COS[k].job||PXJ[S.arch]===COS[k].job;
+const cosJobName=k=>t("ar_"+JOB_ARCH[COS[k].job]);
+function cosOK(){if(!S.cos||typeof S.cos!=="object")S.cos={on:{}};if(!S.cos.on||typeof S.cos.on!=="object")S.cos.on={};return S.cos}
+/* saves from v24d-f kept bought costumes in S.cos.own: the ones not worn become items in the bag */
+function cosMigrate(){const C=cosOK();if(C.own&&typeof C.own==="object")for(const k in C.own)if(COS[k]&&C.on[COS[k].slot]!==k)S.inv["cos_"+k]=(S.inv["cos_"+k]|0)+1;delete C.own;
+  for(const sl in C.on)if(!COS[C.on[sl]]||COS[C.on[sl]].slot!==sl)delete C.on[sl]}
+const cosOn=sl=>{const k=S.cos&&S.cos.on&&S.cos.on[sl];return k&&COS[k]?k:null};
 const cosImg=k=>`<img class="cos-ic" src="${COS[k].img}" alt="" draggable="false">`;
-function cosBuy(k){const C=cosOK(),c=COS[k];if(!c)return;if(C.own[k]){cosWear(k);return}
-  if(S.sc<c.price){AUD.sfx("err");toast(t("noGold"));return}
-  AUD.sfx("coin");S.sc-=c.price;C.own[k]=1;C.on[c.slot]=k;toast(fmt("cos_bought",{i:t("cos_"+k)}),true);renderWin();save()}
-function cosWear(k){const C=cosOK(),c=COS[k];if(!c||!C.own[k])return;const on=C.on[c.slot]===k;if(on)delete C.on[c.slot];else C.on[c.slot]=k;
-  AUD.sfx("click");toast(fmt(on?"cos_off_t":"cos_on_t",{i:t("cos_"+k)}));renderWin();save()}
-/* a costume slot: worn -> take it off; nothing worn -> wear the first one owned for it; none owned -> point to the Shop */
-function cosSlot(sl){const w=cosOn(sl);if(w){cosWear(w);return}const k=Object.keys(COS).find(x=>COS[x].slot===sl&&S.cos&&S.cos.own&&S.cos.own[x]);
-  if(k){cosWear(k);return}AUD.sfx("click");toast(t(Object.values(COS).some(c=>c.slot===sl)?"cos_get_shop":"tb_mock_t"))}
-const cosRow=k=>{const c=COS[k],own=S.cos&&S.cos.own&&S.cos.own[k],on=cosOn(c.slot)===k;
-  return `<div class="row cos-row${on?" on":""}"><span class="dot art cos-dot">${cosImg(k)}</span><div class="grow">${t("cos_"+k)}<small>${t("tb_cos_"+c.slot)}${c.job?" · "+t("cos_job_"+c.job):""} · ${own?t(on?"cos_wearing":"cos_owned"):num(c.price)+" Scandium"}</small></div>${own?`<button class="btn${on?"":" pri"}" data-act="cosWear" data-k="${k}">${t(on?"cos_off":"cos_wear")}</button>`:""}`;};
+const cosBag=k=>S.inv["cos_"+k]|0;
+function cosBuy(k){const c=COS[k];if(!c)return;
+  if(!cosJobOK(k)){AUD.sfx("err");toast(fmt("cos_job_buy",{j:cosJobName(k)}));return}
+  if(S.y<c.y){AUD.sfx("err");toast(t("noY"));return}
+  if(!gainItem("cos_"+k,1))return;
+  S.y-=c.y;AUD.sfx("coin");toast(fmt("cos_bought",{i:t("cos_"+k)}),true);renderWin();save()}
+/* wear from the bag: the costume leaves the bag; one already in that slot goes back into the bag */
+function cosWear(k){const C=cosOK(),c=COS[k];if(!c||cosBag(k)<=0)return;
+  if(!cosJobOK(k)){AUD.sfx("err");toast(fmt("cos_job_wear",{j:cosJobName(k)}));return}
+  const old=cosOn(c.slot);if(old===k)return;
+  if(old&&cosBag(k)>1&&!(cosBag(old)>0)&&invSlots()>=invMax()){AUD.sfx("err");toast(t("inv_full"));return}
+  S.inv["cos_"+k]--;if(old)S.inv["cos_"+old]=cosBag(old)+1;C.on[c.slot]=k;
+  if(invSel==="i:cos_"+k&&cosBag(k)<=0){invSel=null;if(winDet==="itemdet")winDet=null}
+  AUD.sfx("gear");toast(fmt("cos_on_t",{i:t("cos_"+k)}));renderWin();save()}
+/* take off: back into the bag (needs a free cell unless one is already there) */
+function cosOff(sl){const C=cosOK(),k=cosOn(sl);if(!k)return;
+  if(!(cosBag(k)>0)&&invSlots()>=invMax()){AUD.sfx("err");toast(t("inv_full"));return}
+  S.inv["cos_"+k]=cosBag(k)+1;delete C.on[sl];AUD.sfx("click");toast(fmt("cos_off_t",{i:t("cos_"+k)}));renderWin();save()}
+/* a costume slot: worn -> take it off; empty -> wear the first one in the bag that fits; none -> point to the Cash Shop */
+function cosSlot(sl){if(cosOn(sl)){cosOff(sl);return}const ks=Object.keys(COS).filter(x=>COS[x].slot===sl&&cosBag(x)>0),k=ks.find(cosJobOK);
+  if(k){cosWear(k);return}if(ks.length){AUD.sfx("err");toast(fmt("cos_job_wear",{j:cosJobName(ks[0])}));return}
+  AUD.sfx("click");toast(t(Object.values(COS).some(c=>c.slot===sl)?"cos_get_shop":"tb_mock_t"))}
+/* a costume row: mode "on" (worn: Remove), "bag" (in the bag: Wear), "shop" (Cash Shop: price + Buy) */
+const cosRow=(k,mode)=>{const c=COS[k],sub=t("tb_cos_"+c.slot)+" · "+(c.job?fmt("cos_only",{j:cosJobName(k)}):t("cos_alljobs"));
+  const tail=mode==="on"?`${t("cos_wearing")}`:mode==="bag"?fmt("cos_inbag",{n:cosBag(k)}):`${num(c.y)} Yttrium`+(cosBag(k)?" · "+fmt("cos_inbag",{n:cosBag(k)}):"");
+  const btn=mode==="on"?`<button class="btn" data-act="cosOff" data-s="${c.slot}">${t("cos_off")}</button>`:mode==="bag"?`<button class="btn pri" data-act="cosWear" data-k="${k}">${t("cos_wear")}</button>`:`<button class="btn" data-act="cosBuy" data-k="${k}">${t("shopBuy")}</button>`;
+  return `<div class="row cos-row${mode==="on"?" on":""}"><span class="dot art cos-dot">${cosImg(k)}</span><div class="grow">${t("cos_"+k)}<small>${sub} · ${tail}</small></div>${btn}</div>`};
 const TITLES={horizon:["tb_title_mock","tb_title_mock_b"],hunter:["ttl_hunter","ttl_hunter_b"],guard:["ttl_guard","ttl_guard_b"],star:["ttl_star","ttl_star_b"]};
 const titleOn=()=>!!(S.title&&TITLES[S.title]);
 function titleSet(v){S.title=TITLES[v]?v:"";AUD.sfx("click");toast(S.title?fmt("ttl_set",{s:t(TITLES[S.title][0])}):t("ttl_off"));popOpen(null);renderWin();save()}
@@ -11789,10 +11828,10 @@ WIN.shop=()=>{
      <div class="cash-card"><span class="cash-ic">${PACK_ART}</span><div class="grow"><b>${t("pack_name")}</b><small>${fmt("pack_desc",{n:PACK.slots,m:INV_CAP})}</small></div></div>
      <div class="cap-bar"><i style="width:${mx/INV_CAP*100}%"></i><span>${fmt("cap_now",{c:mx,m:INV_CAP})}</span></div>
      <div class="w-dev"><button class="btn pri" data-act="buyPack" data-c="y" ${maxed||S.y<PACK.y?"disabled":""}>${fmt("pack_buy_y",{n:PACK.y})}</button><button class="btn pri" data-act="buyPack" data-c="la" ${maxed||S.la<PACK.la?"disabled":""}>${fmt("pack_buy_la",{n:PACK.la})}</button></div>
-     <p class="muted" style="margin-top:8px">${maxed?t("pack_max"):t("pack_mock")}</p>`;
+     <p class="muted" style="margin-top:8px">${maxed?t("pack_max"):t("pack_mock")}</p>
+     <div class="shop-h">${t("shop_cos")}</div><div class="rows">${Object.keys(COS).map(k=>cosRow(k,"shop")).join("")}</div><p class="muted shop-note">${t("cos_note")}</p>`;
   }
-  return tabs+`<div class="rows">${SHOP.map(([k,p],i)=>`<div class="row"><span class="dot art">${itemArt(k)}</span><div class="grow">${t(k)}<small>${num(p)} Scandium · x${num(S.inv[k])}</small></div><button class="btn" data-act="buy" data-i="${i}">${t("shopBuy")}</button></div>`).join("")}</div>`
-   +`<div class="shop-h">${t("shop_cos")}</div><div class="rows">${Object.keys(COS).map(k=>{const own=S.cos&&S.cos.own&&S.cos.own[k];return own?cosRow(k)+"</div>":cosRow(k)+`<button class="btn" data-act="cosBuy" data-k="${k}">${t("shopBuy")}</button></div>`}).join("")}</div><p class="muted shop-note">${t("cos_note")}</p>`;
+  return tabs+`<div class="rows">${SHOP.map(([k,p],i)=>`<div class="row"><span class="dot art">${itemArt(k)}</span><div class="grow">${t(k)}<small>${num(p)} Scandium · x${num(S.inv[k])}</small></div><button class="btn" data-act="buy" data-i="${i}">${t("shopBuy")}</button></div>`).join("")}</div>`;
 };
 
 /* ---------- Settings: Graphic | Sound | Other | Account ---------- */
@@ -11818,7 +11857,7 @@ WIN.set=()=>{
     if(S.gm)body+=`<div class="gm-box"><input id="annIn" maxlength="90" placeholder="${t("ann_ph")}" autocomplete="off"><div class="w-dev"><button class="btn pri sm" data-act="annSend">${t("ann_send")}</button><button class="btn sm" data-act="annPrev">${t("ann_prev")}</button></div></div>`;
     body+=`<div class="w-sec">${t("save_sec")}</div><p class="muted" style="margin:0 0 8px">${lastSave?fmt("save_last",{t:new Date(lastSave).toLocaleTimeString(LOCALE[lang])}):t("save_never")}</p>
       <div class="w-dev"><button class="btn sm" data-act="save">${t("save_now")}</button><button class="btn sm danger" data-act="reset">${t(resetArm?"reset_confirm":"reset")}</button></div>
-      <div class="w-sec">${t("set_test")}</div><div class="w-dev"><button class="btn sm" data-act="tJob">${t("tJob")}</button><button class="btn sm" data-act="sim">${t("sim_off")}</button></div>`;
+      <div class="w-sec">${t("set_test")}</div><div class="w-dev"><button class="btn sm" data-act="tJob">${t("tJob")}</button><button class="btn sm" data-act="tY100">${t("t_y100")}</button><button class="btn sm" data-act="sim">${t("sim_off")}</button></div>`;
   }else body=`<p class="muted" style="margin:0 0 8px">${AUTH.isGuest?fmt("acc_guest",{n:esc(AUTH.session.name)}):fmt("acc_user",{u:esc(AUTH.session.name),n:esc(AUTH.session.charName)})}</p>
       <div class="w-dev"><button class="btn" data-act="logout">${t("acc_logout")}</button>${AUTH.isGuest?`<button class="btn pri" data-act="accUpgrade">${t("acc_create")}</button>`:`<button class="btn danger" data-act="accDelete">${t(accArm?"acc_del_confirm":"acc_delete")}</button>`}</div>`;
   return tabs+`<div class="set-body">${body}</div>`;
@@ -11890,8 +11929,9 @@ function winClick(e){if(_lpEat){_lpEat=false;return}const b=e.target.closest("[d
   else if(a==="unequip")unequipSlot(b.dataset.s)
   else if(a==="eqrefine"){if(S.equip[b.dataset.s])refineUid(S.equip[b.dataset.s].uid)}
   else if(a==="tbmock"){AUD.sfx("click");toast(t("tb_mock_t"))}
-  else if(a==="cosBuy")cosBuy(b.dataset.k);else if(a==="cosWear")cosWear(b.dataset.k);else if(a==="cosSlot")cosSlot(b.dataset.s);
-  else if(a==="cosShop"){shopTab="sc";openWin("shop")}
+  else if(a==="cosBuy")cosBuy(b.dataset.k);else if(a==="cosWear")cosWear(b.dataset.k);else if(a==="cosOff")cosOff(b.dataset.s);else if(a==="cosSlot")cosSlot(b.dataset.s);
+  else if(a==="tY100"){S.y+=100;toast(fmt("t_y100_t",{n:num(S.y)}));renderWin();save()}
+  else if(a==="cosShop"){shopTab="cash";openWin("shop")}
   else if(a==="eqsel"){const sl=b.dataset.s,now=performance.now();
     if(_dblK==="e:"+sl&&now-_dblT<380&&S.equip[sl]){_dblK=null;_dblT=0;unequipSlot(sl);renderWin();return}   // v23k: double-click (double-tap) a worn piece takes it off
     _dblK=S.equip[sl]?"e:"+sl:null;_dblT=now;_dblXY=[e.clientX,e.clientY];
@@ -12308,6 +12348,7 @@ try{if(saved){
   if(typeof S.autoStat!=="boolean")S.autoStat=true;
   if(typeof S.autoIdle!=="boolean")S.autoIdle=true;
   S.app=appClean(S.app);if(S.look==="new")S.look="male";if(!["custom","male","female"].includes(S.look))S.look="custom";S.pxHero=true;   // v24e: Classic and the Pixel hero switch are gone
+  cosMigrate();
   sanitizeGear();
   if(S.autoStat||REOC.spent(S.stats)>REOC.statPointsTotal(Math.max(1,Math.floor(+S.lv||1))))S.stats=REOC.autoStats(S.arch,Math.max(1,Math.floor(+S.lv||1)));
   for(const k of ["lv","jlv"])S[k]=Math.max(1,Math.floor(+S[k]||1));S.jlv=Math.min(jcap(),S.jlv);
@@ -12386,7 +12427,7 @@ window.addEventListener("error",e=>showErr(e.error||e.message));
 function monPortrait(k,W,H,sc,o){const c=document.createElement("canvas");c.width=W;c.height=H;const A=c.getContext("2d"),g0=g;
   const fake=Object.assign({type:k,phase:1.3,dir:-1,moving:false,aggro:false,tele:null,rage:false,elite:false},o||{});
   g=A;A.translate(W/2,H-14);A.scale(sc,sc);try{MDRAW[MON[k].sprite](fake,MPAL[k])}finally{g=g0}return c.toDataURL("image/png")}
-window.__reo={get fx(){return fx},get scn(){return scnList},get me(){return player},PXH,PXW,PXS,heroShot:(cv,c,X,Y,sc,o)=>{const old=g;g=cv.getContext("2d");try{drawHero(c,X,Y,sc,o||{})}finally{g=old}},cosBuy,cosWear,drawAvatar,damagePlayer,liveMon,applyHit,dmgRow,dmgDraw,monPortrait,openCreator,closeCreator,basicLv,basicRaise,hasBasic,stoMove,stoSlots,sitDown,createParty,helperTalk,narvisTalk,skAvail,skRaise,skLvOf,lvFor,slotLv,buildSlots,skFix,volleys,balls,GATE,gateCheck,MON,MSK,castMonSkill,updateMon,gainItem,AUD,npcBlocked,staticBox,netExpand,applyUiMode,acceptQuest,closeWin,t,tpCost,doTeleport,announce,sortInventory,invMax,stopIdle,mapDist,gFull,GBASE,itemArt,GEAR_TINT,RARN,ITEMDB,equipSlotOf,equipUid,gainBase,rollDropGear,gParse,gearMods,pd,setName,rollDrops,gReqs,setArch,cpV,inv:()=>S.inv,QD,getStill:()=>stillT,setStill:v=>{stillT=v},stopIdleManual:()=>{autoIdleBlock=true;setIdle(false)},talkTo,chooseArchetype,openWin,REOC,setLang,WIN,setArch,BF,CD,pd,useSkill,get SLOTS(){return SLOTS},LITE,S,player,goMap,MAPS,town,setIdle,get cur(){return cur},save,hitMon,useSlot,startNav,acceptQuest,offlineCalc,processAway,settleIdle,simClose,onLeave,whenReady};
+window.__reo={get fx(){return fx},get scn(){return scnList},get me(){return player},PXH,PXW,PXS,cosOff,cosSlot,heroShot:(cv,c,X,Y,sc,o)=>{const old=g;g=cv.getContext("2d");try{drawHero(c,X,Y,sc,o||{})}finally{g=old}},cosBuy,cosWear,drawAvatar,damagePlayer,liveMon,applyHit,dmgRow,dmgDraw,monPortrait,openCreator,closeCreator,basicLv,basicRaise,hasBasic,stoMove,stoSlots,sitDown,createParty,helperTalk,narvisTalk,skAvail,skRaise,skLvOf,lvFor,slotLv,buildSlots,skFix,volleys,balls,GATE,gateCheck,MON,MSK,castMonSkill,updateMon,gainItem,AUD,npcBlocked,staticBox,netExpand,applyUiMode,acceptQuest,closeWin,t,tpCost,doTeleport,announce,sortInventory,invMax,stopIdle,mapDist,gFull,GBASE,itemArt,GEAR_TINT,RARN,ITEMDB,equipSlotOf,equipUid,gainBase,rollDropGear,gParse,gearMods,pd,setName,rollDrops,gReqs,setArch,cpV,inv:()=>S.inv,QD,getStill:()=>stillT,setStill:v=>{stillT=v},stopIdleManual:()=>{autoIdleBlock=true;setIdle(false)},talkTo,chooseArchetype,openWin,REOC,setLang,WIN,setArch,BF,CD,pd,useSkill,get SLOTS(){return SLOTS},LITE,S,player,goMap,MAPS,town,setIdle,get cur(){return cur},save,hitMon,useSlot,startNav,acceptQuest,offlineCalc,processAway,settleIdle,simClose,onLeave,whenReady};
 requestAnimationFrame(frame);
 };
 

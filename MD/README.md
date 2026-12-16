@@ -51,7 +51,13 @@
 - Equipment: 12 gear types (14 worn positions) × 5 rarities × tiers (Beginner Lv 1 and 10; archetypes Lv 10–50 in steps of 10) = **1,320** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
 
-## Changes in v24f (this update)
+## Changes in v24g (this update)
+- **Costumes are cash items** (NIIQ). Each costume is an item (`cos_wingWhite`, `cos_staffCrystal`; `cash:1`) bought in the Shop's **Cash Shop** tab for Yttrium (wings 60, staff 80, placeholders). It goes into the bag's **Cash** tab, can be kept in storage and cannot be sold. Wear it by double-click or the **Wear** button in Item Info (it leaves the bag; the one it replaces comes back); take it off from the costume slot or the Costume tab and it goes back into the bag. Old saves: bought-but-not-worn costumes become bag items.
+- **Job rule:** Head, Clothes and Wings costumes fit every job; a weapon costume fits only its job, which alone can buy and wear it ("Please buy it on a Spellcaster character."). A job change sends a worn weapon costume of the old job back to the bag.
+- **Wings in NE / NW** spread beside the body instead of folding over the back (the wing plane turns 25° toward the back view).
+- Toasts are drawn above the tablet, so messages show while it is open. Settings → Other has a **+100 Yttrium (test)** button.
+
+## Changes in v24f
 - **Frost Crystal Staff / คทาคริสตัลน้ำแข็ง in the Shop.** The weapon-costume test from v24e is now sold in the Shop's Costumes list (1,500 Scandium, placeholder) and worn from the Weapon costume slot. It is drawn only while the player is a Spellcaster (`COS.staffCrystal.job`), in place of the job's wooden staff, in all 8 directions, walking, sitting and hurt. In attack and cast poses it is swung with the hand (`frame.wpn` + `PXS.held`) and the spell flash leaves from its crystal head. Every simulated Spellcaster in town carries it.
 - `PXS` moved from `costume-staff.html` into `index.html` (the sheet gets it from `costume-sync.py`). `PXH.hand` gives the hand drop of a walk frame. Shop icon: `images/costume/staff-crystal.png`; in-game GIF: `images/costume/staff-crystal-game.gif`. The Character look setting text no longer mentions the removed classic drawing.
 
