@@ -16,6 +16,7 @@ Talk to the user in Thai. Code, comments and commit messages stay in English.
 4. **Log the change** in a short "Changes in …" entry at the top of the changes list in `MD/README.md`.
 5. **Main character / hairstyle work:** after any change to `drawHero8` (head, hair, face, body, poses, creator palettes), run `python3 hero-poses-sync.py`, commit the updated `hero-poses.html` with the change, and show the user screenshots of it (the rows and directions you changed). The user reviews character changes on this sheet.
 6. **Every user-facing string goes through `t(key)`,** with `en`, `th` and `jp` text (`D.en` / `D.th` / `D.jp`; the auth screen uses `I.en` / `I.th` / `I.jp`). Pair data (`[en, th]` arrays, `{en, th}` objects) gets its Japanese in the `JPX` table, keyed by the English text, and is read with `LP` / `LO` / `PT`. Never hard-code UI text.
+7. **No scroll bars.** Anything that scrolls is swiped (touch, mouse / pen drag, wheel); scroll bars are hidden globally and two scrollers must never nest in the same direction. See `MD/UI-UX.md` §33.
 
 ## Code facts that are easy to get wrong
 - Maps: every map is 98 × 98 tiles. The old 49 × 49 design grid is scaled by `MAPK` (all 2). `N` is the size of the **current** map; code that works on another map must use `m.N` (or local `I` / `inb` helpers built from it). Change the current map with `setCur(m)`, never `cur=` directly.
