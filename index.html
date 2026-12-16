@@ -1458,6 +1458,89 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 .tb-ih{display:flex;align-items:center;justify-content:space-between;flex:none;margin-bottom:8px}.tb-ih b{font-size:18px;font-weight:800}
 .tb-ix{width:32px;height:32px;border-radius:50%;border:0;background:#efe5ea;color:var(--ti);font-size:20px;line-height:1;cursor:pointer}
 .tb-ib{flex:1 1 auto;min-height:0;overflow:auto}
+/* v24a: Status Point strip (Reset alone at the far right), costume slot names, title in front of the name, Skill Info on the left */
+.tb-pts .grow{flex:1}
+/* v24a: the Skills page fits its 5 x 4 frame, points and buttons without swiping */
+#tabScr .tb-body[data-p=skill] .skt-well{padding:6px 6px 8px}
+#tabScr .tb-body[data-p=skill] .skt-grid{row-gap:4px}
+#tabScr .tb-body[data-p=skill] .skc{gap:2px}
+#tabScr .tb-body[data-p=skill] .sk-tile{width:52px;height:52px}#tabScr .tb-body[data-p=skill] .sk-tile svg{width:42px;height:42px}
+.tb-cs{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#a89bbd;min-width:0}
+.tb-cs svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tb-cs span{font-size:9.5px;font-weight:800;line-height:1.1;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tb-nt{font-style:normal;font-size:13px;font-weight:800;color:#a8701a;vertical-align:2px}
+.tb-ttl-v.none{background:rgba(108,91,146,.18);color:#5b4a80}
+#wins #tabScr .tb-info.win.left{right:auto;left:0;box-shadow:10px 0 30px rgba(20,14,50,.25),0 4px 0 rgba(20,14,50,.25);animation-name:tbInfoL}
+@keyframes tbInfoL{from{opacity:0;transform:translateX(-24px)}}
+/* v24a: the small pop-up (stat reset, title picker) */
+#uiPop{position:absolute;inset:0;z-index:60;display:grid;place-items:center;padding:16px;pointer-events:auto;background:rgba(16,12,44,.38);animation:popBg .16s ease both}
+#uiPop.hidden{display:none}
+@keyframes popBg{from{background:rgba(16,12,44,0)}}
+.pop-card{width:min(380px,100%);max-height:100%;overflow:auto;padding:18px 20px 16px;border-radius:20px;background:#fffaf5;color:#3d3354;box-shadow:0 18px 40px rgba(10,6,30,.45),0 0 0 1px #eadfd4;animation:popIn .18s ease both}
+@keyframes popIn{from{opacity:0;transform:translateY(8px) scale(.97)}}
+.pop-card h3{margin:0 0 8px;font-size:18px;font-weight:800}
+.pop-card p{margin:0 0 10px;font-size:13px;line-height:1.55;color:#6f6488}
+.pop-cost{display:inline-block;margin:2px 0 10px;padding:4px 12px;border-radius:10px;background:#fdebd0;color:#8a5a0a;font-size:13px;font-weight:800}
+.pop-cost.free{background:#dff3e6;color:#1c7a45}
+.pop-card .pop-warn{color:#c8364a;font-weight:700}
+.pop-btns{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}
+.pop-btns .tb-btn:disabled{opacity:.45;cursor:default}
+.pop-list{display:flex;flex-direction:column;gap:7px;margin-bottom:10px}
+.pop-ttl{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px 8px 14px;border-radius:13px;border:0;background:#fff;box-shadow:inset 0 0 0 1px #eadfd4;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.pop-ttl:hover{background:#f6effb}
+.pop-ttl span{min-width:0;display:flex;flex-direction:column;gap:1px}.pop-ttl b{font-size:14px;font-weight:800}.pop-ttl small{font-size:11px;color:#8a7f9c}
+.pop-ttl em{flex:none;font-style:normal;font-size:12px;font-weight:800;padding:5px 12px;border-radius:10px;background:#6c5b92;color:#fff}
+.pop-ttl.on{box-shadow:inset 0 0 0 2px #6c5b92;background:#f3edfb}.pop-ttl.on em{background:#4fae76}
+.pop-card .pop-note{font-size:11.5px;margin:0}
+/* v24a: light / dim switch in the palette pop-over */
+.pm-seg{display:flex;gap:6px}
+.pm-b{flex:1;min-width:0;padding:0 4px;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:6px;height:32px;border-radius:10px;border:0;background:#efe5ea;color:#5d5072;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.pm-b svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pm-b.on{background:#5b4a80;color:#fff;box-shadow:0 2px 0 #3d3060}
+/* v24a: Dim panels (S.tabSkin.pm "dim"): every card, page and embedded window of the tablet in dark slate */
+#tabDev.dim #tabScr{--ti:#ece8f6;--ti2:#a59fbb;--tl:#4a4762;--tp:#8f7bd8}
+#tabDev.dim .tb-card{background:linear-gradient(170deg,#3b3357,#332e48 55%,#2f293e);box-shadow:0 4px 0 rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.08)}
+#tabDev.dim .tb-nm b{color:#f1ecff}#tabDev.dim .tb-nm small,#tabDev.dim .tb-job{color:#b3a8cc}#tabDev.dim .tb-lvb .tb-job{color:#e6dcff}
+#tabDev.dim .tb-nt{color:#ffd76a}
+#tabDev.dim .tb-eq{background:linear-gradient(#46435d,#3b3850);box-shadow:0 3px 0 #211f2c,inset 0 1px 0 rgba(255,255,255,.08);color:#8f86a8}
+#tabDev.dim .tb-eq.empty{background:rgba(255,255,255,.05);box-shadow:none;border-color:rgba(200,190,230,.25)}
+#tabDev.dim .tb-eq.sel,#tabDev.dim .tb-eq:hover{box-shadow:0 3px 0 #211f2c,0 0 0 3px #8f7bc8}
+#tabDev.dim .tb-eq-lv{color:#b3a8cc}#tabDev.dim .tb-eq-tag{color:rgba(200,190,230,.6)}
+#tabDev.dim .tb-halo{border-color:rgba(255,255,255,.16);background:radial-gradient(circle,rgba(255,255,255,.08),transparent 70%)}
+#tabDev.dim .tb-cp{background:rgba(255,255,255,.08)}#tabDev.dim .tb-cp em{color:#b3a8cc}#tabDev.dim .tb-cp b{color:#f1ecff}
+#tabDev.dim .tb-eqg .tb-cp{background:#6c5b92}
+#tabDev.dim .tb-cos{border-color:#5d5276}#tabDev.dim .tb-cos>b{background:#322d46;color:#d6caef}
+#tabDev.dim .tb-cs{border-color:rgba(200,190,230,.25);background:rgba(255,255,255,.05);color:#8f86a8}#tabDev.dim .tb-cs:hover{background:rgba(255,255,255,.1)}
+#tabDev.dim .tb-ttl{background:rgba(255,255,255,.06)}#tabDev.dim .tb-ttl>span{color:#e6dcff}#tabDev.dim .tb-ttl-v.none{background:rgba(143,123,216,.22);color:#e6dcff}
+#tabDev.dim .tb-main{background:linear-gradient(#2f2d40,#282636);box-shadow:0 4px 0 rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06)}
+#tabDev.dim .tb-chip{background:#3a3850;color:#cfc8e2}#tabDev.dim .tb-chip:hover{background:#444160}#tabDev.dim .tb-chip.on{background:var(--tp);color:#fff;box-shadow:0 2px 0 #2a2140}
+#tabDev.dim .tb-cap{background:#3a3850}#tabDev.dim .tb-cap.full{background:rgba(224,86,106,.2);color:#ff8d9b}
+#tabDev.dim .tb-btn:not(.on):not(.pri):not(.green):not(.red):not(.gold){background:#3d3b52;color:#e6dcff;box-shadow:0 2px 0 #1e1c2a,inset 0 0 0 1px #4a4762}
+#tabDev.dim .tb-btn.on,#tabDev.dim .tb-btn.pri,#tabDev.dim .tb-add{box-shadow:0 2px 0 #2a2140}
+#tabDev.dim #tabScr .tb-it{background:#36344a;border-color:#4a4762;box-shadow:0 3px 0 #1e1c2a}
+#tabDev.dim #tabScr .tb-it:hover{border-color:#8f7bd8}
+#tabDev.dim #tabScr .tb-it.sel{border-color:var(--tp);box-shadow:0 3px 0 #1e1c2a,0 0 0 2px var(--tp)}
+#tabDev.dim #tabScr .tb-it.pick{border-color:#e0646f;box-shadow:0 3px 0 #1e1c2a,0 0 0 2px #e0646f;background:#45313d}
+#tabDev.dim .tb-ph{border-color:#4a4762;background:rgba(255,255,255,.03)}#tabDev.dim .tb-ph svg{stroke:#6c5f8e}
+#tabDev.dim .tb-pts,#tabDev.dim .tb-st,#tabDev.dim .tb-sd,#tabDev.dim .tb-li{background:#36344a}
+#tabDev.dim .tb-stv em{color:#6fe0a0}#tabDev.dim .tb-li em{background:#3a3850}
+#wins #tabDev.dim #tabScr .tb-col.win{background:#2f2d40}
+#wins #tabDev.dim #tabScr .tb-info.win{background:linear-gradient(#302e41,#29273a);box-shadow:-10px 0 30px rgba(0,0,0,.35),0 4px 0 rgba(0,0,0,.3)}
+#wins #tabDev.dim #tabScr .tb-info.win.left{box-shadow:10px 0 30px rgba(0,0,0,.35),0 4px 0 rgba(0,0,0,.3)}
+#tabDev.dim .tb-ix{background:#3a3850}
+#wins #tabDev.dim #tabScr .tb-embed.win{color-scheme:dark;
+ --w-bg:#2b2a3b;--w-card:#36344a;--w-edge:#403d52;--w-line:#4a4762;--w-grey:#55516b;--w-ink:#ece8f6;--w-ink2:#a59fbb;--w-blue:#8f7bd8;--w-blue2:#7a66c4;--w-hover:#3d3a52;--w-soft:#3a3554;--w-sec2:#a896e0;
+ --w-row:#4a4762;--w-rowh:#55516b;--w-stripe1:#3a3850;--w-stripe2:#423f58;--w-pill:#6b5ca0;--w-btn-dark:#5b4d8a;--w-warn-bg:#3a3322;--w-warn-line:#8a7232;--w-warn-ink:#f0d48a;
+ --w-sell-bg:rgba(239,95,110,.16);--w-sell-line:rgba(239,95,110,.45);--w-sell-ink:#ff8d9b;--w-good:#6fe0a0;--w-bad:#ff8d9b;--w-green-ink:#7ae6a0}
+#tabDev.dim .tab-skin{background:#2f2d40;color:#ece8f6;box-shadow:0 18px 40px rgba(0,0,0,.5),0 0 0 1px #4a4762}
+#tabDev.dim .tab-skin h5{color:#a59fbb}#tabDev.dim .tab-skin .sw.on{box-shadow:0 0 0 2px #2f2d40,0 0 0 4px #b3a3ec}
+#tabDev.dim .pm-b{background:#3a3850;color:#cfc8e2}#tabDev.dim .pm-b.on{background:#8f7bd8;color:#fff;box-shadow:0 2px 0 #2a2140}
+#uiPop.dim .pop-card{background:#2f2d40;color:#ece8f6;box-shadow:0 18px 40px rgba(0,0,0,.55),0 0 0 1px #4a4762}
+#uiPop.dim .pop-card p{color:#b3a8cc}#uiPop.dim .pop-cost{background:#3a3322;color:#f0d48a}#uiPop.dim .pop-cost.free{background:#24402f;color:#7ae6a0}
+#uiPop.dim .pop-card .pop-warn{color:#ff8d9b}
+#uiPop.dim .pop-ttl{background:#36344a;box-shadow:inset 0 0 0 1px #4a4762}#uiPop.dim .pop-ttl:hover{background:#3d3a52}#uiPop.dim .pop-ttl small{color:#a59fbb}
+#uiPop.dim .pop-ttl.on{background:#3a3554;box-shadow:inset 0 0 0 2px #8f7bd8}#uiPop.dim .pop-ttl em{background:#8f7bd8}#uiPop.dim .pop-ttl.on em{background:#4fae76}
+#uiPop.dim .tb-btn:not(.red){background:#3d3b52;color:#e6dcff;box-shadow:0 2px 0 #1e1c2a,inset 0 0 0 1px #4a4762}
 #tabDev.lift{animation:tabUp .62s cubic-bezier(.2,.9,.3,1.06) both}
 #tabDev.lift .tab-head,#tabDev.lift #tabScr{animation:tabScrIn .35s ease .38s both}
 #tabDev.drop{animation:tabDown .45s cubic-bezier(.55,0,.8,.35) .3s both}
@@ -2118,8 +2201,9 @@ svg.ski{fill:none!important;stroke:#1b2030!important;stroke-width:1.6!important;
       <div id="ctx" class="panel hidden" role="menu"></div>
       <div id="wsp" class="panel hidden"><div class="wsp-h" id="wspH"><span class="wsp-dot"></span><span class="grow" id="wspT"></span><button class="win-x" id="wspX" aria-label="Close">×</button></div><div id="wspLog"></div><div class="wsp-in"><input id="wspIn" maxlength="80" autocomplete="off"><button class="btn pri" id="wspSend"></button></div></div>
       <div id="stBar" class="panel hidden"><label for="stIn" id="stLbl"></label><div class="st-row"><input id="stIn" maxlength="60" autocomplete="off"><span class="st-n" id="stN"></span><button class="btn pri" id="stOk"></button><button class="btn" id="stNo"></button></div></div>
+      <div id="uiPop" class="hidden"></div>
       <div id="wins" class="hidden">
-        <div id="tabDev" class="hidden"><i class="tab-bg"></i><div class="tab-head"><span class="tab-logo"></span><b id="tabTitle"></b><button id="tabCus" class="tab-cus" aria-label="Customize"></button><div id="tabSkin" class="tab-skin hidden"></div><div id="tabTabs"></div><button id="tabX" class="tab-x" aria-label="Close">×</button></div><div id="tabScr"></div><i class="tab-line"></i></div>
+        <div id="tabDev" class="hidden"><i class="tab-bg"></i><div class="tab-head"><span class="tab-logo"></span><b id="tabTitle"></b><button id="tabCus" class="tab-cus" aria-label="Customize"></button><button id="tabPm" class="tab-cus" aria-label="Light / Dim"></button><div id="tabSkin" class="tab-skin hidden"></div><div id="tabTabs"></div><button id="tabX" class="tab-x" aria-label="Close">×</button></div><div id="tabScr"></div><i class="tab-line"></i></div>
         <section id="win" class="win panel hidden" data-w="">
           <div class="win-h" id="winH"><span id="winT"></span><button id="winX" class="win-x" aria-label="Close">×</button></div>
           <div id="winB" class="win-b"></div>
@@ -4552,6 +4636,22 @@ let lang=(window.REO_AUTH&&window.REO_AUTH.lang)||"th";
  "skd_forbear":["Make the mind steady as a bear, afraid of no blow. Physical hits do not make you flinch, so you can run or strike back. After 7 hits Forbear breaks.","ทำจิตใจให้มั่นคงดั่งหมี ไม่เกรงกลัวต่อการโจมตีใดใด เมื่อถูกโจมตีโดย Physical Attack ร่างกายจะไม่ชะงัก ทำให้สามารถหนี หรือโจมตีกลับได้อย่างง่าย แต่หากถูกโจมตีมากกว่า 7 ครั้ง Forbear จะหายไป","熊のように揺るがぬ心。物理攻撃を受けても怯まず、逃げることも反撃することもたやすい。7回を超えて攻撃を受けるとフォーベアは解ける。"],
  "si_fbr":["{a} s, MDEF +{b}% · no flinch for 7 hits · SP {c}","ระยะเวลา {a} วินาที, MDEF +{b}% · ไม่ชะงัก 7 ครั้ง · SP {c}","{a} 秒、MDEF +{b}% · 7回まで怯まない · SP {c}"],
  "fx_fb_end":["Forbear broke","Forbear หายไป","フォーベア解除"]};for(const k in L){D.en[k]=L[k][0];D.th[k]=L[k][1];D.jp[k]=L[k][2]}}
+/* v24a: costume slots, stat reset confirm, title picker, light / dim tablet panels */
+{const L={tb_cos_head:["Head","หัว","頭"],tb_cos_body:["Clothes","เสื้อผ้า","服"],tb_cos_weapon:["Weapon","อาวุธ","武器"],tb_cos_wing:["Wings","ปีก","翼"],
+ tb_st_hint:["The higher a stat, the more points the next +1 costs. The first reset is free; each one after costs 1,000,000 Scandium.","ยิ่งค่าสูง ยิ่งใช้แต้มมากขึ้นต่อการอัพ 1 ขั้น · รีเซ็ตครั้งแรกฟรี ครั้งต่อไปครั้งละ 1,000,000 Scandium","数値が高いほど次の+1に必要なポイントが増えます。初回リセットは無料、2回目以降は1回1,000,000スカンジウム。"],
+ rs_title:["Reset stats?","รีเซ็ตค่าสถานะใช่ไหม?","ステータスをリセットしますか？"],
+ rs_body:["Every stat goes back to 1 and all your status points come back to spend again. Auto is turned off.","ค่าสถานะทุกตัวจะกลับเป็น 1 และแต้มสถานะทั้งหมดจะคืนมาให้แจกใหม่ โหมดอัตโนมัติจะปิด","すべてのステータスが1に戻り、ステータスポイントが全部戻ります。オートはオフになります。"],
+ rs_free:["First reset: free","รีเซ็ตครั้งแรก: ฟรี","初回リセット：無料"],rs_cost:["Cost: {c} Scandium","ค่ารีเซ็ต: {c} Scandium","費用：{c} スカンジウム"],
+ rs_need:["Not enough Scandium (you need {c}).","Scandium ไม่พอ (ต้องใช้ {c})","スカンジウムが足りません（{c} 必要）。"],rs_ok:["Reset","รีเซ็ต","リセット"],pop_cancel:["Cancel","ยกเลิก","キャンセル"],
+ rs_done:["Stats reset. Your points are back.","รีเซ็ตค่าสถานะแล้ว แต้มคืนครบ","ステータスをリセットしました。ポイントが戻りました。"],rs_nothing:["No status points to reset yet.","ยังไม่มีแต้มสถานะให้รีเซ็ต","リセットするポイントがまだありません。"],
+ ttl_hunter:["Monster Hunter","นักล่าอสูร","魔物ハンター"],ttl_hunter_b:["ATK +5% | CRIT +3%","ATK +5% | CRIT +3%","ATK +5% | CRIT +3%"],
+ ttl_guard:["Gadolinium Guardian","ผู้พิทักษ์กาโดลิเนียม","ガドリニウムの守護者"],ttl_guard_b:["HP +10% | DEF +5%","HP +10% | DEF +5%","HP +10% | DEF +5%"],
+ ttl_star:["Stargazer","ผู้เฝ้ามองดวงดาว","星を見る者"],ttl_star_b:["SP +10% | MATK +3%","SP +10% | MATK +3%","SP +10% | MATK +3%"],
+ ttl_pick:["Choose a title","เลือกฉายา","称号を選ぶ"],ttl_tap:["Tap to choose","แตะเพื่อเลือก","タップして選ぶ"],ttl_show:["Show","แสดง","表示"],ttl_shown:["Showing","กำลังแสดง","表示中"],ttl_none:["No title","ไม่แสดงฉายา","称号なし"],
+ ttl_note:["Mockup: the bonuses do not apply yet. The title you show goes in front of your name.","ตัวอย่าง: โบนัสยังไม่มีผลจริง · ฉายาที่แสดงจะอยู่หน้าชื่อตัวละคร","モックアップ：ボーナスはまだ反映されません。表示した称号は名前の前に付きます。"],
+ ttl_set:["Title shown: {s}","แสดงฉายา: {s}","称号を表示：{s}"],ttl_off:["Title hidden","ซ่อนฉายาแล้ว","称号を非表示にしました"],
+ tb_pm:["UI mode (same as Settings)","โหมดแผง (เหมือนในตั้งค่า)","UIモード（設定と共通）"],tb_pm_t:["Switch the panels between Light and Dim","สลับแผงหน้าจอ Light / Dim","パネルをライト／ディムに切り替え"]
+};for(const k in L){D.en[k]=L[k][0];D.th[k]=L[k][1];D.jp[k]=L[k][2]}}
 const t=k=>(D[lang][k]??D.en[k]??k);
 const fmt=(k,o)=>t(k).replace(/\{(\w)\}/g,(_,c)=>o[c]);
 /* v20.8 Japanese for pair data (items, gear, abilities, set names, chat seed lines), keyed by the English text */
@@ -4786,6 +4886,7 @@ const IC={
  bolt:'<path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12z"/>',
  star:'<path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6l-5.4 2.9 1.2-6-4.5-4.2 6.1-.7z"/>',
  wing:'<path d="M3 14c3-7 10-10 18-10-1.5 7-8 13-18 10z"/><path d="M7 13c3-1 6-3 9-6"/>',
+ moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
  potion:'<path d="M10 2.5h4M10.5 2.5v5L5.5 17a3 3 0 0 0 2.7 4.5h7.6a3 3 0 0 0 2.7-4.5L13.5 7.5v-5"/><path d="M7 14h10"/>',
  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
  bag:'<path d="M5 8h14l-1.2 13H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>',
@@ -9817,9 +9918,10 @@ const SKT_ROWS={fighter:[["weapon_mastery","shield_mastery"],["timber","gaslight
 function skGrid(tab){
   const col=[BASIC_T,...BASIC_ACT],A=REOC.ARCH[tab],rows=[];
   if(tab!=="beginner")for(const r of SKT_ROWS[tab]||[A.passives,A.actives])for(let i=0;i<r.length;i+=4)rows.push(r.slice(i,i+4));
-  const n=Math.max(5,col.length,rows.length),g=[];
+  const n=Math.max(4,col.length,rows.length),g=[];   // v24a: a 5 x 4 frame (20 tiles) is enough for every tree
   for(let r=0;r<n;r++)for(let c=0;c<5;c++)g.push(c?(rows[r]&&rows[r][c-1])||null:col[r]||null);
   return g}
+const skSide=()=>{const i=skGrid(skTabNow()).indexOf(skSel);return i>=0&&i%5>=3};   // v24a: a tile in column 4 or 5 opens Skill Info on the left, so it never covers the tile
 const skArchOf=id=>id===BASIC_T||BASIC_ACT.includes(id)?"beginner":(REOC.SK[id]||REOC.PASSIVE[id]).arch;
 const skIsPas=id=>id===BASIC_T||!REOC.SK[id];   // Basic Skill and the archetype passives: white tiles, never on the hotkey bar
 const skLearned=id=>id===BASIC_T?basicLv():skLvOf(id);
@@ -10579,6 +10681,11 @@ function drawFx(f){
 }
 
 /* ================= labels ================= */
+function titleTag(x,y,ttl,txt,col,sz){   // v24a: "[Title] Name" under the hero; the title is gold and a little smaller
+  if(!ttl){nameTag(x,y,txt,col,sz);return}
+  const a=`[${ttl}] `,f1=`500 ${sz-1.5}px ${FONT}`,f2=`500 ${sz}px ${FONT}`;g.font=f1;const w1=g.measureText(a).width;g.font=f2;const w2=g.measureText(txt).width,x0=x-(w1+w2)/2;
+  g.textAlign="left";g.textBaseline="middle";g.lineJoin="round";g.lineWidth=3;g.strokeStyle="rgba(10,12,26,.85)";
+  g.font=f1;g.strokeText(a,x0,y);g.fillStyle="#ffd76a";g.fillText(a,x0,y);g.font=f2;g.strokeText(txt,x0+w1,y);g.fillStyle=col;g.fillText(txt,x0+w1,y)}
 function nameTag(x,y,txt,col,sz=11){g.font=`500 ${sz}px ${FONT}`;g.textAlign="center";g.textBaseline="middle";g.lineJoin="round";g.lineWidth=3;g.strokeStyle="rgba(10,12,26,.85)";g.strokeText(txt,x,y);g.fillStyle=col;g.fillText(txt,x,y)}
 function plate(x,y,txt,violet){g.font=`500 12px ${FONT}`;g.textAlign="center";g.textBaseline="middle";const w=g.measureText(txt).width+20;
   rr(x-w/2,y-11,w,22,11);g.fillStyle=violet?"rgba(60,40,140,.8)":"rgba(18,18,40,.72)";g.fill();g.strokeStyle="rgba(233,196,106,.7)";g.lineWidth=1;g.stroke();g.fillStyle="#f6e7bf";g.fillText(txt,x,y+.5)}
@@ -10762,7 +10869,7 @@ function render(){
       const ew=g.measureText(lbl).width;ell(o.sx-ew/2-7,ly,3.4,3.4,ELC[REOC.MONC[mo.type].elem]||"#ccc");g.strokeStyle="rgba(10,12,26,.85)";g.lineWidth=1;g.stroke()}
     else if(o.kind==="char"){const c=o.c;
       if(c.npc){npcPlate(o.sx,o.sy-100,t(c.nameK),t("npcr_"+c.id),"#ffd76a");if(talkNpc.has(c.id)||(c.id==="helper"&&S.arch==="beginner"&&S.jlv>=10&&hasBasic("arch")&&!S.q.arch))questMark(o.sx,o.sy-132)}
-      else if(c.me){nameTag(o.sx,o.sy+14,c.name,"#ffffff",11.5);if(BF.logging>0&&!c.dead)logOrbit(o.sx,o.sy);if(BF.accel>0&&!c.dead)accelAura(o.sx,o.sy);if(BF.star>0&&!c.dead)starAura(o.sx,o.sy);if(c.status&&c.sit&&!c.dead)statusPlate(o.sx,o.sy-74,c.status);if(player.casting&&!c.dead){if(player.casting.id==="fire_bolt")fireRune(o.sx,o.sy);if(player.casting.id==="timber")timberCharge(o.sx,o.sy);if(player.casting.id==="logging")logCharge(o.sx,o.sy);castBar(o.sx,o.sy-(S.idle?96:82))}if(scnG&&!c.dead)scnBar(o.sx,o.sy-82);
+      else if(c.me){titleTag(o.sx,o.sy+14,titleOn()?t(TITLES[S.title][0]):"",c.name,"#ffffff",11.5);if(BF.logging>0&&!c.dead)logOrbit(o.sx,o.sy);if(BF.accel>0&&!c.dead)accelAura(o.sx,o.sy);if(BF.star>0&&!c.dead)starAura(o.sx,o.sy);if(c.status&&c.sit&&!c.dead)statusPlate(o.sx,o.sy-74,c.status);if(player.casting&&!c.dead){if(player.casting.id==="fire_bolt")fireRune(o.sx,o.sy);if(player.casting.id==="timber")timberCharge(o.sx,o.sy);if(player.casting.id==="logging")logCharge(o.sx,o.sy);castBar(o.sx,o.sy-(S.idle?96:82))}if(scnG&&!c.dead)scnBar(o.sx,o.sy-82);
         if(S.idle&&!c.dead){g.font=`600 9px ${FONT}`;rr(o.sx-17,o.sy-78,34,14,7);g.fillStyle="rgba(63,198,168,.92)";g.fill();g.fillStyle="#04261d";g.textAlign="center";g.textBaseline="middle";g.fillText(t("auto"),o.sx,o.sy-70.5)}}
       else nameTag(o.sx,o.sy+14,c.name,inMyParty(c.name)?"#8ec0ff":"#bfe3ff");   // party members get the party colour
       if(c.bubble)bubble(o.sx,o.sy-(c.me&&S.idle?84:c.me&&c.status&&c.sit?104:68),typeof c.bubble.txt==="string"?c.bubble.txt:PT(c.bubble.txt));
@@ -11225,21 +11332,25 @@ const TB_SPV={none:"linear-gradient(transparent,transparent)",dots:"radial-gradi
  stars:"radial-gradient(rgba(var(--pc),.9) 1px,transparent 1.6px) 3px 4px/14px 11px,radial-gradient(rgba(var(--pc),.8) 1.2px,transparent 1.8px) 9px 9px/17px 15px",stripe:"repeating-linear-gradient(135deg,rgba(var(--pc),.25) 0 4px,transparent 4px 8px)",
  wave:"radial-gradient(circle at 50% 120%,transparent 4px,rgba(var(--pc),.45) 5px 6px,transparent 7px) 0 0/10px 6px"};   // swatch previews: the same patterns, smaller and stronger
 const tbSkin=()=>{const k=S.tabSkin||{};return {fc:TB_FC[k.fc]?k.fc:"lilac",fp:TB_FP[k.fp]?k.fp:"none",sc:TB_SC[k.sc]?k.sc:"navy",sp:TB_SP[k.sp]?k.sp:"dots"}};
-function tabSkinApply(){const k=tbSkin(),d=$("#tabDev"),[c,r]=TB_FC[k.fc];d.classList.toggle("lite",TB_LITE.has(k.sc));d.style.setProperty("--fc",c);d.style.setProperty("--fbg",TB_FP[k.fp](c));d.style.setProperty("--fr",k.fp==="rainbow"?"#a48ad0":r);d.style.setProperty("--sc",TB_SC[k.sc]);d.style.setProperty("--sp",TB_SP[k.sp])}
+/* v24a: the tablet panels follow Settings > UI mode (S.uiMode): Dim, or System on a dark device, turns every tablet page dim */
+const uiDim=()=>S.uiMode==="dim"||(S.uiMode!=="light"&&!!(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches));
+function tabSkinApply(){const k=tbSkin(),d=$("#tabDev"),[c,r]=TB_FC[k.fc];d.classList.toggle("lite",TB_LITE.has(k.sc));d.classList.toggle("dim",uiDim());$("#tabPm").innerHTML=svg(uiDim()?"moon":"sun");$("#tabPm").title=t("tb_pm_t");d.style.setProperty("--fc",c);d.style.setProperty("--fbg",TB_FP[k.fp](c));d.style.setProperty("--fr",k.fp==="rainbow"?"#a48ad0":r);d.style.setProperty("--sc",TB_SC[k.sc]);d.style.setProperty("--sp",TB_SP[k.sp])}
 function tabSkinUI(){
   const k=tbSkin(),[c]=TB_FC[k.fc],sw=(g,v,bg,on)=>`<button class="sw${on?" on":""}${v==="none"?" none":""}" data-g="${g}" data-v="${v}" style="background:${bg}" aria-label="${v}">${v==="none"?"—":""}</button>`;
-  $("#tabSkin").innerHTML=`<h4>${t("tab_skin")}</h4><h5>${t("tab_frame")} · ${t("tab_plain")}</h5><div class="sw-row">${Object.entries(TB_FC).map(([v,[fc]])=>sw("fc",v,fc,k.fc===v)).join("")}</div>
+  $("#tabSkin").innerHTML=`<h4>${t("tab_skin")}</h4><h5>${t("tb_pm")}</h5><div class="pm-seg">${[["system","monitor","ui_sys"],["light","sun","ui_light"],["dim","moon","ui_dim"]].map(([v,ic,lk])=>`<button class="pm-b${S.uiMode===v?" on":""}" data-pm="${v}">${svg(ic)}<span>${t(lk)}</span></button>`).join("")}</div><h5>${t("tab_frame")} · ${t("tab_plain")}</h5><div class="sw-row">${Object.entries(TB_FC).map(([v,[fc]])=>sw("fc",v,fc,k.fc===v)).join("")}</div>
    <h5>${t("tab_frame")} · ${t("tab_pattern")}</h5><div class="sw-row">${Object.keys(TB_FP).map(v=>sw("fp",v,v==="none"?"#fff":TB_FP[v](c),k.fp===v)).join("")}</div>
    <h5>${t("tab_bg")} · ${t("tab_plain")}</h5><div class="sw-row">${Object.entries(TB_SC).map(([v,sc])=>sw("sc",v,sc,k.sc===v)).join("")}</div>
    <h5>${t("tab_bg")} · ${t("tab_pattern")}</h5><div class="sw-row">${Object.keys(TB_SP).map(v=>sw("sp",v,v==="none"?"#fff":`${TB_SPV[v].replace(/var\(--pc\)/g,TB_LITE.has(k.sc)?"70,50,100":"255,255,255")},${TB_SC[k.sc]}`,k.sp===v)).join("")}</div>`;
 }
 $("#tabCus").addEventListener("click",e=>{e.stopPropagation();const p=$("#tabSkin"),open=p.classList.contains("hidden");if(open)tabSkinUI();p.classList.toggle("hidden",!open);$("#tabCus").classList.toggle("on",open)});
-$("#tabSkin").addEventListener("click",e=>{e.stopPropagation();const b=e.target.closest(".sw");if(!b)return;S.tabSkin=Object.assign(tbSkin(),{[b.dataset.g]:b.dataset.v});tabSkinApply();tabSkinUI();save()});
+const tabPmSet=v=>{S.uiMode=v;applyUiMode();if(!$("#tabSkin").classList.contains("hidden"))tabSkinUI();AUD.sfx("click");renderWin();save()};
+$("#tabPm").addEventListener("click",e=>{e.stopPropagation();tabPmSet(uiDim()?"light":"dim")});   // v24a: quick light / dim switch beside the palette button
+$("#tabSkin").addEventListener("click",e=>{e.stopPropagation();const pb=e.target.closest(".pm-b");if(pb){tabPmSet(pb.dataset.pm);return}const b=e.target.closest(".sw");if(!b)return;S.tabSkin=Object.assign(tbSkin(),{[b.dataset.g]:b.dataset.v});tabSkinApply();tabSkinUI();save()});
 $("#tabDev").addEventListener("click",()=>{if(!$("#tabSkin").classList.contains("hidden")){$("#tabSkin").classList.add("hidden");$("#tabCus").classList.remove("on")}});
 function tabHead(){
   $("#tabTitle").textContent=t("tab_title");
   $("#tabTabs").innerHTML=MENU.filter(m=>m[0]!=="status").map(([k,ic])=>`<button class="tab-t${winId===k?" on":""}" data-w="${k}" title="${tbName(k)}">${svg(ic)}<span>${tbName(k)}</span></button>`).join("");
-  const cb=$("#tabCus");cb.innerHTML=svg("palette");cb.title=t("tab_skin");
+  const cb=$("#tabCus");cb.innerHTML=svg("palette");cb.title=t("tab_skin");$("#tabPm").title=t("tb_pm_t");
 }
 function tabMount(on){
   if(on===tabOn)return;tabOn=on;const dev=$("#tabDev"),wins=$("#wins");
@@ -11270,9 +11381,34 @@ function tbSlot(sl){
   const p=gParse(it.id),c=RARN[p.r-1][2];   // v23k: stars along the bottom, like the inventory cells
   return `<button class="tb-eq${sel}" style="--rc:${c}" data-act="eqsel" data-s="${sl}" data-dnd="e:${sl}" title="${itemName(it.id)}"><span class="tb-eq-ic">${itemArt(it.id)}</span><span class="tb-eq-lv">Lv ${p.L}</span>${it.ref?`<span class="tb-eq-rf">+${it.ref}</span>`:""}<span class="tb-eq-st" style="--sc:${c}">${"★".repeat(p.r)}</span></button>`;
 }
+/* v24a: costume slots (mockup) and titles (mockup: the bonuses do not apply yet; the title shown goes in front of the name as "[Title] Name") */
+const COS_SLOTS=[["head","crown"],["body","shirt"],["weapon","sword"],["wing","wing"]];
+const TITLES={horizon:["tb_title_mock","tb_title_mock_b"],hunter:["ttl_hunter","ttl_hunter_b"],guard:["ttl_guard","ttl_guard_b"],star:["ttl_star","ttl_star_b"]};
+const titleOn=()=>!!(S.title&&TITLES[S.title]);
+function titleSet(v){S.title=TITLES[v]?v:"";AUD.sfx("click");toast(S.title?fmt("ttl_set",{s:t(TITLES[S.title][0])}):t("ttl_off"));popOpen(null);renderWin();save()}
+/* v24a: one small pop-up over the tablet / windows: "reset" (stat reset, asks first) or "title" (title picker) */
+let uiPop=null,uiPopW=null;   // the pop-up closes when the page under it changes
+const stResetCost=()=>(S.stResets|0)>0?1e6:0;
+function popOpen(k){uiPop=k;uiPopW=winId;popRender()}
+function popRender(){
+  const el=$("#uiPop");if(!uiPop||!winId){uiPop=null;el.classList.add("hidden");el.innerHTML="";return}
+  el.classList.remove("hidden");el.classList.toggle("dim",uiDim());let h="";
+  if(uiPop==="reset"){const c=stResetCost(),ok=S.sc>=c;
+    h=`<div class="pop-card" role="dialog"><h3>${t("rs_title")}</h3><p>${t("rs_body")}</p><div class="pop-cost${c?"":" free"}">${c?fmt("rs_cost",{c:num(c)}):t("rs_free")}</div>${ok?"":`<p class="pop-warn">${fmt("rs_need",{c:num(c)})}</p>`}
+     <div class="pop-btns"><button class="tb-btn" data-act="popX">${t("pop_cancel")}</button><button class="tb-btn red" data-act="stResetGo"${ok?"":" disabled"}>${t("rs_ok")}</button></div></div>`}
+  else{const row=(k,n,b)=>{const on=(S.title||"")===k;return `<button class="pop-ttl${on?" on":""}" data-act="ttlSet" data-v="${k}"><span><b>${n}</b>${b?`<small>${b}</small>`:""}</span><em>${t(on?"ttl_shown":"ttl_show")}</em></button>`};
+    h=`<div class="pop-card ttl" role="dialog"><h3>${t("ttl_pick")}</h3><div class="pop-list">${Object.keys(TITLES).map(k=>row(k,t(TITLES[k][0]),t(TITLES[k][1]))).join("")}${row("",t("ttl_none"),"")}</div><p class="pop-note">${t("ttl_note")}</p>
+     <div class="pop-btns"><button class="tb-btn" data-act="popX">${t("close")}</button></div></div>`}
+  el.innerHTML=h}
+function stResetGo(){
+  const c=stResetCost(),base=Object.values(S.stats).every(v=>v<=1);
+  if(base&&!S.autoStat){toast(t("rs_nothing"));popOpen(null);return}
+  if(S.sc<c){AUD.sfx("err");toast(fmt("rs_need",{c:num(c)}));return}
+  S.sc-=c;S.stResets=(S.stResets|0)+1;S.stats={str:1,agi:1,vit:1,int:1,dex:1,luk:1};S.autoStat=false;S.hp=Math.min(S.hp,hpMax());S.sp=Math.min(S.sp,spMax());
+  _pdKey="";AUD.sfx("levelup");toast(t("rs_done"),true);popOpen(null);renderWin();save()}
 function tbChar(slots){
   const c1=S.arch!=="beginner",trial=!c1&&S.jlv>=10;
-  const head=`<div class="tb-ch"><div class="tb-nm"><b>${esc(player.name)}</b><small>${svg(ARCH_IC[S.arch]||"user")}${t("ar_"+S.arch)} · ${c1?"C1":"C0"}</small></div><div class="tb-lvb"><span class="tb-lv">Lv. ${S.lv}</span><span class="tb-job">Job Lv. ${S.jlv}</span></div></div>`;
+  const head=`<div class="tb-ch"><div class="tb-nm"><b>${titleOn()?`<i class="tb-nt">[${t(TITLES[S.title][0])}]</i> `:""}${esc(player.name)}</b><small>${svg(ARCH_IC[S.arch]||"user")}${t("ar_"+S.arch)} · ${c1?"C1":"C0"}</small></div><div class="tb-lvb"><span class="tb-lv">Lv. ${S.lv}</span><span class="tb-job">Job Lv. ${S.jlv}</span></div></div>`;
   const cp=`<span class="tb-cp"><em>CP</em><b>${num(cpV())}</b></span>`,tr=trial?`<button class="tb-btn gold" data-act="trial">${t("lt_trial")}</button>`:"";
   if(!slots)return `<section class="tb-card">${head}<div class="tb-stage"><div class="tb-doll"><i class="tb-halo"></i><canvas id="dollCv" width="260" height="340"></canvas></div></div><div class="tb-cf">${cp}${tr}</div></section>`;
   /* v23k (NIIQ reference): 14 worn slots around the hero (4 top, 3 + 3 sides, 4 bottom), CP under the hero, then Costume and Title (both mockups for now) */
@@ -11280,16 +11416,14 @@ function tbChar(slots){
   const g=[...Y.top.map((x,i)=>at(x,i+1,1)),...Y.left.map((x,i)=>at(x,1,i+2)),...Y.right.map((x,i)=>at(x,4,i+2)),...Y.bottom.map((x,i)=>at(x,i+1,5))].join("");
   return `<section class="tb-card slots">${head}
    <div class="tb-eqg">${g}<div class="tb-doll"><i class="tb-halo"></i><canvas id="dollCv" width="260" height="340"></canvas><div class="tb-dollf">${cp}${tr}</div></div></div>
-   <div class="tb-cos"><b>${t("tb_costume")}</b>${[0,1,2,3].map(()=>`<button class="tb-cs" data-act="tbmock" title="${t("tb_mock_t")}"></button>`).join("")}</div>
-   <div class="tb-ttl"><span>${t("tb_title")}</span><button class="tb-ttl-v" data-act="tbmock" title="${t("tb_mock_t")}"><b>${t("tb_title_mock")}</b><small>${t("tb_title_mock_b")}</small></button></div></section>`;
+   <div class="tb-cos"><b>${t("tb_costume")}</b>${COS_SLOTS.map(([k,ic])=>`<button class="tb-cs" data-act="tbmock" title="${t("tb_cos_"+k)} · ${t("tb_mock_t")}">${svg(ic)}<span>${t("tb_cos_"+k)}</span></button>`).join("")}</div>
+   <div class="tb-ttl"><span>${t("tb_title")}</span><button class="tb-ttl-v${titleOn()?"":" none"}" data-act="ttlpick" title="${t("ttl_pick")}"><b>${titleOn()?t(TITLES[S.title][0]):t("ttl_none")}</b><small>${titleOn()?t(TITLES[S.title][1]):t("ttl_tap")}</small></button></div></section>`;
 }
 const tbCur=()=>`<div class="tb-cur"><span><i class="tb-coin sc"></i><b>${num(S.sc)}</b> Scandium</span><em></em><span><i class="tb-coin y"></i><b>${num(S.y)}</b> Yttrium</span></div>`;
 const TB_PAGE={
  char:()=>{   /* v23i: Character Stats = the old Character and Status pages in one */
   const [top,stats,foot]=TB_PAGE.status();   /* v24a: Base / Job EXP and HP / SP bars removed (NIIQ) */
-  const list=`<div class="tb-list"><button class="tb-li" data-act="title"><span>${svg("sparkle")}${t("lt_notitle")}</span><em>${t("soon")}</em></button>
-    ${S.guild?`<button class="tb-li" data-act="nav" data-w="social"><span>${svg("castle")}${esc(S.guild.name)}</span></button>`:`<button class="tb-li" data-act="guildsoon"><span>${svg("castle")}${t("lt_noguild")}</span><em>${t("soon")}</em></button>`}</div>`;
-  return [top,`<div class="tb-sec">${t("lt_basic_st")}</div>`+stats+list,foot]},
+  return [top,`<div class="tb-sec">${t("lt_basic_st")}</div>`+stats,foot]},   // v24a: the title / guild rows are gone (NIIQ)
  inv:()=>{
   const all=invEntries(),x=invPickTotal(),used=invSlots(),mx=invMax();
   const chips=[["all"],...INV_TABS].map(([k])=>`<button class="tb-chip${invTab===k?" on":""}" data-act="invtab" data-v="${k}">${t("inv_t_"+k)}</button>`).join("");
@@ -11303,7 +11437,7 @@ const TB_PAGE={
   return [top,`<div class="tb-grid inv-grid${invMulti?" multi":""}">${cells?cells+ph:`<p class="tb-empty">${t("tb_empty")}</p>`}</div>`,foot]},
  status:()=>{
   const d=pd(),free=statFree();
-  const top=`<div class="tb-pts"><span>${t("lt_left")}</span><b>${free}</b><span class="grow"></span><button class="tb-btn sm${S.autoStat?" on":""}" data-act="stAuto" title="${t(S.autoStat?"stAutoOn":"stAutoOff")}">${t("lt_auto")}</button><button class="tb-btn sm red" data-act="stReset">${t("lt_reset")}</button></div>`;
+  const top=`<div class="tb-pts"><span>${t("lt_left")}</span><b>${free}</b><button class="tb-btn sm${S.autoStat?" on":""}" data-act="stAuto" title="${t(S.autoStat?"stAutoOn":"stAutoOff")}">${t("lt_auto")}</button><span class="grow"></span><button class="tb-btn sm red" data-act="stReset">${t("lt_reset")}</button></div>`;   // v24a: Reset alone at the far right
   const row=k=>{const v=S.stats[k],c=REOC.raiseCost(v),can=v<99&&free>=c,b=Math.round((d.s[k]-v)*10)/10;
     return `<div class="tb-st"><span class="tb-badge" style="--bc:${TB_STC[k]}">${ST_NM[k][0]}</span><div class="tb-stn"><b>${ST_NM[k]} <em>${t("tb_st_"+k)}</em></b><small>${t("tb_sd_"+k)}</small></div>
      <span class="tb-stv">${v}${b?`<em>+${b}</em>`:""}</span><span class="tb-stc">${v>=99?"MAX":fmt("tb_cost",{n:c})}</span>
@@ -11330,7 +11464,7 @@ function tabRender(){
   const inv=winId==="inv",de=inv&&detEntry();
   infLoose=true;
   const info=inv?`<aside class="tb-col win lt tb-embed"><div class="tb-ih"><b>${esc(winTitle("itemdet"))}</b>${de?`<button class="tb-ix" data-act="tbx" aria-label="Close">×</button>`:""}</div>${de?`<div class="tb-ib">${WIN.itemdet()}</div>`:`<div class="tb-ph">${svg("bag")}<span>${t("inv_pick")}</span></div>`}</aside>`
-    :winDet&&detOk()?`<aside class="tb-info win lt tb-embed" data-d="${winDet}"><div class="tb-ih"><b>${esc(winTitle(winDet))}</b><button class="tb-ix" data-act="tbx" aria-label="Close">×</button></div><div class="tb-ib">${WIN[winDet]()}</div></aside>`:"";
+    :winDet&&detOk()?`<aside class="tb-info win lt tb-embed${winDet==="skinfo"&&skSide()?" left":""}" data-d="${winDet}"><div class="tb-ih"><b>${esc(winTitle(winDet))}</b><button class="tb-ix" data-act="tbx" aria-label="Close">×</button></div><div class="tb-ib">${WIN[winDet]()}</div></aside>`:"";
   infLoose=false;
   const html=`${tbChar(winId==="inv"||winId==="char")}<section class="tb-main ${winId}"><div class="tb-mh"><h2>${esc(TB_PAGE[winId]?tbName(winId):winTitle(winId))}</h2>${tbCur()}</div>${strip?`<div class="tb-strip">${strip}</div>`:""}
    <div class="tb-body${own?"":" win lt tb-embed"}" data-p="${winId}">${body}</div>${foot?`<div class="tb-foot">${foot}</div>`:""}</section>${info}`;
@@ -11338,11 +11472,13 @@ function tabRender(){
   const nb=scr.querySelector(".tb-body");if(nb)nb.scrollTop=top;_tabKey=key;_tabSig=tabSig();dmgPrev();
 }
 $("#tabScr").addEventListener("click",winClick);
+$("#uiPop").addEventListener("click",e=>{if(e.target===e.currentTarget){popOpen(null);return}winClick(e)});   // a tap beside the pop-up closes it
 $("#tabScr").addEventListener("click",e=>{if(e.target.closest("[data-act=tbx]"))closeSlot("C")});
 function renderWin(){
   const wins=$("#wins");
   if(tabDropping){if(!winId)return;tabDropping=false;wins.classList.remove("closing");const dev=$("#tabDev");dev.classList.remove("drop");void dev.offsetWidth;dev.classList.add("lift");AUD.sfx("padUp")}
   if(winDet&&!detOk())winDet=null;
+  if(uiPop&&winId!==uiPopW)popOpen(null);
   if(!winId&&tabOn){tabDrop();return}
   if(tabWant()!==tabOn)tabMount(tabWant());
   if(tabOn){wins.classList.remove("pair","three","hidden");tabRender();return}
@@ -11485,7 +11621,7 @@ WIN.char=()=>{
   const c1=S.arch!=="beginner";
   const tabs=`<div class="lt-tabs"><button class="${charView==="equip"?"on":""}" data-act="cview" data-v="equip">${t("lt_basic")}</button><button class="${charView==="costume"?"on":""}" data-act="cview" data-v="costume">${t("lt_costume")}</button></div>`;
   const bar=`<div class="lt-namebar"><b>${esc(player.name)}</b>${ltSep}<span class="lt-arch">${svg(ARCH_IC[S.arch]||"user")}${t("ar_"+S.arch)}</span>${ltSep}<span>${c1?"C1":"C0"}</span>${ltSep}<span>LV${S.lv}</span>${ltSep}<span>Job${S.jlv}</span></div>`;
-  const rows=`<button class="lt-row" data-act="title"><span class="lt-row-l">${svg("sparkle")}${t("lt_notitle")}</span><span class="lt-soon">${t("soon")}</span></button>
+  const rows=`<button class="lt-row" data-act="title"><span class="lt-row-l">${svg("sparkle")}${titleOn()?t(TITLES[S.title][0]):t("lt_notitle")}</span><span class="lt-soon">${t("ttl_pick")}</span></button>
    ${S.guild?`<button class="lt-row" data-act="nav" data-w="social"><span class="lt-row-l">${svg("castle")}${esc(S.guild.name)}</span></button>`:`<button class="lt-row" data-act="guildsoon"><span class="lt-row-l">${svg("castle")}${t("lt_noguild")}</span><span class="lt-soon">${t("soon")}</span></button>`}`;
   return tabs+ltHr+bar+`<div class="chr-panel">${charView==="costume"?costumeView():equipView()}</div>`+ltHr+rows;
 };
@@ -11827,7 +11963,7 @@ function winClick(e){if(_lpEat){_lpEat=false;return}const b=e.target.closest("[d
   else if(a==="wmsel"){mapSel=b.dataset.m;mapTab="info";winSide="mapinfo";renderWin()}
   else if(a==="maptab"){mapTab=b.dataset.v;renderWin()}
   else if(a==="tp")doTeleport(b.dataset.m)
-  else if(a==="title")toast(t("title_soon_t"))
+  else if(a==="title"){AUD.sfx("click");popOpen("title")}
   else if(a==="guildsoon")toast(t("lt_guild_soon"))
   else if(a==="gm"){S.gm=!S.gm;renderWin()}
   else if(a==="annSend"){const v=($("#annIn")||{}).value;if(v&&v.trim()){announce({from:"gm",name:AUTH.session?AUTH.session.name:"",raw:v.trim()});toast(t("ann_sent"),true);$("#annIn").value=""}}
@@ -11884,7 +12020,11 @@ function winClick(e){if(_lpEat){_lpEat=false;return}const b=e.target.closest("[d
   else if(a==="tJob"){S.jlv=10;S.jexp=0;toast("Job Lv 10");renderWin();save();autoArchTrial()}
   else if(a==="st")stRaise(b.dataset.k,+(b.dataset.n||1))
   else if(a==="stAuto"){S.autoStat=!S.autoStat;if(S.autoStat)S.stats=REOC.autoStats(S.arch,S.lv);S.hp=Math.min(S.hp,hpMax());S.sp=Math.min(S.sp,spMax());renderWin();save()}
-  else if(a==="stReset"){S.stats={str:1,agi:1,vit:1,int:1,dex:1,luk:1};S.autoStat=false;S.hp=Math.min(S.hp,hpMax());S.sp=Math.min(S.sp,spMax());renderWin();save()}
+  else if(a==="stReset"){AUD.sfx("click");popOpen("reset")}   // v24a: asks first; the first reset is free, then 1,000,000 Scandium each
+  else if(a==="stResetGo")stResetGo()
+  else if(a==="popX"){AUD.sfx("click");popOpen(null)}
+  else if(a==="ttlpick"){AUD.sfx("click");popOpen("title")}
+  else if(a==="ttlSet")titleSet(b.dataset.v)
   else if(a==="rwYes")settleIdle(true);
   else if(a==="rwNo")settleIdle(false);
   else if(a==="vip"){S.vip=!S.vip;renderWin();renderIdle();save()}
@@ -12158,7 +12298,8 @@ function updateAnn(dt){
 }
 
 /* ---- menu: collapsible in landscape ---- */
-function applyUiMode(){const r=document.documentElement;if(S.uiMode==="light")r.dataset.theme="light";else if(S.uiMode==="dim")r.dataset.theme="dark";else delete r.dataset.theme}
+function applyUiMode(){const r=document.documentElement;if(S.uiMode==="light")r.dataset.theme="light";else if(S.uiMode==="dim")r.dataset.theme="dark";else delete r.dataset.theme;tabSkinApply();if(uiPop)popRender()}   // v24a: the tablet follows it too
+if(window.matchMedia){const mq=matchMedia("(prefers-color-scheme: dark)");const f=()=>{if(S.uiMode==="system")applyUiMode()};mq.addEventListener?mq.addEventListener("change",f):mq.addListener&&mq.addListener(f)}
 function applyMenuState(anim){
   const r=$("#botR"),p=$("#pad"),b=$("#menuTog");
   b.classList.add("pad-tog");b.innerHTML=S.menuHide?`${svg("tablet")}<span>${t("menu_open")}</span>`:svg("chevD");b.title=t(S.menuHide?"menu_open":"menu_hide");

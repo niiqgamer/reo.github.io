@@ -53,6 +53,11 @@
 
 ## Changes in v24a (this update)
 - **Character Stats:** the Base Lv / Job Lv / HP / SP bar box is gone; the page now starts with stat points, then the basic stats. Level and Job Lv still show on the character card.
+- **Character Stats:** the title and guild rows at the bottom are gone. Reset sits alone at the far right and asks first; the first reset is free, then 1,000,000 Scandium each (`S.stResets`).
+- **Titles (mockup):** four titles; tap the Title pill to pick one in a small pop-up. The shown title goes in front of the name as "[Title] Name" on the card and on the hero's name tag (`S.title`). Bonuses do not apply yet.
+- **Costume:** the four slots are Head, Clothes, Weapon and Wings (still mockups).
+- **Skills:** the tree is a 5 × 4 frame (20 tiles) that fits the tablet page. Skill Info for a tile in column 4 or 5 opens on the left so it does not cover the tile.
+- **Light / Dim tablet:** every tablet page follows Settings > UI mode; a sun / moon button next to the palette switches it. See `UI-UX.md` (My Tablet).
 
 ## Changes in v24
 - **Gear tiers every 10 levels.** Beginner gear at Lv 1 and Lv 10 only. Archetype gear at Lv 10, 20, 30, 40 and 50, with all five star rarities at each tier. Drops use the monster's level rounded down to a multiple of 10. The wiki Equipment tab has tier pills per class. Count: 1,320 pieces.

@@ -37,7 +37,7 @@ Fighter (v22e): **Weapons Mastery** adds ATK +4 per level to `mastery`; **Shield
 
 **Range (v22c).** The player's attack and skill range is a square, like RO: a target is in range when `max(|dx|, |dy|) ≤ range` (`rdist`), so range 9 covers the 19 × 19 tiles round the player and diagonals reach as far as straight lines. Monsters (aggro, chase, their own skills) still measure a straight line (`dist`). Skill areas written A × A are the whole width (3 × 3 = 1.5 tiles each way).
 
-Stat points: 48 at creation, `⌊lv/5⌋ + 3` per level (1,273 total at Lv 99). Raising `x → x+1` costs `⌊(x−1)/10⌋ + 2` (628 for 1 → 99).
+Stat points: 48 at creation, `⌊lv/5⌋ + 3` per level (1,273 total at Lv 99). Raising `x → x+1` costs `⌊(x−1)/10⌋ + 2` (628 for 1 → 99). **Stat reset (v24a):** every stat back to 1 and all points returned; the first reset is free, each one after costs 1,000,000 Scandium (`stResetCost`, `S.stResets`), and the game asks first.
 
 ## 2. Physical damage
 
