@@ -3383,7 +3383,7 @@ D2.en.mi_respawn="Respawn";D2.th.mi_respawn="เกิดใหม่";
 D2.en.mi_boss_rew="Rewards";D2.th.mi_boss_rew="รางวัล";
 D2.en.mi_gear2="Equipment pieces";D2.th.mi_gear2="ชิ้นอุปกรณ์";
 D2.en.mi_gear_h="Equipment";D2.th.mi_gear_h="อุปกรณ์";
-D2.en.mi_gear="Lv {l} pieces of every class: {a}% from normal monsters, {b}% from Elites.";D2.th.mi_gear="อุปกรณ์ Lv {l} ทุกอาชีพ: {a}% จากมอนปกติ, {b}% จาก Elite";
+D2.en.mi_gear="Archetype pieces at Lv {l} (Beginner at Lv 1 or 10): {a}% from normal monsters, {b}% from Elites.";D2.th.mi_gear="อุปกรณ์อาชีพ Lv {l} (Beginner Lv 1 หรือ 10): {a}% จากมอนปกติ, {b}% จาก Elite";
 D2.en.mi_mech_gadolith="Crystal Slam: every 9–12 s it marks a red circle; step out before it lands. Immune to stun and freeze.";D2.th.mi_mech_gadolith="คริสตัลสแลม: ทุก 9–12 วิ จะมีวงแดงบนพื้น ก้าวออกก่อนมันตกกระทบ ไม่โดนสตันและแช่แข็ง";
 D2.en.mi_q_done="Done";D2.th.mi_q_done="สำเร็จ";
 D2.en.mi_q_act="In progress";D2.th.mi_q_act="กำลังทำ";
@@ -4285,7 +4285,7 @@ D.jp={
   "mi_boss_rew":"報酬",
   "mi_gear2":"装備品",
   "mi_gear_h":"装備",
-  "mi_gear":"すべての職業のLv {l}の装備：通常モンスターから {a}%、エリートから {b}%。",
+  "mi_gear":"アーキタイプ装備はLv {l}（Beginnerは Lv 1 か 10）：通常モンスターから {a}%、エリートから {b}%。",
   "mi_mech_gadolith":"クリスタルスラム：9–12秒ごとに赤い円を示し、落ちる前に外へ出てください。気絶と凍結は無効です。",
   "mi_q_done":"完了",
   "mi_q_act":"進行中",
@@ -5980,8 +5980,8 @@ const gMig=id=>{const p=id.split("|");if(GEAR_OLD[p[2]])p[2]=GEAR_OLD[p[2]];retu
 /* the position a piece goes to: its type, or for wrist / finger the first empty side (the right one when both are full) */
 const equipSlotOf=(id,eq)=>{const ty=gParse(id).slot,L=TYPE_SLOTS[ty];if(!L)return ty;eq=eq||S.equip||{};return L.find(x=>!eq[x])||L[0]};
 const tierOf=lv=>Math.max(1,Math.floor(lv/10)*10);
-/* v24: gear exists at every level, Lv 1 to 50 for now (higher levels come later). A monster drops gear of its own level. */
-const GEAR_MAX_LV=50;const gearLvOf=lv=>Math.max(1,Math.min(GEAR_MAX_LV,Math.floor(lv)));
+/* v24: gear tiers. Beginner gear exists at Lv 1 and Lv 10 only. Archetype gear exists at Lv 10, 20, 30, 40, 50. Each tier has 5 rarities. */
+const gearTierOf=(arch,lv)=>arch==="beginner"?(lv<10?1:10):Math.max(10,Math.min(50,Math.floor(lv/10)*10));
 /* base stats of a piece (before its random roll) */
 function gStats(arch,slot,L,r,ref){
   const m=(3+L*.8)*[1,1.4,2,2.8,4][r-1]*(1+.04*(ref||0));
@@ -6142,7 +6142,7 @@ function rollRarity(kind){const w=kind==="boss"?[10,30,35,20,5]:kind==="elite"?[
 const BEG_DROP_LV=20,BEG_DROP_CH=.25;
 function rollDropGear(L,kind,lv){
   const arch=(lv==null?L:lv)<=BEG_DROP_LV&&Math.random()<BEG_DROP_CH?"beginner":GEAR_ARCH[(Math.random()*4)|0],slot=ITEM_SLOTS[(Math.random()*ITEM_SLOTS.length)|0],r=rollRarity(kind),k=(Math.random()*3)|0;
-  return newGearItem(arch,slot,L,r,k);
+  return newGearItem(arch,slot,gearTierOf(arch,lv==null?L:lv),r,k);
 }
 function rollDrops(mk,kind,lv){
   const items=[],gear=[],E=kind!=="normal",B=kind==="boss";
@@ -6150,7 +6150,7 @@ function rollDrops(mk,kind,lv){
   if(B)items.push(["refine_ore",2+Math.floor(Math.random()*3)]);
   else if(Math.random()<Math.min(1,(REFINE_CH[mk]||.02)*(E?3:1)))items.push(["refine_ore",1]);
   const n=B?2:(Math.random()<(E?.12:.03)?1:0);
-  for(let i=0;i<n;i++)gear.push(rollDropGear(gearLvOf(lv),kind,lv));
+  for(let i=0;i<n;i++)gear.push(rollDropGear(lv,kind,lv));
   if(B)items.push([MON[mk].heart||"mat_gheart",1],["mat_core",3],["mat_ore",5]);
   return {items,gear};
 }
@@ -6517,7 +6517,7 @@ function offlineCalc(mapId,secs){
   const gearN=Math.round(kills*.03);
   const maxLv=Math.max(...types.map(k=>MON[k].lv));
   const arrowSc=Math.round(secs/3600*(sim.aph||0)*arrowCost());   // v21f No Arrow: the Scandium arrows shot while away (net Scandium may go below 0)
-  return {map:mapId,secs,kills,kph:sim.kph,eff,tier:gearLvOf(maxLv),mlv:maxLv,gearN,arrowSc,
+  return {map:mapId,secs,kills,kph:sim.kph,eff,tier:gearTierOf("fighter",maxLv),mlv:maxLv,gearN,arrowSc,
     base:Math.round(kills*avg(d=>d.exp[0])),job:Math.round(kills*avg(d=>d.exp[1])),sc:Math.round(kills*avg(d=>(d.sc[0]+d.sc[1])/2))-arrowSc,items};
 }
 
@@ -9568,7 +9568,7 @@ function killMon(mo){
   const dr=rollDrops(mo.type,kind,lvM),L={items:[],gear:[]};
   if(PR.mul>1){   // bonus on drops: item quantities are rounded stochastically (average kept exact); an extra gear piece with chance = bonus
     for(const it of dr.items){const x=it[1]*PR.mul,f=Math.floor(x);it[1]=f+(Math.random()<x-f?1:0)}
-    if(Math.random()<PR.mul-1)dr.gear.push(rollDropGear(gearLvOf(lvM),kind,lvM));
+    if(Math.random()<PR.mul-1)dr.gear.push(rollDropGear(lvM,kind,lvM));
   }
   let got=0;
   for(const [id,q] of dr.items){if(!lootOk(id)||!ptTake(PR.shI,itemName(id)))continue;if(gainItem(id,q)){got+=q;L.items.push([id,q]);floatText(`+ ${itemName(id)}${q>1?" x"+q:""}`,itemColor(id))}}
@@ -11468,7 +11468,7 @@ WIN.mapinfo=()=>{
   }else if(mapTab==="drop"){
     const maxLv=mons.length?Math.max(...mons.map(k=>MON[k].lv)):0;
     body=mons.length?mons.map(k=>`<div class="w-sec sub2">${t(MON[k].nameK)} <span class="muted">Lv ${MON[k].lv}</span></div><div class="dropl">${(LOOT[k]||[]).map(([id,ch,mn,mx])=>`<div class="drop"><span class="ii-ic">${itemArt(id)}</span><b>${itemName(id)}</b><em>${Math.round(ch*100)}%${mx>1?` · ×${mn}–${mx}`:""}</em></div>`).join("")}<div class="drop"><span class="ii-ic">${itemArt("refine_ore")}</span><b>${itemName("refine_ore")}</b><em>${Math.round((REFINE_CH[k]||.02)*100)}%</em></div></div>`).join("")
-      +`<div class="w-sec sub2">${t("mi_gear_h")}</div><p class="muted">${fmt("mi_gear",{l:gearLvOf(maxLv),a:3,b:12})}</p>`:`<p class="muted">${t("mi_none_mon")}</p>`;
+      +`<div class="w-sec sub2">${t("mi_gear_h")}</div><p class="muted">${fmt("mi_gear",{l:gearTierOf("fighter",maxLv),a:3,b:12})}</p>`:`<p class="muted">${t("mi_none_mon")}</p>`;
   }else{
     const ids=Object.keys(QD).filter(q=>QD[q].qmap===id||(id==="town"&&QD[q].type==="main"));
     body=ids.length?`<div class="rows">${ids.map(q=>{const d=QD[q],st=S.q[q];

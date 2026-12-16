@@ -4,7 +4,7 @@
 
 ## 0b. Sets, rolls and abilities (v10)
 
-**3 sets per class per level (v24).** Each class has three set themes. Every level (Lv 1 to 50 for now) has its own version of each theme, so there are **5 classes × 50 levels × 3 sets = 750 sets**. Set names carry a roman numeral for the 10-level band (I = Lv 1–10, II = Lv 11–20 … V = Lv 41–50), e.g. *Ironclad III*.
+**3 sets per class per tier (v24).** Each class has three set themes. Beginner has two tiers (Lv 1 and Lv 10); the four archetypes have five tiers (Lv 10, 20, 30, 40, 50). Every tier has its own version of each theme, so there are **66 sets** (Beginner 2 × 3 + archetypes 4 × 5 × 3). Set names carry a roman numeral for the tier (I = Lv 1–10, II = Lv 20, III = Lv 30, IV = Lv 40, V = Lv 50), e.g. *Ironclad III*.
 
 | Class | Set 1 | Set 2 | Set 3 |
 |---|---|---|---|
@@ -57,7 +57,7 @@ Set bonuses are not part of the comparison (they depend on the whole set).
 | **Quest item** | yes | Lumite Gel, Gadolinium Ore, Crystal Heart | **no** | **no** |
 | **Equipment** | no (each piece is its own item, with its own refine level) | gear by class, tier and rarity | yes | yes |
 
-Stackable items total **56** (14 consumables, 42 materials/ores/quest items; v24 added 2 potions). Equipment has **15,000** distinct pieces at Lv 1–50 (see §3).
+Stackable items total **56** (14 consumables, 42 materials/ores/quest items; v24 added 2 potions). Equipment has **1,320** distinct pieces (see §3).
 
 ## 2. Consumables
 
@@ -89,7 +89,7 @@ Herbs and potions use the hotbar/inventory "Use" button. A usable item can also 
 ### Sets
 - **5 class sets:** Beginner, Fighter, Ranger, Spellcaster, Supporter. Finishing the Archetype Trial gives the chosen archetype's starter set of 12 pieces (every type except Overhead and Aura; Lv 10, Common, no random options) and equips it (`giveClassSet`, see `QUESTS.md`).
 - **12 gear types in 14 positions per class (v23k):** Head, Overhead, Aura, Face, Body, Arm, Mainhand, Offhand, Leg, Foot, Wrist (right and left) and Finger (right and left). Every type has items for all 5 classes (60 designs). Overhead and Aura are new; the old slots were renamed (Top Headgear → Head, Mid → Face, Lower Headgear → Arm with gloves, Armor → Body, Weapon → Mainhand, Shield → Offhand, Garment → Leg, Shoes → Foot, Bracelet → Wrist, Ring → Finger). See `EQUIPMENT-SLOTS.md`.
-- **Levels (v24): every level from Lv 1 to Lv 50.** Each piece needs its level to equip. Levels above 50 come later.
+- **Tiers (v24):** Beginner Lv 1 and Lv 10; archetypes Lv 10, 20, 30, 40 and Lv 50 (one tier every 10 levels). Each piece needs its tier level to equip. Tiers above 50 come later.
 - **5 rarities (tier stars):**
 
 | Stars | Rarity (EN / TH) | Frame colour |
@@ -100,7 +100,7 @@ Herbs and potions use the hotbar/inventory "Use" button. A usable item can also 
 | ✪✪✪✪ | Epic / เอปิก | purple |
 | ✪✪✪✪✪ | Legendary / ตำนาน | red |
 
-Total: 5 classes × 12 types × 50 levels × 5 rarities = **15,000 pieces** (v24; it was 3,000 with 10 tiers).
+Total: Beginner 12 types × 2 tiers × 5 rarities = 120, plus 4 archetypes × 12 types × 5 tiers × 5 rarities = 1,200. **1,320 pieces** (v24; before v24 every class had 10 tiers, 3,000 pieces).
 
 ### Stats of a piece
 Let `m = (3 + Lv × 0.8) × rarity multiplier × (1 + 0.04 × refine)` with multipliers ×1, ×1.4, ×2, ×2.8, ×4.
@@ -156,7 +156,7 @@ Every monster has a loot table (`LOOT`). Elites roll their table at ×1.6 chance
 **Refine Ore** drops from every monster (chance 2%–6%, ×3 for Elites). **Gear** drops: normal 3%, Elite 12%, boss 2 pieces.
 
 Gear rarity odds (normal / Elite / boss): ✪ 70 / 45 / 10, ✪✪ 22 / 30 / 30, ✪✪✪ 6 / 15 / 35, ✪✪✪✪ 1.8 / 8 / 20, ✪✪✪✪✪ 0.2 / 2 / 5.
-A drop's level = the monster's level (v24; before v24 it was rounded down to a multiple of 10). Above Lv 50 the drop stays Lv 50 for now.
+A drop's tier = the monster's level rounded down to a multiple of 10 (v24). Archetype gear is at least Lv 10 (monsters Lv 1–9 drop Lv 10) and at most Lv 50. Beginner gear is Lv 1 (monsters Lv 1–9) or Lv 10 (monsters Lv 10–20).
 
 **Class of a dropped piece (v23f):** monsters **Lv 1–20** (the monster's level, Elite +2; Fields 01–03 and Gadolith) give **Beginner gear for 25%** of their pieces; the other 75% split evenly over Fighter, Ranger, Spellcaster and Supporter (18.75% each). Above Lv 20 only archetype gear drops (25% each). Before v23f Beginner gear never dropped (only the starter set existed). The same split applies to the party drop bonus and to offline idle (by the map's highest monster level). Code: `rollDropGear(L,kind,lv)`, `BEG_DROP_LV` = 20, `BEG_DROP_CH` = 0.25.
 
@@ -182,7 +182,7 @@ A drop's level = the monster's level (v24; before v24 it was rounded down to a m
 4. Gear trade and market (see `ECONOMY.md`, Lanthanum rules).
 5. Card slots: how cards are found and inserted.
 6. **(v19.2, still open at v24)** Which items go in the new **Cash** tab (none are flagged yet). The Cash Shop only sells the Inventory Expansion Pack, and it is applied at once, so it never enters the bag.
-7. **(v24)** Gear above Lv 50 (Lv 60–90) comes later; the drop cap is Lv 50 for now.
+7. **(v24)** Tiers above Lv 50 (Lv 60–90) come later; drops above Lv 50 give Lv 50 for now.
 
 
 ## Inventory v17 (capacity and sorting)
@@ -245,13 +245,13 @@ Window layout: `UI-UX.md` §19. Rule changes:
 - Quest items cannot be stored. A full side refuses the move with a toast (bag: `inv_full`, dimension: `sto_full`).
 - The window closes when you walk more than 5 tiles from Narvis or leave town.
 
-## v24 changes (gear per level, icons, affixes)
+## v24 changes (gear tiers, icons, affixes)
 
-- **Gear at every level, Lv 1 to 50.** Drops, the Item Info drop line (`mi_gear`) and the idle/field gear all use the exact level (`gearLvOf(lv)`, capped at `GEAR_MAX_LV` = 50). Sets are per level. Set numerals follow the 10-level band.
+- **Gear tiers (v24).** Beginner gear exists at Lv 1 and Lv 10 only. Archetype gear exists at Lv 10 to 50 in steps of 10. `gearTierOf(arch, lv)` gives the tier; drops, idle and field gear all use it. The Item Info drop line (`mi_gear`) shows the archetype tier. Sets are per tier.
 - **Affixes follow the base** of the piece (see §0b): physical gear rolls ATK/CRIT/HIT and physical stats, magic gear rolls MATK/INT/SP/HP. `rollGear` takes its pool from `affWeights(arch)`.
 - **Icons redesigned.** Every stackable item (56) has a new drawing that names the object (flasks are coloured by what they restore, with a `+` for HP and a star for SP). Every gear piece is drawn by its **type** (which part: head, overhead, aura, face, body, arm, mainhand, offhand, leg, foot, wrist, finger) in its **class palette** (Beginner leather, Fighter steel and red, Ranger green, Spellcaster violet, Supporter white and gold). The Lv 10–50 looks are unchanged (`TIER_FX`, `TIER_AURA`). Code: `ART`, `GEAR_TYPE_ART`, `GEAR_PAL`, `gearArt()`, `itemArt()`. The static copies in `images/items/` are regenerated from the same art.
 - **Two potions for the Lv 40+ range:** Super Red Potion (`red_x`, +1,000 HP) and Super Blue Potion (`blue_x`, +500 SP). Both are in the Usable tab and drop from Ashfall monsters.
-- **Wiki:** the Equipment tab has a level stepper (Lv 1–50) and the art per 10-level band; the Items count is 15,000.
+- **Wiki:** the Equipment tab has tier pills per class (Beginner: Lv 1, 10; archetypes: Lv 10–50). The Items count is 1,320.
 - **Cash tab is still empty.** No item has the `cash` flag yet (see §6).
-- **Superseded:** the "drop tier" rules in the v19, v22 and v23f sections now read as "drop level" (the monster's level, Lv 1–50).
+- **Superseded:** the "drop tier" rules in the v19, v22 and v23f sections still apply, except that Beginner now drops at Lv 1 or 10 only (not at every level).
 

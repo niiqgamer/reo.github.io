@@ -407,7 +407,7 @@ Lv 20 · Earth · HP 8,000 · ATK 58 · Hard DEF 25% · MDEF 20% · โจมต
 
 ## 6. Items
 
-ประเภท: Consumable · Material · Quest item · Equipment (5 อาชีพ × 12 ประเภท × Lv 1–50 × 5 ระดับ = **15,000 ชิ้น**)
+ประเภท: Consumable · Material · Quest item · Equipment (Beginner: 12 ประเภท × Lv 1, 10 × 5 ระดับ · 4 อาชีพ: 12 ประเภท × Lv 10–50 ทีละ 10 × 5 ระดับ = **1,320 ชิ้น**)
 
 ### Consumable
 | | ไอเท็ม | ผล / รายละเอียด | ราคาขาย | แหล่งที่มา |
@@ -482,12 +482,12 @@ Lv 20 · Earth · HP 8,000 · ATK 58 · Hard DEF 25% · MDEF 20% · โจมต
 
 - สูตร `m = (3 + Lv × 0.8) × ตัวคูณความหายาก × (1 + 0.04 × ระดับตีบวก)`
 - Mainhand ATK = m×2.2 · Body DEF = m×0.9, HP = m×6 · Head DEF = m×0.6, HP = m×4, FLEE = m×0.3 · Face HP = m×4, SP = m×2.5 · Arm DEF = m×0.4, SP = m×3 · Leg DEF = m×0.5, HP = m×5 · Foot DEF = m×0.5, FLEE = m×0.6 · Offhand DEF = m×0.9 + DEF% · Wrist CRIT = m×0.1, HP = m×6 · Finger CRIT = m×0.08, HIT = m×0.3 · Overhead HP = m×3, SP = m×2 · Aura FLEE = m×0.4, CRIT = m×0.05 · ทุกช่อง สเตตัสหลัก +m×0.35
-- เงื่อนไขสวมใส่: เลเวล ≥ เลเวลของชิ้น · อาชีพตรงชุด · (Uncommon+ ไม่นับ Beginner) สเตตัสหลัก ≥ Lv×0.5+6
+- เงื่อนไขสวมใส่: เลเวล ≥ Tier ของชิ้น · อาชีพตรงชุด · (Uncommon+ ไม่นับ Beginner) สเตตัสหลัก ≥ Lv×0.5+6
 - ค่าสเตตัสสุ่ม ×0.85–1.15 ตอนดรอป
 - Affix เลือกตามฐานของชิ้น (v24): ของกายภาพ (Beginner, Fighter, Ranger) เน้น ATK / CRIT / HIT และ STR · DEX · AGI · ของเวทย์ (Spellcaster, Supporter) เน้น MATK / INT / SP / HP
 - อาชีพของชิ้นที่ดรอป: มอนสเตอร์ Lv 1–20 ดรอปอุปกรณ์ Beginner 25% ของชิ้นที่ดรอป (อีก 75% แบ่งเท่ากันให้ 4 Archetype) · มอนสเตอร์ Lv 21 ขึ้นไปดรอปเฉพาะของ Archetype
 
-**ชุดอุปกรณ์ (3 ชุดต่ออาชีพ × Lv 1–50, แยกตามเลเวล):**
+**ชุดอุปกรณ์ (3 ชุดต่ออาชีพ × Tier: Beginner Lv 1, 10 · อาชีพ Lv 10–50):**
 
 | อาชีพ | ชุด 1 | ชุด 2 | ชุด 3 |
 |---|---|---|---|

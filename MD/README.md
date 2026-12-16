@@ -48,11 +48,11 @@
 ## Key numbers (single source)
 - Recommended CP: Field 01 **150**, Field 02 **450**, Field 03 **900**, Path to the Geosyncline **2,000**, Road to the Ruins **3,000**, Ashfall Ruins **9,000**.
 - Gates: Geosyncline needs Base Lv 25+ and CP 2,000+; Ruins needs Base Lv 30+ and CP 3,000+; Ashfall Ruins needs Base Lv 40+ and CP 6,000+.
-- Equipment: 5 classes × 12 gear types (14 worn positions) × Lv 1–50 × 5 rarities = **15,000** pieces (Lv 1–50 for now).
+- Equipment: 12 gear types (14 worn positions) × 5 rarities × tiers (Beginner Lv 1 and 10; archetypes Lv 10–50 in steps of 10) = **1,320** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
 
 ## Changes in v24 (this update)
-- **Gear at every level (Lv 1–50).** Drops give gear of the monster's own level (was rounded down to Lv 10, 20 …). Sets are per level. The wiki Equipment tab has a level stepper for Lv 1–50. Count: 15,000 pieces.
+- **Gear tiers every 10 levels.** Beginner gear at Lv 1 and Lv 10 only. Archetype gear at Lv 10, 20, 30, 40 and 50, with all five star rarities at each tier. Drops use the monster's level rounded down to a multiple of 10. The wiki Equipment tab has tier pills per class. Count: 1,320 pieces.
 - **Affixes follow the base.** Physical gear (Beginner, Fighter, Ranger) rolls ATK / ATK% / CRIT / HIT and STR-DEX-AGI; magic gear (Spellcaster, Supporter) rolls MATK / MATK% / INT / SP / HP. The class's primary stat is weighted ×3. `affWeights()`, `pickAff()`.
 - **Icons redesigned.** All 56 stackable items and all 60 gear designs (12 types × 5 classes) are new. Gear shows its part (head, body, weapon …) in its class palette, and the potions are coloured by what they restore. `images/items/` and `wiki.html` are regenerated from the same art.
 - **Two potions:** Super Red Potion (+1,000 HP) and Super Blue Potion (+500 SP), from Ashfall monsters. See `ITEMS.md` (v24 section).
