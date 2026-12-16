@@ -1,88 +1,80 @@
-# Equipment Slots (10) and the hand-off for new items
+# Equipment Slots (14 positions, 12 gear types) and the hand-off for new items
 
-> Part of the REO docs. Status (v16): **all 10 slots have items for all 5 classes** (50 pieces: names in EN and TH, a drawing each, stats, drops and set bonuses). The checklist in §3 is kept for future slots.
+> Part of the REO docs. Status (v23k): **14 worn positions, 12 gear types, items for all 5 classes in every type** (60 designs: names in EN, TH and JP, a drawing each, stats, drops and set bonuses). Wrist and finger pieces have a right and a left position. The checklist in §3 is kept for future types.
 
-## 1. The ten slots
+## 1. The fourteen positions (v23k, NIIQ)
 
-| # | Slot id | EN label | TH label | Screen position | Items today |
-|---|---|---|---|---|---|
-| 1 | `headTop` | Top Headgear | หมวกบน | left, row 1 | yes (Helm, Cap, Feather Cap, Wizard Hat, Halo Crown) |
-| 2 | `headMid` | Mid Headgear | หมวกกลาง | right, row 1 | yes (Visor, Mask, Veil, Blessed Veil) |
-| 3 | `headLow` | Lower Headgear | หมวกล่าง | left, row 2 | yes (Gorget, Collar, Rune Collar, Prayer Collar) |
-| 4 | `armor` | Armor | เกราะ | right, row 2 | yes |
-| 5 | `weapon` | Weapon | อาวุธ | left, row 3 | yes |
-| 6 | `shield` | Shield | โล่ | right, row 3 | yes (Shield, Buckler, Ward, Aegis) |
-| 7 | `garment` | Garment | ผ้าคลุม | left, row 4 | yes (Cloak, War Cape, Mantle, Stole) |
-| 8 | `shoes` | Shoes | รองเท้า | right, row 4 | yes (Boots, Sabatons, Slippers, Sandals) |
-| 9 | `ring` | Ring | แหวน | left, row 5 | yes |
-| 10 | `bracelet` | Bracelet | กำไล | right, row 5 | yes (Bracer, Guard, Bangle) |
+Listed in screen order: left to right, top to bottom on the character card.
 
-Screen layout is fixed by `SLOT_LAYOUT` in the code (same as the reference screenshot). Empty slots show their label. Selecting an empty slot with no items yet says "Items for this slot are coming soon."
+| # | Position id | Gear type | EN label | TH label | Screen position | Items |
+|---|---|---|---|---|---|---|
+| 1 | `head` | `head` | Head-gear | ศีรษะ | top row, 1 | Cap, Iron Helm, Feather Cap, Wizard Hat, Halo Crown (was Top Headgear) |
+| 2 | `overhead` | `overhead` | Overhead-gear | เหนือศีรษะ | top row, 2 | **new:** Sprout Charm, Battle Crest, Hawk Feather, Arcane Orbit, Seraph Halo |
+| 3 | `aura` | `aura` | Aura-gear | ออร่า | top row, 3 | **new:** Faint / Battle / Wind / Mana / Holy Aura |
+| 4 | `face` | `face` | Face-gear | ใบหน้า | top row, 4 | Cloth Mask, Visor, Scout Mask, Veil, Blessed Veil (was Mid Headgear) |
+| 5 | `body` | `body` | Body-gear | ลำตัว | left, row 2 | Tunic, Plate Armor, Hunter Vest, Arcane Robe, Cleric Vestment (was Armor) |
+| 6 | `arm` | `arm` | Arm-gear | แขน | right, row 2 | Cloth Gloves, Iron Gauntlets, Archer Gloves, Rune Gloves, Blessed Gloves (was Lower Headgear: collars became gloves) |
+| 7 | `mainhand` | `mainhand` | Mainhand-gear | มือหลัก | left, row 3 | Knife, Greatsword, Longbow, Crystal Staff, Holy Mace (was Weapon) |
+| 8 | `offhand` | `offhand` | Offhand-gear | มือรอง | right, row 3 | Buckler, Tower Shield, Leather Buckler, Arcane Ward, Grace Aegis (was Shield) |
+| 9 | `leg` | `leg` | Leg-gear | ขา | left, row 4 | Traveler's Pants, Plate Greaves, Scout Leggings, Mage Skirt, Cleric Skirt (was Garment: cloaks became leg pieces) |
+| 10 | `foot` | `foot` | Foot-gear | เท้า | right, row 4 | Boots, Sabatons, Swift Boots, Slippers, Sandals (was Shoes) |
+| 11 | `wristR` | `wrist` | Right-Wrist-gear | ข้อมือขวา | bottom row, 1 | Bracelets (was Bracelet) |
+| 12 | `wristL` | `wrist` | Left-Wrist-gear | ข้อมือซ้าย | bottom row, 2 | the same pieces as the right wrist |
+| 13 | `fingerR` | `finger` | Right-Finger-gear | นิ้วขวา | bottom row, 3 | Rings (was Ring) |
+| 14 | `fingerL` | `finger` | Left-Finger-gear | นิ้วซ้าย | bottom row, 4 | the same pieces as the right finger |
 
-## 2. What was kept from the old six slots (so nothing was lost)
+Code: `GEAR_TYPES` (12 types), `EQ_SLOTS` (14 positions), `SLOT_TYPE` / `slotType()` (position → type), `TYPE_SLOTS` (wrist and finger → their two positions), `SLOT_LAYOUT` (`top`, `left`, `right`, `bottom`). The Item Info pill shows the gear type for a bag piece and the exact position for a worn one.
 
-Items made before this layout keep their ids. They simply equip into the slot they map to (`SLOT_ALIAS`):
+**Equipping a wrist or finger piece** goes to the first empty side (right first); when both are full it replaces the right one. Item Info's Compare compares with the piece it would replace (nothing when a side is free).
 
-| Old item family (id slot) | Equips into | Note |
+**Empty positions** show a grey line icon of what goes there (crown, halo over a head, aura, mask, shirt, glove, dagger, shield, legs, shoe, beads, ring); the paired positions add a small R / L.
+
+**Starter gear** (new character, new archetype set): one piece of every type except Overhead and Aura, wrist and finger on the right side.
+
+## 2. Migration from the 10-slot layout (v23k)
+
+Item ids keep the gear type in their 3rd field. Ids saved before v23k carry the old slot name; `gParse()` reads them through `GEAR_OLD`, and on load `sanitizeGear()` rewrites every id in the bag, the worn set and the Pocket Dimension (`gMig()`), and moves worn pieces to the new keys (`EQ_OLD`):
+
+| Old slot / key | New type | New position |
 |---|---|---|
-| `offhand` (Tower Shield, Arrow Quiver, Grimoire, Blessed Symbol) | `shield` | quivers, tomes and symbols sit in "Shield" until real class items replace them |
-| `legs` (Plate Greaves, Scout Leggings, Mage/Cleric Skirt, Traveler's Boots) | `shoes` | skirts and leggings in "Shoes" are placeholders |
-| `necklace` (War Pendant, Eagle Charm, Mana Amulet, Prayer Beads, Crimson Scarf) | `bracelet` | pendants in "Bracelet" are placeholders |
+| `headTop` | `head` | `head` |
+| `headMid` | `face` | `face` |
+| `headLow` | `arm` | `arm` |
+| `armor` | `body` | `body` |
+| `weapon` | `mainhand` | `mainhand` |
+| `shield` | `offhand` | `offhand` |
+| `garment` | `leg` | `leg` |
+| `shoes` | `foot` | `foot` |
+| `ring` | `finger` | `fingerR` |
+| `bracelet` | `wrist` | `wristR` |
+| legacy `legs` (before v15) | `leg` | `leg` |
+| legacy `offhand` (before v15) | `offhand` | `offhand` |
+| legacy `necklace` (before v15) | `wrist` | `wristL` |
 
-Saves are migrated on load: equipped pieces move to the new keys, every slot exists, and a piece that does not fit its slot goes back to the bag. **Power is unchanged by the migration** (checked: CP, HP, ATK, DEF, Crit, Hit, Flee and abilities identical before and after).
+A piece's stats are unchanged by the rename (each type uses the formula of the slot it replaced). Power goes up only by what is worn in the four new positions (Overhead, Aura, the second wrist, the second finger). A piece that does not fit its position goes back to the bag.
 
-## 3. What the next model must add per new item family
+## 3. What the next model must add per new gear type
 
-An item id is `gear|<class>|<slot>|<tier level>|<rarity 1-5>|<set 0-2>`. The `<slot>` in the id decides everything below. For a new slot (e.g. `headTop`) add all of these in `index.html`:
+An item id is `gear|<class>|<type>|<tier level>|<rarity 1-5>|<set 0-2>`. For a new type add all of these in `index.html`:
 
-1. **Names**: `GBASE[<class>].<slot> = ["English","ไทย"]` for all 5 classes (`beginner`, `fighter`, `ranger`, `spellcaster`, `supporter`).
-2. **Art**: `GEAR_ART[<class>].<slot> = '<svg parts>'` (48×48 viewBox; see `item-art-sheet.html`). Tier looks (Lv 10–50) and the rarity frame are added by the game.
-3. **Stats**: a `case "<slot>":` in `gStats()` giving the base stats from `m = (3 + Lv×0.8) × rarity multiplier × (1 + 0.04×refine)`. Keep the budget comparable to the existing slots so CP stays balanced (see §4).
-4. **Drops**: add the slot id to `ITEM_SLOTS` so monsters can drop it. Until then drops never include it.
-5. **Slot name for equipping**: if the id slot equals the screen slot, nothing else is needed. (`SLOT_ALIAS` is only for the three legacy mappings above.)
-6. **Requirements** (already generic): level = tier, class, and a primary-stat requirement for uncommon and above. Change `gReqs()` only if a slot needs something special.
-7. **Sets**: the 3 set themes per class apply to every slot automatically (3 and 6 pieces). Note a full set is now **10 pieces**, but the bonuses still trigger at 3 and 6, so consider adding a third bonus (e.g. at 10). That is a design decision.
-8. **Item art sheet** (`item-art-sheet.html`) and `ITEMS.md` should list the new designs.
+1. **Type and position**: add it to `GEAR_TYPES`, its position(s) to `EQ_SLOTS` and `SLOT_LAYOUT`, and (if it has two sides) to `SLOT_TYPE` / `TYPE_SLOTS`. Labels `sl_<type>` and `sl_<position>` in `D2.en` / `D2.th` and the JP table, and an empty-slot icon in `SLOT_EIC`.
+2. **Names**: `V23K_NAMES[<class>].<type> = ["English","ไทย"]` for all 5 classes, and the Japanese in `JPX` keyed by the English name.
+3. **Art**: `GEAR_ART[<class>].<type>` (48×48 viewBox; see `item-art-sheet.html`). Tier looks (Lv 10–50) and the rarity frame are added by the game.
+4. **Stats**: a `case "<type>":` in `gStats()` from `m = (3 + Lv×0.8) × rarity multiplier × (1 + 0.04×refine)`.
+5. **Drops**: `ITEM_SLOTS` is `GEAR_TYPES`, so every type drops.
+6. **Requirements** (generic): level = tier, class, and a primary-stat requirement. Change `gReqs()` only if a type needs something special.
+7. **Sets**: the 3 set themes per class apply to every type (3 and 6 pieces; a full set is now 14 pieces).
+8. **Item art sheet** (`item-art-sheet.html`), `ITEMS.md` and the wiki should list the new designs.
 
-## 4. Stat budget guide (existing slots, per piece before roll)
+## 4. Stat budget (per piece before roll)
 
-With `m` as above: weapon ATK = m×2.2; armor DEF m×0.9 and HP m×6; shoes (old legs) DEF m×0.6, HP m×3; shield (old off-hand) DEF m×0.7 and a hard-DEF %; bracelet (old necklace) HP m×10, SP m×2; ring CRIT m×0.08, HIT m×0.3; every piece also gives its class's primary stat m×0.35.
-Adding 4 more pieces that each give a normal budget will raise total power. Either lower each piece's share or re-run the balance tests (below) and re-tune.
+With `m` as above: Mainhand ATK m×2.2 (Spellcaster: MATK); Body DEF m×0.9, HP m×6; Head DEF m×0.6, HP m×4, FLEE m×0.3; Face HP m×4, SP m×2.5; Arm DEF m×0.4, SP m×3; Leg DEF m×0.5, HP m×5; Foot DEF m×0.5, FLEE m×0.6; Offhand DEF m×0.9 and a hard-DEF %; Wrist CRIT m×0.1, HP m×6; Finger CRIT m×0.08, HIT m×0.3; **Overhead** HP m×3, SP m×2; **Aura** FLEE m×0.4, CRIT m×0.05. Every piece also gives its class's primary stat m×0.35.
 
 ## 5. Check list before shipping new items
-- `node tests/test_combat.js` passes (88 checks).
-- Equip a new piece: stats appear in Status, CP changes, comparison panel shows differences.
-- Old saves still load (see the migration check in `tests/COMBAT-TEST-REPORT.md`).
-- Rarity frames and ★ stars never overlap the +N refine label (top-right).
+- Equip a new piece: stats appear in Status, CP changes, Compare shows the differences.
+- Old saves still load and land in the right positions.
+- Stars never overlap the Lv / +N labels.
 
 ## 6. Open questions
-1. Should the three legacy mappings be retired once real shoes, shield and bracelet items exist? (Old pieces could be converted or kept as "classic" gear.)
-2. Is Garment a cloak for all classes, or a class-specific item?
-3. Do headgear slots have a visual effect on the character, as in the reference game's costume style?
-4. Is there a rule for Mid and Lower headgear (face and mouth) such as "cannot wear both with Top"?
-
-
-## 7. v16: the new items (what was made)
-
-Every slot now has its own piece for each class. Names are in `GBASE` (EN and TH), drawings in `V16_ART`, and the stat cases in `gStats`.
-
-| Slot | Fighter | Ranger | Spellcaster | Supporter | Beginner |
-|---|---|---|---|---|---|
-| Top Headgear | Iron Helm | Feather Cap | Wizard Hat | Halo Crown | Beginner Cap |
-| Mid Headgear | Visor | Scout Mask | Veil | Blessed Veil | Cloth Mask |
-| Lower Headgear | Gorget | Hunter Collar | Rune Collar | Prayer Collar | Scarf Guard |
-| Armor | Plate Armor | Hunter Vest | Arcane Robe | Cleric Vestment | Beginner Tunic |
-| Weapon | Greatsword | Longbow | Crystal Staff | Holy Mace | Silver Knife |
-| Shield | Tower Shield | Leather Buckler | Arcane Ward | Grace Aegis | Wooden Buckler |
-| Garment | War Cape | Forest Cloak | Mage Mantle | Cleric Stole | Traveler's Cloak |
-| Shoes | Plate Sabatons | Swift Boots | Mage Slippers | Pilgrim Sandals | Traveler's Boots |
-| Ring | Iron Ring | Sniper Ring | Focus Ring | Grace Ring | Copper Ring |
-| Bracelet | Iron Bracer | Wrist Guard | Mana Bangle | Blessed Bangle | Copper Bracelet |
-
-**Stats per piece (before the roll):** Top Headgear DEF m×0.6, HP m×4, FLEE m×0.3 · Mid Headgear HP m×4, SP m×2.5 · Lower Headgear DEF m×0.4, SP m×3 · Garment DEF m×0.5, HP m×5 · Shoes DEF m×0.5, FLEE m×0.6 · Shield DEF m×0.9, hard DEF from rarity · Bracelet CRIT m×0.1, HP m×6. Every piece also gives its class's primary stat m×0.35, like all other gear.
-
-**Drops:** all ten slots drop equally (checked: about 10% each over 6,000 normal kills).
-**Sets:** each class's three set themes apply to all ten slots, so a full set is now 10 pieces. The bonuses still trigger at 3 and 6 pieces (see §3, point 7).
-**Old saves:** pieces from before v16 keep working. Off-hand, Legs and Necklace items still map to Shield, Shoes and Bracelet.
-
-**Balance note:** four more slots with items raise total power. The 88 combat checks still pass, but CP rose for every character with the new starter kit (for example, the test weapon-equip check went from 1,539 → 3,599 CP). Re-tune the power curve when the balance pass comes around.
+1. Overhead and Aura are drawn only as icons; the hero sprite does not show them yet.
+2. Costume and Title on the tablet character card are mockups (see `UI-UX.md` §32b).

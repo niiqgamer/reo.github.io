@@ -218,7 +218,7 @@ Points are spent in the **Skills Tree** window (`UI-UX.md` §26): one tab for th
 
 1. ✅ **Field maps 01–03** with monsters, Elites and the Gadolith boss
 2. ◐ **Job system:** Archetype Trial done (v5.1); the 16 classes and 32 jobs are still open (`JOBS.md`)
-3. ✅ **Inventory and equipment** (10 slots, compare, multi-sell, refine)
+3. ✅ **Inventory and equipment** (14 positions / 12 gear types, compare, multi-sell, refine)
 4. **Party and guild** with real networking
 5. ✅ **Path to the Geosyncline and Road to the Ruins** (v19): gated by Lv and CP, aggressive monsters with skills
 5b. ✅ **Ashfall Ruins** (v22): past the Ruins (Lv 40+ / CP 6,000+), ranged and magic monsters, boss Magma Gatekeeper (`FIELD-ASHFALL.md`)

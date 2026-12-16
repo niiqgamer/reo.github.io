@@ -407,7 +407,7 @@ Lv 20 · Earth · HP 8,000 · ATK 58 · Hard DEF 25% · MDEF 20% · โจมต
 
 ## 6. Items
 
-ประเภท: Consumable · Material · Quest item · Equipment (5 อาชีพ × 10 ช่อง × 10 Tier × 5 ระดับ = **2,500 ชิ้น**)
+ประเภท: Consumable · Material · Quest item · Equipment (5 อาชีพ × 12 ประเภท × 10 Tier × 5 ระดับ = **3,000 ชิ้น**)
 
 ### Consumable
 | | ไอเท็ม | ผล / รายละเอียด | ราคาขาย | แหล่งที่มา |
@@ -468,7 +468,7 @@ Lv 20 · Earth · HP 8,000 · ATK 58 · Hard DEF 25% · MDEF 20% · โจมต
 | ![mat_gheart](images/items/mat_gheart.svg) | **Crystal Heart** หัวใจคริสตัล | หัวใจของกาโดลิธ เก็บไว้ทำเควสต์ | 300 Sc | Gadolith, Gadolith ×1–2 |
 
 ### Equipment
-**10 ช่อง:** Top Headgear (หมวกบน), Mid Headgear (หมวกกลาง), Lower Headgear (หมวกล่าง), Armor (ชุดเกราะ), Weapon (อาวุธ), Shield (โล่), Garment (เสื้อคลุม), Shoes (รองเท้า), Ring (แหวน), Bracelet (กำไล)
+**14 ช่อง (12 ประเภท):** Head-gear (ศีรษะ), Overhead-gear (เหนือศีรษะ, ใหม่), Aura-gear (ออร่า, ใหม่), Face-gear (ใบหน้า), Body-gear (ลำตัว), Arm-gear (แขน: ถุงมือ), Mainhand-gear (มือหลัก), Offhand-gear (มือรอง), Leg-gear (ขา), Foot-gear (เท้า), Right / Left-Wrist-gear (ข้อมือขวา / ซ้าย), Right / Left-Finger-gear (นิ้วขวา / ซ้าย) · กำไลและแหวนใส่ได้ทั้งข้างขวาและซ้าย (ลงข้างที่ว่างก่อน) · ดับเบิลคลิกชิ้นที่สวมอยู่เพื่อถอด
 
 | ระดับ | ตัวคูณ | Affix | Ability | โอกาสดรอป ปกติ/Elite/บอส |
 |---|---|---|---|---|
@@ -479,7 +479,7 @@ Lv 20 · Earth · HP 8,000 · ATK 58 · Hard DEF 25% · MDEF 20% · โจมต
 | ✪✪✪✪✪ Legendary ตำนาน | ×4 | 3 | 2 | 0.2/2/5% |
 
 - สูตร `m = (3 + Lv × 0.8) × ตัวคูณความหายาก × (1 + 0.04 × ระดับตีบวก)`
-- Weapon ATK = m×2.2 · Armor DEF = m×0.9, HP = m×6 · Shield DEF = m×0.7 · Shoes DEF = m×0.6, HP = m×3 · Ring CRIT = m×0.08, HIT = m×0.3 · Bracelet HP = m×10, SP = m×2 · ทุกช่อง สเตตัสหลัก +m×0.35 · Headgear/Garment: *Coming Soon*
+- Mainhand ATK = m×2.2 · Body DEF = m×0.9, HP = m×6 · Head DEF = m×0.6, HP = m×4, FLEE = m×0.3 · Face HP = m×4, SP = m×2.5 · Arm DEF = m×0.4, SP = m×3 · Leg DEF = m×0.5, HP = m×5 · Foot DEF = m×0.5, FLEE = m×0.6 · Offhand DEF = m×0.9 + DEF% · Wrist CRIT = m×0.1, HP = m×6 · Finger CRIT = m×0.08, HIT = m×0.3 · Overhead HP = m×3, SP = m×2 · Aura FLEE = m×0.4, CRIT = m×0.05 · ทุกช่อง สเตตัสหลัก +m×0.35
 - เงื่อนไขสวมใส่: เลเวล ≥ Tier · อาชีพตรงชุด · (Uncommon+ ไม่นับ Beginner) สเตตัสหลัก ≥ Lv×0.5+6
 - ค่าสเตตัสสุ่ม ×0.85–1.15 ตอนดรอป
 - อาชีพของชิ้นที่ดรอป: มอนสเตอร์ Lv 1–20 ดรอปอุปกรณ์ Beginner 25% ของชิ้นที่ดรอป (อีก 75% แบ่งเท่ากันให้ 4 Archetype) · มอนสเตอร์ Lv 21 ขึ้นไปดรอปเฉพาะของ Archetype

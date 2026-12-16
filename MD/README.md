@@ -48,10 +48,14 @@
 ## Key numbers (single source)
 - Recommended CP: Field 01 **150**, Field 02 **450**, Field 03 **900**, Path to the Geosyncline **2,000**, Road to the Ruins **3,000**, Ashfall Ruins **9,000**.
 - Gates: Geosyncline needs Base Lv 25+ and CP 2,000+; Ruins needs Base Lv 30+ and CP 3,000+; Ashfall Ruins needs Base Lv 40+ and CP 6,000+.
-- Equipment: 5 classes × 10 slots × 10 tiers × 5 rarities = **2,500** pieces.
+- Equipment: 5 classes × 12 gear types (14 worn positions) × 10 tiers × 5 rarities = **3,000** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
 
 ## Changes in v23k (this update)
+- **14 equipment positions (NIIQ).** Equipment is now 12 gear types in 14 positions, in screen order: Head, Overhead, Aura, Face / Body, Arm / Mainhand, Offhand / Leg, Foot / Right-Wrist, Left-Wrist, Right-Finger, Left-Finger. Overhead and Aura are new (names, art and stats for all 5 classes, they drop); Lower Headgear became Arm-gear (gloves) and Garment became Leg-gear; bracelets and rings fit either side (the free side first). Old saves are migrated on load (ids and worn keys), stats per piece unchanged. Starter / archetype sets give every type except Overhead and Aura. `EQUIPMENT-SLOTS.md`, `ITEMS.md`, wiki.
+- **Tablet character card redesign (NIIQ reference).** 4 × 5 grid of worn slots around the hero (4 top, 3 + 3 sides, 4 bottom), CP under the hero, Job Lv under the Lv pill, a COSTUME box and a Title row (both mockups). The phone Character window uses the same 4 × 5 board. `UI-UX.md` §17, §32b.
+- **Stars on worn slots (NIIQ).** The tablet's worn slots show their stars along the bottom like the inventory cells (they only had a rarity bar).
+- **Double-click to take off (NIIQ).** Double-click (double-tap) a worn piece, on the card or on its Item Info icon, to unequip it.
 - **Roomier Item Info column (NIIQ).** On the tablet, Item Info (Inventory column and the drawer) no longer packs everything in one tight card: icon + name / tags / REQ on top, LOCK under the icon, the stat table in its own box with taller rows, the set lines, the price on the left and the buttons at the bottom, with 12 px between parts. Sizes are unchanged (not zoomed). `UI-UX.md` §32b.
 
 ## Changes in v23j

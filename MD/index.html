@@ -1318,6 +1318,31 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 .tb-cp{display:flex;align-items:baseline;gap:6px;padding:5px 12px;border-radius:12px;background:rgba(255,255,255,.55)}
 .tb-cp em{font-style:normal;font-size:11px;font-weight:800;color:#7b6c99}.tb-cp b{font-size:20px;font-weight:800;color:#3a2f55}
 .tb-job{font-size:12.5px;font-weight:700;color:#7b6c99}
+/* v23k character card (NIIQ reference): Lv + Job Lv on the right, 14 worn slots on a 4 x 5 grid around the hero, Costume and Title mockups */
+.tb-lvb{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.tb-lvb .tb-job{font-size:12px;color:#3a2f55;font-weight:800}
+.tb-card.slots{--es:56px;overflow:auto}
+.tb-eqg{flex:none;display:grid;grid-template-columns:repeat(4,var(--es));grid-template-rows:repeat(5,var(--es));justify-content:space-between;row-gap:10px;margin:10px 0 0}
+.tb-eqg .tb-doll{grid-column:2/4;grid-row:2/5;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;min-height:0}
+.tb-eqg .tb-doll canvas{flex:1 1 auto;min-height:0;width:auto;height:auto;max-width:100%;margin-bottom:-4px}
+.tb-eqg .tb-halo{top:42%;width:min(100%,150px)}
+.tb-dollf{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;flex:none}
+.tb-eqg .tb-cp{background:#6c5b92;padding:4px 14px;border-radius:10px}.tb-eqg .tb-cp em{color:#e6dcff}.tb-eqg .tb-cp b{color:#fff;font-size:17px}
+.tb-dollf .tb-btn{height:26px;font-size:11px;padding:0 10px}
+.tb-eq-st{position:absolute;left:0;right:0;bottom:3px;text-align:center;font-size:9px;line-height:1;letter-spacing:-.5px;color:var(--sc);-webkit-text-stroke:.6px #4a3d66;text-shadow:0 1px 0 rgba(40,30,70,.45);font-weight:700;pointer-events:none}
+.tb-eq:not(.empty)::after{display:none}
+.tb-eq:not(.empty) .tb-eq-ic{margin:0;transform:translateY(-3px)}
+.tb-eq-tag{position:absolute;right:5px;bottom:3px;font-size:9px;font-weight:800;color:rgba(122,104,160,.75)}
+.tb-cos{position:relative;flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px;padding:16px 10px 10px;border:2px solid #cdb79a;border-radius:14px}
+.tb-cos>b{position:absolute;left:50%;top:0;transform:translate(-50%,-55%);padding:0 8px;font-size:11px;font-weight:800;letter-spacing:.08em;color:#6b5a48;background:#e8d8e8;border-radius:6px;white-space:nowrap}
+.tb-cs{aspect-ratio:1;border-radius:12px;border:2px dashed rgba(122,104,160,.35);background:rgba(255,255,255,.28);cursor:pointer;padding:0}
+.tb-cs:hover{background:rgba(255,255,255,.45)}
+.tb-ttl{flex:none;display:flex;align-items:center;gap:10px;margin-top:10px;padding:6px 6px 6px 12px;border-radius:14px;background:rgba(255,255,255,.4)}
+.tb-ttl>span{flex:none;font-size:12.5px;font-weight:800;color:#3a2f55}
+.tb-ttl-v{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 8px;border:0;border-radius:11px;background:#6c5b92;color:#fff;font:inherit;cursor:pointer}
+.tb-ttl-v b{font-size:15px;font-weight:800;line-height:1.2;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tb-ttl-v small{font-size:10.5px;opacity:.9;white-space:nowrap}
+@media (max-height:720px){.tb-card.slots{--es:48px}.tb-eqg{row-gap:7px}.tb-cos{margin-top:12px;padding:12px 8px 8px;gap:6px}.tb-cs{border-radius:10px}.tb-ttl{margin-top:8px}.tb-ttl-v b{font-size:13.5px}.tb-eq-ic{width:30px;height:30px}}
 /* page card */
 .tb-main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;border-radius:24px;padding:16px 20px 12px;background:linear-gradient(#fffaf5,#f9efe7);box-shadow:0 4px 0 rgba(20,14,50,.25),inset 0 1px 0 #fff}
 .tb-mh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:none}
@@ -1799,6 +1824,15 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 .P .win.lt .win-h{font-size:21px}
 .P .lt-namebar{font-size:14px;gap:5px}
 .P .win.lt .eq-board{grid-template-columns:56px minmax(0,1fr) 56px;grid-template-rows:repeat(5,56px);gap:10px 8px;padding:0}
+/* v23k: 14 positions on a 4 x 5 board (4 top, 3 + 3 sides, 4 bottom), the hero in the middle with CP under it */
+.win.lt .eq-board.v23k{--es:70px;grid-template-columns:repeat(4,var(--es));grid-template-rows:repeat(5,var(--es));justify-content:space-between;gap:12px 0;padding:0 6px}
+.P .win.lt .eq-board.v23k{--es:56px;gap:10px 0;padding:0}
+.eq-board.v23k .eq-doll{position:relative;display:block;align-self:stretch;min-height:0;min-width:0}
+.eq-board.v23k .eq-doll canvas{position:absolute;left:50%;top:0;height:calc(100% - 40px);width:auto;max-width:none;max-height:none;transform:translateX(-50%)}
+.eq-board.v23k .eq-cpbox{align-self:end;justify-self:center;width:min(100%,150px);z-index:1}
+.win.lt .eq-board.v23k .cp-v{font-size:20px;line-height:1.3}
+.win.lt .eq-board.v23k .cp-l{padding:2px}
+.eqs .eq-tag{position:absolute;right:5px;bottom:3px;font-size:9px;font-weight:800;opacity:.75}
 /* 56 px worn slots on phones: the doll fits the shorter rows 1-4 (4 x 56 + 3 x 10 = 254 px) and five 9 px stars fit a slot */
 .P .win.lt .eq-doll canvas{max-width:194px}
 .P .win.lt .eqs .cs{font-size:9px;letter-spacing:-.5px}
@@ -3190,6 +3224,13 @@ D2.en.sl_headLow="Lower Headgear";D2.th.sl_headLow="หมวกล่าง";
 D2.en.sl_shield="Shield";D2.th.sl_shield="โล่";
 D2.en.sl_garment="Garment";D2.th.sl_garment="ผ้าคลุม";
 D2.en.sl_shoes="Shoes";D2.th.sl_shoes="รองเท้า";
+/* v23k: 14 equipment positions (12 gear types; wrist and finger have a right and a left position) */
+Object.assign(D2.en,{sl_head:"Head-gear",sl_overhead:"Overhead-gear",sl_aura:"Aura-gear",sl_face:"Face-gear",sl_body:"Body-gear",sl_arm:"Arm-gear",sl_mainhand:"Mainhand-gear",sl_offhand:"Offhand-gear",sl_leg:"Leg-gear",sl_foot:"Foot-gear",
+ sl_wrist:"Wrist-gear",sl_finger:"Finger-gear",sl_wristR:"Right-Wrist-gear",sl_wristL:"Left-Wrist-gear",sl_fingerR:"Right-Finger-gear",sl_fingerL:"Left-Finger-gear",sl_tagR:"R",sl_tagL:"L",
+ tb_costume:"COSTUME",tb_title:"Title",tb_title_mock:"Horizon Walker",tb_title_mock_b:"Speed +20% | MATK +5%",tb_mock_t:"Mockup: coming soon."});
+Object.assign(D2.th,{sl_head:"ศีรษะ",sl_overhead:"เหนือศีรษะ",sl_aura:"ออร่า",sl_face:"ใบหน้า",sl_body:"ลำตัว",sl_arm:"แขน",sl_mainhand:"มือหลัก",sl_offhand:"มือรอง",sl_leg:"ขา",sl_foot:"เท้า",
+ sl_wrist:"ข้อมือ",sl_finger:"นิ้ว",sl_wristR:"ข้อมือขวา",sl_wristL:"ข้อมือซ้าย",sl_fingerR:"นิ้วขวา",sl_fingerL:"นิ้วซ้าย",sl_tagR:"R",sl_tagL:"L",
+ tb_costume:"COSTUME",tb_title:"ฉายา",tb_title_mock:"ผู้เดินบนเส้นขอบฟ้า",tb_title_mock_b:"Speed +20% | MATK +5%",tb_mock_t:"ตัวอย่าง: เร็ว ๆ นี้"});
 D2.en.idle_on="Idling…";D2.th.idle_on="กำลัง Idle…";
 D2.en.idle_walk="To field…";D2.th.idle_walk="ไปทุ่ง…";
 D2.en.idle_start_s="Tap to start";D2.th.idle_start_s="แตะเพื่อเริ่ม";
@@ -4085,6 +4126,9 @@ D.jp={
   "cos_soon_t":"コスチュームは近日公開",
   "cos_soon_d":"ここでキャラクターにコスチュームを着せられるようになります。",
   "eq_soon":"この部位のアイテムは近日公開です。",
+  "sl_head":"頭","sl_overhead":"頭上","sl_aura":"オーラ","sl_face":"顔","sl_body":"胴","sl_arm":"腕","sl_mainhand":"メインハンド","sl_offhand":"オフハンド","sl_leg":"脚","sl_foot":"足",
+  "sl_wrist":"手首","sl_finger":"指","sl_wristR":"右手首","sl_wristL":"左手首","sl_fingerR":"右指","sl_fingerL":"左指","sl_tagR":"右","sl_tagL":"左",
+  "tb_costume":"COSTUME","tb_title":"称号","tb_title_mock":"地平線を歩む者","tb_title_mock_b":"Speed +20% | MATK +5%","tb_mock_t":"モックアップ：近日公開",
   "sl_headTop":"頭上の装備",
   "sl_headMid":"頭中央の装備",
   "sl_headLow":"頭下の装備",
@@ -4636,6 +4680,9 @@ const JPX={
   "Holy Mace":"聖なるメイス",
   "Cleric Vestment":"聖職者の法衣",
   "Cleric Skirt":"聖職者のスカート",
+  "Traveler's Pants":"旅人のズボン","Cloth Gloves":"布の手袋","Iron Gauntlets":"鉄の籠手","Archer Gloves":"射手の手袋","Rune Gloves":"ルーンの手袋","Blessed Gloves":"祝福の手袋",
+  "Sprout Charm":"新芽のお守り","Battle Crest":"戦の紋章","Hawk Feather":"鷹の羽","Arcane Orbit":"秘術の軌道","Seraph Halo":"熾天使の光輪",
+  "Faint Aura":"かすかなオーラ","Battle Aura":"闘気のオーラ","Wind Aura":"風のオーラ","Mana Aura":"マナのオーラ","Holy Aura":"聖なるオーラ",
   "Blessed Symbol":"祝福のシンボル",
   "Prayer Beads":"祈りの数珠",
   "Grace Ring":"恩寵の指輪",
@@ -4799,6 +4846,9 @@ const IC={
  shieldp:'<path d="M12 3 4.5 6v6c0 4.8 3.3 7.8 7.5 9 4.2-1.2 7.5-4.2 7.5-9V6z"/><path d="M12 8.5v7M8.5 12h7"/>',
  jacket:'<path d="M9 3 4 5.5 3 20.5h5.5V13l2-3V3.6zM15 3l5 2.5 1 15h-5.5V13l-2-3V3.6z"/><path d="M9 3c.8 1.3 1.8 2 3 2s2.2-.7 3-2M8 15h2M14 15h2"/>',
  shoe:'<path d="M3 17.5V9.5h5.5l1.5 3c2.5.5 5 .2 7.5 1.2 2 .8 3.5 2 3.5 3.8z"/><path d="M3 17.5h18M11.5 12.8l-1.2 2M14.2 13.2l-1 2"/>',
+ glove:'<path d="M7 21v-4.5L4.5 12.5c-.6-1 .2-2.2 1.3-2l2.2 1.5V5.5a1.3 1.3 0 0 1 2.6 0V10V4a1.3 1.3 0 0 1 2.6 0v6V5a1.3 1.3 0 0 1 2.6 0v5.5V7a1.3 1.3 0 0 1 2.6 0v8c0 2.2-1 4-3 4.5V21z"/><path d="M7 18h9.4"/>',
+ ovhead:'<ellipse cx="12" cy="4.5" rx="6.5" ry="2.2"/><circle cx="12" cy="13" r="3.8"/><path d="M5 21.5c1-3 4-4.5 7-4.5s6 1.5 7 4.5"/>',
+ auraq:'<circle cx="12" cy="12" r="3.5"/><circle cx="12" cy="12" r="8" stroke-dasharray="2.2 2.6"/><path d="M12 1.5v2M12 20.5v2M1.5 12h2M20.5 12h2"/>',
  beads:'<path d="M5.5 6c-1.5 4.5 0 9.5 4 12.5M18.5 6c1.5 4.5 0 9.5-4 12.5"/><circle cx="5.5" cy="6" r="1.6"/><circle cx="4.8" cy="10.5" r="1.6"/><circle cx="6.5" cy="14.8" r="1.6"/><circle cx="18.5" cy="6" r="1.6"/><circle cx="19.2" cy="10.5" r="1.6"/><circle cx="17.5" cy="14.8" r="1.6"/><circle cx="12" cy="20" r="2.2"/>',
  person:'<circle cx="12" cy="5.5" r="3"/><path d="M8 10.5h8l-1 6h-1.6l-.6 5h-1.6l-.6-5H9z"/>',
  pillars:'<path d="M3 8.5 12 3l9 5.5z"/><path d="M5.5 10.5v8M10 10.5v8M14 10.5v8M18.5 10.5v8M3 21h18"/>',
@@ -5735,13 +5785,24 @@ const V16_NAMES={
  spellcaster:{headTop:["Wizard Hat","หมวกพ่อมด"],headMid:["Veil","ผ้าคลุมหน้า"],headLow:["Rune Collar","ปลอกคอรูน"],garment:["Mage Mantle","ผ้าคลุมจอมเวท"],shoes:["Mage Slippers","รองเท้าจอมเวท"],shield:["Arcane Ward","โล่อาคม"],bracelet:["Mana Bangle","กำไลมานา"]},
  supporter:{headTop:["Halo Crown","มงกุฎรัศมี"],headMid:["Blessed Veil","ผ้าคลุมศักดิ์สิทธิ์"],headLow:["Prayer Collar","ปลอกคอคำอธิษฐาน"],garment:["Cleric Stole","ผ้าพาดนักบวช"],shoes:["Pilgrim Sandals","รองเท้าผู้แสวงบุญ"],shield:["Grace Aegis","โล่แห่งพระคุณ"],bracelet:["Blessed Bangle","กำไลศักดิ์สิทธิ์"]}
 };
-const V16_SLOTS=["headTop","headMid","headLow","garment","shoes","shield","bracelet"];
 
 for(const c in V16_ART)Object.assign(GEAR_ART[c]||(GEAR_ART[c]={}),V16_ART[c]);
+/* v23k: art for Arm-gear (gloves), Overhead-gear (a charm floating above the head) and Aura-gear (a glow around the wearer).
+   [main colour, dark colour, accent] per class. The other types reuse the art of the slot they replaced (see GEAR_OLD). */
+const V23K_COL={beginner:["#b89a6a","#6b4a2a","#f0c060"],fighter:["#8a9ab8","#5a6a8a","#c8553d"],ranger:["#8a6a3a","#4a3a1a","#8ad07a"],spellcaster:["#7a5ad8","#3a2a6a","#d8c8ff"],supporter:["#f2ead4","#c99a2a","#e0b04a"]};
+const V23K_OVER={beginner:`<path d="M24 24c-6-2-9-7-8-13 5 1 8 5 8 13zM24 24c6-2 9-7 8-13-5 1-8 5-8 13z" fill="#8ad07a" ${ART_OUT}/><path d="M24 24v8" stroke="#6b4a2a" stroke-width="2"/>`,
+ fighter:`<path d="M24 8l5 8-5 10-5-10z" fill="#c8553d" ${ART_OUT}/><path d="M19 16c-5-3-10-2-13 1 4 0 7 2 9 5zM29 16c5-3 10-2 13 1-4 0-7 2-9 5z" fill="#c8d0e0" ${ART_OUT}/>`,
+ ranger:`<path d="M30 6c-8 4-12 12-10 22 6-4 10-12 10-22z" fill="#f2f0e4" ${ART_OUT}/><path d="M29 8L21 27" stroke="#8a6a3a" stroke-width="1.4"/>`,
+ spellcaster:`<circle cx="24" cy="16" r="5" fill="#9a7ae8" ${ART_OUT}/><circle cx="22.5" cy="14.5" r="1.6" fill="#fff"/><circle cx="12" cy="20" r="2.4" fill="#d8c8ff" ${ART_OUT}/><circle cx="36" cy="12" r="2.4" fill="#d8c8ff" ${ART_OUT}/>`,
+ supporter:`<path d="M24 8v12M18 14h12" stroke="#fff6c0" stroke-width="2.6" stroke-linecap="round"/>`};
+for(const c in V23K_COL){const [m,d,a]=V23K_COL[c],G=GEAR_ART[c]||(GEAR_ART[c]={});
+  G.arm=`<path d="M14 42V24c0-2 1-3 3-3s3 1 3 3v-9c0-2 1-3 3-3s3 1 3 3v-3c0-2 1-3 3-3s3 1 3 3v6c0-2 1-3 3-3s3 1 3 3v14c0 6-4 9-9 9h-7c-4 0-6-2-6-5z" fill="${m}" ${ART_OUT}/><rect x="12" y="36" width="22" height="7" rx="2.5" fill="${d}" ${ART_OUT}/><circle cx="23" cy="39.5" r="2" fill="${a}"/>`;
+  G.overhead=`<ellipse cx="24" cy="${c==="supporter"?12:34}" rx="16" ry="5.5" fill="none" stroke="${c==="supporter"?"#ffe08a":m}" stroke-width="5"/><ellipse cx="24" cy="${c==="supporter"?12:34}" rx="16" ry="5.5" fill="none" stroke="#241a2e" stroke-width="1" opacity=".55"/>`+(c==="supporter"?`<circle cx="24" cy="30" r="9" fill="#f2ead4" opacity=".5"/><path d="M24 24v12M18 30h12" stroke="#e0b04a" stroke-width="3" stroke-linecap="round"/>`:V23K_OVER[c]);
+  G.aura=`<circle cx="24" cy="24" r="19" fill="${a}" opacity=".22"/><circle cx="24" cy="24" r="15" fill="none" stroke="${m}" stroke-width="3" stroke-dasharray="5 4" ${ART_OUT}/><path d="M24 12c4 5 6 8 6 12a6 6 0 0 1-12 0c0-4 2-7 6-12z" fill="${a}" ${ART_OUT}/><path d="M24 20c2 3 3 4 3 6a3 3 0 0 1-6 0c0-2 1-3 3-6z" fill="#fff" opacity=".7"/>`}
 /* icon for any item id */
 function itemArt(id){
   if(typeof id==="string"&&id.startsWith("gear|")){
-    const p=id.split("|"),L=+p[3]||1,body=(GEAR_ART[p[1]]||GEAR_ART.beginner)[p[2]]||"";
+    const p=id.split("|"),L=+p[3]||1,body=(GEAR_ART[p[1]]||GEAR_ART.beginner)[GEAR_OLD[p[2]]||p[2]]||"";
     const aura=TIER_AURA[Math.min(50,L>=50?50:L>=40?40:0)]||"";
     const fx=TIER_FX[Math.min(50,Math.floor(L/10)*10)]||"";
     return artWrap(`<rect x="2" y="2" width="44" height="44" rx="10" fill="${GEAR_TINT[p[1]]||"#888"}" opacity=".22"/>`+aura+body+fx);
@@ -5814,10 +5875,17 @@ const ITEMDB={
  mat_calheart:{t:"mat",q:1,p:1500,c:"#ffb060",ic:"gem",n:["Caldera Heart","หัวใจปล่องภูเขาไฟ"],d:["Heart of the Magma Gatekeeper. Keep it for quests.","หัวใจของแมกมา เกทคีปเปอร์ เก็บไว้ทำเควสต์"]}
 };
 /* equipment */
-/* 10 equipment slots (v15). Item families made before this layout still work: they equip into the slot they map to. */
-const EQ_SLOTS=["headTop","headMid","headLow","armor","weapon","shield","garment","shoes","ring","bracelet"];
-const SLOT_ALIAS={legs:"shoes",offhand:"shield",necklace:"bracelet"};
-const ITEM_SLOTS=["headTop","headMid","headLow","armor","weapon","shield","garment","shoes","ring","bracelet"];   // all ten slots drop (v16)
+/* v23k: 12 gear types in 14 positions (NIIQ). Wrist and finger pieces fit a right or a left position.
+   Item ids keep the type in their 3rd field; ids saved before v23k carry the old slot name and are read through GEAR_OLD. */
+const GEAR_TYPES=["head","overhead","aura","face","body","arm","mainhand","offhand","leg","foot","wrist","finger"];
+const EQ_SLOTS=["head","overhead","aura","face","body","arm","mainhand","offhand","leg","foot","wristR","wristL","fingerR","fingerL"];   // left to right, top to bottom on the character card
+const SLOT_TYPE={wristR:"wrist",wristL:"wrist",fingerR:"finger",fingerL:"finger"};
+const slotType=sl=>SLOT_TYPE[sl]||sl;
+const TYPE_SLOTS={wrist:["wristR","wristL"],finger:["fingerR","fingerL"]};
+const GEAR_OLD={headTop:"head",headMid:"face",headLow:"arm",armor:"body",weapon:"mainhand",shield:"offhand",garment:"leg",legs:"leg",shoes:"foot",ring:"finger",bracelet:"wrist",necklace:"wrist"};   // old slot -> new type ("offhand" kept its name)
+const EQ_OLD={headTop:"head",headMid:"face",headLow:"arm",armor:"body",weapon:"mainhand",shield:"offhand",garment:"leg",legs:"leg",shoes:"foot",ring:"fingerR",bracelet:"wristR",necklace:"wristL"};   // old S.equip key -> new position
+const ITEM_SLOTS=GEAR_TYPES;   // every type drops
+const STARTER_TYPES=GEAR_TYPES.filter(x=>x!=="overhead"&&x!=="aura");   // a new character (and a new archetype) gets one piece of each of these
 const SLOTS_G=EQ_SLOTS;
 const GBASE={
  beginner:{weapon:["Silver Knife","มีดเงิน"],armor:["Beginner Tunic","เสื้อ Beginner"],legs:["Traveler's Boots","รองเท้านักเดินทาง"],offhand:["Wooden Buckler","โล่ไม้"],necklace:["Crimson Scarf","ผ้าพันคอแดง"],ring:["Copper Ring","แหวนทองแดง"]},
@@ -5827,32 +5895,43 @@ const GBASE={
  supporter:{weapon:["Holy Mace","กระบองศักดิ์สิทธิ์"],armor:["Cleric Vestment","ชุดนักบวช"],legs:["Cleric Skirt","กระโปรงนักบวช"],offhand:["Blessed Symbol","สัญลักษณ์ศักดิ์สิทธิ์"],necklace:["Prayer Beads","ลูกประคำ"],ring:["Grace Ring","แหวนแห่งความเมตตา"]}
 };
 for(const c in V16_NAMES)Object.assign(GBASE[c],V16_NAMES[c]);
+/* v23k names by gear type. Leg-gear takes the old leg names, Arm-gear (was Lower Headgear) and the two new types get new names */
+const V23K_NAMES={
+ beginner:{leg:["Traveler's Pants","กางเกงนักเดินทาง"],arm:["Cloth Gloves","ถุงมือผ้า"],overhead:["Sprout Charm","ต้นอ่อนลอยฟ้า"],aura:["Faint Aura","ออร่าจาง ๆ"]},
+ fighter:{arm:["Iron Gauntlets","ถุงมือเหล็ก"],overhead:["Battle Crest","ตราศึกลอยฟ้า"],aura:["Battle Aura","ออร่านักรบ"]},
+ ranger:{arm:["Archer Gloves","ถุงมือนักธนู"],overhead:["Hawk Feather","ขนเหยี่ยวลอยฟ้า"],aura:["Wind Aura","ออร่าสายลม"]},
+ spellcaster:{arm:["Rune Gloves","ถุงมือรูน"],overhead:["Arcane Orbit","วงโคจรอาคม"],aura:["Mana Aura","ออร่ามานา"]},
+ supporter:{arm:["Blessed Gloves","ถุงมือศักดิ์สิทธิ์"],overhead:["Seraph Halo","รัศมีเซราฟ"],aura:["Holy Aura","ออร่าศักดิ์สิทธิ์"]}};
+for(const c in GBASE){const B=GBASE[c],A=GEAR_ART[c];
+  Object.assign(B,{head:B.headTop,face:B.headMid,body:B.armor,mainhand:B.weapon,offhand:B.shield,leg:B.legs,foot:B.shoes,wrist:B.bracelet,finger:B.ring},V23K_NAMES[c]);
+  Object.assign(A,{head:A.headTop,face:A.headMid,body:A.armor,mainhand:A.weapon,offhand:A.shield,leg:A.legs,foot:A.shoes,wrist:A.bracelet,finger:A.ring})}
 const GEAR_ARCH=["fighter","ranger","spellcaster","supporter"];
 const PRIMARY={beginner:"str",fighter:"str",ranger:"dex",spellcaster:"int",supporter:"int"};
 const RARN=[["Common","ธรรมดา","#f2f4fa"],["Uncommon","ดี","#55d37a"],["Rare","หายาก","#4a8af0"],["Epic","เอปิก","#a874f4"],["Legendary","ตำนาน","#f0505f"]];
 const REFINE_CH_BY_TIER=ref=>ref<3?1:ref<6?.7:ref<9?.4:.2;
 const gearId=(arch,slot,L,r,k)=>`gear|${arch}|${slot}|${L}|${r}|${k||0}`;
-const gParse=id=>{const p=id.split("|");return {arch:p[1],slot:p[2],L:+p[3],r:+p[4],k:+(p[5]||0)}};
-const equipSlotOf=id=>{const s=gParse(id).slot;return SLOT_ALIAS[s]||s};
+const gParse=id=>{const p=id.split("|");return {arch:p[1],slot:GEAR_OLD[p[2]]||p[2],L:+p[3],r:+p[4],k:+(p[5]||0)}};   // slot = the gear type
+const gMig=id=>{const p=id.split("|");if(GEAR_OLD[p[2]])p[2]=GEAR_OLD[p[2]];return p.join("|")};   // an old id rewritten with its v23k type
+/* the position a piece goes to: its type, or for wrist / finger the first empty side (the right one when both are full) */
+const equipSlotOf=(id,eq)=>{const ty=gParse(id).slot,L=TYPE_SLOTS[ty];if(!L)return ty;eq=eq||S.equip||{};return L.find(x=>!eq[x])||L[0]};
 const tierOf=lv=>Math.max(1,Math.floor(lv/10)*10);
 /* base stats of a piece (before its random roll) */
 function gStats(arch,slot,L,r,ref){
   const m=(3+L*.8)*[1,1.4,2,2.8,4][r-1]*(1+.04*(ref||0));
   const o={atk:0,matk:0,def:0,hardDef:0,hp:0,sp:0,hit:0,crit:0,flee:0,attr:{str:0,agi:0,vit:0,int:0,dex:0,luk:0}};
-  switch(slot){
-    case "weapon":if(arch==="spellcaster")o.matk=Math.round(m*2.2);else o.atk=Math.round(m*2.2);break;   // v20: a Spellcaster staff gives weaponMATK instead of ATK
-    case "armor":o.def=Math.round(m*.9);o.hp=Math.round(m*6);break;
-    case "legs":o.def=Math.round(m*.6);o.hp=Math.round(m*3);break;
-    case "offhand":o.def=Math.round(m*.7);o.hardDef=+(r*.01*(1+.04*(ref||0))).toFixed(3);break;
-    case "necklace":o.hp=Math.round(m*10);o.sp=Math.round(m*2);break;
-    case "ring":o.crit=+(m*.08).toFixed(2);o.hit=Math.round(m*.3);break;
-    case "headTop":o.def=Math.round(m*.6);o.hp=Math.round(m*4);o.flee=Math.round(m*.3);break;
-    case "headMid":o.hp=Math.round(m*4);o.sp=Math.round(m*2.5);break;
-    case "headLow":o.def=Math.round(m*.4);o.sp=Math.round(m*3);break;
-    case "garment":o.def=Math.round(m*.5);o.hp=Math.round(m*5);break;
-    case "shoes":o.def=Math.round(m*.5);o.flee=Math.round(m*.6);break;
-    case "shield":o.def=Math.round(m*.9);o.hardDef=+(r*.01*(1+.04*(ref||0))).toFixed(3);break;
-    case "bracelet":o.crit=+(m*.1).toFixed(2);o.hp=Math.round(m*6);break;
+  switch(GEAR_OLD[slot]||slot){   // v23k types; the formulas are those of the slot each type replaced
+    case "mainhand":if(arch==="spellcaster")o.matk=Math.round(m*2.2);else o.atk=Math.round(m*2.2);break;   // v20: a Spellcaster staff gives weaponMATK instead of ATK
+    case "body":o.def=Math.round(m*.9);o.hp=Math.round(m*6);break;
+    case "finger":o.crit=+(m*.08).toFixed(2);o.hit=Math.round(m*.3);break;
+    case "head":o.def=Math.round(m*.6);o.hp=Math.round(m*4);o.flee=Math.round(m*.3);break;
+    case "face":o.hp=Math.round(m*4);o.sp=Math.round(m*2.5);break;
+    case "arm":o.def=Math.round(m*.4);o.sp=Math.round(m*3);break;
+    case "leg":o.def=Math.round(m*.5);o.hp=Math.round(m*5);break;
+    case "foot":o.def=Math.round(m*.5);o.flee=Math.round(m*.6);break;
+    case "offhand":o.def=Math.round(m*.9);o.hardDef=+(r*.01*(1+.04*(ref||0))).toFixed(3);break;
+    case "wrist":o.crit=+(m*.1).toFixed(2);o.hp=Math.round(m*6);break;
+    case "overhead":o.hp=Math.round(m*3);o.sp=Math.round(m*2);break;   // new in v23k
+    case "aura":o.flee=Math.round(m*.4);o.crit=+(m*.05).toFixed(2);break;   // new in v23k
   }
   o.attr[PRIMARY[arch]]=Math.round(m*.35);
   return o;
@@ -6044,20 +6123,21 @@ function storageWin(){
    <div class="inv-row"><span class="inv-cap${invSlots()>=invMax()?" full":""}">${t("sto_bag")} ${fmt("inv_slots",{u:invSlots(),m:invMax()})}</span><span class="inv-cap${stoSlots()>=STORE_MAX?" full":""}">${t("sto_store")} ${fmt("inv_slots",{u:stoSlots(),m:STORE_MAX})}</span><span class="grow"></span>
     <button class="inv-arr" data-act="stopage" data-d="-1" ${pg<=0?"disabled":""} aria-label="◀"></button><span class="inv-pg">${fmt("inv_page",{p:pg+1,n:pages})}</span><button class="inv-arr r" data-act="stopage" data-d="1" ${pg>=pages-1?"disabled":""} aria-label="▶"></button></div></div>`;
 }
-function starterEquip(){const e={};for(const sl of EQ_SLOTS)e[sl]=null;for(const s0 of ITEM_SLOTS){const id=gearId("beginner",s0,1,1,0);e[equipSlotOf(id)]={uid:"s"+s0,id,ref:0,roll:null}}return e}
+function starterEquip(){const e={};for(const sl of EQ_SLOTS)e[sl]=null;for(const s0 of STARTER_TYPES){const id=gearId("beginner",s0,1,1,0);e[equipSlotOf(id,e)]={uid:"s"+s0,id,ref:0,roll:null}}return e}
 /* class change: pieces of another class move to the bag */
 function reconcileGear(){for(const sl of SLOTS_G){const it=S.equip&&S.equip[sl];if(!it)continue;if(gParse(it.id).arch!==S.arch){S.bag.push(it);S.equip[sl]=null}}}
 function sanitizeGear(){
   S.bag=(Array.isArray(S.bag)?S.bag:[]).filter(g=>g&&g.id&&isGear(g.id));
   if(!S.equip||typeof S.equip!=="object")S.equip=starterEquip();
-  for(const old in SLOT_ALIAS){   // saves from before the 10-slot layout
-    if(!(old in S.equip))continue;const it=S.equip[old],nw=SLOT_ALIAS[old];delete S.equip[old];
+  for(const old in EQ_OLD){   // v23k: saves from before the 14-position layout (and the older 6-slot keys)
+    if(!(old in S.equip))continue;const it=S.equip[old],nw=EQ_OLD[old];delete S.equip[old];
     if(it&&it.id&&isGear(it.id)){if(!S.equip[nw])S.equip[nw]=it;else S.bag.push(it)}
   }
+  for(const g of [...S.bag,...Object.values(S.equip),...(S.store&&Array.isArray(S.store.bag)?S.store.bag:[])])if(g&&typeof g.id==="string"&&isGear(g.id))g.id=gMig(g.id);   // old ids get their v23k type
   for(const sl of EQ_SLOTS){
     let it=S.equip[sl];if(it===undefined)it=null;
     if(it&&(!it.id||!isGear(it.id)))it=null;
-    if(it&&equipSlotOf(it.id)!==sl){S.bag.push(it);it=null}   // a piece that does not fit this slot goes back to the bag
+    if(it&&gParse(it.id).slot!==slotType(sl)){S.bag.push(it);it=null}   // a piece that does not fit this position goes back to the bag
     S.equip[sl]=it;
   }
   for(const k of Object.keys(S.equip))if(!EQ_SLOTS.includes(k))delete S.equip[k];
@@ -6185,7 +6265,7 @@ function invWin(){
 /* sort toggle: Name > Rarity (Equipment tab only) > Sell price. Each press switches the mode and sorts. */
 function sortInventory(mode){
   mode=mode||"name";const rank=id=>isGear(id)?0:(ITEMDB[id]&&ITEMDB[id].q)?3:(ITEMDB[id]&&ITEMDB[id].t==="use")?1:2;
-  const loc=lang==="jp"?"ja":lang,star=id=>isGear(id)?gParse(id).r:0,nm=(a,b)=>itemName(a.id).localeCompare(itemName(b.id),loc,{numeric:true}),sl=id=>isGear(id)?EQ_SLOTS.indexOf(equipSlotOf(id)):0;
+  const loc=lang==="jp"?"ja":lang,star=id=>isGear(id)?gParse(id).r:0,nm=(a,b)=>itemName(a.id).localeCompare(itemName(b.id),loc,{numeric:true}),sl=id=>isGear(id)?GEAR_TYPES.indexOf(gParse(id).slot):0;
   const cmp=(a,b)=>{
     if(rank(a.id)!==rank(b.id))return rank(a.id)-rank(b.id);
     if(mode==="rarity"){if(star(a.id)!==star(b.id))return star(b.id)-star(a.id);if(sl(a.id)!==sl(b.id))return sl(a.id)-sl(b.id);return nm(a,b)||itemPrice(b.id,b.ref)-itemPrice(a.id,a.ref)}
@@ -6229,7 +6309,7 @@ function invDetail(e){
   if(isG){
     const p=gParse(e.id),rar=RARN[p.r-1],rc=p.r===1?"var(--w-ink2)":rar[2];
     card+=`<div class="inf-name" style="color:${rc}">${esc(itemName(e.id))}${e.ref?` <span class="inf-ref">+${e.ref}</span>`:""}</div>`;
-    card+=`<div class="inf-tags"><span class="inf-stars" style="color:${rc}">${"★".repeat(p.r)}</span>${infPill(LP(rar).toUpperCase(),rc)}${infPill(t("sl_"+equipSlotOf(e.id)).toUpperCase(),"#12a39a")}</div>`;
+    card+=`<div class="inf-tags"><span class="inf-stars" style="color:${rc}">${"★".repeat(p.r)}</span>${infPill(LP(rar).toUpperCase(),rc)}${infPill(t("sl_"+(e.equipped?e.slot:gParse(e.id).slot)).toUpperCase(),"#12a39a")}</div>`;
     card+=`<div class="inf-req"><span>${t("inf_req")}</span>${gReqs(e.id).map((r,i)=>infPill(i===0?"LV"+p.L:i===1?t("ar_"+p.arch).toUpperCase():PRIMARY[p.arch].toUpperCase()+Math.round(p.L*.5+6),r.ok||e.equipped?"var(--w-pill)":"#d23a4a")).join("")}</div>`;
     head=card;card="";
     const old=e.equipped?null:S.equip[equipSlotOf(e.id)],cmp=detCmp&&!e.equipped;
@@ -6304,7 +6384,7 @@ let gateT=0,aggroGrace=0;
 const CD={};
 let _pd=null,_pdKey="";
 /* derived stats = base stats + equipped gear + herb buffs (combat math lives in REOC) */
-const hasShield=()=>!!(S.equip&&S.equip.shield);   // v22e Shield Mastery works only while a shield is worn
+const hasShield=()=>!!(S.equip&&S.equip.offhand);   // v22e Shield Mastery works only while a shield is worn
 function pd(){
   const b=BF,k=S.arch+"|"+S.lv+"|"+JSON.stringify(S.stats)+"|"+eqKey()+"|"+learnedPas().map(i=>i+skLvOf(i)).join()+"|"+(b.overEn>0?b.overEnV:0)+"f"+(b.focus>0?b.focusV:0)+"b"+(b.forbear>0?b.fbV:0)+"a"+(b.accel>0&&b.accelV?b.accelV.agi:0)+"t"+(b.star>0?b.starV:0)+(hasShield()?"s":"")+(b.warCry>0?1:0)+(b.blessing>0?1:0)+(b.leap>0?1:0)+(b.herbAtk>0?1:0)+(b.herbDef>0?1:0)+(b.sage>0?1:0);
   if(k!==_pdKey){
@@ -9230,7 +9310,7 @@ function narvisTalk(n){
 const CLASS_SET_LV=10;
 function giveClassSet(a){
   const L=CLASS_SET_LV;
-  for(const s0 of ITEM_SLOTS){const id=gearId(a,s0,L,1,0),sl=equipSlotOf(id),old=S.equip[sl];
+  for(const s0 of STARTER_TYPES){const id=gearId(a,s0,L,1,0),sl=equipSlotOf(id),old=S.equip[sl];
     if(old)S.bag.push(old);S.equip[sl]={uid:"u"+(S.uidN++),id,ref:0,roll:null}}
   _pdKey="";S.hp=hpMax();S.sp=spMax();toast(fmt("archSetGear",{a:t("ar_"+a)}),true);afterGearChange();return L;
 }
@@ -10880,19 +10960,21 @@ const GEAR={
  spellcaster:{weapon:E("eq_staff","staff","rare",5,2,1),offhand:E("eq_tome","tome","uncommon",5,0,0),armor:E("eq_robe","armor","uncommon",5,0,1),legs:E("eq_boots","legs","common",1,0,0),necklace:E("eq_scarf","necklace","uncommon",1,0,1),ring:E("eq_silverring","ring","common",1,0,0)},
  supporter:{weapon:E("eq_mace","mace","rare",5,1,0),offhand:E("eq_symbol","star","uncommon",5,0,0),armor:E("eq_vest","armor","uncommon",5,0,1),legs:E("eq_boots","legs","common",1,0,0),necklace:E("eq_scarf","necklace","uncommon",1,0,1),ring:E("eq_silverring","ring","common",1,0,0)}
 };
-const SLOT_IC={belt:"belt",bracelet:"bracelet",weapon:"sword",armor:"armor",legs:"legs",offhand:"shield",necklace:"necklace",ring:"ring"};
+const SLOT_IC={belt:"belt",wrist:"bracelet",mainhand:"sword",body:"armor",leg:"legs",offhand:"shield",finger:"ring",head:"crown",overhead:"ovhead",aura:"auraq",face:"mask",arm:"glove",foot:"shoe"};
 const ROLE_IC={MELEE:"sword",RANGED:"bow",MAGIC:"flame",SUPPORT:"plus"};
 let eqSel=null;
 const eqStat=(sl,it)=>sl==="weapon"?`ATK +${it.lv*8+it.ref*4}`:sl==="offhand"?`DEF +${it.lv*2+it.ref*2}`:sl==="armor"?`DEF +${it.lv*3+it.ref*2}`:sl==="legs"?`DEF +${it.lv*2}`:sl==="necklace"?`HP +${it.lv*20}`:`CRIT +${(it.lv*.2).toFixed(1)}`;
-const SLOT_LAYOUT={left:["headTop","headLow","weapon","garment","ring"],right:["headMid","armor","shield","shoes","bracelet"]};   // as in the reference screen
-const HAS_ITEMS=new Set(ITEM_SLOTS.map(x=>SLOT_ALIAS[x]||x));
+/* v23k (NIIQ reference): 4 across the top, 3 down each side of the hero, 4 across the bottom */
+const SLOT_LAYOUT={top:["head","overhead","aura","face"],left:["body","mainhand","leg"],right:["arm","offhand","foot"],bottom:["wristR","wristL","fingerR","fingerL"]};
+const HAS_ITEMS=new Set(EQ_SLOTS.filter(x=>ITEM_SLOTS.includes(slotType(x))));
 const RARBG_N=["#2c3566","#1f4f56","#1f3d7a","#3f2c7a","#6a2733"];
-const SLOT_EIC={headTop:"crown",headLow:"mask",headMid:"glasses",weapon:"dagger",garment:"jacket",ring:"ring",armor:"shirt",shield:"shieldp",shoes:"shoe",bracelet:"beads"};   // v19.2: grey line icon in an empty slot
+const SLOT_EIC={head:"crown",overhead:"ovhead",aura:"auraq",face:"mask",body:"shirt",arm:"glove",mainhand:"dagger",offhand:"shieldp",leg:"legs",foot:"shoe",wristR:"beads",wristL:"beads",fingerR:"ring",fingerL:"ring"};   // v19.2: grey line icon in an empty slot (v23k: 14 positions)
+const slotTag=sl=>/R$/.test(sl)?t("sl_tagR"):/L$/.test(sl)?t("sl_tagL"):"";   // R / L on the paired positions
 const ARCH_IC={beginner:"user",fighter:"sword",ranger:"bow",spellcaster:"staff",supporter:"mace"};
 let charView="equip";   // equip | costume | status
 function eqSlot(sl,col,row){
   const it=S.equip&&S.equip[sl],sel=eqSel===sl?" sel":"",pos=`grid-column:${col};grid-row:${row}`;
-  if(!it)return `<button class="eqs empty${sel}" style="${pos}" data-act="eqsel" data-s="${sl}" title="${t("sl_"+sl)}"><span class="eq-ic">${svg(SLOT_EIC[sl]||"plus")}</span><span class="eql">${t("sl_"+sl)}</span></button>`;
+  if(!it)return `<button class="eqs empty${sel}" style="${pos}" data-act="eqsel" data-s="${sl}" title="${t("sl_"+sl)}"><span class="eq-ic">${svg(SLOT_EIC[sl]||"plus")}</span><span class="eql">${t("sl_"+sl)}</span>${slotTag(sl)?`<span class="eq-tag">${slotTag(sl)}</span>`:""}</button>`;
   const p=gParse(it.id),c=RARN[p.r-1][2];
   return `<button class="eqs${sel}" style="${pos};--rc:${c};--rb:${RARBG_N[p.r-1]}" data-dnd="e:${sl}" data-act="eqsel" data-s="${sl}" title="${itemName(it.id)}"><span class="eqi art">${itemArt(it.id)}</span><span class="lvt">Lv ${p.L}</span>${it.ref?`<span class="rf">+${it.ref}</span>`:""}<span class="cs" style="--sc:${c}">${"★".repeat(p.r)}</span></button>`;
 }
@@ -11111,16 +11193,22 @@ const TB_STC={str:"#e0663a",agi:"#2f9fd6",vit:"#c9962a",int:"#9a6ae8",dex:"#4aa3
 function tabSig(){try{return [winId,winSig(winId),winSig("char"),winId==="char"?winSig("status"):"",S.tabSkin&&JSON.stringify(S.tabSkin),winDet||"",winDet?winSig(winDet):"",invTab,invSel,eqSel,invMulti?[...invPick].join():"",lang,S.sc,S.y,S.hp|0,S.sp|0,S.exp|0,S.jexp|0].join("~")}catch(e){return ""}}
 function tbSlot(sl){
   const it=S.equip&&S.equip[sl],sel=eqSel===sl?" sel":"";
-  if(!it)return `<button class="tb-eq empty${sel}" data-act="eqsel" data-s="${sl}" title="${t("sl_"+sl)}">${svg(SLOT_EIC[sl]||"plus")}</button>`;
-  const p=gParse(it.id);
-  return `<button class="tb-eq${sel}" style="--rc:${RARN[p.r-1][2]}" data-act="eqsel" data-s="${sl}" data-dnd="e:${sl}" title="${itemName(it.id)}"><span class="tb-eq-ic">${itemArt(it.id)}</span><span class="tb-eq-lv">Lv ${p.L}</span>${it.ref?`<span class="tb-eq-rf">+${it.ref}</span>`:""}</button>`;
+  if(!it)return `<button class="tb-eq empty${sel}" data-act="eqsel" data-s="${sl}" title="${t("sl_"+sl)}">${svg(SLOT_EIC[sl]||"plus")}${slotTag(sl)?`<span class="tb-eq-tag">${slotTag(sl)}</span>`:""}</button>`;
+  const p=gParse(it.id),c=RARN[p.r-1][2];   // v23k: stars along the bottom, like the inventory cells
+  return `<button class="tb-eq${sel}" style="--rc:${c}" data-act="eqsel" data-s="${sl}" data-dnd="e:${sl}" title="${itemName(it.id)}"><span class="tb-eq-ic">${itemArt(it.id)}</span><span class="tb-eq-lv">Lv ${p.L}</span>${it.ref?`<span class="tb-eq-rf">+${it.ref}</span>`:""}<span class="tb-eq-st" style="--sc:${c}">${"★".repeat(p.r)}</span></button>`;
 }
 function tbChar(slots){
   const c1=S.arch!=="beginner",trial=!c1&&S.jlv>=10;
-  const side=L=>slots?`<div class="tb-sl">${L.map(tbSlot).join("")}</div>`:"";
-  return `<section class="tb-card${slots?" slots":""}"><div class="tb-ch"><div class="tb-nm"><b>${esc(player.name)}</b><small>${svg(ARCH_IC[S.arch]||"user")}${t("ar_"+S.arch)} · ${c1?"C1":"C0"}</small></div><span class="tb-lv">Lv. ${S.lv}</span></div>
-   <div class="tb-stage">${side(SLOT_LAYOUT.left)}<div class="tb-doll"><i class="tb-halo"></i><canvas id="dollCv" width="260" height="340"></canvas></div>${side(SLOT_LAYOUT.right)}</div>
-   <div class="tb-cf"><span class="tb-cp"><em>CP</em><b>${num(cpV())}</b></span>${trial?`<button class="tb-btn gold" data-act="trial">${t("lt_trial")}</button>`:`<span class="tb-job">Job Lv. ${S.jlv}</span>`}</div></section>`;
+  const head=`<div class="tb-ch"><div class="tb-nm"><b>${esc(player.name)}</b><small>${svg(ARCH_IC[S.arch]||"user")}${t("ar_"+S.arch)} · ${c1?"C1":"C0"}</small></div><div class="tb-lvb"><span class="tb-lv">Lv. ${S.lv}</span><span class="tb-job">Job Lv. ${S.jlv}</span></div></div>`;
+  const cp=`<span class="tb-cp"><em>CP</em><b>${num(cpV())}</b></span>`,tr=trial?`<button class="tb-btn gold" data-act="trial">${t("lt_trial")}</button>`:"";
+  if(!slots)return `<section class="tb-card">${head}<div class="tb-stage"><div class="tb-doll"><i class="tb-halo"></i><canvas id="dollCv" width="260" height="340"></canvas></div></div><div class="tb-cf">${cp}${tr}</div></section>`;
+  /* v23k (NIIQ reference): 14 worn slots around the hero (4 top, 3 + 3 sides, 4 bottom), CP under the hero, then Costume and Title (both mockups for now) */
+  const Y=SLOT_LAYOUT,at=(sl,c,r)=>tbSlot(sl).replace("<button ",`<button style="grid-column:${c};grid-row:${r}" `);
+  const g=[...Y.top.map((x,i)=>at(x,i+1,1)),...Y.left.map((x,i)=>at(x,1,i+2)),...Y.right.map((x,i)=>at(x,4,i+2)),...Y.bottom.map((x,i)=>at(x,i+1,5))].join("");
+  return `<section class="tb-card slots">${head}
+   <div class="tb-eqg">${g}<div class="tb-doll"><i class="tb-halo"></i><canvas id="dollCv" width="260" height="340"></canvas><div class="tb-dollf">${cp}${tr}</div></div></div>
+   <div class="tb-cos"><b>${t("tb_costume")}</b>${[0,1,2,3].map(()=>`<button class="tb-cs" data-act="tbmock" title="${t("tb_mock_t")}"></button>`).join("")}</div>
+   <div class="tb-ttl"><span>${t("tb_title")}</span><button class="tb-ttl-v" data-act="tbmock" title="${t("tb_mock_t")}"><b>${t("tb_title_mock")}</b><small>${t("tb_title_mock_b")}</small></button></div></section>`;
 }
 const tbCur=()=>`<div class="tb-cur"><span><i class="tb-coin sc"></i><b>${num(S.sc)}</b> Scandium</span><em></em><span><i class="tb-coin y"></i><b>${num(S.y)}</b> Yttrium</span></div>`;
 const tbBar=(lbl,v,a,b,c,txt)=>`<div class="tb-lvrow"><span>${lbl}</span><b>${v}</b><div class="tb-xp" style="--xc:${c}"><i style="width:${Math.max(0,Math.min(100,a/b*100))}%"></i></div><em>${txt}</em></div>`;
@@ -11314,11 +11402,11 @@ WIN.mapinfo=()=>{
 };
 
 /* ---------- Character (equipment) ---------- */
-function equipView(){
-  const L=SLOT_LAYOUT.left.map((x,i)=>eqSlot(x,1,i+1)).join(""),R=SLOT_LAYOUT.right.map((x,i)=>eqSlot(x,3,i+1)).join("");
-  return `<div class="eq-board">${L}
-   <div class="eq-doll" style="grid-column:2;grid-row:1/5"><canvas id="dollCv" width="260" height="340"></canvas></div>
-   <div class="eq-cpbox" style="grid-column:2;grid-row:5"><div class="cp-l">${t("lt_cp")}</div><div class="cp-v">${num(cpV())}</div></div>${R}</div>`;
+function equipView(){   // v23k: 4 x 5 board, the hero in the middle with CP under it
+  const Y=SLOT_LAYOUT,sl=[...Y.top.map((x,i)=>eqSlot(x,i+1,1)),...Y.left.map((x,i)=>eqSlot(x,1,i+2)),...Y.right.map((x,i)=>eqSlot(x,4,i+2)),...Y.bottom.map((x,i)=>eqSlot(x,i+1,5))].join("");
+  return `<div class="eq-board v23k">${sl}
+   <div class="eq-doll" style="grid-column:2/4;grid-row:2/5"><canvas id="dollCv" width="260" height="340"></canvas></div>
+   <div class="eq-cpbox" style="grid-column:2/4;grid-row:4"><div class="cp-l">${t("lt_cp")}</div><div class="cp-v">${num(cpV())}</div></div></div>`;
 }
 /* v19.2: light Character window, after the user's reference image */
 const ltSep=`<i class="lt-sep" aria-hidden="true">✦</i>`;
@@ -11645,7 +11733,7 @@ WIN.set=()=>{
 
 function winClick(e){if(_lpEat){_lpEat=false;return}const b=e.target.closest("[data-act]");
   /* v19.4 double-click: the second click of a double-click may land on whatever slid under the pointer (an empty cell, another window) when a window opened or moved */
-  if(_dblK&&!invMulti&&(!b||(b.dataset.act!=="invsel"&&b.dataset.act!=="infdbl"))&&performance.now()-_dblT<380&&_dblXY&&Math.hypot(e.clientX-_dblXY[0],e.clientY-_dblXY[1])<8){const k=_dblK;_dblT=0;if(k[0]!=="e"){invSel=k;eqSel=null;winDet="itemdet";invDouble(k)}return}if(!b)return;const a=b.dataset.act;
+  if(_dblK&&!invMulti&&(!b||(b.dataset.act!=="invsel"&&b.dataset.act!=="infdbl"&&b.dataset.act!=="eqsel"))&&performance.now()-_dblT<380&&_dblXY&&Math.hypot(e.clientX-_dblXY[0],e.clientY-_dblXY[1])<8){const k=_dblK;_dblT=0;if(k[0]!=="e"){invSel=k;eqSel=null;winDet="itemdet";invDouble(k)}return}if(!b)return;const a=b.dataset.act;
   if(/^is(tab|v|arch|slot|pick|pickx|picklv|pickclr)?$/.test(a)){isClick(a,b);return}
   if(a==="uimode"){S.uiMode=b.dataset.v;applyUiMode();renderWin();save()}
   else if(a==="nav")navTo(b.dataset.w);
@@ -11693,7 +11781,7 @@ function winClick(e){if(_lpEat){_lpEat=false;return}const b=e.target.closest("[d
     if(invMulti){const e=invFind(k);if(e&&e.lock&&!invPick.has(k)){AUD.sfx("err");toast(t("inf_locked_t"));return}invPick.has(k)?invPick.delete(k):invPick.add(k);renderWin()}
     else if(dbl){invSel=k;eqSel=null;winDet="itemdet";invDouble(k)}
     else if(invSel===k&&winDet){invSel=null;winDet=null;renderWin()}else{invSel=k;eqSel=null;invQ=1;invArm=null;winDet="itemdet";renderWin()}}
-  else if(a==="infdbl"){const k=b.dataset.k,now=performance.now();if(k===_dblK&&now-_dblT<380){_dblT=0;if(k[0]!=="e")invDouble(k)}else{_dblK=k;_dblT=now;_dblXY=[e.clientX,e.clientY]}}
+  else if(a==="infdbl"){const k=b.dataset.k,now=performance.now();if(k===_dblK&&now-_dblT<380){_dblT=0;if(k[0]!=="e")invDouble(k);else{_dblK=null;unequipSlot(k.slice(2));renderWin()}}else{_dblK=k;_dblT=now;_dblXY=[e.clientX,e.clientY]}}
   else if(a==="invlock")invToggleLock()
   else if(a==="detcmp"){detCmp=!detCmp;renderWin()}
   else if(a==="invmulti"){invMulti=!invMulti;invPick.clear();invSel=null;renderWin()}
@@ -11707,7 +11795,11 @@ function winClick(e){if(_lpEat){_lpEat=false;return}const b=e.target.closest("[d
   else if(a==="invrefine")refineUid(invSel.slice(2))
   else if(a==="unequip")unequipSlot(b.dataset.s)
   else if(a==="eqrefine"){if(S.equip[b.dataset.s])refineUid(S.equip[b.dataset.s].uid)}
-  else if(a==="eqsel"){const sl=b.dataset.s;if(eqSel===sl){eqSel=null;winDet=null}else if(S.equip[sl]){eqSel=sl;invSel=null;winDet="itemdet"}else{eqSel=null;winDet=null;toast(`${t("sl_"+sl)} · ${t(HAS_ITEMS.has(sl)?"eq_empty":"eq_soon")}`)}renderWin()}
+  else if(a==="tbmock"){AUD.sfx("click");toast(t("tb_mock_t"))}
+  else if(a==="eqsel"){const sl=b.dataset.s,now=performance.now();
+    if(_dblK==="e:"+sl&&now-_dblT<380&&S.equip[sl]){_dblK=null;_dblT=0;unequipSlot(sl);renderWin();return}   // v23k: double-click (double-tap) a worn piece takes it off
+    _dblK=S.equip[sl]?"e:"+sl:null;_dblT=now;_dblXY=[e.clientX,e.clientY];
+    if(eqSel===sl){eqSel=null;winDet=null}else if(S.equip[sl]){eqSel=sl;invSel=null;winDet="itemdet"}else{eqSel=null;winDet=null;toast(`${t("sl_"+sl)} · ${t(HAS_ITEMS.has(sl)?"eq_empty":"eq_soon")}`)}renderWin()}
   else if(a==="style")toast(t("style_soon"))
   else if(a==="trial")trialGo()
   else if(a==="pick"){const v=b.dataset.v;if(pickArm!==v){pickArm=v;renderWin();return}pickArm=null;chooseArchetype(v)}
