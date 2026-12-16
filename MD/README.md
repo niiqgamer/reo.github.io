@@ -51,7 +51,10 @@
 - Equipment: 12 gear types (14 worn positions) × 5 rarities × tiers (Beginner Lv 1 and 10; archetypes Lv 10–50 in steps of 10) = **1,320** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
 
-## Changes in v24a (this update)
+## Changes in v24b (this update)
+- **Menu button opens the tablet.** In landscape the REO Pad (3 × 3 menu) is gone because it repeated the tablet tabs. The **Menu** button at the bottom right stays (bigger) and lifts My Tablet straight away, on the last tab used. Portrait keeps the bottom bar. See `UI-UX.md` §32.
+
+## Changes in v24a
 - **Character Stats:** the Base Lv / Job Lv / HP / SP bar box is gone; the page now starts with stat points, then the basic stats. Level and Job Lv still show on the character card.
 - **Character Stats:** the title and guild rows at the bottom are gone. Reset sits alone at the far right and asks first; the first reset is free, then 1,000,000 Scandium each (`S.stResets`).
 - **Titles (mockup):** four titles; tap the Title pill to pick one in a small pop-up. The shown title goes in front of the name as "[Title] Name" on the card and on the hero's name tag (`S.title`). Bonuses do not apply yet.

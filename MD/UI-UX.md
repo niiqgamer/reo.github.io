@@ -770,6 +770,8 @@ Status effects on monsters are drawn in `drawMon` (helpers `stRecolor`, `stIceBa
 
 ## 32. Menu tablet (v23i, test)
 
+> **v24b (NIIQ): the REO Pad is retired in landscape.** It repeated the tabs of My Tablet. Bottom right there is now only the **Menu** button (`#menuTog.pad-tog.big`: 44 px tall, tablet icon + "Menu" / "เมนู" / "メニュー"). A tap lifts **My Tablet** straight away on the last tab used (`tabLast`, Character Stats at first); while the tablet is up, a tap beside it (where the button is) lowers it. `#botR` always has `menu-off`, so `#pad` is never shown in landscape; `S.menuHide` is no longer used. Portrait is unchanged (8-button bottom bar). The notes below describe the old pad.
+
 In landscape the 3 × 3 menu sits on a handheld tablet, **REO Pad** (`#pad` → `.pad-scr` → `#menu`). The bezel is always dark navy; the screen uses `--panel`, so it follows Light / Dim. The screen's top line shows the name (`t("pad_name")`), the clock (same text as the clock island) and a battery.
 
 - **Lift** (`S.menuHide` false, `#pad.lift`, about 1 s): the tablet swings up from below the screen edge (`padUp`: perspective rotateX 64° → −7° → 0, small overshoot), the screen turns on with a CRT line (`.pad-line`), then the top line and the 8 buttons pop in one by one (45 ms apart). Sound `padUp`.

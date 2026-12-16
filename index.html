@@ -1244,6 +1244,8 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 #menuTog.pad-tog{height:30px;padding:0 11px 0 9px;font-weight:600;color:var(--ink)}
 #menuTog.pad-tog svg{width:17px;height:17px}
 #botR:not(.menu-off) #menuTog.pad-tog{height:24px;padding:0 8px}
+#menuTog.pad-tog.big{height:44px;padding:0 18px 0 14px;gap:8px;border-radius:16px;font-size:14px;font-weight:700}   /* v24b: the one menu entry in landscape */
+#menuTog.pad-tog.big svg{width:21px;height:21px}
 .P #pad,.P .pad-scr,.P #botR.menu-off #pad{display:contents}
 .P .pad-top,.P .pad-line,.P #pad::before,.P #pad::after,.P .pad-scr::after{display:none}
 .P #pad #menu{background:var(--panel);border:1px solid var(--line);border-bottom:0;box-shadow:var(--shadow);border-radius:16px 16px 0 0;padding:4px 4px 6px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
@@ -11460,6 +11462,7 @@ const TB_PAGE={
 function tabRender(){
   tabHead();
   const scr=$("#tabScr"),old=scr.querySelector(".tb-body"),key=winId+"|"+(winId==="inv"?invTab:""),top=old&&_tabKey===key?old.scrollTop:0;
+  if(TAB_KEYS.has(winId))tabLast=winId==="status"?"char":winId;
   const own=TB_PAGE[winId==="status"?"char":winId],[strip,body,foot]=own?own():["",WIN[winId](),""];
   const inv=winId==="inv",de=inv&&detEntry();
   infLoose=true;
@@ -12300,19 +12303,19 @@ function updateAnn(dt){
 /* ---- menu: collapsible in landscape ---- */
 function applyUiMode(){const r=document.documentElement;if(S.uiMode==="light")r.dataset.theme="light";else if(S.uiMode==="dim")r.dataset.theme="dark";else delete r.dataset.theme;tabSkinApply();if(uiPop)popRender()}   // v24a: the tablet follows it too
 if(window.matchMedia){const mq=matchMedia("(prefers-color-scheme: dark)");const f=()=>{if(S.uiMode==="system")applyUiMode()};mq.addEventListener?mq.addEventListener("change",f):mq.addListener&&mq.addListener(f)}
-function applyMenuState(anim){
+/* v24b (NIIQ): in landscape the REO Pad is gone; the "Menu" button lifts My Tablet straight away (last tab used, Character Stats first).
+   Portrait keeps the 8-button bottom bar (.P #botR.menu-off #menu stays a grid). */
+let tabLast="char";
+function applyMenuState(){
   const r=$("#botR"),p=$("#pad"),b=$("#menuTog");
-  b.classList.add("pad-tog");b.innerHTML=S.menuHide?`${svg("tablet")}<span>${t("menu_open")}</span>`:svg("chevD");b.title=t(S.menuHide?"menu_open":"menu_hide");
-  if(!anim){p.classList.remove("lift","drop");r.classList.remove("pad-dropping");r.classList.toggle("menu-off",!!S.menuHide);return}
-  p.classList.remove("lift","drop");r.classList.remove("pad-dropping");void p.offsetWidth;
-  if(!S.menuHide){r.classList.remove("menu-off");p.classList.add("lift");AUD.sfx("padUp")}
-  else{p.classList.add("drop");r.classList.add("pad-dropping");AUD.sfx("padDown")}
+  b.classList.add("pad-tog","big");b.innerHTML=`${svg("tablet")}<span>${t("menu_open")}</span>`;b.title=t("menu_open");
+  p.classList.remove("lift","drop");r.classList.remove("pad-dropping");r.classList.add("menu-off");
 }
 $("#pad").addEventListener("animationend",e=>{if(e.target!==e.currentTarget)return;const p=e.currentTarget;
   if(e.animationName==="padDown"){p.classList.remove("drop");$("#botR").classList.remove("pad-dropping");if(S.menuHide)$("#botR").classList.add("menu-off")}
   else if(e.animationName==="padUp")setTimeout(()=>p.classList.remove("lift"),700)});
 $("#mmWorld").addEventListener("click",()=>{if(winId==="worldmap")closeWin();else openWin("worldmap")});
-$("#menuTog").addEventListener("click",()=>{S.menuHide=!S.menuHide;applyMenuState(true);save()});
+$("#menuTog").addEventListener("click",()=>{if(tabOn&&winId&&!tabDropping)closeWin();else openWin(TAB_KEYS.has(tabLast)?tabLast:"char")});
 
 /* ---- closing the game: save state, and remember when idle was left running ---- */
 function onLeave(){
