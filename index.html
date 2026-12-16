@@ -1407,10 +1407,6 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 .tb-sd{display:flex;justify-content:space-between;gap:8px;padding:6px 11px;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1px var(--tl);font-size:12.5px}
 .tb-sd span{color:var(--ti2)}.tb-sd b{font-weight:800}
 /* character page */
-.tb-box{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1px var(--tl)}
-.tb-lvrow{display:grid;grid-template-columns:62px 34px 1fr 110px;align-items:center;gap:8px;font-size:13px}
-.tb-lvrow span{color:var(--ti2);font-weight:700}.tb-lvrow b{font-size:17px}.tb-lvrow em{font-style:normal;text-align:right;color:var(--ti2);font-weight:700}
-.tb-xp{height:12px;border-radius:6px;background:#efe5ea;overflow:hidden}.tb-xp i{display:block;height:100%;border-radius:inherit;background:var(--xc)}
 .tb-list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
 .tb-li{display:flex;align-items:center;justify-content:space-between;height:44px;padding:0 14px;border-radius:14px;border:0;background:#fff;box-shadow:inset 0 0 0 1px var(--tl);color:var(--ti);font:inherit;font-weight:700;cursor:pointer}
 .tb-li span{display:flex;align-items:center;gap:8px}.tb-li svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -11288,15 +11284,12 @@ function tbChar(slots){
    <div class="tb-ttl"><span>${t("tb_title")}</span><button class="tb-ttl-v" data-act="tbmock" title="${t("tb_mock_t")}"><b>${t("tb_title_mock")}</b><small>${t("tb_title_mock_b")}</small></button></div></section>`;
 }
 const tbCur=()=>`<div class="tb-cur"><span><i class="tb-coin sc"></i><b>${num(S.sc)}</b> Scandium</span><em></em><span><i class="tb-coin y"></i><b>${num(S.y)}</b> Yttrium</span></div>`;
-const tbBar=(lbl,v,a,b,c,txt)=>`<div class="tb-lvrow"><span>${lbl}</span><b>${v}</b><div class="tb-xp" style="--xc:${c}"><i style="width:${Math.max(0,Math.min(100,a/b*100))}%"></i></div><em>${txt}</em></div>`;
 const TB_PAGE={
  char:()=>{   /* v23i: Character Stats = the old Character and Status pages in one */
-  const d=pd(),jmax=S.jlv>=jcap(),en=need(S.lv),jn=jneed(S.jlv),[top,stats,foot]=TB_PAGE.status();
-  const box=`<div class="tb-box">${tbBar("Base Lv",S.lv,S.exp,en,"#7a63c8",(S.exp/en*100).toFixed(1)+"%")}${tbBar("Job Lv",S.jlv,jmax?1:S.jexp,jmax?1:jn,"#d98a3a",jmax?"MAX":(S.jexp/jn*100).toFixed(1)+"%")}
-    ${tbBar("HP","",S.hp,d.maxHP,"#e0566a",`${num(Math.round(S.hp))} / ${num(d.maxHP)}`)}${tbBar("SP","",S.sp,d.maxSP,"#3f8fe0",`${num(Math.round(S.sp))} / ${num(d.maxSP)}`)}</div>`;
+  const [top,stats,foot]=TB_PAGE.status();   /* v24a: Base / Job EXP and HP / SP bars removed (NIIQ) */
   const list=`<div class="tb-list"><button class="tb-li" data-act="title"><span>${svg("sparkle")}${t("lt_notitle")}</span><em>${t("soon")}</em></button>
     ${S.guild?`<button class="tb-li" data-act="nav" data-w="social"><span>${svg("castle")}${esc(S.guild.name)}</span></button>`:`<button class="tb-li" data-act="guildsoon"><span>${svg("castle")}${t("lt_noguild")}</span><em>${t("soon")}</em></button>`}</div>`;
-  return [top,box+`<div class="tb-sec">${t("lt_basic_st")}</div>`+stats+list,foot]},
+  return [top,`<div class="tb-sec">${t("lt_basic_st")}</div>`+stats+list,foot]},
  inv:()=>{
   const all=invEntries(),x=invPickTotal(),used=invSlots(),mx=invMax();
   const chips=[["all"],...INV_TABS].map(([k])=>`<button class="tb-chip${invTab===k?" on":""}" data-act="invtab" data-v="${k}">${t("inv_t_"+k)}</button>`).join("");

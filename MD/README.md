@@ -51,7 +51,10 @@
 - Equipment: 12 gear types (14 worn positions) × 5 rarities × tiers (Beginner Lv 1 and 10; archetypes Lv 10–50 in steps of 10) = **1,320** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
 
-## Changes in v24 (this update)
+## Changes in v24a (this update)
+- **Character Stats:** the Base Lv / Job Lv / HP / SP bar box is gone; the page now starts with stat points, then the basic stats. Level and Job Lv still show on the character card.
+
+## Changes in v24
 - **Gear tiers every 10 levels.** Beginner gear at Lv 1 and Lv 10 only. Archetype gear at Lv 10, 20, 30, 40 and 50, with all five star rarities at each tier. Drops use the monster's level rounded down to a multiple of 10. The wiki Equipment tab has tier pills per class. Count: 1,320 pieces.
 - **Affixes follow the base.** Physical gear (Beginner, Fighter, Ranger) rolls ATK / ATK% / CRIT / HIT and STR-DEX-AGI; magic gear (Spellcaster, Supporter) rolls MATK / MATK% / INT / SP / HP. The class's primary stat is weighted ×3. `affWeights()`, `pickAff()`.
 - **Icons redesigned.** All 56 stackable items and all 60 gear designs (12 types × 5 classes) are new. Gear shows its part (head, body, weapon …) in its class palette, and the potions are coloured by what they restore. `images/items/` and `wiki.html` are regenerated from the same art.
