@@ -259,3 +259,10 @@ Window layout: `UI-UX.md` §19. Rule changes:
 - **Cash tab:** empty until v24g; now it holds the costumes (see §6).
 - **Superseded:** the "drop tier" rules in the v19, v22 and v23f sections still apply, except that Beginner now drops at Lv 1 or 10 only (not at every level).
 
+## v24l: better / worse arrows on gear cells (NIIQ)
+
+- Every equipment piece **of your own class** in the bag shows a small triangle in the **top-left corner** of its Inventory cell (both the tablet grid and the classic window): **green ▲** = wearing it would raise your **CP**, **red ▼** = it would lower your CP, no mark = no change. Other classes' pieces get no arrow (you cannot wear them). A level- or stat-locked piece of your class still gets its arrow, so you can see an upgrade coming.
+- How it is worked out: CP with the piece swapped in (the slot `equipSlotOf` would use) minus CP now (`cpV`, the number on the character card). Paired types (wrist, finger) are compared with an empty slot of the pair if there is one, otherwise with the worn piece whose swap gains the most.
+- A lock badge moves under the arrow (top-left, 15 px lower).
+- Code: `gCmpMark(e)` (cached per piece + refine + class + level + stats + worn set; at most 24 ms of CP work per render, the rest is done on the next tick and the window redraws), `gCellMark(e)` (also adds `gc-<class>`, `mine` / `other` and `--cc` = class colour to the cell, ready for a stronger class look), `gearMods(eq)` now takes an optional worn set. Strings `inv_better` / `inv_worse` (tooltips). CSS `.gc-arr.up` / `.gc-arr.down`.
+
