@@ -54,6 +54,7 @@
 ## Changes in v24l (this update)
 - **Better / worse arrows on gear (NIIQ).** In the Inventory, every piece of your own class shows a green ▲ (wearing it raises your CP) or a red ▼ (it lowers your CP) in the top-left corner of its cell; other classes' pieces get none. Compared by CP with the piece swapped in. `ITEMS.md` (v24l), `UI-UX.md`, wiki.
 - **Class stripe on gear (NIIQ, option C).** Every gear cell and worn slot has a stripe in its class colour on the left edge (Beginner grey, Fighter red, Ranger green, Spellcaster violet, Supporter amber), replacing the faint tile tint as the way to tell classes apart. Cells are laid out in rows (arrow or Lv / +refine on top, icon, stars) so nothing overlaps; a lock sits beside the icon. Worn slots in the tablet also got back their own style (it was dropped by a duplicate `style` attribute).
+- **Item Info card shadow (NIIQ).** The tablet's Item Info column now has the same bottom shadow and gradient as the other two cards, in light and dim mode. `UI-UX.md`.
 
 ## Changes in v24k
 - **Currencies renamed (NIIQ):** Scandium → **Byte**, Yttrium → **Token** (Japanese バイト / トークン; the short unit "Sc" in the UI is now the word). Saves keep `S.sc` / `S.y`, so balances carry over. The unit words come from `t("cur_sc")` / `t("cur_y")`. The No Arrow icon's element tile reads "B 8". The Scandium Crystal quest item keeps its name. `ECONOMY.md` §1.

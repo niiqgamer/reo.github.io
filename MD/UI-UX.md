@@ -829,4 +829,4 @@ In landscape the menu pages no longer open as separate windows. They open on one
 
 - Gear cells (bag) and worn slots have a 5 px **class-colour stripe** on the left edge (Beginner grey, Fighter red, Ranger green, Spellcaster violet, Supporter amber). Own-class gear in the bag shows a **green ▲** (CP goes up if you wear it) or a **red ▼** (CP goes down) at the top left, right of the stripe. Other classes' gear has no arrow.
 - Gear cell rows: top row = arrow or Lv (left) and +refine (right); then the icon (30 px in the tablet); then the stars. A lock sits on the left beside the icon, which moves right. Nothing overlaps in the tablet grid, the classic Inventory or the worn slots. Rules and code: `ITEMS.md` (v24l).
-
+- **Item Info column shadow (NIIQ).** In the tablet's Inventory the Item Info column (`.tb-col`) had no card shadow, so its bottom edge looked unfinished next to the character card and the page card. It now uses the same `0 4px 0` shadow, top highlight and gradient as `.tb-main`, in light and dim. Checked in light (cream screen) and dim (night screen) with the stripe and arrows.
