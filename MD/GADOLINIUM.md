@@ -18,7 +18,7 @@ Grid **98 × 98** tiles (2× the old 49 × 49 town). Center **(49, 49)**; spawn 
 | Gadolinium Crystal monument | center (49, 49), blocked radius 4.4 | About 2× the old crystal: 3-tier round dais with rune bands, 4 crystal pylons feeding light arcs, the original four-face crystal scaled 2.8× and floating, rune rings, orbiting shards, light beam, pulse ring. Interactable |
 | Market ring | 8 stalls at radius 14.5 between the roads | Striped awnings |
 | Adventurers’ Guild | x 26, y 26, 5 × 4 | Flag on roof |
-| Tool Dealer | x 58, y 30, 3 × 3 | Scandium shop |
+| Tool Dealer | x 58, y 30, 3 × 3 | Byte shop |
 | Silver Moon Inn | x 60, y 58, 4 × 4 | Two stories |
 | Ironhart Forge | x 30, y 58, 4 × 3 | Chimney smoke |
 | Houses | 10 houses, 3 × 3 each (see `HOUSES` in `buildTown`) | Varied roofs |
@@ -39,7 +39,7 @@ The ground texture is drawn in chunks of up to 2048 px (`groundGen` / `groundChu
 | ID | Name (EN / TH) | Anchor tile | Role |
 |---|---|---|---|
 | `lumi` | Guide Lumi / ผู้นำทาง ลูมิ | (55, 43), beside the monument | Starter quest giver |
-| `bors` | Bors the Merchant / พ่อค้าบอร์ส | (61, 36), Tool Dealer path | Potions, Scandium shop |
+| `bors` | Bors the Merchant / พ่อค้าบอร์ส | (61, 36), Tool Dealer path | Potions, Byte shop |
 | `veyra` | Captain Veyra / กัปตันเวย์รา | (37, 62), Forge path | Combat and idle tips |
 | `helper` | Archetype Helper Sera / ผู้แนะแนวอาร์คีไทป์ เซร่า | (57, 63), Inn path | Teaches the 4 archetypes; takes the Archetype Trial turn-in (the trial starts automatically at Job Lv 10 with Basic Skill Lv 10) |
 | `narvis` | Narvis / นาร์วิส (role tag POCKET DIMENSION) | (41, 57), west edge of the plaza (`NARVIS_AT`) | Opens the Pocket Dimension (personal storage) for Basic Skill Lv 5+ (`ITEMS.md` §7). Every main town gets its own Narvis |

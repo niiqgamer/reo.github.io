@@ -322,18 +322,18 @@ Five new Ranger skills, written to this standard. **v22b: they are the whole Ran
 | MAX Lv | 5 |
 | Skill Requirement | – |
 | Skill Form | Passive |
-| Detail | ลูกธนูที่ทำมาจากแร่ Rare Earth นั้นหายากยิ่ง เหล่าบรรพบุรุษแห่ง Ranger จึงได้เล่นแร่แปรธาตุ จนเจอวิธีการที่จะยิงลูกธนูแต่ละดอกออกไป โดยไม่ต้องถือลูกธนูเลยสักดอก นั่นคือการยิงออกไปด้วยลูกธนู Scandium |
+| Detail | ลูกธนูที่ทำมาจากแร่ Rare Earth นั้นหายากยิ่ง เหล่าบรรพบุรุษแห่ง Ranger จึงได้เล่นแร่แปรธาตุ จนเจอวิธีการที่จะยิงลูกธนูแต่ละดอกออกไป โดยไม่ต้องถือลูกธนูเลยสักดอก นั่นคือการยิงออกไปด้วยลูกธนู Byte |
 
 | Lv | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
-| Scandium per arrow (v22d) | 20 | 16 | 12 | 8 | 4 |
+| Bytes per arrow (v22d) | 20 | 16 | 12 | 8 | 4 |
 | (v21f–v22c) | 20 | 18 | 15 | 13 | 10 |
 
 Built as (`NA_SC`, `payArrows`):
-- Every arrow that **leaves the bow** costs Scandium: a basic attack 1, Double Strafe 2, Arrow Shower / Piercing Shot / Aim Strike / Aiming Shower 1. The extra arrows of an Aim Strike split come out of the same arrow and cost nothing more (⚠ assumption).
-- Not enough Scandium = the shot does not happen (basic attack or skill; no SP is spent on a skill); a toast says so (at most every 3 s).
+- Every arrow that **leaves the bow** costs Bytes: a basic attack 1, Double Strafe 2, Arrow Shower / Piercing Shot / Aim Strike / Aiming Shower 1. The extra arrows of an Aim Strike split come out of the same arrow and cost nothing more (⚠ assumption).
+- Not enough Bytes = the shot does not happen (basic attack or skill; no SP is spent on a skill); a toast says so (at most every 3 s).
 - ⚠ **A Ranger without No Arrow shoots for free.** Arrow items do not exist yet, so there is nothing to spend. Once arrows exist, a Ranger without No Arrow should need them.
-- Idle: the session summary shows Scandium net of arrows. Offline idle subtracts the arrows the simulator shot (`aph`, arrows per hour) × the cost; the wallet never goes below 0.
+- Idle: the session summary shows Bytes net of arrows. Offline idle subtracts the arrows the simulator shot (`aph`, arrows per hour) × the cost; the wallet never goes below 0.
 
 ## 3k. Ranger Mastery (passive)
 | | |
@@ -442,18 +442,18 @@ Same method. The Ranger loses the distance bonus (+2% per tile beyond 3, up to +
 | Lv 35, Ruins | 12.0 · 181 · 1 d | 12.0 · 200 · 3 d | **7.3 · 138 · 3.3 d** | 13.7 · 200 · 1 d |
 | **CP Lv 10 / 20 / 30** | 598 / 1,090 / 1,576 | 656 / 1,044 / 1,761 | **510 / 789 / 1,196** | 233 / 546 / 971 |
 
-**⚠ v22b leaves the Ranger weaker:** CP Lv 30 −32% (1,761 → 1,196; Fighter 1,576), Ruins DPS 200 → 138. Only packs hold up (splash). Scandium also gets worse, because more arrows are needed per kill (table below). Open for NIIQ: give some of it back (for example base range 12, the distance bonus as part of Ranger Mastery, or more ATK on Aim Strike).
+**⚠ v22b leaves the Ranger weaker:** CP Lv 30 −32% (1,761 → 1,196; Fighter 1,576), Ruins DPS 200 → 138. Only packs hold up (splash). Bytes also get worse, because more arrows are needed per kill (table below). Open for NIIQ: give some of it back (for example base range 12, the distance bonus as part of Ranger Mastery, or more ATK on Aim Strike).
 
 ### Balance check (simulator, v22d)
-v22d changes (NIIQ): No Arrow 20 / 16 / 12 / 8 / 4 Sc per arrow; Ranger Mastery range +1 at Lv 1, 6, 10 (range 12 at Lv 10, the range Eagle Eye used to give). The spec sheet for this pass listed Aim Strike at SP 12–20; the game keeps **SP 10** (NIIQ's previous decision) until NIIQ confirms. With SP 12–20 the Ranger is weaker still: CP Lv 30 1,145, Ruins 5.0 kills · 123 DPS · 4 deaths, packs of 3 68 kills · 82 DPS.
+v22d changes (NIIQ): No Arrow 20 / 16 / 12 / 8 / 4 Bytes per arrow; Ranger Mastery range +1 at Lv 1, 6, 10 (range 12 at Lv 10, the range Eagle Eye used to give). The spec sheet for this pass listed Aim Strike at SP 12–20; the game keeps **SP 10** (NIIQ's previous decision) until NIIQ confirms. With SP 12–20 the Ranger is weaker still: CP Lv 30 1,145, Ruins 5.0 kills · 123 DPS · 4 deaths, packs of 3 68 kills · 82 DPS.
 
 Damage does not move (CP Lv 10 / 20 / 30 = 510 / 789 / 1,196, same as v22b): the simulator places a ranged fighter at min(range, 8) tiles, so range above 8 does not show there. In the game, range 12 gives about 1.3 more tiles of free shots before a monster arrives than range 9 did with the old distance bonus gone. **⚠ The Ranger stays about 24% below the Fighter (CP 1,196 vs 1,576; Ruins DPS 138 vs 181)**: what the old kit gave and v22d does not give back is the distance bonus (+2% per tile beyond 3, up to +18%), +5% crit, and Double Strafe / Piercing Shot as SP-cheap damage.
 
-**Scandium is now positive everywhere at No Arrow Lv 5** (4 Sc per arrow): net per hour Field 01 +1.5k, Field 02 +4.2k, Field 03 +18.6k, Geosyncline +14.9k, Ruins +11.8k. At Lv 1 (20 Sc) it is still negative everywhere (table below).
+**Bytes is now positive everywhere at No Arrow Lv 5** (4 Bytes per arrow): net per hour Field 01 +1.5k, Field 02 +4.2k, Field 03 +18.6k, Geosyncline +14.9k, Ruins +11.8k. At Lv 1 (20 Bytes) it is still negative everywhere (table below).
 
-**⚠ Scandium cost against income** (simulator, 600 s × 3 seeds, kills and arrows per hour; income = average monster Scandium, no drops sold):
+**⚠ Bytes cost against income** (figures from before v24k; monster Byte drops are now Level × 1–2, so income is lower than shown) (simulator, 600 s × 3 seeds, kills and arrows per hour; income = average monster Bytes, no drops sold):
 
-| Map (Lv) | Kills/h | Arrows/h (per kill) | Income Sc/h | Net at 10 Sc/arrow (No Arrow 5) | Net at 20 Sc/arrow (No Arrow 1) |
+| Map (Lv) | Kills/h | Arrows/h (per kill) | Income Bytes/h | Net at 10 Bytes/arrow (No Arrow 5) | Net at 20 Bytes/arrow (No Arrow 1) |
 |---|---|---|---|---|---|
 | Field 01 (10) | 620 | 1,220 (2.0) | 6,407 | **−5,793** | **−17,993** |
 | Field 02 (20) | 504 | 1,756 (3.5) | 11,256 | **−6,304** | **−23,864** |
@@ -461,7 +461,7 @@ Damage does not move (CP Lv 10 / 20 / 30 = 510 / 789 / 1,196, same as v22b): the
 | Geosyncline (30) | 152 | 3,116 (20.5) | 27,360 | **−3,800** | **−34,960** |
 | Ruins (35) | 82 | 3,022 (36.9) | 23,917 | **−6,303** | **−36,523** |
 
-(v22b, old Ranger skills removed.) So a Ranger with No Arrow loses Scandium on Field 01–02 even at Lv 5, only just breaks even on the Geosyncline and Ruins at Lv 5, and loses on every map at Lv 1. Every other archetype keeps all of it. See `ECONOMY.md`.
+(v22b, old Ranger skills removed.) So a Ranger with No Arrow loses Bytes on Field 01–02 even at Lv 5, only just breaks even on the Geosyncline and Ruins at Lv 5, and loses on every map at Lv 1. Every other archetype keeps all of it. See `ECONOMY.md`.
 
 ## 3o. Fighter skills (v22e, from NIIQ)
 Five Fighter skills. Weapon Mastery becomes **Weapons Mastery** (Lv 1–10). **v22g:** the old Fighter skills (Power Strike, Whirlwind Cleave, Crushing Blow, War Cry, Iron Body) and Momentum are removed (old saves get the points back; their hotbar slots clear). Forbear needs Gaslighting Lv 3 (`SKREQ`); the others need nothing. The five cost 50 points at max; a C1 Fighter has 49.
@@ -677,7 +677,7 @@ New side effect of stopping fireballs when the target dies: CP counts damage dea
 
 ## 7. ⚠ Open items
 1. Max level and per-level effects of the old prototype skills (one level each; none of them is in a skill tree any more). Every Spellcaster, Ranger (v21f), Fighter (v22e) and Supporter (v22i) skill has levels.
-1d. Ranger v21f–v22b (§3i–3n): v22b Ranger is weaker after the old skills left (CP −32%); Scandium negative on most maps; Aim Strike "in total" read as shared between split arrows (single target it is slightly worse than shooting); the Scandium cost of No Arrow against monster Scandium; whether the old Ranger skills stay; "ATK +X%" read as X% ATK; free arrows without No Arrow.
+1d. Ranger v21f–v22b (§3i–3n): v22b Ranger is weaker after the old skills left (CP −32%); Bytes negative on most maps; Aim Strike "in total" read as shared between split arrows (single target it is slightly worse than shooting); the Bytes cost of No Arrow against monster Bytes; whether the old Ranger skills stay; "ATK +X%" read as X% ATK; free arrows without No Arrow.
 1a. Freeze / Petrifaction / Burning time, the Burning damage over time (10% MATK/s, §3h; soft MDEF often cuts it to 1 on low-MATK characters), the exact MDEF / LUK resistance, boss immunity (§3h).
 1c. Spellcaster CP fell about 20% with the v20.18 spells (§3h), and about 20% again with v23c (§3h), while kills went up.
 1e. v23c: Lightning Spear per spear (§3f) makes the Spellcaster the fastest killer by a wide margin (§3h); watch it once gear is in.

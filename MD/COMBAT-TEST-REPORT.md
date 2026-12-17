@@ -66,7 +66,7 @@ Calibrated with the simulator before wiring into the game.
 - Requirements: Lv 12 cannot equip a Lv 30 piece, the class check and the stat check all block correctly.
 - Gear effect: an Epic Lv 30 weapon raises CP from 1,343 to 2,113.
 - Refine: success raises the piece by 1; the fee and the ore are used every attempt.
-- Sell 5 claws → 45 Sc. Quest items cannot be sold or discarded. Discard needs a second tap.
+- Sell 5 claws → 45 Bytes. Quest items cannot be sold or discarded. Discard needs a second tap.
 - Class change moves the old class's gear to the bag.
 - Consumables: Greater Red Potion heals; Ember Root sets the ATK buff.
 - Regression: the archetype trial, the boss fight (loot and quest completion), auto-quest, portals and auto-idle all still pass.
@@ -89,12 +89,12 @@ Calibrated with the simulator before wiring into the game.
 ## 10. v17: UI rebuild (in-game checks)
 - Monster panel: hidden when not fighting; shows name, Lv, element and live HP; the trail runs ahead of the red bar while HP drops; Elite tag; hides about 5 s after combat.
 - Map name: visible on entering, hidden after about 5 s (landscape included; this was a bug).
-- **Live updates (open window, nothing reopened):** Inventory gains and loses items; the item detail window closes when its item is gone; Status kills; Quests list and progress (4/15); Cash Shop buttons enable when Yttrium arrives.
-- Cash Shop: capacity 100 → 120 and Yttrium 100 → 60 on a pack; maximum 500.
+- **Live updates (open window, nothing reopened):** Inventory gains and loses items; the item detail window closes when its item is gone; Status kills; Quests list and progress (4/15); Cash Shop buttons enable when Tokens arrives.
+- Cash Shop: capacity 100 → 120 and Tokens 100 → 60 on a pack; maximum 500.
 - Inventory: 50 cells per page; 120 items = 3 pages; sort order checked (equipment by slot, then name); the window height is identical across tabs.
 - Idle: toggle on/off; no panel under the player card; stopping opens the summary; the gear button opens Idle Settings.
 - Announcements: system, then GM, queued one after another. Menu collapse is saved.
-- Teleport: cost 150/300/450 from Town; unvisited maps blocked even with a forced click; teleport from Town to Field 02 costs 300 Sc and arrives on a walkable spot; blocked when Scandium is short.
+- Teleport: cost 150/300/450 from Town; unvisited maps blocked even with a forced click; teleport from Town to Field 02 costs 300 Bytes and arrives on a walkable spot; blocked when Bytes are short.
 - Navigation: for each of the 7 windows the bar lists the other windows only; Character opens a pair; the nav labels equal the menu labels; Esc and M keys.
 - **Phones:** for 8 windows the menu buttons were never covered (checked with element hit-testing); no navigation label is cut in English or Thai, on phone or desktop.
 - Regression (all pass): archetype trial and its button, auto stat refresh, auto-idle (stop is now the toggle), items, compare and multi-sell, gear rolls, abilities, boss fight, portals and auto-quest, the 10-slot model, and the three login test sets.
@@ -102,7 +102,7 @@ Calibrated with the simulator before wiring into the game.
 
 ## 11. v18 (in-game checks)
 - **Sound:** the audio context starts after the first tap; the music scheduler produces notes (16 to 19 in 1.5 s); the track changes with the map (town, field1, field2, field3); aggressive boss switches to the boss track and back when calm; 30 effects fired for a short sequence of menu, window, level up and pickup; Music off stops scheduling; Sound off silences effects.
-- **Layout:** the Idle button is exactly the hotbar slot size (46 and 44 px); the gear badge is on its top-right; CP and Scandium are on the same row of the player card; the menu is 9 buttons in 3 columns and 3 rows; the World Map button is in the top-right corner of the minimap; the zoom label is hidden.
+- **Layout:** the Idle button is exactly the hotbar slot size (46 and 44 px); the gear badge is on its top-right; CP and Bytes are on the same row of the player card; the menu is 9 buttons in 3 columns and 3 rows; the World Map button is in the top-right corner of the minimap; the zoom label is hidden.
 - **Windows:** Character and Status open alone; no navigation bar is shown; the wallet is in the Equipment window and follows the currencies live.
 - **Inventory:** tab order Consumable > Equipment > Material > Quest; the layout rows are as specified; the sort toggle cycles Name > Rarity > Sell price in Equipment and Name > Sell price elsewhere; 5-star rows do not overflow the cell.
 - **UI mode:** System, Light and Dim set the theme and are kept after a reload.

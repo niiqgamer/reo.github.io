@@ -24,11 +24,11 @@ First hunting map, reached through the **east gate portal** of Gadolinium.
 
 **Packs (v21c):** besides the scattered monsters, the map has 3 packs, one per kind (Lumite ×6, Crawlix ×5, Oculoth ×4, normal monsters, no Elites). Each pack gathers within 2.5 tiles of a centre picked at load inside that kind's zone (at least 8 tiles from portals, 14 tiles from the other packs), wanders only 3 tiles around it and respawns next to it. When one member is hit or spots you, every member within 10 tiles charges too.
 
-| ID | Name (EN / TH) | Lv | HP | ATK | DEF | Atk speed | Base / Job EXP | Scandium | Drop | Count | Zone (x) |
+| ID | Name (EN / TH) | Lv | HP | ATK | DEF | Atk speed | Base / Job EXP | Bytes | Drop | Count | Zone (x) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `lumite` | Lumite / ลูไมต์ — floating three-eyed jelly | 1 | 60 | 10 | 1 | 1.6 s | 20 / 14 | 3–7 | Lumite Gel 45% | 9 | 5–24 |
-| `crawlix` | Crawlix / ครอลลิกซ์ — crystal-backed crawler | 3 | 125 | 17 | 4 | 1.5 s | 42 / 30 | 6–12 | Crawlix Shard 35% | 7 | 17–36 |
-| `oculoth` | Oculoth / โอคูลอธ — floating rock eye | 6 | 250 | 32 | 7 | 1.8 s | 90 / 60 | 12–22 | Oculoth Lens 30% | 5 | 30–46 |
+| `lumite` | Lumite / ลูไมต์ — floating three-eyed jelly | 1 | 60 | 10 | 1 | 1.6 s | 20 / 14 | 1–2 | Lumite Gel 45% | 9 | 5–24 |
+| `crawlix` | Crawlix / ครอลลิกซ์ — crystal-backed crawler | 3 | 125 | 17 | 4 | 1.5 s | 42 / 30 | 3–6 | Crawlix Shard 35% | 7 | 17–36 |
+| `oculoth` | Oculoth / โอคูลอธ — floating rock eye | 6 | 250 | 32 | 7 | 1.8 s | 90 / 60 | 6–12 | Oculoth Lens 30% | 5 | 30–46 |
 
 All monsters: 8% chance of **Gadolinium Ore**. Respawn 8–15 s after death at a random point in their zone.
 

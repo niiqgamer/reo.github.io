@@ -9,7 +9,7 @@
 | STATUS.md | Effect icons and the status islands (FPS, ping, online, clock) |
 | CORE-LOOP.md | Progression loop, level caps, equipment and CP |
 | COMBAT-FORMULAS.md | Stats, damage, elements, monster → player, CP |
-| ECONOMY.md | Scandium, Yttrium, Lanthanum |
+| ECONOMY.md | Bytes, Tokens, Lanthanum |
 
 ## World
 | File | What it covers |
@@ -51,7 +51,11 @@
 - Equipment: 12 gear types (14 worn positions) × 5 rarities × tiers (Beginner Lv 1 and 10; archetypes Lv 10–50 in steps of 10) = **1,320** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
 
-## Changes in v24j (this update)
+## Changes in v24k (this update)
+- **Currencies renamed (NIIQ):** Scandium → **Byte**, Yttrium → **Token** (Japanese バイト / トークン; the short unit "Sc" in the UI is now the word). Saves keep `S.sc` / `S.y`, so balances carry over. The unit words come from `t("cur_sc")` / `t("cur_y")`. The No Arrow icon's element tile reads "B 8". The Scandium Crystal quest item keeps its name. `ECONOMY.md` §1.
+- **Every monster drops Bytes by Level (NIIQ):** normal **Level × rand(1, 2)**, Elite **Level × rand(3, 5)** (Elite Level = kind + 2); bosses drop like an Elite. Replaces the old per-monster `sc` ranges (Elites ×4). Lumite 3–7 → 1–2, Magnoculus 80–120 → 17–34, Pyromagus 825–1,245 → 48–96, Gadolith 1,000–1,600 → 60–100. Hunt rewards (kills × average × 1.6) and the Idle / offline estimate follow (e.g. Hunt: Lumite 120 → 36). Field docs, `QUESTS.md`, wiki.
+
+## Changes in v24j
 - **The Beginner's Slash is a dash strike (NIIQ).** After a 0.07 s wind-up the hero dashes straight through the target and 1.3 tiles past it (0.13 s), striking as it passes; a gold spear of light shoots out ahead and a gold trail with afterimages marks the path. The dash stops before walls, the map edge and portals. New pixel-hero pose: a forward thrust with a spear streak (keys 4–7). Damage is unchanged (150% ATK + 60% splash).
 - **Impact grows along the combo:** Hit 1 small white spark → Hit 2 more sparks, a blue ring, a brighter tick (`hit2`) → Slash gold sparks, two gold rings, a star flash, shake and hit-stop. `JOBS.md` §1b, `PIXEL-HEROES.md`, `AUDIO.md`, wiki.
 
@@ -63,13 +67,13 @@
 - **Wings in back views (NE / N / NW)** lie over the cape and clothes (NIIQ): the wings grow out of the back that faces the camera, so both wings are drawn wholly over the hero instead of partly behind the cape (no gaps of cape between the far wing's feathers in any flap frame). Front and side views are unchanged.
 
 ## Changes in v24g
-- **Costumes are cash items** (NIIQ). Each costume is an item (`cos_wingWhite`, `cos_staffCrystal`; `cash:1`) bought in the Shop's **Cash Shop** tab for Yttrium (wings 60, staff 80, placeholders). It goes into the bag's **Cash** tab, can be kept in storage and cannot be sold. Wear it by double-click or the **Wear** button in Item Info (it leaves the bag; the one it replaces comes back); take it off from the costume slot or the Costume tab and it goes back into the bag. Old saves: bought-but-not-worn costumes become bag items.
+- **Costumes are cash items** (NIIQ). Each costume is an item (`cos_wingWhite`, `cos_staffCrystal`; `cash:1`) bought in the Shop's **Cash Shop** tab for Tokens (wings 60, staff 80, placeholders). It goes into the bag's **Cash** tab, can be kept in storage and cannot be sold. Wear it by double-click or the **Wear** button in Item Info (it leaves the bag; the one it replaces comes back); take it off from the costume slot or the Costume tab and it goes back into the bag. Old saves: bought-but-not-worn costumes become bag items.
 - **Job rule:** Head, Clothes and Wings costumes fit every job; a weapon costume fits only its job, which alone can buy and wear it ("Please buy it on a Spellcaster character."). A job change sends a worn weapon costume of the old job back to the bag.
 - **Wings in NE / NW** spread beside the body instead of folding over the back (the wing plane turns 25° toward the back view).
-- Toasts are drawn above the tablet, so messages show while it is open. Settings → Other has a **+100 Yttrium (test)** button.
+- Toasts are drawn above the tablet, so messages show while it is open. Settings → Other has a **+100 Tokens (test)** button.
 
 ## Changes in v24f
-- **Frost Crystal Staff / คทาคริสตัลน้ำแข็ง in the Shop.** The weapon-costume test from v24e is now sold in the Shop's Costumes list (1,500 Scandium, placeholder) and worn from the Weapon costume slot. It is drawn only while the player is a Spellcaster (`COS.staffCrystal.job`), in place of the job's wooden staff, in all 8 directions, walking, sitting and hurt. In attack and cast poses it is swung with the hand (`frame.wpn` + `PXS.held`) and the spell flash leaves from its crystal head. Every simulated Spellcaster in town carries it.
+- **Frost Crystal Staff / คทาคริสตัลน้ำแข็ง in the Shop.** The weapon-costume test from v24e is now sold in the Shop's Costumes list (1,500 Bytes, placeholder) and worn from the Weapon costume slot. It is drawn only while the player is a Spellcaster (`COS.staffCrystal.job`), in place of the job's wooden staff, in all 8 directions, walking, sitting and hurt. In attack and cast poses it is swung with the hand (`frame.wpn` + `PXS.held`) and the spell flash leaves from its crystal head. Every simulated Spellcaster in town carries it.
 - `PXS` moved from `costume-staff.html` into `index.html` (the sheet gets it from `costume-sync.py`). `PXH.hand` gives the hand drop of a walk frame. Shop icon: `images/costume/staff-crystal.png`; in-game GIF: `images/costume/staff-crystal-game.gif`. The Character look setting text no longer mentions the removed classic drawing.
 
 ## Changes in v24e
@@ -78,7 +82,7 @@
 - **Weapon costume test: Crystal Staff** (`costume-staff.html`, not in the game yet). A pixel ice-crystal staff as tall as the character for the Spellcaster: the shaft behind the hand, the crystal head with crescent blades, floating shards and sparkles in front, 6 animation frames, 8 directions. `PXH.frame` takes a new `ng` flag that hides the job's own staff. Preview GIF: `images/costume/staff-crystal.gif`.
 
 ## Changes in v24d
-- **First costume in the game: Wings of Pure Light (pixel).** Sold in the Shop's Scandium tab under a new **Costumes** heading for 1,000 Scandium (placeholder); bought once, worn at once. The **COSTUME** box on the tablet character card works now: the Wings slot shows the worn wings and a tap takes them off or puts them back on; the old Character window's Costume tab lists owned costumes with Wear / Remove. Looks only, no stats. State `S.cos`. See `EQUIPMENT-SLOTS.md` §7.
+- **First costume in the game: Wings of Pure Light (pixel).** Sold in the Shop's Byte tab under a new **Costumes** heading for 1,000 Bytes (placeholder); bought once, worn at once. The **COSTUME** box on the tablet character card works now: the Wings slot shows the worn wings and a tap takes them off or puts them back on; the old Character window's Costume tab lists owned costumes with Wear / Remove. Looks only, no stats. State `S.cos`. See `EQUIPMENT-SLOTS.md` §7.
 - **Wings on the pixel hero (`PXW`).** The pixel style chosen from the costume test is now a module in `index.html`: 8 directions, flapping 8 frames a beat, following the walk bob and the sit / kneel drop, hidden while lying dead, layered behind and in front of the hero by depth; frames are cached (about 13 ms each) and pre-built one per drawn frame. Not drawn on the code-drawn hero or the head portraits. `costume-wings.html` now takes `PXW` from `index.html` too (`hero-poses-sync.py`). See `PIXEL-HEROES.md`.
 
 ## Changes in costume test 1
@@ -97,7 +101,7 @@
 
 ## Changes in v24a
 - **Character Stats:** the Base Lv / Job Lv / HP / SP bar box is gone; the page now starts with stat points, then the basic stats. Level and Job Lv still show on the character card.
-- **Character Stats:** the title and guild rows at the bottom are gone. Reset sits alone at the far right and asks first; the first reset is free, then 1,000,000 Scandium each (`S.stResets`).
+- **Character Stats:** the title and guild rows at the bottom are gone. Reset sits alone at the far right and asks first; the first reset is free, then 1,000,000 Bytes each (`S.stResets`).
 - **Titles (mockup):** four titles; tap the Title pill to pick one in a small pop-up. The shown title goes in front of the name as "[Title] Name" on the card and on the hero's name tag (`S.title`). Bonuses do not apply yet.
 - **Costume:** the four slots are Head, Clothes, Weapon and Wings (still mockups).
 - **Skills:** the tree is a 5 × 4 frame (20 tiles) that fits the tablet page. Skill Info for a tile in column 4 or 5 opens on the left so it does not cover the tile.
@@ -208,7 +212,7 @@
 - Balance: Fighter CP Lv 10 / 20 / 30 = 705 / 1,173 / 1,712 (was 598 / 1,090 / 1,576). Shield Mastery Lv 10 (−20% attack speed) costs pack damage: packs of 3 87 → 72 kills. `SKILL-SPEC.md` §3t.
 
 ## Changes in v22d
-- **No Arrow:** 20 / 16 / 12 / 8 / 4 Scandium per arrow (was 20 / 18 / 15 / 13 / 10). At Lv 5 the Ranger now makes Scandium on every map.
+- **No Arrow:** 20 / 16 / 12 / 8 / 4 Bytes per arrow (was 20 / 18 / 15 / 13 / 10). At Lv 5 the Ranger now makes Bytes on every map.
 - **Ranger Mastery:** range +1 tile at Lv 1, 6 and 10 (Lv 10: range 9 → 12). Skill text en / th / jp.
 - Aim Strike stays at SP 10 (the new spec sheet listed SP 12–20; ⚠ to confirm). Balance: CP unchanged (510 / 789 / 1,196); the Ranger is still ~24% under the Fighter. `SKILL-SPEC.md` §3n.
 
@@ -243,10 +247,10 @@
 - **Balance:** Ranger CP Lv 10 / 20 / 30 = 654 / 1,056 / 1,996 (v21f 640 / 1,065 / 1,614; Fighter 598 / 1,090 / 1,576). ⚠ At Lv 10 a basic shot under the buff averages ~6× a normal shot: Ruins DPS 407 (Fighter 181, Spellcaster 200). Ideas in `SKILL-SPEC.md` §3n balance check.
 
 ## Changes in v21f
-- **Five new Ranger skills** (from NIIQ, `SKILL-SPEC.md` §3i–3n; the old Ranger prototype skills stay): **No Arrow** (passive Lv 1–5: Scandium arrows, 20 / 18 / 15 / 13 / 10 Sc per arrow shot, no Scandium = no shot), **Ranger Mastery** (passive Lv 1–10: DEX, HIT, AGI +Lv), **Focusing** (Self Cast Lv 1–10: DEX and AGI +3–12% for 60–240 s, SP 25–70), **Aim Strike** (Lv 1–10: 100–200% ATK arrow, 20–40% chance to split into 2–7 arrows 0.1 s apart, 50% splash on 3 × 3, crit chance ×0.5, SP 12–25, GD 0.1 s), **Aiming Shower** (Lv 1–10: 160–250% ATK, pushes the target 2 tiles back incl. bosses, SP 20, FCT 0.1 s, GD 0.1 s). New **skill requirements** (`SKREQ`): the four need No Arrow Lv 1 / 3 / 5 / 5; locked tiles show what they need, Skill Info has a Requires line. Text in en / th / jp.
+- **Five new Ranger skills** (from NIIQ, `SKILL-SPEC.md` §3i–3n; the old Ranger prototype skills stay): **No Arrow** (passive Lv 1–5: Byte arrows, 20 / 18 / 15 / 13 / 10 Bytes per arrow shot, no Bytes = no shot), **Ranger Mastery** (passive Lv 1–10: DEX, HIT, AGI +Lv), **Focusing** (Self Cast Lv 1–10: DEX and AGI +3–12% for 60–240 s, SP 25–70), **Aim Strike** (Lv 1–10: 100–200% ATK arrow, 20–40% chance to split into 2–7 arrows 0.1 s apart, 50% splash on 3 × 3, crit chance ×0.5, SP 12–25, GD 0.1 s), **Aiming Shower** (Lv 1–10: 160–250% ATK, pushes the target 2 tiles back incl. bosses, SP 20, FCT 0.1 s, GD 0.1 s). New **skill requirements** (`SKREQ`): the four need No Arrow Lv 1 / 3 / 5 / 5; locked tiles show what they need, Skill Info has a Requires line. Text in en / th / jp.
 - **Fix: the Status window showed no bonus from Ranger Mastery / Focusing.** The green "+N" next to each base stat counted only gear and Blessing; it now shows everything on top of the base stat (gear, Blessing, Ranger Mastery, Focusing), read from the derived stats. The bonuses always applied in combat.
-- **Arrows look like arrows** (`arrowDraw`): every Ranger shot is an arrow turned along its arc; Scandium arrows glow pale gold with a sparkling trail (`UI-UX.md` §30). New icons for the five skills.
-- **Balance:** Ranger CP Lv 10 / 20 / 30: 457 / 861 / 1,354 → 640 / 1,065 / 1,614 (Fighter 598 / 1,090 / 1,576), mostly from Ranger Mastery. ⚠ Aim Strike can empty a full SP bar in about 1 s (~9,000 damage at Lv 30), and No Arrow costs more Scandium than Field 01–02 pay. Details and suggested fixes in `SKILL-SPEC.md` §3n, `ECONOMY.md` §5; idle / offline arrow cost in `IDLE.md`.
+- **Arrows look like arrows** (`arrowDraw`): every Ranger shot is an arrow turned along its arc; Byte arrows glow pale gold with a sparkling trail (`UI-UX.md` §30). New icons for the five skills.
+- **Balance:** Ranger CP Lv 10 / 20 / 30: 457 / 861 / 1,354 → 640 / 1,065 / 1,614 (Fighter 598 / 1,090 / 1,576), mostly from Ranger Mastery. ⚠ Aim Strike can empty a full SP bar in about 1 s (~9,000 damage at Lv 30), and No Arrow costs more Bytes than Field 01–02 pay. Details and suggested fixes in `SKILL-SPEC.md` §3n, `ECONOMY.md` §5; idle / offline arrow cost in `IDLE.md`.
 
 ## Changes in v21e
 - **Fire Bolt: splash + Burning.** Every fireball that hits also does 50% of its MATK as Fire to the other monsters in a 3 × 3 square round the target, and each cast has a 30 / 40 / 50 / 60 / 70% chance (by level) to set the target **Burning** (burns for 10% MATK Fire every second, Water hits it +50%, it keeps moving; a Freeze puts it out). **Freezer: splash** of 50% MATK Water on a 3 × 3 square while the target is Frozen. New `STATUS.brn`; statuses now say whether they hold the monster (`hold`). Skill text and Skill Info updated in en / th / jp. CP (Lv 10 / 20 / 30): 236 / 496 / 922 → 233 / 546 / 971 (`SKILL-SPEC.md` §3, §3e, §3h; `COMBAT-FORMULAS.md` §5).
@@ -266,7 +270,7 @@
 
 ## Changes in v21
 - **Idle Settings built** (gear badge on the Idle button): six tabs, Target · Combat · Recovery · Warp · Loot · VIP, saved in `S.iset`. Chosen targets (5 slots per map, no bosses, Elites count as their kind), fight back when attacked, stop timer; basic attack switch (forced on when skill attacks are off) and four 9-slot skill sets (attack, buff, healing, movement) with level picks; sit to rest; HP / SP potions with order and 5–95% bars; 5 buff-item slots re-used when the buff ends; Fly Wing when nothing is in sight for 3 s; return to town when full; loot filter (usable, gear by ★ / archetype / level, other; quest items always); VIP auto-buy Fly Wing and auto Pocket Dimension (errands keep Idle running). Teleport skill and auto resurrection are mockups. The boss / Elite switches and the auto-idle row are gone from this window. Offline idle uses the chosen targets and the loot filter. Details: `IDLE.md` "Idle Settings".
-- **Minimap Return to town now costs** the World Map price to Town (150 Sc per map passed); the tooltip shows it.
+- **Minimap Return to town now costs** the World Map price to Town (150 Bytes per map passed); the tooltip shows it.
 
 ## Changes in v20.18
 - **Spellcaster spells rebalanced, all Lv 1–5.** **Fire Bolt** 1 / 3 / 5 / 7 / 10 fireballs of 120% MATK, SP 12 / 17 / 22 / 27 / 40, FCT 0.5–1.0 s (VCT 0), Global Delay 1 s; every fireball always falls even after the target dies, and no basic-attack bolt leaves the hand as a spell goes off. **Frost Nova → Freezer** (1 enemy, 110–200% MATK Water, Freeze 35–75%). **Lightning Spear** is ground magic: 2–10 spears of 100% MATK Wind on a 5 × 5 area, FCT 1.5 + VCT 1.0–1.8 s, GD 2 s. **Stone Spike → Petrifaction** (Self Cast, 7 × 7 around the caster, 75–100% MATK Earth, Petrifaction 30–75%). New status debuffs: Freeze (Wind +50%) and Petrifaction (Fire +50%) stop the monster; time, resistance and boss immunity are placeholders (⚠). New icons for the four spells. Old saves keep their levels (Fire Bolt above 5 drops to 5, points come back). The simulator now picks spell levels itself; Spellcaster CP at Lv 30 without gear 1,158 → 922. Bigger casting circles: a magic circle under the feet and a larger one at the hands while casting (`UI-UX.md` §27). See `SKILL-SPEC.md` §3, §3e–3h, `ARCHETYPES.md`, `COMBAT-FORMULAS.md` §5, `UI-UX.md`.
@@ -306,7 +310,7 @@
 - **Japanese (日本語) added as a third language.** The language switch now reads ไทย · EN · 日本語 in Settings (Other tab) and on the login page. The browser picks Japanese when its language starts with `ja`. Every key of the dictionary has a `jp` text (`D.jp`, 984 keys) and the login page has `I.jp`. Bilingual data (items, gear, abilities, set names, rarity, chat seed lines) gets its Japanese from the `JPX` table, keyed by the English text, read with `LP` / `LO` / `PT`. Numbers and times use `LOCALE[lang]` (`ja-JP`). Japanese text uses Noto Sans JP. The wiki (`wiki.html`) is Thai-only and is unchanged. See `UI-UX.md` §4, `REO-INSTRUCTIONS.md` (Languages, Localization).
 
 ## Changes in v20.7
-- **Quests.** Main quest "A New Beginning" is now 9 chapters (3 kills each in Field 01/02/03, then return to Lumi). The Archetype Trial needs 1 Elite and **starts automatically** at Job Lv 10 + Basic Skill Lv 10; it can't be abandoned. Finishing it gives the chosen archetype's **full 10-piece class set** (Lv 10, Common, no random options), equipped at once. The "+10 Elite kills" test button is gone from Settings. Every Normal quest can be done **once per day**; every Elite Hunt pays only 1 Yttrium. See `QUESTS.md`, `JOBS.md` §4.
+- **Quests.** Main quest "A New Beginning" is now 9 chapters (3 kills each in Field 01/02/03, then return to Lumi). The Archetype Trial needs 1 Elite and **starts automatically** at Job Lv 10 + Basic Skill Lv 10; it can't be abandoned. Finishing it gives the chosen archetype's **full 10-piece class set** (Lv 10, Common, no random options), equipped at once. The "+10 Elite kills" test button is gone from Settings. Every Normal quest can be done **once per day**; every Elite Hunt pays only 1 Tokens. See `QUESTS.md`, `JOBS.md` §4.
 
 ## Changes in v20.6
 - **Spellcaster skills.** Mana Flow is now Lv 1–10 (Max SP +1–12%, SP regen +10–30%, SP cost −1–12%) and Elemental Attunement Lv 1–5 (+5% weakness bonus per level, 175% at Lv 5). New buff **Overload Energy** Lv 1–5: +1–5% Overload Rate for 20–120 s to self and party within 12 × 12 tiles, cooldown 60 s, Global Delay 1 s, cast 1–2 s, SP 50 / 65 / 80 / 95 / 110, Self Cast (no target needed). New spec term: **Self Cast** vs **Target Cast** (`SKILL-SPEC.md` §1). The Skills window shows each passive's current and next level. See `SKILL-SPEC.md` §3b–3d, `ARCHETYPES.md`, `COMBAT-FORMULAS.md` §3b.
@@ -319,7 +323,7 @@
 - New NPC **Narvis** (Gadolinium, west edge of the plaza) opens the **Pocket Dimension**, a 300-slot personal storage. See `ITEMS.md` §7, `GADOLINIUM.md`, `UI-UX.md` §24.
 
 ## Changes in v20.3
-- Party rewards: a size bonus on EXP, Items and Scandium (2 people +5%, 3 +12%, 4 +21%, 5 +32%, 6 +47%, cumulative). Two leader settings: EXP sharing (own / split equally) and Item & Scandium sharing (own / rotate). A party needs a level gap of at most 20; the invite is refused otherwise. The leader can rename the party (2–10 characters); the title shows as "Character (Party)". See `ECONOMY.md` §4 and `UI-UX.md` §23.
+- Party rewards: a size bonus on EXP, Items and Bytes (2 people +5%, 3 +12%, 4 +21%, 5 +32%, 6 +47%, cumulative). Two leader settings: EXP sharing (own / split equally) and Item & Byte sharing (own / rotate). A party needs a level gap of at most 20; the invite is refused otherwise. The leader can rename the party (2–10 characters); the title shows as "Character (Party)". See `ECONOMY.md` §4 and `UI-UX.md` §23.
 
 ## Changes in v20.2
 - Parties: create a party from the right-click menu on yourself (name it in Social → Party), invite other players from their right-click menu (leader only, max 6, warning if they already have a party), remove members, disband. Guild invite appears only with invite rights. See `UI-UX.md` §23.

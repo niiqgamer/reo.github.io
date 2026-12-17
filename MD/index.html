@@ -1191,7 +1191,7 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 .P #wins .wni svg{width:17px;height:17px}
 
 /* ================= v18 ================= */
-/* player card: CP island (left) and Scandium (right) share the bottom row */
+/* player card: CP island (left) and Bytes (right) share the bottom row */
 #pc{flex-direction:column;gap:8px;padding:10px 12px 9px 10px}
 .pc-top{display:flex;gap:11px}
 .pc-foot{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -2243,7 +2243,7 @@ svg.ski{fill:none!important;stroke:#1b2030!important;stroke-width:1.6!important;
               <div class="bar jexp"><i id="jxF"></i><span><em>Job <span id="jlv">1</span>/<span id="jcap">10</span></em><b id="jxT"></b></span></div>
             </div>
           </div>
-          <div class="pc-foot"><span class="cp-isl">CP <b id="cpV">0</b></span><span class="sc-isl" title="Scandium"><i></i><b id="wSc">0</b><em id="scLbl">Scandiums</em></span></div>
+          <div class="pc-foot"><span class="cp-isl">CP <b id="cpV">0</b></span><span class="sc-isl" title="Bytes"><i></i><b id="wSc">0</b><em id="scLbl">Bytes</em></span></div>
         </div>
         <div id="fxRow" class="fx-row col"></div>
       </div>
@@ -2430,7 +2430,7 @@ const PASSIVE={
  iron_body:{arch:"fighter",hpPct:.15,softDefMul:1.5},
  eagle_eye:{arch:"ranger",range:3,hit:10},
  steady_aim:{arch:"ranger",perTile:.02,crit:5},
- no_arrow:{arch:"ranger"},          // v21f: Lv 1-5, every arrow shot costs NA_SC Scandium (handled by the game, not by derive)
+ no_arrow:{arch:"ranger"},          // v21f: Lv 1-5, every arrow shot costs NA_SC Bytes (handled by the game, not by derive)
  ranger_mastery:{arch:"ranger"},    // v21f: Lv 1-10, DEX +Lv, HIT +Lv, AGI +Lv; v22d: range +1 at Lv 1, 6 and 10 (+3 at Lv 10)
  mana_flow:{arch:"spellcaster"},              // v20.6: Lv 1-10, see manaFlow()
  elemental_attunement:{arch:"spellcaster",per:.05,matk:.02},   // v20.6: Lv 1-5, +5% weakness bonus per level; v22j: + MATK +2% per level
@@ -2606,7 +2606,7 @@ const SKLV={fire_bolt:{max:5,def:5},freezer:{max:5,def:5},lightning_spear:{max:5
 const SKREQ={overload_energy:{elemental_attunement:5},teleport:{heal:2},cloud_flare:{heal:2},accelerator:{heal:5},star_bless:{accelerator:5},logging:{timber:3},ranger_mastery:{no_arrow:1},focusing:{no_arrow:3},aim_strike:{no_arrow:5},aiming_shower:{no_arrow:5}};
 const SKX={edict_collapse:"edict_radiance",edict_radiance:"edict_collapse"};   // v22i: skills that cannot be learned together
 const CF_R=[1.2,1.3,1.4,1.5,1.6];   // v22i Cloud Flare: MATK per beam; beams = Lv, SP 18+2*Lv, gap 0.1 s (Lv 2-5); VCT 1, FCT 0, GD 1, CD 0
-const NA_SC=[20,16,12,8,4];                                                                     // No Arrow: Scandium per arrow shot, Lv 1-5
+const NA_SC=[20,16,12,8,4];                                                                     // No Arrow: Bytes per arrow shot, Lv 1-5
 const FO_P=[.03,.04,.05,.06,.07,.08,.09,.1,.11,.12];                                              // Focusing: DEX / AGI +%, time 40+20*Lv s, SP 20+5*Lv; no cast, GD 0, CD 0
 const AS_R=[1,1.1,1.2,1.3,1.4,1.5,1.6,1.7,1.8,2],AS_N=[2,2,2,2,2,3,3,3,3,3],AS_CH=[.2,.22,.24,.26,.28,.3,.32,.34,.36,.38],AS_SP=[10,10,10,10,10,10,10,10,10,10];   // Aim Strike (v21h): ATK in total, arrows when split, split chance, SP (v22a: 10 at every level); FCT 0.5, VCT 0.5, GD 1, CD 1
 const TB_R=[1.3,1.6,1.9,2.2,2.5,2.8,3.1,3.4,3.7,4],TB_SP=[8,8,8,8,8,15,15,15,15,15];   // v22e Timber!!: ATK, SP; HIT bonus +5 per level; FCT 0, VCT 0.5, GD 0.5, CD 1.5
@@ -2708,7 +2708,7 @@ function pickSkill(ctx){
 function simulate(arch,lv,monKeys,opt){
   opt=opt||{};const KL=id=>skAt(id,(opt.skLv||{})[id]||0);const r=rngOf(opt.seed||7),secs=opt.secs||300,pack=opt.pack||1,dt=.05,travel=opt.travel??4;
   const stats=opt.stats||autoStats(arch,lv);
-  const buffs={},cd={};let zone=0,shield=0,momentum=0,momT=0,ovV=0,focV=0,fbV=0,logN=0,logPer=0,logMax=0,accV=null,starV=0,arrows=0;   // arrows: arrows shot (v21f No Arrow costs Scandium per arrow)
+  const buffs={},cd={};let zone=0,shield=0,momentum=0,momT=0,ovV=0,focV=0,fbV=0,logN=0,logPer=0,logMax=0,accV=null,starV=0,arrows=0;   // arrows: arrows shot (v21f No Arrow costs Bytes per arrow)
   const DV=()=>derive({arch,lv,stats,buffs,gear:opt.gear,over:buffs.overEn>0?ovV:0,focus:buffs.focus>0?focV:0,forbear:buffs.forbear>0?fbV:0,accel:buffs.accel>0?accV:null,star:buffs.star>0?starV:0,edict:opt.edict});
   let d=DV();
   let hp=d.maxHP,sp=d.maxSP,t=0,kills=0,deaths=0,dealt=0,taken=0,hpSum=0,hpN=0,casting=null,swing=0,mi=0,wait=0;
@@ -2812,9 +2812,9 @@ const TAU=Math.PI*2;
 const D={
 en:{
  job:"Beginner",idleTitle:"Idle auto-hunt",idleTime:"Session",idleKills:"Defeated",mats:"Materials",
- offline:"Claim offline rewards ({t})",offlineGot:"Offline: +{k} kills, +{e} Base EXP, +{j} Job EXP, +{s} Scandium, +{m} materials",offlineReady:"Offline rewards are waiting for you.",
+ offline:"Claim offline rewards ({t})",offlineGot:"Offline: +{k} kills, +{e} Base EXP, +{j} Job EXP, +{s} Bytes, +{m} materials",offlineReady:"Offline rewards are waiting for you.",
  st_off:"Off — switch on to farm automatically",st_travel:"Idle: heading to {m}",st_seek:"Idle: looking for monsters",st_fight:"Idle: fighting {m}",st_dead:"Defeated",
- rate:"≈ {e} Base EXP/h · {s} Scandium/h",
+ rate:"≈ {e} Base EXP/h · {s} Bytes/h",
  mapName:"Gadolinium",mapSub:"Town of Beginnings",field_name:"Gadolinium Field 01",field_sub:"Outskirts of Gadolinium",online:"{n} online",
  hint:"Click anywhere on the map to walk",hintTap:"Tap anywhere on the map to walk",
  hintField:"Click a monster to attack · switch on Idle to farm automatically",hintFieldTap:"Tap a monster to attack · switch on Idle to farm automatically",
@@ -2851,7 +2851,7 @@ en:{
  red:"Red Potion",blue:"Blue Potion",wing:"Fly Wing",apple:"Apple",mat_gel:"Lumite Gel",mat_shell:"Crawlix Shard",mat_lens:"Oculoth Lens",mat_ore:"Gadolinium Ore",
  mon_lumite:"Lumite",mon_crawlix:"Crawlix",mon_oculoth:"Oculoth",
  weight:"Weight",cd:"Cooldown",tierInfo:"C0 · Beginner",
- quest_log:"Main story",shopBuy:"Buy",shopBought:"Bought {i}",noGold:"Not enough Scandium",
+ quest_log:"Main story",shopBuy:"Buy",shopBought:"Bought {i}",noGold:"Not enough Bytes",
  party_none:"You’re not in a party yet.",party_inv:"Invite nearby players",
  guild_name:"Silver Lanterns",guild_desc:"Guild level 7 · 38 members · Guild war Saturday 20:00",
  set_sound:"Sound",set_music:"Music",set_gfx:"Graphics",gfx_hi:"High",gfx_lo:"Low",set_zoom:"Camera zoom",
@@ -2864,9 +2864,9 @@ en:{
 },
 th:{
  job:"Beginner",idleTitle:"ล่าอัตโนมัติ",idleTime:"เวลา",idleKills:"กำจัด",mats:"วัตถุดิบ",
- offline:"รับรางวัลออฟไลน์ ({t})",offlineGot:"ออฟไลน์: กำจัด +{k}, Base EXP +{e}, Job EXP +{j}, Scandium +{s}, วัตถุดิบ +{m}",offlineReady:"มีรางวัลออฟไลน์รอให้รับอยู่",
+ offline:"รับรางวัลออฟไลน์ ({t})",offlineGot:"ออฟไลน์: กำจัด +{k}, Base EXP +{e}, Job EXP +{j}, Byte +{s}, วัตถุดิบ +{m}",offlineReady:"มีรางวัลออฟไลน์รอให้รับอยู่",
  st_off:"ปิดอยู่ — เปิดเพื่อฟาร์มอัตโนมัติ",st_travel:"กำลัง idle: เดินทางไป {m}",st_seek:"กำลัง idle: ค้นหามอนสเตอร์",st_fight:"กำลัง idle: ต่อสู้กับ {m}",st_dead:"พ่ายแพ้",
- rate:"≈ {e} Base EXP/ชม. · {s} Scandium/ชม.",
+ rate:"≈ {e} Base EXP/ชม. · {s} Byte/ชม.",
  mapName:"แกโดลิเนียม",mapSub:"เมืองแห่งการเริ่มต้น",field_name:"Gadolinium Field 01",field_sub:"ชานเมืองแกโดลิเนียม",online:"ออนไลน์ {n} คน",
  hint:"คลิกที่ใดก็ได้บนแผนที่เพื่อเดิน",hintTap:"แตะที่ใดก็ได้บนแผนที่เพื่อเดิน",
  hintField:"คลิกมอนสเตอร์เพื่อโจมตี · เปิด Idle เพื่อฟาร์มอัตโนมัติ",hintFieldTap:"แตะมอนสเตอร์เพื่อโจมตี · เปิด Idle เพื่อฟาร์มอัตโนมัติ",
@@ -2903,7 +2903,7 @@ th:{
  red:"ยาแดง",blue:"ยาฟ้า",wing:"ปีกบิน",apple:"แอปเปิล",mat_gel:"เจลลูไมต์",mat_shell:"เศษเกราะครอลลิกซ์",mat_lens:"เลนส์โอคูลอธ",mat_ore:"แร่แกโดลิเนียม",
  mon_lumite:"ลูไมต์",mon_crawlix:"ครอลลิกซ์",mon_oculoth:"โอคูลอธ",
  weight:"น้ำหนัก",cd:"คูลดาวน์",tierInfo:"C0 · Beginner",
- quest_log:"เนื้อเรื่องหลัก",shopBuy:"ซื้อ",shopBought:"ซื้อ {i} แล้ว",noGold:"Scandium ไม่พอ",
+ quest_log:"เนื้อเรื่องหลัก",shopBuy:"ซื้อ",shopBought:"ซื้อ {i} แล้ว",noGold:"Byte ไม่พอ",
  party_none:"เจ้ายังไม่ได้อยู่ในปาร์ตี้",party_inv:"ชวนผู้เล่นใกล้เคียง",
  guild_name:"Silver Lanterns",guild_desc:"กิลด์เลเวล 7 · สมาชิก 38 คน · วอร์กิลด์วันเสาร์ 20:00",
  set_sound:"เสียงเอฟเฟกต์",set_music:"เพลง",set_gfx:"กราฟิก",gfx_hi:"สูง",gfx_lo:"ต่ำ",set_zoom:"ซูมกล้อง",
@@ -2966,10 +2966,10 @@ D2.en.rw_baseVip="Your reward: 100% (normal)";D2.th.rw_baseVip="รางวั�
 D2.en.rw_baseNon="Your reward: 80% (−20%)";D2.th.rw_baseNon="รางวัลของเจ้า: 80% (−20%)";
 D2.en.rw_upVip="Upgrade to a +20% bonus?";D2.th.rw_upVip="อัปเกรดเป็นโบนัส +20% ไหม?";
 D2.en.rw_upNon="Upgrade to a normal 100% reward?";D2.th.rw_upNon="อัปเกรดเป็นรางวัลปกติ 100% ไหม?";
-D2.en.rw_cost="Cost: {c} Yttrium (1 per hour, rounded up) · You have {y}";D2.th.rw_cost="ค่าใช้จ่าย: {c} Yttrium (ชั่วโมงละ 1 ปัดขึ้น) · มีอยู่ {y}";
+D2.en.rw_cost="Cost: {c} Tokens (1 per hour, rounded up) · You have {y}";D2.th.rw_cost="ค่าใช้จ่าย: {c} Token (ชั่วโมงละ 1 ปัดขึ้น) · มีอยู่ {y}";
 D2.en.rw_yes="Yes, pay {c} Y";D2.th.rw_yes="ใช่ จ่าย {c} Y";
 D2.en.rw_no="No, keep as is";D2.th.rw_no="ไม่ รับตามนี้";
-D2.en.rw_noYtt="Not enough Yttrium";D2.th.rw_noYtt="Yttrium ไม่พอ";
+D2.en.rw_noYtt="Not enough Tokens";D2.th.rw_noYtt="Token ไม่พอ";
 D2.en.rw_done="Idle reward received.";D2.th.rw_done="รับรางวัล Idle แล้ว";
 D2.en.rw_upDone="Upgraded idle reward received.";D2.th.rw_upDone="รับรางวัล Idle ที่อัปเกรดแล้ว";
 D2.en.rw_btn="Idle reward ready ({t})";D2.th.rw_btn="มีรางวัล Idle รออยู่ ({t})";
@@ -3019,7 +3019,7 @@ D2.en.st_thisMap="This map";D2.th.st_thisMap="แมพนี้";
 D2.en.st_sim="Ping and player counts are simulated until a game server is connected.";D2.th.st_sim="Ping และจำนวนผู้เล่นเป็นค่าจำลองจนกว่าจะเชื่อมต่อเซิร์ฟเวอร์";
 D2.en.mech_beginner="Beginner: the basic attack is a Hit, Hit, Slash combo; the Slash dashes through the target for 150% ATK, and every hit splashes 60% of it over a 5 × 5 square. Raise Basic Skill (Lv 1–10) with your skill points to learn First Aid, Heavy Strike and everyday abilities.";D2.th.mech_beginner="Beginner: ตีปกติเป็นคอมโบ Hit, Hit, Slash โดย Slash พุ่งตัวทะลุเป้าหมาย 150% ATK ทุกครั้งที่ตีโดนจะกระจาย 60% ของดาเมจในระยะ 5 × 5 · ใช้แต้มสกิลอัป Basic Skill (Lv 1–10) เพื่อเรียน First Aid, โจมตีหนักหน่วง และความสามารถพื้นฐาน"
 D2.en.mech_fighter="Shield and log: Timber!! smashes one enemy and shakes the 3 × 3 round it (20% Stun); Gaslighting pulls a pack onto you and breaks its guard; Forbear takes 7 hits without flinching.";D2.th.mech_fighter="โล่และท่อนซุง: Timber!! ฟาดศัตรูและสะเทือนรอบเป้าหมาย 3x3 (Stun 20%) · Gaslighting ดึงมอนทั้งกลุ่มมาหาตัวเองและลด Def · Forbear รับการโจมตีได้ 7 ครั้งโดยไม่ชะงัก";
-D2.en.mech_ranger="Scandium arrows: shoots from up to 9 tiles with arrows made of Scandium (No Arrow; each arrow costs Scandium). Aim Strike can split one arrow into several with a splash, and Aiming Shower pushes a monster 2 tiles back.";D2.th.mech_ranger="ลูกธนู Scandium: ยิงไกลได้ 9 ช่องด้วยลูกธนู Scandium (No Arrow ทุกดอกเสีย Scandium) Aim Strike แยกลูกธนูเป็นหลายดอกพร้อม Splash และ Aiming Shower ผลักมอนถอยหลัง 2 ช่อง";
+D2.en.mech_ranger="Byte arrows: shoots from up to 9 tiles with arrows made of Bytes (No Arrow; each arrow costs Bytes). Aim Strike can split one arrow into several with a splash, and Aiming Shower pushes a monster 2 tiles back.";D2.th.mech_ranger="ลูกธนู Byte: ยิงไกลได้ 9 ช่องด้วยลูกธนู Byte (No Arrow ทุกดอกเสีย Byte) Aim Strike แยกลูกธนูเป็นหลายดอกพร้อม Splash และ Aiming Shower ผลักมอนถอยหลัง 2 ช่อง";
 D2.en.mech_spellcaster="Spells + elements: spells go off at once (no cast time or Global Delay, only each skill's cooldown) and never miss. Hitting an element's weakness deals 150% (up to 175% with Elemental Attunement Lv 5).";D2.th.mech_spellcaster="เวท + ธาตุ: เวทออกทันที (ไม่มีเวลาร่ายหรือดีเลย์รวม มีแค่คูลดาวน์ของแต่ละสกิล) และไม่มีวันพลาด โจมตีธาตุที่แพ้ได้ 150% (สูงสุด 175% เมื่อ Elemental Attunement Lv 5)";
 
 D2.en.sk_bash="Heavy Strike";D2.th.sk_bash="โจมตีหนักหน่วง";
@@ -3100,7 +3100,7 @@ D2.en.fx_sanct_d="Healing zone is active.";D2.th.fx_sanct_d="เขตฟื้�
 D2.en.n_helper="Archetype Helper Sera";D2.th.n_helper="ผู้แนะแนวอาร์คีไทป์ เซร่า";
 D2.en.helper_i0="Hello, traveler. I help Beginners find their path. Every adventurer eventually chooses one Archetype — a way of fighting that shapes everything after.";D2.th.helper_i0="สวัสดีนักเดินทาง ข้ามีหน้าที่ช่วย Beginner หาเส้นทางของตัวเอง นักผจญภัยทุกคนจะต้องเลือกอาร์คีไทป์หนึ่งสาย ซึ่งเป็นวิธีต่อสู้ที่กำหนดทุกอย่างหลังจากนี้";
 D2.en.helper_i1="Fighters stand in front, 1–3 tiles away. They pull whole packs onto themselves, take the blows without flinching and smash them with a giant log. The toughest of all.";D2.th.helper_i1="Fighter ยืนแนวหน้า ระยะ 1–3 ช่อง ดึงมอนทั้งกลุ่มมาหาตัวเอง รับการโจมตีโดยไม่ชะงัก แล้วฟาดด้วยท่อนซุงยักษ์ ทนทานที่สุด";
-D2.en.helper_i2="Rangers strike from up to 9 tiles with arrows of Scandium. Their arrows can split in mid-air, and a heavy shot pushes any monster back, even a boss.";D2.th.helper_i2="Ranger โจมตีไกลได้ถึง 9 ช่องด้วยลูกธนู Scandium ลูกธนูแยกกลางอากาศได้ และยิงดอกหนักผลักมอนถอยหลังได้ แม้แต่บอส";
+D2.en.helper_i2="Rangers strike from up to 9 tiles with arrows of Bytes. Their arrows can split in mid-air, and a heavy shot pushes any monster back, even a boss.";D2.th.helper_i2="Ranger โจมตีไกลได้ถึง 9 ช่องด้วยลูกธนู Byte ลูกธนูแยกกลางอากาศได้ และยิงดอกหนักผลักมอนถอยหลังได้ แม้แต่บอส";
 D2.en.helper_i3="Spellcasters cast from 7 tiles. Spells never miss, and striking a monster's elemental weakness deals far more damage.";D2.th.helper_i3="Spellcaster ร่ายเวทจากระยะ 7 ช่อง เวทไม่มีวันพลาด และโจมตีธาตุที่ศัตรูแพ้จะแรงกว่ามาก";
 
 D2.en.helper_notyet="You can only choose once, so learn your craft first. Come back when you reach Job Lv 10 (you're Job Lv {j}).";D2.th.helper_notyet="เลือกได้ครั้งเดียวเท่านั้น ฝึกฝนให้ดีก่อน กลับมาเมื่อถึง Job Lv 10 นะ (ตอนนี้ Job Lv {j})";
@@ -3325,7 +3325,7 @@ D2.en.refine_ok="Refine success: +{n}!";D2.th.refine_ok="ตีบวกสำ�
 D2.en.refine_fail="Refine failed. The ore is lost.";D2.th.refine_fail="ตีบวกไม่สำเร็จ แร่หายไป";
 D2.en.refine_noore="You need Refine Ore.";D2.th.refine_noore="ต้องมีแร่ตีบวก";
 D2.en.refine_max="Already at max refine (+10).";D2.th.refine_max="ตีบวกถึงขีดสูงสุด (+10) แล้ว";
-D2.en.sold_t="Sold for {n} Sc.";D2.th.sold_t="ขายได้ {n} Sc";
+D2.en.sold_t="Sold for {n} Bytes.";D2.th.sold_t="ขายได้ {n} Byte";
 D2.en.discarded_t="Discarded.";D2.th.discarded_t="ทิ้งแล้ว";
 D2.en.buff_regen="Regeneration";D2.th.buff_regen="ฟื้นฟูต่อเนื่อง";
 D2.en.buff_atk="ATK +10%";D2.th.buff_atk="ATK +10%";
@@ -3338,9 +3338,9 @@ D2.en.cmp_none="Nothing equipped in this slot — this would be a new bonus.";D2
 D2.en.cmp_same="No difference.";D2.th.cmp_same="ไม่ต่างกัน";
 D2.en.cmp_multi="Sell in bulk";D2.th.cmp_multi="ขายหลายชิ้น";
 D2.en.cmp_off="Cancel selection";D2.th.cmp_off="ยกเลิกการเลือก";
-D2.en.cmp_count="{n} selected · {t} Sc";D2.th.cmp_count="เลือก {n} ชิ้น · รวม {t} Sc";
+D2.en.cmp_count="{n} selected · {t} Bytes";D2.th.cmp_count="เลือก {n} ชิ้น · รวม {t} Byte";
 D2.en.cmp_sell_sel="Sell selected";D2.th.cmp_sell_sel="ขายที่เลือก";
-D2.en.sold_multi="Sold {n} items for {t} Sc";D2.th.sold_multi="ขาย {n} ชิ้น ได้ {t} Sc";
+D2.en.sold_multi="Sold {n} items for {t} Bytes";D2.th.sold_multi="ขาย {n} ชิ้น ได้ {t} Byte";
 D2.en.auto_left="Auto-assign is on: {n} point(s) left. They are spent at the next level-up (a stat costs at least 2).";D2.th.auto_left="แจกอัตโนมัติอยู่: เหลือ {n} แต้ม จะใช้ตอนเลเวลถัดไป (แต่ละค่าใช้อย่างน้อย 2 แต้ม)";
 D2.en.acc_title="Account";D2.th.acc_title="บัญชี";
 D2.en.acc_guest="Playing as guest ({n}). Progress stays in this browser only.";D2.th.acc_guest="กำลังเล่นแบบ Guest ({n}) ความคืบหน้าอยู่ในเบราว์เซอร์นี้เท่านั้น";
@@ -3479,12 +3479,12 @@ D2.en.shop_sc="Shop";D2.th.shop_sc="ร้านค้า";
 D2.en.shop_cash="Cash Shop";D2.th.shop_cash="Cash Shop";
 D2.en.pack_name="Inventory Expansion Pack";D2.th.pack_name="แพ็กขยายช่องเก็บของ";
 D2.en.pack_desc="+{n} slots per pack. Up to {m} slots per character.";D2.th.pack_desc="+{n} ช่องต่อแพ็ก สูงสุด {m} ช่องต่อตัวละคร";
-D2.en.pack_buy_y="Buy · {n} Yttrium";D2.th.pack_buy_y="ซื้อ · {n} Yttrium";
+D2.en.pack_buy_y="Buy · {n} Tokens";D2.th.pack_buy_y="ซื้อ · {n} Token";
 D2.en.pack_buy_la="Buy · {n} Lanthanum";D2.th.pack_buy_la="ซื้อ · {n} Lanthanum";
 D2.en.pack_mock="Prices are placeholders and will be reviewed.";D2.th.pack_mock="ราคาเป็นค่าชั่วคราว จะกลับมาปรับอีกครั้ง";
 D2.en.pack_max="Inventory is already at the maximum (500 slots).";D2.th.pack_max="ช่องเก็บของเต็มสูงสุดแล้ว (500 ช่อง)";
 D2.en.pack_bought="+{n} slots! Capacity: {c}";D2.th.pack_bought="ขยาย +{n} ช่อง! ความจุ: {c}";
-D2.en.noY="Not enough Yttrium.";D2.th.noY="Yttrium ไม่พอ";
+D2.en.noY="Not enough Tokens.";D2.th.noY="Token ไม่พอ";
 D2.en.noLa="Not enough Lanthanum.";D2.th.noLa="Lanthanum ไม่พอ";
 D2.en.cap_now="{c} / {m} slots";D2.th.cap_now="{c} / {m} ช่อง";
 D2.en.set_t_gfx="Graphic";D2.th.set_t_gfx="กราฟิก";
@@ -3541,16 +3541,16 @@ D2.en.wm_locked="Not visited yet";D2.th.wm_locked="ยังไม่เคย�
 D2.en.wm_safe="Safe zone";D2.th.wm_safe="เขตปลอดภัย";
 D2.en.wm_unknown="Unknown area";D2.th.wm_unknown="พื้นที่ที่ยังไม่รู้จัก";
 D2.en.wm_unknown_d="Visit this map once to see its info and teleport here.";D2.th.wm_unknown_d="ไปที่แมพนี้สักครั้งเพื่อดูข้อมูลและวาปมาได้";
-D2.en.wm_cost_note="Teleport costs {n} Scandium per map you pass. You can only teleport to maps you have visited.";D2.th.wm_cost_note="วาปคิด {n} Scandium ต่อแมพที่ผ่าน และวาปได้เฉพาะแมพที่เคยไปแล้ว";
+D2.en.wm_cost_note="Teleport costs {n} Bytes per map you pass. You can only teleport to maps you have visited.";D2.th.wm_cost_note="วาปคิด {n} Byte ต่อแมพที่ผ่าน และวาปได้เฉพาะแมพที่เคยไปแล้ว";
 D2.en.mt_info="Map Info";D2.th.mt_info="ข้อมูลแมพ";
 D2.en.mt_mon="Monster";D2.th.mt_mon="มอนสเตอร์";
 D2.en.mt_boss="Boss";D2.th.mt_boss="บอส";
 D2.en.mt_drop="Item Drop";D2.th.mt_drop="ไอเท็มดรอป";
 D2.en.mt_quest="Quests";D2.th.mt_quest="เควสต์";
-D2.en.tp_btn="Teleport · {c} Sc";D2.th.tp_btn="วาป · {c} Sc";
+D2.en.tp_btn="Teleport · {c} Bytes";D2.th.tp_btn="วาป · {c} Byte";
 D2.en.tp_here="You are already here.";D2.th.tp_here="คุณอยู่ที่นี่แล้ว";
-D2.en.tp_need="Not enough Scandium ({c} Sc).";D2.th.tp_need="Scandium ไม่พอ ({c} Sc)";
-D2.en.tp_done="Teleported for {c} Sc.";D2.th.tp_done="วาปแล้ว ใช้ {c} Sc";
+D2.en.tp_need="Not enough Bytes ({c} Bytes).";D2.th.tp_need="Byte ไม่พอ ({c} Byte)";
+D2.en.tp_done="Teleported for {c} Bytes.";D2.th.tp_done="วาปแล้ว ใช้ {c} Byte";
 D2.en.tp_busy="You can’t teleport right now.";D2.th.tp_busy="ตอนนี้วาปไม่ได้";
 D2.en.mi_rec="Recommended CP";D2.th.mi_rec="CP แนะนำ";
 D2.en.mi_lv="Monster level";D2.th.mi_lv="เลเวลมอนสเตอร์";
@@ -3575,7 +3575,7 @@ D2.en.mapd_field3="Silverfrost Basin. Icy monsters, and the crystal arena where 
 D2.en.idle_lb_off="IDLE";D2.th.idle_lb_off="IDLE";
 D2.en.idle_lb_on="IDLING";D2.th.idle_lb_on="กำลังรัน";
 D2.en.idle_lb_wait="GO…";D2.th.idle_lb_wait="ไป…";
-D2.en.cur_sc="Scandiums";D2.th.cur_sc="Scandium";
+D2.en.cur_sc="Bytes";D2.th.cur_sc="Byte";D2.en.cur_y="Tokens";D2.th.cur_y="Token";
 D2.en.net_l_fps="FPS";D2.th.net_l_fps="FPS";
 D2.en.net_l_ping="ms";D2.th.net_l_ping="ms";
 D2.en.net_l_on="ONLINE";D2.th.net_l_on="ออนไลน์";
@@ -3614,8 +3614,8 @@ Object.assign(D2.th,{ctx_ptCreate:"สร้างปาร์ตี้",ctx_ptI
  pt_hasParty:"{n} มีปาร์ตี้อยู่แล้ว",pt_full:"ปาร์ตี้เต็มแล้ว ({n} คน)",pt_invSent:"ส่งคำเชิญเข้าปาร์ตี้ถึง {n} แล้ว",pt_joined:"{n} เข้าร่วมปาร์ตี้แล้ว",pt_kicked:"เตะ {n} ออกจากปาร์ตี้แล้ว",pt_left:"ออกจากปาร์ตี้แล้ว",pt_disbanded:"ยุบปาร์ตี้แล้ว",
  gd_none:"ยังไม่มีกิลด์",gd_noneNote:"การสร้างและเข้าร่วมกิลด์ เร็ว ๆ นี้",gd_members:"สมาชิก {n} คน",gd_rank_master:"หัวหน้ากิลด์",gd_rank_officer:"ผู้ช่วยกิลด์",gd_rank_member:"สมาชิก",gd_inviteNote:"คลิกขวาที่ผู้เล่นคนอื่นแล้วเลือก ชวนเข้ากิลด์",gd_noPerm:"เฉพาะหัวหน้ากิลด์และผู้ช่วยกิลด์ที่ชวนสมาชิกได้",
  gd_hasGuild:"{n} มีกิลด์อยู่แล้ว",gd_invSent:"ส่งคำเชิญเข้ากิลด์ถึง {n} แล้ว",gd_joined:"{n} เข้าร่วมกิลด์แล้ว"});
-Object.assign(D2.en,{pt_defName:"Party",pt_title:"{n} ({p})",pt_rename:"Rename",pt_save:"Save",pt_renamed:"Party renamed to “{n}”.",pt_shareExp:"EXP sharing",pt_expOff:"Off · own EXP",pt_expOn:"Split equally",pt_shareItems:"Item & Scandium sharing",pt_itemOff:"Off · top damage gets it",pt_itemOn:"On · rotate",pt_bonus:"Party bonus +{p}% EXP, Items & Scandium ({n} members)",pt_soloNote:"Invite members to get the party bonus and sharing.",pt_lvRange:"Level gap in the party is {g} (max {m}). Bonus and sharing pause until it is back in range.",pt_lvBlock:"That would make the level gap {g} (max {m}).",pt_lootTo:"{n} gets {i}",pt_leaderOnly:"Only the leader can change the sharing settings."});
-Object.assign(D2.th,{pt_defName:"ปาร์ตี้",pt_title:"{n} ({p})",pt_rename:"เปลี่ยนชื่อ",pt_save:"บันทึก",pt_renamed:"เปลี่ยนชื่อปาร์ตี้เป็น “{n}” แล้ว",pt_shareExp:"การแชร์ EXP",pt_expOff:"ไม่แชร์ · ได้ EXP ของตัวเอง",pt_expOn:"หารเท่ากัน",pt_shareItems:"การแชร์ไอเท็มและ Scandium",pt_itemOff:"ไม่แชร์ · ดาเมจสูงสุดได้ของ",pt_itemOn:"แชร์ · วนให้ทุกคน",pt_bonus:"โบนัสปาร์ตี้ +{p}% EXP ไอเท็ม และ Scandium ({n} คน)",pt_soloNote:"ชวนสมาชิกเพื่อรับโบนัสปาร์ตี้และการแชร์",pt_lvRange:"ช่วงเลเวลในปาร์ตี้ห่าง {g} (สูงสุด {m}) โบนัสและการแชร์หยุดชั่วคราวจนกลับอยู่ในช่วง",pt_lvBlock:"ถ้าเชิญจะทำให้ช่วงเลเวลห่าง {g} (สูงสุด {m})",pt_lootTo:"{n} ได้ {i}",pt_leaderOnly:"เฉพาะหัวหน้าปาร์ตี้ที่ตั้งค่าการแชร์ได้"});
+Object.assign(D2.en,{pt_defName:"Party",pt_title:"{n} ({p})",pt_rename:"Rename",pt_save:"Save",pt_renamed:"Party renamed to “{n}”.",pt_shareExp:"EXP sharing",pt_expOff:"Off · own EXP",pt_expOn:"Split equally",pt_shareItems:"Item & Byte sharing",pt_itemOff:"Off · top damage gets it",pt_itemOn:"On · rotate",pt_bonus:"Party bonus +{p}% EXP, Items & Bytes ({n} members)",pt_soloNote:"Invite members to get the party bonus and sharing.",pt_lvRange:"Level gap in the party is {g} (max {m}). Bonus and sharing pause until it is back in range.",pt_lvBlock:"That would make the level gap {g} (max {m}).",pt_lootTo:"{n} gets {i}",pt_leaderOnly:"Only the leader can change the sharing settings."});
+Object.assign(D2.th,{pt_defName:"ปาร์ตี้",pt_title:"{n} ({p})",pt_rename:"เปลี่ยนชื่อ",pt_save:"บันทึก",pt_renamed:"เปลี่ยนชื่อปาร์ตี้เป็น “{n}” แล้ว",pt_shareExp:"การแชร์ EXP",pt_expOff:"ไม่แชร์ · ได้ EXP ของตัวเอง",pt_expOn:"หารเท่ากัน",pt_shareItems:"การแชร์ไอเท็มและ Byte",pt_itemOff:"ไม่แชร์ · ดาเมจสูงสุดได้ของ",pt_itemOn:"แชร์ · วนให้ทุกคน",pt_bonus:"โบนัสปาร์ตี้ +{p}% EXP ไอเท็ม และ Byte ({n} คน)",pt_soloNote:"ชวนสมาชิกเพื่อรับโบนัสปาร์ตี้และการแชร์",pt_lvRange:"ช่วงเลเวลในปาร์ตี้ห่าง {g} (สูงสุด {m}) โบนัสและการแชร์หยุดชั่วคราวจนกลับอยู่ในช่วง",pt_lvBlock:"ถ้าเชิญจะทำให้ช่วงเลเวลห่าง {g} (สูงสุด {m})",pt_lootTo:"{n} ได้ {i}",pt_leaderOnly:"เฉพาะหัวหน้าปาร์ตี้ที่ตั้งค่าการแชร์ได้"});
 Object.assign(D2.th,{m_social:"สังคม",soc_friends:"เพื่อน",tab_wsp:"กระซิบ",soon:"เร็ว ๆ นี้",ok:"ตกลง",cancel:"ยกเลิก",
  ctx_you:"ตัวคุณ",ctx_sit:"นั่งพักผ่อน",ctx_stand:"ยืนขึ้น",ctx_sitHint:"ฟื้น HP / SP เร็วขึ้น {n} เท่า",ctx_stSet:"ตั้งสถานะ",ctx_stClear:"ยกเลิกสถานะ",ctx_stall:"ตั้งแผงลอย",
  ctx_talk:"คุย",ctx_friend:"เพิ่มเป็นเพื่อน",ctx_unfriend:"ลบเพื่อน",ctx_whisper:"กระซิบ",ctx_trade:"แลกเปลี่ยน",
@@ -3647,7 +3647,7 @@ Object.assign(D.en,{lt_basic:"Basic Equipment",lt_costume:"Costume Equipment",lt
  lt_hit:"Hit",lt_phit:"Perfect Hit",lt_crit:"Critical Rate",lt_critd:"Critical Damage",lt_over:"Overload Rate",lt_overd:"Overload Damage",lt_vcast:"Variable Casting",lt_fcast:"Fixed Casting",lt_idef:"Ignore DEF",lt_imdef:"Ignore Magic DEF",
  lt_sec:"sec",lt_tip_none:"Nothing raises this yet",lt_tip_over:"Base chance; each magic skill multiplies it by its own Overload rate",
  inv_t_use:"Usable",inv_t_gear:"Equipments",inv_t_mat:"Other",inv_t_quest:"Quest",inv_t_cash:"Cash",lt_expand:"Expand Slots",lt_sort:"Sort by {m}",lt_sort0:"Sort",lt_m_name:"Name",lt_m_rarity:"Rarity",lt_m_price:"Price",
- lt_hold:"Hold & select items for bulk sell.",lt_sel:"{n} selected · {t} Sc",lt_sell:"Sell",lt_cancel:"Cancel",lt_sell_hint:"Hold an item to start selecting."});
+ lt_hold:"Hold & select items for bulk sell.",lt_sel:"{n} selected · {t} Bytes",lt_sell:"Sell",lt_cancel:"Cancel",lt_sell_hint:"Hold an item to start selecting."});
 Object.assign(D.th,{lt_basic:"อุปกรณ์พื้นฐาน",lt_costume:"อุปกรณ์คอสตูม",lt_cp:"พลังต่อสู้ (CP)",lt_notitle:"ยังไม่มีฉายา",lt_noguild:"ยังไม่มีกิลด์",lt_guild_soon:"ระบบกิลด์จะมาเร็ว ๆ นี้",
  lt_name:"ชื่อ",lt_lvjob:"เลเวล | จ็อบ",lt_arch:"อาร์คีไทป์",lt_class:"คลาส",lt_job:"จ็อบ",lt_noclass:"ยังไม่มีคลาส",lt_nojob:"ยังไม่มีจ็อบ",lt_noarch:"ยังไม่มีอาร์คีไทป์",lt_trial:"ทดสอบอาร์คีไทป์",
  lt_basic_st:"ค่าสถานะพื้นฐาน",lt_reset:"รีเซ็ตสถานะ",lt_auto:"อัตโนมัติ",lt_left:"แต้มสถานะคงเหลือ",lt_add1:"เพิ่ม 1",lt_add10:"เพิ่มสูงสุด 10",lt_cost:"แต้มที่ต้องใช้เพื่อเพิ่ม +1 ครั้งถัดไป",
@@ -3655,7 +3655,7 @@ Object.assign(D.th,{lt_basic:"อุปกรณ์พื้นฐาน",lt_cos
  lt_hit:"แม่นยำ",lt_phit:"โจมตีแม่นยำสมบูรณ์",lt_crit:"อัตราคริติคอล",lt_critd:"ดาเมจคริติคอล",lt_over:"อัตราเกินพิกัด",lt_overd:"ดาเมจเกินพิกัด",lt_vcast:"ร่ายแปรผัน",lt_fcast:"ร่ายคงที่",lt_idef:"เจาะ DEF",lt_imdef:"เจาะ MDEF",
  lt_sec:"วิ",lt_tip_none:"ยังไม่มีอะไรเพิ่มค่านี้",lt_tip_over:"โอกาสพื้นฐาน แต่ละสกิลเวทจะคูณด้วยอัตราเกินพิกัดของสกิลนั้น",
  inv_t_use:"ใช้ได้",inv_t_gear:"อุปกรณ์",inv_t_mat:"อื่น ๆ",inv_t_quest:"เควสต์",inv_t_cash:"แคช",lt_expand:"ขยายช่อง",lt_sort:"เรียงตาม{m}",lt_sort0:"จัดเรียง",lt_m_name:"ชื่อ",lt_m_rarity:"ความหายาก",lt_m_price:"ราคา",
- lt_hold:"กดค้างที่ไอเท็มเพื่อเลือกขายหลายชิ้น",lt_sel:"เลือก {n} ชิ้น · {t} Sc",lt_sell:"ขาย",lt_cancel:"ยกเลิก",lt_sell_hint:"กดค้างที่ไอเท็มเพื่อเริ่มเลือก"});
+ lt_hold:"กดค้างที่ไอเท็มเพื่อเลือกขายหลายชิ้น",lt_sel:"เลือก {n} ชิ้น · {t} Byte",lt_sell:"ขาย",lt_cancel:"ยกเลิก",lt_sell_hint:"กดค้างที่ไอเท็มเพื่อเริ่มเลือก"});
 /* v20.8: Japanese strings (lang "jp"); every key of D.en has one */
 D.jp={
   "job":"初心者",
@@ -3664,14 +3664,14 @@ D.jp={
   "idleKills":"撃破数",
   "mats":"素材",
   "offline":"オフライン報酬を受け取る（{t}）",
-  "offlineGot":"オフライン中：撃破 +{k}、ベースEXP +{e}、ジョブEXP +{j}、スカンジウム +{s}、素材 +{m}",
+  "offlineGot":"オフライン中：撃破 +{k}、ベースEXP +{e}、ジョブEXP +{j}、バイト +{s}、素材 +{m}",
   "offlineReady":"オフライン報酬が届いています。",
   "st_off":"OFF",
   "st_travel":"放置：{m}へ移動中",
   "st_seek":"放置：モンスターを探しています",
   "st_fight":"放置：{m}と交戦中",
   "st_dead":"撃破されました",
-  "rate":"≈ {e} ベースEXP/時 · {s} スカンジウム/時",
+  "rate":"≈ {e} ベースEXP/時 · {s} バイト/時",
   "mapName":"ガドリニウム",
   "mapSub":"はじまりの町",
   "field_name":"ガドリニウム・フィールド01",
@@ -3789,7 +3789,7 @@ D.jp={
   "quest_log":"メインストーリー",
   "shopBuy":"購入",
   "shopBought":"{i}を購入しました",
-  "noGold":"スカンジウムが足りません",
+  "noGold":"バイトが足りません",
   "party_none":"まだパーティに入っていません。",
   "party_inv":"近くのプレイヤーを招待",
   "guild_name":"銀のランタン",
@@ -3909,10 +3909,10 @@ D.jp={
   "rw_baseNon":"あなたの報酬：80%（−20%）",
   "rw_upVip":"+20%ボーナスにアップグレードしますか？",
   "rw_upNon":"通常の100%報酬にアップグレードしますか？",
-  "rw_cost":"費用：{c} イットリウム（1時間につき1、切り上げ） · 所持 {y}",
-  "rw_yes":"はい、{c} Yで支払う",
+  "rw_cost":"費用：{c} トークン（1時間につき1、切り上げ） · 所持 {y}",
+  "rw_yes":"はい、{c} トークンで支払う",
   "rw_no":"いいえ、このままにする",
-  "rw_noYtt":"イットリウムが足りません",
+  "rw_noYtt":"トークンが足りません",
   "rw_done":"放置報酬を受け取りました。",
   "rw_upDone":"アップグレードした放置報酬を受け取りました。",
   "rw_btn":"放置報酬の準備ができました（{t}）",
@@ -3969,7 +3969,7 @@ D.jp={
   "st_thisMap":"このマップ",
   "mech_beginner":"初心者：通常攻撃はヒット・ヒット・スラッシュの連撃で、スラッシュは標的を突き抜けて突進します（ATK 150%）。命中するたびにその60%が5 × 5の範囲に広がります。スキルポイントで基本スキル（Lv 1–10）を上げると、ファーストエイドやヘビーストライクなどの能力を覚えます。",
   "mech_fighter":"盾と丸太：ティンバー!!で1体を叩き、周囲3×3も揺らす（スタン20%）。ガスライティングで群れを引き寄せて守りを崩し、フォーベアで7回まで怯まず耐える。",
-  "mech_ranger":"スカンジウムの矢：最大9マス先からスカンジウムの矢で攻撃します（ノーアロー、矢1本ごとにスカンジウムを消費）。エイムストライクは矢を複数に分けてスプラッシュを起こし、エイミングシャワーはモンスターを2マス押し戻します。",
+  "mech_ranger":"バイトの矢：最大9マス先からバイトの矢で攻撃します（ノーアロー、矢1本ごとにバイトを消費）。エイムストライクは矢を複数に分けてスプラッシュを起こし、エイミングシャワーはモンスターを2マス押し戻します。",
   "mech_spellcaster":"魔法と属性：魔法は即座に発動し（詠唱時間・グローバルディレイなし、各スキルのクールダウンのみ）、外れません。モンスターの弱点属性に当てると150%のダメージ（属性習熟Lv5で最大175%）。",
   "sk_bash":"ヘビーストライク",
   "skd_bash":"敵1体に攻撃力200%の強撃。射程1.6マス（遠ければ先に間合いを詰めます）。詠唱なし。",
@@ -4049,7 +4049,7 @@ D.jp={
   "n_helper":"アーキタイプ・ヘルパーのセラ",
   "helper_i0":"ようこそ、旅人さん。私は初心者の方が進むべき道を見つけるお手伝いをしています。冒険者は皆、いつかアーキタイプ（戦い方の型）をひとつ選びます。それがその後のすべてを形作るのです。",
   "helper_i1":"ファイターは前線に立ち、1–3マスの距離で戦います。群れを丸ごと引き寄せ、怯まずに攻撃を受け止め、巨大な丸太で叩き伏せます。最も頑強な型です。",
-  "helper_i2":"レンジャーは最大9マス先からスカンジウムの矢で攻撃します。矢は空中で分かれることがあり、重い一射はボスさえも押し戻します。",
+  "helper_i2":"レンジャーは最大9マス先からバイトの矢で攻撃します。矢は空中で分かれることがあり、重い一射はボスさえも押し戻します。",
   "helper_i3":"スペルキャスターは7マスから魔法を放ちます。魔法は外れず、モンスターの弱点属性に当てると大きなダメージを与えます。",
   "helper_notyet":"選べるのは一度だけです。まずは技を磨いてください。ジョブLv 10になったら戻ってきてください（現在ジョブLv {j}）。",
   "helper_offer":"ジョブLv 10に到達しましたね。実力を示してください。どのフィールドでもエリートモンスターを1体倒してから戻り、アーキタイプを選んでください。",
@@ -4236,7 +4236,7 @@ D.jp={
   "refine_fail":"精錬に失敗しました。鉱石は失われました。",
   "refine_noore":"精錬用の鉱石が必要です。",
   "refine_max":"精錬は最大（+10）に到達しています。",
-  "sold_t":"{n} Sc で売却しました。",
+  "sold_t":"{n} バイト で売却しました。",
   "discarded_t":"捨てました。",
   "buff_regen":"再生",
   "buff_atk":"ATK +10%",
@@ -4248,9 +4248,9 @@ D.jp={
   "cmp_same":"差はありません。",
   "cmp_multi":"まとめて売却",
   "cmp_off":"選択を取り消す",
-  "cmp_count":"{n}個選択中 · {t} Sc",
+  "cmp_count":"{n}個選択中 · {t} バイト",
   "cmp_sell_sel":"選択したものを売却",
-  "sold_multi":"{n}個を {t} Scで売却しました",
+  "sold_multi":"{n}個を {t} バイトで売却しました",
   "auto_left":"自動割り振りはONです：残り {n} ポイント。次のレベルアップで使われます（ステータスは最低2ポイントから）。",
   "acc_title":"アカウント",
   "acc_guest":"ゲストとしてプレイ中（{n}）。進行状況はこのブラウザにのみ保存されます。",
@@ -4382,12 +4382,12 @@ D.jp={
   "shop_cash":"キャッシュショップ",
   "pack_name":"持ち物拡張パック",
   "pack_desc":"パックごとに +{n} スロット。キャラクターあたり最大 {m} スロット。",
-  "pack_buy_y":"購入 · {n} イットリウム",
+  "pack_buy_y":"購入 · {n} トークン",
   "pack_buy_la":"購入 · {n} ランタン",
   "pack_mock":"価格は仮のもので、今後見直します。",
   "pack_max":"持ち物はすでに最大（500スロット）です。",
   "pack_bought":"+{n} スロット！容量：{c}",
-  "noY":"イットリウムが足りません。",
+  "noY":"トークンが足りません。",
   "noLa":"ランタンが足りません。",
   "cap_now":"{c} / {m} スロット",
   "set_t_gfx":"画面",
@@ -4443,16 +4443,16 @@ D.jp={
   "wm_safe":"安全地帯",
   "wm_unknown":"未知の地域",
   "wm_unknown_d":"このマップを一度訪れると情報が見られ、ここへテレポートできます。",
-  "wm_cost_note":"テレポートは通過するマップごとに {n} スカンジウムかかります。訪れたことのあるマップにのみテレポートできます。",
+  "wm_cost_note":"テレポートは通過するマップごとに {n} バイトかかります。訪れたことのあるマップにのみテレポートできます。",
   "mt_info":"マップ情報",
   "mt_mon":"モンスター",
   "mt_boss":"ボス",
   "mt_drop":"ドロップアイテム",
   "mt_quest":"クエスト",
-  "tp_btn":"テレポート · {c} Sc",
+  "tp_btn":"テレポート · {c} バイト",
   "tp_here":"すでにここにいます。",
-  "tp_need":"スカンジウムが足りません（{c} Sc）。",
-  "tp_done":"{c} Scでテレポートしました。",
+  "tp_need":"バイトが足りません（{c} バイト）。",
+  "tp_done":"{c} バイトでテレポートしました。",
   "tp_busy":"今はテレポートできません。",
   "mi_rec":"推奨CP",
   "mi_lv":"モンスターのレベル",
@@ -4477,7 +4477,8 @@ D.jp={
   "idle_lb_off":"放置",
   "idle_lb_on":"放置中",
   "idle_lb_wait":"開始…",
-  "cur_sc":"スカンジウム",
+  "cur_sc":"バイト",
+  "cur_y":"トークン",
   "net_l_fps":"FPS",
   "net_l_ping":"ms",
   "net_l_on":"オンライン",
@@ -4582,10 +4583,10 @@ D.jp={
   "pt_shareExp":"EXPの分配",
   "pt_expOff":"オフ · 自分のEXP",
   "pt_expOn":"均等に分配",
-  "pt_shareItems":"アイテム・スカンジウムの分配",
+  "pt_shareItems":"アイテム・バイトの分配",
   "pt_itemOff":"オフ · 最もダメージを与えた人が取得",
   "pt_itemOn":"オン · 順番に配分",
-  "pt_bonus":"パーティボーナス +{p}%（EXP・アイテム・スカンジウム、{n}人）",
+  "pt_bonus":"パーティボーナス +{p}%（EXP・アイテム・バイト、{n}人）",
   "pt_soloNote":"メンバーを招待するとパーティボーナスと分配が使えます。",
   "pt_lvRange":"パーティ内のレベル差は {g}（上限 {m}）です。範囲内に戻るまでボーナスと分配は止まります。",
   "pt_lvBlock":"この招待ではレベル差が {g}（上限 {m}）になってしまいます。",
@@ -4666,7 +4667,7 @@ D.jp={
   "lt_m_rarity":"レア度",
   "lt_m_price":"価格",
   "lt_hold":"アイテムを長押しして選択し、まとめて売却できます。",
-  "lt_sel":"{n}個選択中 · {t} Sc",
+  "lt_sel":"{n}個選択中 · {t} バイト",
   "lt_sell":"売却",
   "lt_cancel":"キャンセル",
   "lt_sell_hint":"アイテムを長押しすると選択を始められます。"
@@ -4686,10 +4687,10 @@ let lang=(window.REO_AUTH&&window.REO_AUTH.lang)||"th";
 /* v21f Ranger skills (SKILL-SPEC.md §3i-3n): names, descriptions, Skill Info lines, messages */
 {const L={
  sk_no_arrow:["No Arrow","No Arrow","ノーアロー"],
- skd_no_arrow:["Arrows made of Rare Earth ore are rarer than rare, so the Ranger ancestors turned to alchemy until they found how to loose every arrow without holding a single one: they shoot arrows of Scandium. Every arrow shot costs Scandium (20 / 16 / 12 / 8 / 4 Sc by level); with too little Scandium the bow stays silent. Needed for every other new Ranger skill.",
-  "ลูกธนูที่ทำมาจากแร่ Rare Earth นั้นหายากยิ่ง เหล่าบรรพบุรุษแห่ง Ranger จึงได้เล่นแร่แปรธาตุ จนเจอวิธีการที่จะยิงลูกธนูแต่ละดอกออกไป โดยไม่ต้องถือลูกธนูเลยสักดอก นั่นคือการยิงออกไปด้วยลูกธนู Scandium ทุกลูกธนูที่ยิงออกไปเสีย Scandium (20 / 16 / 12 / 8 / 4 Sc ตามเลเวล) ถ้า Scandium ไม่พอจะยิงไม่ได้ เป็นสกิลพื้นฐานของสกิล Ranger ชุดใหม่ทั้งหมด",
-  "レアアース鉱石の矢は希少中の希少。レンジャーの祖先は錬金術を重ね、矢を1本も持たずに射る方法にたどり着きました――スカンジウムの矢を射るのです。矢を1本射るごとにスカンジウムを消費します（Lvにより20 / 16 / 12 / 8 / 4 Sc）。足りないと射てません。新しいレンジャースキルすべての前提です。"],
- pe_na:["{a} Scandium per arrow","ลูกธนูละ {a} Scandium","矢1本につき {a} スカンジウム"],
+ skd_no_arrow:["Arrows made of Rare Earth ore are rarer than rare, so the Ranger ancestors turned to alchemy until they found how to loose every arrow without holding a single one: they shoot arrows of Bytes. Every arrow shot costs Bytes (20 / 16 / 12 / 8 / 4 Bytes by level); with too few Bytes the bow stays silent. Needed for every other new Ranger skill.",
+  "ลูกธนูที่ทำมาจากแร่ Rare Earth นั้นหายากยิ่ง เหล่าบรรพบุรุษแห่ง Ranger จึงได้เล่นแร่แปรธาตุ จนเจอวิธีการที่จะยิงลูกธนูแต่ละดอกออกไป โดยไม่ต้องถือลูกธนูเลยสักดอก นั่นคือการยิงออกไปด้วยลูกธนู Byte ทุกลูกธนูที่ยิงออกไปเสีย Byte (20 / 16 / 12 / 8 / 4 Byte ตามเลเวล) ถ้า Byte ไม่พอจะยิงไม่ได้ เป็นสกิลพื้นฐานของสกิล Ranger ชุดใหม่ทั้งหมด",
+  "レアアース鉱石の矢は希少中の希少。レンジャーの祖先は錬金術を重ね、矢を1本も持たずに射る方法にたどり着きました――バイトの矢を射るのです。矢を1本射るごとにバイトを消費します（Lvにより20 / 16 / 12 / 8 / 4 バイト）。足りないと射てません。新しいレンジャースキルすべての前提です。"],
+ pe_na:["{a} Bytes per arrow","ลูกธนูละ {a} Byte","矢1本につき {a} バイト"],
  sk_ranger_mastery:["Ranger Mastery","Ranger Mastery","レンジャーマスタリー"],
  skd_ranger_mastery:["Learn the instincts of the hunter: more skill with the bow, better aim and better dodging. DEX, HIT and AGI +1 per level, and range +1 tile at Lv 1, 6 and 10.","เรียนรู้สัญชาตญาณแห่งนักล่า เพิ่มความเชี่ยวชาญในการถือธนู ความแม่นยำ และการหลบหลีก DEX, HIT และ AGI +1 ต่อเลเวล และระยะยิง +1 ช่องที่ Lv 1, 6 และ 10","狩人の本能を身につけ、弓の扱い・命中・回避を高めます。LvごとにDEX・HIT・AGI +1。Lv 1・6・10で射程 +1マス。"],
  pe_rm:["DEX +{a}, HIT +{a}, AGI +{a}, range +{r}","DEX +{a}, HIT +{a}, AGI +{a}, ระยะยิง +{r} ช่อง","DEX +{a}、HIT +{a}、AGI +{a}、射程 +{r}"],
@@ -4708,8 +4709,8 @@ let lang=(window.REO_AUTH&&window.REO_AUTH.lang)||"th";
  si_aw:["ATK {a}% · push back 2 tiles · SP {c}","ATK {a}% · ผลักถอย 2 ช่อง · SP {c}","攻撃力 {a}% · 2マス押し戻し · SP {c}"],
  skt_req:["Learn {s} first.","ต้องเรียน {s} ก่อน","先に {s} を習得してください。"],
  skt_reqL:["Requires:","เงื่อนไข:","必要条件："],
- na_nosc:["Not enough Scandium for an arrow ({c} Sc).","Scandium ไม่พอยิงธนู ({c} Sc)","矢を射るスカンジウムが足りません（{c} Sc）。"],
- off_arrows:["Scandium arrows: −{c} Sc","ค่าลูกธนู Scandium: −{c} Sc","スカンジウムの矢：−{c} Sc"]
+ na_nosc:["Not enough Bytes for an arrow ({c} Bytes).","Byte ไม่พอยิงธนู ({c} Byte)","矢を射るバイトが足りません（{c} バイト）。"],
+ off_arrows:["Byte arrows: −{c} Bytes","ค่าลูกธนู Byte: −{c} Byte","バイトの矢：−{c} バイト"]
 };for(const k in L){D.en[k]=L[k][0];D.th[k]=L[k][1];D.jp[k]=L[k][2]}}
 /* v22f buff column and monster status chips: text */
 {const L={"fx_buff": ["Buff", "บัฟ", "バフ"], "fx_debuff": ["Debuff", "ดีบัฟ", "デバフ"], "fx_left": ["{s} left", "เหลือ {s}", "残り {s}"], "fx_fb_d": ["Physical hits do not make you flinch. MDEF up.", "โดนโจมตีกายภาพแล้วไม่ชะงัก · MDEF เพิ่มขึ้น", "物理攻撃で怯まない。MDEF上昇。"], "fx_fb_hits": ["{n} hits left", "รับได้อีก {n} ครั้ง", "あと {n} 回"], "mst_stun": ["Stun", "Stun (มึนงง)", "スタン"], "mst_stun_d": ["Cannot move or attack.", "ขยับและโจมตีไม่ได้", "移動・攻撃できない。"], "mst_frz": ["Freeze", "Freeze (แช่แข็ง)", "凍結"], "mst_frz_d": ["Frozen in place; takes +50% Wind damage.", "ถูกแช่แข็งอยู่กับที่ · โดนธาตุลม +50%", "その場で凍結。風属性ダメージ+50%。"], "mst_ptr": ["Petrifaction", "Petrifaction (กลายเป็นหิน)", "石化"], "mst_ptr_d": ["Turned to stone; takes +50% Fire damage.", "กลายเป็นหินอยู่กับที่ · โดนธาตุไฟ +50%", "石になって動けない。火属性ダメージ+50%。"], "mst_brn": ["Burning", "Burning (ติดไฟ)", "炎上"], "mst_brn_d": ["Burns for 10% MATK Fire every second; takes +50% Water damage.", "ไหม้ 10% MATK ธาตุไฟทุกวินาที · โดนธาตุน้ำ +50%", "毎秒MATK10%の火属性ダメージ。水属性ダメージ+50%。"], "mst_gas": ["Gaslighting", "Gaslighting (โดนปั่นหัว)", "ガスライティング"], "mst_gas_d": ["Turned on the Fighter: soft DEF down, ATK up.", "หันมาสนใจผู้ใช้ · Def จาก VIT ลดลง · พลังโจมตีเพิ่มขึ้น", "術者に引き寄せられる：VITのDEF低下、攻撃力上昇。"]};for(const k in L){D.en[k]=L[k][0];D.th[k]=L[k][1];D.jp[k]=L[k][2]}}
@@ -4742,7 +4743,7 @@ let lang=(window.REO_AUTH&&window.REO_AUTH.lang)||"th";
  cos_job_buy:["Only a {j} can use this costume. Please buy it on a {j} character.","คอสตูมนี้ใช้ได้เฉพาะ {j} · กรุณาใช้ตัวละคร {j} มาซื้อ","このコスチュームは{j}専用です。{j}のキャラクターで購入してください。"],
  cos_job_wear:["Only a {j} can wear this costume.","คอสตูมนี้สวมได้เฉพาะ {j}","このコスチュームは{j}しか着られません。"],
  cos_nosell:["Costumes can't be sold.","คอสตูมขายไม่ได้","コスチュームは売れません。"],cos_dbl:["Double-click to wear it.","ดับเบิลคลิกเพื่อสวม","ダブルクリックで着る"],cos_dtap:["Double-tap to wear it.","แตะสองครั้งเพื่อสวม","ダブルタップで着る"],
- t_y100:["+100 Yttrium (test)","+100 Yttrium (ทดสอบ)","+100 イットリウム（テスト）"],t_y100_t:["Yttrium: {n} (test)","Yttrium: {n} (ทดสอบ)","イットリウム：{n}（テスト）"],shop_cos:["Costumes","คอสตูม","コスチューム"],
+ t_y100:["+100 Tokens (test)","+100 Token (ทดสอบ)","+100 トークン（テスト）"],t_y100_t:["Tokens: {n} (test)","Token: {n} (ทดสอบ)","トークン：{n}（テスト）"],shop_cos:["Costumes","คอสตูม","コスチューム"],
  cos_wear:["Wear","สวม","着る"],cos_off:["Remove","ถอด","外す"],cos_owned:["Owned","มีแล้ว","所持"],cos_wearing:["Wearing","กำลังสวม","着用中"],
  cos_bought:["Bought {i}! It is in your bag (Cash tab). Double-click it to wear it.","ซื้อ{i}แล้ว! อยู่ในกระเป๋า (แท็บแคช) ดับเบิลคลิกเพื่อสวม","{i}を購入しました！バッグ（キャッシュ）に入っています。ダブルクリックで着られます。"],
  cos_on_t:["Wearing {i}","สวม{i}แล้ว","{i}を着ました"],cos_off_t:["Took off {i}","ถอด{i}แล้ว","{i}を外しました"],
@@ -4752,11 +4753,11 @@ let lang=(window.REO_AUTH&&window.REO_AUTH.lang)||"th";
 };for(const k in L){D.en[k]=L[k][0];D.th[k]=L[k][1];D.jp[k]=L[k][2]}}
 /* v24a: costume slots, stat reset confirm, title picker, light / dim tablet panels */
 {const L={tb_cos_head:["Head","หัว","頭"],tb_cos_body:["Clothes","เสื้อผ้า","服"],tb_cos_weapon:["Weapon","อาวุธ","武器"],tb_cos_wing:["Wings","ปีก","翼"],
- tb_st_hint:["The higher a stat, the more points the next +1 costs. The first reset is free; each one after costs 1,000,000 Scandium.","ยิ่งค่าสูง ยิ่งใช้แต้มมากขึ้นต่อการอัพ 1 ขั้น · รีเซ็ตครั้งแรกฟรี ครั้งต่อไปครั้งละ 1,000,000 Scandium","数値が高いほど次の+1に必要なポイントが増えます。初回リセットは無料、2回目以降は1回1,000,000スカンジウム。"],
+ tb_st_hint:["The higher a stat, the more points the next +1 costs. The first reset is free; each one after costs 1,000,000 Bytes.","ยิ่งค่าสูง ยิ่งใช้แต้มมากขึ้นต่อการอัพ 1 ขั้น · รีเซ็ตครั้งแรกฟรี ครั้งต่อไปครั้งละ 1,000,000 Byte","数値が高いほど次の+1に必要なポイントが増えます。初回リセットは無料、2回目以降は1回1,000,000バイト。"],
  rs_title:["Reset stats?","รีเซ็ตค่าสถานะใช่ไหม?","ステータスをリセットしますか？"],
  rs_body:["Every stat goes back to 1 and all your status points come back to spend again. Auto is turned off.","ค่าสถานะทุกตัวจะกลับเป็น 1 และแต้มสถานะทั้งหมดจะคืนมาให้แจกใหม่ โหมดอัตโนมัติจะปิด","すべてのステータスが1に戻り、ステータスポイントが全部戻ります。オートはオフになります。"],
- rs_free:["First reset: free","รีเซ็ตครั้งแรก: ฟรี","初回リセット：無料"],rs_cost:["Cost: {c} Scandium","ค่ารีเซ็ต: {c} Scandium","費用：{c} スカンジウム"],
- rs_need:["Not enough Scandium (you need {c}).","Scandium ไม่พอ (ต้องใช้ {c})","スカンジウムが足りません（{c} 必要）。"],rs_ok:["Reset","รีเซ็ต","リセット"],pop_cancel:["Cancel","ยกเลิก","キャンセル"],
+ rs_free:["First reset: free","รีเซ็ตครั้งแรก: ฟรี","初回リセット：無料"],rs_cost:["Cost: {c} Bytes","ค่ารีเซ็ต: {c} Byte","費用：{c} バイト"],
+ rs_need:["Not enough Bytes (you need {c}).","Byte ไม่พอ (ต้องใช้ {c})","バイトが足りません（{c} 必要）。"],rs_ok:["Reset","รีเซ็ต","リセット"],pop_cancel:["Cancel","ยกเลิก","キャンセル"],
  rs_done:["Stats reset. Your points are back.","รีเซ็ตค่าสถานะแล้ว แต้มคืนครบ","ステータスをリセットしました。ポイントが戻りました。"],rs_nothing:["No status points to reset yet.","ยังไม่มีแต้มสถานะให้รีเซ็ต","リセットするポイントがまだありません。"],
  ttl_hunter:["Monster Hunter","นักล่าอสูร","魔物ハンター"],ttl_hunter_b:["ATK +5% | CRIT +3%","ATK +5% | CRIT +3%","ATK +5% | CRIT +3%"],
  ttl_guard:["Gadolinium Guardian","ผู้พิทักษ์กาโดลิเนียม","ガドリニウムの守護者"],ttl_guard_b:["HP +10% | DEF +5%","HP +10% | DEF +5%","HP +10% | DEF +5%"],
@@ -5105,7 +5106,7 @@ const SKI={
  evasive_leap:'<path d="M2 48h12M4 56h18M8 40h6" stroke="#fff" stroke-width="3" stroke-opacity=".85"/><path fill="url(#kCloth)" d="M12 52C16 30 32 14 60 8c-2 9-7 15-14 18 4 0 7-1 10-2-4 9-11 15-20 18 3 0 6 0 8-1-7 7-17 11-32 11z"/><path fill="url(#kLeaf)" d="M20 46C26 32 38 22 54 16c-3 7-8 11-14 13 3 1 6 0 8 0-5 6-12 10-20 12 3 1 5 1 7 0-5 3-10 5-15 5z"/><path d="M14 50C26 36 40 24 56 12" stroke="#fff" stroke-width="2" fill="none"/><path fill="#fff" stroke="none" d="M54 40.5C54.525 43.475 54.525 43.475 57.5 44C54.525 44.525 54.525 44.525 54 47.5C53.475 44.525 53.475 44.525 50.5 44C53.475 43.475 53.475 43.475 54 40.5z"/><path fill="#fff" stroke="none" d="M44 51.5C44.375 53.625 44.375 53.625 46.5 54C44.375 54.375 44.375 54.375 44 56.5C43.625 54.375 43.625 54.375 41.5 54C43.625 53.625 43.625 53.625 44 51.5z"/>',
  eagle_eye:'<circle cx="32" cy="32" r="26" fill="url(#kGlowY)" stroke="none"/><path fill="url(#kCloth)" d="M3 34C12 20 22 15 32 15s20 5 29 19c-9 12-19 16-29 16S12 46 3 34z"/><circle cx="32" cy="33" r="13" fill="url(#kOrbH)"/><ellipse cx="32" cy="33" rx="3.6" ry="10" fill="#1b2030" stroke="none"/><circle cx="27" cy="28" r="3" fill="#fff" stroke="none"/><path fill="url(#kWood)" d="M2 26C12 14 24 8 36 9c10 1 19 6 26 14-8-4-17-5-26-4-12 1-23 4-34 7z"/><path d="M32 52v9M32 3v4" stroke="#fff" stroke-width="2.6"/>',
  steady_aim:'<circle cx="32" cy="32" r="27" fill="url(#kSteelD)"/><circle cx="32" cy="32" r="21" fill="url(#kLens)"/><path d="M32 13v13M32 38v13M13 32h13M38 32h13" stroke="#ff4a3a" stroke-width="2.4"/><circle cx="32" cy="32" r="12" fill="none" stroke="#ff4a3a" stroke-width="1.4" stroke-dasharray="3 3"/><circle cx="32" cy="32" r="3" fill="#ff4a3a" stroke="#fff" stroke-width="1"/><path d="M19 22a16 16 0 0 1 10-8" stroke="#fff" stroke-opacity=".85" stroke-width="2.6" fill="none"/><rect x="30" y="2" width="4" height="7" rx="1" fill="url(#kGold)" transform="rotate(0 32 32)"/><rect x="30" y="2" width="4" height="7" rx="1" fill="url(#kGold)" transform="rotate(90 32 32)"/><rect x="30" y="2" width="4" height="7" rx="1" fill="url(#kGold)" transform="rotate(180 32 32)"/><rect x="30" y="2" width="4" height="7" rx="1" fill="url(#kGold)" transform="rotate(270 32 32)"/>',
- no_arrow:'<circle cx="32" cy="30" r="30" fill="url(#kGlowS)" stroke="none"/><circle cx="32" cy="30" r="24" fill="none" stroke="#c9a43c" stroke-width="2.2" stroke-dasharray="5 3"/><circle cx="32" cy="30" r="18" fill="none" stroke="#fff3c0" stroke-width="1.3"/><path d="M32 12L47.6 39H16.4z" fill="none" stroke="#c9a43c" stroke-width="1.4"/><path d="M32 48L16.4 21H47.6z" fill="none" stroke="#c9a43c" stroke-width="1" stroke-opacity=".7"/><g transform="rotate(-28 14 48)"><rect x="7" y="35" width="14" height="25" rx="3.5" fill="url(#kWood)"/><path d="M7 41h14M7 53h14" stroke="#5a3418" stroke-width="1.4"/><ellipse cx="14" cy="35.5" rx="7" ry="2.8" fill="#2e1c0e"/></g><g transform="translate(33 27) rotate(-42)"><path d="M-20 0H13" stroke="#1b2030" stroke-width="4.6"/><path d="M-20 0H13" stroke="#f1e3a6" stroke-width="2.4"/><path fill="url(#kSteel)" d="M22 0L10 -6 12.5 0 10 6z"/><path fill="url(#kGold)" d="M-11 0l-10-6.5 2.5 6.5-2.5 6.5z"/><path fill="#fff" stroke="none" d="M-13 -.6l-6-3.8 1.4 3.8z"/></g><path fill="#fff" stroke="none" d="M18 10C18.72 13.28 18.72 13.28 22 14C18.72 14.72 18.72 14.72 18 18C17.28 14.72 17.28 14.72 14 14C17.28 13.28 17.28 13.28 18 10z"/><path fill="#fff6c8" stroke="none" d="M48 7C48.54 9.46 48.54 9.46 51 10C48.54 10.54 48.54 10.54 48 13C47.46 10.54 47.46 10.54 45 10C47.46 9.46 47.46 9.46 48 7z"/><path fill="#fff" stroke="none" d="M52 27.4C52.468 29.532 52.468 29.532 54.6 30C52.468 30.468 52.468 30.468 52 32.6C51.532 30.468 51.532 30.468 49.4 30C51.532 29.532 51.532 29.532 52 27.4z"/><path fill="#fff6c8" stroke="none" d="M24 37.6C24.432 39.568 24.432 39.568 26.4 40C24.432 40.432 24.432 40.432 24 42.4C23.568 40.432 23.568 40.432 21.6 40C23.568 39.568 23.568 39.568 24 37.6z"/><rect x="42" y="42" width="20" height="20" rx="3.5" fill="url(#kScan)"/><text x="52" y="57.5" font-size="11" font-weight="800" text-anchor="middle" fill="#4a3c10" stroke="none" font-family="sans-serif">Sc</text><text x="44.6" y="47.6" font-size="4.6" font-weight="700" fill="#4a3c10" stroke="none" font-family="sans-serif">21</text>',
+ no_arrow:'<circle cx="32" cy="30" r="30" fill="url(#kGlowS)" stroke="none"/><circle cx="32" cy="30" r="24" fill="none" stroke="#c9a43c" stroke-width="2.2" stroke-dasharray="5 3"/><circle cx="32" cy="30" r="18" fill="none" stroke="#fff3c0" stroke-width="1.3"/><path d="M32 12L47.6 39H16.4z" fill="none" stroke="#c9a43c" stroke-width="1.4"/><path d="M32 48L16.4 21H47.6z" fill="none" stroke="#c9a43c" stroke-width="1" stroke-opacity=".7"/><g transform="rotate(-28 14 48)"><rect x="7" y="35" width="14" height="25" rx="3.5" fill="url(#kWood)"/><path d="M7 41h14M7 53h14" stroke="#5a3418" stroke-width="1.4"/><ellipse cx="14" cy="35.5" rx="7" ry="2.8" fill="#2e1c0e"/></g><g transform="translate(33 27) rotate(-42)"><path d="M-20 0H13" stroke="#1b2030" stroke-width="4.6"/><path d="M-20 0H13" stroke="#f1e3a6" stroke-width="2.4"/><path fill="url(#kSteel)" d="M22 0L10 -6 12.5 0 10 6z"/><path fill="url(#kGold)" d="M-11 0l-10-6.5 2.5 6.5-2.5 6.5z"/><path fill="#fff" stroke="none" d="M-13 -.6l-6-3.8 1.4 3.8z"/></g><path fill="#fff" stroke="none" d="M18 10C18.72 13.28 18.72 13.28 22 14C18.72 14.72 18.72 14.72 18 18C17.28 14.72 17.28 14.72 14 14C17.28 13.28 17.28 13.28 18 10z"/><path fill="#fff6c8" stroke="none" d="M48 7C48.54 9.46 48.54 9.46 51 10C48.54 10.54 48.54 10.54 48 13C47.46 10.54 47.46 10.54 45 10C47.46 9.46 47.46 9.46 48 7z"/><path fill="#fff" stroke="none" d="M52 27.4C52.468 29.532 52.468 29.532 54.6 30C52.468 30.468 52.468 30.468 52 32.6C51.532 30.468 51.532 30.468 49.4 30C51.532 29.532 51.532 29.532 52 27.4z"/><path fill="#fff6c8" stroke="none" d="M24 37.6C24.432 39.568 24.432 39.568 26.4 40C24.432 40.432 24.432 40.432 24 42.4C23.568 40.432 23.568 40.432 21.6 40C23.568 39.568 23.568 39.568 24 37.6z"/><rect x="42" y="42" width="20" height="20" rx="3.5" fill="url(#kScan)"/><text x="52" y="57.5" font-size="11" font-weight="800" text-anchor="middle" fill="#4a3c10" stroke="none" font-family="sans-serif">B</text><text x="44.6" y="47.6" font-size="4.6" font-weight="700" fill="#4a3c10" stroke="none" font-family="sans-serif">8</text>',
  ranger_mastery:'<circle cx="34" cy="30" r="28" fill="url(#kGlowG)" stroke="none"/><path d="M15 58C5 48 4 30 13 18" stroke="#2c6e24" stroke-width="2.2" fill="none"/><ellipse cx="7" cy="46" rx="5.2" ry="2.3" transform="rotate(-70 7 46)" fill="url(#kLeaf)" stroke-width="1"/><ellipse cx="6" cy="36" rx="5.2" ry="2.3" transform="rotate(-90 6 36)" fill="url(#kLeaf)" stroke-width="1"/><ellipse cx="9" cy="26" rx="5.2" ry="2.3" transform="rotate(-115 9 26)" fill="url(#kLeaf)" stroke-width="1"/><ellipse cx="13" cy="53" rx="5.2" ry="2.3" transform="rotate(-45 13 53)" fill="url(#kLeaf)" stroke-width="1"/><ellipse cx="15" cy="40" rx="5.2" ry="2.3" transform="rotate(-20 15 40)" fill="url(#kLeaf)" stroke-width="1"/><ellipse cx="14" cy="29" rx="5.2" ry="2.3" transform="rotate(-35 14 29)" fill="url(#kLeaf)" stroke-width="1"/><path d="M22 5C40 11 47 21 47 31S40 51 22 57" stroke="#1b2030" stroke-width="7" fill="none"/><path d="M22 5C40 11 47 21 47 31S40 51 22 57" stroke="url(#kWood)" stroke-width="4" fill="none"/><path d="M23 8.5C33 12 38 16 41 21" stroke="#ffe7c0" stroke-width="1.3" fill="none"/><path d="M22 5c-3-1-5 0-5 2.5M22 57c-3 1-5 0-5-2.5" stroke="#1b2030" stroke-width="2.4" fill="none"/><path d="M22 5L22 57" stroke="#fff8e0" stroke-width="1.4"/><rect x="43" y="26" width="7.5" height="11" rx="2" fill="url(#kGold)"/><g transform="translate(38 31)"><path d="M-20 0H13" stroke="#1b2030" stroke-width="4.6"/><path d="M-20 0H13" stroke="#d29a5a" stroke-width="2.4"/><path fill="url(#kSteel)" d="M22 0L10 -6 12.5 0 10 6z"/><path fill="#ef463c" d="M-11 0l-10-6.5 2.5 6.5-2.5 6.5z"/><path fill="#fff" stroke="none" d="M-13 -.6l-6-3.8 1.4 3.8z"/></g><path fill="url(#kGold)" d="M53 41l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/><path d="M27 16l4-4 4 4M27 22l4-4 4 4" stroke="#2c8530" stroke-width="2.4" fill="none"/>',
  focusing:'<circle cx="32" cy="32" r="30" fill="url(#kSpace)"/><circle cx="12" cy="14" r="1.1" fill="#fff" stroke="none" opacity="0.9"/><circle cx="50" cy="9" r="0.9" fill="#fff" stroke="none" opacity="0.8"/><circle cx="56" cy="22" r="1.2" fill="#fff" stroke="none" opacity="0.9"/><circle cx="9" cy="40" r="0.8" fill="#fff" stroke="none" opacity="0.7"/><circle cx="18" cy="54" r="1" fill="#fff" stroke="none" opacity="0.8"/><circle cx="48" cy="52" r="0.9" fill="#fff" stroke="none" opacity="0.8"/><circle cx="40" cy="6" r="0.7" fill="#fff" stroke="none" opacity="0.6"/><circle cx="26" cy="8" r="0.8" fill="#fff" stroke="none" opacity="0.7"/><circle cx="58" cy="44" r="0.7" fill="#fff" stroke="none" opacity="0.6"/><g stroke="#9fe6ff" stroke-width="1.4" stroke-opacity=".75" fill="none"><path d="M4 32h9M51 32h9M32 4v8M32 52v8M12 12l6 6M52 12l-6 6M12 52l6-6M52 52l-6-6" stroke-dasharray="2 2.5"/></g><circle cx="32" cy="32" r="20" fill="none" stroke="#7af0ff" stroke-width="1.6" stroke-dasharray="3 3"/><path fill="url(#kCloth)" d="M9 32C16 22 24 18 32 18s16 4 23 14c-7 10-15 14-23 14S16 42 9 32z"/><circle cx="32" cy="32" r="10.5" fill="url(#kOrbA)"/><circle cx="32" cy="32" r="6.5" fill="none" stroke="#eaffc8" stroke-width="1"/><ellipse cx="32" cy="32" rx="2.8" ry="6.5" fill="#0c1a12" stroke="none"/><circle cx="28.4" cy="28" r="2.6" fill="#fff" stroke="none"/><path d="M32 15v4M32 45v4M15 32h4M45 32h4" stroke="#ff4a3a" stroke-width="2"/><path d="M13 20c5-5 11-8 19-8" stroke="#fff" stroke-opacity=".6" stroke-width="1.6" fill="none"/><path fill="#c9f6ff" stroke="none" d="M52 10.4C52.648 13.352 52.648 13.352 55.6 14C52.648 14.648 52.648 14.648 52 17.6C51.352 14.648 51.352 14.648 48.4 14C51.352 13.352 51.352 13.352 52 10.4z"/><path fill="#eaffc8" stroke="none" d="M12 45C12.54 47.46 12.54 47.46 15 48C12.54 48.54 12.54 48.54 12 51C11.46 48.54 11.46 48.54 9 48C11.46 47.46 11.46 47.46 12 45z"/>',
  aim_strike:'<circle cx="51" cy="32" r="14" fill="url(#kGlowY)" stroke="none"/><rect x="41" y="22" width="20" height="20" rx="2" fill="#fff3c0" fill-opacity=".35" stroke="#e0a82a" stroke-width="1.6" stroke-dasharray="3 2.2"/><path d="M12 4C27 13 27 51 12 60" stroke="#1b2030" stroke-width="6.5" fill="none"/><path d="M12 4C27 13 27 51 12 60" stroke="url(#kWood)" stroke-width="3.6" fill="none"/><path d="M12 4L3 32L12 60" stroke="#fff8e0" stroke-width="1.4" fill="none"/><path d="M5 29h20M5 35h18" stroke="#fff" stroke-opacity=".7" stroke-width="1.6"/><g transform="translate(16 32) scale(.62)"><path d="M-20 0H13" stroke="#1b2030" stroke-width="4.6"/><path d="M-20 0H13" stroke="#f1e3a6" stroke-width="2.4"/><path fill="url(#kSteel)" d="M22 0L10 -6 12.5 0 10 6z"/><path fill="#ef463c" d="M-11 0l-10-6.5 2.5 6.5-2.5 6.5z"/><path fill="#fff" stroke="none" d="M-13 -.6l-6-3.8 1.4 3.8z"/></g><circle cx="31" cy="32" r="6" fill="url(#kGlowW)" stroke="none"/><path fill="#fff" stroke="none" d="M31 26.5C31.99 31.01 31.99 31.01 36.5 32C31.99 32.99 31.99 32.99 31 37.5C30.01 32.99 30.01 32.99 25.5 32C30.01 31.01 30.01 31.01 31 26.5z"/><g transform="translate(43 24) rotate(-22) scale(.5)"><path d="M-20 0H13" stroke="#1b2030" stroke-width="4.6"/><path d="M-20 0H13" stroke="#f1e3a6" stroke-width="2.4"/><path fill="url(#kSteel)" d="M22 0L10 -6 12.5 0 10 6z"/><path fill="#ef463c" d="M-11 0l-10-6.5 2.5 6.5-2.5 6.5z"/><path fill="#fff" stroke="none" d="M-13 -.6l-6-3.8 1.4 3.8z"/></g><g transform="translate(45 32) scale(.5)"><path d="M-20 0H13" stroke="#1b2030" stroke-width="4.6"/><path d="M-20 0H13" stroke="#f1e3a6" stroke-width="2.4"/><path fill="url(#kSteel)" d="M22 0L10 -6 12.5 0 10 6z"/><path fill="#ef463c" d="M-11 0l-10-6.5 2.5 6.5-2.5 6.5z"/><path fill="#fff" stroke="none" d="M-13 -.6l-6-3.8 1.4 3.8z"/></g><g transform="translate(43 40) rotate(22) scale(.5)"><path d="M-20 0H13" stroke="#1b2030" stroke-width="4.6"/><path d="M-20 0H13" stroke="#f1e3a6" stroke-width="2.4"/><path fill="url(#kSteel)" d="M22 0L10 -6 12.5 0 10 6z"/><path fill="#ef463c" d="M-11 0l-10-6.5 2.5 6.5-2.5 6.5z"/><path fill="#fff" stroke="none" d="M-13 -.6l-6-3.8 1.4 3.8z"/></g><path fill="#fff6c8" stroke="none" d="M58 17C58.54 19.46 58.54 19.46 61 20C58.54 20.54 58.54 20.54 58 23C57.46 20.54 57.46 20.54 55 20C57.46 19.46 57.46 19.46 58 17z"/><path fill="#fff6c8" stroke="none" d="M58 43.4C58.468 45.532 58.468 45.532 60.6 46C58.468 46.468 58.468 46.468 58 48.6C57.532 46.468 57.532 46.468 55.4 46C57.532 45.532 57.532 45.532 58 43.4z"/>',
@@ -5679,30 +5680,36 @@ const MPAL={
  magmagk:{r1:"#3a3030",r2:"#1c1616",r3:"#4e4240",lava:"255,120,30",core:"#fff0b0",horn:"#2a2220",gate:"#5a4a44",rune:"255,180,90"}
 };
 const MON={
- lumite:{sprite:"lumite",map:"field1",nameK:"mon_lumite",lv:1,hp:60,atk:10,def:1,aspd:1.6,speed:1.3,exp:[20,14],sc:[3,7],drop:["mat_gel",.45],h:50,size:1.05,zone:[5,24,3,45],count:9},
- crawlix:{sprite:"crawlix",map:"field1",nameK:"mon_crawlix",lv:3,hp:125,atk:17,def:4,aspd:1.5,speed:1.7,exp:[42,30],sc:[6,12],drop:["mat_shell",.35],h:32,size:1.15,zone:[17,36,3,45],count:7},
- oculoth:{sprite:"oculoth",map:"field1",nameK:"mon_oculoth",lv:6,hp:250,atk:32,def:7,aspd:1.8,speed:1.1,exp:[90,60],sc:[12,22],drop:["mat_lens",.3],h:66,size:1.2,zone:[30,46,3,45],count:5},
- nebulite:{sprite:"lumite",map:"field2",nameK:"mon_nebulite",lv:7,hp:170,atk:26,def:6,aspd:1.5,speed:1.4,exp:[64,42],sc:[10,18],drop:["mat_gel2",.4],h:50,size:1.1,zone:[4,30,28,45],count:9},
- shardback:{sprite:"crawlix",map:"field2",nameK:"mon_shardback",lv:9,hp:280,atk:34,def:10,aspd:1.5,speed:1.8,exp:[100,68],sc:[15,26],drop:["mat_amber",.35],h:32,size:1.2,zone:[8,44,13,32],count:7},
- cryoculus:{sprite:"oculoth",map:"field2",nameK:"mon_cryoculus",lv:11,hp:450,atk:46,def:13,aspd:1.7,speed:1.15,exp:[170,110],sc:[25,40],drop:["mat_frost",.3],h:66,size:1.25,zone:[20,46,3,18],count:5},
-  glacilite:{sprite:"lumite",map:"field3",nameK:"mon_glacilite",lv:13,hp:540,atk:44,def:10,aspd:1.5,speed:1.4,exp:[230,150],sc:[38,60],drop:["mat_gel3",.4],h:50,size:1.15,zone:[5,26,24,45],count:9},
-  rimeback:{sprite:"crawlix",map:"field3",nameK:"mon_rimeback",lv:15,hp:760,atk:54,def:13,aspd:1.5,speed:1.8,exp:[330,215],sc:[52,82],drop:["mat_rime",.35],h:32,size:1.25,zone:[24,45,24,45],count:7},
-  magnoculus:{sprite:"oculoth",map:"field3",nameK:"mon_magnoculus",lv:17,hp:1000,atk:66,def:15,aspd:1.7,speed:1.15,exp:[470,300],sc:[80,120],drop:["mat_mag",.3],h:66,size:1.3,zone:[4,45,3,26],count:5},
-  faultcrawler:{sprite:"faultcrawler",map:"geo",nameK:"mon_faultcrawler",lv:25,hp:2000,atk:78,def:22,aspd:1.5,speed:1.5,exp:[750,480],sc:[120,180],drop:["mat_fault",.4],h:38,size:1.25,zone:[24,45,3,45],count:8,aggr:5.5,skills:["tremor"]},
-  tidewraith:{sprite:"tidewraith",map:"geo",nameK:"mon_tidewraith",lv:27,hp:2300,atk:84,def:16,aspd:1.7,speed:1.4,exp:[880,560],sc:[140,210],drop:["mat_tide",.38],h:66,size:1.15,zone:[10,36,3,45],count:7,aggr:6,skills:["undertow"]},
-  stratagolem:{sprite:"stratagolem",map:"geo",nameK:"mon_stratagolem",lv:30,hp:3200,atk:100,def:26,aspd:2.0,speed:1.0,exp:[1060,680],sc:[170,260],drop:["mat_strata",.35],h:76,size:1.25,zone:[3,24,3,45],count:5,aggr:4.5,skills:["crust","debris"]},
-  cinderling:{sprite:"cinderling",map:"ruins",nameK:"mon_cinderling",lv:32,hp:3000,atk:104,def:24,aspd:1.4,speed:1.9,exp:[1250,800],sc:[190,290],drop:["mat_cinder",.4],h:56,size:1.1,zone:[3,45,5,24],count:8,aggr:6.5,skills:["emberburst"]},
-  magmaback:{sprite:"magmaback",map:"ruins",nameK:"mon_magmaback",lv:35,hp:4000,atk:122,def:34,aspd:1.6,speed:1.6,exp:[1480,940],sc:[230,350],drop:["mat_magma",.36],h:38,size:1.3,zone:[3,45,16,38],count:7,aggr:5.5,skills:["lavaspit"]},
-  ashsentinel:{sprite:"ashsentinel",map:"ruins",nameK:"mon_ashsentinel",lv:38,hp:5200,atk:140,def:38,aspd:1.9,speed:1.1,exp:[1750,1110],sc:[275,415],drop:["mat_relic",.32],h:84,size:1.3,zone:[3,45,28,45],count:5,aggr:5,skills:["inferno","ashwave"]},
-  gadolith:{sprite:"gadolith",map:"field3",nameK:"mon_gadolith",boss:true,lv:20,hp:8000,atk:58,def:12,aspd:2.6,speed:1.0,exp:[2600,1700],sc:[1000,1600],drop:["mat_gheart",1],h:100,size:2.2,zone:[22,27,12,17],count:0},
+ lumite:{sprite:"lumite",map:"field1",nameK:"mon_lumite",lv:1,hp:60,atk:10,def:1,aspd:1.6,speed:1.3,exp:[20,14],drop:["mat_gel",.45],h:50,size:1.05,zone:[5,24,3,45],count:9},
+ crawlix:{sprite:"crawlix",map:"field1",nameK:"mon_crawlix",lv:3,hp:125,atk:17,def:4,aspd:1.5,speed:1.7,exp:[42,30],drop:["mat_shell",.35],h:32,size:1.15,zone:[17,36,3,45],count:7},
+ oculoth:{sprite:"oculoth",map:"field1",nameK:"mon_oculoth",lv:6,hp:250,atk:32,def:7,aspd:1.8,speed:1.1,exp:[90,60],drop:["mat_lens",.3],h:66,size:1.2,zone:[30,46,3,45],count:5},
+ nebulite:{sprite:"lumite",map:"field2",nameK:"mon_nebulite",lv:7,hp:170,atk:26,def:6,aspd:1.5,speed:1.4,exp:[64,42],drop:["mat_gel2",.4],h:50,size:1.1,zone:[4,30,28,45],count:9},
+ shardback:{sprite:"crawlix",map:"field2",nameK:"mon_shardback",lv:9,hp:280,atk:34,def:10,aspd:1.5,speed:1.8,exp:[100,68],drop:["mat_amber",.35],h:32,size:1.2,zone:[8,44,13,32],count:7},
+ cryoculus:{sprite:"oculoth",map:"field2",nameK:"mon_cryoculus",lv:11,hp:450,atk:46,def:13,aspd:1.7,speed:1.15,exp:[170,110],drop:["mat_frost",.3],h:66,size:1.25,zone:[20,46,3,18],count:5},
+  glacilite:{sprite:"lumite",map:"field3",nameK:"mon_glacilite",lv:13,hp:540,atk:44,def:10,aspd:1.5,speed:1.4,exp:[230,150],drop:["mat_gel3",.4],h:50,size:1.15,zone:[5,26,24,45],count:9},
+  rimeback:{sprite:"crawlix",map:"field3",nameK:"mon_rimeback",lv:15,hp:760,atk:54,def:13,aspd:1.5,speed:1.8,exp:[330,215],drop:["mat_rime",.35],h:32,size:1.25,zone:[24,45,24,45],count:7},
+  magnoculus:{sprite:"oculoth",map:"field3",nameK:"mon_magnoculus",lv:17,hp:1000,atk:66,def:15,aspd:1.7,speed:1.15,exp:[470,300],drop:["mat_mag",.3],h:66,size:1.3,zone:[4,45,3,26],count:5},
+  faultcrawler:{sprite:"faultcrawler",map:"geo",nameK:"mon_faultcrawler",lv:25,hp:2000,atk:78,def:22,aspd:1.5,speed:1.5,exp:[750,480],drop:["mat_fault",.4],h:38,size:1.25,zone:[24,45,3,45],count:8,aggr:5.5,skills:["tremor"]},
+  tidewraith:{sprite:"tidewraith",map:"geo",nameK:"mon_tidewraith",lv:27,hp:2300,atk:84,def:16,aspd:1.7,speed:1.4,exp:[880,560],drop:["mat_tide",.38],h:66,size:1.15,zone:[10,36,3,45],count:7,aggr:6,skills:["undertow"]},
+  stratagolem:{sprite:"stratagolem",map:"geo",nameK:"mon_stratagolem",lv:30,hp:3200,atk:100,def:26,aspd:2.0,speed:1.0,exp:[1060,680],drop:["mat_strata",.35],h:76,size:1.25,zone:[3,24,3,45],count:5,aggr:4.5,skills:["crust","debris"]},
+  cinderling:{sprite:"cinderling",map:"ruins",nameK:"mon_cinderling",lv:32,hp:3000,atk:104,def:24,aspd:1.4,speed:1.9,exp:[1250,800],drop:["mat_cinder",.4],h:56,size:1.1,zone:[3,45,5,24],count:8,aggr:6.5,skills:["emberburst"]},
+  magmaback:{sprite:"magmaback",map:"ruins",nameK:"mon_magmaback",lv:35,hp:4000,atk:122,def:34,aspd:1.6,speed:1.6,exp:[1480,940],drop:["mat_magma",.36],h:38,size:1.3,zone:[3,45,16,38],count:7,aggr:5.5,skills:["lavaspit"]},
+  ashsentinel:{sprite:"ashsentinel",map:"ruins",nameK:"mon_ashsentinel",lv:38,hp:5200,atk:140,def:38,aspd:1.9,speed:1.1,exp:[1750,1110],drop:["mat_relic",.32],h:84,size:1.3,zone:[3,45,28,45],count:5,aggr:5,skills:["inferno","ashwave"]},
+  gadolith:{sprite:"gadolith",map:"field3",nameK:"mon_gadolith",boss:true,lv:20,hp:8000,atk:58,def:12,aspd:2.6,speed:1.0,exp:[2600,1700],drop:["mat_gheart",1],h:100,size:2.2,zone:[22,27,12,17],count:0},
   /* v22 Ashfall Ruins: 3x Road to the Ruins, fast, see far (aggr 6.5-8, Elites +1), ranged (rng) and magic (mag) attackers, many of them */
-  scoriahound:{sprite:"scoriahound",map:"ashfall",nameK:"mon_scoriahound",lv:42,hp:9000,atk:312,def:60,aspd:1.2,speed:2.6,exp:[3750,2400],sc:[570,870],drop:["mat_scoria",.4],h:44,size:1.25,zone:[3,45,4,30],count:10,aggr:7,skills:["moltenpounce"]},
-  cinderbow:{sprite:"cinderbow",map:"ashfall",nameK:"mon_cinderbow",lv:45,hp:12000,atk:366,def:70,aspd:1.5,speed:2.3,exp:[4440,2820],sc:[690,1050],drop:["mat_revash",.38],h:72,size:1.2,zone:[3,45,8,36],count:8,aggr:8,rng:7,skills:["cindervolley"]},
-  pyromagus:{sprite:"pyromagus",map:"ashfall",nameK:"mon_pyromagus",lv:48,hp:15600,atk:420,def:76,aspd:2.0,speed:2.0,exp:[5250,3330],sc:[825,1245],drop:["mat_pyroglyph",.34],h:80,size:1.25,zone:[3,45,16,44],count:6,aggr:6.5,rng:6,mag:true,skills:["meteor","eruption"]},
-  magmagk:{sprite:"magmagk",map:"ashfall",nameK:"mon_magmagk",boss:true,lv:55,hp:120000,atk:560,def:90,aspd:2.4,speed:1.4,exp:[31500,20000],sc:[10000,16000],drop:["mat_calheart",1],h:130,size:2.3,zone:[22,27,38,42],count:0,skills:["magmagate"],
+  scoriahound:{sprite:"scoriahound",map:"ashfall",nameK:"mon_scoriahound",lv:42,hp:9000,atk:312,def:60,aspd:1.2,speed:2.6,exp:[3750,2400],drop:["mat_scoria",.4],h:44,size:1.25,zone:[3,45,4,30],count:10,aggr:7,skills:["moltenpounce"]},
+  cinderbow:{sprite:"cinderbow",map:"ashfall",nameK:"mon_cinderbow",lv:45,hp:12000,atk:366,def:70,aspd:1.5,speed:2.3,exp:[4440,2820],drop:["mat_revash",.38],h:72,size:1.2,zone:[3,45,8,36],count:8,aggr:8,rng:7,skills:["cindervolley"]},
+  pyromagus:{sprite:"pyromagus",map:"ashfall",nameK:"mon_pyromagus",lv:48,hp:15600,atk:420,def:76,aspd:2.0,speed:2.0,exp:[5250,3330],drop:["mat_pyroglyph",.34],h:80,size:1.25,zone:[3,45,16,44],count:6,aggr:6.5,rng:6,mag:true,skills:["meteor","eruption"]},
+  magmagk:{sprite:"magmagk",map:"ashfall",nameK:"mon_magmagk",boss:true,lv:55,hp:120000,atk:560,def:90,aspd:2.4,speed:1.4,exp:[31500,20000],drop:["mat_calheart",1],h:130,size:2.3,zone:[22,27,38,42],count:0,skills:["magmagate"],
     slam:{r:4,wind:1.4,mult:2.0,cd:[9,12],deb:{burn:6},nameK:"msk_caldera"},warnK:"caldera_warn",enrage:.3,heart:"mat_calheart",downK:"bd_magmagk",sysK:"sb_magmagk",col:"#ff8a3a"}
 };
-const ELITE={hp:5,atk:1.6,def:3,exp:5,sc:4,size:1.3};
+const ELITE={hp:5,atk:1.6,def:3,exp:5,size:1.3};
+/* v24k Byte drops (NIIQ): every monster drops Level × rand(1, 2) Bytes; an Elite drops Level × rand(3, 5) (its Level is +2, mLv).
+   A boss drops like an Elite. The multiplier is a random real number in the range, rounded at the end. d.sc is the range one of
+   that kind drops (map info, hunt-quest rewards, the Idle / offline estimate). */
+const BYTE_R={normal:[1,2],elite:[3,5]};
+const byteDrop=(lv,hi)=>{const r=BYTE_R[hi?"elite":"normal"];return Math.round(lv*(r[0]+Math.random()*(r[1]-r[0])))};
+for(const k in MON){const d=MON[k],r=BYTE_R[d.boss?"elite":"normal"];d.sc=[d.lv*r[0],d.lv*r[1]]}
 function spawnPos(m,type){const K=m.K||1,z=MON[type].zone.map(v=>v*K);for(let k=0;k<400;k++){const x=z[0]+Math.floor(Math.random()*(z[1]-z[0])),y=z[2]+Math.floor(Math.random()*(z[3]-z[2]));
   if(walkM(m,x,y)&&!m.portals.some(p=>Math.hypot(x-p.x,y-p.y)<8)&&(MON[type].boss||!m.arena||Math.hypot(x+.5-m.arena[0],y+.5-m.arena[1])>m.arena[2]+1))return [x+.5,y+.5]}return [m.N/2,m.N/2]}
 /* v20: fields are 4× the area, so each keeps 3× the monsters and 2 Elites per kind */
@@ -5753,12 +5760,12 @@ const QCOL={main:"#e9c46a",job:"#b98cff",side:"#5aa9ff",normal:"#3fc6a8"};
 /* qmap = group shown in the Quests window */
 QD.qs_gel.qmap="field1";QD.qs_crawl.qmap="field1";QD.qs_eye.qmap="field2";QD.qn_lumite.qmap="field1";QD.qn_nebulite.qmap="field2";QD.qn_shard.qmap="field2";QD.qn_ore.qmap="gen";
 /* one repeatable hunting quest per monster type, generated from the monster table (rewards scale with the monster) */
-const huntReward=(d,n)=>({b:Math.round(n*d.exp[0]*.9),j:Math.round(n*d.exp[1]*.9),sc:Math.round(n*(d.sc[0]+d.sc[1])/2*1.6)});   // 90% of the kills' EXP, 160% of the Scandium
+const huntReward=(d,n)=>({b:Math.round(n*d.exp[0]*.9),j:Math.round(n*d.exp[1]*.9),sc:Math.round(n*(d.sc[0]+d.sc[1])/2*1.6)});   // 90% of the kills' EXP, 160% of the Bytes
 for(const k in MON){const d=MON[k];if(d.boss)continue;const id=k==="shardback"?"qn_shard":"qn_"+k;
   if(QD[id]){QD[id].r=huntReward(d,QD[id].stages[0].n);continue}   // older hand-written hunts use the same formula
   QD[id]={type:"normal",rep:true,qmap:d.map,titleK:"qn_"+k,stages:[{t:"kill",mon:k,map:d.map,n:15}],r:huntReward(d,15)}}
 /* Elite hunt per map + boss hunt */
-const ELQ={field1:{n:3},field2:{n:3},field3:{n:3},geo:{n:3},ruins:{n:3},ashfall:{n:3}};   // every Elite hunt pays 1 Yttrium only
+const ELQ={field1:{n:3},field2:{n:3},field3:{n:3},geo:{n:3},ruins:{n:3},ashfall:{n:3}};   // every Elite hunt pays 1 Tokens only
 for(const m in ELQ){const e=ELQ[m];QD["qe_"+m]={type:"normal",rep:true,qmap:m,titleK:"qe_"+m,stages:[{t:"kill",elite:true,map:m,n:e.n}],r:{y:1}}}
 QD.qb_gadolith={type:"normal",rep:true,qmap:"field3",titleK:"qb_gadolith",stages:[{t:"kill",mon:"gadolith",map:"field3",n:1}],r:{b:2500,j:1500,sc:2500,y:20}};
 QD.qb_magmagk={type:"normal",rep:true,qmap:"ashfall",titleK:"qb_magmagk",stages:[{t:"kill",mon:"magmagk",map:"ashfall",n:1}],r:{b:30000,j:19000,sc:25000,y:40}};
@@ -6145,7 +6152,7 @@ const ITEMDB={
  mat_samar:{t:"mat",p:320,c:"#ffd08a",ic:"gem",n:["Samarium Ore","แร่ซาแมเรียม"],d:["A rare earth ore that never loses its pull, even in fire.","แร่หายากที่ไม่สูญเสียแรงดูดแม้อยู่ในไฟ"]},
  mat_pyroglyph:{t:"mat",p:120,c:"#ff8a4a",ic:"star",n:["Pyroclast Glyph","อักขระไพโรคลาสต์"],d:["A burning glyph from a Promethean spellbook.","อักขระลุกไหม้จากตำราเวทพรอมีเธีย"]},
  mat_prometh:{t:"mat",p:400,c:"#7ff0c8",ic:"gem",n:["Promethium Ore","แร่โพรมีเทียม"],d:["The rarest earth of all. It glows on its own.","แร่หายากที่สุด เรืองแสงได้ในตัวเอง"]},
- /* v24g costumes: cash items (Cash Shop, Yttrium). They sit in the bag's Cash tab or in storage and are worn from the bag into a costume slot (COS) */
+ /* v24g costumes: cash items (Cash Shop, Tokens). They sit in the bag's Cash tab or in storage and are worn from the bag into a costume slot (COS) */
  cos_wingWhite:{t:"cos",cash:1,p:0,c:"#eef0ff",ic:"wing",n:["Wings of Pure Light","ปีกแห่งแสงบริสุทธิ์"],d:["Costume for the Wings slot, every job. White wings with gold horns that flap. Looks only.","คอสตูมช่องปีก ใส่ได้ทุกอาชีพ ปีกขาวเขาทอง กระพือได้ เปลี่ยนแค่หน้าตา"]},
  cos_staffCrystal:{t:"cos",cash:1,p:0,c:"#a4ccff",ic:"staff",n:["Frost Crystal Staff","คทาคริสตัลน้ำแข็ง"],d:["Costume for the Weapon slot, Spellcaster only. A crystal staff as tall as you, shown in place of your staff. Looks only.","คอสตูมช่องอาวุธ เฉพาะ Spellcaster คทาคริสตัลสูงเท่าตัว แสดงแทนคทาเดิม เปลี่ยนแค่หน้าตา"]},
  mat_calheart:{t:"mat",q:1,p:1500,c:"#ffb060",ic:"gem",n:["Caldera Heart","หัวใจปล่องภูเขาไฟ"],d:["Heart of the Magma Gatekeeper. Keep it for quests.","หัวใจของแมกมา เกทคีปเปอร์ เก็บไว้ทำเควสต์"]}
@@ -6621,7 +6628,7 @@ function invDetail(e){
     card+=`<p class="inf-desc">${itemDesc(e.id)}</p>`;
   }
   const q=isG?1:Math.max(1,Math.min(invQ,e.qty)),price=itemPrice(e.id,e.ref);
-  const priceH=`<div class="inf-price">${infPill(e.cat==="quest"||isCos(e.id)?"—":`${num(price*q)} Scandium`,"#a8780e")}</div>`;
+  const priceH=`<div class="inf-price">${infPill(e.cat==="quest"||isCos(e.id)?"—":`${num(price*q)} ${t("cur_sc")}`,"#a8780e")}</div>`;
   const icon=`<button class="inf-ic" data-act="infdbl" data-k="${e.k}" title="${itemName(e.id)}">${itemArt(e.id)}</button>`;
   const lock=isG?`<button class="inf-lock${e.lock?" on":""}" data-act="invlock">${svg("lock")}${t(e.lock?"inf_locked":"inf_lock")}</button>`:"";
   let act;
@@ -6739,7 +6746,7 @@ function offlineCalc(mapId,secs){
   for(const k in items)items[k]=lootOk(k)?Math.round(items[k]):0;   // v21: the loot filter applies offline too
   const gearN=Math.round(kills*.03);
   const maxLv=Math.max(...types.map(k=>MON[k].lv));
-  const arrowSc=Math.round(secs/3600*(sim.aph||0)*arrowCost());   // v21f No Arrow: the Scandium arrows shot while away (net Scandium may go below 0)
+  const arrowSc=Math.round(secs/3600*(sim.aph||0)*arrowCost());   // v21f No Arrow: the Byte arrows shot while away (net Bytes may go below 0)
   return {map:mapId,secs,kills,kph:sim.kph,eff,tier:gearTierOf("fighter",maxLv),mlv:maxLv,gearN,arrowSc,
     base:Math.round(kills*avg(d=>d.exp[0])),job:Math.round(kills*avg(d=>d.exp[1])),sc:Math.round(kills*avg(d=>(d.sc[0]+d.sc[1])/2))-arrowSc,items};
 }
@@ -9404,7 +9411,7 @@ function qlv(id){const d=QD[id];for(const o of d.stages){if(o.mon&&MON[o.mon])re
   if(o.elite&&o.map)return Math.max(...Object.keys(MON).filter(k=>MON[k].map===o.map&&!MON[k].boss).map(k=>MON[k].lv))+2}return 0}
 function objText(id){const o=curObj(id);if(!o)return t("q4");const [c,n]=objProgress(id);return objDesc(o,c,n)}
 function fmtObjPreview(id){const o=QD[id].stages[0];return objDesc(o,0,o.n||1)}
-function giveReward(r){if(!r)return;if(r.y){S.y+=r.y;floatText(`+${r.y} Yttrium`,"#5fe0c0")}if(r.sc){S.sc+=r.sc;floatText(`+${r.sc} Sc`,"#e9d89a")}if(r.b)gainBase(r.b);if(r.j)gainJob(r.j)}
+function giveReward(r){if(!r)return;if(r.y){S.y+=r.y;floatText(`+${r.y} ${t("cur_y")}`,"#5fe0c0")}if(r.sc){S.sc+=r.sc;floatText(`+${r.sc} ${t("cur_sc")}`,"#e9d89a")}if(r.b)gainBase(r.b);if(r.j)gainJob(r.j)}
 function completeStage(id){
   AUD.sfx("questdone");
   const q=S.q[id],d=QD[id],o=d.stages[q.st];if(!o)return;
@@ -9500,9 +9507,9 @@ function magicAttack(mo,o){const res=REOC.magicHit(pd(),mprof(mo),Object.assign(
 function hitMon(mo,mult){return physAttack(mo,{ratio:mult||1})}   // kept for debugging hooks
 const later=(ms,fn)=>setTimeout(fn,ms);
 const alive=mo=>mo&&!mo.dead&&mo.dieT<=0;
-/* ---- v21f No Arrow (SKILL-SPEC.md §3j): a Ranger who learned it shoots Scandium arrows; every arrow that leaves the bow costs
-   NA_SC[Lv-1] Scandium (20 / 18 / 15 / 13 / 10). Split arrows of Aim Strike come from one arrow and cost nothing more.
-   Not enough Scandium = no shot. A Ranger without No Arrow still shoots normal arrows for free (arrow items are not in the game yet). ---- */
+/* ---- v21f No Arrow (SKILL-SPEC.md §3j): a Ranger who learned it shoots Byte arrows; every arrow that leaves the bow costs
+   NA_SC[Lv-1] Bytes (20 / 18 / 15 / 13 / 10). Split arrows of Aim Strike come from one arrow and cost nothing more.
+   Not enough Bytes = no shot. A Ranger without No Arrow still shoots normal arrows for free (arrow items are not in the game yet). ---- */
 const arrowCost=()=>S.arch==="ranger"&&skLvOf("no_arrow")>0?REOC.NA_SC[skLvOf("no_arrow")-1]:0;
 let noScT=0;
 function payArrows(n){const c=arrowCost()*n;if(!c)return true;
@@ -9522,7 +9529,7 @@ function basicAttack(mo){
   if(b.matk){player.lunge=player.lungeD=.2;player.lungeL=7;const res=physAttack(mo,{ratio:b.ratio,matk:true,c:"#ffe9a0"});if(!res.miss)fx.push({k:"collapse",x:mo.x,y:mo.y,t:0,d:.42,dir:player.dir});return}   // v22i Edict of Collapse
   if(b.kind==="phys"){
     if(d.ranged){if(!payArrows(1))return;
-      shootArrow(mo,.2);later(190,()=>{if(alive(mo))physAttack(mo,{ratio:b.ratio})})}   // v21f: an arrow (No Arrow: Scandium arrow)
+      shootArrow(mo,.2);later(190,()=>{if(alive(mo))physAttack(mo,{ratio:b.ratio})})}   // v21f: an arrow (No Arrow: Byte arrow)
     else{const tier=b.combo?cs+1:0;   // v24j: the impact grows along the combo: Hit 1 (tier 1) < Hit 2 (tier 2) < Slash (tier 3)
       if(!slash){player.lungeD=snap?.16:.2;player.lunge=player.lungeD;player.lungeL=snap?(tier===2?12:10):7}
       const go=()=>{if(!alive(mo))return;const res=physAttack(mo,{ratio:b.ratio*cm,big:slash});   // v22g: no Momentum any more
@@ -9574,7 +9581,7 @@ function crumbleFx(mo){
 }
 function killMon(mo){
   const d=MON[mo.type],E=mo.elite,B=mo.boss;AUD.sfx(B?"bossdown":"kill");mo.hp=0;mo.dieT=.45;mo.aggro=false;mo.path=[];mo.stun=0;mo.frz=0;mo.ptr=0;mo.brn=0;mo.gas=0;if(player.target===mo)player.target=null;
-  const sc0=Math.round((d.sc[0]+Math.floor(Math.random()*(d.sc[1]-d.sc[0]+1)))*(E?ELITE.sc:1)),be0=d.exp[0]*(E?ELITE.exp:1),je0=d.exp[1]*(E?ELITE.exp:1);
+  const sc0=byteDrop(mLv(mo),E||B),be0=d.exp[0]*(E?ELITE.exp:1),je0=d.exp[1]*(E?ELITE.exp:1);
   // party: the bonus multiplies what you receive; equal EXP sharing splits the EXP evenly; item sharing rotates the loot (ptTake)
   const PR=ptRewards(),lvM=mLv(mo),kind=B?"boss":E?"elite":"normal";
   const be=(PR.shE?be0/PR.n:be0)*PR.mul,je=(PR.shE?je0/PR.n:je0)*PR.mul;
@@ -9589,7 +9596,7 @@ function killMon(mo){
   let got=0;
   for(const [id,q] of dr.items){if(!lootOk(id)||!ptTake(PR.shI,itemName(id)))continue;if(gainItem(id,q)){got+=q;L.items.push([id,q]);floatText(`+ ${itemName(id)}${q>1?" x"+q:""}`,itemColor(id))}}
   for(const g of dr.gear){if(!lootOk(g.id)||!ptTake(PR.shI,gName(g.id)))continue;if(gainGear(g)){got++;L.gear.push(g);floatText(`+ ${gName(g.id)}`,itemColor(g.id))}}
-  floatText(`+${num(be)} EXP`,"#ffd76a");if(sc)floatText(`+${num(sc)} Sc`,"#e9d89a");
+  floatText(`+${num(be)} EXP`,"#ffd76a");if(sc)floatText(`+${num(sc)} ${t("cur_sc")}`,"#e9d89a");
   crumbleFx(mo);
   if(E)fx.push({k:"ring",x:mo.x,y:mo.y,t:0,d:.8,c:"#ffd76a",r:90});
   if(B){fx.push({k:"pillar",x:mo.x,y:mo.y,t:0,d:1.6,c:d.col||"#bfe8ff"});fx.push({k:"ring",x:mo.x,y:mo.y,t:0,d:1.1,c:"#ffffff",r:170});fx.push({k:"ring",x:mo.x,y:mo.y,t:-.2,d:1.1,c:"#9fd8ff",r:130});toast(t(d.downK||"boss_down"),true);pushChat({ch:"sys",k:d.sysK||"sys_boss"})}
@@ -9985,7 +9992,7 @@ function useSkill(id,auto,lvArg){
   const lv=REOC.SKLV[id]?Math.min(lvArg||lvFor(id),skLvOf(id)):0;if(lv)k=REOC.skAt(id,lv);
   if(CD[id]>0||player.casting||(player.gd||0)>0)return false;   // Global Delay: no skill until it ends (basic attacks are not blocked)
   const cost=Math.ceil(k.sp*d.spCost);if(S.sp<cost){if(!auto)toast(t("noSp"));return false}
-  if(k.kind==="phys"&&k.ranged&&S.sc<arrowCost()*(k.hits||1)){payArrows(k.hits||1);return false}   // v21f No Arrow: no Scandium, no shot (payArrows tells the player)
+  if(k.kind==="phys"&&k.ranged&&S.sc<arrowCost()*(k.hits||1)){payArrows(k.hits||1);return false}   // v21f No Arrow: no Bytes, no shot (payArrows tells the player)
   let tg=null;
   const needsTarget=(k.kind==="phys"||k.kind==="magic"||k.kind==="debuff")&&!(k.aoe&&k.at==="self");
   if(needsTarget){
@@ -10072,7 +10079,7 @@ function finishSkill(id,tg,lv,gp){
      const bonus=(k.ranged&&BF.leapShot)?1.6:1;if(k.ranged)BF.leapShot=false;
      const o={ratio,ignoreDef:k.ignoreDef,canCrit:!!k.canCrit,critMul:k.critMul,hitBonus:k.hitBonus,bonus,c:col};
      if(k.ranged){
-       if(!payArrows(k.hits||1))break;   // v21f No Arrow: Scandium per arrow that leaves the bow
+       if(!payArrows(k.hits||1))break;   // v21f No Arrow: Bytes per arrow that leaves the bow
        if(k.split&&tg){aimStrike(tg,k,col);break}   // v21h Aim Strike
        if(k.knock&&tg){shootArrow(tg,.2,{c:col});later(190,()=>{if(alive(tg)){physAttack(tg,o);if(alive(tg))knockBack(tg,k.knock)}});break}   // v21f Aiming Shower
        if(k.aoe&&tg){fx.push({k:"burst",x:tg.x,y:tg.y,t:0,d:.6,c:col,n:20,z:8});fx.push({k:"ring",x:tg.x,y:tg.y,t:0,d:.5,c:col,r:k.aoe*48})}
@@ -10271,7 +10278,7 @@ function hfxDraw(f,cx,cy){
     else fxSq(X,Y,p>.7?1:f.s,fxCol(f.ramp,p))}
 }
 function fxDisc(cx,cy,R,c){const bx=Math.round(cx/2),by=Math.round(cy/2);g.fillStyle=c;for(let yy=-R;yy<=R;yy++){const hw=Math.floor(Math.sqrt(R*R-yy*yy));g.fillRect((bx-hw)*2,(by+yy)*2,(hw*2+1)*2,2)}}
-/* v21f arrow in flight: a real arrow (shaft, head, fletching) that turns along its arc. Scandium arrows (No Arrow) are pale gold
+/* v21f arrow in flight: a real arrow (shaft, head, fletching) that turns along its arc. Byte arrows (No Arrow) are pale gold
    metal with a soft glow and a sparkling trail; normal arrows are wood with a steel head and red feathers. */
 function arrowDraw(f,x0,y0,p){
   const m=f.m&&alive(f.m)?f.m:null,[tx,ty]=P(m?m.x:f.tx,m?m.y:f.ty),hz=m?Math.min(60,MON[m.type].h*mSize(m)*.45):20;
@@ -11336,7 +11343,7 @@ function tbSlot(sl){
 }
 /* v24a: costume slots (mockup) and titles (mockup: the bonuses do not apply yet; the title shown goes in front of the name as "[Title] Name") */
 const COS_SLOTS=[["head","crown"],["body","shirt"],["weapon","sword"],["wing","wing"]];
-/* v24g costumes are cash items: bought in the Cash Shop for Yttrium (y), kept in the bag's Cash tab (item id "cos_" + key) or in storage,
+/* v24g costumes are cash items: bought in the Cash Shop for Tokens (y), kept in the bag's Cash tab (item id "cos_" + key) or in storage,
    worn from the bag into a costume slot and taken off back into the bag. Looks only (no stats). Head, Clothes and Wings costumes fit every job;
    a weapon costume (job) fits only that job: it can only be bought and worn by that job, and it is drawn only on it (wings: PXW, staff: PXS). */
 const COS={wingWhite:{slot:"wing",y:60,img:"images/costume/wings-white.svg"},staffCrystal:{slot:"weapon",y:80,img:"images/costume/staff-crystal.png",job:"caster"}};
@@ -11374,7 +11381,7 @@ function cosSlot(sl){if(cosOn(sl)){cosOff(sl);return}const ks=Object.keys(COS).f
   AUD.sfx("click");toast(t(Object.values(COS).some(c=>c.slot===sl)?"cos_get_shop":"tb_mock_t"))}
 /* a costume row: mode "on" (worn: Remove), "bag" (in the bag: Wear), "shop" (Cash Shop: price + Buy) */
 const cosRow=(k,mode)=>{const c=COS[k],sub=t("tb_cos_"+c.slot)+" · "+(c.job?fmt("cos_only",{j:cosJobName(k)}):t("cos_alljobs"));
-  const tail=mode==="on"?`${t("cos_wearing")}`:mode==="bag"?fmt("cos_inbag",{n:cosBag(k)}):`${num(c.y)} Yttrium`+(cosBag(k)?" · "+fmt("cos_inbag",{n:cosBag(k)}):"");
+  const tail=mode==="on"?`${t("cos_wearing")}`:mode==="bag"?fmt("cos_inbag",{n:cosBag(k)}):`${num(c.y)} ${t("cur_y")}`+(cosBag(k)?" · "+fmt("cos_inbag",{n:cosBag(k)}):"");
   const btn=mode==="on"?`<button class="btn" data-act="cosOff" data-s="${c.slot}">${t("cos_off")}</button>`:mode==="bag"?`<button class="btn pri" data-act="cosWear" data-k="${k}">${t("cos_wear")}</button>`:`<button class="btn" data-act="cosBuy" data-k="${k}">${t("shopBuy")}</button>`;
   return `<div class="row cos-row${mode==="on"?" on":""}"><span class="dot art cos-dot">${cosImg(k)}</span><div class="grow">${t("cos_"+k)}<small>${sub} · ${tail}</small></div>${btn}</div>`};
 const TITLES={horizon:["tb_title_mock","tb_title_mock_b"],hunter:["ttl_hunter","ttl_hunter_b"],guard:["ttl_guard","ttl_guard_b"],star:["ttl_star","ttl_star_b"]};
@@ -11413,7 +11420,7 @@ function tbChar(slots){
    <div class="tb-cos"><b>${t("tb_costume")}</b>${COS_SLOTS.map(([k,ic])=>{const w=cosOn(k);return w?`<button class="tb-cs on" data-act="cosSlot" data-s="${k}" title="${t("cos_"+w)} · ${t("cos_off")}">${cosImg(w)}<span>${t("tb_cos_"+k)}</span></button>`:`<button class="tb-cs" data-act="cosSlot" data-s="${k}" title="${t("tb_cos_"+k)}">${svg(ic)}<span>${t("tb_cos_"+k)}</span></button>`}).join("")}</div>
    <div class="tb-ttl"><span>${t("tb_title")}</span><button class="tb-ttl-v${titleOn()?"":" none"}" data-act="ttlpick" title="${t("ttl_pick")}"><b>${titleOn()?t(TITLES[S.title][0]):t("ttl_none")}</b><small>${titleOn()?t(TITLES[S.title][1]):t("ttl_tap")}</small></button></div></section>`;
 }
-const tbCur=()=>`<div class="tb-cur"><span><i class="tb-coin sc"></i><b>${num(S.sc)}</b> Scandium</span><em></em><span><i class="tb-coin y"></i><b>${num(S.y)}</b> Yttrium</span></div>`;
+const tbCur=()=>`<div class="tb-cur"><span><i class="tb-coin sc"></i><b>${num(S.sc)}</b> ${t("cur_sc")}</span><em></em><span><i class="tb-coin y"></i><b>${num(S.y)}</b> ${t("cur_y")}</span></div>`;
 const TB_PAGE={
  char:()=>{   /* v23i: Character Stats = the old Character and Status pages in one */
   const [top,stats,foot]=TB_PAGE.status();   /* v24a: Base / Job EXP and HP / SP bars removed (NIIQ) */
@@ -11524,10 +11531,10 @@ $("#wins").addEventListener("pointerdown",()=>{ptrDown=true},true);
 addEventListener("pointerup",()=>{ptrDown=false},true);addEventListener("pointercancel",()=>{ptrDown=false},true);
 for(const sl of WSLOT)$("#"+sl.x).addEventListener("click",()=>closeSlot(sl.k));
 
-/* ================= World Map: connected maps, teleport with Scandium, and per-map info ================= */
+/* ================= World Map: connected maps, teleport with Bytes, and per-map info ================= */
 const WM={town:{lx:34,ly:54,px:28,py:50},field1:{lx:58,ly:26,px:72,py:36},field2:{lx:66,ly:70,px:28,py:22},field3:{lx:88,ly:28,px:72,py:8},geo:{lx:15,ly:26,px:72,py:64},ruins:{lx:34,ly:86,px:28,py:80},ashfall:{lx:62,ly:90,px:72,py:88}};
 const WM_LINKS=[["town","field1"],["field1","field2"],["field2","field3"],["town","geo"],["town","ruins"],["ruins","ashfall"]];
-const TP_COST=150;   // Scandium per map you pass
+const TP_COST=150;   // Bytes per map you pass
 function mapDist(a,b){if(a===b)return 0;const q=[[a,0]],seen=new Set([a]);while(q.length){const [m,d]=q.shift();for(const n of NEIGH[m]||[]){if(n===b)return d+1;if(!seen.has(n)){seen.add(n);q.push([n,d+1])}}}return 99}
 const tpCost=id=>TP_COST*mapDist(cur.id,id);
 const mapCols=id=>FPAL[id]?FPAL[id].mini:["#3c8a4a","#6ab56a","#c8e0a0"];
@@ -11556,7 +11563,7 @@ function doTeleport(id){
 WIN.worldmap=()=>{
   const nodes=Object.keys(WM).map(id=>{
     const m=MAPS[id],vis=!!S.visited[id],here=cur.id===id,sel=mapSel===id,[c0,c1,c2]=mapCols(id),w=WM[id];
-    const tag=here?`<em class="wm-here">${t("wm_here")}</em>`:vis?`<em class="wm-cost">${num(tpCost(id))} Sc</em>`:`<em class="wm-lock">${svg("lock")}</em>`;
+    const tag=here?`<em class="wm-here">${t("wm_here")}</em>`:vis?`<em class="wm-cost">${num(tpCost(id))} ${t("cur_sc")}</em>`:`<em class="wm-lock">${svg("lock")}</em>`;
     return `<button class="wm-node ${vis?"vis":"lock"}${here?" here":""}${sel?" sel":""}" style="--lx:${w.lx}%;--ly:${w.ly}%;--px:${w.px}%;--py:${w.py}%;--c0:${c0};--c1:${c1};--c2:${c2}" data-act="wmsel" data-m="${id}">
       <span class="wm-th"></span><b>${vis?t(m.nameK):"???"}</b><small>${vis?(m.rec?fmt("rec",{n:num(m.rec)}):t("wm_safe")):t("wm_locked")}</small>${tag}</button>`;
   }).join("");
@@ -11583,10 +11590,10 @@ WIN.mapinfo=()=>{
       <div class="kv"><span>${t("mt_boss")}</span><b>${bs.length?bs.map(k=>t(MON[k].nameK)).join(", "):"—"}</b></div>
       <div class="kv"><span>${t("mi_links")}</span><b>${links||"—"}</b></div></div>`;
   }else if(mapTab==="mon"){
-    body=mons.length?`<div class="rows">${mons.map(k=>{const d=MON[k],pr=REOC.MONC[k];return `<div class="row mrow"><span class="m-dot" style="--c:${monCol(k)}"></span><div class="grow"><b>${t(d.nameK)}</b> <small style="display:inline">Lv ${d.lv} ${elChip(pr.elem)}</small><small>HP ${num(d.hp)} · EXP ${num(d.exp[0])} / ${num(d.exp[1])} · ${d.sc[0]}–${d.sc[1]} Sc</small>${d.aggr?`<small>⚔ ${t("mi_aggr")}${d.speed>=2?" · "+t("mi_fast"):""}${d.rng?" · "+fmt(d.mag?"mi_mag":"mi_rng",{n:d.rng}):""} · ${(d.skills||[]).map(x=>t(MSK[x].nameK)).join(", ")}</small>`:""}</div></div>`}).join("")}</div><p class="muted">${t("mi_elite_note")}</p>`:`<p class="muted">${t("mi_none_mon")}</p>`;
+    body=mons.length?`<div class="rows">${mons.map(k=>{const d=MON[k],pr=REOC.MONC[k];return `<div class="row mrow"><span class="m-dot" style="--c:${monCol(k)}"></span><div class="grow"><b>${t(d.nameK)}</b> <small style="display:inline">Lv ${d.lv} ${elChip(pr.elem)}</small><small>HP ${num(d.hp)} · EXP ${num(d.exp[0])} / ${num(d.exp[1])} · ${d.sc[0]}–${d.sc[1]} ${t("cur_sc")}</small>${d.aggr?`<small>⚔ ${t("mi_aggr")}${d.speed>=2?" · "+t("mi_fast"):""}${d.rng?" · "+fmt(d.mag?"mi_mag":"mi_rng",{n:d.rng}):""} · ${(d.skills||[]).map(x=>t(MSK[x].nameK)).join(", ")}</small>`:""}</div></div>`}).join("")}</div><p class="muted">${t("mi_elite_note")}</p>`:`<p class="muted">${t("mi_none_mon")}</p>`;
   }else if(mapTab==="boss"){
     body=bs.length?bs.map(k=>{const d=MON[k],pr=REOC.MONC[k];return `<div class="boss-card"><div class="bc-h"><span class="m-dot" style="--c:${monCol(k)}"></span><div><b>${t(d.nameK)}</b><small>${t("bt_"+k)}</small></div><span class="bc-lv">Lv ${d.lv}</span></div>
-      <div class="kvs"><div class="kv"><span>HP</span><b>${num(d.hp)}</b></div><div class="kv"><span>${t("mi_el")}</span><b>${elChip(pr.elem)}</b></div><div class="kv"><span>EXP</span><b>${num(d.exp[0])} / ${num(d.exp[1])}</b></div><div class="kv"><span>Scandium</span><b>${num(d.sc[0])}–${num(d.sc[1])}</b></div><div class="kv"><span>${t("mi_respawn")}</span><b>120 s</b></div></div>
+      <div class="kvs"><div class="kv"><span>HP</span><b>${num(d.hp)}</b></div><div class="kv"><span>${t("mi_el")}</span><b>${elChip(pr.elem)}</b></div><div class="kv"><span>EXP</span><b>${num(d.exp[0])} / ${num(d.exp[1])}</b></div><div class="kv"><span>${t("cur_sc")}</span><b>${num(d.sc[0])}–${num(d.sc[1])}</b></div><div class="kv"><span>${t("mi_respawn")}</span><b>120 s</b></div></div>
       <p class="mi-desc">${t("mi_mech_"+k)}</p>
       <div class="w-sec">${t("mi_boss_rew")}</div><div class="dropl">${[[d.heart||"mat_gheart","1"],...(LOOT[k]||[]).map(([id,ch,mn,mx])=>[id,mn===mx?"×"+mn:`×${mn}–${mx}`]),["mat_core","×3"],["mat_ore","×5"],["refine_ore","×2–4"]].map(([id,q])=>`<div class="drop"><span class="ii-ic">${itemArt(id)}</span><b>${itemName(id)}</b><em>${q}</em></div>`).join("")}<div class="drop"><span class="ii-ic">${itemArt(gearId("fighter","weapon",tierOf(d.lv),5,0))}</span><b>${t("mi_gear2")}</b><em>×2</em></div></div></div>`}).join(""):`<p class="muted">${t("mi_none_boss")}</p>`;
   }else if(mapTab==="drop"){
@@ -11712,7 +11719,7 @@ WIN.idlesum=()=>{
   const row=(k,v)=>`<div class="stat"><span>${k}</span><b>${v}</b></div>`,hr=L.t>20?3600/L.t:0;
   const items=Object.entries(L.items||{}).filter(([k,q])=>q>0).sort((a,b)=>b[1]-a[1]);
   return `<div class="isum-head"><span class="isum-ic">${svg("flame")}</span><div><b>${t("isum_title")}</b><small>${t(S.vip?"vipOn":"vipOff")}</small></div></div>
-   <div class="stats isum-stats">${row(t("isum_time"),fmtClock(L.t))}${row(t("isum_kills"),num(L.kills))}${row("Base EXP","+"+num(L.base))}${row("Job EXP","+"+num(L.job))}${row("Scandium",L.arrowSc?num(L.sc-L.arrowSc)+` (${fmt("off_arrows",{c:num(L.arrowSc)})})`:"+"+num(L.sc))}${row(t("isum_gear"),num(L.gear||0))}</div>
+   <div class="stats isum-stats">${row(t("isum_time"),fmtClock(L.t))}${row(t("isum_kills"),num(L.kills))}${row("Base EXP","+"+num(L.base))}${row("Job EXP","+"+num(L.job))}${row(t("cur_sc"),L.arrowSc?num(L.sc-L.arrowSc)+` (${fmt("off_arrows",{c:num(L.arrowSc)})})`:"+"+num(L.sc))}${row(t("isum_gear"),num(L.gear||0))}</div>
    ${hr?`<p class="muted">${fmt("rate",{e:num(L.base*hr),s:num((L.sc-(L.arrowSc||0))*hr)})}</p>`:""}
    <div class="w-sec">${t("isum_items")}</div>
    ${items.length?`<div class="isum-items">${items.map(([id,q])=>`<div class="isum-it" title="${itemName(id)}"><span class="ii-ic">${itemArt(id)}</span><b>${num(q)}</b><small>${itemName(id)}</small></div>`).join("")}</div>`:`<p class="muted">${t("isum_none")}</p>`}
@@ -11749,7 +11756,7 @@ const sSeg=(arr,cur,act)=>`<div class="seg">${arr.map(([v,l])=>`<button data-act
  is_items:["Items · 5 slots","ไอเท็ม · 5 ช่อง","アイテム・5枠"],is_items_d:["Tap a slot to pick a buff item from your bag. Potions and Fly Wings are set elsewhere.","กดช่องเพื่อเลือกไอเท็มบัฟในกระเป๋า · ยาและ Fly Wing ตั้งค่าที่อื่น","枠をタップしてバッグのバフアイテムを選びます。ポーションとフライウィングは別の場所で設定します。"],
  is_wing:["Warp with Fly Wing","วาร์ปด้วย Fly Wing","フライウィングでワープ"],is_wing_d:["No monster in sight (12 tiles) for 3 s → uses a Fly Wing.","ไม่เจอมอนในระยะมองเห็น (12 ช่อง) เกิน 3 วิ → ใช้ Fly Wing","視界（12マス）に3秒モンスターがいないとフライウィングを使います。"],
  is_tps:["Warp with Teleport skill","วาร์ปด้วยสกิล Teleport","テレポートスキルでワープ"],is_tps_d:["Supporter only (learn Teleport). No monster in sight (12 tiles) for 3 s → Teleport Lv 1 (SP), before any Fly Wing.","เฉพาะ Supporter (ต้องเรียน Teleport) · ไม่เจอมอนในระยะ 12 ช่องนาน 3 วินาที → ใช้ Teleport Lv 1 (ใช้ SP) ก่อนปีกบิน","サポーター専用（テレポート習得）。12マス内にモンスターが3秒いない → フライウィングより先にテレポートLv 1（SP）。"],
- is_full:["Return to town when full","กลับเมืองเมื่อกระเป๋าเต็ม","いっぱいになったら町に戻る"],is_full_d:["Warps to town (walks if Scandium is short) and ends Idle there.","วาร์ปกลับเมือง (Scandium ไม่พอจะเดินกลับ) แล้วจบ Idle ที่เมือง","町にワープし（スカンジウム不足なら歩いて）、そこで放置を終えます。"],
+ is_full:["Return to town when full","กลับเมืองเมื่อกระเป๋าเต็ม","いっぱいになったら町に戻る"],is_full_d:["Warps to town (walks if Bytes are short) and ends Idle there.","วาร์ปกลับเมือง (Byte ไม่พอจะเดินกลับ) แล้วจบ Idle ที่เมือง","町にワープし（バイト不足なら歩いて）、そこで放置を終えます。"],
  is_off:["Off","ปิด","オフ"],is_min:["{n} min","{n} นาที","{n}分"],is_h:["{n} h","{n} ชม.","{n}時間"],
  is_loot:["Pick up","การเก็บของ","拾うもの"],is_loot_d:["Quest items are always picked up.","ไอเท็มเควสต์เก็บเสมอ","クエストアイテムは常に拾います。"],
  is_lall:["All","เก็บทั้งหมด","すべて"],is_lflt:["Filter","ตัวกรอง","フィルター"],
@@ -11761,18 +11768,18 @@ const sSeg=(arr,cur,act)=>`<div class="seg">${arr.map(([v,l])=>`<button data-act
  is_vdep:["[VIP] Auto Pocket Dimension","[VIP] ฝากของอัตโนมัติ","[VIP] 自動ポケットディメンション"],is_vdep_d:["Bag full → warps to town, stores materials and gear, warps back. Replaces “Return to town when full”.","กระเป๋าเต็ม → วาร์ปเข้าเมือง ฝากวัตถุดิบและอุปกรณ์ แล้ววาร์ปกลับ · ใช้แทน “กลับเมืองเมื่อกระเป๋าเต็ม”","いっぱいになると町にワープし、素材と装備を預けて戻ります。「いっぱいになったら町に戻る」の代わりです。"],
  is_vdep_need:["Needs Basic Skill Lv 5 (Pocket Dimension).","ต้องมี Basic Skill Lv 5 (Pocket Dimension)","基本スキルLv 5（ポケットディメンション）が必要です。"],
  is_vres:["[VIP] Auto resurrection","[VIP] ฟื้นคืนชีพอัตโนมัติ","[VIP] 自動復活"],is_vres_d:["Uses a Resurrection Particle. The item is not in the game yet.","ใช้ Resurrection Particle · ไอเท็มนี้ยังไม่มีในเกม","復活の粒子を使います。アイテムはまだありません。"],
- is_vnote:["Warps cost Scandium as usual. Short on the way to town: walks. Short on the way back: stays in town.","วาร์ปคิด Scandium ตามปกติ · ไม่พอขาไปเมือง = เดินกลับ · ไม่พอขากลับ = อยู่ในเมือง","ワープは通常どおりスカンジウムがかかります。町へ行く分が足りなければ歩き、戻る分が足りなければ町に残ります。"],
+ is_vnote:["Warps cost Bytes as usual. Short on the way to town: walks. Short on the way back: stays in town.","วาร์ปคิด Byte ตามปกติ · ไม่พอขาไปเมือง = เดินกลับ · ไม่พอขากลับ = อยู่ในเมือง","ワープは通常どおりバイトがかかります。町へ行く分が足りなければ歩き、戻る分が足りなければ町に残ります。"],
  is_pick_mon:["Choose a monster · slot {n}","เลือกมอนสเตอร์ · ช่องที่ {n}","モンスターを選ぶ・枠{n}"],is_pick_sk:["Choose a skill · slot {n}","เลือกสกิล · ช่องที่ {n}","スキルを選ぶ・枠{n}"],is_pick_it:["Choose an item · slot {n}","เลือกไอเท็ม · ช่องที่ {n}","アイテムを選ぶ・枠{n}"],
  is_pick_tap:["Tap once to choose, tap again to put it in the slot.","กดครั้งแรก = เลือก · กดอีกครั้ง = ใส่ช่อง","1回タップで選び、もう1回で枠に入れます。"],
  is_pick_clear:["Clear slot","ล้างช่อง","枠を空にする"],is_pick_back:["Back","กลับ","戻る"],is_pick_none:["Nothing to choose.","ไม่มีให้เลือก","選べるものがありません。"],
  is_in_slot:["In slot {n}","อยู่ในช่อง {n} แล้ว","枠{n}に入っています"],is_not_learned:["Not learned","ยังไม่ได้เรียน","未習得"],
  is_trip_full:["Bag full: going back to town.","กระเป๋าเต็ม: กลับเมือง","バッグがいっぱい：町に戻ります。"],is_trip_dep:["Bag full: going to store items.","กระเป๋าเต็ม: ไปฝากของ","バッグがいっぱい：預けに行きます。"],
- is_trip_wing:["Out of Fly Wings: going to buy more.","Fly Wing หมด: ไปซื้อเพิ่ม","フライウィング切れ：買いに行きます。"],is_trip_walk:["Not enough Scandium to warp: walking to town.","Scandium ไม่พอวาร์ป: เดินกลับเมือง","ワープ代が足りません：町まで歩きます。"],
- is_trip_back:["Back on the map. Idle continues.","กลับมาที่แผนที่แล้ว Idle ทำงานต่อ","マップに戻りました。放置を続けます。"],is_trip_nosc:["Not enough Scandium to warp back ({c} Sc). Idle ended.","Scandium ไม่พอวาร์ปกลับ ({c} Sc) จบ Idle","戻るワープ代（{c} Sc）が足りません。放置を終えました。"],
+ is_trip_wing:["Out of Fly Wings: going to buy more.","Fly Wing หมด: ไปซื้อเพิ่ม","フライウィング切れ：買いに行きます。"],is_trip_walk:["Not enough Bytes to warp: walking to town.","Byte ไม่พอวาร์ป: เดินกลับเมือง","ワープ代が足りません：町まで歩きます。"],
+ is_trip_back:["Back on the map. Idle continues.","กลับมาที่แผนที่แล้ว Idle ทำงานต่อ","マップに戻りました。放置を続けます。"],is_trip_nosc:["Not enough Bytes to warp back ({c} Bytes). Idle ended.","Byte ไม่พอวาร์ปกลับ ({c} Byte) จบ Idle","戻るワープ代（{c} バイト）が足りません。放置を終えました。"],
  is_trip_stuck:["The town errand could not be done. Idle ended.","ทำธุระในเมืองไม่สำเร็จ จบ Idle","町での用事ができませんでした。放置を終えました。"],is_trip_cancel:["Town errand cancelled.","ยกเลิกการกลับเมืองอัตโนมัติ","町への自動移動を取り消しました。"],
  is_dep_done:["Stored {n} stacks in the Pocket Dimension.","ฝากของเข้า Pocket Dimension {n} ช่อง","ポケットディメンションに{n}枠預けました。"],is_buy_done:["Bought {n} Fly Wings.","ซื้อ Fly Wing {n} ชิ้น","フライウィングを{n}個買いました。"],
  is_timer_done:["Idle timer reached. Idle stopped.","ครบเวลาที่ตั้ง หยุด Idle แล้ว","設定時間になったので放置を止めました。"],
- mmHome_c:["Return to town · {c} Sc","วาปกลับเมือง · {c} Sc","町に戻る・{c} Sc"]
+ mmHome_c:["Return to town · {c} Bytes","วาปกลับเมือง · {c} Byte","町に戻る・{c} バイト"]
 };for(const k in L){D.en[k]=L[k][0];D.th[k]=L[k][1];D.jp[k]=L[k][2]}}
 let isTab="tgt",isPick=null;   // isPick = {g, i, sel, lv:{}} while a slot picker is open
 const IS_GRP={skAtk:["phys","magic","debuff"],skBuff:["buff"],skHeal:["heal","zone"],skMove:["move"]},IS_TOG={skAtk:"sk",skBuff:"buff",skHeal:"heal",skMove:"move"};
@@ -11878,7 +11885,7 @@ function isClick(a,b){   // clicks inside the Idle Settings window
 document.addEventListener("input",e=>{const r=e.target;if(!r||!r.dataset||!r.dataset.isr)return;S.iset[r.dataset.isr]=+r.value;const o=r.nextElementSibling;if(o)o.textContent=r.value+"%"});
 document.addEventListener("change",e=>{const r=e.target;if(!r||!r.dataset)return;if(r.dataset.isr)save();if(r.dataset.isn){const v=Math.max(1,Math.min(999,Math.floor(+r.value)||1));S.iset[r.dataset.isn]=v;r.value=v;save()}});
 
-/* ---------- Shop: Scandium shop + Cash Shop (inventory expansion) ---------- */
+/* ---------- Shop: Byte shop + Cash Shop (inventory expansion) ---------- */
 const PACK={slots:20,y:40,la:8};   // placeholder prices: to be reviewed
 const PACK_ART='<svg viewBox="0 0 48 48"><path d="M10 18h28l3 25H7z" fill="#9a7ad8" stroke="#241a2e" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 18c0-7 3-11 8-11s8 4 8 11" fill="none" stroke="#241a2e" stroke-width="2.2" stroke-linecap="round"/><path d="M24 25v13M17.500 31.500h13" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg>';
 function buyPack(c){
@@ -11899,7 +11906,7 @@ WIN.shop=()=>{
      <p class="muted" style="margin-top:8px">${maxed?t("pack_max"):t("pack_mock")}</p>
      <div class="shop-h">${t("shop_cos")}</div><div class="rows">${Object.keys(COS).map(k=>cosRow(k,"shop")).join("")}</div><p class="muted shop-note">${t("cos_note")}</p>`;
   }
-  return tabs+`<div class="rows">${SHOP.map(([k,p],i)=>`<div class="row"><span class="dot art">${itemArt(k)}</span><div class="grow">${t(k)}<small>${num(p)} Scandium · x${num(S.inv[k])}</small></div><button class="btn" data-act="buy" data-i="${i}">${t("shopBuy")}</button></div>`).join("")}</div>`;
+  return tabs+`<div class="rows">${SHOP.map(([k,p],i)=>`<div class="row"><span class="dot art">${itemArt(k)}</span><div class="grow">${t(k)}<small>${num(p)} ${t("cur_sc")} · x${num(S.inv[k])}</small></div><button class="btn" data-act="buy" data-i="${i}">${t("shopBuy")}</button></div>`).join("")}</div>`;
 };
 
 /* ---------- Settings: Graphic | Sound | Other | Account ---------- */
@@ -12018,7 +12025,7 @@ function winClick(e){if(_lpEat){_lpEat=false;return}const b=e.target.closest("[d
   else if(a==="tJob"){S.jlv=10;S.jexp=0;toast("Job Lv 10");renderWin();save();autoArchTrial()}
   else if(a==="st")stRaise(b.dataset.k,+(b.dataset.n||1))
   else if(a==="stAuto"){S.autoStat=!S.autoStat;if(S.autoStat)S.stats=REOC.autoStats(S.arch,S.lv);S.hp=Math.min(S.hp,hpMax());S.sp=Math.min(S.sp,spMax());renderWin();save()}
-  else if(a==="stReset"){AUD.sfx("click");popOpen("reset")}   // v24a: asks first; the first reset is free, then 1,000,000 Scandium each
+  else if(a==="stReset"){AUD.sfx("click");popOpen("reset")}   // v24a: asks first; the first reset is free, then 1,000,000 Bytes each
   else if(a==="stResetGo")stResetGo()
   else if(a==="popX"){AUD.sfx("click");popOpen(null)}
   else if(a==="ttlpick"){AUD.sfx("click");popOpen("title")}
@@ -12340,7 +12347,7 @@ function grantIdle(f,mult){
   for(let i=0;i<Math.round((f.gearN||0)*mult);i++){const g=rollDropGear(f.tier||1,"normal",f.mlv);if(lootOk(g.id))gainGear(g)}
   checkInstant();renderHotbar();
 }
-/* up=true: pay Yttrium (1 per hour, rounded up) to upgrade. VIP 100%→120%, others 80%→100%. */
+/* up=true: pay Tokens (1 per hour, rounded up) to upgrade. VIP 100%→120%, others 80%→100%. */
 function settleIdle(up){
   const p=S.pending;if(!p)return;
   const cost=Math.ceil(p.secs/3600);
@@ -12362,7 +12369,7 @@ WIN.idlerew=()=>{const p=S.pending;if(!p)return `<p class="muted">—</p>`;
   const matN=Object.values(F.items).reduce((a,b)=>a+b,0);
   return `<p class="muted">${t("rw_time")}: ${fmt("hrs",{h:hh,m:mm})} · ${t(p.vip?"rw_hidden":"rw_visible")}</p>
    <div class="w-sec">${t(p.vip?"rw_baseVip":"rw_baseNon")}</div>
-   <div class="stats">${row(t("kills"),F.kills*f)}${row("Base EXP",F.base*f)}${row("Job EXP",F.job*f)}${row("Scandium",F.sc*f)}${row(t("mats"),matN*f)}</div>${F.arrowSc?`<p class="muted">${fmt("off_arrows",{c:num(Math.round(F.arrowSc*f))})}</p>`:""}
+   <div class="stats">${row(t("kills"),F.kills*f)}${row("Base EXP",F.base*f)}${row("Job EXP",F.job*f)}${row(t("cur_sc"),F.sc*f)}${row(t("mats"),matN*f)}</div>${F.arrowSc?`<p class="muted">${fmt("off_arrows",{c:num(Math.round(F.arrowSc*f))})}</p>`:""}
    <div class="w-sec">${t(p.vip?"rw_upVip":"rw_upNon")}</div>
    <p class="muted">${fmt("rw_cost",{c:cost,y:num(S.y)})}</p>
    <div class="w-dev"><button class="btn pri" data-act="rwYes">${fmt("rw_yes",{c:cost})}</button><button class="btn" data-act="rwNo">${t("rw_no")}</button></div>`};
