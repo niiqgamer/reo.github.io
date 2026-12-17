@@ -51,7 +51,11 @@
 - Equipment: 12 gear types (14 worn positions) × 5 rarities × tiers (Beginner Lv 1 and 10; archetypes Lv 10–50 in steps of 10) = **1,320** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
 
-## Changes in v24i (this update)
+## Changes in v24j (this update)
+- **The Beginner's Slash is a dash strike (NIIQ).** After a 0.07 s wind-up the hero dashes straight through the target and 1.3 tiles past it (0.13 s), striking as it passes; a gold spear of light shoots out ahead and a gold trail with afterimages marks the path. The dash stops before walls, the map edge and portals. New pixel-hero pose: a forward thrust with a spear streak (keys 4–7). Damage is unchanged (150% ATK + 60% splash).
+- **Impact grows along the combo:** Hit 1 small white spark → Hit 2 more sparks, a blue ring, a brighter tick (`hit2`) → Slash gold sparks, two gold rings, a star flash, shake and hit-stop. `JOBS.md` §1b, `PIXEL-HEROES.md`, `AUDIO.md`, wiki.
+
+## Changes in v24i
 - **Beginner basic attack: Hit & Slash (NIIQ).** The swings loop **Hit → Hit → Slash** ("tik, tik, whoosh"): Hit 100% ATK, Slash 150% ATK, and every swing that lands still splashes 60% of itself over the 5 × 5 square (90% ATK on a Slash). The combo restarts at Hit after 2 s without a swing; Idle and the simulator play it too. The Slash has its own pixel-hero pose (keys 4–7: a gold rising cut, 0.34 s), a longer lunge, a big damage number, a whoosh sound (`slash`), a small shake and a short hit-stop. About +5–17% Beginner damage. Heavy Strike is unchanged for now. `JOBS.md` §1b, `COMBAT-FORMULAS.md`, `PIXEL-HEROES.md`, `AUDIO.md`, wiki.
 - **HIT is a main stat of Beginner gear (NIIQ).** Every Beginner piece gives HIT +m × 0.4 (starter set +20: a new Beginner goes from HIT 8 to 28, 78% instead of 58% against Nebulite), and Beginner affixes roll HIT ×3 as often. Existing pieces get it at once (stats are worked out from the item id). `ITEMS.md` §3, `EQUIPMENT-SLOTS.md` §4, wiki.
 
