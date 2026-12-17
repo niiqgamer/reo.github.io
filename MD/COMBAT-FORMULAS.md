@@ -37,7 +37,7 @@ Fighter (v22e): **Weapons Mastery** adds ATK +4 per level to `mastery`; **Shield
 
 **Range (v22c).** The player's attack and skill range is a square, like RO: a target is in range when `max(|dx|, |dy|) ≤ range` (`rdist`), so range 9 covers the 19 × 19 tiles round the player and diagonals reach as far as straight lines. Monsters (aggro, chase, their own skills) still measure a straight line (`dist`). Skill areas written A × A are the whole width (3 × 3 = 1.5 tiles each way).
 
-Stat points: 48 at creation, `⌊lv/5⌋ + 3` per level (1,273 total at Lv 99). Raising `x → x+1` costs `⌊(x−1)/10⌋ + 2` (628 for 1 → 99). **Stat reset (v24a):** every stat back to 1 and all points returned; the first reset is free, each one after costs 1,000,000 Scandium (`stResetCost`, `S.stResets`), and the game asks first.
+Stat points: 48 at creation, `⌊lv/5⌋ + 3` per level (1,273 total at Lv 99). Raising `x → x+1` costs `⌊(x−1)/10⌋ + 2` (628 for 1 → 99). **Stat reset (v24a):** every stat back to 1 and all points returned; the first reset is free, each one after costs 1,000,000 Bytes (`stResetCost`, `S.stResets`), and the game asks first.
 
 ## 2. Physical damage
 
@@ -181,7 +181,7 @@ It uses the simulation because counting only basic attacks undervalued Spellcast
 Equipped gear feeds the same derivation as the base stats: weapon ATK adds to weapon ATK (a Spellcaster staff adds its `m × 2.2` to weaponMATK instead), armor/legs/off-hand add to soft DEF, Off-hand adds hard DEF %, necklace adds HP and SP, ring adds CRIT and HIT, and each piece's primary stat adds to the character's stats before the formulas run. Herb buffs apply afterwards: Ember Root ×1.1 ATK, Frost Bloom ×1.15 soft DEF, Sage Leaf ×1.5 SP regen. CP and offline idle use the same totals (see `ITEMS.md` §3).
 
 ## 8. Offline idle (VIP and non-VIP)
-Kills per hour now come from the same simulator, using the character's real stats, skills and map monsters (deaths included). Reward rules (80% / 100% / 120%, Yttrium upgrades) are unchanged; see `IDLE.md`.
+Kills per hour now come from the same simulator, using the character's real stats, skills and map monsters (deaths included). Reward rules (80% / 100% / 120%, Token upgrades) are unchanged; see `IDLE.md`.
 
 ## Aggressive monsters, monster skills and debuffs (v19)
 - **Aggressive:** monsters with an aggro range (4.5–6.5 tiles, Elites +1) start chasing the player at ×1.6 speed and attack first. There is a 3 s grace after any map change. Field 01–03 monsters stay passive.

@@ -31,13 +31,13 @@ Every activity feeds the same outputs: **EXP, items, currency, materials** → w
 
 | # | Activity | Main output | Unlocked by |
 |---|---|---|---|
-| 1 | Kill monsters | Base/Job EXP, drops, Scandium | Start |
+| 1 | Kill monsters | Base/Job EXP, drops, Bytes | Start |
 | 2 | Rewards | — | — |
 | 3 | Level up | Stat & skill points, job change eligibility | EXP |
-| 4 | Equipment upgrades | CP | Materials, Scandium, cards |
+| 4 | Equipment upgrades | CP | Materials, Bytes, cards |
 | 5 | Quests | EXP, items, story, job changes | Level / tier |
 | 6 | Instance bosses | Rare equipment, cards | Level / CP gate |
-| 7 | Daily dungeons | Materials, Yttrium | Level, daily entries |
+| 7 | Daily dungeons | Materials, Tokens | Level, daily entries |
 | 8 | Idle farming | Materials | Unlocked area |
 
 ---
@@ -51,7 +51,7 @@ Each kill grants:
 | **Base EXP** | Raises Base Level |
 | **Job EXP** | Raises Job Level of the current tier |
 | **Items** | Drop table per monster (equipment, cards, materials, consumables) |
-| **Coins** | Scandium (see `ECONOMY.md`) |
+| **Coins** | Bytes (see `ECONOMY.md`) |
 
 - Rewards are rolled **server-side**.
 - Damage numbers and drops are shown in world space; drops are picked up by walking over them or by auto-loot (setting).

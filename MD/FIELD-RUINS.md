@@ -10,7 +10,7 @@
 | Requirement | Base Lv **30+** AND Combat Power **3,000+**. Both are checked at the portal and for World Map teleport |
 | If not met | The player is pushed back to the tile beside the gate and a toast shows the requirement and the player's own Lv and CP. The portal never opens |
 | Warning sign | Next to the gate: "Monster Lv.30+" with a red WARNING banner |
-| Teleport | Needs a visited map (150 Scandium per map passed) and the same Lv and CP |
+| Teleport | Needs a visited map (150 Bytes per map passed) and the same Lv and CP |
 
 ## 2. Travel
 | Portal | Tile | Goes to | You arrive |
@@ -29,11 +29,11 @@ Arrival follows the portal rule in `FIELD-01.md` (nearest walkable tile beside t
 **Packs (v21c):** besides the scattered monsters, the map has 3 packs, one per kind (Cinderling ×6, Magmaback ×5, Ashen Sentinel ×4, normal monsters, no Elites). Each pack gathers within 2.5 tiles of a centre picked at load inside that kind's zone (at least 8 tiles from portals, 14 tiles from the other packs), wanders only 3 tiles around it and respawns next to it. When one member is hit or spots you, every member within 10 tiles charges too.
 Aggressive means a monster that sees the player inside its **aggro range** (Elites +1 tile) starts chasing at ×1.6 speed and attacks first, with a red "!" above its head. It gives up beyond 16 tiles. Respawn 8–15 s (Elite 45–60 s). Every type also has 1 Elite (rules in `FIELD-02.md`).
 
-| ID | Name (EN / TH) | Lv | Element | HP | ATK | Hard DEF | Soft DEF | MDEF | HIT | FLEE | Base / Job EXP | Scandium | Count | Aggro | Skills |
+| ID | Name (EN / TH) | Lv | Element | HP | ATK | Hard DEF | Soft DEF | MDEF | HIT | FLEE | Base / Job EXP | Bytes | Count | Aggro | Skills |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `cinderling` | Cinderling / ซินเดอร์ลิง | 32 | Fire | 3,000 | 104 | 10% | 24 | 22% | 112 | 54 | 1,250 / 800 | 190–290 | 8 + 1 Elite (north, y 5–24) | 6.5 | emberburst |
-| `magmaback` | Magmaback / แมกมาแบ็ค | 35 | Fire | 4,000 | 122 | 26% | 34 | 12% | 120 | 40 | 1,480 / 940 | 230–350 | 7 + 1 Elite (middle, y 16–38) | 5.5 | lavaspit |
-| `ashsentinel` | Ashen Sentinel / แอชเชนเซนทิเนล | 38 | Fire | 5,200 | 140 | 24% | 38 | 26% | 128 | 30 | 1,750 / 1,110 | 275–415 | 5 + 1 Elite (south, y 28–45) | 5 | inferno, ashwave |
+| `cinderling` | Cinderling / ซินเดอร์ลิง | 32 | Fire | 3,000 | 104 | 10% | 24 | 22% | 112 | 54 | 1,250 / 800 | 32–64 | 8 + 1 Elite (north, y 5–24) | 6.5 | emberburst |
+| `magmaback` | Magmaback / แมกมาแบ็ค | 35 | Fire | 4,000 | 122 | 26% | 34 | 12% | 120 | 40 | 1,480 / 940 | 35–70 | 7 + 1 Elite (middle, y 16–38) | 5.5 | lavaspit |
+| `ashsentinel` | Ashen Sentinel / แอชเชนเซนทิเนล | 38 | Fire | 5,200 | 140 | 24% | 38 | 26% | 128 | 30 | 1,750 / 1,110 | 38–76 | 5 + 1 Elite (south, y 28–45) | 5 | inferno, ashwave |
 
 ### Monster skills
 A skill puts a **red circle on the ground**; it lands after the wind-up and hits the player for `ATK × multiplier` (armor applies) only if the player is still inside. Move out of the circle to avoid it. A cast stops the monster while it winds up. First cast comes 35–85% of one cooldown after the fight starts.
@@ -59,12 +59,12 @@ Gear drops use the standard rules (`ITEMS.md` §4): tier Lv 30, normal 3%, Elite
 ### New items
 | ID | EN / TH | Sell | Source |
 |---|---|---|---|
-| `mat_cinder` | Cinder Ash / ขี้เถ้าเพลิง | 30 Sc | Cinderling |
-| `mat_embercore` | Ember Core / แกนเพลิง | 105 Sc | Cinderling |
-| `mat_magma` | Magma Plate / แผ่นหินหลอม | 38 Sc | Magmaback |
-| `mat_lavaglass` | Lava Glass / แก้วลาวา | 125 Sc | Magmaback |
-| `mat_relic` | Scorched Relic / ซากโบราณไหม้เกรียม | 45 Sc | Ashen Sentinel |
-| `mat_infernoshard` | Inferno Shard / เศษหัวใจนรก | 160 Sc | Ashen Sentinel |
+| `mat_cinder` | Cinder Ash / ขี้เถ้าเพลิง | 30 Bytes | Cinderling |
+| `mat_embercore` | Ember Core / แกนเพลิง | 105 Bytes | Cinderling |
+| `mat_magma` | Magma Plate / แผ่นหินหลอม | 38 Bytes | Magmaback |
+| `mat_lavaglass` | Lava Glass / แก้วลาวา | 125 Bytes | Magmaback |
+| `mat_relic` | Scorched Relic / ซากโบราณไหม้เกรียม | 45 Bytes | Ashen Sentinel |
+| `mat_infernoshard` | Inferno Shard / เศษหัวใจนรก | 160 Bytes | Ashen Sentinel |
 
 ## 6. Balance (simulator, `COMBAT-FORMULAS.md`)
 Characters built to the gate CP (gear scaled until `combatPower` ≈ 3,000, 300 s per fight, no potions, no kiting; the simulator does not model monster skills):

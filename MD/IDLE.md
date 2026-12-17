@@ -5,12 +5,12 @@
 ## Rules
 
 1. **Everyone can start or stop idle at any time** (VIP or not). In town, pressing Start walks the hero to Gadolinium Field 01 and starts idle on arrival. Stop ends idle immediately and the character stays where it is.
-2. **Idle, game open:** normal rewards (100%) — Base EXP, Job EXP, Scandium, materials. Other players can see the character.
+2. **Idle, game open:** normal rewards (100%) — Base EXP, Job EXP, Bytes, materials. Other players can see the character.
 3. **Idle, game closed:**
-   - **Non-VIP:** 80% of normal rewards (−20%). The character stays visible to other players and monsters are first come, first served. On the next login, the player may pay **1 Yttrium per hour (rounded up)** to upgrade to 100%.
-     - Example: 2 h 32 m → 3 Yttrium.
-   - **VIP:** 100% of normal rewards. The character is **hidden** from other players and farms the map's live monster data directly, so there is no contest for monsters. On the next login, the player may pay **1 Yttrium per hour (rounded up)** for a **+20%** bonus (120%).
-     - Example: 5 h 2 m → 6 Yttrium.
+   - **Non-VIP:** 80% of normal rewards (−20%). The character stays visible to other players and monsters are first come, first served. On the next login, the player may pay **1 Tokens per hour (rounded up)** to upgrade to 100%.
+     - Example: 2 h 32 m → 3 Tokens.
+   - **VIP:** 100% of normal rewards. The character is **hidden** from other players and farms the map's live monster data directly, so there is no contest for monsters. On the next login, the player may pay **1 Tokens per hour (rounded up)** for a **+20%** bonus (120%).
+     - Example: 5 h 2 m → 6 Tokens.
 4. Idle ends when the player **changes maps** (portal or return to town) or **dies**. Stopping idle, changing maps and dying all count as a normal exit.
    - **Exception (v21):** the automatic town errands from Idle Settings (VIP Auto-buy Fly Wing, VIP Auto Pocket Dimension) leave the map and come back without ending Idle; the session (time, kills, loot) carries on. "Return to town when full" goes to town and ends Idle there.
 5. Closing the game while idle counts as "game closed". Idle time is measured from the moment the page is hidden or closed.
@@ -64,7 +64,7 @@ Idle uses at most one potion or item every 0.6 s, straight from the bag (no hotb
 |---|---|
 | Warp with Fly Wing (OFF default) | No wanted monster in sight (12 tiles) for 3 s → uses a Fly Wing. While it is on and wings are left, Idle only looks 12 tiles around; otherwise it searches 40 tiles and walks |
 | Warp with Teleport skill (OFF default) | Supporter only; the switch is disabled until Teleport is learned (v22i). No wanted monster in sight (12 tiles) for 3 s → Teleport **Lv 1** (SP 10, random spot on this map); it goes before the Fly Wing, which is used only when SP is short. Idle never uses Lv 2 |
-| Return to town when full (OFF default) | Bag full → warps to town (price as on the World Map; walks if Scandium is short) and ends Idle there with the summary. **Hidden while VIP Auto Pocket Dimension is on** |
+| Return to town when full (OFF default) | Bag full → warps to town (price as on the World Map; walks if Bytes are short) and ends Idle there with the summary. **Hidden while VIP Auto Pocket Dimension is on** |
 
 ### 5. Loot
 **Pick up:** All (default) / Filter. Quest items are always picked up. Filter:
@@ -82,17 +82,17 @@ Equipment is kept only if it passes every condition that is set. Filtered drops 
 ### 6. VIP
 | Setting | Rule |
 |---|---|
-| [VIP] Auto-buy Fly Wing + amount (1–999, default 50) | Needs "Warp with Fly Wing" on. Out of wings → warps to town, buys the amount (60 Sc each, as in the shop, keeping enough for the warp back), warps back to the same map and Idle continues |
+| [VIP] Auto-buy Fly Wing + amount (1–999, default 50) | Needs "Warp with Fly Wing" on. Out of wings → warps to town, buys the amount (60 Bytes each, as in the shop, keeping enough for the warp back), warps back to the same map and Idle continues |
 | [VIP] Auto Pocket Dimension | Bag full → warps to town, stores every material and unlocked gear in the Pocket Dimension (potions, herbs, Fly Wings and quest items stay), warps back and Idle continues. Needs Basic Skill Lv 5 |
 | [VIP] Auto resurrection | **Mockup:** needs the Resurrection Particle item, which does not exist yet ("Soon") |
 
-**Town errand money rules:** each warp costs what the World Map charges (150 Sc per map passed). Short on the way **to** town: the character walks to town. Short on the way **back**: it stays in town and Idle ends (summary opens). If the errand cannot be done (nothing could be stored, no money for wings) Idle also ends in town. Pressing the Idle button during an errand cancels it.
+**Town errand money rules:** each warp costs what the World Map charges (150 Bytes per map passed). Short on the way **to** town: the character walks to town. Short on the way **back**: it stays in town and Idle ends (summary opens). If the errand cannot be done (nothing could be stored, no money for wings) Idle also ends in town. Pressing the Idle button during an errand cancels it.
 
 ### Offline idle (v21)
 Offline rewards use the same settings: Chosen targets limit the monster kinds of that map (empty = all), and the loot filter removes items and gear that would not be picked up. Bosses never count. Potions, skills and errands are not simulated offline.
 
 ### No Arrow arrows (v21f)
-A Ranger with No Arrow pays Scandium per arrow while idling too. The idle summary shows Scandium net of arrows (and the arrow cost in brackets); the Scandium/h rate is net. Offline: the simulator also counts arrows (`killsPerHour` returns `aph`), the reward is income − arrows × cost (shown on its own line in the reward window), and the wallet never drops below 0.
+A Ranger with No Arrow pays Bytes per arrow while idling too. The idle summary shows Bytes net of arrows (and the arrow cost in brackets); the Bytes/h rate is net. Offline: the simulator also counts arrows (`killsPerHour` returns `aph`), the reward is income − arrows × cost (shown on its own line in the reward window), and the wallet never drops below 0.
 
 ## Saving when the game is closed
 
@@ -106,12 +106,12 @@ A Ranger with No Arrow pays Scandium per arrow while idling too. The idle summar
 
 | Player | Base reward | Upgrade | Price |
 |---|---|---|---|
-| Non-VIP | 80% (auto) | → 100% | 1 Y / hour, rounded up |
-| VIP | 100% (auto) | → 120% | 1 Y / hour, rounded up |
+| Non-VIP | 80% (auto) | → 100% | 1 Token / hour, rounded up |
+| VIP | 100% (auto) | → 120% | 1 Token / hour, rounded up |
 
-- **Yes:** pays Yttrium (if enough) and grants the upgraded amount.
+- **Yes:** pays Tokens (if enough) and grants the upgraded amount.
 - **No / close the window:** grants the base amount.
-- If the player lacks Yttrium, the upgrade is refused and the window stays open.
+- If the player lacks Tokens, the upgrade is refused and the window stays open.
 - The window reopens from the idle panel (“Idle reward ready”) until it is answered.
 - Idle time is capped at **12 hours** for the reward calculation.
 
@@ -130,7 +130,7 @@ power                = CP / recommendedCP(map)                        // Field 0
 efficiency           = power ≥ 1 ? min(1.25, 1 + (power − 1) × 0.25)
                                  : max(0.10, power²)
 kills                = floor(hours × KPH_base × efficiency)           // 100% = normal idle rate
-reward (100%)        = kills × avg monster EXP / Scandium / materials
+reward (100%)        = kills × avg monster EXP / Bytes / materials
 reward (applied)     = reward (100%) × factor    // factor: 0.8 / 1.0 / 1.2 as in the table
 ```
 

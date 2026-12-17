@@ -49,8 +49,8 @@ REO คือเกม MMORPG ผสมระบบ Idle บนเบราว�
 ### เงินในเกม
 | สกุล | ประเภท | ซื้อขายได้ | ใช้ทำอะไร |
 |---|---|---|---|
-| Scandium (Sc) | เงินทั่วไป | ได้ | ร้านค้า ค่าตีบวก ค่าวาร์ป |
-| Yttrium (Y) | แคชที่หาได้จากการเล่น | ไม่ได้ | ร้านค้าเฉพาะ เช่น ขยายช่องเก็บของ |
+| Byte (B) | เงินทั่วไป มอนสเตอร์ทุกตัวดรอป (ตัวปกติ เลเวล × 1–2 · Elite และบอส เลเวล × 3–5) | ได้ | ร้านค้า ค่าตีบวก ค่าวาร์ป |
+| Token (T) | แคชที่หาได้จากการเล่น | ไม่ได้ | ร้านค้าเฉพาะ เช่น ขยายช่องเก็บของ |
 | Lanthanum (La) | แคชพรีเมียม | ได้ | ร้านพรีเมียม · วิธีได้มา *Coming Soon* |
 
 ### ระบบ Idle
@@ -60,14 +60,14 @@ REO คือเกม MMORPG ผสมระบบ Idle บนเบราว�
 - **ตั้งค่า Idle** (ปุ่มเฟืองบนปุ่ม Idle): เป้าหมาย (ทั้งหมด / เลือกมอน 5 ช่องต่อแมพ, ตีกลับเมื่อถูกโจมตี, ตั้งเวลาหยุด) · ต่อสู้ (โจมตีปกติ, ชุดสกิลโจมตี / บัฟ / รักษา / เคลื่อนตัว อย่างละ 9 ช่อง, นั่งพัก) · ฟื้นฟู (ยา HP / SP ขวดเล็กหรือใหญ่ก่อน 5–95%, ไอเท็มบัฟ 5 ช่องใช้ใหม่เมื่อบัฟหมด) · วาร์ป (Fly Wing เมื่อไม่เจอมอนในระยะ 12 ช่องเกิน 3 วิ, กลับเมืองเมื่อกระเป๋าเต็ม) · เก็บของ (ทั้งหมด / ตัวกรอง: Usable, อุปกรณ์ตาม ★ / Archetype / เลเวล, ของอื่น · ไอเท็มเควสต์เก็บเสมอ) · VIP (ซื้อ Fly Wing อัตโนมัติ, ฝากของ Pocket Dimension อัตโนมัติ)
 - ธุระในเมืองอัตโนมัติไม่ทำให้ Idle จบ · ค่าวาร์ปเท่ากับแผนที่โลก · เงินไม่พอขาไปจะเดิน ไม่พอขากลับจะอยู่ในเมือง
 - ปุ่มกลับเมืองบนมินิแมพคิดค่าวาร์ปเท่ากับแผนที่โลก
-- ปิดเกม: ผู้เล่นปกติ 80% (อัปเกรดเป็น 100% จ่าย 1 Y/ชม.) · VIP 100% (อัปเกรดเป็น 120% จ่าย 1 Y/ชม.) นับสูงสุด 12 ชม. · แพ็กเกจ VIP *Coming Soon*
+- ปิดเกม: ผู้เล่นปกติ 80% (อัปเกรดเป็น 100% จ่าย 1 Token/ชม.) · VIP 100% (อัปเกรดเป็น 120% จ่าย 1 Token/ชม.) นับสูงสุด 12 ชม. · แพ็กเกจ VIP *Coming Soon*
 
 ### ปาร์ตี้
 - คลิกขวาที่ตัวเองแล้วเลือก "สร้างปาร์ตี้" ตั้งชื่อได้ 2–10 ตัวอักษร ชื่อจะแสดงเป็น "ชื่อตัวละคร (ชื่อปาร์ตี้)" หัวหน้าเปลี่ยนชื่อได้ที่ Social → ปาร์ตี้
 - คลิกขวาที่ผู้เล่นคนอื่นเพื่อชวนเข้าปาร์ตี้ ได้สูงสุด 6 คน และชวนได้เฉพาะคนที่เลเวลห่างจากทุกคนในปาร์ตี้ไม่เกิน 20
-- โบนัสปาร์ตี้ (EXP, ไอเท็ม และ Scandium) เพิ่มทีละคน: คนที่ 2 +5%, คนที่ 3 +7%, คนที่ 4 +9%, คนที่ 5 +11%, คนที่ 6 +15% (รวมเป็น +5 / +12 / +21 / +32 / +47%)
+- โบนัสปาร์ตี้ (EXP, ไอเท็ม และ Byte) เพิ่มทีละคน: คนที่ 2 +5%, คนที่ 3 +7%, คนที่ 4 +9%, คนที่ 5 +11%, คนที่ 6 +15% (รวมเป็น +5 / +12 / +21 / +32 / +47%)
 - แชร์ EXP ได้ 2 แบบ: *ไม่แชร์* (ได้ EXP ของตัวเอง + โบนัส) หรือ *หารเท่ากัน* (EXP ที่ได้หารตามจำนวนคน)
-- แชร์ไอเท็มและ Scandium ได้ 2 แบบ: *ไม่แชร์* (ใครดาเมจสูงสุดได้ของ) หรือ *แชร์* (ของที่เก็บจะวนให้ทุกคนทีละชิ้น)
+- แชร์ไอเท็มและ Byte ได้ 2 แบบ: *ไม่แชร์* (ใครดาเมจสูงสุดได้ของ) หรือ *แชร์* (ของที่เก็บจะวนให้ทุกคนทีละชิ้น)
 - ถ้าช่วงเลเวลในปาร์ตี้เกิน 20 โบนัสและการแชร์จะหยุดชั่วคราวจนกว่าจะกลับมาอยู่ในช่วง
 
 ---
@@ -81,7 +81,7 @@ Archetype คือกลุ่มบทบาทหลักของตัว�
 | Archetype | ประเภท | ระยะ | กลไกประจำสาย | สเตตัสหลัก | เล่นแบบไหน |
 |---|---|---|---|---|---|
 | **Fighter** (นักรบ) | MELEE | 1–3 ช่อง | Shield & Log | STR > VIT ≈ AGI > DEX | แทงค์ / นักสู้ระยะประชิด มี HP รวมสูงที่สุด ดาเมจดี |
-| **Ranger** (นักยิง) | RANGED | 1–9 ช่อง (สูงสุด 12 ด้วย Ranger Mastery) | Scandium arrows | DEX > AGI > LUK | สายทำดาเมจที่ปลอดภัยที่สุด ฆ่าก่อนที่มอนสเตอร์จะเดินมาถึง |
+| **Ranger** (นักยิง) | RANGED | 1–9 ช่อง (สูงสุด 12 ด้วย Ranger Mastery) | Byte arrows | DEX > AGI > LUK | สายทำดาเมจที่ปลอดภัยที่สุด ฆ่าก่อนที่มอนสเตอร์จะเดินมาถึง |
 | **Spellcaster** (ผู้ร่ายเวท) | MAGIC | 1–7 ช่อง | Cast + Element | INT > DEX > VIT | ดาเมจพุ่งและโจมตีเป็นวง ต้องอ่านธาตุของมอนสเตอร์ |
 | **Supporter** (ผู้สนับสนุน) | SUPPORT | 1.8 ช่อง (Collapse) หรือ 1–9 ช่อง (Radiance) · ฮีล/บัฟ 7x7 | Edict & Blessing | INT > VIT > DEX | ทำดาเมจเป็นวงด้วย Cloud Flare และดูแลปาร์ตี้ ทนทาน แทบไม่ล้ม |
 
@@ -101,7 +101,7 @@ Archetype คือกลุ่มบทบาทหลักของตัว�
 **ชะงัก (v22e):** โดนตีกายภาพแล้วจะเดินไม่ได้ 0.3 วิ (ทุกอาชีพ) — Forbear ช่วยกันได้
 
 ### Ranger — นักยิง
-**กลไก Scandium arrows:** ยิงไกล 9 ช่องด้วยลูกธนู Scandium (No Arrow ทุกดอกเสีย Scandium) Aim Strike แยกลูกธนูเป็นหลายดอกพร้อม Splash และ Aiming Shower ผลักมอนถอยหลัง 2 ช่อง (v22b เอาสกิลต้นแบบเดิมออกแล้ว: Double Strafe, Arrow Shower, Piercing Shot, Evasive Leap, Eagle Eye, Steady Aim)
+**กลไก Byte arrows:** ยิงไกล 9 ช่องด้วยลูกธนู Byte (No Arrow ทุกดอกเสีย Byte) Aim Strike แยกลูกธนูเป็นหลายดอกพร้อม Splash และ Aiming Shower ผลักมอนถอยหลัง 2 ช่อง (v22b เอาสกิลต้นแบบเดิมออกแล้ว: Double Strafe, Arrow Shower, Piercing Shot, Evasive Leap, Eagle Eye, Steady Aim)
 
 ค่าพื้นฐาน (ต้นแบบ): HP 38/Lv · SP 6/Lv · ATK อาวุธ 34 (+2.2/Lv) · DEF เกราะ 10% · แต้มสเตตัสอัตโนมัติ: AGI 4, VIT 1, DEX 6, LUK 2
 
@@ -111,7 +111,7 @@ Archetype คือกลุ่มบทบาทหลักของตัว�
 | Aim Strike (Lv 1–10) | ลูกธนู ATK รวม 100–200% · โอกาส 20–38% แยกเป็น 2–3 ดอก (แบ่งดาเมจรวมกัน) · ทุกดอก Splash 50% รอบ 3×3 ช่อง · คริได้ (×0.5) · ร่าย 0.5 s + 0.5 s · ดีเลย์รวม 1 s · ต้องมี No Arrow Lv 5 | 10 | 1 s |
 | Aiming Shower (Lv 1–10) | ลูกธนู 160–250% ATK ผลักเป้าหมายถอย 2 ช่อง (ใช้กับบอสได้) · คริไม่ได้ · ร่าย 0.5 s + 0.5 s · ดีเลย์รวม 0.1 s · ต้องมี No Arrow Lv 5 | 20 | 1 s |
 
-**พาสซีฟ:** No Arrow (Lv 1–5: ยิงลูกธนู Scandium ดอกละ 20 / 16 / 12 / 8 / 4 Sc, Scandium ไม่พอ = ยิงไม่ได้) · Ranger Mastery (Lv 1–10: DEX, HIT, AGI +Lv · ระยะยิง +1 ช่องที่ Lv 1, 6, 10 รวม +3 ที่ Lv 10)
+**พาสซีฟ:** No Arrow (Lv 1–5: ยิงลูกธนู Byte ดอกละ 20 / 16 / 12 / 8 / 4 Byte, Byte ไม่พอ = ยิงไม่ได้) · Ranger Mastery (Lv 1–10: DEX, HIT, AGI +Lv · ระยะยิง +1 ช่องที่ Lv 1, 6, 10 รวม +3 ที่ Lv 10)
 
 ### Spellcaster — ผู้ร่ายเวท
 **กลไก Cast + Element:** เวททุกตัวออกทันที ไม่มีเวลาร่ายและไม่มีดีเลย์รวม มีแค่คูลดาวน์ของแต่ละสกิล และไม่มีวันพลาด มีเวทหนึ่งตัวต่อธาตุ จึงเลือกเวทที่ตรงจุดอ่อนของมอนสเตอร์ได้เสมอ
@@ -182,7 +182,7 @@ Beginner มีสกิลเดียวคือ **Basic Skill** 10 เลเ
 1. ตัวละครใหม่เป็น Beginner (Job Lv สูงสุด 10)
 2. อัพ Job Lv ให้ถึง 10 และอัพ **Basic Skill** ให้เต็ม Lv 10
 3. พอครบทั้งสองอย่าง เควสต์ Archetype Trial จะเริ่มเองอัตโนมัติ: ปราบ Elite 1 ตัวในสนามใดก็ได้
-4. กลับไปหา Sera เลือก 1 Archetype ถาวร · รับ 500 Base EXP, 30 Y และ**ชุดประจำ Archetype ครบ 10 ชิ้น** (Lv 10 ระดับธรรมดา ไม่มีออฟชั่นสุ่ม สวมให้ทันที) · Job Lv รีเป็น 1 (สูงสุด 50)
+4. กลับไปหา Sera เลือก 1 Archetype ถาวร · รับ 500 Base EXP, 30 Token และ**ชุดประจำ Archetype ครบ 10 ชิ้น** (Lv 10 ระดับธรรมดา ไม่มีออฟชั่นสุ่ม สวมให้ทันที) · Job Lv รีเป็น 1 (สูงสุด 50)
 
 ---
 
@@ -337,7 +337,7 @@ Beginner มีสกิลเดียวคือ **Basic Skill** 10 เลเ
 | NPC | หน้าที่ |
 |---|---|
 | Guide Lumi | ให้เควสต์เปิดเรื่อง |
-| Bors the Merchant | ขายยาและของใช้ (Scandium) |
+| Bors the Merchant | ขายยาและของใช้ (Byte) |
 | Captain Veyra | เคล็ดลับการต่อสู้ · เควสต์ข้าง |
 | Archetype Helper Sera | สอน Archetype · ให้ Archetype Trial |
 
@@ -345,7 +345,7 @@ NPC ตีบวก/การ์ด และผู้ดูแลดันเ�
 
 ### วาร์ป
 - เปิดแผนที่โลกด้วยปุ่ม M
-- ค่าวาร์ป **150 Scandium ต่อแมพที่ผ่าน** (Town → Field 02 = 300 Sc) · แมพที่มีเงื่อนไข Lv/CP ต้องผ่านเงื่อนไขด้วย
+- ค่าวาร์ป **150 Byte ต่อแมพที่ผ่าน** (Town → Field 02 = 300 Byte) · แมพที่มีเงื่อนไข Lv/CP ต้องผ่านเงื่อนไขด้วย
 - ไปได้เฉพาะแมพที่เคยไป · วาร์ปแล้วจบ Idle · สูตรราคาสุดท้ายและแมพใหม่ *Coming Soon*
 
 ---
@@ -354,28 +354,28 @@ NPC ตีบวก/การ์ด และผู้ดูแลดันเ�
 
 มอนสเตอร์เป็นแบบ passive: ไม่โจมตีก่อนจนกว่าจะถูกโจมตี เมื่อถูกตีจะไล่ที่ ×1.6 และเลิกไล่เมื่อห่าง 14 ช่อง
 
-| | มอนสเตอร์ | แมพ | Lv | ธาตุ | HP | ATK | Hard DEF | MDEF | EXP (Base/Job) | Scandium | ดรอปหลัก |
+| | มอนสเตอร์ | แมพ | Lv | ธาตุ | HP | ATK | Hard DEF | MDEF | EXP (Base/Job) | Byte | ดรอปหลัก |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| ![lumite](images/monsters/lumite.png) | **Lumite** ลูไมต์ | Field 01 | 1 | Water | 60 | 10 | 2% | 5% | 20/14 | 3–7 | Lumite Gel (45%) |
-| ![crawlix](images/monsters/crawlix.png) | **Crawlix** ครอลลิกซ์ | Field 01 | 3 | Earth | 125 | 17 | 10% | 0% | 42/30 | 6–12 | Crawlix Shard (35%) |
-| ![oculoth](images/monsters/oculoth.png) | **Oculoth** โอคูลอธ | Field 01 | 6 | Fire | 250 | 32 | 5% | 20% | 90/60 | 12–22 | Oculoth Lens (30%) |
-| ![nebulite](images/monsters/nebulite.png) | **Nebulite** เนบิไลต์ | Field 02 | 7 | Wind | 170 | 26 | 5% | 15% | 64/42 | 10–18 | Nebula Gel (40%) |
-| ![shardback](images/monsters/shardback.png) | **Shardback** ชาร์ดแบ็ค | Field 02 | 9 | Earth | 280 | 34 | 25% | 5% | 100/68 | 15–26 | Amber Shard (35%) |
-| ![cryoculus](images/monsters/cryoculus.png) | **Cryoculus** ไครโอคูลัส | Field 02 | 11 | Water | 450 | 46 | 10% | 30% | 170/110 | 25–40 | Frost Lens (30%) |
-| ![glacilite](images/monsters/glacilite.png) | **Glacilite** กลาซิไลต์ | Field 03 | 13 | Water | 540 | 44 | 8% | 20% | 230/150 | 38–60 | Glacial Gel (40%) |
-| ![rimeback](images/monsters/rimeback.png) | **Rimeback** ไรม์แบ็ค | Field 03 | 15 | Earth | 760 | 54 | 28% | 8% | 330/215 | 52–82 | Rime Plate (35%) |
-| ![magnoculus](images/monsters/magnoculus.png) | **Magnoculus** แมกโนคูลัส | Field 03 | 17 | Wind | 1,000 | 66 | 12% | 32% | 470/300 | 80–120 | Magnet Lens (30%) |
-| ![gadolith](images/monsters/gadolith.png) | **Gadolith** กาโดลิธ ผู้พิทักษ์คริสตัล | Field 03 | 20 | Earth | 8,000 | 58 | 25% | 20% | 2,600/1,700 | 1,000–1,600 | Crystal Heart (100%) |
-| ![faultcrawler](images/monsters/faultcrawler.png) | **Faultcrawler** ฟอลต์ครอว์เลอร์ | Geosyncline | 25 | Earth | 2,000 | 78 | 22% | 8% | 750/480 | 120–180 | Fault Shard (40%) |
-| ![tidewraith](images/monsters/tidewraith.png) | **Tidewraith** ไทด์เรธ | Geosyncline | 27 | Water | 2,300 | 84 | 8% | 25% | 880/560 | 140–210 | Abyssal Tear (38%) |
-| ![stratagolem](images/monsters/stratagolem.png) | **Strata Golem** สตราตาโกเลม | Geosyncline | 30 | Earth | 3,200 | 100 | 26% | 12% | 1,060/680 | 170–260 | Strata Slab (35%) |
-| ![cinderling](images/monsters/cinderling.png) | **Cinderling** ซินเดอร์ลิง | Ruins | 32 | Fire | 3,000 | 104 | 10% | 22% | 1,250/800 | 190–290 | Cinder Ash (40%) |
-| ![magmaback](images/monsters/magmaback.png) | **Magmaback** แมกมาแบ็ค | Ruins | 35 | Fire | 4,000 | 122 | 26% | 12% | 1,480/940 | 230–350 | Magma Plate (36%) |
-| ![ashsentinel](images/monsters/ashsentinel.png) | **Ashen Sentinel** แอชเชนเซนทิเนล | Ruins | 38 | Fire | 5,200 | 140 | 24% | 26% | 1,750/1,110 | 275–415 | Scorched Relic (32%) |
-| ![scoriahound](images/monsters/scoriahound.png) | **Scoria Hound** สกอเรียฮาวนด์ | Ashfall | 42 | Fire | 9,000 | 312 | 14% | 14% | 3,750/2,400 | 570–870 | Scoria Fang (40%) |
-| ![cinderbow](images/monsters/cinderbow.png) | **Cinderbow Revenant** ซินเดอร์โบว์ เรเวแนนต์ | Ashfall | 45 | Fire | 12,000 | 366 | 18% | 20% | 4,440/2,820 | 690–1,050 | Revenant Ash (38%) |
-| ![pyromagus](images/monsters/pyromagus.png) | **Pyroclast Magus** ไพโรคลาสต์ เมกัส | Ashfall | 48 | Fire | 15,600 | 420 | 20% | 36% | 5,250/3,330 | 825–1,245 | Pyroclast Glyph (34%) |
-| ![magmagk](images/monsters/magmagk.png) | **Magma Gatekeeper** แมกมา เกทคีปเปอร์ (บอส) | Ashfall | 55 | Fire | 120,000 | 560 | 32% | 30% | 31,500/20,000 | 10,000–16,000 | Caldera Heart (100%) |
+| ![lumite](images/monsters/lumite.png) | **Lumite** ลูไมต์ | Field 01 | 1 | Water | 60 | 10 | 2% | 5% | 20/14 | 1–2 | Lumite Gel (45%) |
+| ![crawlix](images/monsters/crawlix.png) | **Crawlix** ครอลลิกซ์ | Field 01 | 3 | Earth | 125 | 17 | 10% | 0% | 42/30 | 3–6 | Crawlix Shard (35%) |
+| ![oculoth](images/monsters/oculoth.png) | **Oculoth** โอคูลอธ | Field 01 | 6 | Fire | 250 | 32 | 5% | 20% | 90/60 | 6–12 | Oculoth Lens (30%) |
+| ![nebulite](images/monsters/nebulite.png) | **Nebulite** เนบิไลต์ | Field 02 | 7 | Wind | 170 | 26 | 5% | 15% | 64/42 | 7–14 | Nebula Gel (40%) |
+| ![shardback](images/monsters/shardback.png) | **Shardback** ชาร์ดแบ็ค | Field 02 | 9 | Earth | 280 | 34 | 25% | 5% | 100/68 | 9–18 | Amber Shard (35%) |
+| ![cryoculus](images/monsters/cryoculus.png) | **Cryoculus** ไครโอคูลัส | Field 02 | 11 | Water | 450 | 46 | 10% | 30% | 170/110 | 11–22 | Frost Lens (30%) |
+| ![glacilite](images/monsters/glacilite.png) | **Glacilite** กลาซิไลต์ | Field 03 | 13 | Water | 540 | 44 | 8% | 20% | 230/150 | 13–26 | Glacial Gel (40%) |
+| ![rimeback](images/monsters/rimeback.png) | **Rimeback** ไรม์แบ็ค | Field 03 | 15 | Earth | 760 | 54 | 28% | 8% | 330/215 | 15–30 | Rime Plate (35%) |
+| ![magnoculus](images/monsters/magnoculus.png) | **Magnoculus** แมกโนคูลัส | Field 03 | 17 | Wind | 1,000 | 66 | 12% | 32% | 470/300 | 17–34 | Magnet Lens (30%) |
+| ![gadolith](images/monsters/gadolith.png) | **Gadolith** กาโดลิธ ผู้พิทักษ์คริสตัล | Field 03 | 20 | Earth | 8,000 | 58 | 25% | 20% | 2,600/1,700 | 60–100 | Crystal Heart (100%) |
+| ![faultcrawler](images/monsters/faultcrawler.png) | **Faultcrawler** ฟอลต์ครอว์เลอร์ | Geosyncline | 25 | Earth | 2,000 | 78 | 22% | 8% | 750/480 | 25–50 | Fault Shard (40%) |
+| ![tidewraith](images/monsters/tidewraith.png) | **Tidewraith** ไทด์เรธ | Geosyncline | 27 | Water | 2,300 | 84 | 8% | 25% | 880/560 | 27–54 | Abyssal Tear (38%) |
+| ![stratagolem](images/monsters/stratagolem.png) | **Strata Golem** สตราตาโกเลม | Geosyncline | 30 | Earth | 3,200 | 100 | 26% | 12% | 1,060/680 | 30–60 | Strata Slab (35%) |
+| ![cinderling](images/monsters/cinderling.png) | **Cinderling** ซินเดอร์ลิง | Ruins | 32 | Fire | 3,000 | 104 | 10% | 22% | 1,250/800 | 32–64 | Cinder Ash (40%) |
+| ![magmaback](images/monsters/magmaback.png) | **Magmaback** แมกมาแบ็ค | Ruins | 35 | Fire | 4,000 | 122 | 26% | 12% | 1,480/940 | 35–70 | Magma Plate (36%) |
+| ![ashsentinel](images/monsters/ashsentinel.png) | **Ashen Sentinel** แอชเชนเซนทิเนล | Ruins | 38 | Fire | 5,200 | 140 | 24% | 26% | 1,750/1,110 | 38–76 | Scorched Relic (32%) |
+| ![scoriahound](images/monsters/scoriahound.png) | **Scoria Hound** สกอเรียฮาวนด์ | Ashfall | 42 | Fire | 9,000 | 312 | 14% | 14% | 3,750/2,400 | 42–84 | Scoria Fang (40%) |
+| ![cinderbow](images/monsters/cinderbow.png) | **Cinderbow Revenant** ซินเดอร์โบว์ เรเวแนนต์ | Ashfall | 45 | Fire | 12,000 | 366 | 18% | 20% | 4,440/2,820 | 45–90 | Revenant Ash (38%) |
+| ![pyromagus](images/monsters/pyromagus.png) | **Pyroclast Magus** ไพโรคลาสต์ เมกัส | Ashfall | 48 | Fire | 15,600 | 420 | 20% | 36% | 5,250/3,330 | 48–96 | Pyroclast Glyph (34%) |
+| ![magmagk](images/monsters/magmagk.png) | **Magma Gatekeeper** แมกมา เกทคีปเปอร์ (บอส) | Ashfall | 55 | Fire | 120,000 | 560 | 32% | 30% | 31,500/20,000 | 165–275 | Caldera Heart (100%) |
 
 > มอนสเตอร์ใน Geosyncline และ Ruins เป็นแบบ **aggressive** (วิ่งเข้าใส่เมื่อเข้าใกล้ 4.5–6.5 ช่อง) และมีสกิลวงแดง · มอนสเตอร์ใน Ashfall Ruins มองเห็นไกล 6.5–9 ช่อง วิ่งเร็วกว่าผู้เล่น Cinderbow ยิงไกล 7 ช่อง และ Pyroclast Magus ใช้เวท 6 ช่องที่ไม่มีพลาดและเกราะกันไม่ได้ (ใช้ MDEF)
 
@@ -395,10 +395,10 @@ Lv 20 · Earth · HP 8,000 · ATK 58 · Hard DEF 25% · MDEF 20% · โจมต
 
 **Crystal Slam:** ทุก 9–12 วินาที ขีดวงแดงรัศมี 3.4 ช่อง นาน 1.4 วินาที ถ้าอยู่ในวง โดน ATK × 1.8 · ติด Stun/Freeze ไม่ได้ · เกิดใหม่ 120 วินาที (ค่าทดสอบ)
 
-รางวัล: 2,600 Base EXP, 1,700 Job EXP, 1,000–1,600 Sc, Crystal Heart ×1–2, Elite Core ×3, Gadolinium Ore ×5, Refine Ore ×2–4, อุปกรณ์ 2 ชิ้น
+รางวัล: 2,600 Base EXP, 1,700 Job EXP, 60–100 Byte, Crystal Heart ×1–2, Elite Core ×3, Gadolinium Ore ×5, Refine Ore ×2–4, อุปกรณ์ 2 ชิ้น
 
 ### Elite
-วงเวทสีทองที่เท้า ×1.3 ตัวใหญ่ · Lv +2 · HP ×5 · ATK ×1.6 · DEF +3 · EXP ×5 · Scandium ×4 · ดรอปวัตถุดิบ ×3 แน่นอน + Elite Core 35% · มี 1 ตัวต่อชนิดในทุกแมพ เกิดใหม่ 45–60 วินาที
+วงเวทสีทองที่เท้า ×1.3 ตัวใหญ่ · Lv +2 · HP ×5 · ATK ×1.6 · DEF +3 · EXP ×5 · Byte เลเวล × 3–5 · ดรอปวัตถุดิบ ×3 แน่นอน + Elite Core 35% · มี 1 ตัวต่อชนิดในทุกแมพ เกิดใหม่ 45–60 วินาที
 
 
 ### ฝูงมอนสเตอร์
@@ -412,62 +412,62 @@ Lv 20 · Earth · HP 8,000 · ATK 58 · Hard DEF 25% · MDEF 20% · โจมต
 ### Consumable
 | | ไอเท็ม | ผล / รายละเอียด | ราคาขาย | แหล่งที่มา |
 |---|---|---|---|---|
-| ![red_s](images/items/red_s.svg) | **Lesser Red Potion** ยาแดงระดับต้น | ฟื้นฟู HP 80 | 15 Sc | Lumite, ร้านค้า |
-| ![red](images/items/red.svg) | **Red Potion** ยาแดง | ฟื้นฟู HP 120 (+2% ต่อ VIT) | 30 Sc | ตอนเริ่มเกม (50), ร้านค้า |
-| ![red_l](images/items/red_l.svg) | **Greater Red Potion** ยาแดงชั้นสูง | ฟื้นฟู HP 400 | 120 Sc | Oculoth, Magnoculus |
-| ![blue](images/items/blue.svg) | **Blue Potion** ยาฟ้า | ฟื้นฟู SP 60 (+1% ต่อ INT) | 40 Sc | ตอนเริ่มเกม (50), ร้านค้า |
-| ![blue_l](images/items/blue_l.svg) | **Greater Blue Potion** ยาฟ้าชั้นสูง | ฟื้นฟู SP 200 | 110 Sc | Cryoculus, ร้านค้า |
-| ![red_x](images/items/red_x.svg) | **Super Red Potion** ยาแดงขั้นเทพ | ฟื้นฟู HP 1,000 | 300 Sc | Ashen Sentinel (3%) |
-| ![blue_x](images/items/blue_x.svg) | **Super Blue Potion** ยาฟ้าขั้นเทพ | ฟื้นฟู SP 500 | 250 Sc | Pyromagus (4%) |
-| ![apple](images/items/apple.svg) | **Apple** แอปเปิล | ฟื้นฟู HP 30 | 8 Sc | ตอนเริ่มเกม |
-| ![wing](images/items/wing.svg) | **Fly Wing** ปีกบิน | วาปไปจุดสุ่มในแมพนี้ | 60 Sc | ตอนเริ่มเกม, ร้านค้า |
-| ![herb_glow](images/items/herb_glow.svg) | **Glowmoss Herb** สมุนไพรเรืองแสง | ฟื้น HP 1.5% ของสูงสุดต่อวินาที นาน 15 วิ | 40 Sc | Crawlix, Nebulite |
-| ![herb_ember](images/items/herb_ember.svg) | **Ember Root** รากเอมเบอร์ | ATK +10% นาน 60 วิ | 50 Sc | Shardback |
-| ![herb_frost](images/items/herb_frost.svg) | **Frost Bloom** ดอกไม้น้ำแข็ง | DEF +15% นาน 60 วิ | 50 Sc | Glacilite |
-| ![herb_sage](images/items/herb_sage.svg) | **Sage Leaf** ใบเซจ | ฟื้น SP เพิ่ม 50% นาน 60 วิ | 45 Sc | Rimeback |
-| ![herb_dew](images/items/herb_dew.svg) | **Aether Dew** น้ำค้างอีเธอร์ | ฟื้น SP 40% ของสูงสุด | 60 Sc | ร้านค้า (เร็ว ๆ นี้) |
+| ![red_s](images/items/red_s.svg) | **Lesser Red Potion** ยาแดงระดับต้น | ฟื้นฟู HP 80 | 15 Byte | Lumite, ร้านค้า |
+| ![red](images/items/red.svg) | **Red Potion** ยาแดง | ฟื้นฟู HP 120 (+2% ต่อ VIT) | 30 Byte | ตอนเริ่มเกม (50), ร้านค้า |
+| ![red_l](images/items/red_l.svg) | **Greater Red Potion** ยาแดงชั้นสูง | ฟื้นฟู HP 400 | 120 Byte | Oculoth, Magnoculus |
+| ![blue](images/items/blue.svg) | **Blue Potion** ยาฟ้า | ฟื้นฟู SP 60 (+1% ต่อ INT) | 40 Byte | ตอนเริ่มเกม (50), ร้านค้า |
+| ![blue_l](images/items/blue_l.svg) | **Greater Blue Potion** ยาฟ้าชั้นสูง | ฟื้นฟู SP 200 | 110 Byte | Cryoculus, ร้านค้า |
+| ![red_x](images/items/red_x.svg) | **Super Red Potion** ยาแดงขั้นเทพ | ฟื้นฟู HP 1,000 | 300 Byte | Ashen Sentinel (3%) |
+| ![blue_x](images/items/blue_x.svg) | **Super Blue Potion** ยาฟ้าขั้นเทพ | ฟื้นฟู SP 500 | 250 Byte | Pyromagus (4%) |
+| ![apple](images/items/apple.svg) | **Apple** แอปเปิล | ฟื้นฟู HP 30 | 8 Byte | ตอนเริ่มเกม |
+| ![wing](images/items/wing.svg) | **Fly Wing** ปีกบิน | วาปไปจุดสุ่มในแมพนี้ | 60 Byte | ตอนเริ่มเกม, ร้านค้า |
+| ![herb_glow](images/items/herb_glow.svg) | **Glowmoss Herb** สมุนไพรเรืองแสง | ฟื้น HP 1.5% ของสูงสุดต่อวินาที นาน 15 วิ | 40 Byte | Crawlix, Nebulite |
+| ![herb_ember](images/items/herb_ember.svg) | **Ember Root** รากเอมเบอร์ | ATK +10% นาน 60 วิ | 50 Byte | Shardback |
+| ![herb_frost](images/items/herb_frost.svg) | **Frost Bloom** ดอกไม้น้ำแข็ง | DEF +15% นาน 60 วิ | 50 Byte | Glacilite |
+| ![herb_sage](images/items/herb_sage.svg) | **Sage Leaf** ใบเซจ | ฟื้น SP เพิ่ม 50% นาน 60 วิ | 45 Byte | Rimeback |
+| ![herb_dew](images/items/herb_dew.svg) | **Aether Dew** น้ำค้างอีเธอร์ | ฟื้น SP 40% ของสูงสุด | 60 Byte | ร้านค้า (เร็ว ๆ นี้) |
 
 ### Material
 | | ไอเท็ม | ผล / รายละเอียด | ราคาขาย | แหล่งที่มา |
 |---|---|---|---|---|
-| ![mat_spore](images/items/mat_spore.svg) | **Pale Spore** สปอร์ซีด | สปอร์เบาจากลูไมต์ | 3 Sc | Lumite |
-| ![mat_shell](images/items/mat_shell.svg) | **Crawlix Shard** เศษเกราะครอลลิกซ์ | เกราะครอลลิกซ์ที่แตกแล้ว | 6 Sc | Crawlix |
-| ![mat_claw](images/items/mat_claw.svg) | **Crawlix Claw** กรงเล็บครอลลิกซ์ | กรงเล็บแข็งและคม | 9 Sc | Crawlix |
-| ![mat_lens](images/items/mat_lens.svg) | **Oculoth Lens** เลนส์โอคูลอธ | เลนส์ขุ่นจากโอคูลอธ | 8 Sc | Oculoth |
-| ![mat_iris](images/items/mat_iris.svg) | **Oculoth Iris** ม่านตาโอคูลอธ | ม่านตาเรืองแสง อุ่นเมื่อสัมผัส | 14 Sc | Oculoth |
-| ![mat_gel2](images/items/mat_gel2.svg) | **Nebula Gel** เจลเนบิวลา | เจลกลิ่นฝนบนโลหะ | 10 Sc | Nebulite |
-| ![mat_stardust](images/items/mat_stardust.svg) | **Stardust** ฝุ่นดาว | ฝุ่นจากเปลือกเนบิไลต์ | 18 Sc | Nebulite |
-| ![mat_amber](images/items/mat_amber.svg) | **Amber Shard** เศษอำพัน | อำพันอุ่น ๆ จากชาร์ดแบ็ค | 10 Sc | Shardback |
-| ![mat_shardcore](images/items/mat_shardcore.svg) | **Shard Core** แกนชาร์ด | แกนพลังของชาร์ดแบ็ค | 24 Sc | Shardback |
-| ![mat_frost](images/items/mat_frost.svg) | **Frost Lens** เลนส์น้ำแข็ง | เลนส์เย็นจากไครโอคูลัส | 12 Sc | Cryoculus |
-| ![mat_frozeniris](images/items/mat_frozeniris.svg) | **Frozen Iris** ม่านตาแข็ง | ม่านตาที่ไม่ละลาย | 30 Sc | Cryoculus |
-| ![mat_gel3](images/items/mat_gel3.svg) | **Glacial Gel** เจลน้ำแข็ง | เจลที่เย็นได้หลายชั่วโมง | 12 Sc | Glacilite |
-| ![mat_sparkfrost](images/items/mat_sparkfrost.svg) | **Frost Spark** ประกายน้ำแข็ง | ประกายที่แข็งตัวกลางอากาศ | 36 Sc | Glacilite |
-| ![mat_rime](images/items/mat_rime.svg) | **Rime Plate** แผ่นเกล็ดน้ำแข็ง | แผ่นเกล็ดจากไรม์แบ็ค | 14 Sc | Rimeback |
-| ![mat_rimebone](images/items/mat_rimebone.svg) | **Rime Bone** กระดูกน้ำแข็ง | เบาแต่แข็งแรงมาก | 44 Sc | Rimeback |
-| ![mat_mag](images/items/mat_mag.svg) | **Magnet Lens** เลนส์แม่เหล็ก | เลนส์ที่ดูดโลหะได้ | 16 Sc | Magnoculus |
-| ![mat_magcoil](images/items/mat_magcoil.svg) | **Magnetic Coil** ขดลวดแม่เหล็ก | ขดลวดที่ส่งเสียงพลังงาน | 60 Sc | Magnoculus |
-| ![mat_fault](images/items/mat_fault.svg) | **Fault Shard** เศษหินรอยเลื่อน | เศษหินจากรอยเลื่อนที่ปริแตก | 20 Sc | Faultcrawler |
-| ![mat_seismic](images/items/mat_seismic.svg) | **Seismic Core** แกนแผ่นดินไหว | แกนพลังที่ยังสั่นไหวอยู่ | 70 Sc | Faultcrawler |
-| ![mat_tide](images/items/mat_tide.svg) | **Abyssal Tear** หยดน้ำเหวลึก | น้ำจากเบื้องลึก เย็นเท่าก้นเหว | 24 Sc | Tidewraith |
-| ![mat_glyph](images/items/mat_glyph.svg) | **Sunken Glyph** อักขระจมน้ำ | อักขระสลักของอารยธรรมที่สูญหาย | 85 Sc | Tidewraith |
-| ![mat_strata](images/items/mat_strata.svg) | **Strata Slab** แผ่นชั้นหิน | ชั้นหินโบราณอัดแน่นเป็นแผ่นเดียว | 28 Sc | Strata Golem |
-| ![mat_press](images/items/mat_press.svg) | **Pressure Crystal** คริสตัลแรงอัด | คริสตัลที่เกิดใต้แรงกดมหาศาล | 100 Sc | Strata Golem |
-| ![mat_cinder](images/items/mat_cinder.svg) | **Cinder Ash** ขี้เถ้าเพลิง | ขี้เถ้าที่ขอบยังเรืองแสง | 30 Sc | Cinderling |
-| ![mat_embercore](images/items/mat_embercore.svg) | **Ember Core** แกนเพลิง | หัวใจของเปลวเพลิงที่ยังมีชีวิต | 105 Sc | Cinderling |
-| ![mat_magma](images/items/mat_magma.svg) | **Magma Plate** แผ่นหินหลอม | แผ่นหินดำมีเส้นลาวาไหลผ่าน | 38 Sc | Magmaback |
-| ![mat_lavaglass](images/items/mat_lavaglass.svg) | **Lava Glass** แก้วลาวา | แก้วที่เกิดจากลาวาเย็นตัว | 125 Sc | Magmaback |
-| ![mat_relic](images/items/mat_relic.svg) | **Scorched Relic** ซากโบราณไหม้เกรียม | ชิ้นส่วนซากปรักหักพังที่ถูกไฟไหม้ | 45 Sc | Ashen Sentinel |
-| ![mat_infernoshard](images/items/mat_infernoshard.svg) | **Inferno Shard** เศษหัวใจนรก | เศษไฟนรกที่แข็งตัวเป็นผลึก | 160 Sc | Ashen Sentinel |
-| ![refine_ore](images/items/refine_ore.svg) | **Refine Ore** แร่ตีบวก | ใช้ตีบวกอุปกรณ์ สำเร็จแล้ว +1 | 120 Sc | Gadolith, มอนสเตอร์ทุกตัว (2–6%, Elite ×3) |
-| ![mat_core](images/items/mat_core.svg) | **Elite Core** แกนอีลิท | ได้จากมอนสเตอร์ Elite | 80 Sc | Gadolith, Elite 35%, Gadolith ×3 |
+| ![mat_spore](images/items/mat_spore.svg) | **Pale Spore** สปอร์ซีด | สปอร์เบาจากลูไมต์ | 3 Byte | Lumite |
+| ![mat_shell](images/items/mat_shell.svg) | **Crawlix Shard** เศษเกราะครอลลิกซ์ | เกราะครอลลิกซ์ที่แตกแล้ว | 6 Byte | Crawlix |
+| ![mat_claw](images/items/mat_claw.svg) | **Crawlix Claw** กรงเล็บครอลลิกซ์ | กรงเล็บแข็งและคม | 9 Byte | Crawlix |
+| ![mat_lens](images/items/mat_lens.svg) | **Oculoth Lens** เลนส์โอคูลอธ | เลนส์ขุ่นจากโอคูลอธ | 8 Byte | Oculoth |
+| ![mat_iris](images/items/mat_iris.svg) | **Oculoth Iris** ม่านตาโอคูลอธ | ม่านตาเรืองแสง อุ่นเมื่อสัมผัส | 14 Byte | Oculoth |
+| ![mat_gel2](images/items/mat_gel2.svg) | **Nebula Gel** เจลเนบิวลา | เจลกลิ่นฝนบนโลหะ | 10 Byte | Nebulite |
+| ![mat_stardust](images/items/mat_stardust.svg) | **Stardust** ฝุ่นดาว | ฝุ่นจากเปลือกเนบิไลต์ | 18 Byte | Nebulite |
+| ![mat_amber](images/items/mat_amber.svg) | **Amber Shard** เศษอำพัน | อำพันอุ่น ๆ จากชาร์ดแบ็ค | 10 Byte | Shardback |
+| ![mat_shardcore](images/items/mat_shardcore.svg) | **Shard Core** แกนชาร์ด | แกนพลังของชาร์ดแบ็ค | 24 Byte | Shardback |
+| ![mat_frost](images/items/mat_frost.svg) | **Frost Lens** เลนส์น้ำแข็ง | เลนส์เย็นจากไครโอคูลัส | 12 Byte | Cryoculus |
+| ![mat_frozeniris](images/items/mat_frozeniris.svg) | **Frozen Iris** ม่านตาแข็ง | ม่านตาที่ไม่ละลาย | 30 Byte | Cryoculus |
+| ![mat_gel3](images/items/mat_gel3.svg) | **Glacial Gel** เจลน้ำแข็ง | เจลที่เย็นได้หลายชั่วโมง | 12 Byte | Glacilite |
+| ![mat_sparkfrost](images/items/mat_sparkfrost.svg) | **Frost Spark** ประกายน้ำแข็ง | ประกายที่แข็งตัวกลางอากาศ | 36 Byte | Glacilite |
+| ![mat_rime](images/items/mat_rime.svg) | **Rime Plate** แผ่นเกล็ดน้ำแข็ง | แผ่นเกล็ดจากไรม์แบ็ค | 14 Byte | Rimeback |
+| ![mat_rimebone](images/items/mat_rimebone.svg) | **Rime Bone** กระดูกน้ำแข็ง | เบาแต่แข็งแรงมาก | 44 Byte | Rimeback |
+| ![mat_mag](images/items/mat_mag.svg) | **Magnet Lens** เลนส์แม่เหล็ก | เลนส์ที่ดูดโลหะได้ | 16 Byte | Magnoculus |
+| ![mat_magcoil](images/items/mat_magcoil.svg) | **Magnetic Coil** ขดลวดแม่เหล็ก | ขดลวดที่ส่งเสียงพลังงาน | 60 Byte | Magnoculus |
+| ![mat_fault](images/items/mat_fault.svg) | **Fault Shard** เศษหินรอยเลื่อน | เศษหินจากรอยเลื่อนที่ปริแตก | 20 Byte | Faultcrawler |
+| ![mat_seismic](images/items/mat_seismic.svg) | **Seismic Core** แกนแผ่นดินไหว | แกนพลังที่ยังสั่นไหวอยู่ | 70 Byte | Faultcrawler |
+| ![mat_tide](images/items/mat_tide.svg) | **Abyssal Tear** หยดน้ำเหวลึก | น้ำจากเบื้องลึก เย็นเท่าก้นเหว | 24 Byte | Tidewraith |
+| ![mat_glyph](images/items/mat_glyph.svg) | **Sunken Glyph** อักขระจมน้ำ | อักขระสลักของอารยธรรมที่สูญหาย | 85 Byte | Tidewraith |
+| ![mat_strata](images/items/mat_strata.svg) | **Strata Slab** แผ่นชั้นหิน | ชั้นหินโบราณอัดแน่นเป็นแผ่นเดียว | 28 Byte | Strata Golem |
+| ![mat_press](images/items/mat_press.svg) | **Pressure Crystal** คริสตัลแรงอัด | คริสตัลที่เกิดใต้แรงกดมหาศาล | 100 Byte | Strata Golem |
+| ![mat_cinder](images/items/mat_cinder.svg) | **Cinder Ash** ขี้เถ้าเพลิง | ขี้เถ้าที่ขอบยังเรืองแสง | 30 Byte | Cinderling |
+| ![mat_embercore](images/items/mat_embercore.svg) | **Ember Core** แกนเพลิง | หัวใจของเปลวเพลิงที่ยังมีชีวิต | 105 Byte | Cinderling |
+| ![mat_magma](images/items/mat_magma.svg) | **Magma Plate** แผ่นหินหลอม | แผ่นหินดำมีเส้นลาวาไหลผ่าน | 38 Byte | Magmaback |
+| ![mat_lavaglass](images/items/mat_lavaglass.svg) | **Lava Glass** แก้วลาวา | แก้วที่เกิดจากลาวาเย็นตัว | 125 Byte | Magmaback |
+| ![mat_relic](images/items/mat_relic.svg) | **Scorched Relic** ซากโบราณไหม้เกรียม | ชิ้นส่วนซากปรักหักพังที่ถูกไฟไหม้ | 45 Byte | Ashen Sentinel |
+| ![mat_infernoshard](images/items/mat_infernoshard.svg) | **Inferno Shard** เศษหัวใจนรก | เศษไฟนรกที่แข็งตัวเป็นผลึก | 160 Byte | Ashen Sentinel |
+| ![refine_ore](images/items/refine_ore.svg) | **Refine Ore** แร่ตีบวก | ใช้ตีบวกอุปกรณ์ สำเร็จแล้ว +1 | 120 Byte | Gadolith, มอนสเตอร์ทุกตัว (2–6%, Elite ×3) |
+| ![mat_core](images/items/mat_core.svg) | **Elite Core** แกนอีลิท | ได้จากมอนสเตอร์ Elite | 80 Byte | Gadolith, Elite 35%, Gadolith ×3 |
 
 ### Quest item
 | | ไอเท็ม | ผล / รายละเอียด | ราคาขาย | แหล่งที่มา |
 |---|---|---|---|---|
-| ![mat_gel](images/items/mat_gel.svg) | **Lumite Gel** เจลลูไมต์ | เจลเหนียวจากลูไมต์ ใช้กับเควสต์ | 4 Sc | Lumite |
-| ![mat_ore](images/items/mat_ore.svg) | **Gadolinium Ore** แร่แกโดลิเนียม | แร่ดิบจากทุ่งคริสตัล ใช้กับเควสต์ | 15 Sc | Gadolith, มอนสเตอร์ใน Field 01 (8%), Gadolith ×5 |
-| ![mat_gheart](images/items/mat_gheart.svg) | **Crystal Heart** หัวใจคริสตัล | หัวใจของกาโดลิธ เก็บไว้ทำเควสต์ | 300 Sc | Gadolith, Gadolith ×1–2 |
+| ![mat_gel](images/items/mat_gel.svg) | **Lumite Gel** เจลลูไมต์ | เจลเหนียวจากลูไมต์ ใช้กับเควสต์ | 4 Byte | Lumite |
+| ![mat_ore](images/items/mat_ore.svg) | **Gadolinium Ore** แร่แกโดลิเนียม | แร่ดิบจากทุ่งคริสตัล ใช้กับเควสต์ | 15 Byte | Gadolith, มอนสเตอร์ใน Field 01 (8%), Gadolith ×5 |
+| ![mat_gheart](images/items/mat_gheart.svg) | **Crystal Heart** หัวใจคริสตัล | หัวใจของกาโดลิธ เก็บไว้ทำเควสต์ | 300 Byte | Gadolith, Gadolith ×1–2 |
 
 ### Equipment
 **14 ช่อง (12 ประเภท):** Head-gear (ศีรษะ), Overhead-gear (เหนือศีรษะ, ใหม่), Aura-gear (ออร่า, ใหม่), Face-gear (ใบหน้า), Body-gear (ลำตัว), Arm-gear (แขน: ถุงมือ), Mainhand-gear (มือหลัก), Offhand-gear (มือรอง), Leg-gear (ขา), Foot-gear (เท้า), Right / Left-Wrist-gear (ข้อมือขวา / ซ้าย), Right / Left-Finger-gear (นิ้วขวา / ซ้าย) · กำไลและแหวนใส่ได้ทั้งข้างขวาและซ้าย (ลงข้างที่ว่างก่อน) · ดับเบิลคลิกชิ้นที่สวมอยู่เพื่อถอด
@@ -503,14 +503,14 @@ Lv 20 · Earth · HP 8,000 · ATK 58 · Hard DEF 25% · MDEF 20% · โจมต
 
 **ช่องเก็บของ:** เริ่ม 100 ช่อง ขยาย +20 ต่อแพ็ก สูงสุด 500 · ร้านค้า การ์ด ตลาด: *Coming Soon*
 
-**คอสตูม:** เป็นไอเทมแคช ซื้อได้ที่ร้านค้า แท็บ **Cash Shop** ด้วย Yttrium ซื้อแล้วเข้ากระเป๋า (แท็บแคช) · สวมโดยดับเบิลคลิก หรือกดปุ่ม "สวม" ในข้อมูลไอเทม · ถอดโดยแตะช่องคอสตูมในการ์ดตัวละคร แล้วจะกลับเข้ากระเป๋า · เก็บในคลัง (Pocket Dimension) ได้ ขายไม่ได้ · เปลี่ยนแค่หน้าตา ไม่มีค่าสถานะ · ผู้เล่นคนอื่นเห็นคอสตูมที่เราใส่
+**คอสตูม:** เป็นไอเทมแคช ซื้อได้ที่ร้านค้า แท็บ **Cash Shop** ด้วย Token ซื้อแล้วเข้ากระเป๋า (แท็บแคช) · สวมโดยดับเบิลคลิก หรือกดปุ่ม "สวม" ในข้อมูลไอเทม · ถอดโดยแตะช่องคอสตูมในการ์ดตัวละคร แล้วจะกลับเข้ากระเป๋า · เก็บในคลัง (Pocket Dimension) ได้ ขายไม่ได้ · เปลี่ยนแค่หน้าตา ไม่มีค่าสถานะ · ผู้เล่นคนอื่นเห็นคอสตูมที่เราใส่
 - คอสตูมหมวก ชุด และปีก ใส่ได้ทุกอาชีพ
 - คอสตูมอาวุธใช้ได้เฉพาะอาชีพนั้น (อาชีพอื่นซื้อและสวมไม่ได้)
 
 | คอสตูม | ช่อง | ใส่ได้ | ราคา |
 |---|---|---|---|
-| ปีกแห่งแสงบริสุทธิ์ (Wings of Pure Light) | ปีก | ทุกอาชีพ | 60 Yttrium |
-| คทาคริสตัลน้ำแข็ง (Frost Crystal Staff) | อาวุธ | เฉพาะ Spellcaster (แทนคทาเดิม) | 80 Yttrium |
+| ปีกแห่งแสงบริสุทธิ์ (Wings of Pure Light) | ปีก | ทุกอาชีพ | 60 Token |
+| คทาคริสตัลน้ำแข็ง (Frost Crystal Staff) | อาวุธ | เฉพาะ Spellcaster (แทนคทาเดิม) | 80 Token |
 
 ---
 
@@ -523,45 +523,45 @@ Lv 20 · Earth · HP 8,000 · ATK 58 · Hard DEF 25% · MDEF 20% · โจมต
 |---|---|---|---|
 | 1 | คุยกับ Guide Lumi | 40 / 20 | — |
 | 2 | พบ Bors ที่ Tool Dealer | 60 / 30 | Red Potion ×5 |
-| 3 | แตะคริสตัล Gadolinium | 180 / 80 | 20 Y |
-| 4 | ปราบมอนสเตอร์ใน Field 01 ครบ 5 ตัว | 200 / 100 | 30 Y |
+| 3 | แตะคริสตัล Gadolinium | 180 / 80 | 20 Token |
+| 4 | ปราบมอนสเตอร์ใน Field 01 ครบ 5 ตัว | 200 / 100 | 30 Token |
 | 5 | ไปให้ถึง Field 02 | 150 / 80 | — |
-| 6 | ปราบมอนสเตอร์ใน Field 02 ครบ 3 ตัว | 400 / 200 | 50 Y |
+| 6 | ปราบมอนสเตอร์ใน Field 02 ครบ 3 ตัว | 400 / 200 | 50 Token |
 | 7 | ไปให้ถึง Field 03 | 500 / 260 | — |
 | 8 | เก็บแร่สแกนเดียม 2 ชิ้นใน Field 03 | 800 / 450 | — |
-| 9 | นำแร่ไปส่ง Guide Lumi | 3,000 / 1,800 | 100 Y |
+| 9 | นำแร่ไปส่ง Guide Lumi | 3,000 / 1,800 | 100 Token |
 
 **แร่สแกนเดียม:** ระหว่างบทที่ 8 จะมีคริสตัลสีฟ้าเรืองแสง (มีวงแหวนทองกะพริบ) 20 ก้อนกระจายทั่ว Field 03 เดินไปยืนบนคริสตัลแล้วรอหลอด "กำลังเก็บแร่…" 2 วินาที (ขยับเดินจะยกเลิก) เก็บแล้วก้อนนั้นหายไปและงอกใหม่ที่อื่นแบบสุ่ม พกได้สูงสุด 2 ชิ้น
 
 ### Job: Archetype Trial
-เริ่มเองอัตโนมัติเมื่อ Job Lv 10 และ Basic Skill Lv 10 · ปราบ Elite 1 ตัว แล้วส่งที่ Archetype Helper Sera → เลือก 1 Archetype · 500 Base EXP + 30 Y + ชุดประจำ Archetype 10 ชิ้น
+เริ่มเองอัตโนมัติเมื่อ Job Lv 10 และ Basic Skill Lv 10 · ปราบ Elite 1 ตัว แล้วส่งที่ Archetype Helper Sera → เลือก 1 Archetype · 500 Base EXP + 30 Token + ชุดประจำ Archetype 10 ชิ้น
 
 ### Side
 | เควสต์ | แมพ | เป้าหมาย | EXP | รางวัล |
 |---|---|---|---|---|
-| **Glowing Lamp Oil** (น้ำมันตะเกียงเรืองแสง) | Field 01 | เก็บ Lumite Gel 8 ชิ้น แล้วส่งให้ Bors | 150 / 90 | 300 Sc |
-| **Crawler Control** (กำจัดเจ้าตัวคลาน) | Field 01 | ปราบ Crawlix 12 ตัว แล้วรายงานต่อ Captain Veyra | 260 / 150 | 15 Y |
-| **Eyes in the Dusk** (ดวงตาในยามสนธยา) | Field 02 | ปราบ Cryoculus 6 ตัว แล้วรายงานต่อ Captain Veyra | 600 / 300 | 25 Y |
+| **Glowing Lamp Oil** (น้ำมันตะเกียงเรืองแสง) | Field 01 | เก็บ Lumite Gel 8 ชิ้น แล้วส่งให้ Bors | 150 / 90 | 300 Byte |
+| **Crawler Control** (กำจัดเจ้าตัวคลาน) | Field 01 | ปราบ Crawlix 12 ตัว แล้วรายงานต่อ Captain Veyra | 260 / 150 | 15 Token |
+| **Eyes in the Dusk** (ดวงตาในยามสนธยา) | Field 02 | ปราบ Cryoculus 6 ตัว แล้วรายงานต่อ Captain Veyra | 600 / 300 | 25 Token |
 
 ### Normal: ล่ามอนสเตอร์ (รายวัน ทำได้วันละครั้ง)
-| เควสต์ | แมพ | เป้าหมาย | Base EXP | Job EXP | Scandium |
+| เควสต์ | แมพ | เป้าหมาย | Base EXP | Job EXP | Byte |
 |---|---|---|---|---|---|
-| Hunt: Lumite | Field 01 | 15 ตัว | 270 | 189 | 120 |
-| Hunt: Crawlix | Field 01 | 15 ตัว | 567 | 405 | 216 |
-| Hunt: Oculoth | Field 01 | 15 ตัว | 1,215 | 810 | 408 |
-| Hunt: Nebulite | Field 02 | 12 ตัว | 691 | 454 | 269 |
-| Hunt: Shardback | Field 02 | 10 ตัว | 900 | 612 | 328 |
-| Hunt: Cryoculus | Field 02 | 15 ตัว | 2,295 | 1,485 | 780 |
-| Hunt: Glacilite | Field 03 | 15 ตัว | 3,105 | 2,025 | 1,176 |
-| Hunt: Rimeback | Field 03 | 15 ตัว | 4,455 | 2,903 | 1,608 |
-| Hunt: Magnoculus | Field 03 | 15 ตัว | 6,345 | 4,050 | 2,400 |
-| Elite Hunt | Field 01 | Elite 3 ตัว | — | — | 1 Y |
-| Elite Hunt | Field 02 | Elite 3 ตัว | — | — | 1 Y |
-| Elite Hunt | Field 03 | Elite 3 ตัว | — | — | 1 Y |
-| Boss Hunt: Gadolith | Field 03 | บอส 1 ตัว | 2,500 | 1,500 | 2,500 (+20 Y) |
+| Hunt: Lumite | Field 01 | 15 ตัว | 270 | 189 | 36 |
+| Hunt: Crawlix | Field 01 | 15 ตัว | 567 | 405 | 108 |
+| Hunt: Oculoth | Field 01 | 15 ตัว | 1,215 | 810 | 216 |
+| Hunt: Nebulite | Field 02 | 12 ตัว | 691 | 454 | 202 |
+| Hunt: Shardback | Field 02 | 10 ตัว | 900 | 612 | 216 |
+| Hunt: Cryoculus | Field 02 | 15 ตัว | 2,295 | 1,485 | 396 |
+| Hunt: Glacilite | Field 03 | 15 ตัว | 3,105 | 2,025 | 468 |
+| Hunt: Rimeback | Field 03 | 15 ตัว | 4,455 | 2,903 | 540 |
+| Hunt: Magnoculus | Field 03 | 15 ตัว | 6,345 | 4,050 | 612 |
+| Elite Hunt | Field 01 | Elite 3 ตัว | — | — | 1 Token |
+| Elite Hunt | Field 02 | Elite 3 ตัว | — | — | 1 Token |
+| Elite Hunt | Field 03 | Elite 3 ตัว | — | — | 1 Token |
+| Boss Hunt: Gadolith | Field 03 | บอส 1 ตัว | 2,500 | 1,500 | 2,500 (+20 Token) |
 | Ore Delivery | ทั่วไป | Gadolinium Ore 3 ชิ้น | 200 | 100 | 500 |
 
-เควสต์ Normal ทุกอันทำได้วันละครั้ง (นับตามวันที่ในเครื่องผู้เล่น) · Elite Hunt ทุกแมพให้ 1 Y อย่างเดียว · เควสต์ C2: *Coming Soon*
+เควสต์ Normal ทุกอันทำได้วันละครั้ง (นับตามวันที่ในเครื่องผู้เล่น) · Elite Hunt ทุกแมพให้ 1 Token อย่างเดียว · เควสต์ C2: *Coming Soon*
 
 ---
 

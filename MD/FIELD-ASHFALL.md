@@ -11,7 +11,7 @@
 | If not met | Pushed back beside the portal with the usual toast (`gate_block`) |
 | Warning signs | Two "Monster Lv.40+" signs on both sides of the Ruins south portal |
 | Recommended CP | **9,000** (the gate lets you in at 6,000; the monsters are tuned for 9,000) |
-| Teleport | Needs a visited map. Town → Ashfall = 300 Sc (Town → Ruins → Ashfall) |
+| Teleport | Needs a visited map. Town → Ashfall = 300 Bytes (Town → Ruins → Ashfall) |
 
 ## 2. Travel
 | Portal | Design tile | Goes to | You arrive |
@@ -34,11 +34,11 @@
 ## 4. Monsters (all **aggressive**, ~3× Road to the Ruins)
 Every type is fast, sees far (aggro range 6.5–8, Elites +1 = up to 9), comes in large numbers, and two of the three attack from range. Counts: 3× the base count scattered + 2 Elites per kind + 1 pack per kind (Scoria Hound ×6, Cinderbow ×6, Magus ×5). About 95 monsters in total.
 
-| ID | Name (EN / TH) | Lv | Elem | HP | ATK | Hard DEF | Soft DEF | MDEF | HIT | FLEE | Speed (chase ×1.6) | Base / Job EXP | Scandium | Count | Aggro | Attack | Skills |
+| ID | Name (EN / TH) | Lv | Elem | HP | ATK | Hard DEF | Soft DEF | MDEF | HIT | FLEE | Speed (chase ×1.6) | Base / Job EXP | Bytes | Count | Aggro | Attack | Skills |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `scoriahound` | Scoria Hound / สกอเรียฮาวนด์ | 42 | Fire | 9,000 | 312 | 14% | 60 | 14% | 150 | 72 | 2.6 (4.16) | 3,750 / 2,400 | 570–870 | 10 (north and middle, y 4–30) | 7 | melee, every 1.2 s | moltenpounce |
-| `cinderbow` | Cinderbow Revenant / ซินเดอร์โบว์ เรเวแนนต์ | 45 | Fire | 12,000 | 366 | 18% | 70 | 20% | 168 | 60 | 2.3 (3.68) | 4,440 / 2,820 | 690–1,050 | 8 (y 8–36) | 8 | **ranged 7 tiles** (fire arrow), every 1.5 s | cindervolley |
-| `pyromagus` | Pyroclast Magus / ไพโรคลาสต์ เมกัส | 48 | Fire | 15,600 | 420 | 20% | 76 | 36% | 176 | 46 | 2.0 (3.2) | 5,250 / 3,330 | 825–1,245 | 6 (south, y 16–44) | 6.5 | **magic, ranged 6 tiles** (magma orb), every 2.0 s | meteor, eruption |
+| `scoriahound` | Scoria Hound / สกอเรียฮาวนด์ | 42 | Fire | 9,000 | 312 | 14% | 60 | 14% | 150 | 72 | 2.6 (4.16) | 3,750 / 2,400 | 42–84 | 10 (north and middle, y 4–30) | 7 | melee, every 1.2 s | moltenpounce |
+| `cinderbow` | Cinderbow Revenant / ซินเดอร์โบว์ เรเวแนนต์ | 45 | Fire | 12,000 | 366 | 18% | 70 | 20% | 168 | 60 | 2.3 (3.68) | 4,440 / 2,820 | 45–90 | 8 (y 8–36) | 8 | **ranged 7 tiles** (fire arrow), every 1.5 s | cindervolley |
+| `pyromagus` | Pyroclast Magus / ไพโรคลาสต์ เมกัส | 48 | Fire | 15,600 | 420 | 20% | 76 | 36% | 176 | 46 | 2.0 (3.2) | 5,250 / 3,330 | 48–96 | 6 (south, y 16–44) | 6.5 | **magic, ranged 6 tiles** (magma orb), every 2.0 s | meteor, eruption |
 
 The player walks at 4.32 tiles/s (v23, was 3.6): a chasing Scoria Hound (4.16) and Cinderbow (3.68) are now a little slower than you.
 
@@ -57,9 +57,9 @@ Red circle rules as in `FIELD-RUINS.md`. `mg` = magic damage (formula above).
 ## 5. Boss: Magma Gatekeeper — แมกมา เกทคีปเปอร์
 *Warden of the Sealed Caldera / ผู้เฝ้าประตูปล่องภูเขาไฟ*. An obsidian titan with a molten core, a gate-shaped shield and a magma fist. Spawns in the arena (zone design x 22–27, y 38–42); never targeted by Idle; does not count for offline idle.
 
-| Lv | Elem | HP | ATK | Hard DEF | Soft DEF | MDEF | HIT | FLEE | Attack | EXP | Scandium | Respawn |
+| Lv | Elem | HP | ATK | Hard DEF | Soft DEF | MDEF | HIT | FLEE | Attack | EXP | Bytes | Respawn |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 55 | Fire | 120,000 | 560 | 32% | 90 | 30% | 195 | 40 | melee every 2.4 s, speed 1.4 | 31,500 / 20,000 | 10,000–16,000 | 120 s |
+| 55 | Fire | 120,000 | 560 | 32% | 90 | 30% | 195 | 40 | melee every 2.4 s, speed 1.4 | 31,500 / 20,000 | 165–275 | 120 s |
 
 | Mechanic | Rule |
 |---|---|
@@ -85,16 +85,16 @@ Gear drops: standard rules, tier 40 (normal 3%, Elite 12%).
 ### New items
 | ID | EN / TH | Sell | Source |
 |---|---|---|---|
-| `mat_scoria` | Scoria Fang / เขี้ยวหินภูเขาไฟ | 85 Sc | Scoria Hound |
-| `mat_neodym` | Neodymium Ore / แร่นีโอดิเมียม | 280 Sc | Scoria Hound, boss |
-| `mat_revash` | Revenant Ash / เถ้าวิญญาณ | 100 Sc | Cinderbow Revenant |
-| `mat_samar` | Samarium Ore / แร่ซาแมเรียม | 320 Sc | Cinderbow Revenant, boss |
-| `mat_pyroglyph` | Pyroclast Glyph / อักขระไพโรคลาสต์ | 120 Sc | Pyroclast Magus |
-| `mat_prometh` | Promethium Ore / แร่โพรมีเทียม | 400 Sc | Pyroclast Magus, boss |
-| `mat_calheart` | Caldera Heart / หัวใจปล่องภูเขาไฟ (quest item) | 1,500 Sc | Magma Gatekeeper |
+| `mat_scoria` | Scoria Fang / เขี้ยวหินภูเขาไฟ | 85 Bytes | Scoria Hound |
+| `mat_neodym` | Neodymium Ore / แร่นีโอดิเมียม | 280 Bytes | Scoria Hound, boss |
+| `mat_revash` | Revenant Ash / เถ้าวิญญาณ | 100 Bytes | Cinderbow Revenant |
+| `mat_samar` | Samarium Ore / แร่ซาแมเรียม | 320 Bytes | Cinderbow Revenant, boss |
+| `mat_pyroglyph` | Pyroclast Glyph / อักขระไพโรคลาสต์ | 120 Bytes | Pyroclast Magus |
+| `mat_prometh` | Promethium Ore / แร่โพรมีเทียม | 400 Bytes | Pyroclast Magus, boss |
+| `mat_calheart` | Caldera Heart / หัวใจปล่องภูเขาไฟ (quest item) | 1,500 Bytes | Magma Gatekeeper |
 
 ## 7. Quests
-Hunts (15 kills, daily): Scoria Hound 50,625 / 32,400 EXP + 17,280 Sc; Cinderbow 59,940 / 38,070 + 20,880 Sc; Magus 70,875 / 44,955 + 24,840 Sc. Elite Hunt: Ashfall (3 Elites, 1 Y). **Boss Hunt: Magma Gatekeeper** (`qb_magmagk`): 30,000 / 19,000 EXP, 25,000 Sc, 40 Y.
+Hunts (15 kills, daily): Scoria Hound 50,625 / 32,400 EXP + 1,512 Bytes; Cinderbow 59,940 / 38,070 + 1,620 Bytes; Magus 70,875 / 44,955 + 1,728 Bytes. Elite Hunt: Ashfall (3 Elites, 1 Token). **Boss Hunt: Magma Gatekeeper** (`qb_magmagk`): 30,000 / 19,000 EXP, 25,000 Bytes, 40 Tokens.
 
 ## 8. Balance (simulator, `COMBAT-FORMULAS.md`)
 Lv 40 characters with tier-40 gear of their own class, picked to be closest to CP 6,000 (the gate). 300 s, one monster at a time, no potions. Kills / deaths.

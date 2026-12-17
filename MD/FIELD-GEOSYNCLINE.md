@@ -10,7 +10,7 @@
 | Requirement | Base Lv **25+** AND Combat Power **2,000+**. Both are checked at the portal and for World Map teleport |
 | If not met | The player is pushed back to the tile beside the gate and a toast shows the requirement and the player's own Lv and CP. The portal never opens |
 | Warning sign | Next to the gate: "Monster Lv.25+" with a red WARNING banner |
-| Teleport | Needs a visited map (150 Scandium per map passed) and the same Lv and CP |
+| Teleport | Needs a visited map (150 Bytes per map passed) and the same Lv and CP |
 
 ## 2. Travel
 | Portal | Tile | Goes to | You arrive |
@@ -28,11 +28,11 @@ Arrival follows the portal rule in `FIELD-01.md` (nearest walkable tile beside t
 **Packs (v21c):** besides the scattered monsters, the map has 3 packs, one per kind (Faultcrawler ×6, Tidewraith ×5, Strata Golem ×4, normal monsters, no Elites). Each pack gathers within 2.5 tiles of a centre picked at load inside that kind's zone (at least 8 tiles from portals, 14 tiles from the other packs), wanders only 3 tiles around it and respawns next to it. When one member is hit or spots you, every member within 10 tiles charges too.
 Aggressive means a monster that sees the player inside its **aggro range** (Elites +1 tile) starts chasing at ×1.6 speed and attacks first, with a red "!" above its head. It gives up beyond 16 tiles. Respawn 8–15 s (Elite 45–60 s). Every type also has 1 Elite (rules in `FIELD-02.md`).
 
-| ID | Name (EN / TH) | Lv | Element | HP | ATK | Hard DEF | Soft DEF | MDEF | HIT | FLEE | Base / Job EXP | Scandium | Count | Aggro | Skills |
+| ID | Name (EN / TH) | Lv | Element | HP | ATK | Hard DEF | Soft DEF | MDEF | HIT | FLEE | Base / Job EXP | Bytes | Count | Aggro | Skills |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `faultcrawler` | Faultcrawler / ฟอลต์ครอว์เลอร์ | 25 | Earth | 2,000 | 78 | 22% | 22 | 8% | 90 | 36 | 750 / 480 | 120–180 | 8 + 1 Elite (east part, x 24–45) | 5.5 | tremor |
-| `tidewraith` | Tidewraith / ไทด์เรธ | 27 | Water | 2,300 | 84 | 8% | 16 | 25% | 96 | 44 | 880 / 560 | 140–210 | 7 + 1 Elite (middle, x 10–36) | 6 | undertow |
-| `stratagolem` | Strata Golem / สตราตาโกเลม | 30 | Earth | 3,200 | 100 | 26% | 26 | 12% | 104 | 24 | 1,060 / 680 | 170–260 | 5 + 1 Elite (west, x 3–24) | 4.5 | crust, debris |
+| `faultcrawler` | Faultcrawler / ฟอลต์ครอว์เลอร์ | 25 | Earth | 2,000 | 78 | 22% | 22 | 8% | 90 | 36 | 750 / 480 | 25–50 | 8 + 1 Elite (east part, x 24–45) | 5.5 | tremor |
+| `tidewraith` | Tidewraith / ไทด์เรธ | 27 | Water | 2,300 | 84 | 8% | 16 | 25% | 96 | 44 | 880 / 560 | 27–54 | 7 + 1 Elite (middle, x 10–36) | 6 | undertow |
+| `stratagolem` | Strata Golem / สตราตาโกเลม | 30 | Earth | 3,200 | 100 | 26% | 26 | 12% | 104 | 24 | 1,060 / 680 | 30–60 | 5 + 1 Elite (west, x 3–24) | 4.5 | crust, debris |
 
 ### Monster skills
 A skill puts a **red circle on the ground**; it lands after the wind-up and hits the player for `ATK × multiplier` (armor applies) only if the player is still inside. Move out of the circle to avoid it. A cast stops the monster while it winds up. First cast comes 35–85% of one cooldown after the fight starts.
@@ -58,12 +58,12 @@ Gear drops use the standard rules (`ITEMS.md` §4): tier Lv 20, normal 3%, Elite
 ### New items
 | ID | EN / TH | Sell | Source |
 |---|---|---|---|
-| `mat_fault` | Fault Shard / เศษหินรอยเลื่อน | 20 Sc | Faultcrawler |
-| `mat_seismic` | Seismic Core / แกนแผ่นดินไหว | 70 Sc | Faultcrawler |
-| `mat_tide` | Abyssal Tear / หยดน้ำเหวลึก | 24 Sc | Tidewraith |
-| `mat_glyph` | Sunken Glyph / อักขระจมน้ำ | 85 Sc | Tidewraith |
-| `mat_strata` | Strata Slab / แผ่นชั้นหิน | 28 Sc | Strata Golem |
-| `mat_press` | Pressure Crystal / คริสตัลแรงอัด | 100 Sc | Strata Golem |
+| `mat_fault` | Fault Shard / เศษหินรอยเลื่อน | 20 Bytes | Faultcrawler |
+| `mat_seismic` | Seismic Core / แกนแผ่นดินไหว | 70 Bytes | Faultcrawler |
+| `mat_tide` | Abyssal Tear / หยดน้ำเหวลึก | 24 Bytes | Tidewraith |
+| `mat_glyph` | Sunken Glyph / อักขระจมน้ำ | 85 Bytes | Tidewraith |
+| `mat_strata` | Strata Slab / แผ่นชั้นหิน | 28 Bytes | Strata Golem |
+| `mat_press` | Pressure Crystal / คริสตัลแรงอัด | 100 Bytes | Strata Golem |
 
 ## 6. Balance (simulator, `COMBAT-FORMULAS.md`)
 Characters built to the gate CP (gear scaled until `combatPower` ≈ 2,000, 300 s per fight, no potions, no kiting; the simulator does not model monster skills):

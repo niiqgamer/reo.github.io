@@ -46,7 +46,7 @@ Pieces keep their rolls when they are equipped, sold or refined. The starter Beg
 
 Set bonuses are not part of the comparison (they depend on the whole set).
 
-**Select many and sell.** ~~Press **Select many** in the Inventory.~~ **v19.2:** hold an item to start selecting (see the v19.2 section at the end). Tap pieces or stacks to add or remove them; the footer shows the count and the total Scandium. **Sell** sells everything chosen in one action. Stacks sell in full. Quest items are never sold and are skipped with a note.
+**Select many and sell.** ~~Press **Select many** in the Inventory.~~ **v19.2:** hold an item to start selecting (see the v19.2 section at the end). Tap pieces or stacks to add or remove them; the footer shows the count and the total Bytes. **Sell** sells everything chosen in one action. Stacks sell in full. Quest items are never sold and are skipped with a note.
 
 ## 1. Item types
 
@@ -71,7 +71,7 @@ Stackable items total **56** (14 consumables, 42 materials/ores/quest items; v24
 | Apple / แอปเปิล | +30 HP | 8 | start (8) |
 | Fly Wing / ปีกบิน | random teleport on this map | 60 | start (2), shop |
 
-**Costumes (v24d; cash items since v24g):** sold in the Shop's **Cash Shop** tab for Yttrium and kept in the bag's Cash tab (`cos_wingWhite`, `cos_staffCrystal`; `cash:1`, cannot be sold, can be stored). Wings of Pure Light / ปีกแห่งแสงบริสุทธิ์: Wings slot, every job, 60 Yttrium. Frost Crystal Staff / คทาคริสตัลน้ำแข็ง: Weapon slot, Spellcaster only, 80 Yttrium (prices are placeholders). Head, Clothes and Wings costumes fit every job; weapon costumes fit one job. See `EQUIPMENT-SLOTS.md` §7.
+**Costumes (v24d; cash items since v24g):** sold in the Shop's **Cash Shop** tab for Tokens and kept in the bag's Cash tab (`cos_wingWhite`, `cos_staffCrystal`; `cash:1`, cannot be sold, can be stored). Wings of Pure Light / ปีกแห่งแสงบริสุทธิ์: Wings slot, every job, 60 Token. Frost Crystal Staff / คทาคริสตัลน้ำแข็ง: Weapon slot, Spellcaster only, 80 Token (prices are placeholders). Head, Clothes and Wings costumes fit every job; weapon costumes fit one job. See `EQUIPMENT-SLOTS.md` §7.
 
 | Glowmoss Herb / สมุนไพรเรืองแสง | +1.5% Max HP per second, 15 s | 40 | Crawlix, Nebulite |
 | Ember Root / รากเอมเบอร์ | **+10% ATK**, 60 s | 50 | Shardback |
@@ -129,7 +129,7 @@ Equipped gear adds to the combat stats (`REOC.derive` with `gear`). Gear counts 
 Failing requirements show ✗ in the details; the Equip button stays disabled. *(v19.4: a failed requirement shows as a red pill in Item Info, and double-click to equip shows "cannot equip".)*
 
 ### Refine (ตีบวก)
-- Costs **1 Refine Ore** and a fee of **50% of the piece's sell price** (Scandium).
+- Costs **1 Refine Ore** and a fee of **50% of the piece's sell price** (Bytes).
 - Success chance: +1 → +3 **100%**, +3 → +6 **70%**, +6 → +9 **40%**, +9 → +10 **20%**. Maximum **+10**.
 - Failure loses the ore and the fee, but the piece stays.
 - Each refine level adds **+4%** to the piece's stats.
@@ -190,7 +190,7 @@ A drop's tier = the monster's level rounded down to a multiple of 10 (v24). Arch
 
 
 ## Inventory v17 (capacity and sorting)
-- **Capacity:** 100 slots base. **Inventory Expansion Pack** (Cash Shop tab of the Shop): +20 slots per pack, up to 500 per character. Placeholder price per pack: 40 Yttrium or 8 Lanthanum (to be reviewed).
+- **Capacity:** 100 slots base. **Inventory Expansion Pack** (Cash Shop tab of the Shop): +20 slots per pack, up to 500 per character. Placeholder price per pack: 40 Tokens or 8 Lanthanum (to be reviewed).
 - **Pages:** ~~50 cells per page~~ **v19.2: 30 cells per page** (5 × 6), per type tab. The grid always has the same number of cells, so the window never changes size.
 - **Auto sort:** type (equipment, consumable, material, quest) > name > stars (high first) > price (high first). Equipment sorts by slot first. New items are added at the end until the next sort.
 
@@ -229,7 +229,7 @@ Drop chances, Refine Ore chances (6–10%) and sources are in `FIELD-GEOSYNCLINE
 - **Tabs:** Usable · Equipments · Other · Quest · **Cash** (Thai: ใช้ได้ · อุปกรณ์ · อื่น ๆ · เควสต์ · แคช). Opens on Usable. "Other" is the old Material tab.
 - **Cash tab:** shows items whose `ITEMDB` entry has `cash:true`. Since v24g these are the costumes (`cos_*`); the Inventory Expansion Pack is applied at once and never enters the bag.
 - **Pages:** **30 cells per page** (5 × 6 grid, as in the reference), per tab. Capacity rules (100 base, +20 per pack, max 500) are unchanged.
-- **Bulk sell:** **hold an item for 0.45 s** to start selecting (it is ticked). While selecting, tap more items to add or remove them; the footer shows `n selected · total Sc` and a **Cancel** button. **Sell** sells everything ticked in one action (quest items are skipped, as before). Sell with nothing ticked shows the hint "Hold an item to start selecting." The old "Sell in bulk" toggle button is gone.
+- **Bulk sell:** **hold an item for 0.45 s** to start selecting (it is ticked). While selecting, tap more items to add or remove them; the footer shows `n selected · total Bytes` and a **Cancel** button. **Sell** sells everything ticked in one action (quest items are skipped, as before). Sell with nothing ticked shows the hint "Hold an item to start selecting." The old "Sell in bulk" toggle button is gone.
 - **Sort:** same toggle as before (Name > Rarity in Equipments only > Price); the label reads `Sort by Name / Rarity / Price` (just `Sort` before the first press).
 - A normal tap still opens the item window (**v19.4:** now **Item Info**, see the section below).
 

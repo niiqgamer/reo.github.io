@@ -7,7 +7,7 @@
 | Archetype | Type | Range | Identity mechanic | Primary stats | Plays like |
 |---|---|---|---|---|---|
 | Fighter | MELEE | 1–3 (1.8) | **Shield & Log**: pull a pack, smash it with Timber!!, build Timber Logging and hurl the bundle | STR > VIT ≈ AGI > DEX | Tank / bruiser: highest effective HP, solid damage |
-| Ranger | RANGED | 1–9 | **Scandium arrows** (No Arrow) + split / push shots | DEX > AGI > LUK | Safest damage dealer: kills before monsters arrive |
+| Ranger | RANGED | 1–9 | **Byte arrows** (No Arrow) + split / push shots | DEX > AGI > LUK | Safest damage dealer: kills before monsters arrive |
 | Spellcaster | MAGIC | 1–7 | **Cast times + elemental weakness**, spells never miss | INT > DEX > VIT | Burst and area damage, must read monster elements |
 | Supporter | SUPPORT | 1.8 (Collapse / no Edict) or 1–9 (Radiance); heal / buffs 7 × 7 | **Edicts & blessings**: one Edict sets the basic attack; Heal, Accelerator and Star Bless reach the party in 7 × 7; Cloud Flare rains holy beams | INT > VIT > DEX | Area damage + sustain; party glue |
 
@@ -27,12 +27,12 @@ v22e skills from NIIQ (full tables: `SKILL-SPEC.md` §3o–3t). **v22g: the prot
 | Gaslighting (Lv 1–10) | Ground 3 × 3 at the target: non-boss monsters turn on the Fighter, soft DEF −10–55%, their ATK +5–32%, 5 s (Lv 1–5) / 10 s. GD 0.3 s, CD 1 s | 4–13 | – |
 | Logging (Self Cast, Lv 1–10) | Buff for 10–100 s: every Timber!! that hits adds a Timber Logging; at 2–5 logs they are bound and hurled at the target: logs × (20–350%) ATK on a 5 × 5 square, no crit (Lv 10: 5 × 350% = 1,750%); then a new bundle can start; logs left when it ends are lost. VCT 5 s, CD 10–100 s | 20–50 | Timber!! 3 |
 
-## Ranger — Scandium arrows
-Range 9 tiles, 10–12 with Ranger Mastery (v22d). Every arrow is a Scandium arrow once No Arrow is learned (costs Scandium per shot). v21f adds five skills from NIIQ (full tables: `SKILL-SPEC.md` §3i–3n); the four that are not No Arrow need it first. **v22b: the prototype skills (Double Strafe, Arrow Shower, Piercing Shot, Evasive Leap, Eagle Eye, Steady Aim) are removed**, and with them the distance bonus (+2% per tile beyond 3), the +3 range (now 9 instead of 12), +10 HIT, +5% crit and the escape leap.
+## Ranger — Byte arrows
+Range 9 tiles, 10–12 with Ranger Mastery (v22d). Every arrow is a Byte arrow once No Arrow is learned (costs Bytes per shot). v21f adds five skills from NIIQ (full tables: `SKILL-SPEC.md` §3i–3n); the four that are not No Arrow need it first. **v22b: the prototype skills (Double Strafe, Arrow Shower, Piercing Shot, Evasive Leap, Eagle Eye, Steady Aim) are removed**, and with them the distance bonus (+2% per tile beyond 3), the +3 range (now 9 instead of 12), +10 HIT, +5% crit and the escape leap.
 
 | New skill | Effect | SP | Needs |
 |---|---|---|---|
-| No Arrow (passive, Lv 1–5) | Shoot Scandium arrows: every arrow shot costs 20 / 16 / 12 / 8 / 4 Sc (v22d). Not enough Sc = no shot | – | – |
+| No Arrow (passive, Lv 1–5) | Shoot Byte arrows: every arrow shot costs 20 / 16 / 12 / 8 / 4 Bytes (v22d). Not enough Bytes = no shot | – | – |
 | Ranger Mastery (passive, Lv 1–10) | DEX +Lv, HIT +Lv, AGI +Lv; range +1 at Lv 1, 6, 10 (range 9 → 12 at Lv 10) | – | No Arrow 1 |
 | Focusing (Self Cast, Lv 1–10) | DEX and AGI +3–12% for 60–240 s | 25–70 | No Arrow 3 |
 | Aim Strike (Lv 1–10) | 1 arrow of 100–200% ATK in total; 20–38% chance to split into 2–3 arrows (0.1 s apart) that share it; each splashes 50% of its share on a 3 × 3 area; crit chance ×0.5. FCT 0.5 s, VCT 0.5 s, GD 1 s, CD 1 s | 10 | No Arrow 5 |
