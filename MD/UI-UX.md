@@ -825,7 +825,8 @@ In landscape the menu pages no longer open as separate windows. They open on one
 - **Swipe to scroll:** touch scrolls natively. Mouse and pen: press and drag anything that scrolls (`dragScroll`, the `DS` state); it starts after 6 px, follows the pointer, and glides a little on release if the pointer was still moving. The click that ends a swipe is eaten. The mouse wheel still scrolls. Text fields, sliders and the game canvas keep their own drag.
 - **On a draggable item** (`[data-dnd]`, e.g. a bag item): a quick up / down move (within 200 ms of the press, mostly vertical) scrolls the list; a sideways move, or any move after a 200 ms hold, drags the item as before (§25). Holding still for 450 ms still picks items to sell.
 
-## v24l: better / worse arrows in the Inventory (NIIQ)
+## v24l: class stripe and better / worse arrows (NIIQ)
 
-- Own-class gear cells show a **green ▲** (CP goes up if you wear it) or a **red ▼** (CP goes down) in the top-left corner, 13 × 11 px with a white outline, in the tablet grid and the classic window. A lock badge moves under it. Other classes' gear has no arrow. Rules: `ITEMS.md` (v24l).
+- Gear cells (bag) and worn slots have a 5 px **class-colour stripe** on the left edge (Beginner grey, Fighter red, Ranger green, Spellcaster violet, Supporter amber). Own-class gear in the bag shows a **green ▲** (CP goes up if you wear it) or a **red ▼** (CP goes down) at the top left, right of the stripe. Other classes' gear has no arrow.
+- Gear cell rows: top row = arrow or Lv (left) and +refine (right); then the icon (30 px in the tablet); then the stars. A lock sits on the left beside the icon, which moves right. Nothing overlaps in the tablet grid, the classic Inventory or the worn slots. Rules and code: `ITEMS.md` (v24l).
 
