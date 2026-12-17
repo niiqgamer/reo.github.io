@@ -729,7 +729,7 @@ function atkG(view,job,sex,hy,A,ph){const V=VW[view],c=spec(job,sex),R=[V.R[0],V
 /* ---- hand-placed poses where the projection reads badly ---- */
 /* beginner, front: [arm angle, knife angle] in screen angles per key */
 const BEG_S={up:[-2.6,-2.9],hit:[.55,.95],follow:[.2,.55],rest:[.1,.2],
-  s_wind:[1.05,1.7],s_cut:[-1.3,-1.6],s_up:[-2.35,-2.75],s_rest:[-.2,-.1]};   // v24i Slash: across the body low, then out and up (a backhand rising cut)
+  s_wind:[-1.75,-2.0],s_thrust:[.2,.02],s_hold:[.25,.08],s_rest:[.1,.2]};   // v24j Slash: the knife drawn back out to the side, then thrust straight ahead (toward the viewer)
 /* a horizontal bow: centre (cx,cy), limbs +-w, bent by b (down = toward the viewer), string middle pulled to sy */
 function bowH(cx,cy,w,b,sy){const sg=b>0?1:-1;for(let x=-w;x<=w;x++){const y=Math.round(cy+b*(1-(x/w)**2));px(cx+x,y-sg,OL);px(cx+x,y,P.wood.h);px(cx+x,y+sg,P.wood.b);px(cx+x,y+2*sg,OL)}px(cx-w-1,cy,OL);px(cx+w+1,cy,OL);px(cx-w-1,cy+sg,OL);px(cx+w+1,cy+sg,OL)
   const tl=[cx-w,cy],tr=[cx+w,cy],m=[cx,sy];line([tl,m],"#efe6cc");line([m,tr],"#efe6cc");paint(mRect(cx-1,Math.round(cy+b)-(b>0?2:0),3,2),P.leatherD,{flat:true,edge:false})}
@@ -761,6 +761,11 @@ function arrowFx(p,dir,len){const o=streak(p,dir,len,[P.wood.b]);const tip=[p[0]
 const FIRE=["#ffffff","#fff0a0","#ffb040","#ff6a2a","#c0302a"];
 const r_=p=>p.map(Math.round);
 
+/* v24j Beginner Slash: a gold spear streak from the knife tip straight ahead (the front view gets a flash at the hand instead) */
+function spearPx(V,a,len){const cols=["#f2a03a","#ffd84a","#fff2a8","#ffffff"];
+  if(V===VW.S){const o=spark(17,45,"#ffffff",2);for(let i=0;i<8;i++){const aa=i/8*Math.PI*2+.2,r0=len>20?4:3,r1=len>20?11:7;o.push(...streak([17+Math.cos(aa)*r0,45+Math.sin(aa)*r0],[Math.cos(aa),Math.sin(aa)],r1-r0,["#fff2a8","#ffd84a","#f2a03a"]))}return o}   // the spear comes at the viewer: a burst at the hand
+  const d=Fn(V),n=[-d[1],d[0]],t0=add(add(V.R,pj(V,a,9)),pj(V,a+.25,9));
+  return streak(t0,d,len,cols).concat(streak(add(t0,n),d,len-6,cols.slice(0,3)),streak(add(t0,[-n[0],-n[1]]),d,len-6,cols.slice(0,3)),spark(...r_(add(t0,[d[0]*len,d[1]*len])),"#ffffff",2))}
 /* frames for one job: f = pose (shared by every view), fx = effects for a view */
 function ATK(job,sex){const T=Math.PI,sk=SKIP[job],F=(o,extra={})=>({...extra,atk:{...o,skip:sk}});
   const Rv=V=>V.R,Lv=V=>V.L,tipOf=(V,a,w,l1,l2)=>add(add(Rv(V),pj(V,a,l1)),pj(V,w,l2));
@@ -769,10 +774,11 @@ function ATK(job,sex){const T=Math.PI,sk=SKIP[job],F=(o,extra={})=>({...extra,at
     {f:F({a:1.0,k:"hit"},{st:1}),fx:V=>V===VW.S?swoosh([2,12],[6,46],[40,48],5,["#ffffff","#cfe8ff","#7fb0ff"]):arcV(V,Rv(V),15,.3,2.8,3,["#ffffff","#cfe8ff","#7fb0ff"]),ms:75},
     {f:F({a:.55,k:"follow"},{st:1}),fx:V=>V===VW.S?swoosh([2,12],[6,46],[40,48],3,["#cfe8ff","#7fb0ff"],.45,1).concat(spark(42,47,"#cfe8ff",2)):arcV(V,Rv(V),15,.2,1.4,2,["#cfe8ff","#7fb0ff"]).concat(spark(...r_(add(Rv(V),pj(V,1.0,15))),"#cfe8ff")),ms:95},
     {f:F({a:.15,k:"rest"}),fx:V=>[],ms:80},
-    /* v24i Hit & Slash: frames 4-7 are the Slash that ends every third swing: a gold rising cut, longer than a Hit (0.34 s) */
-    {f:F({a:-.9,k:"s_wind"},{bob:1}),fx:V=>V===VW.S?spark(40,44,"#fff2a8"):spark(...r_(tipOf(V,-.9,-.6,9,8)),"#fff2a8"),ms:70},
-    {f:F({a:1.4,k:"s_cut"},{st:1}),fx:V=>V===VW.S?swoosh([42,40],[-4,58],[3,8],6,["#ffffff","#fff2a8","#ffd84a","#f2a03a"],0,.75):arcV(V,Rv(V),17,-.7,2.1,4,["#ffffff","#fff2a8","#ffd84a","#f2a03a"]),ms:80},
-    {f:F({a:2.6,over:1,k:"s_up"},{st:1,bob:-1}),fx:V=>V===VW.S?swoosh([42,40],[-4,58],[3,8],3,["#fff2a8","#ffd84a"],.45,1).concat(spark(3,7,"#fff2a8",2)):arcV(V,Rv(V),17,1.2,2.9,2,["#fff2a8","#ffd84a"]).concat(spark(...r_(add(Rv(V),pj(V,2.7,17))),"#fff2a8",2)),ms:110},
+    /* v24i Hit & Slash: frames 4-7 are the Slash that ends every third swing (0.34 s). v24j: a dash thrust: the knife is drawn back, then
+       driven straight ahead with a gold spear streak (the dash and the long spear of light are drawn in the world, see slashDash) */
+    {f:F({a:-.7,k:"s_wind"},{bob:1}),fx:V=>V===VW.S?spark(6,30,"#fff2a8"):[],ms:70},
+    {f:F({a:1.55,k:"s_thrust"},{st:1,bob:1}),fx:V=>spearPx(V,1.55,24),ms:90},
+    {f:F({a:1.5,k:"s_hold"},{st:1}),fx:V=>spearPx(V,1.5,14),ms:100},
     {f:F({a:.15,k:"s_rest"}),fx:V=>[],ms:80}];
   if(job==="fighter")return[
     {f:F({a:-2.6},{bob:1}),fx:V=>[],ms:260},
