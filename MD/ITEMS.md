@@ -33,7 +33,7 @@
 **Affixes follow the base of the piece (v24).** The affix list is weighted by the piece's base, not picked evenly:
 - **Physical base** (Beginner, Fighter, Ranger): leans to ATK, ATK%, CRIT and HIT, and to the physical stats STR, DEX and AGI.
 - **Magic base** (Spellcaster, Supporter): leans to MATK, MATK%, INT, SP and HP.
-- The class's primary stat (STR, DEX or INT) is weighted ×3 on top of that. Code: `affWeights(arch)`, `pickAff()`, `AFF_W_PHYS`, `AFF_W_MAGIC`.
+- The class's primary stat (STR, DEX or INT) is weighted ×3 on top of that. Beginner gear also weights HIT ×3 (v24i). Code: `affWeights(arch)`, `pickAff()`, `AFF_W_PHYS`, `AFF_W_MAGIC`.
 
 Pieces keep their rolls when they are equipped, sold or refined. The starter Beginner gear has no rolls (it is the same for everyone).
 
@@ -117,6 +117,7 @@ Let `m = (3 + Lv × 0.8) × rarity multiplier × (1 + 0.04 × refine)` with mult
 | Necklace | HP = m × 10, SP = m × 2 |
 | Ring | CRIT = m × 0.08, HIT = m × 0.3 |
 | All | Primary stat +m × 0.35 (STR for Fighter and Beginner, DEX for Ranger, INT for Spellcaster and Supporter) |
+| All Beginner pieces (v24i) | HIT +m × 0.4 (main stat of Beginner gear: Lv 1 Common +2, Lv 10 Common +4; added to a ring's own HIT) |
 
 Equipped gear adds to the combat stats (`REOC.derive` with `gear`). Gear counts in **CP**.
 

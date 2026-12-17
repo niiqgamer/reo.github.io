@@ -31,7 +31,7 @@ Outfit and hairstyle are fixed by the job (`S.arch` → sprite job: `spellcaster
 | melee wind-up (`physCast`) | attack key 0 |
 | casting a spell | attack key 1 for Spellcaster / Supporter (circle / halo), key 0 for others |
 | walking | walk frame |
-| attack / cast flash (`poseT` over `poseD`, 0.36 s; Beginner basic swing 0.22 s, keys 50 / 75 / 95 / 80 ms) | the job's attack keys played through in proportion to their timings |
+| attack / cast flash (`poseT` over `poseD`, 0.36 s; Beginner basic swing 0.22 s, keys 50 / 75 / 95 / 80 ms) | the job's attack keys played through in proportion to their timings. The Beginner's list has two swings (v24i): keys 0–3 are the **Hit** (blue-white downward chop) and keys 4–7 the **Slash** (gold rising cut: `s_wind` 70 ms, `s_cut` 80 ms, `s_up` 110 ms, `s_rest` 80 ms = 0.34 s); `player.slash` picks the Slash keys. Other players always play the Hit |
 | hurt (`hurtT`, 0.4 s) | `hit` 0 for the first 0.12 s (white flash on the light pixels, red hit sparks), then `hit` 1 (recoil) |
 | sitting | `sit` (blinks too) |
 | idle | idle (blink) |

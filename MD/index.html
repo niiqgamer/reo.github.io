@@ -2367,7 +2367,7 @@ function elemMult(a,d,attune){
 // hpLv/spLv: growth per Base Lv. aspd: base seconds between basic attacks. tpl: stat-build weights for auto-assign.
 const ARCH={
  beginner:{type:"MELEE",range:1.6,hpLv:30,spLv:5,aspd:1.0,weapon:{atk:17,lvAtk:1,ranged:false},armor:.05,
-   tpl:{str:3,agi:2,vit:2,int:0,dex:2,luk:1},basic:{kind:"phys",ratio:1,splash:.6,splashR:2.5},actives:["bash","first_aid"],passives:[]},
+   tpl:{str:3,agi:2,vit:2,int:0,dex:2,luk:1},basic:{kind:"phys",ratio:1,splash:.6,splashR:2.5,combo:[1,1,1.5]},actives:["bash","first_aid"],passives:[]},
  fighter:{type:"MELEE",range:1.8,hpLv:55,spLv:5,aspd:.95,weapon:{atk:40,lvAtk:2.2,ranged:false},armor:.20,
    tpl:{str:5,agi:3,vit:3,int:0,dex:2,luk:0},basic:{kind:"phys",ratio:1},
    actives:["timber","gaslighting","logging"],passives:["weapon_mastery","shield_mastery"]},   // v22h: Forbear replaced by Logging   // v22g: the prototype skills (Power Strike, Whirlwind Cleave, Crushing Blow, War Cry, Iron Body) and Momentum are out of the Fighter   // v22e: Timber!!, Gaslighting, Forbear, Shield Mastery from NIIQ (SKILL-SPEC.md §3o-3t); Weapon(s) Mastery now Lv 1-10
@@ -2717,10 +2717,11 @@ function simulate(arch,lv,monKeys,opt){
     mobs=[];for(let i=0;i<pack;i++)mobs.push(Object.assign({},m,{key,hpNow:m.hp,dist:d.type==="MELEE"?2.2:Math.min(d.range,8),aggro:false,atkCd:0,stun:0}))};
   spawn();
   const tgt=()=>mobs.find(m=>m.hpNow>0);
+  let step=0;   // v24i Hit & Slash: place in the basic attack combo (Beginner: Hit, Hit, Slash)
   const hitMob=(m,res)=>{if(res.miss)return;m.hpNow-=res.dmg;dealt+=res.dmg;if(pack>1)mobs.forEach(x=>x.aggro=true);else m.aggro=true};
-  const doBasic=m=>{const b=d.basic||ARCH[arch].basic;
-    if(b.kind==="phys"){if(d.ranged)arrows++;const res=physHit(d,m,{ratio:b.ratio,dist:d.ranged?m.dist:0,matk:b.matk},r);hitMob(m,res);
-      if(b.splash&&!res.miss)for(const x of mobs){if(x===m||x.hpNow<=0||Math.abs(x.dist-m.dist)>b.splashR)continue;hitMob(x,physHit(d,x,{ratio:b.ratio*b.splash,canCrit:false},r))}}   // v23: Beginner basic attack splashes 60% on the others in a 5x5 square
+  const doBasic=m=>{const b=d.basic||ARCH[arch].basic,cm=b.combo?b.combo[step++%b.combo.length]:1;   // v24i: Hit 100%, Hit 100%, Slash 150% (the splash follows the hit)
+    if(b.kind==="phys"){if(d.ranged)arrows++;const res=physHit(d,m,{ratio:b.ratio*cm,dist:d.ranged?m.dist:0,matk:b.matk},r);hitMob(m,res);
+      if(b.splash&&!res.miss)for(const x of mobs){if(x===m||x.hpNow<=0||Math.abs(x.dist-m.dist)>b.splashR)continue;hitMob(x,physHit(d,x,{ratio:b.ratio*cm*b.splash,canCrit:false},r))}}   // v23: Beginner basic attack splashes 60% on the others in a 5x5 square
     else hitMob(m,magicHit(d,m,{ratio:b.ratio,elem:b.elem},r))};
   const doSkill=(id,m,L)=>{const k=L?skAt(id,L):KL(id);sp-=k.sp*d.spCost;cd[id]=k.cd*d.cdMul;if(k.gd)gdT=k.gd*d.gdMul;
     const targets=k.aoe?mobs.filter(x=>x.hpNow>0&&(k.at==="self"?x.dist<=k.aoe+.5:true)):(m?[m]:[]);
@@ -2757,7 +2758,7 @@ function simulate(arch,lv,monKeys,opt){
     sp=Math.min(d.maxSP,sp+d.spRegen*dt);
     if(wait>0){wait-=dt;hp=Math.min(d.maxHP,hp+(d.hpRegen+d.maxHP*.015)*dt);if(wait<=0)spawn();continue}
     const m=tgt();
-    if(!m){kills+=pack;hpSum+=hp/d.maxHP;hpN++;wait=travel;casting=null;if(wait<=0)spawn();continue}
+    if(!m){kills+=pack;hpSum+=hp/d.maxHP;hpN++;wait=travel;casting=null;step=0;if(wait<=0)spawn();continue}
     // zone ticks
     if(zone>0){zone-=dt;hp=Math.min(d.maxHP,hp+d.maxHP*SK.sanctuary.healPct*dt);
       const zd=(d.matkMin+d.matkMax)/2*SK.sanctuary.ratio*dt;
@@ -3016,7 +3017,7 @@ D2.en.lucky="Lucky!";D2.th.lucky="หลบ!";
 D2.en.st_online="User Online";D2.th.st_online="ออนไลน์";
 D2.en.st_thisMap="This map";D2.th.st_thisMap="แมพนี้";
 D2.en.st_sim="Ping and player counts are simulated until a game server is connected.";D2.th.st_sim="Ping และจำนวนผู้เล่นเป็นค่าจำลองจนกว่าจะเชื่อมต่อเซิร์ฟเวอร์";
-D2.en.mech_beginner="Beginner: raise Basic Skill (Lv 1–10) with your skill points to learn First Aid, Heavy Strike and everyday abilities.";D2.th.mech_beginner="Beginner: ใช้แต้มสกิลอัป Basic Skill (Lv 1–10) เพื่อเรียน First Aid, โจมตีหนักหน่วง และความสามารถพื้นฐาน"
+D2.en.mech_beginner="Beginner: the basic attack is a Hit, Hit, Slash combo (Slash 150% ATK) and every hit splashes 60% of it over a 5 × 5 square. Raise Basic Skill (Lv 1–10) with your skill points to learn First Aid, Heavy Strike and everyday abilities.";D2.th.mech_beginner="Beginner: ตีปกติเป็นคอมโบ Hit, Hit, Slash (Slash 150% ATK) ทุกครั้งที่ตีโดนจะกระจาย 60% ของดาเมจในระยะ 5 × 5 · ใช้แต้มสกิลอัป Basic Skill (Lv 1–10) เพื่อเรียน First Aid, โจมตีหนักหน่วง และความสามารถพื้นฐาน"
 D2.en.mech_fighter="Shield and log: Timber!! smashes one enemy and shakes the 3 × 3 round it (20% Stun); Gaslighting pulls a pack onto you and breaks its guard; Forbear takes 7 hits without flinching.";D2.th.mech_fighter="โล่และท่อนซุง: Timber!! ฟาดศัตรูและสะเทือนรอบเป้าหมาย 3x3 (Stun 20%) · Gaslighting ดึงมอนทั้งกลุ่มมาหาตัวเองและลด Def · Forbear รับการโจมตีได้ 7 ครั้งโดยไม่ชะงัก";
 D2.en.mech_ranger="Scandium arrows: shoots from up to 9 tiles with arrows made of Scandium (No Arrow; each arrow costs Scandium). Aim Strike can split one arrow into several with a splash, and Aiming Shower pushes a monster 2 tiles back.";D2.th.mech_ranger="ลูกธนู Scandium: ยิงไกลได้ 9 ช่องด้วยลูกธนู Scandium (No Arrow ทุกดอกเสีย Scandium) Aim Strike แยกลูกธนูเป็นหลายดอกพร้อม Splash และ Aiming Shower ผลักมอนถอยหลัง 2 ช่อง";
 D2.en.mech_spellcaster="Spells + elements: spells go off at once (no cast time or Global Delay, only each skill's cooldown) and never miss. Hitting an element's weakness deals 150% (up to 175% with Elemental Attunement Lv 5).";D2.th.mech_spellcaster="เวท + ธาตุ: เวทออกทันที (ไม่มีเวลาร่ายหรือดีเลย์รวม มีแค่คูลดาวน์ของแต่ละสกิล) และไม่มีวันพลาด โจมตีธาตุที่แพ้ได้ 150% (สูงสุด 175% เมื่อ Elemental Attunement Lv 5)";
@@ -3966,7 +3967,7 @@ D.jp={
   "lucky":"ラッキー！",
   "st_online":"オンラインのユーザー",
   "st_thisMap":"このマップ",
-  "mech_beginner":"初心者：スキルポイントで基本スキル（Lv 1–10）を上げると、ファーストエイドやヘビーストライクなどの能力を覚えます。",
+  "mech_beginner":"初心者：通常攻撃はヒット・ヒット・スラッシュの連撃（スラッシュはATK 150%）で、命中するたびにその60%が5 × 5の範囲に広がります。スキルポイントで基本スキル（Lv 1–10）を上げると、ファーストエイドやヘビーストライクなどの能力を覚えます。",
   "mech_fighter":"盾と丸太：ティンバー!!で1体を叩き、周囲3×3も揺らす（スタン20%）。ガスライティングで群れを引き寄せて守りを崩し、フォーベアで7回まで怯まず耐える。",
   "mech_ranger":"スカンジウムの矢：最大9マス先からスカンジウムの矢で攻撃します（ノーアロー、矢1本ごとにスカンジウムを消費）。エイムストライクは矢を複数に分けてスプラッシュを起こし、エイミングシャワーはモンスターを2マス押し戻します。",
   "mech_spellcaster":"魔法と属性：魔法は即座に発動し（詠唱時間・グローバルディレイなし、各スキルのクールダウンのみ）、外れません。モンスターの弱点属性に当てると150%のダメージ（属性習熟Lv5で最大175%）。",
@@ -5256,6 +5257,7 @@ const AUD=(()=>{
     announce:t=>[659,784,1047,784,1047].forEach((f,i)=>tone(t+i*.12,f,.22,"triangle",.3,sfxG)),
     warn:t=>{tone(t,220,.14,"square",.2,sfxG);tone(t+.2,220,.14,"square",.2,sfxG)},
     slam:t=>{tone(t,110,.5,"sine",.6,sfxG,35);noise(t,.3,.4,200,sfxG)},
+    slash:t=>{noise(t,.13,.3,2600,sfxG);tone(t+.02,190,.12,"sawtooth",.22,sfxG,70)},   // v24i: the Beginner's Slash (whoosh and a low thump)
     err:t=>tone(t,160,.14,"square",.16,sfxG),
     padUp:t=>{noise(t,.2,.06,2400,sfxG);tone(t+.34,880,.05,"square",.09,sfxG);tone(t+.4,1319,.09,"triangle",.12,sfxG)},   // v23i: tablet lifted (whoosh, screen boots)
     padDown:t=>{tone(t,1175,.05,"square",.08,sfxG);tone(t+.05,659,.07,"square",.08,sfxG);noise(t+.14,.22,.05,1600,sfxG)},
@@ -6217,6 +6219,7 @@ function gStats(arch,slot,L,r,ref){
     case "aura":o.flee=Math.round(m*.4);o.crit=+(m*.05).toFixed(2);break;   // new in v23k
   }
   o.attr[PRIMARY[arch]]=Math.round(m*.35);
+  if(arch==="beginner")o.hit+=Math.round(m*.4);   // v24i: HIT is a main stat of every Beginner piece (Lv 1 Common +2, Lv 10 Common +4)
   return o;
 }
 const gPrice=(id,ref)=>{const p=gParse(id);return Math.round((p.L+5)*(p.r*p.r+1)*3*(1+.2*(ref||0)))};
@@ -6249,7 +6252,7 @@ const RMUL=[1,1.3,1.7,2.2,2.8];
 const MAGIC_ARCH=new Set(["spellcaster","supporter"]);
 const AFF_W_PHYS={atkPct:6,atk:5,crit:3,hit:2,str:2,dex:2,agi:2,vit:1,luk:1,int:.5,def:1,hp:1,sp:.5,flee:1,defPct:1,hpPct:1,matk:.2,matkPct:.2};
 const AFF_W_MAGIC={matkPct:6,matk:5,int:3,sp:2.5,hit:1,hp:1,hpPct:2,vit:1.5,luk:.5,agi:.5,dex:.5,str:.3,flee:.5,def:.5,defPct:.5,atk:.3,atkPct:.2,crit:.5};
-function affWeights(arch){const w={...(MAGIC_ARCH.has(arch)?AFF_W_MAGIC:AFF_W_PHYS)};w[PRIMARY[arch]]=(w[PRIMARY[arch]]||1)*3;return w}
+function affWeights(arch){const w={...(MAGIC_ARCH.has(arch)?AFF_W_MAGIC:AFF_W_PHYS)};w[PRIMARY[arch]]=(w[PRIMARY[arch]]||1)*3;if(arch==="beginner")w.hit*=3;return w}   // v24i: Beginner gear also rolls HIT x3
 /* weighted pick without replacement from the pool (removes the pick from the pool) */
 function pickAff(pool,w){let tot=0;for(const k of pool)tot+=w[k];let x=Math.random()*tot;for(let i=0;i<pool.length;i++){x-=w[pool[i]];if(x<0)return pool.splice(i,1)[0]}return pool.pop()}
 const RANDF=(a,b)=>a+(b-a)*Math.random();
@@ -7862,7 +7865,8 @@ function atkG(view,job,sex,hy,A,ph){const V=VW[view],c=spec(job,sex),R=[V.R[0],V
 
 /* ---- hand-placed poses where the projection reads badly ---- */
 /* beginner, front: [arm angle, knife angle] in screen angles per key */
-const BEG_S={up:[-2.6,-2.9],hit:[.55,.95],follow:[.2,.55],rest:[.1,.2]};
+const BEG_S={up:[-2.6,-2.9],hit:[.55,.95],follow:[.2,.55],rest:[.1,.2],
+  s_wind:[1.05,1.7],s_cut:[-1.3,-1.6],s_up:[-2.35,-2.75],s_rest:[-.2,-.1]};   // v24i Slash: across the body low, then out and up (a backhand rising cut)
 /* a horizontal bow: centre (cx,cy), limbs +-w, bent by b (down = toward the viewer), string middle pulled to sy */
 function bowH(cx,cy,w,b,sy){const sg=b>0?1:-1;for(let x=-w;x<=w;x++){const y=Math.round(cy+b*(1-(x/w)**2));px(cx+x,y-sg,OL);px(cx+x,y,P.wood.h);px(cx+x,y+sg,P.wood.b);px(cx+x,y+2*sg,OL)}px(cx-w-1,cy,OL);px(cx+w+1,cy,OL);px(cx-w-1,cy+sg,OL);px(cx+w+1,cy+sg,OL)
   const tl=[cx-w,cy],tr=[cx+w,cy],m=[cx,sy];line([tl,m],"#efe6cc");line([m,tr],"#efe6cc");paint(mRect(cx-1,Math.round(cy+b)-(b>0?2:0),3,2),P.leatherD,{flat:true,edge:false})}
@@ -7901,7 +7905,12 @@ function ATK(job,sex){const T=Math.PI,sk=SKIP[job],F=(o,extra={})=>({...extra,at
     {f:F({a:2.2,over:1,k:"up"}),fx:V=>V===VW.S?spark(4,14,"#cfe8ff",2):spark(...r_(tipOf(V,2.2,2.45,9,8)),"#cfe8ff"),ms:50},   // v23d: snappy, front-loaded swing (short wind-up, long strike)
     {f:F({a:1.0,k:"hit"},{st:1}),fx:V=>V===VW.S?swoosh([2,12],[6,46],[40,48],5,["#ffffff","#cfe8ff","#7fb0ff"]):arcV(V,Rv(V),15,.3,2.8,3,["#ffffff","#cfe8ff","#7fb0ff"]),ms:75},
     {f:F({a:.55,k:"follow"},{st:1}),fx:V=>V===VW.S?swoosh([2,12],[6,46],[40,48],3,["#cfe8ff","#7fb0ff"],.45,1).concat(spark(42,47,"#cfe8ff",2)):arcV(V,Rv(V),15,.2,1.4,2,["#cfe8ff","#7fb0ff"]).concat(spark(...r_(add(Rv(V),pj(V,1.0,15))),"#cfe8ff")),ms:95},
-    {f:F({a:.15,k:"rest"}),fx:V=>[],ms:80}];
+    {f:F({a:.15,k:"rest"}),fx:V=>[],ms:80},
+    /* v24i Hit & Slash: frames 4-7 are the Slash that ends every third swing: a gold rising cut, longer than a Hit (0.34 s) */
+    {f:F({a:-.9,k:"s_wind"},{bob:1}),fx:V=>V===VW.S?spark(40,44,"#fff2a8"):spark(...r_(tipOf(V,-.9,-.6,9,8)),"#fff2a8"),ms:70},
+    {f:F({a:1.4,k:"s_cut"},{st:1}),fx:V=>V===VW.S?swoosh([42,40],[-4,58],[3,8],6,["#ffffff","#fff2a8","#ffd84a","#f2a03a"],0,.75):arcV(V,Rv(V),17,-.7,2.1,4,["#ffffff","#fff2a8","#ffd84a","#f2a03a"]),ms:80},
+    {f:F({a:2.6,over:1,k:"s_up"},{st:1,bob:-1}),fx:V=>V===VW.S?swoosh([42,40],[-4,58],[3,8],3,["#fff2a8","#ffd84a"],.45,1).concat(spark(3,7,"#fff2a8",2)):arcV(V,Rv(V),17,1.2,2.9,2,["#fff2a8","#ffd84a"]).concat(spark(...r_(add(Rv(V),pj(V,2.7,17))),"#fff2a8",2)),ms:110},
+    {f:F({a:.15,k:"s_rest"}),fx:V=>[],ms:80}];
   if(job==="fighter")return[
     {f:F({a:-2.6},{bob:1}),fx:V=>[],ms:260},
     {f:F({a:2.6,over:1},{bob:-1}),fx:V=>[],ms:90},
@@ -8181,8 +8190,9 @@ function drawHeroPx(c,X,Y,sc,o){
   else if(physCast(c))kind="atk";
   else if(c.casting){kind="atk";i=L.job==="caster"||L.job==="support"?1:0}
   else if(c.moving&&!c.sit){kind="walk";i=Math.floor((c.phase||0)/TAU*4)%4}
-  else if(c.poseT>0){const u=Math.max(0,Math.min(.999,1-c.poseT/(c.poseD||.36))),tot=ms.reduce((a,b)=>a+b,0);let acc=0;kind="atk";
-    for(i=0;i<ms.length-1;i++){acc+=ms[i];if(u*tot<acc)break}}
+  else if(c.poseT>0){const u=Math.max(0,Math.min(.999,1-c.poseT/(c.poseD||.36)));   // v24i: the Beginner has two swings in one list: Hit = frames 0-3, Slash = 4-7
+    const i0=L.job==="beginner"&&c.slash?4:0,i1=L.job==="beginner"&&!c.slash?4:ms.length,sg=ms.slice(i0,i1),tot=sg.reduce((a,b)=>a+b,0);let acc=0;kind="atk";
+    for(i=0;i<sg.length-1;i++){acc+=sg[i];if(u*tot<acc)break}i+=i0}
   else if(c.hurtT>0){kind="hit";i=c.hurtT>.28?0:1}
   else if(c.sit){kind="sit";i=!o.still&&(T+(c.seed||0))%4<.14?1:0}
   else if(!o.still&&(T+(c.seed||0))%4<.14)kind="blink";
@@ -9474,7 +9484,7 @@ function applyHit(mo,res,o){
   if(res.miss){fx.push({k:"dmg",x:mo.x,y:mo.y,t:0,d:.8,txt:t("miss"),c:"#c8c8d8",ox:(rnd()-.5)*24,h,sid:mo,...dmgRow(mo,false)});return}
   { const ab=pd().ab||{}; if(res.crit&&ab.cd)res.dmg=Math.round(res.dmg*(1+ab.cd/100)); mo.hp-=res.dmg; if(ab.ls)S.hp=Math.min(hpMax(),S.hp+res.dmg*ab.ls/100); }
   mo.hitT=.16;
-  fx.push({k:"dmg",x:mo.x,y:mo.y,t:0,d:(res.crit||res.over)?1.15:.95,txt:num(res.dmg),c:res.over?"#ff8a3c":res.crit?"#ffd84a":res.weak?"#8ff0ff":(o&&o.c)||"#ffffff",big:res.crit||res.over||res.weak,pop:true,crit:!!(res.crit||res.over),lbl:res.over?"fctOver":null,ox:(rnd()-.5)*((res.crit||res.over)?18:30),h,sid:mo,...dmgRow(mo,!!(res.crit||res.over))});
+  fx.push({k:"dmg",x:mo.x,y:mo.y,t:0,d:(res.crit||res.over)?1.15:.95,txt:num(res.dmg),c:res.over?"#ff8a3c":res.crit?"#ffd84a":res.weak?"#8ff0ff":(o&&o.c)||"#ffffff",big:res.crit||res.over||res.weak||!!(o&&o.big),pop:true,crit:!!(res.crit||res.over),lbl:res.over?"fctOver":null,ox:(rnd()-.5)*((res.crit||res.over)?18:30),h,sid:mo,...dmgRow(mo,!!(res.crit||res.over))});
   hitFx(mo,res,o,h);
   if(mo.hp<=0)killMon(mo);
 }
@@ -9497,16 +9507,22 @@ function shootArrow(mo,dur,o){o=o||{};const f=o.from||[player.x,player.y];
 function basicAttack(mo){
   const d=pd(),b=d.basic||REOC.ARCH[S.arch].basic,x=player.x,y=player.y;
   const snap=S.arch==="beginner"&&b.kind==="phys"&&!d.ranged;   // v23d: the Beginner's basic swing is quicker and punchier
-  player.pose=b.kind==="phys"?"attack":"cast";player.poseD=snap?.22:.36;player.poseT=snap?.22:.32;   // hero sprite pose
+  // v24i Hit & Slash: the swings run Hit, Hit, Slash (b.combo ratios). A pause of 2 s or more starts the chain again at Hit
+  const now=performance.now();if(!b.combo||now-(player.comboAt||0)>2000)player.combo=0;player.comboAt=now;
+  const cn=b.combo?b.combo.length:1,cs=(player.combo||0)%cn,cm=b.combo?b.combo[cs]:1,slash=!!b.combo&&cs===cn-1;player.combo=cs+1;player.slash=slash;
+  player.pose=b.kind==="phys"?"attack":"cast";player.poseD=slash?.34:snap?.22:.36;player.poseT=slash?.34:snap?.22:.32;   // hero sprite pose
   if(b.radiance){fx.push({k:"radiance",x,y,tx:mo.x,ty:mo.y,t:0,d:.3});later(280,()=>{if(alive(mo)){magicAttack(mo,{ratio:b.ratio,elem:"holy",c:"#ffe9a0"});fx.push({k:"radhit",x:mo.x,y:mo.y,t:0,d:.45})}});return}   // v22i Edict of Radiance
   if(b.matk){player.lunge=player.lungeD=.2;player.lungeL=7;const res=physAttack(mo,{ratio:b.ratio,matk:true,c:"#ffe9a0"});if(!res.miss)fx.push({k:"collapse",x:mo.x,y:mo.y,t:0,d:.42,dir:player.dir});return}   // v22i Edict of Collapse
   if(b.kind==="phys"){
     if(d.ranged){if(!payArrows(1))return;
       shootArrow(mo,.2);later(190,()=>{if(alive(mo))physAttack(mo,{ratio:b.ratio})})}   // v21f: an arrow (No Arrow: Scandium arrow)
-    else{player.lungeD=snap?.16:.2;player.lunge=player.lungeD;player.lungeL=snap?10:7;const res=physAttack(mo,{ratio:b.ratio});   // v22g: no Momentum any more
-      if(snap&&!res.miss)fx.push({k:"burst",x:mo.x,y:mo.y,t:0,d:.22,c:"#ffffff",n:8,z:4});   // v23d: a quick impact spark
-      if(b.splash&&!res.miss){fx.push({k:"sqarea",x:mo.x,y:mo.y,t:0,d:snap?.22:.3,c:"#ffd9a0",r:b.splashR});   // v23 Beginner: 100% on the target + 60% ATK on every other monster in the 5x5 square round it
-        for(const m of liveMon())if(m!==mo&&Math.max(Math.abs(m.x-mo.x),Math.abs(m.y-mo.y))<=b.splashR)physAttack(m,{ratio:b.ratio*b.splash,canCrit:false})}}
+    else{player.lungeD=slash?.24:snap?.16:.2;player.lunge=player.lungeD;player.lungeL=slash?14:snap?10:7;
+      const go=()=>{if(!alive(mo))return;const res=physAttack(mo,{ratio:b.ratio*cm,big:slash});   // v22g: no Momentum any more
+        if(snap&&!res.miss)fx.push({k:"burst",x:mo.x,y:mo.y,t:0,d:slash?.3:.22,c:slash?"#ffe9a0":"#ffffff",n:slash?14:8,z:4});   // v23d: a quick impact spark (v24i: bigger and gold on a Slash)
+        if(slash){AUD.sfx("slash");if(!res.miss&&!FXRM){shakeT=Math.max(shakeT,.14);if(hsCd<=0){hitStopT=.05;hsCd=.3}}}   // v24i: the Slash lands with a whoosh, a small shake and a short hit-stop
+        if(b.splash&&!res.miss){fx.push({k:"sqarea",x:mo.x,y:mo.y,t:0,d:slash?.32:snap?.22:.3,c:slash?"#ffe9a0":"#ffd9a0",r:b.splashR});   // v23 Beginner: the hit on the target + 60% of it on every other monster in the 5x5 square round it
+          for(const m of liveMon())if(m!==mo&&Math.max(Math.abs(m.x-mo.x),Math.abs(m.y-mo.y))<=b.splashR)physAttack(m,{ratio:b.ratio*cm*b.splash,canCrit:false})}};
+      if(slash)later(90,go);else go()}
   }else{fx.push({k:"proj",x,y,tx:mo.x,ty:mo.y,t:0,d:.24,c:ELC[b.elem]||"#c9b8ff"});later(220,()=>{if(alive(mo))magicAttack(mo,{ratio:b.ratio,elem:b.elem,c:b.elem==="holy"?"#ffe9a0":null})})}
 }
 /* v21d: death crumble. The body breaks into shards that scatter and drift up on the wind (0.45-0.75 s), then curve into
@@ -10010,7 +10026,7 @@ function finishSkill(id,tg,lv,gp){
   CD[id]=k.cd*d.cdMul;   // cooldown and Global Delay both start when the cast ends
   if(k.gd){player.gd=k.gd*d.gdMul;player.gdMax=player.gd}
   if(tg&&!alive(tg))tg=null;
-  player.pose=k.kind==="phys"?"attack":"cast";player.poseT=player.poseD=.36;if(tg)faceToward(player,tg.x,tg.y);   // hero sprite pose
+  player.pose=k.kind==="phys"?"attack":"cast";player.poseT=player.poseD=.36;player.slash=false;if(tg)faceToward(player,tg.x,tg.y);   // hero sprite pose
   const inA=(m,cx,cy)=>k.sq?Math.max(Math.abs(m.x-cx),Math.abs(m.y-cy))<=k.aoe:Math.hypot(m.x-cx,m.y-cy)<=k.aoe;   // sq: a square area (7x7, 5x5 tiles)
   const area=k.aoe?(k.at==="self"?liveMon().filter(m=>inA(m,player.x,player.y)):(tg?liveMon().filter(m=>inA(m,tg.x,tg.y)):[])):(tg?[tg]:[]);
   switch(k.kind){

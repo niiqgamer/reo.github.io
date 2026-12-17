@@ -68,7 +68,7 @@ An item id is `gear|<class>|<type>|<tier level>|<rarity 1-5>|<set 0-2>`. For a n
 
 ## 4. Stat budget (per piece before roll)
 
-With `m` as above: Mainhand ATK m×2.2 (Spellcaster: MATK); Body DEF m×0.9, HP m×6; Head DEF m×0.6, HP m×4, FLEE m×0.3; Face HP m×4, SP m×2.5; Arm DEF m×0.4, SP m×3; Leg DEF m×0.5, HP m×5; Foot DEF m×0.5, FLEE m×0.6; Offhand DEF m×0.9 and a hard-DEF %; Wrist CRIT m×0.1, HP m×6; Finger CRIT m×0.08, HIT m×0.3; **Overhead** HP m×3, SP m×2; **Aura** FLEE m×0.4, CRIT m×0.05. Every piece also gives its class's primary stat m×0.35.
+With `m` as above: Mainhand ATK m×2.2 (Spellcaster: MATK); Body DEF m×0.9, HP m×6; Head DEF m×0.6, HP m×4, FLEE m×0.3; Face HP m×4, SP m×2.5; Arm DEF m×0.4, SP m×3; Leg DEF m×0.5, HP m×5; Foot DEF m×0.5, FLEE m×0.6; Offhand DEF m×0.9 and a hard-DEF %; Wrist CRIT m×0.1, HP m×6; Finger CRIT m×0.08, HIT m×0.3; **Overhead** HP m×3, SP m×2; **Aura** FLEE m×0.4, CRIT m×0.05. Every piece also gives its class's primary stat m×0.35. Every Beginner piece also gives HIT m×0.4 (v24i).
 
 ## 5. Check list before shipping new items
 - Equip a new piece: stats appear in Status, CP changes, Compare shows the differences.

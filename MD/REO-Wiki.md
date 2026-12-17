@@ -161,7 +161,7 @@ Idle: เปิด "วาร์ปด้วยสกิล Teleport" ได้�
 สกิลเฉพาะของแต่ละ Class/Job: *Coming Soon*
 
 ### Basic Skill (ผังสกิล Beginner)
-**การโจมตีปกติของ Beginner (Splash Damage):** ตีเป้าหมาย 100% ATK และกระจายไปโดนมอนสเตอร์ตัวอื่นในระยะ 5x5 รอบเป้าหมาย 60% ATK (เฉพาะเมื่อตีโดน และส่วนที่กระจายไม่ติดคริติคอล) · ตัวละครเดินด้วยความเร็ว 4.32 ช่อง/วินาที
+**การโจมตีปกติของ Beginner (Hit & Slash + Splash Damage):** ตีเป็นคอมโบวนรอบละ 3 ครั้ง **Hit → Hit → Slash** (ติ๊ก ติ๊ก พรึบ) Hit 100% ATK, Slash 150% ATK ทุกครั้งที่ตีโดนจะกระจายไปโดนมอนสเตอร์ตัวอื่นในระยะ 5x5 รอบเป้าหมาย 60% ของดาเมจครั้งนั้น (Hit 60% ATK, Slash 90% ATK; ส่วนที่กระจายไม่ติดคริติคอล) ถ้าหยุดตีเกิน 2 วินาทีคอมโบจะเริ่มใหม่ที่ Hit · อุปกรณ์ Beginner ทุกชิ้นให้ HIT เป็นสเตตัสหลัก · ตัวละครเดินด้วยความเร็ว 4.32 ช่อง/วินาที
 
 Beginner มีสกิลเดียวคือ **Basic Skill** 10 เลเวล ได้ Lv 1 ตั้งแต่เริ่ม เลเวลถัดไปใช้ 1 แต้มสกิล (Job Lv 10 ให้ 9 แต้มพอดี) ทุกความสามารถอยู่ติดตัวตลอดไปแม้เลือก Archetype แล้ว
 
@@ -481,7 +481,7 @@ Lv 20 · Earth · HP 8,000 · ATK 58 · Hard DEF 25% · MDEF 20% · โจมต
 | ✪✪✪✪✪ Legendary ตำนาน | ×4 | 3 | 2 | 0.2/2/5% |
 
 - สูตร `m = (3 + Lv × 0.8) × ตัวคูณความหายาก × (1 + 0.04 × ระดับตีบวก)`
-- Mainhand ATK = m×2.2 · Body DEF = m×0.9, HP = m×6 · Head DEF = m×0.6, HP = m×4, FLEE = m×0.3 · Face HP = m×4, SP = m×2.5 · Arm DEF = m×0.4, SP = m×3 · Leg DEF = m×0.5, HP = m×5 · Foot DEF = m×0.5, FLEE = m×0.6 · Offhand DEF = m×0.9 + DEF% · Wrist CRIT = m×0.1, HP = m×6 · Finger CRIT = m×0.08, HIT = m×0.3 · Overhead HP = m×3, SP = m×2 · Aura FLEE = m×0.4, CRIT = m×0.05 · ทุกช่อง สเตตัสหลัก +m×0.35
+- Mainhand ATK = m×2.2 · Body DEF = m×0.9, HP = m×6 · Head DEF = m×0.6, HP = m×4, FLEE = m×0.3 · Face HP = m×4, SP = m×2.5 · Arm DEF = m×0.4, SP = m×3 · Leg DEF = m×0.5, HP = m×5 · Foot DEF = m×0.5, FLEE = m×0.6 · Offhand DEF = m×0.9 + DEF% · Wrist CRIT = m×0.1, HP = m×6 · Finger CRIT = m×0.08, HIT = m×0.3 · Overhead HP = m×3, SP = m×2 · Aura FLEE = m×0.4, CRIT = m×0.05 · ทุกช่อง สเตตัสหลัก +m×0.35 · อุปกรณ์ Beginner ทุกชิ้น HIT +m×0.4
 - เงื่อนไขสวมใส่: เลเวล ≥ Tier ของชิ้น · อาชีพตรงชุด · (Uncommon+ ไม่นับ Beginner) สเตตัสหลัก ≥ Lv×0.5+6
 - ค่าสเตตัสสุ่ม ×0.85–1.15 ตอนดรอป
 - Affix เลือกตามฐานของชิ้น (v24): ของกายภาพ (Beginner, Fighter, Ranger) เน้น ATK / CRIT / HIT และ STR · DEX · AGI · ของเวทย์ (Spellcaster, Supporter) เน้น MATK / INT / SP / HP

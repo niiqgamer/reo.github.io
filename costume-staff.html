@@ -728,7 +728,8 @@ function atkG(view,job,sex,hy,A,ph){const V=VW[view],c=spec(job,sex),R=[V.R[0],V
 
 /* ---- hand-placed poses where the projection reads badly ---- */
 /* beginner, front: [arm angle, knife angle] in screen angles per key */
-const BEG_S={up:[-2.6,-2.9],hit:[.55,.95],follow:[.2,.55],rest:[.1,.2]};
+const BEG_S={up:[-2.6,-2.9],hit:[.55,.95],follow:[.2,.55],rest:[.1,.2],
+  s_wind:[1.05,1.7],s_cut:[-1.3,-1.6],s_up:[-2.35,-2.75],s_rest:[-.2,-.1]};   // v24i Slash: across the body low, then out and up (a backhand rising cut)
 /* a horizontal bow: centre (cx,cy), limbs +-w, bent by b (down = toward the viewer), string middle pulled to sy */
 function bowH(cx,cy,w,b,sy){const sg=b>0?1:-1;for(let x=-w;x<=w;x++){const y=Math.round(cy+b*(1-(x/w)**2));px(cx+x,y-sg,OL);px(cx+x,y,P.wood.h);px(cx+x,y+sg,P.wood.b);px(cx+x,y+2*sg,OL)}px(cx-w-1,cy,OL);px(cx+w+1,cy,OL);px(cx-w-1,cy+sg,OL);px(cx+w+1,cy+sg,OL)
   const tl=[cx-w,cy],tr=[cx+w,cy],m=[cx,sy];line([tl,m],"#efe6cc");line([m,tr],"#efe6cc");paint(mRect(cx-1,Math.round(cy+b)-(b>0?2:0),3,2),P.leatherD,{flat:true,edge:false})}
@@ -767,7 +768,12 @@ function ATK(job,sex){const T=Math.PI,sk=SKIP[job],F=(o,extra={})=>({...extra,at
     {f:F({a:2.2,over:1,k:"up"}),fx:V=>V===VW.S?spark(4,14,"#cfe8ff",2):spark(...r_(tipOf(V,2.2,2.45,9,8)),"#cfe8ff"),ms:50},   // v23d: snappy, front-loaded swing (short wind-up, long strike)
     {f:F({a:1.0,k:"hit"},{st:1}),fx:V=>V===VW.S?swoosh([2,12],[6,46],[40,48],5,["#ffffff","#cfe8ff","#7fb0ff"]):arcV(V,Rv(V),15,.3,2.8,3,["#ffffff","#cfe8ff","#7fb0ff"]),ms:75},
     {f:F({a:.55,k:"follow"},{st:1}),fx:V=>V===VW.S?swoosh([2,12],[6,46],[40,48],3,["#cfe8ff","#7fb0ff"],.45,1).concat(spark(42,47,"#cfe8ff",2)):arcV(V,Rv(V),15,.2,1.4,2,["#cfe8ff","#7fb0ff"]).concat(spark(...r_(add(Rv(V),pj(V,1.0,15))),"#cfe8ff")),ms:95},
-    {f:F({a:.15,k:"rest"}),fx:V=>[],ms:80}];
+    {f:F({a:.15,k:"rest"}),fx:V=>[],ms:80},
+    /* v24i Hit & Slash: frames 4-7 are the Slash that ends every third swing: a gold rising cut, longer than a Hit (0.34 s) */
+    {f:F({a:-.9,k:"s_wind"},{bob:1}),fx:V=>V===VW.S?spark(40,44,"#fff2a8"):spark(...r_(tipOf(V,-.9,-.6,9,8)),"#fff2a8"),ms:70},
+    {f:F({a:1.4,k:"s_cut"},{st:1}),fx:V=>V===VW.S?swoosh([42,40],[-4,58],[3,8],6,["#ffffff","#fff2a8","#ffd84a","#f2a03a"],0,.75):arcV(V,Rv(V),17,-.7,2.1,4,["#ffffff","#fff2a8","#ffd84a","#f2a03a"]),ms:80},
+    {f:F({a:2.6,over:1,k:"s_up"},{st:1,bob:-1}),fx:V=>V===VW.S?swoosh([42,40],[-4,58],[3,8],3,["#fff2a8","#ffd84a"],.45,1).concat(spark(3,7,"#fff2a8",2)):arcV(V,Rv(V),17,1.2,2.9,2,["#fff2a8","#ffd84a"]).concat(spark(...r_(add(Rv(V),pj(V,2.7,17))),"#fff2a8",2)),ms:110},
+    {f:F({a:.15,k:"s_rest"}),fx:V=>[],ms:80}];
   if(job==="fighter")return[
     {f:F({a:-2.6},{bob:1}),fx:V=>[],ms:260},
     {f:F({a:2.6,over:1},{bob:-1}),fx:V=>[],ms:90},
