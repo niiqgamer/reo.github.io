@@ -51,7 +51,12 @@
 - Equipment: 12 gear types (14 worn positions) × 5 rarities × tiers (Beginner Lv 1 and 10; archetypes Lv 10–50 in steps of 10) = **1,320** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
 
-## Changes in v24k (this update)
+## Changes in v24l (this update)
+- **Better / worse arrows on gear (NIIQ).** In the Inventory, every piece of your own class shows a green ▲ (wearing it raises your CP) or a red ▼ (it lowers your CP) in the top-left corner of its cell; other classes' pieces get none. Compared by CP with the piece swapped in. `ITEMS.md` (v24l), `UI-UX.md`, wiki.
+- **Class stripe on gear (NIIQ, option C).** Every gear cell and worn slot has a stripe in its class colour on the left edge (Beginner grey, Fighter red, Ranger green, Spellcaster violet, Supporter amber), replacing the faint tile tint as the way to tell classes apart. Cells are laid out in rows (arrow or Lv / +refine on top, icon, stars) so nothing overlaps; a lock sits beside the icon. Worn slots in the tablet also got back their own style (it was dropped by a duplicate `style` attribute).
+- **Item Info card shadow (NIIQ).** The tablet's Item Info column now has the same bottom shadow and gradient as the other two cards, in light and dim mode. `UI-UX.md`.
+
+## Changes in v24k
 - **Currencies renamed (NIIQ):** Scandium → **Byte**, Yttrium → **Token** (Japanese バイト / トークン; the short unit "Sc" in the UI is now the word). Saves keep `S.sc` / `S.y`, so balances carry over. The unit words come from `t("cur_sc")` / `t("cur_y")`. The No Arrow icon's element tile reads "B 8". The Scandium Crystal quest item keeps its name. `ECONOMY.md` §1.
 - **Every monster drops Bytes by Level (NIIQ):** normal **Level × rand(1, 2)**, Elite **Level × rand(3, 5)** (Elite Level = kind + 2); bosses drop like an Elite. Replaces the old per-monster `sc` ranges (Elites ×4). Lumite 3–7 → 1–2, Magnoculus 80–120 → 17–34, Pyromagus 825–1,245 → 48–96, Gadolith 1,000–1,600 → 60–100. Hunt rewards (kills × average × 1.6) and the Idle / offline estimate follow (e.g. Hunt: Lumite 120 → 36). Field docs, `QUESTS.md`, wiki.
 

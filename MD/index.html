@@ -1420,6 +1420,22 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 #tabScr .tb-it-st{position:absolute;left:0;right:0;bottom:2px;text-align:center;font-size:12px;line-height:1;letter-spacing:0;color:var(--sc);-webkit-text-stroke:.6px #4a3d66;text-shadow:0 1px 0 rgba(40,30,70,.45);font-weight:700}
 .tb-it-rf{position:absolute;right:7px;top:5px;font-size:11px;font-weight:800;color:#c0751a}
 .tb-it-lk{position:absolute;left:6px;top:6px;width:14px;height:14px;color:var(--ti2)}.tb-it-lk svg{width:100%;height:100%;stroke:currentColor;fill:none;stroke-width:2}
+/* v24l (NIIQ option C): gear cells and worn slots get a class-colour stripe along the left edge (an inset shadow,
+   so it follows the rounded corners). Each gear cell is three rows so nothing overlaps: a top row (Lv or arrow + lock on the
+   left, right of the stripe; +refine on the right), the icon (30 px, 26 px on short screens), the stars along the bottom. */
+.gc::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 5px 0 0 var(--cc);pointer-events:none;z-index:1}
+.tb-eq.gc .tb-eq-ic,#tabScr .tb-it.gc .ii-ic{width:30px;height:30px;margin:0;transform:translate(2px,2px)}
+.tb-eq.gc .tb-eq-st,#tabScr .tb-it.gc .tb-it-st,.ii.gc .ii-st,.eqs.gc .cs{left:5px}
+.tb-eq.gc .tb-eq-lv{left:9px;top:3px;line-height:11px}.tb-eq.gc .tb-eq-rf,#tabScr .tb-it.gc .tb-it-rf{top:3px;right:6px;line-height:11px}
+#tabScr .tb-it.gc .tb-it-lk{left:7px;top:22px;width:10px;height:10px}#tabScr .tb-it.gc:has(.tb-it-lk) .ii-ic{transform:translate(5px,2px)}
+@media (max-height:720px){.tb-eq.gc .tb-eq-ic{width:26px;height:26px;transform:translate(2px,1px)}}
+.eqs.gc .lvt,.win.lt .eqs.gc .lvt{left:5px}
+.win.lt .ii.gc .ii-lk{left:7px;top:40%;width:13px;height:13px}.win.lt .ii.gc .ii-lk svg{width:9px;height:9px}.win.lt .inv-fix .ii.gc:has(.ii-lk) .ii-ic{left:28%;right:3%}
+.win.lt .eqs.gc .eqi.art,.win.lt .inv-fix .ii.gc .ii-ic{left:14%;right:6%;top:22%;bottom:18%}   /* classic windows: the icon leaves the top row (Lv / arrow / lock / +refine) and the stars free */.ii.gc.pick::after{left:7px;z-index:3}
+/* better / worse than the worn piece (own-class gear only): green up / red down triangle in the top row, right of the stripe; a lock sits on the left side, beside the icon (which moves right) */
+.gc-arr{position:absolute;left:9px;top:3px;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;z-index:3;pointer-events:none;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 1px 0 rgba(0,0,0,.35))}
+.gc-arr.up{border-bottom:10px solid #1fb35a}.gc-arr.down{border-top:10px solid #e23b4b}
+.ii.pick .gc-arr{display:none}
 /* 56px inventory cells: smaller stars so five fit inside the cell */
 #tabScr .tb-it-st{font-size:9px;letter-spacing:-.5px}
 .tb-ph{border-radius:15px;border:1.5px dashed #eadccf;background:rgba(255,252,248,.45)}
@@ -1450,7 +1466,7 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
  --w-bg:#fbf4ee;--w-card:#fff;--w-edge:#fff;--w-line:#eadfd4;--w-grey:#d8cabd;--w-ink:#3d3354;--w-ink2:#8a7f9c;--w-blue:#6a58a0;--w-blue2:#54457f;--w-hover:#f4ecf9;--w-soft:#efe6f7;--w-sec2:#8a76b6;
  --w-row:#b4a6c8;--w-rowh:#a596bb;--w-stripe1:#eadfd4;--w-stripe2:#f3ebe3;--w-pill:#5b4a80;--w-btn-dark:#4b3d6e}
 #wins #tabScr .tb-body.tb-embed.win{flex:1 1 auto;overflow:auto}
-#wins #tabScr .tb-col.win{position:relative;flex:none;width:clamp(250px,29%,320px);display:flex;flex-direction:column;padding:14px 14px 12px;border-radius:24px;background:#fffaf5;box-shadow:none}
+#wins #tabScr .tb-col.win{position:relative;flex:none;width:clamp(250px,29%,320px);display:flex;flex-direction:column;padding:14px 14px 12px;border-radius:24px;background:linear-gradient(#fffaf5,#f9efe7);box-shadow:0 4px 0 rgba(20,14,50,.25),inset 0 1px 0 #fff}   /* v24l: same card shadow as .tb-main (NIIQ) */
 #tabScr .tb-col .inf-act{flex-wrap:wrap;justify-content:flex-end;row-gap:6px}
 /* v23k: loose Item Info layout (tablet column / drawer only): more air between the parts, same sizes */
 #tabScr .tb-ib{display:flex;flex-direction:column}
@@ -1558,7 +1574,7 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 #tabDev.dim .tb-ph{border-color:#4a4762;background:rgba(255,255,255,.03)}#tabDev.dim .tb-ph svg{stroke:#6c5f8e}
 #tabDev.dim .tb-pts,#tabDev.dim .tb-st,#tabDev.dim .tb-sd,#tabDev.dim .tb-li{background:#36344a}
 #tabDev.dim .tb-stv em{color:#6fe0a0}#tabDev.dim .tb-li em{background:#3a3850}
-#wins #tabDev.dim #tabScr .tb-col.win{background:#2f2d40}
+#wins #tabDev.dim #tabScr .tb-col.win{background:linear-gradient(#2f2d40,#282636);box-shadow:0 4px 0 rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06)}
 #wins #tabDev.dim #tabScr .tb-info.win{background:linear-gradient(#302e41,#29273a);box-shadow:-10px 0 30px rgba(0,0,0,.35),0 4px 0 rgba(0,0,0,.3)}
 #wins #tabDev.dim #tabScr .tb-info.win.left{box-shadow:10px 0 30px rgba(0,0,0,.35),0 4px 0 rgba(0,0,0,.3)}
 #tabDev.dim .tb-ix{background:#3a3850}
@@ -3589,6 +3605,8 @@ D2.en.sort_rarity="Sort by Rarity";D2.th.sort_rarity="เรียงตาม�
 D2.en.sort_price="Sort by sell price";D2.th.sort_price="เรียงตามราคาขาย";
 D2.en.inv_sort="Sort items";D2.th.inv_sort="เรียงไอเท็ม";
 D2.en.inv_sort_tip="Press to change the sort: Name, Rarity (Equipment only), Sell price";D2.th.inv_sort_tip="กดเพื่อเปลี่ยนการเรียง: ชื่อ, ความหายาก (เฉพาะอุปกรณ์), ราคาขาย";
+D2.en.inv_better="Better than what you wear (CP goes up)";D2.th.inv_better="ใส่แล้วดีกว่าของที่ใส่อยู่ (CP เพิ่ม)";
+D2.en.inv_worse="Worse than what you wear (CP goes down)";D2.th.inv_worse="ใส่แล้วแย่กว่าของที่ใส่อยู่ (CP ลด)";
 D2.en.inv_expand="Expand Slot";D2.th.inv_expand="ขยายช่อง";
 D2.en.npcr_lumi="GUIDE";D2.th.npcr_lumi="ไกด์";
 D2.en.npcr_bors="SHOP";D2.th.npcr_bors="ร้านค้า";
@@ -4491,6 +4509,8 @@ D.jp={
   "sort_rarity":"レア度順",
   "sort_price":"売却価格順",
   "inv_sort_tip":"押すと並べ替えを切り替えます：名前、レア度（装備のみ）、売却価格",
+  "inv_better":"装備すると今より強くなります（CP 上昇）",
+  "inv_worse":"装備すると今より弱くなります（CP 低下）",
   "npcr_lumi":"ガイド",
   "npcr_bors":"ショップ",
   "npcr_veyra":"クエスト",
@@ -6449,11 +6469,39 @@ function sanitizeGear(){
   reconcileGear();
 }
 /* equipped totals: pieces + set bonuses. Returns mods incl. abilities */
-function gearMods(){
-  const m=mkMods(),cnt={},info={};
-  for(const sl of SLOTS_G){const it=S.equip&&S.equip[sl];if(!it)continue;addAll(m,gFull(it));const p=gParse(it.id),key=setKeyOf(p);cnt[key]=(cnt[key]||0)+1;info[key]=p}
+function gearMods(eq){
+  const m=mkMods(),cnt={},info={};eq=eq||S.equip;
+  for(const sl of SLOTS_G){const it=eq&&eq[sl];if(!it)continue;addAll(m,gFull(it));const p=gParse(it.id),key=setKeyOf(p);cnt[key]=(cnt[key]||0)+1;info[key]=p}
   for(const key in cnt)setBonusMods(m,info[key],cnt[key]);
   return m;
+}
+/* v24l: is a bag piece better or worse than what is worn? CP with the piece swapped in vs CP now (NIIQ).
+   Own-class pieces only. Paired slots (wrist, finger): an empty one if any, else the swap that gains most.
+   Returns "up" / "down" / "" (same), or null while not worked out yet: each render works for at most
+   GCMP_MS, then the rest is done on the next tick and the window redraws. */
+const _gcmp=new Map();let _gcmpT=0,_gcmpQ=false;const GCMP_MS=24;
+const gCmpStart=()=>{_gcmpT=performance.now()};   // called by each grid before its cells
+function gCmpBase(){return S.arch+"|"+S.lv+"|"+JSON.stringify(S.stats)+"|"+eqKey()}
+function gCmpMark(e){
+  if(e.cat!=="gear"||!e.uid)return "";
+  const p=gParse(e.id);if(p.arch!==S.arch)return "";
+  const key=e.uid+"#"+(e.ref||0)+"|"+gCmpBase();if(_gcmp.has(key))return _gcmp.get(key);
+  if(performance.now()-_gcmpT>GCMP_MS){if(!_gcmpQ){_gcmpQ=true;setTimeout(()=>{_gcmpQ=false;renderWin()},16)}return null}
+  const it=S.bag.find(x=>x.uid===e.uid);if(!it)return "";
+  const cp=eq=>{const m=gearMods(eq),st={};for(const k of REOC.STATS)st[k]=S.stats[k]+(m.attr[k]||0);return REOC.combatPower(S.arch,S.lv,st,m)};
+  const now=cpV(),sl0=TYPE_SLOTS[p.slot]||[p.slot],free=sl0.filter(x=>!S.equip[x]),sl=free.length?[free[0]]:sl0;
+  let best=-Infinity;for(const x of sl)best=Math.max(best,cp({...S.equip,[x]:it})-now);
+  const v=best>0?"up":best<0?"down":"";
+  if(_gcmp.size>600)_gcmp.clear();_gcmp.set(key,v);return v;
+}
+/* v24l: class stripe colours (NIIQ option C): one clear hue per class, stronger than the icon's tile tint */
+const GEAR_CC={beginner:"#9a8f84",fighter:"#e0463a",ranger:"#36a852",spellcaster:"#8a5cf0",supporter:"#f0a81c"};
+/* the class marks of a gear cell: class stripe (gc + --cc), own class (mine), better / worse arrow */
+function gCellMark(e){
+  if(e.cat!=="gear")return {cls:"",sty:"",arr:""};
+  const p=gParse(e.id),mine=p.arch===S.arch,m=mine?gCmpMark(e):"";
+  return {cls:` gc gc-${p.arch}${mine?" mine":" other"}`,sty:`;--cc:${GEAR_CC[p.arch]||"#888"}`,
+    arr:m?`<span class="gc-arr ${m}" title="${t(m==="up"?"inv_better":"inv_worse")}"></span>`:""};
 }
 function effStats(){const m=gearMods(),st={};for(const k of REOC.STATS)st[k]=S.stats[k]+(m.attr[k]||0);return st}
 function eqKey(){return SLOTS_G.map(sl=>S.equip&&S.equip[sl]?S.equip[sl].uid+"#"+S.equip[sl].ref:"").join(",")}
@@ -6549,10 +6597,11 @@ function detEntry(){
   return invSel?invFind(invSel):null;
 }
 function invCell(e){
-  const col=itemColor(e.id),sel=invSel===e.k?" sel":"",p=e.cat==="gear"?gParse(e.id):null;
-  return `<button class="ii${sel}${invPick.has(e.k)?" pick":""}" data-act="invsel" data-k="${e.k}" data-dnd="${e.k}" style="--rc:${col}" title="${itemName(e.id)}"><span class="ii-ic">${itemArt(e.id)}</span>${p?`<span class="ii-st" style="--sc:${RARN[p.r-1][2]}">${"★".repeat(p.r)}</span>`:""}${e.cat!=="gear"&&e.qty>1?`<b>${num(e.qty)}</b>`:""}${e.ref?`<span class="ii-rf">+${e.ref}</span>`:""}${e.lock?`<span class="ii-lk">${svg("lock")}</span>`:""}</button>`;
+  const col=itemColor(e.id),sel=invSel===e.k?" sel":"",p=e.cat==="gear"?gParse(e.id):null,gm=gCellMark(e);
+  return `<button class="ii${sel}${invPick.has(e.k)?" pick":""}${gm.cls}" data-act="invsel" data-k="${e.k}" data-dnd="${e.k}" style="--rc:${col}${gm.sty}" title="${itemName(e.id)}"><span class="ii-ic">${itemArt(e.id)}</span>${gm.arr}${p?`<span class="ii-st" style="--sc:${RARN[p.r-1][2]}">${"★".repeat(p.r)}</span>`:""}${e.cat!=="gear"&&e.qty>1?`<b>${num(e.qty)}</b>`:""}${e.ref?`<span class="ii-rf">+${e.ref}</span>`:""}${e.lock?`<span class="ii-lk">${svg("lock")}</span>`:""}</button>`;
 }
 function invWin(){
+  gCmpStart();
   const all=invEntries(),pages=Math.max(1,Math.ceil(Math.max(all.length,1)/INV_PAGE)),pg=Math.max(0,Math.min(invPage[invTab]|0,pages-1));invPage[invTab]=pg;
   const cells=all.slice(pg*INV_PAGE,pg*INV_PAGE+INV_PAGE).map(invCell);while(cells.length<INV_PAGE)cells.push(`<div class="ii empty"></div>`);   // always 30 cells, so the window never changes size
   const tabs=INV_TABS.map(([k,n])=>`<button class="${invTab===k?"on":""}" data-act="invtab" data-v="${k}">${t("inv_t_"+k)}</button>`).join("");
@@ -11098,7 +11147,7 @@ function eqSlot(sl,col,row){
   const it=S.equip&&S.equip[sl],sel=eqSel===sl?" sel":"",pos=`grid-column:${col};grid-row:${row}`;
   if(!it)return `<button class="eqs empty${sel}" style="${pos}" data-act="eqsel" data-s="${sl}" title="${t("sl_"+sl)}"><span class="eq-ic">${svg(SLOT_EIC[sl]||"plus")}</span><span class="eql">${t("sl_"+sl)}</span>${slotTag(sl)?`<span class="eq-tag">${slotTag(sl)}</span>`:""}</button>`;
   const p=gParse(it.id),c=RARN[p.r-1][2];
-  return `<button class="eqs${sel}" style="${pos};--rc:${c};--rb:${RARBG_N[p.r-1]}" data-dnd="e:${sl}" data-act="eqsel" data-s="${sl}" title="${itemName(it.id)}"><span class="eqi art">${itemArt(it.id)}</span><span class="lvt">Lv ${p.L}</span>${it.ref?`<span class="rf">+${it.ref}</span>`:""}<span class="cs" style="--sc:${c}">${"★".repeat(p.r)}</span></button>`;
+  return `<button class="eqs${sel} gc gc-${p.arch}" style="${pos};--rc:${c};--rb:${RARBG_N[p.r-1]};--cc:${GEAR_CC[p.arch]||"#888"}" data-dnd="e:${sl}" data-act="eqsel" data-s="${sl}" title="${itemName(it.id)}"><span class="eqi art">${itemArt(it.id)}</span><span class="lvt">Lv ${p.L}</span>${it.ref?`<span class="rf">+${it.ref}</span>`:""}<span class="cs" style="--sc:${c}">${"★".repeat(p.r)}</span></button>`;
 }
 function costumeView(){
   const on=COS_SLOTS.map(([sl])=>cosOn(sl)).filter(Boolean),bag=Object.keys(COS).filter(k=>cosBag(k)>0);   // v24g: worn costumes (Remove), then the ones in the bag (Wear)
@@ -11339,7 +11388,7 @@ function tbSlot(sl){
   const it=S.equip&&S.equip[sl],sel=eqSel===sl?" sel":"";
   if(!it)return `<button class="tb-eq empty${sel}" data-act="eqsel" data-s="${sl}" title="${t("sl_"+sl)}">${svg(SLOT_EIC[sl]||"plus")}${slotTag(sl)?`<span class="tb-eq-tag">${slotTag(sl)}</span>`:""}</button>`;
   const p=gParse(it.id),c=RARN[p.r-1][2];   // v23k: stars along the bottom, like the inventory cells
-  return `<button class="tb-eq${sel}" style="--rc:${c}" data-act="eqsel" data-s="${sl}" data-dnd="e:${sl}" title="${itemName(it.id)}"><span class="tb-eq-ic">${itemArt(it.id)}</span><span class="tb-eq-lv">Lv ${p.L}</span>${it.ref?`<span class="tb-eq-rf">+${it.ref}</span>`:""}<span class="tb-eq-st" style="--sc:${c}">${"★".repeat(p.r)}</span></button>`;
+  return `<button class="tb-eq${sel} gc gc-${p.arch}" style="--rc:${c};--cc:${GEAR_CC[p.arch]||"#888"}" data-act="eqsel" data-s="${sl}" data-dnd="e:${sl}" title="${itemName(it.id)}"><span class="tb-eq-ic">${itemArt(it.id)}</span><span class="tb-eq-lv">Lv ${p.L}</span>${it.ref?`<span class="tb-eq-rf">+${it.ref}</span>`:""}<span class="tb-eq-st" style="--sc:${c}">${"★".repeat(p.r)}</span></button>`;
 }
 /* v24a: costume slots (mockup) and titles (mockup: the bonuses do not apply yet; the title shown goes in front of the name as "[Title] Name") */
 const COS_SLOTS=[["head","crown"],["body","shirt"],["weapon","sword"],["wing","wing"]];
@@ -11413,7 +11462,7 @@ function tbChar(slots){
   const cp=`<span class="tb-cp"><em>CP</em><b>${num(cpV())}</b></span>`,tr=trial?`<button class="tb-btn gold" data-act="trial">${t("lt_trial")}</button>`:"";
   if(!slots)return `<section class="tb-card">${head}<div class="tb-stage"><div class="tb-doll"><i class="tb-halo"></i><canvas id="dollCv" width="260" height="340"></canvas></div></div><div class="tb-cf">${cp}${tr}</div></section>`;
   /* v23k (NIIQ reference): 14 worn slots around the hero (4 top, 3 + 3 sides, 4 bottom), CP under the hero, then Costume (v24d: works, Wings only) and Title (mockup) */
-  const Y=SLOT_LAYOUT,at=(sl,c,r)=>tbSlot(sl).replace("<button ",`<button style="grid-column:${c};grid-row:${r}" `);
+  const Y=SLOT_LAYOUT,at=(sl,c,r)=>{const h=tbSlot(sl),gp=`grid-column:${c};grid-row:${r}`;return h.includes(' style="')?h.replace(' style="',` style="${gp};`):h.replace("<button ",`<button style="${gp}" `)};   // v24l: merge into the slot's own style (it carries --rc / --cc)
   const g=[...Y.top.map((x,i)=>at(x,i+1,1)),...Y.left.map((x,i)=>at(x,1,i+2)),...Y.right.map((x,i)=>at(x,4,i+2)),...Y.bottom.map((x,i)=>at(x,i+1,5))].join("");
   return `<section class="tb-card slots">${head}
    <div class="tb-eqg">${g}<div class="tb-doll"><i class="tb-halo"></i><canvas id="dollCv" width="260" height="340"></canvas><div class="tb-dollf">${cp}${tr}</div></div></div>
@@ -11426,11 +11475,11 @@ const TB_PAGE={
   const [top,stats,foot]=TB_PAGE.status();   /* v24a: Base / Job EXP and HP / SP bars removed (NIIQ) */
   return [top,`<div class="tb-sec">${t("lt_basic_st")}</div>`+stats,foot]},   // v24a: the title / guild rows are gone (NIIQ)
  inv:()=>{
-  const all=invEntries(),x=invPickTotal(),used=invSlots(),mx=invMax();
+  const all=invEntries(),x=invPickTotal(),used=invSlots(),mx=invMax();gCmpStart();
   const chips=[["all"],...INV_TABS].map(([k])=>`<button class="tb-chip${invTab===k?" on":""}" data-act="invtab" data-v="${k}">${t("inv_t_"+k)}</button>`).join("");
   const sortL=invSortMode?fmt("lt_sort",{m:t("lt_m_"+invSortMode)}):t("lt_sort0");
-  const cells=all.map(e=>{const p=e.cat==="gear"?gParse(e.id):null;
-    return `<button class="ii tb-it${invSel===e.k?" sel":""}${invPick.has(e.k)?" pick":""}" data-act="invsel" data-k="${e.k}" data-dnd="${e.k}" style="--rc:${itemColor(e.id)}" title="${itemName(e.id)}"><span class="ii-ic">${itemArt(e.id)}</span>${p?`<span class="tb-it-st" style="--sc:${RARN[p.r-1][2]}">${"★".repeat(p.r)}</span>`:""}${e.cat!=="gear"&&e.qty>1?`<b class="tb-it-q">× ${num(e.qty)}</b>`:""}${e.ref?`<span class="tb-it-rf">+${e.ref}</span>`:""}${e.lock?`<span class="tb-it-lk">${svg("lock")}</span>`:""}</button>`}).join("");
+  const cells=all.map(e=>{const p=e.cat==="gear"?gParse(e.id):null,gm=gCellMark(e);
+    return `<button class="ii tb-it${invSel===e.k?" sel":""}${invPick.has(e.k)?" pick":""}${gm.cls}" data-act="invsel" data-k="${e.k}" data-dnd="${e.k}" style="--rc:${itemColor(e.id)}${gm.sty}" title="${itemName(e.id)}"><span class="ii-ic">${itemArt(e.id)}</span>${gm.arr}${p?`<span class="tb-it-st" style="--sc:${RARN[p.r-1][2]}">${"★".repeat(p.r)}</span>`:""}${e.cat!=="gear"&&e.qty>1?`<b class="tb-it-q">× ${num(e.qty)}</b>`:""}${e.ref?`<span class="tb-it-rf">+${e.ref}</span>`:""}${e.lock?`<span class="tb-it-lk">${svg("lock")}</span>`:""}</button>`}).join("");
   const top=`<div class="tb-chips">${chips}</div><div class="tb-bar"><span>${fmt("tb_items",{n:all.length})}</span><span class="tb-cap${used>=mx?" full":""}">${fmt("inv_slots",{u:used,m:mx})}</span><span class="grow"></span><button class="tb-btn sm" data-act="invsort" title="${t("inv_sort_tip")}">${sortL}</button></div>`;
   const foot=(invMulti?`<span class="tb-hint on">${fmt("lt_sel",{n:x.n,t:num(x.total)})}</span><button class="tb-btn sm" data-act="invmulti">${t("lt_cancel")}</button>`:`<span class="tb-hint" title="${t("tb_inv_hint")}">${t("tb_inv_hint")}</span>`)
     +`<button class="tb-btn sm green" data-act="invexp">${t("lt_expand")}</button><button class="tb-btn sm red" data-act="invsellbtn">${t("lt_sell")}</button>`;
