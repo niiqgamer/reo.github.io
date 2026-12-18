@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Copy the pixel hero (PXH) and the costume renderers (PXW, ...) from index.html into the costume preview sheets.
+"""Copy the pixel hero (PXH) and the costume renderers (PXW, PXS, PXK, PXL, PXM) from index.html into the costume preview sheets.
 Run after any change to the pixel hero or a costume:  python3 costume-sync.py"""
 import re, pathlib
 root = pathlib.Path(__file__).resolve().parent
@@ -16,8 +16,8 @@ def block(head):
     b = find(lambda l: l == "})();", a)
     return "\n".join(src[a:b + 1])
 
-MODS = {"PXH": "const PXH=(()=>{", "PXW": "const PXW=(()=>{", "PXS": "const PXS=(()=>{"}
-for name in ("costume-wings.html", "costume-staff.html"):
+MODS = {m: f"const {m}=(()=>{{" for m in ("PXH", "PXW", "PXS", "PXK", "PXL", "PXM")}
+for name in ("costume-wings.html", "costume-staff.html", "costume-warden.html"):
     page = root / name
     if not page.exists():
         continue
