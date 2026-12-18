@@ -6,7 +6,7 @@ Talk to the user in Thai. Code, comments and commit messages stay in English.
 - The whole game is one file: `index.html` (HTML + CSS + JS, art drawn in canvas). There is no build step.
 - `wiki.html` is the player wiki.
 - `MD/` holds the design docs. Start with `MD/README.md` (the index) and `MD/REO-INSTRUCTIONS.md` (the rulebook). Read the rulebook before big changes.
-- The player and the other players in town are the **pixel hero** (`PXH` module in `index.html`, see `MD/PIXEL-HEROES.md`); the old code-drawn hero and sprite sheets were removed in v24e. Costume preview sheets: `costume-wings.html` (wings, pixel vs SVG) and `costume-staff.html` (crystal staff). Their copies of `PXH` / `PXW` / `PXS` are kept in sync by `python3 costume-sync.py`.
+- The player and the other players in town are the **pixel hero** (`PXH` module in `index.html`, see `MD/PIXEL-HEROES.md`); the old code-drawn hero and sprite sheets were removed in v24e. Costume preview sheets: `costume-wings.html` (wings, pixel vs SVG), `costume-staff.html` (crystal staff) and `costume-warden.html` (Death Warden set: hood and cloak inside `PXH`, `PXK` scythe, `PXL` chain wings, `PXM` smoke). Their copies of `PXH` / `PXW` / `PXS` / `PXK` / `PXL` / `PXM` are kept in sync by `python3 costume-sync.py`.
 - `images/` holds item, monster and map images used by the wiki. `reo/` is an unused Godot stub.
 
 ## Rules for every change (do these yourself; the user should never have to)

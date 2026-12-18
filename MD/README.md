@@ -41,9 +41,9 @@
 | File | What it covers |
 |---|---|
 | UI-UX.md | Screen layouts and components (not re-checked line by line) |
-| PIXEL-HEROES.md | Pixel-art heroes (the only player look since v24e; other players too): 5 jobs × 2 sexes × 8 directions, walk and attack frames, colour swaps, costume wings (`PXW`), crystal staff test |
+| PIXEL-HEROES.md | Pixel-art heroes (the only player look since v24e; other players too): 5 jobs × 2 sexes × 8 directions, walk and attack frames, colour swaps, costume wings (`PXW`), crystal staff (`PXS`), Death Warden set (hood and cloak in `PXH`, `PXK` scythe, `PXL` chain wings, `PXM` smoke) |
 | COMBAT-TEST-REPORT.md | Simulator results and balance evidence (historical) |
-| `../costume-wings.html`, `../costume-staff.html` | Costume preview sheets (wings: pixel vs SVG; crystal staff test). Re-sync with `python3 costume-sync.py` after any `PXH` / `PXW` change |
+| `../costume-wings.html`, `../costume-staff.html`, `../costume-warden.html` | Costume preview sheets (wings: pixel vs SVG; crystal staff; Death Warden set). Re-sync with `python3 costume-sync.py` after any `PXH` / `PXW` / `PXS` / `PXK` / `PXL` / `PXM` change |
 
 ## Key numbers (single source)
 - Recommended CP: Field 01 **150**, Field 02 **450**, Field 03 **900**, Path to the Geosyncline **2,000**, Road to the Ruins **3,000**, Ashfall Ruins **9,000**.
@@ -51,7 +51,12 @@
 - Equipment: 12 gear types (14 worn positions) × 5 rarities × tiers (Beginner Lv 1 and 10; archetypes Lv 10–50 in steps of 10) = **1,320** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
 
-## Changes in v24l (this update)
+## Changes in v24m (this update)
+- **Death Warden set: 4 costumes for the Fighter (NIIQ design sheet).** In the Cash Shop, worn one by one: **Death Warden's Skull Hood** / ฮู้ดกะโหลกผู้คุมความตาย (Head, every job, 70 Tokens): a dark peaked hood over a skull with glowing red eyes, hiding the hair and headgear; **Death Warden's Smoke Cloak** / ผ้าคลุมควันมืดผู้คุมความตาย (Clothes, every job, 90 Tokens): a long tattered robe that floats above the ground (no legs or feet) with dark smoke rolling off the hem; **Death Warden's Scythe** / เคียวแดงดำผู้คุมความตาย (Weapon, **Fighter only**, 100 Tokens): a long black scythe with a huge red-black glowing blade, in place of the greatsword, swung with the attack (blood-red arc); **Death Warden's Chain Wings** / ปีกโซ่ตรวนผู้คุมความตาย (Wings, every job, 90 Tokens): black-purple chains fanning out from the back like wings, swaying, with purple sparks. Prices are placeholders. Every Fighter in town carries the scythe and one player wears the whole set.
+- **Head and Clothes costumes work now.** They are drawn into the pixel hero itself (`PXH.frame(…, cs)`, `cs` = `"ng,h:skull,b:cloak"`), in every job, sex, direction and pose. New renderers: `PXK` (scythe), `PXL` (chain wings, on the `PXW` rig), `PXM` (cloak smoke); `COS[k].px` / `wr` / `smoke` pick them (`COSR`). The Fighter's greatsword is hidden under a weapon costume (`ng`) like the Spellcaster's staff.
+- Preview sheet **`costume-warden.html`** (all 4 pieces alone and together, every job, 5 poses, 8 directions, game size); `costume-sync.py` now also copies `PXK`, `PXL`, `PXM`. GIFs: `images/costume/warden-idle.gif`, `warden-walk.gif`, `warden-attack.gif`. `PIXEL-HEROES.md`, `EQUIPMENT-SLOTS.md` §7, `ITEMS.md`, wiki.
+
+## Changes in v24l
 - **Better / worse arrows on gear (NIIQ).** In the Inventory, every piece of your own class shows a green ▲ (wearing it raises your CP) or a red ▼ (it lowers your CP) in the top-left corner of its cell; other classes' pieces get none. Compared by CP with the piece swapped in. `ITEMS.md` (v24l), `UI-UX.md`, wiki.
 - **Class stripe on gear (NIIQ, option C).** Every gear cell and worn slot has a stripe in its class colour on the left edge (Beginner grey, Fighter red, Ranger green, Spellcaster violet, Supporter amber), replacing the faint tile tint as the way to tell classes apart. Cells are laid out in rows (arrow or Lv / +refine on top, icon, stars) so nothing overlaps; a lock sits beside the icon. Worn slots in the tablet also got back their own style (it was dropped by a duplicate `style` attribute).
 - **Item Info card shadow (NIIQ).** The tablet's Item Info column now has the same bottom shadow and gradient as the other two cards, in light and dim mode. `UI-UX.md`.
@@ -181,7 +186,7 @@
 
 ## Changes in v22k
 - **Hero head from the side (NIIQ).** In the 3/4 views (SE, SW) and the side view (E, W) the face no longer looks like a mask: the face and skull share one outline and one skin gradient. In 3/4 views the hair now covers the back of the head behind the ear, with a hairline curving in front of the ear, for every hairstyle; spiky / upright get nape tips; the bald head has no seam; the afro gets an outline behind the jaw. `UI-UX.md` §28.
-- **`costume-wings.html` / `costume-staff.html`** (repo root): costume preview sheets on the real pixel hero. `costume-sync.py` copies `PXH` and `PXW` into them from `index.html`; run it after any change to the pixel hero or a costume. (`hero-poses.html`, the code-drawn hero sheet, was removed in v24e.)
+- **`costume-wings.html` / `costume-staff.html` / `costume-warden.html`** (repo root): costume preview sheets on the real pixel hero. `costume-sync.py` copies `PXH`, `PXW`, `PXS`, `PXK`, `PXL` and `PXM` into them from `index.html`; run it after any change to the pixel hero or a costume. (`hero-poses.html`, the code-drawn hero sheet, was removed in v24e.)
 
 ## Changes in v22j
 - **Spellcaster rebalance (NIIQ).** **Fire Bolt** 120 / 130 / 140 / 150 / 160% MATK per fireball (120–1,600% in total), FCT 0.5 s at every level, Lv 5 gap 0.1 s and SP 32, Global Delay 0.5 s. **Freezer** FCT 0.2 + VCT 0.5 s, splash 5 × 5. **Lightning Spear** 100–180% MATK per spear, SP 30 / 34 / 38 / 42 / 46, FCT 0.5 + VCT 1 s, Global Delay 1 s (Lv 5 cast at Lv 30: 2.6 s → 1.1 s). **Petrifaction** 100–140% MATK, VCT 0.5 s. **Overload Energy** needs Elemental Attunement Lv 5, 13 × 13, VCT 0.5 s, lasts 20–100 s with the same cooldown. **Elemental Attunement** also gives MATK +2% per level. Mana Flow unchanged. CP Lv 10 / 20 / 30: 233 / 546 / 971 → 265 / 561 / 1,024 (`SKILL-SPEC.md` §3–3g, `ARCHETYPES.md`, `COMBAT-FORMULAS.md` §5, wiki).

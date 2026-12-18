@@ -83,7 +83,7 @@ With `m` as above: Mainhand ATK m×2.2 (Spellcaster: MATK); Body DEF m×0.9, HP 
 - Four costume slots: **Head, Clothes, Weapon, Wings** (`COS_SLOTS`). Costumes are looks only: no stats, no CP.
 - **v24g: every costume is a cash item** (NIIQ). Item id `cos_` + the costume key in `ITEMDB` (`t:"cos"`, `cash:1`), so it shows in the bag's **Cash** tab, stacks, can be moved to the Pocket Dimension storage, and cannot be sold (Sell is greyed out, price "—").
 - **Job rule (v24g, NIIQ):** Head, Clothes and Wings costumes fit every job. A **weapon costume fits only its job** (`COS[k].job`, a `PXJ` key): only that job can buy it (others get "Only a Spellcaster can use this costume. Please buy it on a Spellcaster character.") and wear it; on a job change a worn weapon costume of the old job goes back to the bag (`reconcileGear`). It is drawn only on that job.
-- Catalog `COS` (key → slot, Token price `y`, icon, `job`). Worn costumes: `S.cos = {on:{slot:key}}`; the worn one is **not** in the bag.
+- Catalog `COS` (key → slot, Token price `y`, icon, `job`; v24m: `px` = the look a Head / Clothes costume draws into the hero frame, `wr` = the renderer of a Weapon / Wings costume (`PXS`, `PXK`, `PXW`, `PXL`, looked up in `COSR`), `smoke` = the cloak's smoke layer `PXM`, `set` = the set it belongs to). Worn costumes: `S.cos = {on:{slot:key}}`; the worn one is **not** in the bag.
 - Bought in the Shop's **Cash Shop** tab ("Costumes" heading, `cosBuy`) for Tokens; the costume goes into the bag (bag full: refused, nothing charged).
 - **Wear** (`cosWear`): double-click the item, the **Wear** button in Item Info, or the Character window's Costume tab. It leaves the bag; a costume already in that slot goes back into the bag. **Take off** (`cosOff`): tap the worn costume slot on the character card, or **Remove** in the Costume tab; it goes back into the bag (needs a free cell unless one is already there). An empty costume slot wears the first fitting costume from the bag, or points to the Cash Shop.
 - Saves from v24d–f (`S.cos.own`): costumes bought but not worn become one item each in the bag; worn ones stay worn (`cosMigrate`).
@@ -91,7 +91,12 @@ With `m` as above: Mainhand ATK m×2.2 (Spellcaster: MATK); Body DEF m×0.9, HP 
   |---|---|---|---|---|---|
   | Wings of Pure Light / ปีกแห่งแสงบริสุทธิ์ (`wingWhite`) | `cos_wingWhite` | Wings | 60 Tokens (placeholder) | every job | `PXW` on the pixel hero (`PIXEL-HEROES.md`) |
   | Frost Crystal Staff / คทาคริสตัลน้ำแข็ง (`staffCrystal`, v24f) | `cos_staffCrystal` | Weapon | 80 Tokens (placeholder) | Spellcaster only | `PXS` on the pixel hero, in place of the job's staff |
-- Drawn on the pixel hero, which every player is since v24e, so **other players see your costumes** and you see theirs (the simulated players in town carry their own `cos`; every third wears the wings and every Spellcaster carries the crystal staff). Not drawn on the head portraits.
+  | Death Warden's Skull Hood / ฮู้ดกะโหลกผู้คุมความตาย (`wardenHood`, v24m) | `cos_wardenHood` | Head | 70 Tokens (placeholder) | every job | inside the hero frame (`PXH`, `px:"skull"`); hides hair and headgear |
+  | Death Warden's Smoke Cloak / ผ้าคลุมควันมืดผู้คุมความตาย (`wardenCloak`, v24m) | `cos_wardenCloak` | Clothes | 90 Tokens (placeholder) | every job | inside the hero frame (`PXH`, `px:"cloak"`) + smoke layer `PXM`; hides the clothes, legs and feet |
+  | Death Warden's Scythe / เคียวแดงดำผู้คุมความตาย (`wardenScythe`, v24m) | `cos_wardenScythe` | Weapon | 100 Tokens (placeholder) | Fighter only | `PXK` on the pixel hero, in place of the greatsword |
+  | Death Warden's Chain Wings / ปีกโซ่ตรวนผู้คุมความตาย (`wardenChains`, v24m) | `cos_wardenChains` | Wings | 90 Tokens (placeholder) | every job | `PXL` on the pixel hero (the `PXW` wing rig) |
+- **Sets (v24m):** the four Death Warden pieces (`set:"warden"`) are bought and worn one by one; there is no set bonus (looks only).
+- Drawn on the pixel hero, which every player is since v24e, so **other players see your costumes** and you see theirs (the simulated players in town carry their own `cos`; every third wears the wings, every Spellcaster carries the crystal staff, every Fighter the Death Warden's scythe, and the 6th player wears the whole Death Warden set). Not drawn on the head portraits.
 - Storage is per character for now, so passing a costume to another character needs shared storage or trading, which are not built yet.
 - Test helper: Settings → Other → **+100 Tokens (test)**.
-- Preview sheets: `costume-wings.html`, `costume-staff.html`.
+- Preview sheets: `costume-wings.html`, `costume-staff.html`, `costume-warden.html` (Death Warden set).

@@ -513,6 +513,12 @@ Lv 20 · Earth · HP 8,000 · ATK 58 · Hard DEF 25% · MDEF 20% · โจมต
 |---|---|---|---|
 | ปีกแห่งแสงบริสุทธิ์ (Wings of Pure Light) | ปีก | ทุกอาชีพ | 60 Token |
 | คทาคริสตัลน้ำแข็ง (Frost Crystal Staff) | อาวุธ | เฉพาะ Spellcaster (แทนคทาเดิม) | 80 Token |
+| ฮู้ดกะโหลกผู้คุมความตาย (Death Warden's Skull Hood) | หัว | ทุกอาชีพ (ซ่อนผมและหมวกเดิม) | 70 Token |
+| ผ้าคลุมควันมืดผู้คุมความตาย (Death Warden's Smoke Cloak) | เสื้อผ้า | ทุกอาชีพ (ซ่อนชุดเดิม ลอยเหนือพื้น มีควัน) | 90 Token |
+| เคียวแดงดำผู้คุมความตาย (Death Warden's Scythe) | อาวุธ | เฉพาะ Fighter (แทนดาบใหญ่) | 100 Token |
+| ปีกโซ่ตรวนผู้คุมความตาย (Death Warden's Chain Wings) | ปีก | ทุกอาชีพ | 90 Token |
+
+ชุดผู้คุมความตาย (Death Warden) มี 4 ชิ้นข้างบน ใส่แยกชิ้นได้
 
 ---
 
