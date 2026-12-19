@@ -7578,8 +7578,8 @@ function support(sex,f={}){S=Spr();const G=sex==="f",hy=f.bob||0,hair=HR(G?P.blo
 
   }
   /* grace aegis: small kite shield on the left arm */
-  const sy=38+hy+(f.ra||0),sx=G?34:35;paint(poly([[sx-4,sy-4],[sx+4,sy-4],[sx+4,sy+2],[sx,sy+6],[sx-4,sy+2]]),P.holy,{sr:1,sd:1});
-  paint(poly([[sx-1,sy-3],[sx+1,sy-3],[sx+1,sy+3],[sx-1,sy+3]]),P.yel,{flat:true,edge:false});paint(mRect(sx-3,sy-1,7,2),P.yel,{flat:true,edge:false});
+  if(!(f.atk&&f.atk.skip&&f.atk.skip.includes("L"))){const sy=38+hy+(f.ra||0),sx=G?34:35;paint(poly([[sx-4,sy-4],[sx+4,sy-4],[sx+4,sy+2],[sx,sy+6],[sx-4,sy+2]]),P.holy,{sr:1,sd:1});
+  paint(poly([[sx-1,sy-3],[sx+1,sy-3],[sx+1,sy+3],[sx-1,sy+3]]),P.yel,{flat:true,edge:false});paint(mRect(sx-3,sy-1,7,2),P.yel,{flat:true,edge:false})}
   /* prayer collar */
   if(BD)cloakTop("S",hy,f);else{sphere(24,26.5+hy,6,2.2,P.yel,{});px(24,27+hy,"#ffffff");}
   if(f.atk)atkG("S","support",sex,hy,f.atk,"pre");
@@ -7738,17 +7738,17 @@ function sideR(job,sex,f={}){S=Spr();const c=spec(job,sex),G=c.G,hy=f.bob||0,st=
   if(c.belt)paint(mRect(18,38+hy,12,2),c.belt,{sr:0,sd:1,edge:false});
   if(c.gear==="bow")L2([[19,27],[28,38]],P.leatherD.b,hy);
   /* near arm (left) + its gear */
-  if(!(f.atk&&f.atk.near)){
+  if(!(f.atk&&f.atk.skip&&f.atk.skip.includes("L"))){
   const y=28+hy+sw;
   if(c.arm.bell)paint(poly([[20,y],[24,y],[26,y+10],[19,y+10]]),c.arm.s,{sr:2,sd:1,hl:1});else paint(mRect(20,y,4,10),c.arm.s,{sr:2,sd:1,hl:1});
   if(c.arm.cuff)paint(c.arm.bell?mRect(19,y+8,7,2):mRect(20,y+10-c.arm.ch,4,c.arm.ch),c.arm.cuff,{sr:1,sd:1,edge:!c.arm.bell});
   sphere(22,y+11.6,2.4,2.2,c.arm.h,{});
-  if(c.pads)sphere(22,29+hy,5.4,4.4,c.pads,{});
   if(c.gear==="buckler"){sphere(25,40+hy+sw,1.8,4.2,P.wood,{});px(25,40+hy+sw,P.steel.b)}
   if(c.gear==="mace"){const sy=y+6;paint(poly([[22,sy],[27,sy],[27,sy+6],[25,sy+10],[22,sy+6]]),P.holy,{sr:1,sd:1});paint(mRect(24,sy+1,2,7),P.yel,{flat:true,edge:false})}
   if(c.gear==="bow"){for(let yy=12;yy<56;yy++){const t=(yy-34)/22,x=Math.round(27+5*(1-t*t));px(x,yy+hy+sw,P.wood.b);px(x+1,yy+hy+sw,P.wood.s)}L2([[27,12+sw],[27,55+sw]],"#efe6cc",hy);sphere(32.5,34+hy+sw,1.6,2.4,P.leatherD,{})}
   }
-  if(f.atk&&!f.atk.over)atkDraw(c,job,hy,f.atk);
+  if(c.pads)sphere(22,29+hy,5.4,4.4,c.pads,{});
+  if(f.atk)atkDraw(c,job,hy,f.atk,"pre");
   /* collar */
   if(c.collar)sphere(24,26.5+hy,5.4,2.2,c.collar,{});
   if(c.cloak)cloakTop("E",hy,f);
@@ -7773,7 +7773,7 @@ function sideR(job,sex,f={}){S=Spr();const c=spec(job,sex),G=c.G,hy=f.bob||0,st=
   if(f.blink)bmp(56,ey,SIDE_SHUT,K);else{bmp(56,ey,SIDE_E,K);if(G)for(const [x,y] of [[55,37],[54,36],[53,35]])fpx(x,y+Y,OL)}
   fpx(62,46+Y,mc);fpx(63,46+Y,mc);fpx(63,47+Y,lipOf(mc));
   if(G)for(const [x,y] of [[55,44],[56,44],[57,44],[56,45],[57,45]])fpx(x,y+Y,"#ffb0b8")}
-  if(f.atk&&f.atk.over)atkDraw(c,job,hy,f.atk);
+  if(f.atk)atkDraw(c,job,hy,f.atk,"post");
   outline();return S}
 
 function hatSide(c,hy){
@@ -7814,7 +7814,7 @@ function backR(job,sex,f={},d=0){S=Spr();const c=spec(job,sex),G=c.G,hy=f.bob||0
   if(d&&!c.plate)seam(28,28+hy,39+hy,c.torso);
   if(c.gear==="mace"&&!f.atk){const y=hy+(f.ra||0);paint(mRect(33,32+y,2,13),P.wood,{sr:1,sd:0,deep:false});sphere(34,31+y,3,3,P.yel,{})}
   if(c.gear==="buckler"){const y=40+hy+(f.la||0);sphere(G?14:13,y,4,4,P.wood,{});L2([[G?12:11,y],[G?16:15,y]],P.wood.d)}
-  if(c.gear==="mace"){const sy=36+hy+(f.la||0),sx=G?14:13;paint(poly([[sx-4,sy-4],[sx+4,sy-4],[sx+4,sy+2],[sx,sy+6],[sx-4,sy+2]]),P.holy,{sr:1,sd:1})}
+  if(c.gear==="mace"&&!(f.atk&&f.atk.skip&&f.atk.skip.includes("L"))){const sy=36+hy+(f.la||0),sx=G?14:13;paint(poly([[sx-4,sy-4],[sx+4,sy-4],[sx+4,sy+2],[sx,sy+6],[sx-4,sy+2]]),P.holy,{sr:1,sd:1})}
   /* cape over the back */
   if(c.cape)paint(poly([[15,26],[33,26],[35,c.cape.len],[29,c.cape.len-2],[24,c.cape.len],[19,c.cape.len-2],[13,c.cape.len]],hy),c.cape.r,{sr:3,sd:2,hl:1});
   if(c.cape){L2([[20,30],[19,c.cape.len-4]],c.cape.r.s,hy);L2([[28,30],[29,c.cape.len-4]],c.cape.r.s,hy)}
@@ -7964,24 +7964,120 @@ function limb(sx,sy,a,len,c,o={}){const w=c.arm.bell?5:4,[dx,dy]=dirA(a),ex=sx+d
   if(c.arm.cuff)bar(sx,sy,a,len-2.5,len,w+(c.arm.bell?1:0),c.arm.cuff,{edge:false});
   if(!o.noHand)sphere(ex,ey,2.4,2.2,c.arm.h,{});return [ex,ey]}
 function weapon(t,x,y,a){
-  if(t==="knife"){bar(x,y,a,-2,1.5,2,P.leatherD);bar(x,y,a+Math.PI/2,-2,2,1.5,P.gold,{edge:false});bar(x,y,a,1.5,8,2,P.steel)}
-  if(t==="greatsword"){bar(x,y,a,-4,2,2,P.leatherD);bar(x,y,a+Math.PI/2,-3.5,3.5,2,P.gold);bar(x,y,a,2.5,25,3,P.steel);
-    const [dx,dy]=dirA(a);for(let k=5;k<23;k++)px(Math.round(x+dx*k),Math.round(y+dy*k),"#ffffff")}
+  if(t==="knife"){bar(x,y,a,-2,1.5,2,P.leatherD);bar(x,y,a+Math.PI/2,-2,2,1.5,P.gold,{edge:false});bar(x,y,a,1.5,9.5,2,P.steel);
+    const [dx,dy]=dirA(a);px(Math.round(x+dx*7.5),Math.round(y+dy*7.5),"#ffffff")}
+  if(t==="greatsword"){bar(x,y,a,-4,2,2,P.leatherD);bar(x,y,a+Math.PI/2,-3.5,3.5,2,P.gold);bar(x,y,a,2.5,24,3,P.steel);
+    const [dx,dy]=dirA(a);for(let k=5;k<22;k++)px(Math.round(x+dx*k),Math.round(y+dy*k),"#ffffff")}
   if(t==="staff"){bar(x,y,a,-9,14,2,P.wood);const [dx,dy]=dirA(a);sphere(x+dx*16.5,y+dy*16.5,3,3.6,P.purp,{});px(Math.round(x+dx*16.5-1),Math.round(y+dy*16.5-1),"#ffffff")}
+  if(t==="holystaff"){bar(x,y,a,-9,13.5,2,P.holy);bar(x,y,a,11.5,14,2.8,P.yel,{edge:false});const [dx,dy]=dirA(a),cx=x+dx*16.5,cy=y+dy*16.5;
+    sphere(cx,cy,3.2,3.4,P.yel,{});px(Math.round(cx),Math.round(cy),"#ffffff");px(Math.round(cx),Math.round(cy-1),"#ffffff");px(Math.round(cx-1),Math.round(cy),"#fff6c0");px(Math.round(cx+1),Math.round(cy),"#fff6c0")}
   if(t==="mace"){bar(x,y,a,-3,9,2,P.wood);const [dx,dy]=dirA(a),hx=x+dx*11,hy=y+dy*11;sphere(hx,hy,3,3,P.yel,{});
     for(const k of[0,1,2,3]){const q=a+k*Math.PI/2;px(Math.round(hx+Math.sin(q)*3.6),Math.round(hy+Math.cos(q)*3.6),P.yel.s)}}}
-/* the bow, held at (x,y): tips 14 px above and below, the string drawn back to sx */
-function bowAt(x,y,sx){for(let yy=-15;yy<=15;yy++){const t=yy/15,bx=Math.round(x+4*(1-t*t));px(bx,y+yy,P.wood.b);px(bx+1,y+yy,P.wood.s)}
-  const top=[x,y-15],bot=[x,y+15],mid=[sx,y];line([top,mid],"#efe6cc");line([mid,bot],"#efe6cc");sphere(x+4.5,y,1.6,2.4,P.leatherD,{})}
+/* raised guard shield (Fighter knight shield / Supporter grace aegis) covering the torso during sword & mace attacks */
+function guardShield(kind,view,c,hy,gd=1){
+  const f=kind==="fighter",g=gd;
+  if(view==="E"){const sx=Math.round(25.5+4.2*g),sy=Math.round(37-3*g)+hy,Lsh=[22,29+hy];
+    limb(Lsh[0],Lsh[1],Math.atan2(sx-Lsh[0],sy-Lsh[1]),Math.hypot(sx-Lsh[0],sy-Lsh[1]),c,{noHand:true});
+    if(f){paint(poly([[sx-2.5,sy-5.8],[sx+3.8,sy-5.8],[sx+4.2,sy+1.8],[sx+1,sy+6.5],[sx-2.5,sy+2]]),P.steel,{sr:1,sd:1,hl:1});
+      paint(mRect(sx,sy-4,2,7.5),P.redP,{flat:true,edge:false});px(sx+1,sy-1,P.gold.h);px(sx+1,sy,P.gold.b)}
+    else{paint(poly([[sx-2,sy-4.5],[sx+3,sy-4.5],[sx+3.2,sy+1.5],[sx+.8,sy+5],[sx-2,sy+1.5]]),P.holy,{sr:1,sd:1,hl:1});
+      paint(mRect(sx,sy-3,2,6),P.yel,{flat:true,edge:false})}
+    return}
+  if(view==="S"||view==="SE"){const se=view==="SE",Lsh=[se?33:34,29+hy];
+    const sx=Math.round((se?32:31)-4.5*g),sy=Math.round(39-4*g)+hy;
+    limb(Lsh[0],Lsh[1],Math.atan2(sx-Lsh[0],sy-Lsh[1]),Math.max(2,Math.hypot(sx-Lsh[0],sy-Lsh[1])),c,{noHand:true});
+    if(f){const w=se?3.8:5;
+      paint(poly([[sx-w,sy-6],[sx+w,sy-6],[sx+w,sy+1.8],[sx,sy+6.5],[sx-w,sy+1.8]]),P.steel,{sr:1,sd:1,hl:1});
+      paint(mRect(sx-1,sy-4.5,2,8),P.redP,{flat:true,edge:false});paint(mRect(sx-Math.round(w-1),sy-1.5,Math.round(w*2-2),2),P.redP,{flat:true,edge:false});
+      sphere(sx,sy-.5,1.4,1.4,P.gold,{edge:false})}
+    else{const w=se?3.2:4;
+      paint(poly([[sx-w,sy-4.5],[sx+w,sy-4.5],[sx+w,sy+1.5],[sx,sy+5.5],[sx-w,sy+1.5]]),P.holy,{sr:1,sd:1,hl:1});
+      paint(mRect(sx-1,sy-3,2,6),P.yel,{flat:true,edge:false});paint(mRect(sx-Math.round(w-1),sy-1,Math.round(w*2-2),2),P.yel,{flat:true,edge:false})}
+    return}
+  /* N / NE: shield raised in front-left, peeking cleanly at the left flank */
+  const Lsh=[14,29+hy],sx=Math.round(12.5-1.8*g),sy=Math.round(37-3*g)+hy;
+  limb(Lsh[0],Lsh[1],Math.atan2(sx-Lsh[0],sy-Lsh[1]),Math.max(2,Math.hypot(sx-Lsh[0],sy-Lsh[1])),c,{noHand:true});
+  if(f)paint(poly([[sx-3.5,sy-5.5],[sx+3.5,sy-5.5],[sx+3.5,sy+1.5],[sx,sy+6],[sx-3.5,sy+1.5]]),P.steel,{sr:1,sd:1});
+  else paint(poly([[sx-3,sy-4],[sx+3,sy-4],[sx+3,sy+1.5],[sx,sy+5],[sx-3,sy+1.5]]),P.holy,{sr:1,sd:1})}
+/* straight upright vertical bow: centre (bx,by), tips +-bh, wood limb curving by (cx,cy), string pulled to (sx,sy) */
+function drawBowVert(bx,by,cx,cy,sx,sy,bh=14){
+  for(let yy=-bh;yy<=bh;yy++){const t=yy/bh,k=1-t*t,x=Math.round(bx+cx*k),y=Math.round(by+yy+cy*k);
+    px(x,y,P.wood.b);px(x+(cx>=0?1:-1),y,P.wood.s);if(Math.abs(t)<.55)px(x,y,P.wood.h)}
+  line([[Math.round(bx),Math.round(by-bh)],[Math.round(sx),Math.round(sy)]],"#f4ecd4");
+  line([[Math.round(sx),Math.round(sy)],[Math.round(bx),Math.round(by+bh)]],"#f4ecd4");
+  sphere(bx+cx,by+cy,1.6,2.2,P.leatherD,{})}
+/* nocked arrow on the bowstring: from fletching (fx,fy) to steel arrowhead (tx,ty) */
+function drawNockedArrow(fx,fy,tx,ty){
+  const dx=tx-fx,dy=ty-fy,l=Math.hypot(dx,dy)||1,ux=dx/l,uy=dy/l,nx=-uy,ny=ux;
+  line([[Math.round(fx),Math.round(fy)],[Math.round(tx),Math.round(ty)]],"#f0e2b8");
+  px(Math.round(tx),Math.round(ty),"#ffffff");
+  px(Math.round(tx-ux+nx),Math.round(ty-uy+ny),P.steel.b);px(Math.round(tx-ux-nx),Math.round(ty-uy-ny),P.steel.s);
+  px(Math.round(fx+nx),Math.round(fy+ny),"#ffffff");px(Math.round(fx-nx),Math.round(fy-ny),"#5fa048")}
+/* unified upright bow pose for all 5 views (S, SE, E, NE, N): bow held straight & vertical, string pulled back, arrow nocked */
+function rangerBow(view,c,hy,A,ph){const k=A.k,to=(a,b)=>[Math.atan2(b[0]-a[0],b[1]-a[1]),Math.max(2,Math.hypot(b[0]-a[0],b[1]-a[1]))];
+  const drawA=(sh,pt,o)=>{const [a,l]=to(sh,pt);limb(sh[0],sh[1],a,l,c,o)};
+  if(view==="E"){if(ph!=="pre")return;
+    const bx=k==="rest"?31:k==="nock"?32:34,by=(k==="rest"?33:30)+hy,sx=k==="draw"?24:k==="nock"?31:bx,sy=by;
+    const rh=k==="draw"?[24,30+hy]:k==="nock"?[30,30+hy]:k==="rel"||k==="rel2"?[19,29+hy]:[26,34+hy];
+    drawA([23,29+hy],[bx+3.5,by],{noHand:true});
+    drawBowVert(bx,by,3.8,0,sx,sy,14);
+    if(k==="draw"||k==="nock")drawNockedArrow(sx,sy,bx+8.5,by);
+    sphere(bx+3.5,by,2.2,2,c.arm.h,{});
+    drawA([24,29+hy],rh);return}
+  if(view==="SE"){if(ph!=="post")return;
+    const bx=k==="rest"?36:k==="nock"?35:38,by=(k==="rest"?36:k==="nock"?34:33)+hy;
+    const str=k==="draw"?[28,29+hy]:k==="nock"?[33,34+hy]:[bx,by];
+    const rh=k==="draw"?str:k==="nock"?[32,34+hy]:k==="rel"||k==="rel2"?[21,28+hy]:[27,36+hy];
+    drawA([33,29+hy],[bx+3,by+1],{noHand:true});
+    drawBowVert(bx,by,3.5,1.2,str[0],str[1],13.5);
+    if(k==="draw"||k==="nock")drawNockedArrow(str[0],str[1],bx+8.5,by+4.5);
+    sphere(bx+3,by+1,2.2,2,c.arm.h,{});
+    drawA([15,29+hy],rh);return}
+  if(view==="S"){if(ph!=="post")return;
+    const bx=k==="rest"?34:k==="nock"?32:33,by=(k==="rest"?38:k==="nock"?36:34)+hy;
+    const str=k==="draw"?[24,30+hy]:k==="nock"?[30,36+hy]:[bx,by];
+    const rh=k==="draw"?str:k==="nock"?[29,36+hy]:k==="rel"||k==="rel2"?[13,28+hy]:[18,37+hy];
+    drawA([34,29+hy],[bx+3,by+1],{noHand:true});
+    drawBowVert(bx,by,3.2,1,str[0],str[1],13.5);
+    if(k==="draw"||k==="nock")drawNockedArrow(str[0],str[1],bx+1,by+10.5);
+    sphere(bx+3,by+1,2.2,2,c.arm.h,{});
+    drawA([14,29+hy],rh);return}
+  if(view==="NE"){if(ph!=="post")return;
+    const bx=k==="rest"?37:k==="nock"?37:39,by=(k==="rest"?31:k==="nock"?29:27)+hy;
+    const str=k==="draw"?[29,32+hy]:k==="nock"?[35,29+hy]:[bx,by];
+    const rh=k==="draw"?str:k==="nock"?[34,30+hy]:k==="rel"||k==="rel2"?[25,34+hy]:[32,33+hy];
+    drawA([34,28+hy],[bx+3,by-.8],{noHand:true});
+    drawBowVert(bx,by,3.5,-1,str[0],str[1],13.5);
+    if(k==="draw"||k==="nock")drawNockedArrow(str[0],str[1],bx+8.5,by-4.5);
+    sphere(bx+3,by-.8,2.2,2,c.arm.h,{});
+    drawA([32,30+hy],rh);return}
+  /* N (back view): straight upright bow clearly visible on the left side, drawing hand pulling string back */
+  const bx=k==="rest"?12:k==="nock"?12:11,by=(k==="rest"?30:k==="nock"?27:25)+hy;
+  const str=k==="draw"?[19,30+hy]:k==="nock"?[14,27+hy]:[bx,by];
+  if(ph==="pre"){
+    drawA([14,29+hy],[bx-2.8,by-.8],{noHand:true});
+    drawBowVert(bx,by,-3,-.8,str[0],str[1],13.5);
+    if(k==="draw"||k==="nock")drawNockedArrow(str[0],str[1],bx-1,by-10);
+    sphere(bx-2.8,by-.8,2.2,2,c.arm.h,{})}
+  else{
+    const rh=k==="draw"?[21,31+hy]:k==="nock"?[16,28+hy]:k==="rel"||k==="rel2"?[37,30+hy]:[34,35+hy];
+    if(k==="draw"||k==="rel"||k==="rel2")drawA([34,29+hy],rh)}}
 
-function atkDraw(c,job,hy,A){const sh=[24,29+hy];
-  if(job==="beginner"){weapon("knife",...handOf(sh,A.a,9),A.a+.25);limb(sh[0],sh[1],A.a,9,c)}
-  if(job==="fighter"){const h=handOf(sh,A.a,9);if(NGR)WPN={x:h[0],y:h[1],a:A.a+(A.w||0),k:1,front:!!A.over};else weapon("greatsword",h[0],h[1],A.a+(A.w||0));limb(26,29+hy,Math.atan2(h[0]-26,h[1]-29-hy),Math.hypot(h[0]-26,h[1]-29-hy),c,{noHand:true});limb(sh[0],sh[1],A.a,9,c)}
-  if(job==="ranger"){const h=handOf([23,29+hy],A.a,10);const sx=A.pull?h[0]-9:h[0];bowAt(Math.round(h[0]),Math.round(h[1]),Math.round(sx));
-    if(A.arrow)bar(sx,h[1],Math.PI/2,0,h[0]-sx+6,1,P.wood,{edge:false}),px(Math.round(h[0]+6),Math.round(h[1]),P.steel.b),px(Math.round(sx),Math.round(h[1]-1),"#ffffff");
-    const r=A.ra??1.4,rl=A.rl??9;limb(25,29+hy,r,rl,c);limb(23,29+hy,A.a,10,c)}
-  if(job==="caster"){const h=handOf(sh,A.a,9);if(NGR)WPN={x:h[0],y:h[1],a:A.w,k:1,front:!!A.over};else weapon("staff",h[0],h[1],A.w);limb(sh[0],sh[1],A.a,9,c)}
-  if(job==="support"){const h=handOf(sh,A.a,9);weapon("mace",h[0],h[1],A.w);limb(sh[0],sh[1],A.a,9,c)}}
+function atkDraw(c,job,hy,A,ph){const sh=[24,29+hy];
+  if(job==="ranger"){rangerBow("E",c,hy,A,ph);return}
+  if((job==="fighter"&&!NGR)||(job==="support"&&!A.holy)){
+    if(ph==="pre"&&A.gd!=null)guardShield(job,"E",c,hy,A.gd);
+    if(ph!==(A.over?"post":"pre"))return;
+    const h=handOf(sh,A.a,9),wa=A.w??A.a;
+    weapon(job==="fighter"?"greatsword":"mace",h[0],h[1],wa);
+    limb(sh[0],sh[1],A.a,9,c);
+    if(ph==="pre"&&A.gd!=null)guardShield(job,"E",c,hy,A.gd);   // near shield stays in front of far weapon shoulder
+    return}
+  if(ph!==(A.over?"post":"pre"))return;
+  if(job==="beginner"){const h=handOf(sh,A.a,A.len||9);weapon("knife",h[0],h[1],A.w??A.a);limb(sh[0],sh[1],A.a,A.len||9,c)}
+  if(job==="fighter"){const h=handOf(sh,A.a,9),wa=A.w??A.a;WPN={x:h[0],y:h[1],a:wa,k:1,front:!!A.over};limb(26,29+hy,Math.atan2(h[0]-26,h[1]-29-hy),Math.hypot(h[0]-26,h[1]-29-hy),c,{noHand:true});limb(sh[0],sh[1],A.a,9,c)}
+  if(job==="caster"){const l=A.len||9.5,h=handOf(sh,A.a,l);if(NGR)WPN={x:h[0],y:h[1],a:A.w,k:1,front:!!A.over};else weapon("staff",h[0],h[1],A.w);limb(sh[0],sh[1],A.a,l,c)}
+  if(job==="support"){const l=A.len||9.5,h=handOf(sh,A.a,l);weapon("holystaff",h[0],h[1],A.w);limb(sh[0],sh[1],A.a,l,c)}}
 function handOf(sh,a,len){const [dx,dy]=dirA(a);return [sh[0]+dx*len,sh[1]+dy*len]}
 
 /* ---- effects: pixel lists in sprite coordinates, drawn on top, not outlined ---- */
@@ -7997,113 +8093,143 @@ function cross(x,y,c){return [[x,y,"#ffffff"],[x-1,y,c],[x+1,y,c],[x,y-1,c],[x,y
    into each view: F = where "forward" lands on screen, P = a small sideways lean so swings read diagonally. */
 const VW={E:{F:[1,0],P:[0,0],R:[24,29],L:[23,29]},S:{F:[0,.55],P:[-.3,0],R:[14,29],L:[34,29]},SE:{F:[.72,.42],P:[0,0],R:[15,29],L:[33,29]},
   N:{F:[0,-.55],P:[.3,0],R:[34,29],L:[14,29]},NE:{F:[.72,-.42],P:[0,0],R:[34,29],L:[14,29]}};
-const SKIP={beginner:"R",fighter:"RL",ranger:"RL",caster:"R",support:"R"};
+const SKIP={beginner:"R",fighter:"RL",ranger:"RL",caster:"R",support:"RL"};
 const pj=(V,a,len)=>{const f=Math.sin(a),u=-Math.cos(a);return [f*(V.F[0]+V.P[0])*len,(f*(V.F[1]+V.P[1])-u)*len]};
 const add=(p,q)=>[p[0]+q[0],p[1]+q[1]];
 const Fn=V=>{const v=V.F,l=Math.hypot(...v);return [v[0]/l,v[1]/l]};
 function weaponK(t,x,y,a,k){const K=v=>v*k;
-  if(t==="knife"){bar(x,y,a,K(-2),K(1.5),2,P.leatherD);bar(x,y,a+Math.PI/2,-2,2,1.5,P.gold,{edge:false});bar(x,y,a,K(1.5),K(8),2,P.steel)}
-  if(t==="greatsword"){bar(x,y,a,K(-4),K(2),2,P.leatherD);bar(x,y,a+Math.PI/2,-3.5,3.5,2,P.gold);bar(x,y,a,K(2.5),K(25),3,P.steel);
-    const [dx,dy]=dirA(a);for(let s=5;s<23;s++)px(Math.round(x+dx*K(s)),Math.round(y+dy*K(s)),"#ffffff")}
+  if(t==="knife"){bar(x,y,a,K(-2),K(1.5),2,P.leatherD);bar(x,y,a+Math.PI/2,-2,2,1.5,P.gold,{edge:false});bar(x,y,a,K(1.5),K(9.5),2,P.steel);
+    const [dx,dy]=dirA(a);px(Math.round(x+dx*K(7.5)),Math.round(y+dy*K(7.5)),"#ffffff")}
+  if(t==="greatsword"){bar(x,y,a,K(-4),K(2),2,P.leatherD);bar(x,y,a+Math.PI/2,-3.5,3.5,2,P.gold);bar(x,y,a,K(2.5),K(24),3,P.steel);
+    const [dx,dy]=dirA(a);for(let s=5;s<22;s++)px(Math.round(x+dx*K(s)),Math.round(y+dy*K(s)),"#ffffff")}
   if(t==="staff"){bar(x,y,a,K(-9),K(14),2,P.wood);const [dx,dy]=dirA(a);sphere(x+dx*K(16.5),y+dy*K(16.5),3,3.6,P.purp,{});px(Math.round(x+dx*K(16.5)-1),Math.round(y+dy*K(16.5)-1),"#ffffff")}
-  if(t==="mace"){bar(x,y,a,K(-3),K(9),2,P.wood);const [dx,dy]=dirA(a),hx=x+dx*K(11),hy=y+dy*K(11);sphere(hx,hy,3,3,P.yel,{})}}
+  if(t==="holystaff"){bar(x,y,a,K(-9),K(13.5),2,P.holy);bar(x,y,a,K(11.5),K(14),2.8,P.yel,{edge:false});const [dx,dy]=dirA(a),cx=x+dx*K(16.5),cy=y+dy*K(16.5);
+    sphere(cx,cy,3.2,3.4,P.yel,{});px(Math.round(cx),Math.round(cy),"#ffffff");px(Math.round(cx),Math.round(cy-1),"#ffffff");px(Math.round(cx-1),Math.round(cy),"#fff6c0");px(Math.round(cx+1),Math.round(cy),"#fff6c0")}
+  if(t==="mace"){bar(x,y,a,K(-3),K(9),2,P.wood);const [dx,dy]=dirA(a),hx=x+dx*K(11),hy=y+dy*K(11);sphere(hx,hy,3,3,P.yel,{});
+    for(const q0 of[0,1,2,3]){const q=a+q0*Math.PI/2;px(Math.round(hx+Math.sin(q)*3.5),Math.round(hy+Math.cos(q)*3.5),P.yel.s)}}}
 function limbV(V,sh,a,len,c,o){const [dx,dy]=pj(V,a,len);return limb(sh[0],sh[1],Math.atan2(dx,dy),Math.max(1.5,Math.hypot(dx,dy)),c,o)}
-function weaponV(V,t,h,a){const [dx,dy]=pj(V,a,1);weaponK(t,h[0],h[1],Math.atan2(dx,dy),Math.max(.3,Math.hypot(dx,dy)))}
-function bowV(V,h,pullD,arrow){const fv=[V.F[0]+V.P[0],V.F[1]+V.P[1]],side=Math.abs(fv[0])<.3?[1,0]:fv;
-  const pts=[];for(let t=-15;t<=15;t++){const b=4*(1-(t/15)**2);pts.push([Math.round(h[0]+side[0]*b),Math.round(h[1]+t+side[1]*b*.5)])}
-  pts.forEach(([x,y])=>{px(x,y,P.wood.b);px(x+1,y,P.wood.s)});
-  const s=add(h,[-fv[0]*pullD,-fv[1]*pullD]);line([[h[0],h[1]-15],s],"#efe6cc");line([s,[h[0],h[1]+15]],"#efe6cc");
-  if(arrow){const tip=add(h,[fv[0]*6,fv[1]*6]);line([s,tip],P.wood.b);px(Math.round(tip[0]),Math.round(tip[1]),P.steel.b)}
-  sphere(h[0]+side[0]*4.5,h[1]+side[1]*2,1.6,2.2,P.leatherD,{})}
+function weaponV(V,t,h,a){const [dx,dy]=pj(V,a,1);weaponK(t,h[0],h[1],Math.atan2(dx,dy),Math.max(.35,Math.hypot(dx,dy)))}
+/* in SE view, a held staff extends further forward-right past the torso so the upright crystal stays clear of the face */
+function staffHand(view,V,R,a,len){const h=add(R,pj(V,a,len));if(view==="SE"&&Math.sin(a)>.5)return [h[0]+10*Math.sin(a),h[1]+2*Math.sin(a)];return h}
 /* draws the attacking arm(s) and weapon for one view */
 function atkG(view,job,sex,hy,A,ph){const V=VW[view],c=spec(job,sex),R=[V.R[0],V.R[1]+hy],L=[V.L[0],V.L[1]+hy];
-  if(job==="ranger"&&(view==="S"||view==="N")){rangerFB(view,c,hy,A,ph);return}
-  if(job==="beginner"&&view==="S"){if(ph!==(A.over?"post":"pre"))return;const SA=BEG_S[A.k];const h=add(R,[Math.sin(SA[0])*10,Math.cos(SA[0])*10]);weaponK("knife",h[0],h[1],SA[1],1.15);limb(R[0],R[1],SA[0],10,c);return}
+  if(job==="ranger"){rangerBow(view,c,hy,A,ph);return}
+  if(job==="beginner"&&view==="S"){if(ph!==(A.over?"post":"pre"))return;const SA=BEG_S[A.k],al=SA[2]||10,wk=SA[3]||1.15;
+    const h=add(R,[Math.sin(SA[0])*al,Math.cos(SA[0])*al]);weaponK("knife",h[0],h[1],SA[1],wk);limb(R[0],R[1],SA[0],al,c);return}
+  if((job==="fighter"&&!NGR)||(job==="support"&&!A.holy)){
+    if(ph==="pre"&&A.gd!=null)guardShield(job,view,c,hy,A.gd);
+    if(ph!==(A.over?"post":"pre"))return;
+    const h=add(R,pj(V,A.a,9)),wa=A.w??A.a;
+    weaponV(V,job==="fighter"?"greatsword":"mace",h,wa);limbV(V,R,A.a,9,c);
+    if(ph==="pre"&&A.gd!=null&&(view==="S"||view==="SE"))guardShield(job,view,c,hy,A.gd);
+    return}
   if(ph!==(A.over?"post":"pre"))return;
-  if(job==="beginner"){const h=add(R,pj(V,A.a,9));weaponV(V,"knife",h,A.a+.25);limbV(V,R,A.a,9,c)}
-  if(job==="fighter"){const h=add(R,pj(V,A.a,9));if(NGR){const [dx,dy]=pj(V,A.a,1);WPN={x:h[0],y:h[1],a:Math.atan2(dx,dy),k:Math.max(.3,Math.hypot(dx,dy)),front:ph==="post"}}else weaponV(V,"greatsword",h,A.a);limb(L[0],L[1],Math.atan2(h[0]-L[0],h[1]-L[1]),Math.hypot(h[0]-L[0],h[1]-L[1]),c,{noHand:true});limbV(V,R,A.a,9,c)}
-  if(job==="ranger"){const h=add(L,pj(V,A.a,10));bowV(V,h,A.pull?9:0,A.arrow);limbV(V,R,A.ra??1.4,A.rl??9,c);limbV(V,L,A.a,10,c)}
-  if(job==="caster"){const h=add(R,pj(V,A.a,9));if(NGR){const [dx,dy]=pj(V,A.w,1);WPN={x:h[0],y:h[1],a:Math.atan2(dx,dy),k:Math.max(.3,Math.hypot(dx,dy)),front:ph==="post"}}else weaponV(V,"staff",h,A.w);limbV(V,R,A.a,9,c)}
-  if(job==="support"){const h=add(R,pj(V,A.a,9));weaponV(V,"mace",h,A.w);limbV(V,R,A.a,9,c)}}
+  if(job==="beginner"){const l=A.len||9,h=add(R,pj(V,A.a,l));weaponV(V,"knife",h,A.w??A.a);limbV(V,R,A.a,l,c)}
+  if(job==="fighter"){const h=add(R,pj(V,A.a,9)),wa=A.w??A.a;const [dx,dy]=pj(V,wa,1);
+    WPN={x:h[0],y:h[1],a:Math.atan2(dx,dy),k:Math.max(.35,Math.hypot(dx,dy)),front:ph==="post"};
+    limb(L[0],L[1],Math.atan2(h[0]-L[0],h[1]-L[1]),Math.hypot(h[0]-L[0],h[1]-L[1]),c,{noHand:true});limbV(V,R,A.a,9,c)}
+  if(job==="caster"||job==="support"){const l=A.len||9.5,h=staffHand(view,V,R,A.a,l);
+    if(job==="caster"&&NGR){const [dx,dy]=pj(V,A.w,1);WPN={x:h[0],y:h[1],a:Math.atan2(dx,dy),k:Math.max(.35,Math.hypot(dx,dy)),front:ph==="post"}}
+    else weaponV(V,job==="caster"?"staff":"holystaff",h,A.w);
+    limb(R[0],R[1],Math.atan2(h[0]-R[0],h[1]-R[1]),Math.max(1.5,Math.hypot(h[0]-R[0],h[1]-R[1])),c)}}
 
 /* ---- hand-placed poses where the projection reads badly ---- */
-/* beginner, front: [arm angle, knife angle] in screen angles per key */
-const BEG_S={up:[-2.6,-2.9],hit:[.55,.95],follow:[.2,.55],rest:[.1,.2],
-  s_wind:[-1.75,-2.0],s_thrust:[.2,.02],s_hold:[.25,.08],s_rest:[.1,.2]};   // v24j Slash: the knife drawn back out to the side, then thrust straight ahead (toward the viewer)
-/* a horizontal bow: centre (cx,cy), limbs +-w, bent by b (down = toward the viewer), string middle pulled to sy */
-function bowH(cx,cy,w,b,sy){const sg=b>0?1:-1;for(let x=-w;x<=w;x++){const y=Math.round(cy+b*(1-(x/w)**2));px(cx+x,y-sg,OL);px(cx+x,y,P.wood.h);px(cx+x,y+sg,P.wood.b);px(cx+x,y+2*sg,OL)}px(cx-w-1,cy,OL);px(cx+w+1,cy,OL);px(cx-w-1,cy+sg,OL);px(cx+w+1,cy+sg,OL)
-  const tl=[cx-w,cy],tr=[cx+w,cy],m=[cx,sy];line([tl,m],"#efe6cc");line([m,tr],"#efe6cc");paint(mRect(cx-1,Math.round(cy+b)-(b>0?2:0),3,2),P.leatherD,{flat:true,edge:false})}
-/* ranger front (S) and back (N): the bow is held level so it reads from the front and the back */
-function rangerFB(view,c,hy,A,ph){const k=A.k,S_=view==="S";
-  const cy=S_?{nock:44,draw:41,rel:41,rel2:41,rest:45}[k]+hy:{nock:25,draw:24,rel:24,rel2:24,rest:27}[k]+hy;
-  const sy=S_?(k==="draw"?32+hy:cy):(k==="draw"?30+hy:cy);
-  const Lsh=S_?[34,29+hy]:[14,29+hy],Rsh=S_?[14,29+hy]:[34,29+hy];
-  const strH=S_?(k==="draw"?[24,32+hy]:k==="rel"||k==="rel2"?[11,24+hy]:[22,cy-1]):(k==="draw"?[29,30+hy]:k==="rel"||k==="rel2"?[38,24+hy]:[26,cy+1]);
-  const to=(a,b)=>[Math.atan2(b[0]-a[0],b[1]-a[1]),Math.hypot(b[0]-a[0],b[1]-a[1])];
-  if(S_){if(ph!=="pre")return;
-    let [a1,l1]=to(Lsh,[24,cy]);limb(Lsh[0],Lsh[1],a1,l1,c,{noHand:true});
-    [a1,l1]=to(Rsh,strH);limb(Rsh[0],Rsh[1],a1,l1,c);
-    bowH(24,cy,17,3,sy);
-    if(k==="draw"){line([[23,33+hy],[23,47+hy]],OL);line([[25,33+hy],[25,47+hy]],OL);line([[24,32+hy],[24,47+hy]],"#f0e2b8");px(24,48+hy,P.steel.h);px(23,47+hy,P.steel.b);px(25,47+hy,P.steel.s);px(23,32+hy,"#ffffff");px(25,32+hy,"#5fa048")}
-    sphere(24,cy+1,2.4,2.2,c.arm.h,{});if(k==="draw")sphere(24,32+hy,2.2,2,c.arm.h,{})}
-  else{if(ph==="pre"){bowH(24,cy,17,-3,sy);let [a1,l1]=to(Lsh,[24,cy]);limb(Lsh[0],Lsh[1],a1,l1,c)}
-    else{let [a1,l1]=to(Rsh,strH);limb(Rsh[0],Rsh[1],a1,Math.max(2,l1),c);if(k==="draw")line([[24,24+hy],strH],"#efe6cc")}}}
+/* beginner, front: [arm angle, knife angle, arm len, knife scale] in screen angles per key */
+const BEG_S={
+  up:[-.85,.35,7.5,.95],hit:[.35,.12,10.5,1.3],follow:[.25,.14,9.2,1.15],rest:[.12,.18,9,1.0],   // front stab: draw back to waist, thrust straight forward
+  s_wind:[-1.75,-2.0,9.5,1.1],s_thrust:[.2,.02,10.5,1.25],s_hold:[.25,.08,9.5,1.15],s_rest:[.1,.2,9,1.0]};   // v24j Slash: dash thrust
 /* a tapered crescent swoosh along a quadratic curve */
 function swoosh(p0,cp,p1,th,cols,t0=0,t1=1){const o=[];for(let t=t0;t<=t1;t+=.01){const u=1-t,x=u*u*p0[0]+2*u*t*cp[0]+t*t*p1[0],y=u*u*p0[1]+2*u*t*cp[1]+t*t*p1[1];
   const w=Math.max(1,Math.round(th*Math.sin(Math.PI*t)));for(let k=0;k<w;k++){const ci=Math.min(cols.length-1,Math.floor(k/w*cols.length));o.push([Math.round(x),Math.round(y-k),cols[ci]])}}return o}
 /* ---- effects in a view ---- */
 function arcV(V,sh,r,a0,a1,th,cols){const out=[];for(let a=a0;a<=a1;a+=.02)for(let k=0;k<th;k++){const q=add(sh,pj(V,a,r-k));
   const u=(a-a0)/(a1-a0),ci=Math.min(cols.length-1,Math.floor(k/th*cols.length));if(u>.15||k===0)out.push([Math.round(q[0]),Math.round(q[1]),u<.25?cols[cols.length-1]:cols[ci]])}return out}
+/* top-to-bottom slash arc: sweeps downward from aTop (high) to aBot (low), brightest & thickest at the leading bottom edge */
+function arcDown(V,sh,r,aTop,aBot,th,cols){const out=[];
+  for(let a=aTop;a>=aBot;a-=.02){const u=(aTop-a)/(aTop-aBot),w=Math.max(1,Math.round(th*(.35+.65*u)));
+    for(let k=0;k<w;k++){const q=add(sh,pj(V,a,r-k));const ci=Math.min(cols.length-1,Math.floor(k/th*cols.length));
+      out.push([Math.round(q[0]),Math.round(q[1]),u>.78&&k===0?cols[0]:u<.25?cols[cols.length-1]:cols[ci]])}}return out}
 function streak(p,dir,len,cols){const o=[];for(let k=0;k<len;k++){const c=cols[Math.min(cols.length-1,Math.floor(k/len*cols.length))];o.push([Math.round(p[0]+dir[0]*k),Math.round(p[1]+dir[1]*k),c])}return o}
-function arrowFx(p,dir,len){const o=streak(p,dir,len,[P.wood.b]);const tip=[p[0]+dir[0]*len,p[1]+dir[1]*len],n=[-dir[1],dir[0]];
-  o.push([Math.round(tip[0]),Math.round(tip[1]),P.steel.h],[Math.round(tip[0]-dir[0]+n[0]),Math.round(tip[1]-dir[1]+n[1]),P.steel.b],[Math.round(tip[0]-dir[0]-n[0]),Math.round(tip[1]-dir[1]-n[1]),P.steel.s]);
-  o.push([Math.round(p[0]+n[0]),Math.round(p[1]+n[1]),"#ffffff"],[Math.round(p[0]-n[0]),Math.round(p[1]-n[1]),"#5fa048"]);return o}
-const FIRE=["#ffffff","#fff0a0","#ffb040","#ff6a2a","#c0302a"];
+/* crisp flying arrow with subtle wind trail, bright steel arrowhead, and white/green fletching */
+function arrowFx(p,dir,len){const n=[-dir[1],dir[0]],tail=[p[0]-dir[0]*7,p[1]-dir[1]*7];
+  const o=streak(tail,dir,7,["#a8d898","#e4f8d8","#ffffff"]).concat(streak(p,dir,len,["#d8c298","#f0e2b8"]));
+  const tip=[p[0]+dir[0]*len,p[1]+dir[1]*len];
+  o.push([Math.round(tip[0]),Math.round(tip[1]),"#ffffff"],[Math.round(tip[0]+dir[0]),Math.round(tip[1]+dir[1]),P.steel.h],
+    [Math.round(tip[0]-dir[0]+n[0]),Math.round(tip[1]-dir[1]+n[1]),P.steel.b],[Math.round(tip[0]-dir[0]-n[0]),Math.round(tip[1]-dir[1]-n[1]),P.steel.s]);
+  o.push([Math.round(p[0]+n[0]),Math.round(p[1]+n[1]),"#ffffff"],[Math.round(p[0]-n[0]),Math.round(p[1]-n[1]),"#5fa048"],
+    [Math.round(p[0]+dir[0]+n[0]),Math.round(p[1]+dir[1]+n[1]),"#ffffff"],[Math.round(p[0]+dir[0]-n[0]),Math.round(p[1]+dir[1]-n[1]),"#5fa048"]);return o}
+const ARCANE=["#ffffff","#f4e0ff","#c88aff","#8c4ee0","#522298"];
+const HOLYFX=["#ffffff","#fff8cc","#ffe066","#e8a828","#b87414"];
 const r_=p=>p.map(Math.round);
 
+/* normal Knife front thrust: crisp linear piercing streak straight ahead from the knife tip */
+function thrustPx(V,a,w,len){const cols=["#7fb0ff","#cfe8ff","#ffffff"];
+  if(V===VW.S){const o=spark(19,49,"#ffffff",len>10?2:1);
+    if(len>10){o.push(...streak([19,50],[0,1],9,["#ffffff","#cfe8ff","#7fb0ff"]),...streak([17,48],[-.25,1],6,["#cfe8ff","#7fb0ff"]),...streak([21,48],[.25,1],6,["#cfe8ff","#7fb0ff"]))}
+    return o}
+  const d=Fn(V),n=[-d[1],d[0]],t0=add(add(V.R,pj(V,a,10)),pj(V,w,9.5));
+  const o=streak(t0,d,len,cols).concat(spark(...r_(add(t0,[d[0]*len,d[1]*len])),"#cfe8ff",len>10?2:1));
+  if(len>10)o.push(...streak(add(t0,[n[0],n[1]]),d,len-5,cols.slice(0,2)),...streak(add(t0,[-n[0],-n[1]]),d,len-5,cols.slice(0,2)));
+  return o}
 /* v24j Beginner Slash: a gold spear streak from the knife tip straight ahead (the front view gets a flash at the hand instead) */
 function spearPx(V,a,len){const cols=["#f2a03a","#ffd84a","#fff2a8","#ffffff"];
-  if(V===VW.S){const o=spark(17,45,"#ffffff",2);for(let i=0;i<8;i++){const aa=i/8*Math.PI*2+.2,r0=len>20?4:3,r1=len>20?11:7;o.push(...streak([17+Math.cos(aa)*r0,45+Math.sin(aa)*r0],[Math.cos(aa),Math.sin(aa)],r1-r0,["#fff2a8","#ffd84a","#f2a03a"]))}return o}   // the spear comes at the viewer: a burst at the hand
-  const d=Fn(V),n=[-d[1],d[0]],t0=add(add(V.R,pj(V,a,9)),pj(V,a+.25,9));
+  if(V===VW.S){const o=spark(17,46,"#ffffff",2);for(let i=0;i<8;i++){const aa=i/8*Math.PI*2+.2,r0=len>20?4:3,r1=len>20?11:7;o.push(...streak([17+Math.cos(aa)*r0,46+Math.sin(aa)*r0],[Math.cos(aa),Math.sin(aa)],r1-r0,["#fff2a8","#ffd84a","#f2a03a"]))}return o}   // the spear comes at the viewer: a burst at the hand
+  const d=Fn(V),n=[-d[1],d[0]],t0=add(add(V.R,pj(V,a,10)),pj(V,a,9.5));
   return streak(t0,d,len,cols).concat(streak(add(t0,n),d,len-6,cols.slice(0,3)),streak(add(t0,[-n[0],-n[1]]),d,len-6,cols.slice(0,3)),spark(...r_(add(t0,[d[0]*len,d[1]*len])),"#ffffff",2))}
 /* frames for one job: f = pose (shared by every view), fx = effects for a view */
-function ATK(job,sex){const T=Math.PI,sk=SKIP[job],F=(o,extra={})=>({...extra,atk:{...o,skip:sk}});
-  const Rv=V=>V.R,Lv=V=>V.L,tipOf=(V,a,w,l1,l2)=>add(add(Rv(V),pj(V,a,l1)),pj(V,w,l2));
+function ATK(job,sex){const T=Math.PI,sk=SKIP[job],F=(o,extra={})=>({...extra,atk:{skip:sk,...o}});
+  const Rv=V=>V.R,tipOf=(V,a,w,l1,l2)=>add(add(Rv(V),pj(V,a,l1)),pj(V,w,l2));
+  const staffOrb=(V,a,w,l,d2)=>add(staffHand(V===VW.SE?"SE":"",V,Rv(V),a,l),pj(V,w,d2));
   if(job==="beginner")return[
-    {f:F({a:2.2,over:1,k:"up"}),fx:V=>V===VW.S?spark(4,14,"#cfe8ff",2):spark(...r_(tipOf(V,2.2,2.45,9,8)),"#cfe8ff"),ms:50},   // v23d: snappy, front-loaded swing (short wind-up, long strike)
-    {f:F({a:1.0,k:"hit"},{st:1}),fx:V=>V===VW.S?swoosh([2,12],[6,46],[40,48],5,["#ffffff","#cfe8ff","#7fb0ff"]):arcV(V,Rv(V),15,.3,2.8,3,["#ffffff","#cfe8ff","#7fb0ff"]),ms:75},
-    {f:F({a:.55,k:"follow"},{st:1}),fx:V=>V===VW.S?swoosh([2,12],[6,46],[40,48],3,["#cfe8ff","#7fb0ff"],.45,1).concat(spark(42,47,"#cfe8ff",2)):arcV(V,Rv(V),15,.2,1.4,2,["#cfe8ff","#7fb0ff"]).concat(spark(...r_(add(Rv(V),pj(V,1.0,15))),"#cfe8ff")),ms:95},
-    {f:F({a:.15,k:"rest"}),fx:V=>[],ms:80},
-    /* v24i Hit & Slash: frames 4-7 are the Slash that ends every third swing (0.34 s). v24j: a dash thrust: the knife is drawn back, then
-       driven straight ahead with a gold spear streak (the dash and the long spear of light are drawn in the world, see slashDash) */
-    {f:F({a:-.7,k:"s_wind"},{bob:1}),fx:V=>V===VW.S?spark(6,30,"#fff2a8"):[],ms:70},
-    {f:F({a:1.55,k:"s_thrust"},{st:1,bob:1}),fx:V=>spearPx(V,1.55,24),ms:90},
-    {f:F({a:1.5,k:"s_hold"},{st:1}),fx:V=>spearPx(V,1.5,14),ms:100},
-    {f:F({a:.15,k:"s_rest"}),fx:V=>[],ms:80}];
-  if(job==="fighter"){const K=NGR?["#ffffff","#ffb0c4","#e0204a","#5a0a24","#b070ff"]:["#ffffff","#ffe0a0","#ff8a50","#d63a3a","#ffd27a"];return[   // v24m: the scythe costume swings a blood-red arc
-    {f:F({a:-2.6},{bob:1}),fx:V=>[],ms:260},
-    {f:F({a:2.6,over:1},{bob:-1}),fx:V=>[],ms:90},
-    {f:F({a:1.25},{st:1}),fx:V=>arcV(V,Rv(V),33,-2.4,1.5,4,K.slice(0,4)),ms:90},
-    {f:F({a:.65},{st:1,bob:1}),fx:V=>{const t=r_(tipOf(V,.65,.65,9,25));return arcV(V,Rv(V),33,.2,1.2,2,K.slice(1,3)).concat(spark(t[0],t[1],K[4],2),spark(t[0]-5,t[1]+2,K[2]),spark(t[0]+5,t[1]+2,K[2]))},ms:140},
-    {f:F({a:.3}),fx:V=>[],ms:240}]}
-  if(job==="ranger"){const bh=V=>add(Lv(V),pj(V,T/2,10));return[
-    {f:F({a:1.35,ra:1.3,rl:9,k:"nock"}),fx:V=>[],ms:200},
-    {f:F({a:T/2,ra:-1.57,rl:2,pull:1,arrow:1,k:"draw"}),fx:V=>[],ms:260},
-    {f:F({a:T/2,ra:-2.2,rl:8,k:"rel"}),fx:V=>{const d=Fn(V),p=V===VW.S?[24,50]:V===VW.N?[24,10]:add(bh(V),[d[0]*12,d[1]*12]);if(V===VW.S||V===VW.N)return arrowFx(p,d,15).concat(spark(24,V===VW.S?45:18,"#d8f0c8"));return arrowFx(p,d,16).concat(spark(...r_(add(bh(V),[d[0]*7,d[1]*7])),"#d8f0c8"))},ms:110},
-    {f:F({a:T/2,ra:-2.0,rl:8,k:"rel2"}),fx:V=>{const d=Fn(V);if(V===VW.S)return arrowFx([24,70],d,14);if(V===VW.N)return arrowFx([24,-12],d,14);return arrowFx(add(bh(V),[d[0]*33,d[1]*33]),d,14)},ms:110},
-    {f:F({a:1.3,ra:1.2,rl:9,k:"rest"}),fx:V=>[],ms:220}]}
-  if(job==="caster"){const orb=(V,a,w)=>tipOf(V,a,w,9,NGR?40:16.5);return[   // the spell leaves the staff head (the crystal staff costume is longer)
-    {f:F({a:2.4,w:2.8,over:1}),fx:V=>{const o=r_(orb(V,2.4,2.8));return spark(o[0]+2,o[1]-4,"#e0c0ff").concat(spark(o[0]-5,o[1]-1,"#c090ff"),spark(o[0]+5,o[1]+3,"#e0c0ff"))},ms:240},
-    {f:F({a:1.75,w:1.85}),fx:V=>{const d=Fn(V),o=orb(V,1.75,1.85);return ring(24,60,15,3.2,"#c090ff").concat(ring(24,60,11,2.3,"#ffd27a"),blob(...r_(add(o,[d[0]*5,d[1]*5])),3,["#ffffff","#ffd27a","#ff8a3a"]))},ms:140},
-    {f:F({a:1.65,w:1.8}),fx:V=>{const d=Fn(V),o=orb(V,1.65,1.8),c=r_(add(o,[d[0]*12,d[1]*12]));return ring(24,60,15,3.2,"#a070e0").concat(streak(add(o,[d[0]*4,d[1]*4]),d,6,["#c0302a","#ff6a2a","#ffb040"]),blob(c[0],c[1],4,FIRE))},ms:100},
-    {f:F({a:1.4,w:1.7}),fx:V=>{const d=Fn(V),o=orb(V,1.4,1.7),c=r_(add(o,[d[0]*26,d[1]*26]));return blob(c[0],c[1],5,FIRE).concat(spark(c[0]-d[0]*8-3,c[1]-d[1]*8-3,"#ffd27a"),spark(c[0]-d[0]*8+3,c[1]-d[1]*8+3,"#ff8a3a"))},ms:100},
-    {f:F({a:.35,w:3.0}),fx:V=>[],ms:240}]}
-  if(job==="support"){const head=(V,a,w)=>r_(tipOf(V,a,w,9,11));return[
-    {f:F({a:2.2,w:2.7,over:1}),fx:V=>{const h=head(V,2.2,2.7);return spark(h[0],h[1]-4,"#fff6c0")},ms:220},
-    {f:F({a:2.55,w:2.9,over:1}),fx:V=>ring(24,16,13,13,"#fff6c0",.05).concat(blob(...head(V,2.55,2.9),3,["#ffffff","#fff6c0"]),[[24,-6,"#fff6c0"],[24,-4,"#ffffff"],[13,5,"#fff6c0"],[35,5,"#fff6c0"]]),ms:160},
-    {f:F({a:2.5,w:2.85,over:1}),fx:V=>ring(24,60,17,3.4,"#ffd84a").concat(ring(24,60,12,2.4,"#a8f0a0"),cross(12,44,"#7ee07a"),cross(36,38,"#7ee07a"),cross(20,30,"#ffd84a"),cross(31,52,"#ffd84a"),spark(9,34,"#fff6c0"),spark(40,48,"#fff6c0")),ms:180},
-    {f:F({a:2.3,w:2.8,over:1}),fx:V=>ring(24,60,17,3.4,"#e0a826").concat(cross(12,38,"#7ee07a"),cross(36,32,"#7ee07a"),cross(20,24,"#ffd84a"),cross(31,46,"#ffd84a")),ms:180},
-    {f:F({a:.35,w:2.9}),fx:V=>[],ms:240}]}}
+    /* Normal knife attack (0-3): natural front stab — draw knife back at waist, thrust straight forward, follow-through, recover */
+    {f:F({a:-.5,w:1.45,len:8,k:"up"}),fx:V=>V===VW.S?spark(9,39,"#cfe8ff"):spark(...r_(tipOf(V,-.5,1.45,8,9.5)),"#cfe8ff"),ms:55},
+    {f:F({a:1.55,w:1.57,len:10,k:"hit"},{st:1,bob:1}),fx:V=>thrustPx(V,1.55,1.57,15),ms:85},
+    {f:F({a:1.25,w:1.48,len:9.5,k:"follow"},{st:1}),fx:V=>thrustPx(V,1.25,1.48,8),ms:85},
+    {f:F({a:.2,w:.45,len:9,k:"rest"}),fx:V=>[],ms:75},
+    /* v24i Hit & Slash: frames 4-7 are the Slash that ends every third swing (0.34 s). v24j: a dash thrust with a gold spear streak */
+    {f:F({a:-.7,w:1.5,len:8.5,k:"s_wind"},{bob:1}),fx:V=>V===VW.S?spark(6,30,"#fff2a8"):[],ms:70},
+    {f:F({a:1.55,w:1.57,len:10,k:"s_thrust"},{st:1,bob:1}),fx:V=>spearPx(V,1.55,24),ms:90},
+    {f:F({a:1.5,w:1.55,len:9.5,k:"s_hold"},{st:1}),fx:V=>spearPx(V,1.5,14),ms:100},
+    {f:F({a:.15,w:.4,len:9,k:"s_rest"}),fx:V=>[],ms:80}];
+  if(job==="fighter"){const K=NGR?["#ffffff","#ffb0c4","#e0204a","#5a0a24","#b070ff"]:["#ffffff","#ffe8b0","#ff9858","#d63a3a","#ffd27a"];return[
+    /* Sword + Shield (or 2H Scythe with NGR): raise sword high overhead & shield across chest -> top-to-bottom cleave -> low impact -> recover */
+    {f:F({a:2.75,w:3.1,over:1,gd:1},{bob:-1}),fx:V=>spark(...r_(tipOf(V,2.75,3.1,9,NGR?28:22)),K[0]),ms:150},
+    {f:F({a:1.42,w:1.36,gd:1},{st:1}),fx:V=>V===VW.S?swoosh([10,4],[4,29],[13,52],5,K.slice(0,4)):arcDown(V,Rv(V),32,2.9,.95,4,K.slice(0,4)),ms:95},
+    {f:F({a:.62,w:.55,gd:1},{st:1,bob:1}),fx:V=>{const t=r_(tipOf(V,.62,.55,9,24));
+      return (V===VW.S?swoosh([10,4],[4,29],[13,52],3,K.slice(1,3),.45,1):arcDown(V,Rv(V),32,1.75,.45,2,K.slice(1,3))).concat(spark(t[0],t[1],K[4],2),spark(t[0]-4,t[1]+2,K[2]),spark(t[0]+4,t[1]+2,K[2]))},ms:115},
+    {f:F({a:.48,w:.45,gd:1},{st:1}),fx:V=>spark(...r_(tipOf(V,.48,.45,9,24)),K[4]),ms:110},
+    {f:F({a:.25,w:.35,gd:.4}),fx:V=>[],ms:170}]}
+  if(job==="ranger"){
+    const shot0=V=>V===VW.S?[33,46]:V===VW.SE?[44,37]:V===VW.E?[41,30]:V===VW.NE?[45,23]:[10,9];
+    const spark0=V=>V===VW.S?[33,43]:V===VW.SE?[41,35]:V===VW.E?[38,30]:V===VW.NE?[42,25]:[10,12];
+    return[
+    /* Bow: hold bow straight upright -> pull string back with nocked arrow -> release arrow straight out -> arrow flies -> recover */
+    {f:F({k:"nock"}),fx:V=>[],ms:130},
+    {f:F({k:"draw"},{st:1}),fx:V=>spark(...spark0(V),"#e4f8d8"),ms:200},
+    {f:F({k:"rel"},{st:1}),fx:V=>{const d=Fn(V),p=shot0(V);return arrowFx(p,d,15).concat(spark(...spark0(V),"#ffffff",1))},ms:100},
+    {f:F({k:"rel2"}),fx:V=>{const d=Fn(V),p=shot0(V);return arrowFx(add(p,[d[0]*17,d[1]*17]),d,14)},ms:100},
+    {f:F({k:"rest"}),fx:V=>[],ms:150}]}
+  if(job==="caster"){const orb=(V,a,w,l)=>staffOrb(V,a,w,l,NGR?40:16.5);return[
+    /* Magic Staff: hold staff upright & extend arm forward to cast (f1 = casting hold pose) */
+    {f:F({a:1.25,w:2.98,len:8.5}),fx:V=>{const o=r_(orb(V,1.25,2.98,8.5));return spark(o[0]+2,o[1]-3,"#e8d0ff").concat(spark(o[0]-4,o[1]+1,"#c090ff"))},ms:160},
+    {f:F({a:1.72,w:2.75,len:10}),fx:V=>{const d=Fn(V),o=orb(V,1.72,2.75,10);return ring(24,60,15,3.2,"#c090ff").concat(ring(24,60,11,2.3,"#ffd27a"),blob(...r_(add(o,[d[0]*3,d[1]*3])),3,ARCANE.slice(0,3)))},ms:160},
+    {f:F({a:1.8,w:2.65,len:10.5},{st:1}),fx:V=>{const d=Fn(V),o=orb(V,1.8,2.65,10.5),c=r_(add(o,[d[0]*12,d[1]*12]));return ring(24,60,15,3.2,"#a070e0").concat(streak(add(o,[d[0]*3,d[1]*3]),d,8,["#7038b0","#c88aff","#f4e0ff"]),blob(c[0],c[1],4,ARCANE))},ms:110},
+    {f:F({a:1.65,w:2.75,len:9.5}),fx:V=>{const d=Fn(V),o=orb(V,1.65,2.75,9.5),c=r_(add(o,[d[0]*25,d[1]*25]));return blob(c[0],c[1],4,ARCANE).concat(spark(c[0]-d[0]*7-2,c[1]-d[1]*7-2,"#e8d0ff"),spark(c[0]-d[0]*7+2,c[1]-d[1]*7+2,"#c090ff"))},ms:100},
+    {f:F({a:.45,w:3.08,len:8.5}),fx:V=>[],ms:170}]}
+  if(job==="support"){const MK=["#ffffff","#fff6c0","#ffd84a","#e0a826"],orb=(V,a,w,l)=>staffOrb(V,a,w,l,16.5);return[
+    /* Mace melee attack (0-4): top-to-bottom smash similar to Sword, raising Grace Aegis shield to guard */
+    {f:F({a:2.75,w:3.08,over:1,gd:1},{bob:-1}),fx:V=>spark(...r_(tipOf(V,2.75,3.08,9,13)),"#fff6c0"),ms:150},
+    {f:F({a:1.42,w:1.35,gd:1},{st:1}),fx:V=>V===VW.S?swoosh([11,10],[5,30],[14,49],4,MK):arcDown(V,Rv(V),21,2.85,.95,3,MK),ms:95},
+    {f:F({a:.58,w:.52,gd:1},{st:1,bob:1}),fx:V=>{const t=r_(tipOf(V,.58,.52,9,13));
+      return (V===VW.S?swoosh([11,10],[5,30],[14,49],2,MK.slice(1,4),.45,1):arcDown(V,Rv(V),21,1.75,.45,2,MK.slice(1,4))).concat(spark(t[0],t[1],"#ffd84a",2),spark(t[0]-4,t[1]+2,"#fff6c0"),spark(t[0]+4,t[1]+2,"#fff6c0"))},ms:115},
+    {f:F({a:.45,w:.42,gd:1},{st:1}),fx:V=>spark(...r_(tipOf(V,.45,.42,9,13)),"#fff6c0"),ms:110},
+    {f:F({a:.25,w:.35,gd:.4}),fx:V=>[],ms:170},
+    /* Holy Magic Staff cast / Edict of Radiance (5-9): hold holy staff upright & extend forward to cast (f6 = casting hold pose) */
+    {f:F({a:1.25,w:2.98,len:8.5,holy:1,skip:"R"}),fx:V=>{const o=r_(orb(V,1.25,2.98,8.5));return spark(o[0]+2,o[1]-3,"#fff6c0").concat(spark(o[0]-4,o[1]+1,"#ffd84a"))},ms:160},
+    {f:F({a:1.72,w:2.75,len:10,holy:1,skip:"R"}),fx:V=>{const d=Fn(V),o=orb(V,1.72,2.75,10);return ring(24,60,16,3.2,"#ffd84a").concat(ring(24,60,11,2.3,"#fff6c0"),blob(...r_(add(o,[d[0]*3,d[1]*3])),3,HOLYFX.slice(0,3)))},ms:160},
+    {f:F({a:1.8,w:2.65,len:10.5,holy:1,skip:"R"},{st:1}),fx:V=>{const d=Fn(V),o=orb(V,1.8,2.65,10.5),c=r_(add(o,[d[0]*12,d[1]*12]));return ring(24,60,16,3.2,"#e0a826").concat(streak(add(o,[d[0]*3,d[1]*3]),d,8,["#e0a826","#ffd84a","#ffffff"]),blob(c[0],c[1],4,HOLYFX),cross(c[0],c[1],"#ffe066"))},ms:110},
+    {f:F({a:1.65,w:2.75,len:9.5,holy:1,skip:"R"}),fx:V=>{const d=Fn(V),o=orb(V,1.65,2.75,9.5),c=r_(add(o,[d[0]*25,d[1]*25]));return blob(c[0],c[1],4,HOLYFX).concat(cross(c[0],c[1],"#fff6c0"),spark(c[0]-d[0]*7-2,c[1]-d[1]*7-2,"#ffd84a"))},ms:100},
+    {f:F({a:.45,w:3.08,len:8.5,holy:1,skip:"R"}),fx:V=>[],ms:170}]}}
 
 /* one frame on a wide stage; the sprite sits in the middle so effects fit in every direction */
 function stage(spr,fx,k,flip){const SW=120,SH=112,ox=36,oy=26,c=document.createElement("canvas");c.width=SW*k;c.height=SH*k;const g=c.getContext("2d");
@@ -8509,10 +8635,12 @@ function drawHeroPx(c,X,Y,sc,o){
   let kind="idle",i=0;
   if(c.dead){const dt=Math.max(0,T-(c.dieAt||0));kind="die";i=dt<.15?0:dt<.4?1:dt<.55?2:dt<.7?5:dt<.85?4:3}
   else if(physCast(c))kind="atk";
-  else if(c.casting){kind="atk";i=L.job==="caster"||L.job==="support"?1:0}
+  else if(c.casting){kind="atk";i=L.job==="support"?6:L.job==="caster"?1:0}
   else if(c.moving&&!c.sit){kind="walk";i=Math.floor((c.phase||0)/TAU*4)%4}
-  else if(c.poseT>0){const u=Math.max(0,Math.min(.999,1-c.poseT/(c.poseD||.36)));   // v24i: the Beginner has two swings in one list: Hit = frames 0-3, Slash = 4-7
-    const i0=L.job==="beginner"&&c.slash?4:0,i1=L.job==="beginner"&&!c.slash?4:ms.length,sg=ms.slice(i0,i1),tot=sg.reduce((a,b)=>a+b,0);let acc=0;kind="atk";
+  else if(c.poseT>0){const u=Math.max(0,Math.min(.999,1-c.poseT/(c.poseD||.36)));   // Beginner: Hit 0-3, Slash 4-7; Supporter: Mace smash 0-4, Holy staff cast 5-9
+    const i0=L.job==="beginner"&&c.slash?4:L.job==="support"&&c.pose==="cast"?5:0;
+    const i1=L.job==="beginner"&&!c.slash?4:L.job==="support"&&c.pose!=="cast"?5:ms.length;
+    const sg=ms.slice(i0,i1),tot=sg.reduce((a,b)=>a+b,0);let acc=0;kind="atk";
     for(i=0;i<sg.length-1;i++){acc+=sg[i];if(u*tot<acc)break}i+=i0}
   else if(c.hurtT>0){kind="hit";i=c.hurtT>.28?0:1}
   else if(c.sit){kind="sit";i=!o.still&&(T+(c.seed||0))%4<.14?1:0}
