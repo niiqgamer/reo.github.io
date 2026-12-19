@@ -388,7 +388,7 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 #errBox #errMsg{color:var(--ink2);word-break:break-word}
 #errBox div{display:flex;gap:6px;justify-content:flex-end}
 @media (pointer:coarse){
-  .panel,#hotbar,#menu,.chat-pill{-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+  .panel,#hotbar,#menu,.chat-pill,#mobBar{-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
   :root{--panel:rgba(250,248,244,.96)}
 }
 @media (pointer:coarse) and (prefers-color-scheme:dark){:root:not([data-theme="light"]){--panel:rgba(18,20,38,.94)}}
@@ -453,7 +453,7 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 #fxTip .fta{float:left;width:40px;height:40px;margin:0 9px 2px 0;border-radius:10px;display:grid;place-items:center;background:var(--c);box-shadow:inset 0 -4px 8px rgba(0,0,0,.25)}#fxTip .fta svg{width:32px;height:32px}#fxTip b{display:block;font-size:13.5px}#fxTip em{font-style:normal;font-size:11px;font-weight:700;padding:0 6px;border-radius:7px;margin-left:6px;background:rgba(60,170,110,.18);color:#1d7a46}#fxTip em.deb{background:rgba(211,48,74,.16);color:#c0283e}
 #fxTip .ft{color:var(--ink2);font-size:11.5px;margin-top:3px;font-variant-numeric:tabular-nums}
 .mo-st{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:4px}.mo-st:empty{display:none}
-.mo-st span{display:inline-flex;align-items:center;gap:5px;padding:1px 9px 1px 1px;border-radius:15px;background:linear-gradient(#2a2e52,#14162e);border:1px solid rgba(243,210,122,.55);color:#fff;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;cursor:pointer;pointer-events:auto}
+.mo-st span{display:inline-flex;align-items:center;gap:5px;padding:1px 9px 1px 1px;border-radius:15px;background:var(--mo-st-bg,linear-gradient(#2a2e52,#14162e));border:1px solid var(--mo-st-bd,rgba(243,210,122,.55));color:var(--mo-st-ink,#fff);font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;cursor:pointer;pointer-events:auto}
 .mo-st i{position:relative;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--c);box-shadow:inset 0 -3px 5px rgba(0,0,0,.3)}.mo-st i svg{width:26px;height:26px;position:relative;z-index:1}
 .mo-st u{position:absolute;inset:0;border-radius:50%;z-index:2;background:conic-gradient(rgba(8,10,30,.55) var(--p,0deg),transparent 0)}
 .mo-st i{width:16px;height:16px;border-radius:50%;display:grid;place-items:center;background:var(--c)}.mo-st i svg{width:10px;height:10px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -715,78 +715,266 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 @media (max-width:420px){.au-brand h1{font-size:24px}.au-card{padding:14px 13px 16px}}
 @media (max-height:640px){.au-gem{display:none}.au-brand h1{margin-top:0}}
 @media (prefers-reduced-motion:reduce){.au-bg i,.au-gem{animation:none}}
-/* ==== v20.17 character creator (same look as the login screen) ==== */
-#cc{position:fixed;inset:0;z-index:305;overflow:auto;padding:max(14px,env(safe-area-inset-top)) 0 max(16px,env(safe-area-inset-bottom));
+/* ==== v25b character creator (Tablet interface matching My Tablet) ==== */
+#cc{position:fixed;inset:0;z-index:305;overflow:hidden;display:flex;align-items:center;justify-content:center;
+ padding:max(10px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));
  background:radial-gradient(120% 90% at 50% -10%,#2f2480 0%,#171c4a 42%,#070a1c 100%);color:#eef0fb;
  font-family:Kanit,"Noto Sans Thai","Noto Sans JP",Tahoma,system-ui,sans-serif;-webkit-user-select:none;user-select:none}
 #cc.hidden{display:none !important}
 #cc button{font:inherit}
-#cc button:focus-visible,#cc input:focus-visible{outline:2px solid #bfb2ff;outline-offset:2px}
-.cc-note{margin:8px 0 0;font-size:12px;color:#9aa0cc}
-.cc-wrap{position:relative;width:min(980px,100%);margin:0 auto;padding:0 16px;display:flex;flex-direction:column;gap:14px}
-.cc-head{display:flex;align-items:center;gap:12px}
-.cc-gem{width:30px;height:38px;flex:none;filter:drop-shadow(0 0 10px rgba(160,140,255,.8))}
-.cc-head h1{margin:0;font-size:24px;font-weight:600;color:#f3f0ff;text-shadow:0 0 18px rgba(170,150,255,.65);line-height:1.2}
-.cc-head p{margin:0;font-size:13px;color:#cfd3f4}
-.cc-head small{color:#e9c46a;font-size:12px;letter-spacing:.03em}
-.cc-grid{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:14px;align-items:start}
-.cc-stage{position:sticky;top:0;display:flex;flex-direction:column;gap:10px}
-.cc-view{position:relative;border-radius:14px;overflow:hidden;background:radial-gradient(90% 70% at 50% 85%,rgba(126,104,255,.35),transparent 70%),linear-gradient(#0d1130,#151a44);border:1px solid rgba(170,160,255,.2)}
-.cc-view canvas{display:block;width:100%;height:auto;aspect-ratio:36/38}
-.cc-plate{position:absolute;left:50%;top:10px;transform:translateX(-50%);padding:3px 14px;border-radius:999px;background:rgba(0,0,0,.45);border:1px solid rgba(233,196,106,.45);color:#ffe39a;font-size:14px;font-weight:500;white-space:nowrap;max-width:80%;overflow:hidden;text-overflow:ellipsis}
-.cc-plate.empty{color:#8f95c4;border-color:rgba(170,160,255,.25)}
-.cc-turn{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:1px solid rgba(170,160,255,.35);background:rgba(5,7,25,.55);color:#e9e6ff;font-size:24px;line-height:1;cursor:pointer;padding:0}
+#cc button:focus-visible,#cc input:focus-visible{outline:2px solid #8f7bd8;outline-offset:2px}
+.cc-tab{--fc:#c9b9ea;--fr:#9482c6;--fbg:var(--fc);--sc:#2e386c;--sp:radial-gradient(rgba(255,255,255,.1) 1px,transparent 1.7px) 0 0/22px 22px;--tt:#fff;--tb:color-mix(in srgb,var(--sc),#fff 20%);--tbs:color-mix(in srgb,var(--sc),#000 35%);
+ position:relative;z-index:2;width:min(1140px,100%);height:min(710px,100%);display:flex;flex-direction:column;gap:0;
+ padding:10px 18px 20px;border-radius:44px;background:var(--fbg);border:8px solid transparent;
+ box-shadow:0 0 0 3px var(--fr),0 6px 0 3px color-mix(in srgb,var(--fr),#000 18%),0 30px 70px rgba(8,6,30,.65);animation:ccTabIn .32s cubic-bezier(.2,.9,.3,1.04) both}
+@keyframes ccTabIn{from{opacity:0;transform:translateY(26px) scale(.96)}}
+.cc-tab::before{content:"";position:absolute;top:-8px;left:22%;right:22%;height:4px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,transparent,#f4edff 12%,#f4edff 88%,transparent)}
+.cc-tab::after{content:"";position:absolute;bottom:-6px;left:50%;width:120px;height:4px;margin-left:-60px;border-radius:3px;background:#efe6ff;box-shadow:0 1px 0 #8e7cc0}
+.cc-tab-bg{position:absolute;inset:0;border-radius:36px;pointer-events:none;background:var(--sp),linear-gradient(180deg,color-mix(in srgb,var(--sc),#fff 12%),var(--sc) 60%,color-mix(in srgb,var(--sc),#000 10%));box-shadow:inset 0 0 0 2px rgba(255,255,255,.1),inset 0 10px 24px rgba(255,255,255,.06)}
+.cc-thead{position:relative;z-index:2;display:flex;align-items:center;gap:10px;min-height:52px;flex:none;padding:0 4px 8px}
+.cc-gem{width:28px;height:36px;flex:none;filter:drop-shadow(0 0 10px rgba(175,155,255,.85))}
+.cc-tinfo{min-width:0;display:flex;flex-direction:column;gap:1px}
+.cc-tinfo h1{margin:0;font-size:21px;font-weight:800;color:var(--tt);letter-spacing:.01em;text-shadow:0 2px 0 rgba(10,8,40,.35);line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cc-tinfo p{margin:0;font-size:12px;color:rgba(235,232,255,.82);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cc-tright{margin-left:auto;display:flex;align-items:center;gap:8px;flex:none}
+.cc-lang{display:flex;gap:3px;padding:3px;border-radius:12px;background:rgba(10,12,38,.45);border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 3px rgba(0,0,0,.25)}
+.cc-lang button{border:0;background:none;color:rgba(230,228,255,.8);font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:9px;cursor:pointer;transition:background .12s,color .12s}
+.cc-lang button:hover{color:#fff;background:rgba(255,255,255,.1)}
+.cc-lang button.on{background:linear-gradient(180deg,#fffaf5,#ece4f8);color:#3a2f55;box-shadow:0 2px 0 rgba(10,8,40,.3)}
+.cc-close{width:36px;height:36px;border-radius:50%;border:0;background:linear-gradient(color-mix(in srgb,var(--tb),#fff 10%),var(--tb));color:var(--tt);font-size:22px;line-height:1;cursor:pointer;box-shadow:0 3px 0 var(--tbs),inset 0 1px 0 rgba(255,255,255,.22)}
+.cc-close:hover{filter:brightness(1.15)}
+.cc-tscr{position:relative;z-index:1;flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(270px,330px) minmax(0,1fr);gap:14px;--ti:#3d3354;--ti2:#7b6f90;--tl:#eadfd4;--tp:#5b4a80;--card:#fff;color:var(--ti)}
+/* Left stage card (matches .tb-card) */
+.cc-card{display:flex;flex-direction:column;gap:9px;min-height:0;border-radius:24px;padding:12px;
+ background:linear-gradient(170deg,#cdbfe9,#e9d9ec 55%,#f6e6e8);box-shadow:0 4px 0 rgba(20,14,50,.25),inset 0 1px 0 rgba(255,255,255,.6)}
+.cc-sex{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;flex:none}
+.cc-sex button{display:flex;align-items:center;justify-content:center;gap:6px;height:38px;border-radius:12px;border:0;background:rgba(255,255,255,.68);color:#4f416e;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 2px 0 rgba(70,50,110,.18)}
+.cc-sex button i{font-style:normal;font-size:16px}
+.cc-sex button:hover{background:rgba(255,255,255,.9)}
+.cc-sex button.on{background:var(--tp);color:#fff;box-shadow:0 2px 0 #3a2d5a}
+.cc-view{position:relative;flex:1 1 auto;min-height:200px;border-radius:18px;overflow:hidden;display:flex;align-items:center;justify-content:center;
+ background:radial-gradient(90% 70% at 50% 82%,rgba(148,124,255,.38),transparent 70%),linear-gradient(180deg,#1a1f4c,#272d66 65%,#1e2454);
+ border:2px solid rgba(255,255,255,.55);box-shadow:inset 0 8px 24px rgba(10,12,40,.35)}
+.cc-view canvas{display:block;width:100%;height:100%;object-fit:contain}
+.cc-plate{position:absolute;left:50%;top:10px;transform:translateX(-50%);padding:3px 14px;border-radius:999px;background:rgba(12,14,42,.65);border:1px solid rgba(246,214,126,.65);color:#ffe89e;font-size:13.5px;font-weight:700;white-space:nowrap;max-width:82%;overflow:hidden;text-overflow:ellipsis}
+.cc-plate.empty{color:#aab0dc;border-color:rgba(190,180,255,.35)}
+.cc-turn{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(12,16,48,.58);color:#fff;font-size:22px;line-height:1;cursor:pointer;padding:0;display:grid;place-items:center}
+.cc-turn:hover{background:rgba(91,74,128,.85)}
 .cc-turn.l{left:8px}.cc-turn.r{right:8px}
-.cc-side{display:flex;flex-direction:column;gap:10px}
-.cc-tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:4px;background:rgba(0,0,0,.32);padding:4px;border-radius:13px}
-.cc-tabs button{border:0;background:none;color:#b8bde0;font-size:14px;font-weight:500;min-height:40px;border-radius:10px;cursor:pointer}
-.cc-tabs button.on{background:linear-gradient(120deg,#6e58e8,#4a7ae0);color:#fff;box-shadow:0 4px 14px rgba(90,80,230,.45)}
-.cc-sum{display:flex;flex-wrap:wrap;gap:6px}
-.cc-sum span{font-size:12px;color:#cfd3f4;background:rgba(255,255,255,.06);border:1px solid rgba(170,160,255,.2);border-radius:999px;padding:2px 10px}
-.cc-sec{padding:12px 0;border-top:1px solid rgba(170,160,255,.15)}
-.cc-sec:first-child{border-top:0;padding-top:0}
-.cc-sec h2{display:flex;align-items:center;gap:8px;margin:0 0 9px;font-size:14.5px;font-weight:500;color:#dfe2fa}
-.cc-sec h2 b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:linear-gradient(120deg,#6e58e8,#4a7ae0);font-size:12px;font-weight:600;color:#fff;flex:none}
-.cc-sec h2 em{font-style:normal;margin-left:auto;font-size:12.5px;color:#e9c46a;font-weight:400}
-.cc-sex{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.cc-sex button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:12px;border:1px solid rgba(170,160,255,.3);background:#0d1130;color:#cfd3f4;font-size:15px;font-weight:500;cursor:pointer}
-.cc-sex button i{font-style:normal;font-size:18px}
-.cc-sex button.on{border-color:#8f7ef0;background:linear-gradient(120deg,rgba(110,88,232,.5),rgba(74,122,224,.4));color:#fff;box-shadow:0 0 0 3px rgba(143,126,240,.25)}
-.cc-hair{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
-.cc-hair button{position:relative;padding:0;border-radius:12px;border:1px solid rgba(170,160,255,.25);background:#0d1130;cursor:pointer;overflow:hidden;aspect-ratio:1}
-.cc-hair canvas{display:block;width:100%;height:100%}
-.cc-hair button.on{border-color:#e9c46a;box-shadow:0 0 0 2px rgba(233,196,106,.55)}
-.cc-hair button span{position:absolute;left:0;right:0;bottom:0;font-size:10.5px;line-height:1.5;color:#dfe2fa;background:linear-gradient(transparent,rgba(5,7,25,.9));text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 2px}
-.cc-sw{display:flex;flex-wrap:wrap;gap:9px}
-.cc-sw button{width:38px;height:38px;border-radius:50%;border:2px solid rgba(255,255,255,.18);cursor:pointer;padding:0;background:var(--c);box-shadow:inset 0 -6px 10px rgba(0,0,0,.25),inset 0 4px 6px rgba(255,255,255,.35)}
-.cc-sw button.on{border-color:#ffe39a;box-shadow:0 0 0 3px rgba(233,196,106,.45),inset 0 -6px 10px rgba(0,0,0,.25),inset 0 4px 6px rgba(255,255,255,.35)}
-.cc-suit{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-.cc-suit button{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 4px 7px;border-radius:12px;border:1px solid rgba(170,160,255,.25);background:#0d1130;color:#cfd3f4;font-size:12px;cursor:pointer;min-height:70px}
-.cc-suit button i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--a) 0 55%,var(--b) 55% 100%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.35),inset 0 3px 5px rgba(255,255,255,.35)}
-.cc-suit button.on{border-color:#e9c46a;color:#fff;box-shadow:0 0 0 2px rgba(233,196,106,.55)}
-.cc-suit button small{font-size:10px;color:#e9c46a;line-height:1}
-.cc-name{display:flex;gap:8px}
-.cc-name input{flex:1;min-width:0;height:46px;border-radius:11px;border:1px solid rgba(170,160,255,.35);background:#0d1130;color:#fff;font:inherit;font-size:16px;padding:0 13px;outline:none;-webkit-user-select:text;user-select:text}
-.cc-name input:focus{border-color:#8f7ef0;box-shadow:0 0 0 3px rgba(143,126,240,.28)}
-.cc-name input.bad{border-color:#e8475f}
-.cc-dice{width:46px;height:46px;flex:none;border-radius:11px;border:1px solid rgba(170,160,255,.35);background:rgba(255,255,255,.06);color:#e9c46a;font-size:20px;cursor:pointer}
-.cc-hint{display:flex;justify-content:space-between;gap:8px;margin-top:6px;font-size:11.5px;color:#9aa0cc}
-.cc-hint .err{color:#ffc2cb}
-.cc-foot{display:grid;grid-template-columns:auto 1fr;gap:10px;margin-top:14px}
-.cc-foot.e{grid-template-columns:auto auto 1fr}
-.cc-rand{height:50px;padding:0 16px;border-radius:13px;border:1px solid rgba(170,160,255,.35);background:rgba(255,255,255,.06);color:#dfe2fa;font-weight:500;cursor:pointer}
-#cc .au-go{margin-top:0}
-#cc .au-go:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
-@media (max-width:760px){
- .cc-grid{grid-template-columns:1fr}
- .cc-stage{position:relative;flex-direction:row;align-items:stretch}
- .cc-view{flex:0 0 48%}
- .cc-side{flex:1;min-width:0}
- .cc-hair{grid-template-columns:repeat(4,minmax(0,1fr))}
- .cc-head h1{font-size:21px}
- .cc-turn{width:32px;height:32px;font-size:20px}
+.cc-tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:4px;background:rgba(70,54,110,.15);padding:3px;border-radius:12px;flex:none}
+.cc-tabs button{border:0;background:none;color:#524472;font-size:13px;font-weight:700;height:34px;border-radius:9px;cursor:pointer}
+.cc-tabs button.on{background:#fff;color:#3d3354;box-shadow:0 2px 0 rgba(60,46,96,.2)}
+.cc-sum{display:flex;flex-wrap:wrap;gap:5px;flex:none}
+.cc-sum span{font-size:11.5px;font-weight:600;color:#4a3d68;background:rgba(255,255,255,.65);border-radius:999px;padding:2px 9px}
+/* Right customization page card (matches .tb-main) */
+.cc-main{display:flex;flex-direction:column;min-width:0;min-height:0;border-radius:24px;padding:14px 18px 12px;
+ background:linear-gradient(#fffaf5,#f9efe7);box-shadow:0 4px 0 rgba(20,14,50,.25),inset 0 1px 0 #fff}
+.cc-cats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;flex:none;padding-bottom:10px;border-bottom:1.5px solid var(--tl)}
+.cc-cat{display:flex;align-items:center;justify-content:center;gap:5px;height:36px;padding:0 8px;border-radius:12px;border:0;background:#efe5ea;color:#5d5072;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;overflow:hidden;transition:transform .1s,background .12s}
+.cc-cat:hover{background:#e6d9e4}
+.cc-cat.on{background:var(--tp);color:#fff;box-shadow:0 3px 0 #3a2d5a}
+.cc-cat small{font-size:10.5px;font-weight:600;opacity:.82;padding:1px 5px;border-radius:999px;background:rgba(0,0,0,.08)}
+.cc-cat.on small{background:rgba(255,255,255,.2)}
+.cc-body{flex:1 1 auto;min-height:0;overflow:hidden;padding:12px 2px 6px}
+.cc-sec{margin-bottom:14px}
+.cc-sec:last-child{margin-bottom:0}
+.cc-sh{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:14px;font-weight:800;color:var(--ti)}
+.cc-sh em{font-style:normal;margin-left:auto;font-size:12.5px;font-weight:700;color:var(--tp);background:rgba(91,74,128,.1);padding:2px 10px;border-radius:999px}
+.cc-sh em.muted-b{color:var(--ti2);background:rgba(120,110,140,.12)}
+/* Visual thumbnail grid (Hairstyles 5x2, Faces 5x2) */
+.cc-tgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.cc-tile{position:relative;display:flex;flex-direction:column;align-items:center;padding:4px 4px 22px;border-radius:14px;
+ border:2px solid #e7d9cd;background:#fffcf9;cursor:pointer;overflow:hidden;box-shadow:0 3px 0 #e5d4c6;transition:transform .1s,border-color .12s}
+.cc-tile:hover{border-color:#b5a1de;transform:translateY(-1px)}
+.cc-tile.on{border-color:var(--tp);background:#f5effd;box-shadow:0 3px 0 #c9b8e6,0 0 0 2px rgba(91,74,128,.22)}
+.cc-tile canvas{display:block;width:auto;max-width:100%;max-height:82px;aspect-ratio:1/0.92;margin:0 auto;pointer-events:none}
+.cc-tile span{position:absolute;left:2px;right:2px;bottom:3px;font-size:11px;font-weight:700;line-height:1.25;color:var(--ti);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 3px}
+.cc-tile.on span{color:var(--tp)}
+/* Beginner Hats 4-card grid */
+.cc-hgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.cc-hgrid .cc-tile{padding:8px 6px 28px}
+.cc-hgrid .cc-tile canvas{aspect-ratio:1/0.96;max-height:122px}
+.cc-hgrid .cc-tile span{font-size:12px;bottom:6px}
+/* Color swatches (10 hair / 10 eye colors) */
+.cc-sw{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:7px;transition:opacity .15s}
+.cc-sw.dis{opacity:.38;pointer-events:none}
+.cc-sw button{position:relative;width:100%;aspect-ratio:1;max-width:44px;margin:0 auto;border-radius:50%;border:2.5px solid rgba(90,74,120,.22);cursor:pointer;padding:0;
+ background:var(--c);box-shadow:inset 0 -5px 9px rgba(0,0,0,.22),inset 0 4px 6px rgba(255,255,255,.42),0 2px 4px rgba(20,14,40,.16);transition:transform .1s}
+.cc-sw button:hover{transform:scale(1.08)}
+.cc-sw button.on{border-color:#fff;box-shadow:0 0 0 3px var(--tp),inset 0 -5px 9px rgba(0,0,0,.22),inset 0 4px 6px rgba(255,255,255,.42)}
+.cc-eyehint{margin:6px 0 0;font-size:12px;font-weight:600;color:var(--ti2)}
+/* Skin tones grid (6 natural on one row + 4 fantasy/cosmic on one row) */
+.cc-skgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.cc-skgrid.nat{grid-template-columns:repeat(6,minmax(0,1fr))}
+.cc-skgrid.fan{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cc-skbtn{display:flex;flex-direction:column;align-items:center;gap:6px;padding:9px 6px 8px;border-radius:14px;border:2px solid #e7d9cd;
+ background:#fffcf9;color:var(--ti);font-size:11.5px;font-weight:700;cursor:pointer;box-shadow:0 3px 0 #e5d4c6;transition:transform .1s,border-color .12s}
+.cc-skbtn:hover{border-color:#b5a1de;transform:translateY(-1px)}
+.cc-skbtn.on{border-color:var(--tp);background:#f5effd;color:var(--tp);box-shadow:0 3px 0 #c9b8e6,0 0 0 2px rgba(91,74,128,.22)}
+.cc-skorb{width:38px;height:38px;border-radius:50%;border:2px solid rgba(40,26,64,.22);background:var(--c);box-shadow:inset 0 -5px 8px rgba(0,0,0,.22),inset 0 4px 6px rgba(255,255,255,.38)}
+.cc-skorb.pair{background:linear-gradient(135deg,var(--a) 0 52%,var(--b) 52% 100%);box-shadow:inset 0 -5px 8px rgba(0,0,0,.22),inset 0 4px 6px rgba(255,255,255,.35),0 2px 5px rgba(20,14,40,.14)}
+.cc-skorb.metallic{background:linear-gradient(135deg,#ffffff 0%,#e2e8f6 26%,#8b97b6 50%,#f6f9ff 72%,#626e8e 100%);border-color:#687494;box-shadow:0 0 8px rgba(185,205,245,.65),inset 0 2px 4px rgba(255,255,255,.85),inset 0 -3px 6px rgba(40,50,78,.35)}
+.cc-skbtn span{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cc-note{margin:8px 0 0;font-size:12px;color:var(--ti2)}
+/* Pinned tablet footer: Name + Randomise + Start Adventure */
+.cc-footbar{flex:none;margin-top:8px;padding-top:10px;border-top:1.5px solid var(--tl);display:flex;flex-direction:column;gap:8px}
+.cc-namerow{display:flex;align-items:center;gap:8px}
+.cc-namelbl{flex:none;font-size:13px;font-weight:800;color:var(--ti)}
+.cc-name{flex:1 1 auto;min-width:0;display:flex;gap:6px}
+.cc-name input{flex:1;min-width:0;height:40px;border-radius:11px;border:1.5px solid #d9cbbd;background:#fff;color:var(--ti);font:inherit;font-size:15px;font-weight:700;padding:0 12px;outline:none;-webkit-user-select:text;user-select:text}
+.cc-name input:focus{border-color:var(--tp);box-shadow:0 0 0 3px rgba(91,74,128,.18)}
+.cc-name input.bad{border-color:#dc3f55}
+.cc-dice{width:40px;height:40px;flex:none;border-radius:11px;border:0;background:#efe5ea;color:var(--tp);font-size:19px;cursor:pointer;box-shadow:0 2px 0 #d5c5cf}
+.cc-dice:hover{filter:brightness(.95)}
+.cc-hint{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--ti2);margin-top:-3px}
+.cc-hint .err{color:#cf2d44;font-weight:700}
+.cc-acts{display:grid;grid-template-columns:auto 1fr;gap:8px}
+.cc-acts.e{grid-template-columns:auto auto 1fr}
+.cc-rand{height:44px;padding:0 16px;border-radius:13px;border:0;background:#efe5ea;color:#4f416e;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 3px 0 #d3c3cd}
+.cc-rand:hover{filter:brightness(.96)}
+.cc-go{height:44px;border:0;border-radius:13px;background:linear-gradient(110deg,#6e58e8,#48a8d8 58%,#45c49b);color:#fff;font-size:15.5px;font-weight:800;letter-spacing:.01em;cursor:pointer;box-shadow:0 3px 0 #2e4280,0 6px 18px rgba(74,122,224,.32)}
+.cc-go:hover:not(:disabled){filter:brightness(1.06)}
+.cc-go:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+/* Dim mode on Character Creator Tablet (matches #tabDev.dim) */
+.cc-tab.dim .cc-tscr{--ti:#ece8f6;--ti2:#a59fbb;--tl:#4a4762;--tp:#9884e6}
+.cc-tab.dim .cc-card{background:linear-gradient(170deg,#3b3357,#332e48 55%,#2f293e);box-shadow:0 4px 0 rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.08)}
+.cc-tab.dim .cc-sex button{background:rgba(255,255,255,.1);color:#d8d1ee;box-shadow:0 2px 0 rgba(0,0,0,.28)}
+.cc-tab.dim .cc-sex button.on{background:#7e6ad2;color:#fff;box-shadow:0 2px 0 #2d234a}
+.cc-tab.dim .cc-tabs{background:rgba(0,0,0,.28)}
+.cc-tab.dim .cc-tabs button{color:#b5aecf}
+.cc-tab.dim .cc-tabs button.on{background:#4b4668;color:#fff;box-shadow:0 2px 0 rgba(0,0,0,.3)}
+.cc-tab.dim .cc-sum span{background:rgba(255,255,255,.08);color:#d7d0ec}
+.cc-tab.dim .cc-main{background:linear-gradient(#2f2d40,#282636);box-shadow:0 4px 0 rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06)}
+.cc-tab.dim .cc-cat{background:#3a3850;color:#cfc8e2}
+.cc-tab.dim .cc-cat.on{background:#7e6ad2;color:#fff;box-shadow:0 3px 0 #271f42}
+.cc-tab.dim .cc-sh em{background:rgba(152,132,230,.18);color:#d6caff}
+.cc-tab.dim .cc-tile,.cc-tab.dim .cc-skbtn{background:#36344a;border-color:#4a4762;box-shadow:0 3px 0 #1e1c2a;color:#ece8f6}
+.cc-tab.dim .cc-tile:hover,.cc-tab.dim .cc-skbtn:hover{border-color:#8f7bd8}
+.cc-tab.dim .cc-tile.on,.cc-tab.dim .cc-skbtn.on{background:#403862;border-color:#a592f0;box-shadow:0 3px 0 #211c36,0 0 0 2px rgba(165,146,240,.3)}
+.cc-tab.dim .cc-tile.on span{color:#e6dcff}
+.cc-tab.dim .cc-name input{background:#232132;border-color:#4e4a68;color:#f4f0ff}
+.cc-tab.dim .cc-dice,.cc-tab.dim .cc-rand{background:#3d3a54;color:#e4dcf8;box-shadow:0 2px 0 #1e1c2a}
+.cc-tab.dim .cc-hint .err{color:#ff94a2}
+/* Responsive zero-scroll layout: Mobile Portrait (<=780px wide & >540px tall) */
+@media (max-width:780px) and (min-height:541px){
+ #cc{padding:max(6px,env(safe-area-inset-top)) 6px max(6px,env(safe-area-inset-bottom))}
+ .cc-tab{border-radius:22px;border-width:4px;padding:6px 8px 10px;height:100%}
+ .cc-tab::before{top:-4px;height:3px}.cc-tab::after{bottom:-4px;width:80px;margin-left:-40px;height:3px}
+ .cc-tab-bg{border-radius:18px}
+ .cc-thead{min-height:36px;padding:0 2px 5px;gap:7px}
+ .cc-gem{width:20px;height:26px}
+ .cc-tinfo h1{font-size:15.5px}.cc-tinfo p{display:none}
+ .cc-lang{padding:2px;gap:2px}.cc-lang button{font-size:11px;padding:4px 7px}
+ .cc-close{width:30px;height:30px;font-size:18px}
+ .cc-tscr{grid-template-columns:1fr;grid-template-rows:116px minmax(0,1fr);gap:7px}
+ .cc-card{flex-direction:row;align-items:stretch;padding:7px;gap:8px;border-radius:18px}
+ .cc-view{flex:0 0 112px;min-height:0;height:100%;border-radius:13px}
+ .cc-plate{top:5px;font-size:10px;padding:1px 8px}
+ .cc-turn{width:24px;height:24px;font-size:16px}.cc-turn.l{left:4px}.cc-turn.r{right:4px}
+ .cc-card-meta{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:6px}
+ .cc-sex button{height:32px;font-size:12.5px;border-radius:10px}.cc-sex button i{font-size:14px}
+ .cc-tabs button{height:28px;font-size:12px}
+ .cc-sum{display:none}
+ .cc-main{padding:8px 10px;border-radius:18px}
+ .cc-cats{gap:4px;padding-bottom:6px}
+ .cc-cat{height:30px;font-size:11.5px;padding:0 3px;border-radius:9px}
+ .cc-cat small{display:none}
+ .cc-body{padding:7px 1px 4px}
+ .cc-sec{margin-bottom:8px}
+ .cc-sh{font-size:12px;margin:0 0 5px}.cc-sh em{font-size:11px;padding:1px 7px}
+ .cc-tgrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+ .cc-tile{padding:2px 2px 15px;border-radius:10px;border-width:1.5px;box-shadow:0 2px 0 #e5d4c6}
+ .cc-tile canvas{aspect-ratio:1/0.86;max-height:54px;width:auto;margin:0 auto}
+ .cc-tile span{font-size:9px;bottom:2px;padding:0 1px}
+ .cc-hgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .cc-hgrid .cc-tile{padding:4px 4px 20px}
+ .cc-hgrid .cc-tile canvas{max-height:76px;width:auto;margin:0 auto}
+ .cc-hgrid .cc-tile span{font-size:11px;bottom:3px}
+ .cc-sw{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+ .cc-sw button{max-width:30px;border-width:2px}
+ .cc-eyehint,.cc-note{margin-top:4px;font-size:10.5px}
+ .cc-skgrid.nat{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ .cc-skgrid.fan{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+ .cc-skbtn{padding:6px 4px 5px;gap:3px;font-size:10px;border-radius:10px;border-width:1.5px}
+ .cc-skorb{width:26px;height:26px}
+ .cc-skgrid.suit{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+ .cc-skgrid.suit .cc-skbtn{flex-direction:row;justify-content:flex-start;padding:5px 8px;gap:7px;font-size:11px}
+ .cc-skgrid.suit .cc-skorb{width:22px;height:22px;flex:none}
+ .cc-footbar{margin-top:4px;padding-top:7px;gap:5px}
+ .cc-namelbl{display:none}
+ .cc-name input{height:34px;font-size:13.5px;padding:0 10px;border-radius:9px}
+ .cc-dice{width:34px;height:34px;font-size:16px;border-radius:9px}
+ .cc-hint{font-size:10px;margin-top:-2px}
+ .cc-acts,.cc-acts.e{gap:6px}
+ .cc-rand{height:36px;padding:0 11px;font-size:12px;border-radius:10px}
+ .cc-go{height:36px;font-size:13.5px;border-radius:10px}
 }
-@media (max-width:380px){.cc-suit{grid-template-columns:repeat(3,minmax(0,1fr))}.cc-foot,.cc-foot.e{grid-template-columns:1fr 1fr}.cc-foot .au-go{grid-column:1/-1}}
+/* Responsive zero-scroll layout: Short Landscape / Mobile Landscape (<=540px tall) */
+@media (max-height:540px){
+ #cc{padding:4px 8px}
+ .cc-tab{border-radius:20px;border-width:4px;padding:5px 10px 8px;height:100%}
+ .cc-tab::before{top:-4px;height:3px}.cc-tab::after{bottom:-4px;width:80px;margin-left:-40px;height:3px}
+ .cc-tab-bg{border-radius:16px}
+ .cc-thead{min-height:30px;padding:0 2px 4px;gap:7px}
+ .cc-gem{width:18px;height:23px}
+ .cc-tinfo h1{font-size:14.5px}.cc-tinfo p{display:none}
+ .cc-lang{padding:2px;gap:2px}.cc-lang button{font-size:10.5px;padding:2px 7px}
+ .cc-close{width:26px;height:26px;font-size:16px}
+ .cc-tscr{grid-template-columns:minmax(165px,210px) minmax(0,1fr);gap:8px}
+ .cc-card{padding:7px;gap:5px;border-radius:16px}
+ .cc-view{min-height:0;border-radius:12px}
+ .cc-plate{top:4px;font-size:10px;padding:1px 8px}
+ .cc-turn{width:24px;height:24px;font-size:16px}.cc-turn.l{left:4px}.cc-turn.r{right:4px}
+ .cc-sex button{height:27px;font-size:11.5px;border-radius:8px}.cc-sex button i{font-size:13px}
+ .cc-tabs{padding:2px;border-radius:9px}.cc-tabs button{height:24px;font-size:11px;border-radius:7px}
+ .cc-sum{display:none}
+ .cc-main{padding:6px 10px;border-radius:16px}
+ .cc-cats{gap:4px;padding-bottom:5px}
+ .cc-cat{height:25px;font-size:11px;padding:0 4px;border-radius:8px}
+ .cc-cat small{display:none}
+ .cc-body{padding:5px 1px 3px}
+ .cc-sec{margin-bottom:5px}
+ .cc-sh{font-size:11.5px;margin:0 0 4px}.cc-sh em{font-size:10.5px;padding:1px 7px}
+ .cc-tgrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+ .cc-tile{padding:2px 2px 13px;border-radius:9px;border-width:1.5px;box-shadow:0 2px 0 #e5d4c6}
+ .cc-tile canvas{aspect-ratio:1/0.86;max-height:42px;width:auto;margin:0 auto}
+ .cc-tile span{font-size:9px;bottom:1px}
+ .cc-hgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ .cc-hgrid .cc-tile{padding:4px 4px 18px}
+ .cc-hgrid .cc-tile canvas{max-height:76px;width:auto;margin:0 auto}
+ .cc-hgrid .cc-tile span{font-size:10.5px;bottom:2px}
+ .cc-sw{grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}
+ .cc-sw button{max-width:26px;border-width:2px}
+ .cc-eyehint{margin-top:3px;font-size:10px}
+ .cc-note{display:none}
+ .cc-skgrid.nat{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+ .cc-skgrid.fan{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+ .cc-skgrid.suit{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+ .cc-skbtn{padding:4px 3px;gap:3px;font-size:9.5px;border-radius:9px;border-width:1.5px}
+ .cc-skorb{width:22px;height:22px}
+ .cc-footbar{margin-top:4px;padding-top:5px;flex-direction:row;align-items:center;gap:6px}
+ .cc-namerow{flex:1 1 42%;min-width:130px;gap:4px}
+ .cc-namelbl{display:none}
+ .cc-name input{height:30px;font-size:12px;padding:0 8px;border-radius:8px}
+ .cc-dice{width:30px;height:30px;font-size:15px;border-radius:8px}
+ .cc-hint{display:none}
+ .cc-acts,.cc-acts.e{flex:1 1 55%;gap:5px}
+ .cc-rand{height:30px;padding:0 9px;font-size:11px;border-radius:8px}
+ .cc-go{height:30px;font-size:12px;border-radius:8px}
+}
+/* Compact desktop/tablet height (541px..680px tall, e.g. 1280x640 or 1024x600) */
+@media (max-height:680px) and (min-height:541px) and (min-width:781px){
+ .cc-tab{padding:8px 14px 14px;border-radius:32px}
+ .cc-thead{min-height:42px;padding:0 2px 6px}
+ .cc-tinfo h1{font-size:18px}.cc-tinfo p{font-size:11px}
+ .cc-main{padding:10px 14px 8px}
+ .cc-cats{padding-bottom:7px}.cc-cat{height:32px;font-size:12.5px}
+ .cc-body{padding:8px 2px 4px}.cc-sec{margin-bottom:9px}
+ .cc-tile{padding:3px 3px 18px}.cc-tile canvas{max-height:68px;width:auto;margin:0 auto}
+ .cc-sw button{max-width:34px}
+ .cc-footbar{margin-top:5px;padding-top:7px;gap:5px}
+ .cc-name input,.cc-dice{height:34px}.cc-rand,.cc-go{height:38px}
+}
 
 /* ================= v15 window system: navy frame + periwinkle (after the character-info reference) =================
    Surfaces:  --nv1 frame/body  --nv2 raised  --nv3 buttons-dark   Accent: --pv periwinkle (active)   Neutral: --wh off-white (idle)
@@ -867,17 +1055,17 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 .qk{width:46px;height:46px;border-radius:11px;background:rgba(120,134,222,.26);border:1px solid rgba(150,165,240,.35)}
 .eq-detail{margin-top:8px;padding:8px 10px;min-height:56px;border-radius:11px;background:rgba(255,255,255,.06);border:1px solid rgba(150,165,240,.28);font-size:12.5px;line-height:1.5}
 .cos{display:flex;flex-direction:column;align-items:center;gap:10px}
-.cos .eq-doll{width:100%;height:330px}
+.cos .eq-doll{width:100%;height:330px;overflow:hidden}
+.cos .eq-doll canvas{position:absolute;left:50%;bottom:-25%;height:185%;width:auto;max-width:none;max-height:none;aspect-ratio:auto;transform:translateX(-50%);pointer-events:none}
 .cos-soon{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.07);text-align:center}
 .cos-soon svg{width:22px;height:22px;stroke:var(--pv2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .cos-soon span{color:var(--ink2);font-size:12.5px}
 .cos-soon .btn{margin-top:6px}.cos-list{width:100%}
 .cos-ic{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}.cos-ic[src$=".png"]{image-rendering:pixelated}.inf-ic .cos-ic{width:60px;height:60px}.ii-ic .cos-ic{width:100%;height:100%}
-.cos-dot{background:linear-gradient(160deg,#3a3f86,#232657)!important;padding:3px;overflow:hidden}
-.cos-row.on .cos-dot{box-shadow:0 0 0 2px #e9c46a}
+.dot.cos-dot{background:linear-gradient(160deg,#3a3f86,#232657);padding:3px;overflow:hidden}
+.cos-row.on .dot.cos-dot{box-shadow:0 0 0 2px #e9c46a}
 .shop-h{margin:12px 2px 4px;font-weight:800;font-size:13px;color:var(--pv2,#b9a8ff);letter-spacing:.03em}
 .shop-note{margin-top:6px;font-size:12px}
-.tb-cs.on{border-style:solid;border-color:#e9c46a;background:linear-gradient(160deg,#3a3f86,#232657);color:#ffe7a8}
 .tb-cs.on .cos-ic{width:88%;height:auto;flex:1;min-height:0}
 .st-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .st-top>b{flex:1;text-align:center;font-size:18px;letter-spacing:.03em;text-transform:uppercase;color:#fff}
@@ -972,28 +1160,38 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 #topC.down{transform:translate(-50%,60px)}
 .P #topC.down{transform:translateY(60px)}
 
-/* ---- monster panel (top centre) ---- */
-#mobBar{width:min(430px,62vw);padding:7px 12px 9px;border-radius:14px;background:linear-gradient(180deg,rgba(20,28,84,.93),rgba(10,14,48,.95));border:1.5px solid rgba(150,165,240,.5);box-shadow:0 6px 22px rgba(0,0,30,.5);color:#eef0ff;pointer-events:none}
+/* ---- monster panel (top centre) — follows System / Light / Dim ---- */
+#mobBar{--mo-lv-bg:rgba(90,78,130,.12);--mo-lv-ink:var(--ink2);--mo-tag:#a66f0c;--mo-hp-bg:rgba(24,20,48,.28);--mo-hit:rgba(210,52,60,.65);--mo-warn:#c8323c;--mo-boss-b:rgba(210,42,90,.65);--mo-boss-s:0 6px 24px rgba(210,42,90,.28);--mo-st-bg:var(--panel2);--mo-st-bd:rgba(154,110,24,.45);--mo-st-ink:var(--ink);width:min(430px,62vw);padding:7px 12px 9px;border-radius:14px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);-webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2);color:var(--ink);pointer-events:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #mobBar{--mo-lv-bg:rgba(255,255,255,.14);--mo-lv-ink:#dfe4ff;--mo-tag:#ffd76a;--mo-hp-bg:rgba(255,255,255,.14);--mo-hit:rgba(255,255,255,.85);--mo-warn:#ffb09a;--mo-boss-b:rgba(255,150,176,.75);--mo-boss-s:0 6px 26px rgba(210,42,90,.4);--mo-st-bg:linear-gradient(#2a2e52,#14162e);--mo-st-bd:rgba(243,210,122,.55);--mo-st-ink:#fff}}
+:root[data-theme="dark"] #mobBar{--mo-lv-bg:rgba(255,255,255,.14);--mo-lv-ink:#dfe4ff;--mo-tag:#ffd76a;--mo-hp-bg:rgba(255,255,255,.14);--mo-hit:rgba(255,255,255,.85);--mo-warn:#ffb09a;--mo-boss-b:rgba(255,150,176,.75);--mo-boss-s:0 6px 26px rgba(210,42,90,.4);--mo-st-bg:linear-gradient(#2a2e52,#14162e);--mo-st-bd:rgba(243,210,122,.55);--mo-st-ink:#fff}
 #mobBar.hidden{display:none !important}
 .mo-l1{display:flex;align-items:center;gap:7px;margin-bottom:5px;flex-wrap:wrap}
 .mo-name{font-size:15.5px;font-weight:700;letter-spacing:.01em}
-.mo-lv{font-size:12px;font-weight:700;padding:1px 8px;border-radius:9px;background:rgba(255,255,255,.14);color:#dfe4ff}
-.mo-el{--ec:#ccc;font-size:11.5px;font-weight:700;color:var(--ec);padding:1px 8px;border-radius:9px;border:1px solid var(--ec);background:rgba(0,0,0,.28)}
-.mo-tag{font-size:11.5px;font-weight:800;color:#ffd76a;letter-spacing:.03em}
-.mo-hp{position:relative;height:21px;border-radius:11px;background:rgba(255,255,255,.14)}
+.mo-lv{font-size:12px;font-weight:700;padding:1px 8px;border-radius:9px;background:var(--mo-lv-bg);color:var(--mo-lv-ink)}
+.mo-el{--ec:#ccc;font-size:11.5px;font-weight:700;color:var(--mo-ec,var(--ec));padding:1px 8px;border-radius:9px;border:1px solid var(--mo-eb,var(--mo-ec,var(--ec)));background:var(--mo-el-bg,rgba(90,78,130,.1))}
+.mo-el[data-el="fire"]{--mo-ec:#c94910;--mo-eb:rgba(201,73,16,.45);--mo-el-bg:rgba(255,122,58,.14)}
+.mo-el[data-el="water"]{--mo-ec:#126ec4;--mo-eb:rgba(18,110,196,.45);--mo-el-bg:rgba(79,184,255,.16)}
+.mo-el[data-el="wind"]{--mo-ec:#2d8620;--mo-eb:rgba(45,134,32,.45);--mo-el-bg:rgba(120,214,75,.16)}
+.mo-el[data-el="earth"]{--mo-ec:#8c5c12;--mo-eb:rgba(140,92,18,.45);--mo-el-bg:rgba(200,150,74,.16)}
+.mo-el[data-el="holy"]{--mo-ec:#8f6806;--mo-eb:rgba(143,104,6,.48);--mo-el-bg:rgba(235,190,45,.2)}
+.mo-el[data-el="neutral"]{--mo-ec:#555268;--mo-eb:rgba(85,82,104,.38);--mo-el-bg:rgba(90,78,130,.1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mo-el[data-el]{--mo-ec:var(--ec);--mo-eb:var(--ec);--mo-el-bg:rgba(0,0,0,.28)}}
+:root[data-theme="dark"] .mo-el[data-el]{--mo-ec:var(--ec);--mo-eb:var(--ec);--mo-el-bg:rgba(0,0,0,.28)}
+.mo-tag{font-size:11.5px;font-weight:800;color:var(--mo-tag);letter-spacing:.03em}
+.mo-hp{position:relative;height:21px;border-radius:11px;background:var(--mo-hp-bg)}
 .mo-hp i{position:absolute;left:0;top:0;bottom:0;border-radius:11px}
 .mo-trail{background:linear-gradient(#fff,#ffc0c0);opacity:.92}
 .mo-fill{background:linear-gradient(#ff8a7a,#d0343c);transition:width .08s linear}
 #mobBar.elite .mo-fill{background:linear-gradient(#ffe08a,#d99a2a)}
-#mobBar.boss{width:min(540px,72vw);border-color:rgba(255,150,176,.75);box-shadow:0 6px 26px rgba(210,42,90,.4)}
+#mobBar.boss{width:min(540px,72vw);border-width:1.5px;border-color:var(--mo-boss-b);box-shadow:var(--mo-boss-s)}
 #mobBar.boss .mo-fill{background:linear-gradient(#ff9ab8,#d22a5a)}
-.mo-t{position:absolute;inset:0;display:grid;place-items:center;font-size:12.5px;font-weight:800;font-variant-numeric:tabular-nums;text-shadow:0 1px 2px #000,0 0 3px #000;z-index:2}
+.mo-t{position:absolute;inset:0;display:grid;place-items:center;font-size:12.5px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums;text-shadow:0 1px 2px #000,0 0 3px #000;z-index:2}
 .mo-dmg{position:absolute;inset:0;pointer-events:none;z-index:3}
 .mo-d{position:absolute;top:-5px;font-size:16px;font-weight:800;color:#ffe08a;text-shadow:0 0 3px #000,0 1px 0 #000;animation:moDmg .95s ease-out forwards}
 @keyframes moDmg{0%{opacity:0;transform:translate(calc(-50% + var(--dx,0px)),6px) scale(.7)}15%{opacity:1;transform:translate(calc(-50% + var(--dx,0px)),-6px) scale(1.2)}100%{opacity:0;transform:translate(calc(-50% + var(--dx,0px)),-32px) scale(1)}}
 #mobBar.hit .mo-hp{animation:moHit .22s}
-@keyframes moHit{35%{box-shadow:0 0 0 2px rgba(255,255,255,.85)}}
-.mo-warn{text-align:center;font-weight:700;color:#ffb09a;font-size:12.5px}
+@keyframes moHit{35%{box-shadow:0 0 0 2px var(--mo-hit)}}
+.mo-warn{text-align:center;font-weight:700;color:var(--mo-warn);font-size:12.5px}
 .mo-warn.on{margin-top:5px;animation:bbblink .5s steps(2) infinite}
 .P #mobBar{width:100%;padding:6px 9px 8px}
 .P .mo-name{font-size:14px}
@@ -1334,7 +1532,7 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 .tb-nm small{display:flex;align-items:center;gap:4px;margin-top:3px;font-size:12.5px;color:#7b6c99}
 .tb-nm small svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tb-lv{flex:none;padding:3px 11px;border-radius:11px;background:#6c5b92;color:#fff;font-weight:800;font-size:13px}
-.tb-stage{flex:1 1 auto;min-height:0;display:flex;align-items:stretch;gap:6px;margin:8px 0}
+.tb-stage{flex:1 1 auto;min-height:0;display:flex;align-items:stretch;gap:6px;margin:8px 0;overflow:hidden;border-radius:14px}
 .tb-card.slots .tb-halo{width:min(100%,150px)}
 .tb-sl{flex:none;display:flex;flex-direction:column;justify-content:space-between;gap:4px}
 .tb-eq{position:relative;width:56px;height:56px;flex:none;aspect-ratio:1;border-radius:14px;border:0;cursor:pointer;display:grid;place-items:center;padding:0;background:linear-gradient(#fffaf4,#f3e8dc);box-shadow:0 3px 0 #d7c3b0,inset 0 1px 0 #fff;color:#b3a6c4}
@@ -1347,6 +1545,7 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 .tb-eq.sel,.tb-eq:hover{transform:translateY(-1px);box-shadow:0 3px 0 #d7c3b0,0 0 0 3px #8f7bc8}
 .tb-doll{position:relative;flex:1 1 auto;min-width:0;display:grid;place-items:center}
 .tb-doll canvas{position:relative;width:100%;max-width:230px;max-height:100%;aspect-ratio:260/340;display:block}
+.tb-stage .tb-doll canvas{position:absolute;left:50%;bottom:-25%;height:185%;width:auto;max-width:none;max-height:none;aspect-ratio:auto;transform:translateX(-50%);pointer-events:none;z-index:1}
 .tb-halo{position:absolute;left:50%;top:50%;width:min(92%,230px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:2px solid rgba(255,255,255,.55);background:radial-gradient(circle,rgba(255,255,255,.35),transparent 70%)}
 .tb-cf{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .tb-cp{display:flex;align-items:baseline;gap:6px;padding:5px 12px;border-radius:12px;background:rgba(255,255,255,.55)}
@@ -1356,21 +1555,26 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 .tb-lvb{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:5px}
 .tb-lvb .tb-job{font-size:12px;color:#3a2f55;font-weight:800}
 .tb-card.slots{--es:56px;overflow:auto}
-.tb-eqg{flex:none;display:grid;grid-template-columns:repeat(4,var(--es));grid-template-rows:repeat(5,var(--es));justify-content:space-between;row-gap:10px;margin:10px 0 0}
-.tb-eqg .tb-doll{grid-column:2/4;grid-row:2/5;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;min-height:0}
-.tb-eqg .tb-doll canvas{flex:1 1 auto;min-height:0;width:auto;height:auto;max-width:100%;margin-bottom:-4px}
-.tb-eqg .tb-halo{top:42%;width:min(100%,150px)}
-.tb-dollf{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;flex:none}
+.tb-eqg{position:relative;overflow:hidden;border-radius:14px;flex:none;display:grid;grid-template-columns:repeat(4,var(--es));grid-template-rows:repeat(5,var(--es));justify-content:space-between;row-gap:10px;margin:10px 0 0}
+.tb-eqg .tb-eq{position:relative;z-index:3}
+.tb-eqg .tb-doll{position:relative;z-index:1;grid-column:2/4;grid-row:2/5;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;min-height:0}
+.tb-eqg .tb-doll-stage{position:relative;z-index:1;flex:1 1 auto;width:100%;min-height:0;pointer-events:none}
+.tb-eqg .tb-doll-stage canvas{position:absolute;left:50%;bottom:-29.4%;height:200%;width:auto;max-width:none;max-height:none;aspect-ratio:auto;margin:0;transform:translateX(-50%);pointer-events:none}
+.tb-eqg .tb-halo{top:42%;width:min(100%,150px);z-index:0;pointer-events:none}
+.tb-dollf{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:5px;flex:none}
 .tb-eqg .tb-cp{background:#6c5b92;padding:4px 14px;border-radius:10px}.tb-eqg .tb-cp em{color:#e6dcff}.tb-eqg .tb-cp b{color:#fff;font-size:17px}
 .tb-dollf .tb-btn{height:26px;font-size:11px;padding:0 10px}
 .tb-eq-st{position:absolute;left:0;right:0;bottom:3px;text-align:center;font-size:9px;line-height:1;letter-spacing:-.5px;color:var(--sc);-webkit-text-stroke:.6px #4a3d66;text-shadow:0 1px 0 rgba(40,30,70,.45);font-weight:700;pointer-events:none}
 .tb-eq:not(.empty)::after{display:none}
 .tb-eq:not(.empty) .tb-eq-ic{margin:0;transform:translateY(-3px)}
 .tb-eq-tag{position:absolute;right:5px;bottom:3px;font-size:9px;font-weight:800;color:rgba(122,104,160,.75)}
-.tb-cos{position:relative;flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px;padding:16px 10px 10px;border:2px solid #cdb79a;border-radius:14px}
-.tb-cos>b{position:absolute;left:50%;top:0;transform:translate(-50%,-55%);padding:0 8px;font-size:11px;font-weight:800;letter-spacing:.08em;color:#6b5a48;background:#e8d8e8;border-radius:6px;white-space:nowrap}
-.tb-cs{aspect-ratio:1;border-radius:12px;border:2px dashed rgba(122,104,160,.35);background:rgba(255,255,255,.28);cursor:pointer;padding:0}
-.tb-cs:hover{background:rgba(255,255,255,.45)}
+.tb-cos{position:relative;flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px;padding:16px 10px 10px;border:2px solid #cdb79a;border-radius:14px;background:rgba(255,255,255,.26)}
+.tb-cos>b{position:absolute;left:50%;top:0;transform:translate(-50%,-55%);padding:0 8px;font-size:11px;font-weight:800;letter-spacing:.08em;color:#6b5a48;background:#f3e7f0;border-radius:6px;white-space:nowrap}
+.tb-cs{aspect-ratio:1;border-radius:12px;border:2px dashed rgba(122,104,160,.35);background:rgba(255,255,255,.42);cursor:pointer;padding:0}
+.tb-cs:hover{background:rgba(255,255,255,.65)}
+.tb-cs.on{border-style:solid;border-color:#d8a84a;background:linear-gradient(160deg,#f6f1ff,#e6ddf6);box-shadow:0 3px 0 #d7c3b0,inset 0 1px 0 #fff;color:#4a3768}
+.tb-cs.on:hover{background:linear-gradient(160deg,#fbf8ff,#ede5fa);box-shadow:0 3px 0 #d7c3b0,0 0 0 2px #d8a84a}
+.tb-cs.sel{box-shadow:0 3px 0 #d7c3b0,0 0 0 3px #8f7bc8}
 .tb-ttl{flex:none;display:flex;align-items:center;gap:10px;margin-top:10px;padding:6px 6px 6px 12px;border-radius:14px;background:rgba(255,255,255,.4)}
 .tb-ttl>span{flex:none;font-size:12.5px;font-weight:800;color:#3a2f55}
 .tb-ttl-v{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 8px;border:0;border-radius:11px;background:#6c5b92;color:#fff;font:inherit;cursor:pointer}
@@ -1465,6 +1669,9 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 #wins #tabScr .tb-embed.win{position:static;transform:none;display:block;width:auto;min-width:0;max-height:none;padding:0;border:0;border-radius:0;background:none;box-shadow:none;zoom:1;flex:none;
  --w-bg:#fbf4ee;--w-card:#fff;--w-edge:#fff;--w-line:#eadfd4;--w-grey:#d8cabd;--w-ink:#3d3354;--w-ink2:#8a7f9c;--w-blue:#6a58a0;--w-blue2:#54457f;--w-hover:#f4ecf9;--w-soft:#efe6f7;--w-sec2:#8a76b6;
  --w-row:#b4a6c8;--w-rowh:#a596bb;--w-stripe1:#eadfd4;--w-stripe2:#f3ebe3;--w-pill:#5b4a80;--w-btn-dark:#4b3d6e}
+#wins #tabScr .tb-embed.win .dot.cos-dot,.win.lt .dot.cos-dot{background:linear-gradient(160deg,#f6f1ff,#e6ddf6);box-shadow:inset 0 0 0 1px #d9cce8}
+#wins #tabScr .tb-embed.win .cos-row.on .dot.cos-dot,.win.lt .cos-row.on .dot.cos-dot{box-shadow:0 0 0 2px #d8a84a}
+#wins #tabScr .tb-embed.win .shop-h,.win.lt .shop-h{color:var(--w-blue)}
 #wins #tabScr .tb-body.tb-embed.win{flex:1 1 auto;overflow:auto}
 #wins #tabScr .tb-col.win{position:relative;flex:none;width:clamp(250px,29%,320px);display:flex;flex-direction:column;padding:14px 14px 12px;border-radius:24px;background:linear-gradient(#fffaf5,#f9efe7);box-shadow:0 4px 0 rgba(20,14,50,.25),inset 0 1px 0 #fff}   /* v24l: same card shadow as .tb-main (NIIQ) */
 #tabScr .tb-col .inf-act{flex-wrap:wrap;justify-content:flex-end;row-gap:6px}
@@ -1559,8 +1766,13 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 #tabDev.dim .tb-halo{border-color:rgba(255,255,255,.16);background:radial-gradient(circle,rgba(255,255,255,.08),transparent 70%)}
 #tabDev.dim .tb-cp{background:rgba(255,255,255,.08)}#tabDev.dim .tb-cp em{color:#b3a8cc}#tabDev.dim .tb-cp b{color:#f1ecff}
 #tabDev.dim .tb-eqg .tb-cp{background:#6c5b92}
-#tabDev.dim .tb-cos{border-color:#5d5276}#tabDev.dim .tb-cos>b{background:#322d46;color:#d6caef}
+#tabDev.dim .tb-cos{border-color:#5d5276;background:rgba(255,255,255,.03)}#tabDev.dim .tb-cos>b{background:#322d46;color:#d6caef}
 #tabDev.dim .tb-cs{border-color:rgba(200,190,230,.25);background:rgba(255,255,255,.05);color:#8f86a8}#tabDev.dim .tb-cs:hover{background:rgba(255,255,255,.1)}
+#tabDev.dim .tb-cs.on{border-style:solid;border-color:#e9c46a;background:linear-gradient(160deg,#3a3f86,#232657);box-shadow:0 3px 0 #211f2c,inset 0 1px 0 rgba(255,255,255,.08);color:#ffe7a8}
+#tabDev.dim .tb-cs.on:hover{background:linear-gradient(160deg,#474d9c,#2c306b);box-shadow:0 3px 0 #211f2c,0 0 0 2px #e9c46a}
+#tabDev.dim .tb-cs.sel{box-shadow:0 3px 0 #211f2c,0 0 0 3px #8f7bc8}
+#wins #tabDev.dim #tabScr .tb-embed.win .dot.cos-dot{background:linear-gradient(160deg,#3a3f86,#232657);box-shadow:none}
+#wins #tabDev.dim #tabScr .tb-embed.win .cos-row.on .dot.cos-dot{box-shadow:0 0 0 2px #e9c46a}
 #tabDev.dim .tb-ttl{background:rgba(255,255,255,.06)}#tabDev.dim .tb-ttl>span{color:#e6dcff}#tabDev.dim .tb-ttl-v.none{background:rgba(143,123,216,.22);color:#e6dcff}
 #tabDev.dim .tb-main{background:linear-gradient(#2f2d40,#282636);box-shadow:0 4px 0 rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06)}
 #tabDev.dim .tb-chip{background:#3a3850;color:#cfc8e2}#tabDev.dim .tb-chip:hover{background:#444160}#tabDev.dim .tb-chip.on{background:var(--tp);color:#fff;box-shadow:0 2px 0 #2a2140}
@@ -2022,8 +2234,10 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 /* v23k: 14 positions on a 4 x 5 board (4 top, 3 + 3 sides, 4 bottom), the hero in the middle with CP under it */
 .win.lt .eq-board.v23k{--es:70px;grid-template-columns:repeat(4,var(--es));grid-template-rows:repeat(5,var(--es));justify-content:space-between;gap:12px 0;padding:0 6px}
 .P .win.lt .eq-board.v23k{--es:56px;gap:10px 0;padding:0}
-.eq-board.v23k .eq-doll{position:relative;display:block;align-self:stretch;min-height:0;min-width:0}
-.eq-board.v23k .eq-doll canvas{position:absolute;left:50%;top:0;height:calc(100% - 40px);width:auto;max-width:none;max-height:none;transform:translateX(-50%)}
+.eq-board.v23k{position:relative;overflow:hidden}
+.eq-board.v23k .eqs{position:relative;z-index:3}
+.eq-board.v23k .eq-doll{position:relative;z-index:1;display:block;align-self:stretch;min-height:0;min-width:0;pointer-events:none}
+.eq-board.v23k .eq-doll canvas{position:absolute;left:50%;bottom:-22%;height:175%;width:auto;max-width:none;max-height:none;aspect-ratio:auto;transform:translateX(-50%);pointer-events:none}
 .eq-board.v23k .eq-cpbox{align-self:end;justify-self:center;width:min(100%,150px);z-index:1}
 .win.lt .eq-board.v23k .cp-v{font-size:20px;line-height:1.3}
 .win.lt .eq-board.v23k .cp-l{padding:2px}
@@ -2347,6 +2561,7 @@ svg.ski{fill:none!important;stroke:#1b2030!important;stroke-width:1.6!important;
 </div>
 <div id="auth" class="hidden" role="dialog" aria-modal="true" aria-label="Rare Earth Online"></div>
 <div id="cc" class="hidden" role="dialog" aria-modal="true" aria-label="Rare Earth Online"></div>
+<script src="modular-rig.js"></script>
 <script>
 window.REO_START=()=>{
 /* Game storage: real localStorage when the page is allowed to use it; otherwise an in-page memory store (progress then lasts for this page only) */
@@ -4764,7 +4979,7 @@ let lang=(window.REO_AUTH&&window.REO_AUTH.lang)||"th";
  cos_wardenScythe:["Death Warden's Scythe","เคียวแดงดำผู้คุมความตาย","死の看守の大鎌"],cos_wardenChains:["Death Warden's Chain Wings","ปีกโซ่ตรวนผู้คุมความตาย","死の看守の鎖の翼"],cos_only:["{j} only","เฉพาะ {j}","{j}専用"],cos_alljobs:["Every job","ทุกอาชีพ","全職業"],cos_inbag:["In bag ×{n}","ในกระเป๋า ×{n}","バッグに×{n}"],
  cos_job_buy:["Only a {j} can use this costume. Please buy it on a {j} character.","คอสตูมนี้ใช้ได้เฉพาะ {j} · กรุณาใช้ตัวละคร {j} มาซื้อ","このコスチュームは{j}専用です。{j}のキャラクターで購入してください。"],
  cos_job_wear:["Only a {j} can wear this costume.","คอสตูมนี้สวมได้เฉพาะ {j}","このコスチュームは{j}しか着られません。"],
- cos_nosell:["Costumes can't be sold.","คอสตูมขายไม่ได้","コスチュームは売れません。"],cos_dbl:["Double-click to wear it.","ดับเบิลคลิกเพื่อสวม","ダブルクリックで着る"],cos_dtap:["Double-tap to wear it.","แตะสองครั้งเพื่อสวม","ダブルタップで着る"],
+ cos_nosell:["Costumes can't be sold.","คอสตูมขายไม่ได้","コスチュームは売れません。"],cos_dbl:["Double-click to wear it.","ดับเบิลคลิกเพื่อสวม","ダブルクリックで着る"],cos_dtap:["Double-tap to wear it.","แตะสองครั้งเพื่อสวม","ダブルタップで着る"],cos_dbl_off:["Double-click to remove it.","ดับเบิลคลิกเพื่อถอด","ダブルクリックで外す"],cos_dtap_off:["Double-tap to remove it.","แตะสองครั้งเพื่อถอด","ダブルタップで外す"],
  t_y100:["+100 Tokens (test)","+100 Token (ทดสอบ)","+100 トークン（テスト）"],t_y100_t:["Tokens: {n} (test)","Token: {n} (ทดสอบ)","トークン：{n}（テスト）"],shop_cos:["Costumes","คอสตูม","コスチューム"],
  cos_wear:["Wear","สวม","着る"],cos_off:["Remove","ถอด","外す"],cos_owned:["Owned","มีแล้ว","所持"],cos_wearing:["Wearing","กำลังสวม","着用中"],
  cos_bought:["Bought {i}! It is in your bag (Cash tab). Double-click it to wear it.","ซื้อ{i}แล้ว! อยู่ในกระเป๋า (แท็บแคช) ดับเบิลคลิกเพื่อสวม","{i}を購入しました！バッグ（キャッシュ）に入っています。ダブルクリックで着られます。"],
@@ -6533,7 +6748,7 @@ function unequipSlot(sl){
   if(invSlots()>=invMax()){toast(t("inv_full"));return}
   S.bag.push(it);S.equip[sl]=null;if(eqSel===sl){eqSel=null;winDet=null}toast(t("eq_off"));afterGearChange();
 }
-function afterGearChange(){S.hp=Math.min(S.hp,hpMax());S.sp=Math.min(S.sp,spMax());renderHotbar();renderWin();save()}
+function afterGearChange(){S.hp=Math.min(S.hp,hpMax());S.sp=Math.min(S.sp,spMax());renderHotbar();renderWin();drawAvatar();drawDoll();save()}
 /* refine: consumes one Refine Ore and a fee; success raises +1 (max +10); failure keeps the piece */
 function refineUid(uid){
   const f=findGear(uid);if(!f)return;const it=f.it;
@@ -6600,6 +6815,7 @@ function invFind(k){
 /* what the item-detail window shows: a piece that is worn (picked on the Character window) or something in the bag */
 const detOk=()=>winDet==="skinfo"?!!skSel&&winId==="skill":!!detEntry();   // v20.10: the detail slot holds Item Info or Skill Info
 function detEntry(){
+  if(cosSel){const k=cosOn(cosSel);return k?{k:"c:"+cosSel,id:"cos_"+k,qty:1,ref:0,cat:"cash",equipped:true,slot:cosSel,cos:true}:null}
   if(eqSel){const it=S.equip[eqSel];return it?{k:"e:"+eqSel,id:it.id,qty:1,ref:it.ref||0,cat:"gear",uid:it.uid,roll:it.roll,lock:!!it.lock,equipped:true,slot:eqSel}:null}
   return invSel?invFind(invSel):null;
 }
@@ -6679,7 +6895,7 @@ function invDetail(e){
   }else{
     const d=ITEMDB[e.id],cc=INF_CAT[e.cat]||"var(--w-pill)";
     card+=`<div class="inf-name" style="color:${e.cat==="use"?"var(--w-blue)":"var(--w-ink)"}">${esc(itemName(e.id))}</div>`;
-    card+=`<div class="inf-tags">${infPill(t("inf_c_"+e.cat).toUpperCase(),cc)}${e.cat==="use"?`<span class="inf-hint">${t(touch?"inf_dtap_use":"inf_dbl_use")}</span>`:isCos(e.id)?`<span class="inf-hint">${t(touch?"cos_dtap":"cos_dbl")}</span>`:""}</div>`;
+    card+=`<div class="inf-tags">${infPill(t("inf_c_"+e.cat).toUpperCase(),cc)}${e.cat==="use"?`<span class="inf-hint">${t(touch?"inf_dtap_use":"inf_dbl_use")}</span>`:isCos(e.id)?`<span class="inf-hint">${t(touch?(e.equipped?"cos_dtap_off":"cos_dtap"):(e.equipped?"cos_dbl_off":"cos_dbl"))}</span>`:""}</div>`;
     head=card;card="";
     card+=`<p class="inf-desc">${itemDesc(e.id)}</p>`;
   }
@@ -6688,7 +6904,7 @@ function invDetail(e){
   const icon=`<button class="inf-ic" data-act="infdbl" data-k="${e.k}" title="${itemName(e.id)}">${itemArt(e.id)}</button>`;
   const lock=isG?`<button class="inf-lock${e.lock?" on":""}" data-act="invlock">${svg("lock")}${t(e.lock?"inf_locked":"inf_lock")}</button>`:"";
   let act;
-  if(e.equipped)act=`<button class="inf-b" data-act="unequip" data-s="${e.slot}">${t("btn_unequip")}</button><span class="grow"></span><button class="inf-b blue" data-act="eqrefine" data-s="${e.slot}">${t("btn_refine")} (${num(S.inv.refine_ore||0)})</button>`;
+  if(e.equipped)act=e.cos?`<button class="inf-b" data-act="cosOff" data-s="${e.slot}">${t("cos_off")}</button>`:`<button class="inf-b" data-act="unequip" data-s="${e.slot}">${t("btn_unequip")}</button><span class="grow"></span><button class="inf-b blue" data-act="eqrefine" data-s="${e.slot}">${t("btn_refine")} (${num(S.inv.refine_ore||0)})</button>`;
   else{
     const noSell=e.cat==="quest"||e.lock||isCos(e.id);
     const sell=`<button class="inf-b sell" data-act="invsell" data-k="${e.k}" ${noSell?"disabled":""} title="${e.cat==="quest"?t("quest_nosell"):e.lock?t("inf_locked_t"):isCos(e.id)?t("cos_nosell"):""}">${t("lt_sell")}</button>`;
@@ -6736,7 +6952,7 @@ const SAVE_KEY=AUTH.saveKey,OLD_KEY=AUTH.oldKey;
 const gameState={lv:1,exp:0,jlv:1,jexp:0,hp:420,sp:120,sc:1250,y:0,la:0,arch:"beginner",basicLv:1,stats:REOC.autoStats("beginner",1),autoStat:true,
   inv:{red:50,blue:50,wing:2,apple:8,mat_gel:0,mat_shell:0,mat_lens:0,mat_ore:0,mat_gel2:0,mat_amber:0,mat_frost:0,mat_core:0,mat_gel3:0,mat_rime:0,mat_mag:0,mat_gheart:0},
   q:{main:{s:"active",st:0,p:0,n:0}},pins:["main"],kills:0,deaths:0,idle:false,vip:false,sess:{t:0,kills:0,base:0,job:0,sc:0,mats:0,items:{},gear:0},offline:null,visited:{town:1},uiMode:"system",invPacks:0,menuHide:false,gm:false,
-  sound:true,music:true,gfx:"hi",dmgFont:"classic",dmgSize:"m",look:"custom",app:null,pxHero:true,autoIdle:true,bag:[],equip:null,cos:{on:{}},uidN:1,skLv:{},hot:null,hotArch:"",store:{inv:{},bag:[]}};
+  sound:true,music:true,gfx:"hi",heroStyle:"sd",dmgFont:"classic",dmgSize:"m",look:"custom",app:null,pxHero:true,autoIdle:true,bag:[],equip:null,cos:{on:{}},uidN:1,skLv:{},hot:null,hotArch:"",store:{inv:{},bag:[]}};
 const S=gameState;
 /* ---- combat state: buffs, cooldowns, derived stats (REOC) ---- */
 const BF={accel:0,accelV:null,star:0,starV:0,logging:0,logN:0,logPer:0,logMax:0,forbear:0,fbV:0,fbN:0,focus:0,focusV:0,overEn:0,overEnV:0,warCry:0,blessing:0,leap:0,leapShot:false,shield:0,momentum:0,momT:0,zone:null,regen:0,herbAtk:0,herbDef:0,sage:0,burn:0,burnDps:0,burnAcc:0,slow:0};
@@ -7195,46 +7411,116 @@ const physCast=c=>!!(c&&c.casting&&REOC.SK[c.casting.id]&&(REOC.SK[c.casting.id]
 /* draws the player (pixel hero) with its feet at (X,Y); sc is in drawChibi units */
 function drawHero(c,X,Y,sc=1,o={}){return drawHeroPx(c,X,Y,sc,o)}
 
-/* v20.17 character creator (v24e: it shows the pixel hero; the code-drawn hero is gone) */
-Object.assign(D.en,{set_px:"Pixel hero (test)",set_px_d:"Draws your character as pixel art. The outfit and hairstyle follow your job; with the My character look your hair and eye colours are kept.",look_custom:"My character",set_app:"Appearance",set_app_d:"Gender, hairstyle, colours and name.",cc_edit:"Edit",
-  cc_title:"Create your character",cc_title_e:"Edit appearance",cc_sub:"Choose your look before you set out from Gadolinium.",cc_sex:"Gender",cc_hair:"Hairstyle",cc_hair_job:"Your hairstyle comes with your job and changes when you pick an archetype.",cc_hc:"Hair colour",cc_ec:"Eye colour",cc_suit:"Outfit colour",cc_def:"Default",
+/* v25b character creator (Tablet interface + 20 gender hairstyles, 10 faces, 10 hair/eye colours, 10 skins, 4 beginner hats) */
+Object.assign(D.en,{set_px:"Pixel hero (test)",set_px_d:"Draws your character as pixel art. The outfit and hairstyle follow your job; with the My character look your hair and eye colours are kept.",set_hero:"Hero style",set_hero_d:"2.5D modular hero shows your equipped gear, hairstyle and costumes live.",hero_sd:"2.5D SD",hero_chibi:"2.5D Chibi",hero_pixel:"Pixel",look_custom:"My character",set_app:"Appearance",set_app_d:"Gender, hairstyle, face, colours, hat and name.",cc_edit:"Edit",
+  cc_title:"Create your character",cc_title_e:"Edit appearance",cc_sub:"Choose your look before you set out from Gadolinium.",cc_sex:"Gender",cc_hair:"Hairstyle",cc_hair_job:"Your hairstyle comes with your job and changes when you pick an archetype.",cc_hc:"Hair colour",cc_ec:"Eye colour",cc_face:"Face",cc_skin:"Skin tone",cc_hat:"Beginner hat",cc_suit:"Outfit colour",cc_def:"Default",
+  cc_tab_hair:"Hair",cc_tab_face:"Face",cc_tab_skin:"Skin",cc_tab_suit:"Outfit",cc_tab_hat:"Hat",
+  cc_skin_nat:"Natural tones (6)",cc_skin_fan:"Fantasy & Metallic (4)",cc_eye_fixed:"Fixed eyes",cc_eye_fixed_h:"This expression uses stylized eyes and does not change eye colour.",cc_hat_h:"Choose your starting Beginner headwear (you can remove or change it anytime).",cc_suit_h:"Choose your starting Beginner outfit colour pair (10 pairs).",
   cc_name:"Character name",cc_name_h:"2–12 characters: letters, numbers, _ - or space",cc_name_bad:"Use 2–12 letters or numbers (_ - and spaces are allowed).",cc_dice:"Random name",cc_rand:"Randomise all",
   cc_go:"Start adventure",cc_save:"Save",cc_cancel:"Cancel",cc_idle:"Stand",cc_walk:"Walk",cc_turnL:"Turn left",cc_turnR:"Turn right",cc_saved:"Appearance saved.",
+  hs_m_skinhead:"Skinhead",hs_m_crew:"Buzz cut",hs_m_undercut:"High fade",hs_m_middle:"Center part",hs_m_messy:"Messy",
+  hs_m_kr_part:"Korean part",hs_m_kr_wavy:"Korean wavy",hs_m_samurai:"Samurai bun",hs_m_long:"Long straight",hs_m_dreads:"Short dreads",
+  hs_f_skinhead:"Skinhead",hs_f_bob_school:"School bob",hs_f_shoulder:"Shoulder straight",hs_f_shoulder_bangs:"Shoulder bangs",hs_f_messy:"Messy",
+  hs_f_wavy_short:"Short wavy",hs_f_wavy_long:"Long wavy",hs_f_home_bun:"Home bun",hs_f_long:"Long straight",hs_f_dreads_long:"Long dreads",
   hs_spiky:"Spiky",hs_bald:"Bald",hs_student:"Neat",hs_upright:"Upright",hs_long:"Long",hs_fluffy:"Fluffy",hs_curly:"Curly",
-  hs_ponytail:"Ponytail",hs_bobS:"Short bob",hs_bobL:"Long bob",hs_straight:"Long straight",hs_longcurly:"Long curls",hs_afro:"Afro",hs_twin:"Pigtails",
-  hc_silver:"Silver",hc_pink:"Pink",hc_black:"Black",hc_brown:"Brown",hc_blonde:"Blonde",hc_red:"Red",hc_blue:"Blue",hc_mint:"Mint",
-  ec_blue:"Blue",ec_purple:"Purple",ec_green:"Green",ec_amber:"Amber",ec_red:"Red",ec_grey:"Grey",
-  su_def:"Standard",su_silver:"Silver",su_copper:"Copper",su_green:"Green",su_purple:"Purple"});
-Object.assign(D.th,{set_px:"ตัวละคร Pixel (ทดลอง)",set_px_d:"วาดตัวละครเป็นภาพพิกเซล ชุดและทรงผมเปลี่ยนตามอาชีพ ถ้าเลือกรูปแบบ \"ตัวละครของฉัน\" จะใช้สีผมและสีตาที่ตั้งไว้",look_custom:"ตัวละครของฉัน",set_app:"รูปลักษณ์",set_app_d:"เพศ ทรงผม สี และชื่อ",cc_edit:"แก้ไข",
-  cc_title:"สร้างตัวละคร",cc_title_e:"แก้ไขรูปลักษณ์",cc_sub:"ปรับแต่งรูปลักษณ์ก่อนออกเดินทางจาก Gadolinium",cc_sex:"เพศ",cc_hair:"ทรงผม",cc_hair_job:"ทรงผมมาตามอาชีพ และจะเปลี่ยนเมื่อเลือกสายอาชีพ",cc_hc:"สีผม",cc_ec:"สีตา",cc_suit:"สีชุด",cc_def:"ค่าเริ่มต้น",
+  hs_ponytail:"Ponytail",hs_bob:"Bob",hs_braid:"Side braid",hs_bobS:"Short bob",hs_bobL:"Long bob",hs_straight:"Long straight",hs_longcurly:"Long curls",hs_afro:"Afro",hs_twin:"Pigtails",
+  hc_black:"Black",hc_brown:"Brown",hc_blonde:"Blonde",hc_orange:"Orange",hc_red:"Red",hc_pink:"Pink",hc_purple:"Purple",hc_blue:"Blue",hc_mint:"Mint",hc_silver:"Silver",
+  ec_black:"Black",ec_brown:"Brown",ec_blonde:"Gold",ec_orange:"Orange",ec_red:"Red",ec_pink:"Pink",ec_purple:"Purple",ec_blue:"Blue",ec_mint:"Mint",ec_silver:"Silver",ec_green:"Mint",ec_amber:"Gold",ec_grey:"Silver",
+  fc_normal:"Normal",fc_smile:"Smile",fc_frown:"Pout",fc_angry:"Angry",fc_love:"In love",fc_sleepy:"Sleepy",fc_confused:"Confused",fc_crazy:"Crazy",fc_gaunt:"Gaunt",fc_eyeroll:"Eye roll",
+  sk_porcelain:"Porcelain",sk_light:"Fair",sk_warm:"Warm",sk_tan:"Tan",sk_deep:"Deep",sk_ebony:"Ebony",sk_green:"Green",sk_blue:"Blue",sk_red:"Red",sk_metallic:"Metallic Silver",sk_cosmic:"Metallic Silver",
+  ht_none:"No hat",ht_hat_kindergarten:"Kindergarten hat",ht_cap_blue:"Blue cap",ht_hat_hiking:"Brown hiking hat",
+  su_royal:"Royal & Cream",su_crimson:"Crimson & Gold",su_emerald:"Emerald & Cream",su_violet:"Violet & Silver",su_sakura:"Sakura & White",
+  su_obsidian:"Obsidian & Gold",su_ivory:"Ivory & Gold",su_sunset:"Sunset & Navy",su_aqua:"Aqua & White",su_cocoa:"Cocoa & Beige",
+  su_def:"Royal & Cream",su_silver:"Ivory & Gold",su_copper:"Cocoa & Beige",su_green:"Emerald & Cream",su_purple:"Violet & Silver"});
+Object.assign(D.th,{set_px:"ตัวละคร Pixel (ทดลอง)",set_px_d:"วาดตัวละครเป็นภาพพิกเซล ชุดและทรงผมเปลี่ยนตามอาชีพ ถ้าเลือกรูปแบบ \"ตัวละครของฉัน\" จะใช้สีผมและสีตาที่ตั้งไว้",set_hero:"สไตล์ตัวละคร",set_hero_d:"ตัวละครโมดูลาร์ 2.5D แสดงชุด เกราะ ทรงผม อาวุธ และคอสตูมที่สวมใส่จริง",hero_sd:"2.5D SD",hero_chibi:"2.5D Chibi",hero_pixel:"Pixel",look_custom:"ตัวละครของฉัน",set_app:"รูปลักษณ์",set_app_d:"เพศ ทรงผม ใบหน้า สี หมวก และชื่อ",cc_edit:"แก้ไข",
+  cc_title:"สร้างตัวละคร",cc_title_e:"แก้ไขรูปลักษณ์",cc_sub:"ปรับแต่งรูปลักษณ์ก่อนออกเดินทางจาก Gadolinium",cc_sex:"เพศ",cc_hair:"ทรงผม",cc_hair_job:"ทรงผมมาตามอาชีพ และจะเปลี่ยนเมื่อเลือกสายอาชีพ",cc_hc:"สีผม",cc_ec:"สีตา",cc_face:"ใบหน้า",cc_skin:"สีผิว",cc_hat:"หมวก Beginner",cc_suit:"สีชุด",cc_def:"ค่าเริ่มต้น",
+  cc_tab_hair:"ทรงผม",cc_tab_face:"ใบหน้า",cc_tab_skin:"สีผิว",cc_tab_suit:"สีชุด",cc_tab_hat:"หมวก",
+  cc_skin_nat:"โทนสีผิวธรรมชาติ (6 โทน)",cc_skin_fan:"สีผิวแฟนตาซีและเมทัลลิก (4 โทน)",cc_eye_fixed:"รูปแบบตาเฉพาะ",cc_eye_fixed_h:"ใบหน้านี้ใช้รูปแบบดวงตาเฉพาะ จึงไม่สามารถเปลี่ยนสีตาได้",cc_hat_h:"เลือกหมวกเริ่มต้นสำหรับ Beginner (ปรับเปลี่ยนภายหลังได้ตลอด)",cc_suit_h:"เลือกคู่สีชุดเริ่มต้นสำหรับ Beginner (10 คู่สี)",
   cc_name:"ชื่อตัวละคร",cc_name_h:"2–12 ตัวอักษร: ตัวอักษร ตัวเลข _ - หรือเว้นวรรค",cc_name_bad:"ใช้ตัวอักษรหรือตัวเลข 2–12 ตัว (ใช้ _ - และเว้นวรรคได้)",cc_dice:"สุ่มชื่อ",cc_rand:"สุ่มทั้งหมด",
   cc_go:"เริ่มผจญภัย",cc_save:"บันทึก",cc_cancel:"ยกเลิก",cc_idle:"ยืน",cc_walk:"เดิน",cc_turnL:"หมุนซ้าย",cc_turnR:"หมุนขวา",cc_saved:"บันทึกรูปลักษณ์แล้ว",
-  hs_spiky:"ผมฟูหนาม",hs_bald:"หัวโล้น",hs_student:"ทรงนักเรียน",hs_upright:"ผมตั้ง",hs_long:"ผมยาว",hs_fluffy:"ผมฟู",hs_curly:"ผมหยิก",
-  hs_ponytail:"หางม้า",hs_bobS:"บ็อบสั้น",hs_bobL:"บ็อบยาว",hs_straight:"ยาวตรง",hs_longcurly:"ยาวหยิก",hs_afro:"แอฟโฟร",hs_twin:"แกละ",
-  hc_silver:"เงิน",hc_pink:"ชมพู",hc_black:"ดำ",hc_brown:"น้ำตาล",hc_blonde:"ทอง",hc_red:"แดง",hc_blue:"ฟ้า",hc_mint:"มิ้นต์",
-  ec_blue:"ฟ้า",ec_purple:"ม่วง",ec_green:"เขียว",ec_amber:"อำพัน",ec_red:"แดง",ec_grey:"เทา",
-  su_def:"มาตรฐาน",su_silver:"เงิน",su_copper:"ทองแดง",su_green:"เขียว",su_purple:"ม่วง"});
-Object.assign(D.jp,{set_px:"ドット絵キャラ（テスト）",set_px_d:"キャラをドット絵で表示します。服と髪型は職業で決まり、「マイキャラ」では髪と目の色が反映されます。",look_custom:"マイキャラ",set_app:"見た目",set_app_d:"性別・髪型・色・名前",cc_edit:"変更",
-  cc_title:"キャラクター作成",cc_title_e:"見た目の変更",cc_sub:"ガドリニウムから旅立つ前に見た目を決めよう。",cc_sex:"性別",cc_hair:"髪型",cc_hair_job:"髪型は職業で決まり、アーキタイプを選ぶと変わります。",cc_hc:"髪の色",cc_ec:"目の色",cc_suit:"服の色",cc_def:"デフォルト",
+  hs_m_skinhead:"สกินเฮด",hs_m_crew:"นักเรียนเกรียน",hs_m_undercut:"รองทรงสูง",hs_m_middle:"แสกกลางตรง",hs_m_messy:"หัวฟูยุ่ง",
+  hs_m_kr_part:"เกาหลีแสกกลาง",hs_m_kr_wavy:"เกาหลีหยักศก",hs_m_samurai:"มัดซามูไร",hs_m_long:"ยาวตรง",hs_m_dreads:"เดรดล็อคสั้น",
+  hs_f_skinhead:"สกินเฮด",hs_f_bob_school:"บ็อบสั้นติ่งหู",hs_f_shoulder:"ยาวตรงบ่า",hs_f_shoulder_bangs:"ยาวบ่า หน้าม้า",hs_f_messy:"หัวฟูยุ่ง",
+  hs_f_wavy_short:"หยักศกสั้น",hs_f_wavy_long:"หยักศกยาว",hs_f_home_bun:"มัดผมอยู่บ้าน",hs_f_long:"ยาวตรง",hs_f_dreads_long:"เดรดล็อคยาว",
+  hs_spiky:"ผมฟูหนาม",hs_bald:"หัวโล้น",hs_student:"ทรงเรียบ",hs_upright:"ผมตั้ง",hs_long:"ผมยาว",hs_fluffy:"ผมฟู",hs_curly:"ผมหยิก",
+  hs_ponytail:"หางม้า",hs_bob:"บ็อบ",hs_braid:"เปียข้าง",hs_bobS:"บ็อบสั้น",hs_bobL:"บ็อบยาว",hs_straight:"ยาวตรง",hs_longcurly:"ยาวหยิก",hs_afro:"แอฟโฟร",hs_twin:"แกละคู่",
+  hc_black:"ดำ",hc_brown:"น้ำตาล",hc_blonde:"ทอง",hc_orange:"ส้ม",hc_red:"แดง",hc_pink:"ชมพู",hc_purple:"ม่วง",hc_blue:"ฟ้า",hc_mint:"มิ้นต์",hc_silver:"เงิน",
+  ec_black:"ดำ",ec_brown:"น้ำตาล",ec_blonde:"ทอง",ec_orange:"ส้ม",ec_red:"แดง",ec_pink:"ชมพู",ec_purple:"ม่วง",ec_blue:"ฟ้า",ec_mint:"มิ้นต์",ec_silver:"เงิน",ec_green:"มิ้นต์",ec_amber:"ทอง",ec_grey:"เงิน",
+  fc_normal:"หน้าปกติ",fc_smile:"หน้ายิ้ม",fc_frown:"หน้าบึ้ง",fc_angry:"หน้าโกรธ",fc_love:"หน้ามีความรัก",fc_sleepy:"หน้าง่วง",fc_confused:"หน้างง",fc_crazy:"หน้าบ้า",fc_gaunt:"หน้าซูบผอม",fc_eyeroll:"หน้ามองบน",
+  sk_porcelain:"ขาวจัด",sk_light:"ขาวใส",sk_warm:"ขาวเหลือง",sk_tan:"ผิวแทน",sk_deep:"น้ำตาลเข้ม",sk_ebony:"ผิวเข้มมาก",sk_green:"ผิวเขียว",sk_blue:"ผิวฟ้า",sk_red:"ผิวแดง",sk_metallic:"เงินเมทัลลิก",sk_cosmic:"เงินเมทัลลิก",
+  ht_none:"ไม่ใส่",ht_hat_kindergarten:"หมวกอนุบาลญี่ปุ่น",ht_cap_blue:"หมวกแก๊ปสีฟ้า",ht_hat_hiking:"หมวกเดินป่าสีน้ำตาล",
+  su_royal:"น้ำเงิน-ครีม",su_crimson:"แดง-ทอง",su_emerald:"เขียว-ครีม",su_violet:"ม่วง-เงิน",su_sakura:"ชมพู-ขาว",
+  su_obsidian:"ดำ-ทอง",su_ivory:"ขาว-ทอง",su_sunset:"ส้ม-กรม",su_aqua:"ฟ้า-ขาว",su_cocoa:"น้ำตาล-เบจ",
+  su_def:"น้ำเงิน-ครีม",su_silver:"ขาว-ทอง",su_copper:"น้ำตาล-เบจ",su_green:"เขียว-ครีม",su_purple:"ม่วง-เงิน"});
+Object.assign(D.jp,{set_px:"ドット絵キャラ（テスト）",set_px_d:"キャラをドット絵で表示します。服と髪型は職業で決まり、「マイキャラ」では髪と目の色が反映されます。",set_hero:"キャラ表示",set_hero_d:"2.5Dモジュラーキャラは装備・髪型・コスチュームをリアルタイムに反映します。",hero_sd:"2.5D SD",hero_chibi:"2.5D Chibi",hero_pixel:"ドット絵",look_custom:"マイキャラ",set_app:"見た目",set_app_d:"性別・髪型・顔・色・帽子・名前",cc_edit:"変更",
+  cc_title:"キャラクター作成",cc_title_e:"見た目の変更",cc_sub:"ガドリニウムから旅立つ前に見た目を決めよう。",cc_sex:"性別",cc_hair:"髪型",cc_hair_job:"髪型は職業で決まり、アーキタイプを選ぶと変わります。",cc_hc:"髪の色",cc_ec:"目の色",cc_face:"表情",cc_skin:"肌の色",cc_hat:"初心者帽子",cc_suit:"服の色",cc_def:"デフォルト",
+  cc_tab_hair:"髪型",cc_tab_face:"表情",cc_tab_skin:"肌の色",cc_tab_suit:"服の色",cc_tab_hat:"帽子",
+  cc_skin_nat:"ナチュラルトーン（6色）",cc_skin_fan:"ファンタジー＆メタリック（4色）",cc_eye_fixed:"固定の目",cc_eye_fixed_h:"この表情は専用の目を使うため、目の色は変更できません。",cc_hat_h:"ビギナーの初期帽子を選べます（いつでも変更可能）。",cc_suit_h:"ビギナー衣装のカラーペアを選べます（10種類）。",
   cc_name:"キャラクター名",cc_name_h:"2–12文字：文字・数字・_ ・- ・スペース",cc_name_bad:"2–12文字の文字か数字にしてください（_ ・- ・スペース可）。",cc_dice:"ランダムな名前",cc_rand:"全部ランダム",
   cc_go:"冒険を始める",cc_save:"保存",cc_cancel:"キャンセル",cc_idle:"立ち",cc_walk:"歩き",cc_turnL:"左に回す",cc_turnR:"右に回す",cc_saved:"見た目を保存しました。",
-  hs_spiky:"ツンツン",hs_bald:"スキンヘッド",hs_student:"学生風",hs_upright:"逆立ち",hs_long:"ロング",hs_fluffy:"ふわふわ",hs_curly:"カーリー",
-  hs_ponytail:"ポニーテール",hs_bobS:"ショートボブ",hs_bobL:"ロングボブ",hs_straight:"ストレートロング",hs_longcurly:"ロングカール",hs_afro:"アフロ",hs_twin:"ツインテール",
-  hc_silver:"銀",hc_pink:"ピンク",hc_black:"黒",hc_brown:"茶",hc_blonde:"金",hc_red:"赤",hc_blue:"青",hc_mint:"ミント",
-  ec_blue:"青",ec_purple:"紫",ec_green:"緑",ec_amber:"琥珀",ec_red:"赤",ec_grey:"灰",
-  su_def:"標準",su_silver:"シルバー",su_copper:"カッパー",su_green:"グリーン",su_purple:"パープル"});
-/* ================= character appearance + creator (v20.17) ================= */
+  hs_m_skinhead:"スキンヘッド",hs_m_crew:"坊主刈り",hs_m_undercut:"ツーブロック",hs_m_middle:"センターパート",hs_m_messy:"無造作ヘア",
+  hs_m_kr_part:"韓国コンマ",hs_m_kr_wavy:"韓国ウェーブ",hs_m_samurai:"侍ちょんまげ",hs_m_long:"ストレートロング",hs_m_dreads:"ショートドレッド",
+  hs_f_skinhead:"スキンヘッド",hs_f_bob_school:"おかっぱボブ",hs_f_shoulder:"肩ストレート",hs_f_shoulder_bangs:"ぱっつん肩ロング",hs_f_messy:"ふわふわ無造作",
+  hs_f_wavy_short:"ショートウェーブ",hs_f_wavy_long:"ロングウェーブ",hs_f_home_bun:"お団子ヘア",hs_f_long:"ストレートロング",hs_f_dreads_long:"ロングドレッド",
+  hs_spiky:"ツンツン",hs_bald:"スキンヘッド",hs_student:"すっきり",hs_upright:"逆立ち",hs_long:"ロング",hs_fluffy:"ふわふわ",hs_curly:"カーリー",
+  hs_ponytail:"ポニーテール",hs_bob:"ボブ",hs_braid:"サイド三つ編み",hs_bobS:"ショートボブ",hs_bobL:"ロングボブ",hs_straight:"ストレートロング",hs_longcurly:"ロングカール",hs_afro:"アフロ",hs_twin:"ツインテール",
+  hc_black:"黒",hc_brown:"茶",hc_blonde:"金",hc_orange:"オレンジ",hc_red:"赤",hc_pink:"ピンク",hc_purple:"紫",hc_blue:"青",hc_mint:"ミント",hc_silver:"銀",
+  ec_black:"黒",ec_brown:"茶",ec_blonde:"金",ec_orange:"オレンジ",ec_red:"赤",ec_pink:"ピンク",ec_purple:"紫",ec_blue:"青",ec_mint:"ミント",ec_silver:"銀",ec_green:"ミント",ec_amber:"金",ec_grey:"銀",
+  fc_normal:"ふつう",fc_smile:"笑顔",fc_frown:"むすっと",fc_angry:"怒り",fc_love:"恋する顔",fc_sleepy:"眠い",fc_confused:"困惑",fc_crazy:"狂気",fc_gaunt:"やつれ顔",fc_eyeroll:"ジト目上見",
+  sk_porcelain:"色白",sk_light:"明るめ",sk_warm:"標準",sk_tan:"小麦色",sk_deep:"褐色",sk_ebony:"ダーク",sk_green:"グリーン",sk_blue:"ブルー",sk_red:"レッド",sk_metallic:"メタリック銀",sk_cosmic:"メタリック銀",
+  ht_none:"なし",ht_hat_kindergarten:"幼稚園帽",ht_cap_blue:"青いキャップ",ht_hat_hiking:"探検ハット",
+  su_royal:"ロイヤル＆白",su_crimson:"クリムゾン＆金",su_emerald:"エメラルド＆白",su_violet:"バイオレット＆銀",su_sakura:"桜＆ホワイト",
+  su_obsidian:"漆黒＆ゴールド",su_ivory:"アイボリー＆金",su_sunset:"サンセット＆紺",su_aqua:"アクア＆白",su_cocoa:"ココア＆ベージュ",
+  su_def:"ロイヤル＆白",su_silver:"アイボリー＆金",su_copper:"ココア＆ベージュ",su_green:"エメラルド＆白",su_purple:"バイオレット＆銀"});
+/* ================= character appearance + creator (v25b) ================= */
 const HERO_K=.34;   // drawChibi units -> 256 px hero-frame units (same scale as the sprite sheets)
-const APP_HAIR={silver:["#ffffff","#e3def2","#a59cc6"],pink:["#ffe3f1","#f59ac4","#b8558a"],black:["#7a7f96","#3a3d4e","#16171f"],brown:["#ecc6a0","#9a6338","#4e2c14"],
-  blonde:["#fff6c8","#f2cc5a","#b07a1a"],red:["#ffb8a8","#e0483a","#7a1418"],blue:["#d8f2ff","#5cb8f0","#1f5a9a"],mint:["#e0fff2","#6fdcb0","#1f7a5a"]};
-const APP_EYE={blue:["#bff4ff","#3fb3f0","#0c4a8c"],purple:["#f6dcff","#b45ff0","#4a1a8c"],green:["#d8ffe0","#3fc47a","#0e5a30"],
-  amber:["#fff0b8","#e8a020","#7a4204"],red:["#ffd0d0","#e8384a","#6a0a18"],grey:["#eef0f6","#8a93a8","#2e3444"]};
-const APP_STYLES={m:["spiky","bald","student","upright","long","fluffy","curly"],f:["ponytail","bobS","bobL","straight","longcurly","afro","twin"]};
-const APP_SUITS=[["def","#f3f0f7","#e8811f"],["silver","#cfd6e2","#5d6b82"],["copper","#e8a878","#8a3a1a"],["green","#8fcf9e","#e9c46a"],["purple","#b9a2f0","#6a3ac8"]];
-const APP_DEF={m:{style:"spiky",hc:"silver",ec:"blue"},f:{style:"ponytail",hc:"pink",ec:"purple"}};
-/* a saved appearance is kept only if every field is known */
+const APP_HAIR={
+  black:["#7d839e","#383c52","#171824"],brown:["#ecc69e","#9b643b","#4f2d16"],blonde:["#fff7cc","#f2cb57","#ac7418"],
+  orange:["#ffe0b8","#f07c2e","#94360a"],red:["#ffbaa8","#de4439","#76141a"],pink:["#ffe6f3","#f496c4","#a94b7d"],
+  purple:["#f2dcff","#9b64e8","#482086"],blue:["#daf3ff","#56b4ee","#1d5596"],mint:["#e2fff3","#67daa9","#1d7556"],
+  silver:["#ffffff","#dcd8f0","#8e85b8"]};
+const APP_EYE={
+  black:["#a6acc6","#3d425a","#141622"],brown:["#f2cc9e","#9a6034","#4a260c"],blonde:["#fff4b8","#e8a820","#7c4604"],
+  orange:["#ffdbb0","#f07224","#8a2808"],red:["#ffd2d2","#e8384a","#6a0a18"],pink:["#ffe0f2","#f278b8","#8e225c"],
+  purple:["#f6deff","#b25cf0","#49198a"],blue:["#c4f5ff","#3fb2f0","#0e4688"],mint:["#d8fff0","#42d49a","#0e6446"],
+  silver:["#ffffff","#b8c0d8","#4e566e"]};
+const APP_EYE_OLD={green:"mint",amber:"blonde",grey:"silver"};
+const APP_HAIRS={
+  m:["m_crew","m_undercut","m_messy","m_kr_part","m_dreads"],
+  f:["f_bob_school","f_shoulder_bangs","f_home_bun","f_long","f_dreads_long"]};
+const APP_FACES=[
+  {id:"normal",eye:true},{id:"smile",eye:true},{id:"frown",eye:true},{id:"angry",eye:true},{id:"love",eye:false},
+  {id:"sleepy",eye:false},{id:"confused",eye:true},{id:"crazy",eye:false},{id:"gaunt",eye:false},{id:"eyeroll",eye:true}];
+const APP_FACE_EYE=new Set(APP_FACES.filter(x=>x.eye).map(x=>x.id));
+const APP_SKIN={
+  porcelain:["#fffaf6","#ffede2","#ebcab8"],light:["#fff4ec","#ffdcc6","#e6af91"],warm:["#ffe6cb","#f0be92","#cf9062"],
+  tan:["#ebc094","#cd905d","#a4683e"],deep:["#b87f58","#8a5636","#643a21"],ebony:["#785340","#4d3124","#331e16"],
+  green:["#dbffd0","#86d67c","#4ea04e"],blue:["#daf6ff","#7cc8f2","#448ec4"],red:["#ffc8c4","#e66464","#b0323a"],
+  metallic:["#ffffff","#d0d8ea","#8c97b4"]};
+const APP_SKIN_NAT=["porcelain","light","warm","tan","deep","ebony"];
+const APP_SKIN_FAN=["green","blue","red","metallic"];
+const APP_HATS=["none","hat_kindergarten","cap_blue","hat_hiking"];
+const APP_SUITS=[
+  ["royal","#3b6cc6","#f6efe0"],["crimson","#d63648","#f7cf62"],["emerald","#329456","#f7f2e2"],
+  ["violet","#7446c8","#e8ecf8"],["sakura","#ea68a2","#fff4f8"],["obsidian","#262a3c","#f4c852"],
+  ["ivory","#f5f2fa","#f0be42"],["sunset","#ea722c","#2d3a68"],["aqua","#2cb8ba","#f2fffe"],
+  ["cocoa","#8c5834","#f5e6cc"]];
+const APP_SUIT_OLD={def:"royal",silver:"ivory",copper:"cocoa",green:"emerald",purple:"violet"};
+const APP_DEF={
+  m:{style:"m_undercut",hc:"black",face:"normal",ec:"blue",skin:"light",hat:"none",suit:"royal"},
+  f:{style:"f_bob_school",hc:"brown",face:"normal",ec:"purple",skin:"light",hat:"none",suit:"royal"}};
+/* migrate legacy saved hairstyles, eye colours & outfit palettes cleanly */
 function appClean(a){if(!a||typeof a!=="object")return null;const sex=a.sex==="f"?"f":a.sex==="m"?"m":null;if(!sex)return null;
-  return {sex,style:APP_STYLES[sex].includes(a.style)?a.style:APP_DEF[sex].style,hc:APP_HAIR[a.hc]?a.hc:APP_DEF[sex].hc,ec:APP_EYE[a.ec]?a.ec:APP_DEF[sex].ec,suit:APP_SUITS.some(s=>s[0]===a.suit)?a.suit:"def"}}
+  const isF=sex==="f",legH={spiky:isF?"f_messy":"m_messy",upright:isF?"f_messy":"m_messy",fluffy:isF?"f_messy":"m_messy",curly:isF?"f_wavy_short":"m_kr_wavy",
+    student:isF?"f_bob_school":"m_undercut",bald:isF?"f_skinhead":"m_skinhead",long:isF?"f_long":"m_long",straight:isF?"f_long":"m_long",longcurly:isF?"f_wavy_long":"m_kr_wavy",
+    ponytail:isF?"f_home_bun":"m_samurai",bob:"f_bob_school",bobS:"f_bob_school",bobL:"f_shoulder",afro:isF?"f_messy":"m_messy",twin:"f_wavy_short",braid:"f_wavy_long"};
+  const st=APP_HAIRS[sex].includes(a.style)?a.style:(legH[a.style]&&APP_HAIRS[sex].includes(legH[a.style])?legH[a.style]:APP_DEF[sex].style);
+  const ecKey=APP_EYE[a.ec]?a.ec:(APP_EYE_OLD[a.ec]||APP_DEF[sex].ec);
+  const fc=APP_FACES.some(x=>x.id===a.face)?a.face:"normal";
+  const ht=APP_HATS.includes(a.hat)?a.hat:"cap_blue";
+  const sk=a.skin==="cosmic"?"metallic":(APP_SKIN[a.skin]?a.skin:"light");
+  const su=APP_SUITS.some(s=>s[0]===a.suit)?a.suit:(APP_SUIT_OLD[a.suit]||"royal");
+  return {sex,style:st,hc:APP_HAIR[a.hc]?a.hc:APP_DEF[sex].hc,face:fc,ec:ecKey,skin:sk,hat:ht,suit:su}}
 const heroCustom=()=>S.look==="custom"&&!!S.app;
 /* ================= v23 pixel-art heroes (Settings > Graphic > Pixel hero) =================
    One 48x64 sprite per job (Beginner + 4 archetypes) x sex, drawn pixel by pixel from masks with ramp shading and a
@@ -8630,7 +8916,79 @@ const cosOf=(c,sl)=>{if(!c.px)return cosOn(sl);const k=c.px.cos&&c.px.cos[sl];re
 let pxBT=-1,pxBuilt=0;   // frames built for other players this render frame (at most 2, so a crowd turning never stalls)
 /* game state -> pixel frame: dead > casting > walking > attack/cast flash > hurt > sitting > idle (blinks now and then).
    c.px = another player's look {job, sex, hair, eye, cos}; without it this is the player (pxLook, S.cos) */
+/* v25a: 2.5D modular hero bridge (SD / Chibi via MODRIG; falls back to PXH when S.heroStyle==="pixel") */
+const useMod25D=()=>S.heroStyle!=="pixel"&&!!window.MODRIG;
+const WANDER_HAIR_C=["black","brown","blonde","orange","red","pink","purple","blue","mint","silver"];
+const WANDER_HAIR_M=["m_undercut","m_middle","m_messy","m_kr_part","m_kr_wavy","m_samurai","m_long","m_dreads"];
+const WANDER_HAIR_F=["f_bob_school","f_shoulder","f_shoulder_bangs","f_messy","f_wavy_short","f_wavy_long","f_home_bun","f_long","f_dreads_long"];
+const WANDER_FACES=["normal","smile","normal","frown","smile","eyeroll","normal"];
+function drawHero25D(c,X,Y,sc,o){
+  if(!window.MODRIG)return false;
+  const me=!c.px,L=c.px||pxLook();
+  const arch=me?S.arch:(JOB_ARCH[L.job]||L.job||"beginner");
+  let kind="idle",u=0;
+  if(c.dead){kind="die";u=Math.min(1,Math.max(0,(T-(c.dieAt||0))/0.8))}
+  else if(physCast(c)){kind="attack";u=0.18}
+  else if(c.casting){kind="cast";u=0.5}
+  else if(c.moving&&!c.sit){kind="walk"}
+  else if(c.poseT>0){kind=c.pose==="cast"?"cast":"attack";u=Math.max(0,Math.min(1,1-c.poseT/(c.poseD||0.36)))}
+  else if(c.hurtT>0){kind="hurt";u=Math.max(0,Math.min(1,1-c.hurtT/0.4))}
+  else if(c.sit){kind="sit"}
+
+  let wantDir=1;
+  if(c.dir!=null&&c.dir!==0)wantDir=c.dir<0?-1:1;
+  else if(c.f8!=null)wantDir=c.f8>=5?-1:1;
+  if(o.still){c._flipX=wantDir}
+  else{
+    if(c._flipX==null)c._flipX=wantDir;
+    const diff=wantDir-c._flipX;
+    if(Math.abs(diff)>0.02){c._flipX+=diff*0.32;if(Math.abs(c._flipX)<0.12)c._flipX=wantDir>0?0.12:-0.12}
+    else c._flipX=wantDir;
+  }
+
+  let app=me?S.app:null;
+  if(!me){
+    const hIdx=Math.abs(Math.floor((c.seed||0)*97))%WANDER_HAIR_C.length;
+    app={
+      style:L.sex==="f"?WANDER_HAIR_F[hIdx%WANDER_HAIR_F.length]:WANDER_HAIR_M[hIdx%WANDER_HAIR_M.length],
+      hc:WANDER_HAIR_C[hIdx],
+      face:WANDER_FACES[hIdx%WANDER_FACES.length],
+      ec:WANDER_HAIR_C[(hIdx+3)%WANDER_HAIR_C.length],
+      skin:["porcelain","light","warm","tan","deep"][hIdx%5],
+      hat:APP_HATS[hIdx%APP_HATS.length],
+      suit:APP_SUITS[hIdx%APP_SUITS.length][0],
+    };
+  }
+  const prop=S.heroStyle==="chibi"?"chibi":"sd";
+  const look=window.MODRIG.fromGameState({
+    arch,
+    sex:L.sex||"m",
+    app,
+    equip:me?S.equip:null,
+    cos:me?(S.cos&&S.cos.on):(c.px&&c.px.cos),
+    proportion:prop,
+    gParseFn:gParse,
+  });
+  look.usePng=false;
+  window.MODRIG.draw(g,X,Y,sc,look,{
+    time:T,
+    seed:c.seed||0,
+    poseId:me?"player":("w-"+(c.name||c.seed||0)),
+    kind,
+    phase:c.phase||0,
+    u,
+    slash:!!c.slash,
+    dir:wantDir,
+    flipX:c._flipX,
+    still:!!o.still,
+    noShadow:!!o.noShadow,
+    noWing:!!o.noWing,
+  });
+  return true;
+}
+
 function drawHeroPx(c,X,Y,sc,o){
+  if(useMod25D())return drawHero25D(c,X,Y,sc,o);
   const me=!c.px,L=c.px||pxLook(),dir=c.f8!=null?c.f8:(c.back?(c.dir>0?3:5):(c.dir>0?1:7)),ms=PXH.atkMs(L.job,L.sex);
   let kind="idle",i=0;
   if(c.dead){const dt=Math.max(0,T-(c.dieAt||0));kind="die";i=dt<.15?0:dt<.4?1:dt<.55?2:dt<.7?5:dt<.85?4:3}
@@ -8689,46 +9047,116 @@ function drawHeroPx(c,X,Y,sc,o){
 }
 const ccNameOK=n=>AUTH.nameOK?AUTH.nameOK(n):/^[\p{L}\p{M}\p{N}_\- ]{2,12}$/u.test(n)&&n.replace(/[\s_-]/g,"").length>=1;
 const CC_NAMES=["Arin","Kael","Nova","Rin","Sora","Mika","Lumi","Taro","Yuki","Ezra","Ploy","Fah","Ton","Mew","Kira","Zen"];
-let cc=null;   // open creator: {mode:"new"|"edit", a:appearance, touched, name, pose, dir}
+let cc=null;   // open creator: {mode:"new"|"edit", a:appearance, touched, name, pose, dir, tab}
 function openCreator(mode){
   const a=appClean(S.app)||Object.assign({sex:"m",suit:"def"},APP_DEF.m);
-  cc={mode,a,touched:{hc:!!S.app,ec:!!S.app},pose:"idle",dir:0,name:player.name};
-  const r=$("#cc");r.classList.remove("hidden");r.scrollTop=0;ccRender();requestAnimationFrame(ccFrame);
+  cc={mode,a,touched:{hc:!!S.app,ec:!!S.app},pose:"idle",dir:0,name:player.name,tab:"hair"};
+  const r=$("#cc");r.classList.remove("hidden");ccRender();requestAnimationFrame(ccFrame);
 }
 function closeCreator(){cc=null;const r=$("#cc");r.classList.add("hidden");r.innerHTML=""}
-function ccRender(){if(!cc)return;const r=$("#cc"),A=cc.a,edit=cc.mode==="edit";
+function ccBodyHTML(){
+  const A=cc.a,m25=useMod25D(),tb=cc.tab||"hair";
   const swH=Object.entries(APP_HAIR).map(([k,c])=>`<button data-cc="hc" data-v="${k}" style="--c:linear-gradient(135deg,${c[0]},${c[1]} 55%,${c[2]})" title="${t("hc_"+k)}" aria-label="${t("cc_hc")}: ${t("hc_"+k)}"></button>`).join("");
   const swE=Object.entries(APP_EYE).map(([k,c])=>`<button data-cc="ec" data-v="${k}" style="--c:radial-gradient(circle at 40% 35%,${c[0]},${c[1]} 50%,${c[2]})" title="${t("ec_"+k)}" aria-label="${t("cc_ec")}: ${t("ec_"+k)}"></button>`).join("");
-  r.innerHTML=`<div class="cc-wrap">
-    <header class="cc-head"><svg class="cc-gem" viewBox="0 0 40 50" aria-hidden="true"><path d="M20 0 40 15 20 50 0 15Z" fill="#9884ee"/><path d="M20 0 0 15 23 17Z" fill="#fff"/><path d="M20 0 40 15 23 17Z" fill="#bfb0ff"/><path d="M0 15 20 50 23 17Z" fill="#7c64dc"/><path d="M23 17 20 50 40 15Z" fill="#5640b4"/></svg>
-      <div><small>Rare Earth Online</small><h1>${t(edit?"cc_title_e":"cc_title")}</h1>${edit?"":`<p>${t("cc_sub")}</p>`}</div></header>
-    <div class="cc-grid">
-      <div class="au-card cc-stage">
-        <div class="cc-view"><canvas id="ccPv" width="720" height="760"></canvas><div id="ccPlate" class="cc-plate"></div>
-          <button class="cc-turn l" data-cc="turn" data-v="1" aria-label="${t("cc_turnL")}">‹</button><button class="cc-turn r" data-cc="turn" data-v="7" aria-label="${t("cc_turnR")}">›</button></div>
-        <div class="cc-side"><div class="cc-tabs" role="group"><button data-cc="pose" data-v="idle">${t("cc_idle")}</button><button data-cc="pose" data-v="walk">${t("cc_walk")}</button></div><div class="cc-sum" id="ccSum"></div></div>
+  if(!m25){
+    return `<section class="cc-sec"><h3 class="cc-sh">${t("cc_hc")}<em id="ccHcN"></em></h3><div class="cc-sw">${swH}</div><p class="cc-note">${t("cc_hair_job")}</p></section>
+      <section class="cc-sec"><h3 class="cc-sh">${t("cc_ec")}<em id="ccEcN"></em></h3><div class="cc-sw">${swE}</div></section>`;
+  }
+  if(tb==="hair"){
+    const list=APP_HAIRS[A.sex]||APP_HAIRS.m;
+    const tiles=list.map(id=>`<button class="cc-tile" data-cc="hair" data-v="${id}" title="${t("hs_"+id)}"><canvas width="144" height="132" data-prev="hair" data-v="${id}"></canvas><span>${t("hs_"+id)}</span></button>`).join("");
+    return `<section class="cc-sec"><h3 class="cc-sh">${t("cc_hair")}<em id="ccHairN"></em></h3><div class="cc-tgrid">${tiles}</div></section>
+      <section class="cc-sec"><h3 class="cc-sh">${t("cc_hc")}<em id="ccHcN"></em></h3><div class="cc-sw">${swH}</div></section>`;
+  }
+  if(tb==="face"){
+    const eyeOK=APP_FACE_EYE.has(A.face||"normal");
+    const swEDis=Object.entries(APP_EYE).map(([k,c])=>`<button data-cc="ec" data-v="${k}"${eyeOK?"":" disabled"} style="--c:radial-gradient(circle at 40% 35%,${c[0]},${c[1]} 50%,${c[2]})" title="${t("ec_"+k)}" aria-label="${t("cc_ec")}: ${t("ec_"+k)}"></button>`).join("");
+    const tiles=APP_FACES.map(f=>`<button class="cc-tile" data-cc="face" data-v="${f.id}" title="${t("fc_"+f.id)}"><canvas width="144" height="132" data-prev="face" data-v="${f.id}"></canvas><span>${t("fc_"+f.id)}</span></button>`).join("");
+    return `<section class="cc-sec"><h3 class="cc-sh">${t("cc_face")}<em id="ccFaceN"></em></h3><div class="cc-tgrid">${tiles}</div></section>
+      <section class="cc-sec"><h3 class="cc-sh">${t("cc_ec")}<em id="ccEcN" class="${eyeOK?"":"muted-b"}"></em></h3><div id="ccSwE" class="cc-sw${eyeOK?"":" dis"}">${swEDis}</div>${eyeOK?"":`<p class="cc-eyehint">${t("cc_eye_fixed_h")}</p>`}</section>`;
+  }
+  if(tb==="skin"){
+    const mkSk=k=>{const c=APP_SKIN[k],met=k==="metallic";return `<button class="cc-skbtn" data-cc="skin" data-v="${k}" title="${t("sk_"+k)}"><i class="cc-skorb${met?" metallic":""}" style="${met?"":`--c:linear-gradient(135deg,${c[0]},${c[1]} 55%,${c[2]})`}"></i><span>${t("sk_"+k)}</span></button>`};
+    return `<section class="cc-sec"><h3 class="cc-sh">${t("cc_skin_nat")}<em id="ccSkN"></em></h3><div class="cc-skgrid nat">${APP_SKIN_NAT.map(mkSk).join("")}</div></section>
+      <section class="cc-sec"><h3 class="cc-sh">${t("cc_skin_fan")}</h3><div class="cc-skgrid fan">${APP_SKIN_FAN.map(mkSk).join("")}</div></section>`;
+  }
+  if(tb==="suit"){
+    const suits=APP_SUITS.map(([k,a,b])=>`<button class="cc-skbtn" data-cc="suit" data-v="${k}" title="${t("su_"+k)}"><i class="cc-skorb pair" style="--a:${a};--b:${b}"></i><span>${t("su_"+k)}</span></button>`).join("");
+    return `<section class="cc-sec"><h3 class="cc-sh">${t("cc_suit")}<em id="ccSuitN"></em></h3><div class="cc-skgrid suit">${suits}</div><p class="cc-note">${t("cc_suit_h")}</p></section>`;
+  }
+  const hats=APP_HATS.map(id=>`<button class="cc-tile" data-cc="hat" data-v="${id}" title="${t("ht_"+id)}"><canvas width="160" height="154" data-prev="hat" data-v="${id}"></canvas><span>${t("ht_"+id)}</span></button>`).join("");
+  return `<section class="cc-sec"><h3 class="cc-sh">${t("cc_hat")}<em id="ccHatN"></em></h3><div class="cc-hgrid">${hats}</div><p class="cc-note">${t("cc_hat_h")}</p></section>`;
+}
+function ccDrawThumbs(){
+  if(!cc||!window.MODRIG)return;
+  const r=$("#cc"),A=cc.a;
+  r.querySelectorAll("canvas[data-prev]").forEach(cv=>{
+    const kind=cv.dataset.prev,v=cv.dataset.v,x=cv.getContext("2d");
+    if(!x)return;
+    if(kind==="hair"){
+      window.MODRIG.drawHairPreview(x,cv.width,cv.height,{style:v,hairColor:A.hc,eyeColor:A.ec,skin:A.skin,sex:A.sex,face:A.face});
+    }else if(kind==="face"){
+      window.MODRIG.drawFacePreview(x,cv.width,cv.height,{face:v,eyeColor:A.ec,skin:A.skin,sex:A.sex});
+    }else if(kind==="hat"){
+      window.MODRIG.drawHatPreview(x,cv.width,cv.height,{hat:v,hairStyle:A.style,hairColor:A.hc,eyeColor:A.ec,skin:A.skin,sex:A.sex,face:A.face});
+    }
+  });
+}
+function ccRenderBody(){
+  if(!cc)return;
+  const b=$("#ccBody");if(!b)return;
+  b.innerHTML=ccBodyHTML();b.scrollTop=0;
+  ccSync();ccDrawThumbs();
+}
+function ccRender(){if(!cc)return;const r=$("#cc"),edit=cc.mode==="edit",m25=useMod25D(),dim=uiDim();
+  const langs=[["th","ไทย"],["en","EN"],["jp","日本語"]].map(([k,lb])=>`<button data-cc="lang" data-v="${k}" class="${lang===k?"on":""}">${lb}</button>`).join("");
+  const cats=m25?[["hair","cc_tab_hair","5"],["face","cc_tab_face","10"],["skin","cc_tab_skin","10"],["suit","cc_tab_suit","10"],["hat","cc_tab_hat","4"]].map(([k,lk,n])=>`<button class="cc-cat" data-cc="tab" data-v="${k}">${t(lk)}<small>${n}</small></button>`).join(""):"";
+  r.innerHTML=`<div class="cc-tab${dim?" dim":""}"><i class="cc-tab-bg"></i>
+    <header class="cc-thead">
+      <svg class="cc-gem" viewBox="0 0 40 50" aria-hidden="true"><path d="M20 0 40 15 20 50 0 15Z" fill="#9884ee"/><path d="M20 0 0 15 23 17Z" fill="#fff"/><path d="M20 0 40 15 23 17Z" fill="#bfb0ff"/><path d="M0 15 20 50 23 17Z" fill="#7c64dc"/><path d="M23 17 20 50 40 15Z" fill="#5640b4"/></svg>
+      <div class="cc-tinfo"><h1>${t(edit?"cc_title_e":"cc_title")}</h1>${edit?"":`<p>${t("cc_sub")}</p>`}</div>
+      <div class="cc-tright">
+        <div class="cc-lang" role="group" aria-label="Language">${langs}</div>
+        ${edit?`<button class="cc-close" data-cc="cancel" aria-label="${t("cc_cancel")}">×</button>`:""}
       </div>
-      <div class="au-card">
-        <section class="cc-sec"><h2><b>1</b>${t("cc_sex")}</h2><div class="cc-sex"><button data-cc="sex" data-v="m"><i>♂</i>${t("look_male")}</button><button data-cc="sex" data-v="f"><i>♀</i>${t("look_female")}</button></div></section>
-        <section class="cc-sec"><h2><b>2</b>${t("cc_hc")}<em id="ccHcN"></em></h2><div class="cc-sw">${swH}</div><p class="cc-note">${t("cc_hair_job")}</p></section>
-        <section class="cc-sec"><h2><b>3</b>${t("cc_ec")}<em id="ccEcN"></em></h2><div class="cc-sw">${swE}</div></section>
-        <section class="cc-sec"><h2><b>4</b>${t("cc_name")}</h2>
-          <div class="cc-name"><input id="ccName" type="text" maxlength="12" autocomplete="off" spellcheck="false" aria-describedby="ccMsg"><button class="cc-dice" data-cc="dice" title="${t("cc_dice")}" aria-label="${t("cc_dice")}">⚄</button></div>
+    </header>
+    <div class="cc-tscr">
+      <div class="cc-card">
+        <div class="cc-view"><canvas id="ccPv" width="660" height="720"></canvas><div id="ccPlate" class="cc-plate"></div>
+          <button class="cc-turn l" data-cc="turn" data-v="1" aria-label="${t("cc_turnL")}">‹</button><button class="cc-turn r" data-cc="turn" data-v="7" aria-label="${t("cc_turnR")}">›</button></div>
+        <div class="cc-card-meta">
+          <div class="cc-sex" role="group" aria-label="${t("cc_sex")}"><button data-cc="sex" data-v="m"><i>♂</i>${t("look_male")}</button><button data-cc="sex" data-v="f"><i>♀</i>${t("look_female")}</button></div>
+          <div class="cc-tabs" role="group"><button data-cc="pose" data-v="idle">${t("cc_idle")}</button><button data-cc="pose" data-v="walk">${t("cc_walk")}</button></div>
+          <div class="cc-sum" id="ccSum"></div>
+        </div>
+      </div>
+      <div class="cc-main">
+        ${m25?`<div class="cc-cats" role="tablist">${cats}</div>`:""}
+        <div class="cc-body" id="ccBody">${ccBodyHTML()}</div>
+        <div class="cc-footbar">
+          <div class="cc-namerow"><label class="cc-namelbl" for="ccName">${t("cc_name")}</label>
+            <div class="cc-name"><input id="ccName" type="text" maxlength="12" placeholder="${t("cc_name")}" autocomplete="off" spellcheck="false" aria-describedby="ccMsg"><button class="cc-dice" data-cc="dice" title="${t("cc_dice")}" aria-label="${t("cc_dice")}">⚄</button></div>
+          </div>
           <div class="cc-hint"><span id="ccMsg"></span><span id="ccCnt"></span></div>
-          <div class="cc-foot${edit?" e":""}"><button class="cc-rand" data-cc="rand">${t("cc_rand")}</button>${edit?`<button class="cc-rand" data-cc="cancel">${t("cc_cancel")}</button>`:""}<button class="au-go" id="ccGo" data-cc="go">${t(edit?"cc_save":"cc_go")}</button></div>
-        </section>
+          <div class="cc-acts${edit?" e":""}"><button class="cc-rand" data-cc="rand">${t("cc_rand")}</button>${edit?`<button class="cc-rand" data-cc="cancel">${t("cc_cancel")}</button>`:""}<button class="cc-go" id="ccGo" data-cc="go">${t(edit?"cc_save":"cc_go")}</button></div>
+        </div>
       </div>
     </div>
   </div>`;
   const inp=$("#ccName");inp.value=cc.name;inp.addEventListener("input",()=>{cc.name=inp.value;ccSync()});
   inp.addEventListener("keydown",e=>{e.stopPropagation();if(e.key==="Enter"&&!$("#ccGo").disabled)ccDone()});
-  ccSync();if(AUTH.galaxy)AUTH.galaxy(r);
+  ccSync();ccDrawThumbs();if(AUTH.galaxy)AUTH.galaxy(r);
 }
-function ccSync(){if(!cc)return;const A=cc.a,r=$("#cc");
-  r.querySelectorAll("[data-cc]").forEach(b=>{const k=b.dataset.cc,v=b.dataset.v;if(!["sex","hair","hc","ec","suit","pose"].includes(k))return;
-    const on=k==="sex"?A.sex===v:k==="hair"?A.style===v:k==="pose"?cc.pose===v:A[k]===v;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
-  $("#ccHcN").textContent=t("hc_"+A.hc);$("#ccEcN").textContent=t("ec_"+A.ec);
-  $("#ccSum").innerHTML=[(A.sex==="m"?"♂ ":"♀ ")+t(A.sex==="m"?"look_male":"look_female"),t("cc_hc")+": "+t("hc_"+A.hc),t("cc_ec")+": "+t("ec_"+A.ec)].map(x=>`<span>${esc(x)}</span>`).join("");
+function ccSync(){if(!cc)return;const A=cc.a,r=$("#cc"),eyeOK=APP_FACE_EYE.has(A.face||"normal");
+  r.querySelectorAll("[data-cc]").forEach(b=>{const k=b.dataset.cc,v=b.dataset.v;if(!["sex","hair","hc","face","ec","skin","suit","hat","pose","tab"].includes(k))return;
+    const on=k==="sex"?A.sex===v:k==="hair"?A.style===v:k==="face"?(A.face||"normal")===v:k==="hat"?(A.hat||"none")===v:k==="suit"?(A.suit||"royal")===v:k==="pose"?cc.pose===v:k==="skin"?(A.skin||"light")===v:k==="tab"?(cc.tab||"hair")===v:A[k]===v;
+    b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
+  const setT=(id,txt)=>{const el=$(id);if(el)el.textContent=txt};
+  setT("#ccHairN",t("hs_"+A.style));setT("#ccHcN",t("hc_"+A.hc));setT("#ccFaceN",t("fc_"+(A.face||"normal")));
+  setT("#ccEcN",eyeOK?t("ec_"+A.ec):t("cc_eye_fixed"));setT("#ccSkN",t("sk_"+(A.skin||"light")));setT("#ccSuitN",t("su_"+(A.suit||"royal")));setT("#ccHatN",t("ht_"+(A.hat||"none")));
+  const ecN=$("#ccEcN");if(ecN)ecN.classList.toggle("muted-b",!eyeOK);
+  const swE=$("#ccSwE");if(swE){swE.classList.toggle("dis",!eyeOK);swE.querySelectorAll("button").forEach(b=>b.disabled=!eyeOK)}
+  $("#ccSum").innerHTML=[(A.sex==="m"?"♂ ":"♀ ")+t(A.sex==="m"?"look_male":"look_female"),t("hs_"+A.style),t("fc_"+(A.face||"normal")),t("sk_"+(A.skin||"light"))].map(x=>`<span>${esc(x)}</span>`).join("");
   const n=cleanCC(cc.name),ok=ccNameOK(n),cnt=[...n].length;
   $("#ccCnt").textContent=cnt+"/12";const m=$("#ccMsg");m.textContent=n&&!ok?t("cc_name_bad"):t("cc_name_h");m.className=n&&!ok?"err":"";
   $("#ccName").classList.toggle("bad",!!n&&!ok);$("#ccGo").disabled=!ok;
@@ -8736,32 +9164,57 @@ function ccSync(){if(!cc)return;const A=cc.a,r=$("#cc");
 }
 const cleanCC=n=>String(n||"").replace(/\s+/g," ").trim();
 function ccClick(e){const b=e.target.closest("[data-cc]");if(!b||!cc)return;const k=b.dataset.cc,v=b.dataset.v,A=cc.a;
-  if(k==="sex"){if(v===A.sex)return;A.sex=v;A.style=APP_DEF[v].style;if(!cc.touched.hc)A.hc=APP_DEF[v].hc;if(!cc.touched.ec)A.ec=APP_DEF[v].ec}
-  else if(k==="hair")A.style=v;else if(k==="hc"){A.hc=v;cc.touched.hc=true}else if(k==="ec"){A.ec=v;cc.touched.ec=true}else if(k==="suit")A.suit=v;
-  else if(k==="pose")cc.pose=v;else if(k==="turn")cc.dir=(cc.dir+ +v)%8;
+  if(k==="lang"){if(v!==lang){try{localStorage.setItem("reo.authLang",v)}catch{}setLang(v)}return}
+  if(k==="tab"){if(cc.tab!==v){cc.tab=v;AUD.sfx("click");ccRenderBody()}return}
+  if(k==="sex"){if(v===A.sex)return;const oldIdx=(APP_HAIRS[A.sex]||[]).indexOf(A.style);A.sex=v;A.style=APP_HAIRS[v][oldIdx>=0&&oldIdx<APP_HAIRS[v].length?oldIdx:0];if(!cc.touched.hc)A.hc=APP_DEF[v].hc;if(!cc.touched.ec)A.ec=APP_DEF[v].ec;AUD.sfx("click");ccRenderBody();return}
+  else if(k==="hair")A.style=v;
+  else if(k==="hc"){A.hc=v;cc.touched.hc=true;AUD.sfx("click");ccSync();ccDrawThumbs();return}
+  else if(k==="face"){const was=APP_FACE_EYE.has(A.face||"normal"),now=APP_FACE_EYE.has(v);A.face=v;AUD.sfx("click");if(was!==now)ccRenderBody();else ccSync();return}
+  else if(k==="ec"){if(!APP_FACE_EYE.has(A.face||"normal"))return;A.ec=v;cc.touched.ec=true;AUD.sfx("click");ccSync();ccDrawThumbs();return}
+  else if(k==="skin"){A.skin=v;AUD.sfx("click");ccSync();ccDrawThumbs();return}
+  else if(k==="suit"){A.suit=v}
+  else if(k==="hat"){A.hat=v}
+  else if(k==="pose")cc.pose=v;
+  else if(k==="turn"){if(useMod25D())cc.dir=cc.dir>=5?1:6;else cc.dir=(cc.dir+ +v)%8}
   else if(k==="dice"){cc.name=CC_NAMES[Math.floor(Math.random()*CC_NAMES.length)];$("#ccName").value=cc.name}
-  else if(k==="rand"){const R=a=>a[Math.floor(Math.random()*a.length)];A.sex=R(["m","f"]);A.style=R(APP_STYLES[A.sex]);A.hc=R(Object.keys(APP_HAIR));A.ec=R(Object.keys(APP_EYE));cc.touched={hc:true,ec:true}}
+  else if(k==="rand"){const R=a=>a[Math.floor(Math.random()*a.length)];A.sex=R(["m","f"]);A.style=R(APP_HAIRS[A.sex]);A.hc=R(Object.keys(APP_HAIR));A.face=R(APP_FACES).id;A.ec=R(Object.keys(APP_EYE));A.skin=R(Object.keys(APP_SKIN));A.suit=R(APP_SUITS)[0];A.hat=R(APP_HATS);cc.touched={hc:true,ec:true};AUD.sfx("click");ccRenderBody();return}
   else if(k==="cancel"){closeCreator();return}
   else if(k==="go"){ccDone();return}
   AUD.sfx("click");ccSync();
 }
 function ccDone(){if(!cc)return;const n=cleanCC(cc.name);if(!ccNameOK(n))return;const edit=cc.mode==="edit";
-  S.app=appClean(cc.a);S.look="custom";S.pxHero=true;   // the creator shows the pixel hero, so the game uses it too
+  S.app=appClean(cc.a);S.look="custom";S.pxHero=true;
   if(n!==player.name){player.name=n;if(AUTH.rename)AUTH.rename(n);const pn=document.getElementById("pname");if(pn)pn.textContent=n}
-  closeCreator();drawAvatar();save();if(winId)renderWin();if(edit)toast(t("cc_saved"),true);
+  closeCreator();drawAvatar();drawDoll();save();if(winId)renderWin();if(edit)toast(t("cc_saved"),true);
 }
-function ccFrame(ts){if(!cc)return;const c=$("#ccPv");if(c){const x=c.getContext("2d"),t2=ts/1000;x.clearRect(0,0,720,760);
-  const X=360,Y=640;x.save();x.translate(X,Y);x.scale(1,.3);
-  const rg=x.createRadialGradient(0,0,10,0,0,230);rg.addColorStop(0,"rgba(180,160,255,.55)");rg.addColorStop(1,"rgba(180,160,255,0)");x.fillStyle=rg;x.beginPath();x.arc(0,0,230,0,TAU);x.fill();
-  x.lineWidth=5;x.strokeStyle="rgba(200,185,255,.65)";x.setLineDash([22,14]);x.lineDashOffset=-t2*40;x.beginPath();x.arc(0,0,170,0,TAU);x.stroke();
-  x.setLineDash([]);x.strokeStyle="rgba(255,226,150,.5)";x.lineWidth=3;x.beginPath();x.arc(0,0,130,0,TAU);x.stroke();x.restore();
-  for(let i=0;i<14;i++){const ph=(t2*.25+i/14)%1,a=i*2.4;x.fillStyle=`rgba(220,210,255,${(1-ph)*.8})`;x.beginPath();x.arc(X+Math.cos(a)*(90+i*7),Y-ph*420,3,0,TAU);x.fill()}
+function ccFrame(ts){if(!cc)return;const c=$("#ccPv");if(c){const x=c.getContext("2d"),t2=ts/1000;x.clearRect(0,0,c.width,c.height);
+  const X=c.width*0.5,Y=c.height*0.86;x.save();x.translate(X,Y);x.scale(1,.3);
+  const rg=x.createRadialGradient(0,0,10,0,0,210);rg.addColorStop(0,"rgba(180,160,255,.55)");rg.addColorStop(1,"rgba(180,160,255,0)");x.fillStyle=rg;x.beginPath();x.arc(0,0,210,0,TAU);x.fill();
+  x.lineWidth=5;x.strokeStyle="rgba(200,185,255,.65)";x.setLineDash([22,14]);x.lineDashOffset=-t2*40;x.beginPath();x.arc(0,0,155,0,TAU);x.stroke();
+  x.setLineDash([]);x.strokeStyle="rgba(255,226,150,.5)";x.lineWidth=3;x.beginPath();x.arc(0,0,118,0,TAU);x.stroke();x.restore();
+  for(let i=0;i<12;i++){const ph=(t2*.25+i/12)%1,a=i*2.4;x.fillStyle=`rgba(220,210,255,${(1-ph)*.8})`;x.beginPath();x.arc(X+Math.cos(a)*(82+i*6),Y-ph*390,3,0,TAU);x.fill()}
   ccPx(x,X,Y,t2)}
   requestAnimationFrame(ccFrame)}
-/* creator preview: the pixel hero of the current job, in the chosen sex and hair / eye colours */
+/* creator preview: live 2.5D hero (or pixel hero if Pixel mode is active), no mouth mask */
 function ccPx(x,X,Y,t2){const A=cc.a,job=PXJ[S.arch]||"beginner",hair=APP_HAIR[A.hc],eye=APP_EYE[A.ec];
+  if(useMod25D()){
+    const kind=cc.pose==="walk"?"walk":"idle";
+    const wantDir=cc.dir>=5?-1:1;
+    if(cc._flipX==null)cc._flipX=wantDir;
+    const diff=wantDir-cc._flipX;
+    if(Math.abs(diff)>0.02){cc._flipX+=diff*0.24;if(Math.abs(cc._flipX)<0.1)cc._flipX=wantDir>0?0.1:-0.1}else cc._flipX=wantDir;
+    const prop=S.heroStyle==="chibi"?"chibi":"sd";
+    const look=window.MODRIG.fromGameState({arch:S.arch,sex:A.sex,app:A,equip:S.equip,cos:S.cos&&S.cos.on,proportion:prop,gParseFn:gParse});
+    look.usePng=false;
+    look.slots.face="none";
+    if(cc.mode==="new"||S.arch==="beginner"||cc.tab==="hat")look.slots.head=A.hat||"none";
+    else if(cc.tab==="hair"||cc.tab==="face")look.slots.head="none";
+    if(cc.tab==="suit"&&S.arch!=="beginner"){look.slots.body="tunic_beg";look.slots.leg="pants_trav"}
+    window.MODRIG.draw(x,X,Y,6.1,look,{time:t2,seed:0,poseId:"cc-preview",kind,phase:t2*8,dir:wantDir,flipX:cc._flipX});
+    return;
+  }
   const kind=cc.pose==="walk"?"walk":t2%3.5<.14?"blink":"idle",i=kind==="walk"?Math.floor(t2*6)%4:0;
-  const cv=PXH.frame(job,A.sex,hair,eye,cc.dir,kind,i),p=7.2;
+  const cv=PXH.frame(job,A.sex,hair,eye,cc.dir,kind,i),p=6.8;
   x.fillStyle="rgba(0,0,0,.3)";x.beginPath();x.ellipse(X,Y-2,15*p,3*p,0,0,TAU);x.fill();
   PXH.blit(x,cv,Math.round(X-(PXH.OX+24)*p),Math.round(Y-(PXH.OY+PXH.FEET)*p),p)}
 $("#cc").addEventListener("click",ccClick);
@@ -10599,7 +11052,7 @@ function finishSkill(id,tg,lv,gp){
 function becomeArch(a){
   S.arch=a;S.jlv=1;S.jexp=0;S.skLv={};skFix();resetCombatState();player.casting=null;reconcileGear();
   if(S.autoStat)S.stats=REOC.autoStats(a,S.lv);
-  S.hp=hpMax();S.sp=spMax();buildSlots();renderWin();
+  S.hp=hpMax();S.sp=spMax();buildSlots();renderWin();drawAvatar();drawDoll();
   toast(fmt("archSet",{a:t("ar_"+a)}),true);fx.push({k:"pillar",x:player.x,y:player.y,t:0,d:1.6,c:"#cfc4ff",follow:true});save();
 }
 function setArch(a){
@@ -10607,7 +11060,7 @@ function setArch(a){
   S.arch=a;skFix();resetCombatState();player.casting=null;reconcileGear();
   if(S.autoStat)S.stats=REOC.autoStats(a,S.lv);
   S.hp=Math.min(Math.max(S.hp,1),hpMax());S.sp=Math.min(S.sp,spMax());
-  buildSlots();renderWin();toast(fmt("archSet",{a:t("ar_"+a)}),true);
+  buildSlots();renderWin();drawAvatar();drawDoll();toast(fmt("archSet",{a:t("ar_"+a)}),true);
   fx.push({k:"pillar",x:player.x,y:player.y,t:0,d:1,c:"#cfc4ff",follow:true});save();
 }
 function drawZone(z){
@@ -11530,7 +11983,7 @@ const GEAR={
 };
 const SLOT_IC={belt:"belt",wrist:"bracelet",mainhand:"sword",body:"armor",leg:"legs",offhand:"shield",finger:"ring",head:"crown",overhead:"ovhead",aura:"auraq",face:"mask",arm:"glove",foot:"shoe"};
 const ROLE_IC={MELEE:"sword",RANGED:"bow",MAGIC:"flame",SUPPORT:"plus"};
-let eqSel=null;
+let eqSel=null,cosSel=null;
 const eqStat=(sl,it)=>sl==="weapon"?`ATK +${it.lv*8+it.ref*4}`:sl==="offhand"?`DEF +${it.lv*2+it.ref*2}`:sl==="armor"?`DEF +${it.lv*3+it.ref*2}`:sl==="legs"?`DEF +${it.lv*2}`:sl==="necklace"?`HP +${it.lv*20}`:`CRIT +${(it.lv*.2).toFixed(1)}`;
 /* v23k (NIIQ reference): 4 across the top, 3 down each side of the hero, 4 across the bottom */
 const SLOT_LAYOUT={top:["head","overhead","aura","face"],left:["body","mainhand","leg"],right:["arm","offhand","foot"],bottom:["wristR","wristL","fingerR","fingerL"]};
@@ -11548,7 +12001,7 @@ function eqSlot(sl,col,row){
 }
 function costumeView(){
   const on=COS_SLOTS.map(([sl])=>cosOn(sl)).filter(Boolean),bag=Object.keys(COS).filter(k=>cosBag(k)>0);   // v24g: worn costumes (Remove), then the ones in the bag (Wear)
-  return `<div class="cos"><div class="eq-doll"><canvas id="dollCv" width="260" height="340"></canvas></div>${on.length||bag.length?`<div class="rows cos-list">${on.map(k=>cosRow(k,"on")).join("")}${bag.map(k=>cosRow(k,"bag")).join("")}</div>`:`<div class="cos-soon">${svg("wing")}<b>${t("cos_none_t")}</b><span>${t("cos_none_d")}</span><button class="btn pri" data-act="cosShop">${t("cos_to_shop")}</button></div>`}</div>`;
+  return `<div class="cos"><div class="eq-doll"><canvas id="dollCv" width="560" height="680"></canvas></div>${on.length||bag.length?`<div class="rows cos-list">${on.map(k=>cosRow(k,"on")).join("")}${bag.map(k=>cosRow(k,"bag")).join("")}</div>`:`<div class="cos-soon">${svg("wing")}<b>${t("cos_none_t")}</b><span>${t("cos_none_d")}</span><button class="btn pri" data-act="cosShop">${t("cos_to_shop")}</button></div>`}</div>`;
 }
 function trialGo(){
   const h=town.npcs.find(n=>n.id==="helper");closeWin();
@@ -11560,12 +12013,17 @@ function drawDoll(){
   const old=g;
   if(cvs){const dg=cvs.getContext("2d");g=dg;   // v19.2: soft light platform for the light Character window
     dg.setTransform(1,0,0,1,0,0);dg.clearRect(0,0,cvs.width,cvs.height);
-    dg.fillStyle="rgba(10,111,200,.10)";dg.beginPath();dg.ellipse(130,298,100,28,0,0,TAU);dg.fill();
-    dg.fillStyle="rgba(10,111,200,.16)";dg.beginPath();dg.ellipse(130,296,76,20,0,0,TAU);dg.fill();
-    if(!(heroOn()&&drawHero({f8:0,moving:false,phase:0,seed:0},130,300,cosOn("weapon")&&PXJ[S.arch]===COS[cosOn("weapon")].job?2.3:cosOn("wing")?2.6:3.75,{noShadow:1})))drawChibi({pal:PAL.player,dir:1,back:false,moving:false,phase:0,seed:0},130,292,4.4)}
+    const big=cvs.width>400,cx=big?280:130,py=big?538:298,hy=big?542:(useMod25D()?302:300);
+    dg.fillStyle="rgba(10,111,200,.10)";dg.beginPath();dg.ellipse(cx,py,100,28,0,0,TAU);dg.fill();
+    dg.fillStyle="rgba(10,111,200,.16)";dg.beginPath();dg.ellipse(cx,py-2,76,20,0,0,TAU);dg.fill();
+    const dsc=useMod25D()?3.85:3.75;   // constant hero scale across every gear & costume (overflow sits behind slots, clipped to the equipment area)
+    if(!(heroOn()&&drawHero({f8:0,dir:1,moving:false,phase:0,seed:0},cx,hy,dsc,{noShadow:1})))drawChibi({pal:PAL.player,dir:1,back:false,moving:false,phase:0,seed:0},cx,hy-10,4.4)}
   if(pc){const dg=pc.getContext("2d");g=dg;   // Status portrait: head and shoulders
     dg.setTransform(1,0,0,1,0,0);dg.clearRect(0,0,pc.width,pc.height);
-    if(!(heroOn()&&drawHero({f8:0,moving:false,phase:0,seed:0},100,318,4.4,{noShadow:1,noWing:1})))drawChibi({pal:PAL.player,dir:1,back:false,moving:false,phase:0,seed:0},100,300,4.6)}
+    if(useMod25D()){
+      const py=S.heroStyle==="chibi"?262:304,psc=S.heroStyle==="chibi"?4.1:4.45;
+      drawHero({f8:0,dir:1,moving:false,phase:0,seed:0},100,py,psc,{noShadow:1,noWing:1,still:1});
+    }else if(!(heroOn()&&drawHero({f8:0,moving:false,phase:0,seed:0},100,318,4.4,{noShadow:1,noWing:1})))drawChibi({pal:PAL.player,dir:1,back:false,moving:false,phase:0,seed:0},100,300,4.6)}
   g=old;
 }
 const bsLocked=k=>`<div class="rows"><div class="row"><span class="dot" style="--c:#8a84a8">${svg("lock")}</span><div class="grow"><b>${t("bs_u_"+k)}</b><small>${basicNeed(k)}</small></div></div></div>`;
@@ -11638,14 +12096,14 @@ function openWin(k,o){
   AUD.sfx("open");
   o=o||{};if(k==="char"&&o.view==="status")k="status";
   if(k==="status"&&useTab())k="char";   // v23i: on the tablet Character and Status are one page, Character Stats
-  accArm=false;resetArm=false;pickArm=null;eqSel=null;invSel=null;invArm=null;invMulti=false;invPick.clear();mapSel=null;winSide=null;winDet=null;
+  accArm=false;resetArm=false;pickArm=null;eqSel=null;cosSel=null;invSel=null;invArm=null;invMulti=false;invPick.clear();mapSel=null;winSide=null;winDet=null;
   if(k==="char"){charView="equip";winId="char"}else winId=k;
   winSide=null;for(const sl of WSLOT){const e=$("#"+sl.el);e.dataset.dx=0;e.dataset.dy=0;e.style.transform=""}
   _wkey={A:"",B:"",C:""};renderWin();
 }
-function closeWin(){if(winId==="idlerew"&&S.pending){settleIdle(false);return}if(winId)AUD.sfx("close");winId=winSide=winDet=null;eqSel=null;invSel=null;mapSel=null;renderWin()}
+function closeWin(){if(winId==="idlerew"&&S.pending){settleIdle(false);return}if(winId)AUD.sfx("close");winId=winSide=winDet=null;eqSel=null;cosSel=null;invSel=null;mapSel=null;renderWin()}
 function closeSlot(k){
-  if(k==="C"){winDet=null;eqSel=null;invSel=null;skSel=null}
+  if(k==="C"){winDet=null;eqSel=null;cosSel=null;invSel=null;skSel=null}
   else if(k==="B"){if(winSide==="mapinfo")mapSel=null;winSide=null}
   else{if(winId==="idlerew"&&S.pending){settleIdle(false);return}if(winSide){winId=winSide;winSide=null}else{winId=null;winDet=null}}
   renderWin();
@@ -11692,7 +12150,7 @@ function winSig(id){
 const LIGHT_W={has:()=>true},W_IC={char:"person",status:"pillars",inv:"backpack",itemdet:"note",storage:"vault",skill:"sparkle",skinfo:"note"};   // v19.6: every window uses the new frame
 function drawSlot(sl,id,portrait){
   const el=$("#"+sl.el),B=$("#"+sl.b);el.classList.remove("hidden");el.dataset.w=id;
-  const key=id+"|"+(id==="char"?charView:id==="itemdet"?(eqSel||invSel||""):id==="skinfo"?skSel:id==="mapinfo"?mapSel+"|"+mapTab:id==="idleset"?isTab+"|"+(isPick?isPick.g+isPick.i:""):""),top=B.scrollTop;
+  const key=id+"|"+(id==="char"?charView:id==="itemdet"?(cosSel?"c:"+cosSel:eqSel||invSel||""):id==="skinfo"?skSel:id==="mapinfo"?mapSel+"|"+mapTab:id==="idleset"?isTab+"|"+(isPick?isPick.g+isPick.i:""):""),top=B.scrollTop;
   const lt=LIGHT_W.has(id);el.classList.toggle("lt",lt);   // v19.2: light windows with an icon in the title
   $("#"+sl.t).innerHTML=(lt&&W_IC[id]?`<i class="wt-ic">${svg(W_IC[id])}</i>`:"")+esc(winTitle(id));
   if(_wkey[sl.k]===key)setHTML(B,WIN[id]());else B.innerHTML=WIN[id]();B.scrollTop=_wkey[sl.k]===key?top:0;_wkey[sl.k]=key;   // a new page starts at the top, the same page keeps its place
@@ -11780,7 +12238,7 @@ $("#wins").addEventListener("click",e=>{if(tabOn&&!tabDropping&&e.target===e.cur
 /* ---- tablet pages: [top strip, scrolling body, footer]; pages not listed here show their window content in the tablet's style ---- */
 let _tabSig="",_tabKey="";
 const TB_STC={str:"#e0663a",agi:"#2f9fd6",vit:"#c9962a",int:"#9a6ae8",dex:"#4aa35a",luk:"#e0569a"};
-function tabSig(){try{return [winId,winSig(winId),winSig("char"),winId==="char"?winSig("status"):"",S.tabSkin&&JSON.stringify(S.tabSkin),winDet||"",winDet?winSig(winDet):"",invTab,invSel,eqSel,invMulti?[...invPick].join():"",lang,S.sc,S.y,S.hp|0,S.sp|0,S.exp|0,S.jexp|0].join("~")}catch(e){return ""}}
+function tabSig(){try{return [winId,winSig(winId),winSig("char"),winId==="char"?winSig("status"):"",S.tabSkin&&JSON.stringify(S.tabSkin),winDet||"",winDet?winSig(winDet):"",invTab,invSel,eqSel,cosSel,invMulti?[...invPick].join():"",lang,S.sc,S.y,S.hp|0,S.sp|0,S.exp|0,S.jexp|0].join("~")}catch(e){return ""}}
 function tbSlot(sl){
   const it=S.equip&&S.equip[sl],sel=eqSel===sl?" sel":"";
   if(!it)return `<button class="tb-eq empty${sel}" data-act="eqsel" data-s="${sl}" title="${t("sl_"+sl)}">${svg(SLOT_EIC[sl]||"plus")}${slotTag(sl)?`<span class="tb-eq-tag">${slotTag(sl)}</span>`:""}</button>`;
@@ -11819,11 +12277,11 @@ function cosWear(k){const C=cosOK(),c=COS[k];if(!c||cosBag(k)<=0)return;
   if(old&&cosBag(k)>1&&!(cosBag(old)>0)&&invSlots()>=invMax()){AUD.sfx("err");toast(t("inv_full"));return}
   S.inv["cos_"+k]--;if(old)S.inv["cos_"+old]=cosBag(old)+1;C.on[c.slot]=k;
   if(invSel==="i:cos_"+k&&cosBag(k)<=0){invSel=null;if(winDet==="itemdet")winDet=null}
-  AUD.sfx("gear");toast(fmt("cos_on_t",{i:t("cos_"+k)}));renderWin();save()}
+  AUD.sfx("gear");toast(fmt("cos_on_t",{i:t("cos_"+k)}));renderWin();drawAvatar();drawDoll();save()}
 /* take off: back into the bag (needs a free cell unless one is already there) */
 function cosOff(sl){const C=cosOK(),k=cosOn(sl);if(!k)return;
   if(!(cosBag(k)>0)&&invSlots()>=invMax()){AUD.sfx("err");toast(t("inv_full"));return}
-  S.inv["cos_"+k]=cosBag(k)+1;delete C.on[sl];AUD.sfx("click");toast(fmt("cos_off_t",{i:t("cos_"+k)}));renderWin();save()}
+  S.inv["cos_"+k]=cosBag(k)+1;delete C.on[sl];if(cosSel===sl){cosSel=null;if(winDet==="itemdet")winDet=null}AUD.sfx("click");toast(fmt("cos_off_t",{i:t("cos_"+k)}));renderWin();drawAvatar();drawDoll();save()}
 /* a costume slot: worn -> take it off; empty -> wear the first one in the bag that fits; none -> point to the Cash Shop */
 function cosSlot(sl){if(cosOn(sl)){cosOff(sl);return}const ks=Object.keys(COS).filter(x=>COS[x].slot===sl&&cosBag(x)>0),k=ks.find(cosJobOK);
   if(k){cosWear(k);return}if(ks.length){AUD.sfx("err");toast(fmt("cos_job_wear",{j:cosJobName(ks[0])}));return}
@@ -11860,13 +12318,13 @@ function tbChar(slots){
   const c1=S.arch!=="beginner",trial=!c1&&S.jlv>=10;
   const head=`<div class="tb-ch"><div class="tb-nm"><b>${titleOn()?`<i class="tb-nt">[${t(TITLES[S.title][0])}]</i> `:""}${esc(player.name)}</b><small>${svg(ARCH_IC[S.arch]||"user")}${t("ar_"+S.arch)} · ${c1?"C1":"C0"}</small></div><div class="tb-lvb"><span class="tb-lv">Lv. ${S.lv}</span><span class="tb-job">Job Lv. ${S.jlv}</span></div></div>`;
   const cp=`<span class="tb-cp"><em>CP</em><b>${num(cpV())}</b></span>`,tr=trial?`<button class="tb-btn gold" data-act="trial">${t("lt_trial")}</button>`:"";
-  if(!slots)return `<section class="tb-card">${head}<div class="tb-stage"><div class="tb-doll"><i class="tb-halo"></i><canvas id="dollCv" width="260" height="340"></canvas></div></div><div class="tb-cf">${cp}${tr}</div></section>`;
-  /* v23k (NIIQ reference): 14 worn slots around the hero (4 top, 3 + 3 sides, 4 bottom), CP under the hero, then Costume (v24d: works, Wings only) and Title (mockup) */
+  if(!slots)return `<section class="tb-card">${head}<div class="tb-stage"><div class="tb-doll"><i class="tb-halo"></i><canvas id="dollCv" width="560" height="680"></canvas></div></div><div class="tb-cf">${cp}${tr}</div></section>`;
+  /* v23k (NIIQ reference): 14 worn slots around the hero (4 top, 3 + 3 sides, 4 bottom), CP under the hero, then Costume and Title */
   const Y=SLOT_LAYOUT,at=(sl,c,r)=>{const h=tbSlot(sl),gp=`grid-column:${c};grid-row:${r}`;return h.includes(' style="')?h.replace(' style="',` style="${gp};`):h.replace("<button ",`<button style="${gp}" `)};   // v24l: merge into the slot's own style (it carries --rc / --cc)
   const g=[...Y.top.map((x,i)=>at(x,i+1,1)),...Y.left.map((x,i)=>at(x,1,i+2)),...Y.right.map((x,i)=>at(x,4,i+2)),...Y.bottom.map((x,i)=>at(x,i+1,5))].join("");
   return `<section class="tb-card slots">${head}
-   <div class="tb-eqg">${g}<div class="tb-doll"><i class="tb-halo"></i><canvas id="dollCv" width="260" height="340"></canvas><div class="tb-dollf">${cp}${tr}</div></div></div>
-   <div class="tb-cos"><b>${t("tb_costume")}</b>${COS_SLOTS.map(([k,ic])=>{const w=cosOn(k);return w?`<button class="tb-cs on" data-act="cosSlot" data-s="${k}" title="${t("cos_"+w)} · ${t("cos_off")}">${cosImg(w)}<span>${t("tb_cos_"+k)}</span></button>`:`<button class="tb-cs" data-act="cosSlot" data-s="${k}" title="${t("tb_cos_"+k)}">${svg(ic)}<span>${t("tb_cos_"+k)}</span></button>`}).join("")}</div>
+   <div class="tb-eqg">${g}<div class="tb-doll"><i class="tb-halo"></i><div class="tb-doll-stage"><canvas id="dollCv" width="560" height="680"></canvas></div><div class="tb-dollf">${cp}${tr}</div></div></div>
+   <div class="tb-cos"><b>${t("tb_costume")}</b>${COS_SLOTS.map(([k,ic])=>{const w=cosOn(k);return w?`<button class="tb-cs on${cosSel===k?" sel":""}" data-act="cosSlot" data-s="${k}" title="${t("cos_"+w)} · ${t("cos_dbl_off")}">${cosImg(w)}<span>${t("tb_cos_"+k)}</span></button>`:`<button class="tb-cs" data-act="cosSlot" data-s="${k}" title="${t("tb_cos_"+k)}">${svg(ic)}<span>${t("tb_cos_"+k)}</span></button>`}).join("")}</div>
    <div class="tb-ttl"><span>${t("tb_title")}</span><button class="tb-ttl-v${titleOn()?"":" none"}" data-act="ttlpick" title="${t("ttl_pick")}"><b>${titleOn()?t(TITLES[S.title][0]):t("ttl_none")}</b><small>${titleOn()?t(TITLES[S.title][1]):t("ttl_tap")}</small></button></div></section>`;
 }
 const tbCur=()=>`<div class="tb-cur"><span><i class="tb-coin sc"></i><b>${num(S.sc)}</b> ${t("cur_sc")}</span><em></em><span><i class="tb-coin y"></i><b>${num(S.y)}</b> ${t("cur_y")}</span></div>`;
@@ -12062,7 +12520,7 @@ WIN.mapinfo=()=>{
 function equipView(){   // v23k: 4 x 5 board, the hero in the middle with CP under it
   const Y=SLOT_LAYOUT,sl=[...Y.top.map((x,i)=>eqSlot(x,i+1,1)),...Y.left.map((x,i)=>eqSlot(x,1,i+2)),...Y.right.map((x,i)=>eqSlot(x,4,i+2)),...Y.bottom.map((x,i)=>eqSlot(x,i+1,5))].join("");
   return `<div class="eq-board v23k">${sl}
-   <div class="eq-doll" style="grid-column:2/4;grid-row:2/5"><canvas id="dollCv" width="260" height="340"></canvas></div>
+   <div class="eq-doll" style="grid-column:2/4;grid-row:2/5"><canvas id="dollCv" width="560" height="680"></canvas></div>
    <div class="eq-cpbox" style="grid-column:2/4;grid-row:4"><div class="cp-l">${t("lt_cp")}</div><div class="cp-v">${num(cpV())}</div></div></div>`;
 }
 /* v19.2: light Character window, after the user's reference image */
@@ -12363,6 +12821,7 @@ WIN.set=()=>{
   const tabs=`<div class="seg set-tabs">${[["gfx","set_t_gfx"],["snd","set_t_snd"],["oth","set_t_oth"],["acc","set_t_acc"]].map(([k,n])=>`<button class="${setTab===k?"on":""}" data-act="settab" data-v="${k}">${t(n)}</button>`).join("")}</div>`;
   let body="";
   if(setTab==="gfx")body=sRow(t("set_ui"),t("set_ui_d"),sSeg([["system",t("ui_sys")],["light",t("ui_light")],["dim",t("ui_dim")]],S.uiMode,"uimode"))
+    +sRow(t("set_hero"),t("set_hero_d"),sSeg([["sd",t("hero_sd")],["chibi",t("hero_chibi")],["pixel",t("hero_pixel")]],S.heroStyle||"sd","herostyle"))
     +sRow(t("set_gfx"),t("set_gfx_d"),sSeg([["hi",t("gfx_hi")],["lo",t("gfx_lo")]],S.gfx,"gfx"))
     +sRow(t("layout"),t("set_lay_d"),sSeg([["auto",t("lay_auto")],["h",t("lay_h")],["v",t("lay_v")]],layoutMode,"lay"))
     +sRow(t("set_zoom"),t("set_zoom_d"),sSeg(ZL.map((z,i)=>[i,z+"×"]),zIdx,"zoomL"))
@@ -12390,9 +12849,10 @@ WIN.set=()=>{
 
 function winClick(e){if(_lpEat){_lpEat=false;return}const b=e.target.closest("[data-act]");
   /* v19.4 double-click: the second click of a double-click may land on whatever slid under the pointer (an empty cell, another window) when a window opened or moved */
-  if(_dblK&&!invMulti&&(!b||(b.dataset.act!=="invsel"&&b.dataset.act!=="infdbl"&&b.dataset.act!=="eqsel"))&&performance.now()-_dblT<380&&_dblXY&&Math.hypot(e.clientX-_dblXY[0],e.clientY-_dblXY[1])<8){const k=_dblK;_dblT=0;if(k[0]!=="e"){invSel=k;eqSel=null;winDet="itemdet";invDouble(k)}return}if(!b)return;const a=b.dataset.act;
+  if(_dblK&&!invMulti&&(!b||(b.dataset.act!=="invsel"&&b.dataset.act!=="infdbl"&&b.dataset.act!=="eqsel"&&b.dataset.act!=="cosSlot"))&&performance.now()-_dblT<380&&_dblXY&&Math.hypot(e.clientX-_dblXY[0],e.clientY-_dblXY[1])<8){const k=_dblK;_dblT=0;if(k[0]==="c"){_dblK=null;cosOff(k.slice(2))}else if(k[0]!=="e"){invSel=k;eqSel=null;cosSel=null;winDet="itemdet";invDouble(k)}return}if(!b)return;const a=b.dataset.act;
   if(/^is(tab|v|arch|slot|pick|pickx|picklv|pickclr)?$/.test(a)){isClick(a,b);return}
   if(a==="uimode"){S.uiMode=b.dataset.v;applyUiMode();renderWin();save()}
+  else if(a==="herostyle"){S.heroStyle=b.dataset.v;drawAvatar();drawDoll();renderWin();save()}
   else if(a==="nav")navTo(b.dataset.w);
   else if(a==="invpage"){invPage[invTab]=Math.max(0,(invPage[invTab]|0)+ +b.dataset.d);renderWin()}
   else if(a==="invsort"){const order=invTab==="gear"?["name","rarity","price"]:["name","price"];const i=order.indexOf(invSortMode);invSortMode=order[(i+1)%order.length];sortInventory(invSortMode);renderWin();save()}
@@ -12428,7 +12888,7 @@ function winClick(e){if(_lpEat){_lpEat=false;return}const b=e.target.closest("[d
   else if(a==="dmgsz"){S.dmgSize=b.dataset.v;renderWin();save()}
   else if(a==="snd"){S.sound=!S.sound;AUD.apply();AUD.sfx("click");renderWin()}else if(a==="mus"){S.music=!S.music;AUD.apply();renderWin()}
   else if(a==="mock")toast(t("mock"));
-  else if(a==="cview"){charView=b.dataset.v;eqSel=null;renderWin()}
+  else if(a==="cview"){charView=b.dataset.v;eqSel=null;cosSel=null;renderWin()}
   else if(a==="logout"){onLeave();AUTH.logout()}
   else if(a==="accUpgrade"){onLeave();AUTH.goRegister()}
   else if(a==="accDelete"){if(!accArm){accArm=true;renderWin();return}resetDone=true;AUTH.deleteAccount()}
@@ -12436,9 +12896,9 @@ function winClick(e){if(_lpEat){_lpEat=false;return}const b=e.target.closest("[d
   else if(a==="invsel"){const now=performance.now(),near=_dblXY&&Math.hypot(e.clientX-_dblXY[0],e.clientY-_dblXY[1])<8,dbl=!invMulti&&_dblK&&now-_dblT<380&&near;   // same spot within 0.38 s: the window may have shifted under the pointer, so act on the first cell
     const k=dbl?_dblK:b.dataset.k;_dblK=k;_dblT=dbl?0:now;_dblXY=[e.clientX,e.clientY];
     if(invMulti){const e=invFind(k);if(e&&e.lock&&!invPick.has(k)){AUD.sfx("err");toast(t("inf_locked_t"));return}invPick.has(k)?invPick.delete(k):invPick.add(k);renderWin()}
-    else if(dbl){invSel=k;eqSel=null;winDet="itemdet";invDouble(k)}
-    else if(invSel===k&&winDet){invSel=null;winDet=null;renderWin()}else{invSel=k;eqSel=null;invQ=1;invArm=null;winDet="itemdet";renderWin()}}
-  else if(a==="infdbl"){const k=b.dataset.k,now=performance.now();if(k===_dblK&&now-_dblT<380){_dblT=0;if(k[0]!=="e")invDouble(k);else{_dblK=null;unequipSlot(k.slice(2));renderWin()}}else{_dblK=k;_dblT=now;_dblXY=[e.clientX,e.clientY]}}
+    else if(dbl){invSel=k;eqSel=null;cosSel=null;winDet="itemdet";invDouble(k)}
+    else if(invSel===k&&winDet){invSel=null;winDet=null;renderWin()}else{invSel=k;eqSel=null;cosSel=null;invQ=1;invArm=null;winDet="itemdet";renderWin()}}
+  else if(a==="infdbl"){const k=b.dataset.k,now=performance.now();if(k===_dblK&&now-_dblT<380){_dblT=0;if(k[0]==="c"){_dblK=null;cosOff(k.slice(2))}else if(k[0]!=="e")invDouble(k);else{_dblK=null;unequipSlot(k.slice(2));renderWin()}}else{_dblK=k;_dblT=now;_dblXY=[e.clientX,e.clientY]}}
   else if(a==="invlock")invToggleLock()
   else if(a==="detcmp"){detCmp=!detCmp;renderWin()}
   else if(a==="invmulti"){invMulti=!invMulti;invPick.clear();invSel=null;renderWin()}
@@ -12453,13 +12913,22 @@ function winClick(e){if(_lpEat){_lpEat=false;return}const b=e.target.closest("[d
   else if(a==="unequip")unequipSlot(b.dataset.s)
   else if(a==="eqrefine"){if(S.equip[b.dataset.s])refineUid(S.equip[b.dataset.s].uid)}
   else if(a==="tbmock"){AUD.sfx("click");toast(t("tb_mock_t"))}
-  else if(a==="cosBuy")cosBuy(b.dataset.k);else if(a==="cosWear")cosWear(b.dataset.k);else if(a==="cosOff")cosOff(b.dataset.s);else if(a==="cosSlot")cosSlot(b.dataset.s);
+  else if(a==="cosBuy")cosBuy(b.dataset.k);else if(a==="cosWear")cosWear(b.dataset.k);else if(a==="cosOff")cosOff(b.dataset.s);
+  else if(a==="cosSlot"){const sl=b.dataset.s,now=performance.now(),w=cosOn(sl);
+    if(w){
+      if(_dblK==="c:"+sl&&now-_dblT<380){_dblK=null;_dblT=0;cosOff(sl);return}   // double-click (double-tap) a worn costume slot takes it off
+      _dblK="c:"+sl;_dblT=now;_dblXY=[e.clientX,e.clientY];
+      const touch=matchMedia("(pointer:coarse)").matches;
+      if(cosSel===sl){cosSel=null;if(winDet==="itemdet")winDet=null}
+      else{cosSel=sl;eqSel=null;invSel=null;winDet="itemdet";if(winId!=="inv")toast(`${t("cos_"+w)} · ${t(touch?"cos_dtap_off":"cos_dbl_off")}`)}
+      renderWin();
+    }else{_dblK=null;_dblT=0;cosSel=null;cosSlot(sl)}}
   else if(a==="tY100"){S.y+=100;toast(fmt("t_y100_t",{n:num(S.y)}));renderWin();save()}
   else if(a==="cosShop"){shopTab="cash";openWin("shop")}
   else if(a==="eqsel"){const sl=b.dataset.s,now=performance.now();
     if(_dblK==="e:"+sl&&now-_dblT<380&&S.equip[sl]){_dblK=null;_dblT=0;unequipSlot(sl);renderWin();return}   // v23k: double-click (double-tap) a worn piece takes it off
     _dblK=S.equip[sl]?"e:"+sl:null;_dblT=now;_dblXY=[e.clientX,e.clientY];
-    if(eqSel===sl){eqSel=null;winDet=null}else if(S.equip[sl]){eqSel=sl;invSel=null;winDet="itemdet"}else{eqSel=null;winDet=null;toast(`${t("sl_"+sl)} · ${t(HAS_ITEMS.has(sl)?"eq_empty":"eq_soon")}`)}renderWin()}
+    if(eqSel===sl){eqSel=null;winDet=null}else if(S.equip[sl]){eqSel=sl;cosSel=null;invSel=null;winDet="itemdet"}else{eqSel=null;cosSel=null;winDet=null;toast(`${t("sl_"+sl)} · ${t(HAS_ITEMS.has(sl)?"eq_empty":"eq_soon")}`)}renderWin()}
   else if(a==="style")toast(t("style_soon"))
   else if(a==="trial")trialGo()
   else if(a==="pick"){const v=b.dataset.v;if(pickArm!==v){pickArm=v;renderWin();return}pickArm=null;chooseArchetype(v)}
@@ -12686,7 +13155,7 @@ function mobHead(m){
   const d=MON[m.type],pr=mprof(m),el=pr&&pr.elem;
   $("#moName").textContent=t(d.nameK);$("#moLv").textContent="Lv "+mLv(m);
   $("#moTag").textContent=m.boss?"◆ "+t("boss"):m.elite?"★ "+t("elite"):"";$("#moTag").style.display=(m.boss||m.elite)?"":"none";
-  const e=$("#moEl");e.style.display=el?"":"none";if(el){e.textContent="● "+t("el_"+el);e.style.setProperty("--ec",ELC[el]||"#ccc")}
+  const e=$("#moEl");e.style.display=el?"":"none";if(el){e.textContent="● "+t("el_"+el);e.dataset.el=el;e.style.setProperty("--ec",ELC[el]||"#ccc")}
   const bar=$("#mobBar");bar.classList.toggle("boss",!!m.boss);bar.classList.toggle("elite",!!m.elite&&!m.boss);
 }
 function addMobDmg(d,pct){
@@ -12852,7 +13321,13 @@ document.addEventListener("keydown",e=>{
 });
 
 /* ================= avatar ================= */
-function drawAvatar(){const c=$("#av"),a=c.getContext("2d");a.setTransform(1,0,0,1,0,0);a.clearRect(0,0,128,128);const old=g;g=a;if(!(heroOn()&&drawHero({f8:0,moving:false,phase:0,seed:0},64,238,3.3,{noShadow:1,still:1,noWing:1})))drawChibi({pal:PAL.player,dir:1,back:false,moving:false,phase:0,seed:0},64,190,3.05);g=old}
+function drawAvatar(){const c=$("#av"),a=c.getContext("2d");a.setTransform(1,0,0,1,0,0);a.clearRect(0,0,128,128);const old=g;g=a;
+  if(useMod25D()){
+    const ay=S.heroStyle==="chibi"?186:216,asc=S.heroStyle==="chibi"?2.95:3.25;
+    drawHero({f8:0,dir:1,moving:false,phase:0,seed:0},64,ay,asc,{noShadow:1,still:1,noWing:1});
+    g=old;return;
+  }
+  if(!(heroOn()&&drawHero({f8:0,moving:false,phase:0,seed:0},64,238,3.3,{noShadow:1,still:1,noWing:1})))drawChibi({pal:PAL.player,dir:1,back:false,moving:false,phase:0,seed:0},64,190,3.05);g=old}
 
 /* ================= boot ================= */
 let saved=loadSave();
@@ -12871,7 +13346,7 @@ try{if(saved){
   {const st={};for(const k of REOC.STATS)st[k]=Math.max(1,Math.min(99,Math.floor(+(S.stats&&S.stats[k])||1)));S.stats=st}
   if(typeof S.autoStat!=="boolean")S.autoStat=true;
   if(typeof S.autoIdle!=="boolean")S.autoIdle=true;
-  S.app=appClean(S.app);if(S.look==="new")S.look="male";if(!["custom","male","female"].includes(S.look))S.look="custom";S.pxHero=true;   // v24e: Classic and the Pixel hero switch are gone
+  S.app=appClean(S.app);if(S.look==="new")S.look="male";if(!["custom","male","female"].includes(S.look))S.look="custom";S.pxHero=true;if(!["sd","chibi","pixel"].includes(S.heroStyle))S.heroStyle="sd";
   cosMigrate();
   sanitizeGear();
   if(S.autoStat||REOC.spent(S.stats)>REOC.statPointsTotal(Math.max(1,Math.floor(+S.lv||1))))S.stats=REOC.autoStats(S.arch,Math.max(1,Math.floor(+S.lv||1)));

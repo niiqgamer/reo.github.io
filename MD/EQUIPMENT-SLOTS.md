@@ -11,7 +11,7 @@ Listed in screen order: left to right, top to bottom on the character card.
 | 1 | `head` | `head` | Head-gear | ศีรษะ | top row, 1 | Cap, Iron Helm, Feather Cap, Wizard Hat, Halo Crown (was Top Headgear) |
 | 2 | `overhead` | `overhead` | Overhead-gear | เหนือศีรษะ | top row, 2 | **new:** Sprout Charm, Battle Crest, Hawk Feather, Arcane Orbit, Seraph Halo |
 | 3 | `aura` | `aura` | Aura-gear | ออร่า | top row, 3 | **new:** Faint / Battle / Wind / Mana / Holy Aura |
-| 4 | `face` | `face` | Face-gear | ใบหน้า | top row, 4 | Cloth Mask, Visor, Scout Mask, Veil, Blessed Veil (was Mid Headgear) |
+| 4 | `face` | `face` | Face-gear | ใบหน้า | top row, 4 | Cloth Mask, Visor, Scout Mask, Veil, Blessed Veil (was Mid Headgear; stats-only — not rendered on the character's face in 2.5D) |
 | 5 | `body` | `body` | Body-gear | ลำตัว | left, row 2 | Tunic, Plate Armor, Hunter Vest, Arcane Robe, Cleric Vestment (was Armor) |
 | 6 | `arm` | `arm` | Arm-gear | แขน | right, row 2 | Cloth Gloves, Iron Gauntlets, Archer Gloves, Rune Gloves, Blessed Gloves (was Lower Headgear: collars became gloves) |
 | 7 | `mainhand` | `mainhand` | Mainhand-gear | มือหลัก | left, row 3 | Knife, Greatsword, Longbow, Crystal Staff, Holy Mace (was Weapon) |
