@@ -1,6 +1,6 @@
 # REO (Rare Earth Online): Docs Index
 
-> Synced with `index.html` v25b. Read `REO-INSTRUCTIONS.md` first; it is the rulebook.
+> Synced with `index.html` v25f. Read `REO-INSTRUCTIONS.md` first; it is the rulebook.
 
 ## Core
 | File | What it covers |
@@ -50,6 +50,12 @@
 - Gates: Geosyncline needs Base Lv 25+ and CP 2,000+; Ruins needs Base Lv 30+ and CP 3,000+; Ashfall Ruins needs Base Lv 40+ and CP 6,000+.
 - Equipment: 12 gear types (14 worn positions) × 5 rarities × tiers (Beginner Lv 1 and 10; archetypes Lv 10–50 in steps of 10) = **1,320** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
+
+## Changes in v25f
+- **Settings > Graphic > Town art (`S.townArt`):** Gadolinium can now be drawn in four styles: **Current** (default), **Art Deco**, **Low-poly** and **Origami**. The choice is saved; unknown values fall back to Current. Fields keep their normal look.
+- New `TA` module in `index.html` (before `/* ground */`). Low-poly and Origami build small triangle meshes from the town map, bake one sun shadow map for the whole town, and rasterise the ground into the normal ground chunks plus one cached sprite per building / prop (props share sprites by variant). Art Deco is drawn with canvas 2D the same way. Portals, warning signs, NPCs and players are unchanged.
+- Build time on the loading screen (headless test, LITE): Art Deco ~0.5 s, Low-poly ~5–9 s, Origami ~8–13 s. The rendered ground is kept as WebP blobs, so coming back to town takes under 1 s. If a style fails to build, the town falls back to Current.
+- Hooks: `groundGen` hands the town to `TA.gen`; the render loop calls `TA.draw(o)` for each static; `bldTopZ` uses the restyled building's height for label plates. In-game screenshots: `concepts/town-art-ingame/`.
 
 ## Changes in v25e (concept, no game change)
 - Added an Origami style sample of Gadolinium in `concepts/origami/`: the same town layout and buildings folded from paper, with paper tooth and fibres visible at normal size (code-drawn in the game projection; heroes as die-cut paper standees).

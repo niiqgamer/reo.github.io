@@ -37,6 +37,7 @@ REO is a **browser-based MMORPG with idle mechanics**. It plays like a classic q
 | Animation | Walk cycle (leg lift + arm swing + body bob), idle breathing bob, cape/ponytail sway |
 | Facing | Main character: 8 directions from the screen-space direction of movement or target. Other characters: front or back view, mirrored left/right from screen-space velocity |
 | Buildings | **v25b Space Settlement:** ceramic-white and brushed-titanium modular colony architecture — Command Center HQ with radar mast & solar wings, Research Station with parabolic dish, ribbed habitat biodomes, transparent geodesic colony domes, arched hydroponic greenhouses, industrial foundry with cooling towers, gold Kapton thermal panels, pressurized airlocks, and spaceport landing pads with spacecraft landers (`TOWN-ALIEN.md`) |
+| Town art styles | **v25f:** the Space Settlement look above is the default (**Current**). Settings > Graphic > Town art can redraw Gadolinium only as **Art Deco**, **Low-poly** or **Origami** (`S.townArt`, `TA` module; see `GADOLINIUM.md`). Layout, tiles, NPCs and players never change with the style |
 | Nature | Layered round tree canopies (green, deep green, autumn, sakura), grass tufts, flower patches, smooth elliptical pond |
 | Lighting | Sun from upper-left, shadows fall to the lower-right; lamps and crystal use additive glow |
 | Ambience | Floating violet motes, soft vignette |
