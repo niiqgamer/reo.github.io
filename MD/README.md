@@ -51,6 +51,9 @@
 - Equipment: 12 gear types (14 worn positions) × 5 rarities × tiers (Beginner Lv 1 and 10; archetypes Lv 10–50 in steps of 10) = **1,320** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
 
+## Changes in v25d (concept, no game change)
+- Added a Low-poly concept sample of Gadolinium in `concepts/low-poly/` (`gadolinium-low-poly-sample.png`, same camera and framing as the Art Deco sample). It keeps the current colony layout and buildings, read from the game's town map, and changes only the art style. It is set at dusk, with flat-shaded facets, sun shadows, and the crystal as the main light source. Also added `compare-3-styles.png` (current / Art Deco / Low-poly) and the renderer (`lp3d.js`, `render.js`). `index.html` and the town docs are unchanged.
+
 ## Changes in v25c (concept, no game change)
 - **Art Deco Gadolinium concept sample (`concepts/art-deco/`, NIIQ).** Added a code-drawn sample of Gadolinium restyled as Art Deco architecture (civic axis crystal → promenade → Guild, stepped setbacks, sunburst plaza, parterre lawns, Deco kiosks and lamps, airship mast) at in-game iso scale, with its canvas source and a render script. `index.html` and the town docs are unchanged until the style is approved.
 
