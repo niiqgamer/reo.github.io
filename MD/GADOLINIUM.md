@@ -36,6 +36,14 @@ The ground texture is drawn in chunks of up to 2048 px (`groundGen` / `groundChu
 
 ---
 
+### Town art styles (v25f)
+Settings > Graphic > **Town art** (`S.townArt`: `cur`, `deco`, `lowpoly`, `origami`) redraws Gadolinium without changing the layout, tiles, collisions or NPC spots. The plaza and crystal stay centred on `CRY` (49, 49).
+- **Current:** the normal town art.
+- **Art Deco** (canvas 2D): green lawn panels, cream paving with granite curbs and brass inlay, brass chevrons on the roads pointing to the crystal, a terrazzo sunburst plaza. The Guild is a stepped tower with a spire, the Smith has two fluted chimneys, the landing pad (32, 36) becomes a mooring mast with a zeppelin. Lamps become deco lamps, stalls become kiosks, trees become topiary.
+- **Low-poly** (3D, dusk light): faceted terrain, raised road slabs, a faceted crystal on a two-tier dais, crystal and lamp point lights, baked sun shadows.
+- **Origami** (3D, paper): waterbomb-creased paper sheets, kraft road strips, a pleated plaza rosette, a folded crystal lantern, paper grain and fold lines.
+Portals, warning signs, NPCs and players keep their normal look in every style.
+
 ## 2. NPCs
 
 | ID | Name (EN / TH) | Anchor tile | Role |

@@ -1,0 +1,13 @@
+(function(){const R=window.__reo;
+window.HLIST=[[42.5,47.0],[54.5,43.5],[46.5,55.5],[40.0,50.6],[57.5,49.4],[35.5,47.7],[30.5,47.5],[48.6,33.5]];
+window.HEROES=(list)=>{const W=R.town.wanderers;return list.map((h,i)=>({x:h[0],y:h[1],w:W[(h[2]??i)%W.length]}))};
+window.warmHeroes=()=>{const c=document.createElement('canvas');c.width=200;c.height=200;for(const w of R.town.wanderers)R.heroShot(c,w,100,150,1,{still:1})};
+window.drawHeroes=(cv,hs)=>{hs.sort((a,b)=>a.x+a.y-b.x-b.y);for(const h of hs){const [X,Y]=LP.P(h.x,h.y,4);R.heroShot(cv,h.w,X,Y,1,{still:1})}};
+window.SCENE_A=(o={})=>{const W=1800,H=1250,cam=o.cam||[39,39];const S=LP.scene();LP.seed(11);LP_A.build(S,cam,W,H);
+  const L=[-0.45*Math.cos(.73),0.89*Math.cos(.73),Math.sin(.73)];
+  const cv=LP.render(S,{W,H,cx:cam[0],cy:cam[1],SS:2,light:L,sun:[1.0,.92,.8],amb:[.44,.44,.62],gnd:[.34,.22,.34],jit:.045,smr:4096});
+  const g=cv.getContext('2d');
+  const [cx,cy]=LP.P(49.5,49.5,110);g.globalCompositeOperation='screen';const gr=g.createRadialGradient(cx,cy,0,cx,cy,230);gr.addColorStop(0,'rgba(190,160,255,.35)');gr.addColorStop(1,'rgba(190,160,255,0)');g.fillStyle=gr;g.fillRect(cx-240,cy-240,480,480);g.globalCompositeOperation='source-over';
+  drawHeroes(cv,HEROES(HLIST));
+  return cv};
+})();
