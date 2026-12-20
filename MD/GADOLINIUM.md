@@ -13,22 +13,24 @@ Grid **98 × 98** tiles (2× the old 49 × 49 town). Center **(49, 49)**; spawn 
 
 | Feature | Location (tiles) | Notes |
 |---|---|---|
-| Main roads | 4 tiles wide (rows/columns 47–50) | Cobblestone, edge to edge |
-| Plaza | circle radius 11.5 around (49, 49) | Mosaic rays, compass star, gold rings, curb, 12 lamps on the rim |
+| Main walkways | 4 tiles wide (rows/columns 47–50) | Modular alloy deck panels with cyan perimeter trim, edge to edge |
+| Central Hub Plaza | circle radius 11.5 around (49, 49) | Titanium-silver colony hub deck, radial cyan/violet energy conduits, docking rings, steel curb, 12 solar beacon pylons on the rim |
 | Gadolinium Crystal monument | center (49, 49), blocked radius 4.4 | About 2× the old crystal: 3-tier round dais with rune bands, 4 crystal pylons feeding light arcs, the original four-face crystal scaled 2.8× and floating, rune rings, orbiting shards, light beam, pulse ring. Interactable |
-| Market ring | 8 stalls at radius 14.5 between the roads | Striped awnings |
-| Adventurers’ Guild | x 26, y 26, 5 × 4 | Flag on roof |
-| Tool Dealer | x 58, y 30, 3 × 3 | Byte shop |
-| Silver Moon Inn | x 60, y 58, 4 × 4 | Two stories |
-| Ironhart Forge | x 30, y 58, 4 × 3 | Chimney smoke |
-| Houses | 10 houses, 3 × 3 each (see `HOUSES` in `buildTown`) | Varied roofs |
-| Ponds | (74, 24) radii 6.7 × 4.8 and (20, 82) radii 4 × 3 | Blocked |
-| Forest edge | outer 4 tiles | Road gaps act as gates |
+| Supply Kiosk ring | 8 modular trade pods at radius 14.5 between the roads | Metallic trade consoles with holographic/solar canopies and glowing supply canisters |
+| Adventurers’ Guild (Command Center) | x 26, y 26, 5 × 4 | Multi-tier ceramic-white modular HQ with Kapton thermal foil panels, pressurized airlock, twin roof solar wings, observation bridge, radar dish and comms mast |
+| Tool Dealer (Research & Supply Station) | x 58, y 30, 3 × 3 | Modular research station with exterior telemetry display, Kapton panel, pressurized airlock, and roof parabolic satellite dish |
+| Silver Moon Inn (Living Quarters Biodome) | x 60, y 58, 4 × 4 | Large ribbed aerospace habitat dome with portholes, glass skylight crown, pressurized airlock, and attached Kapton thermal utility pod |
+| Ironhart Forge (Fabrication Foundry) | x 30, y 58, 4 × 3 | Reinforced industrial foundry with Kapton radiation shields, warm furnace viewports, twin heat-exchanger cooling towers with vapor plumes |
+| Colony Modules (10 houses) | 10 modules, 3 × 3 each (see `HOUSES` in `buildTown`) | 5 alternating space settlement styles: Ribbed Habitat Dome (`dome`), Geodesic Domed Colony (`biodome`), Arched Hydroponic Greenhouse (`greenhouse`), Research Station (`research`), and Modular Hab Pod (`hab`) |
+| Spaceport Landing Pads | (65, 39) Pad 01 and (32, 36) Pad 02, 3 × 3 each | Octagonal hazard-striped alloy landing pads with corner beacon bollards and conical spacecraft landers (`01`, `02`) |
+| Colony Props | Around plaza, buildings and pads | Solar panel arrays (`solar`), 6-wheeled planetary rovers (`rover`), comms/radar towers (`dish`), pressurized O2/cryo cylinders (`barrel`), aerospace cargo containers (`crate`), solar beacon pylons (`lamp`) |
+| Reservoir Basins | (74, 24) radii 6.7 × 4.8 and (20, 82) radii 4 × 3 | Metallic alloy rim with sensor buoys; blocked |
+| Outer alien forest edge | outer 4 tiles + wilds (>26 tiles from center) | Alien trees, glowing mushrooms, and alien flora ring the colony; road gaps act as gates |
 | East gate | (95, 49) | → Field 01 |
-| West gate | (2, 49) | → Path to the Geosyncline. Warning sign at (4, 45). Needs Lv 25+ and CP 2,000+ |
-| South gate | (49, 95) | → Road to the Ruins. Warning sign at (45, 93). Needs Lv 30+ and CP 3,000+ |
+| West gate | (2, 49) | → Path to the Geosyncline. Holographic warning beacon at (4, 45). Needs Lv 25+ and CP 2,000+ |
+| South gate | (49, 95) | → Road to the Ruins. Holographic warning beacon at (45, 93). Needs Lv 30+ and CP 3,000+ |
 
-Every building door connects to the main road with a cobblestone path.
+Every building airlock connects to the main walkway with a modular alloy path.
 
 The ground texture is drawn in chunks of up to 2048 px (`groundGen` / `groundChunk`) and its scale drops on big maps to stay inside a memory budget (`groundScale`). Every device keeps only the current map and the one ahead in memory.
 
@@ -38,13 +40,15 @@ The ground texture is drawn in chunks of up to 2048 px (`groundGen` / `groundChu
 
 | ID | Name (EN / TH) | Anchor tile | Role |
 |---|---|---|---|
-| `lumi` | Guide Lumi / ผู้นำทาง ลูมิ | (55, 43), beside the monument | Starter quest giver |
-| `bors` | Bors the Merchant / พ่อค้าบอร์ส | (61, 36), Tool Dealer path | Potions, Byte shop |
-| `veyra` | Captain Veyra / กัปตันเวย์รา | (37, 62), Forge path | Combat and idle tips |
-| `helper` | Archetype Helper Sera / ผู้แนะแนวอาร์คีไทป์ เซร่า | (57, 63), Inn path | Teaches the 4 archetypes; takes the Archetype Trial turn-in (the trial starts automatically at Job Lv 10 with Basic Skill Lv 10) |
-| `narvis` | Narvis / นาร์วิส (role tag POCKET DIMENSION) | (41, 57), west edge of the plaza (`NARVIS_AT`) | Opens the Pocket Dimension (personal storage) for Basic Skill Lv 5+ (`ITEMS.md` §7). Every main town gets its own Narvis |
+| `lumi` | Guide Lumi / ผู้นำทาง ลูมิ | (55, 43), beside the monument | Starter quest giver. 2.5D SD cel-shaded look (matching player `MODRIG` tone): silver-white bob, lavender-white hooded explorer jacket with 3-triangle emblem, cross-body brown satchel with swaying crystal charm, and glowing cyan holographic map tablet |
+| `bors` | Bors the Merchant / พ่อค้าบอร์ส | (61, 36), Tool Dealer path | Potions, Byte shop. 2.5D SD cel-shaded look: stout bearded merchant with pointed ears, brass aviator goggles on cap, mustard-gold vest with emblem over brick-red shirt, rolled bedroll backpack, 3 swaying glossy potion bottles (teal, cream, coral), and thumbs-up pose |
+| `veyra` | Captain Veyra / กัปตันเวย์รา | (37, 62), Forge path | Combat and idle tips. 2.5D SD cel-shaded look: spiky copper-red hair, sleeveless dark top, burgundy forgemaster apron with emblem, armored fingerless gauntlets, hip tool pouch, and massive grounded steel warhammer |
+| `helper` | Archetype Helper Sera / ผู้แนะแนวอาร์คีไทป์ เซร่า | (57, 63), Inn path | Teaches the 4 archetypes; takes the Archetype Trial turn-in (the trial starts automatically at Job Lv 10 with Basic Skill Lv 10). 2.5D SD cel-shaded look: high dark-purple ponytail, long asymmetric white-and-lavender coat over dark bodysuit, gold diamond pendant, and floating glowing lavender crystal |
+| `narvis` | Narvis / นาร์วิส (role tag POCKET DIMENSION) | (41, 57), west edge of the plaza (`NARVIS_AT`) | Opens the Pocket Dimension (personal storage) for Basic Skill Lv 5+ (`ITEMS.md` §7). Every main town gets its own Narvis. 2.5D SD cel-shaded look: messy seafoam-teal hair, asymmetric charcoal-and-mint geometric cloak/robes with diamond talisman, and rotating segmented stone portal ring with 3 glowing cyan crystals |
 
-`placeTownNpcs` snaps each NPC to the nearest free road or plaza tile.
+All 5 town NPCs are rendered by the dedicated 2.5D SD cel-shaded renderer (`TOWN_NPC` in `index.html`) matching the `MODRIG` player art tone (`#251a33` outline, 3-stop cel gradients, sculpted 3/4 head, glossy anime eyes & hair sheen, ~55–62 px world scale), with smooth horizontal turn-flip facing, subtle idle & prop animations, per-NPC nameplate clearance (`PLATE_Y`), and custom bust-framed 152×152 dialogue portraits (`TOWN_NPC.drawPortrait`).
+
+`placeTownNpcs` snaps each NPC to the nearest free road or plaza tile and marks a non-overlapping clearance zone in `town.blk` (`NPC_OCC_OFFS`: the 3×3 tile ring around each NPC plus the two front isometric occlusion tiles `(ix+2, iy+1)` and `(ix+1, iy+2)`), so neither the player nor wandering townspeople can stand on or visually block an NPC. Clicking an NPC (`talkTo` → `npcTalkSpot`) routes the player to a clean non-occluding side tile beside the NPC and opens dialogue within 3.6 tiles.
 
 NPCs face the player within 3.5 tiles. Click an NPC → walk to an adjacent tile → dialog opens on arrival.
 

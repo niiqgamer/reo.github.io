@@ -12,6 +12,7 @@
    - **VIP:** 100% of normal rewards. The character is **hidden** from other players and farms the map's live monster data directly, so there is no contest for monsters. On the next login, the player may pay **1 Tokens per hour (rounded up)** for a **+20%** bonus (120%).
      - Example: 5 h 2 m → 6 Tokens.
 4. Idle ends when the player **changes maps** (portal or return to town) or **dies**. Stopping idle, changing maps and dying all count as a normal exit.
+   - **Auto-hunt portal lock (v25b):** While Idle auto-hunt is active (`S.idle`), walking over a warp portal **never triggers an accidental map change** (`if (S.idle && !(player.nav && player.navPortal === p)) continue`). Only **Quest Auto-Navigation** (`player.nav`) explicitly routed to that portal (`routeTo`) may enter a warp while auto-walking (and Idle town errands already stop Idle via `tripStart` before walking).
    - **Exception (v21):** the automatic town errands from Idle Settings (VIP Auto-buy Fly Wing, VIP Auto Pocket Dimension) leave the map and come back without ending Idle; the session (time, kills, loot) carries on. "Return to town when full" goes to town and ends Idle there.
 5. Closing the game while idle counts as "game closed". Idle time is measured from the moment the page is hidden or closed.
 

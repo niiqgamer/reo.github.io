@@ -13,7 +13,7 @@ Since **v25a**, players and town wanderers default to the **2.5D SD (~3.1 heads)
 
 # Pixel-art heroes (v22l, test; sit / hit / death v22m; preserved as `Pixel` option in v25a)
 
-Hand-built pixel art, one sprite per job and sex. **Available via Settings → Graphics → Hero style → Pixel** (was the only player look in v24e–v24n), and draws both the player and the 12 other players in town (`c.px` = their look: job, sex, hair / eye or `null` for the job's own colours, and their costumes `cos`; set in town setup, every third wears the wings, every Fighter carries the Death Warden's scythe and the 6th wears the whole Death Warden set). NPCs keep the chibi.
+Hand-built pixel art, one sprite per job and sex. **Available via Settings → Graphics → Hero style → Pixel** (was the only player look in v24e–v24n), and draws both the player and the 12 other players in town (`c.px` = their look: job, sex, hair / eye or `null` for the job's own colours, and their costumes `cos`; set in town setup, every third wears the wings, every Fighter carries the Death Warden's scythe and the 6th wears the whole Death Warden set). Town NPCs use their own dedicated faceted 2.5D renderer (`TOWN_NPC` in `index.html`, see `GADOLINIUM.md` §2).
 
 ## Jobs and looks
 Outfit and hairstyle are fixed by the job (`S.arch` → sprite job: `spellcaster` → `caster`, `supporter` → `support`).
@@ -90,4 +90,3 @@ Four costumes after NIIQ's design sheet, made for the Fighter (only the scythe i
 
 ## Not done yet
 - Sit, hurt and death are remaps, not hand-drawn poses; robes sit as a wide kneel. No skin or outfit colour choices.
-- NPCs still use the chibi.

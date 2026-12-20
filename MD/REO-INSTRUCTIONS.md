@@ -36,7 +36,7 @@ REO is a **browser-based MMORPG with idle mechanics**. It plays like a classic q
 | Characters | **v24e:** every player character is the **pixel hero** (48 × 64 pixel-art job sprites rasterised at 2×, 5 jobs × 2 sexes × 8 directions; `PIXEL-HEROES.md`). The character creator offers gender, hair / eye colour and name; the hairstyle and outfit come with the job. The other players in town are pixel heroes too and show their costumes. The code-drawn hero (v20.17), the sprite sheets (v20.11) and the classic chibi look were removed. NPCs still use the chibi. Costumes (`EQUIPMENT-SLOTS.md` §7) are drawn on the pixel hero and are visible to other players; since v24m a Head costume replaces the hair and headgear and a Clothes costume replaces the outfit (both drawn into the hero frame). |
 | Animation | Walk cycle (leg lift + arm swing + body bob), idle breathing bob, cape/ponytail sway |
 | Facing | Main character: 8 directions from the screen-space direction of movement or target. Other characters: front or back view, mirrored left/right from screen-space velocity |
-| Buildings | Half-timbered walls, stone foundation, hip roofs with tile courses, warm lit windows with flower boxes, door awning |
+| Buildings | **v25b Space Settlement:** ceramic-white and brushed-titanium modular colony architecture — Command Center HQ with radar mast & solar wings, Research Station with parabolic dish, ribbed habitat biodomes, transparent geodesic colony domes, arched hydroponic greenhouses, industrial foundry with cooling towers, gold Kapton thermal panels, pressurized airlocks, and spaceport landing pads with spacecraft landers (`TOWN-ALIEN.md`) |
 | Nature | Layered round tree canopies (green, deep green, autumn, sakura), grass tufts, flower patches, smooth elliptical pond |
 | Lighting | Sun from upper-left, shadows fall to the lower-right; lamps and crystal use additive glow |
 | Ambience | Floating violet motes, soft vignette |
@@ -66,7 +66,7 @@ Grid: each map has its own size (`m.N`); every map (Gadolinium and all fields) i
 
 Gadolinium is built around a round plaza (radius 11.5 around (49, 49)) with the Gadolinium Crystal monument in the middle, four main roads to the edges, a market ring, the Guild, Tool Dealer, Inn, Forge and 10 houses. Gates: east → Field 01, west → Path to the Geosyncline, south → Road to the Ruins. The full layout table with coordinates lives in `GADOLINIUM.md` §1.
 
-Every building door is connected to the main road with a cobblestone path.
+Every building airlock is connected to the main walkway with a modular alloy path.
 
 ### NPCs
 

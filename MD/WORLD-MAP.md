@@ -2,10 +2,16 @@
 
 > Part of the REO docs. Code: `WORLD MAP` and `HUD v17` sections in `index.html`. Status: working; economy numbers are first guesses.
 
-## 1. World Map
+## 1. World Map & Warp Portals
 - Open with the globe button in the minimap header, or press **M**.
 - The chart shows the connected maps: Town → Field 01 → Field 02 → Field 03, plus Town → Path to the Geosyncline (west) and Town → Road to the Ruins (south) → Ashfall Ruins (v22, node to the right of Ruins). Each map is a card with its name, recommended CP, and the teleport cost. "You are here" marks the current map.
 - Tap a map to open **Map Info** beside the chart.
+- **Swirling Vortex Warp Portals (`PORTAL_THEMES` / `drawPortalVfx`, v25b):** Each warp portal renders as an animated swirling energy vortex with a live miniature scenic window of the destination map's atmosphere inside its open center (`getPortalScene`), matching color-coded nameplate and minimap marker:
+  1. **Town (`town`):** Blue swirling vortex (`Gadolinium` town crystal & colony preview).
+  2. **Field (`field`):** Green swirling vortex (`Field 01`–`03`, `Geosyncline`, `Road to the Ruins` destination previews).
+  3. **Dungeon (`dungeon`):** Red swirling vortex with crackling jagged electric sparks (`Ashfall Ruins` molten caldera preview).
+  4. **Special Area (`special`):** Purple swirling vortex (cosmic nebula & floating crystal preview).
+- **Auto-hunt portal safety:** While Idle Auto-Hunt is active (`S.idle`), players cannot accidentally enter or exit warp portals; only Quest Auto-Navigation (`player.nav` routed via `routeTo`) walks through portals automatically.
 
 ## 2. Teleport
 | Rule | Value |
