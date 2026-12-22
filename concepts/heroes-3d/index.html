@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>ตัวละคร 3D ของ REO</title>
+<meta name="claude:search" content="Interactive 3D character concept for Rare Earth Online. Pick one of the five player jobs, male or female, turn the figure around by dragging, switch between idle, run and attack, or move close to the face. Soft anime toon shading with thin brown ink outlines. Below: all ten heroes, one hero running in eight directions, and a before and after mock-up in the real town.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#2a1a17;--paper:#f4ecd9;--sky:#bcd9e6;--blue:#28598f;--gold:#f0bd3e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "IBM Plex Sans Thai",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,button,.tag{font-family:"Chakra Petch","IBM Plex Sans Thai",sans-serif;font-weight:700}
+h1,h2,h3{line-height:1.15;margin:0;text-wrap:balance}h1{font-size:clamp(30px,4.4vw,48px)}h2{font-size:clamp(26px,3.6vw,38px)}h3{font-size:19px}
+p{margin:.5em 0 0;max-width:62ch}img{display:block;max-width:100%;height:auto}
+.in{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}.band{padding-block:clamp(32px,5vw,64px)}
+#show{position:relative;background:linear-gradient(#a9cfe4,#d9e8dc 62%,#e9ecd0)}
+#show .in{position:relative}
+#title{padding-top:clamp(18px,3vw,34px);z-index:1;pointer-events:none}
+#view{position:relative;height:clamp(430px,66vh,700px);margin-top:-8px}@media(min-width:1000px){#view{height:clamp(500px,76vh,780px);margin-top:-92px}}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;outline-offset:-6px}canvas:active{cursor:grabbing}
+#wait{position:absolute;inset:auto 0 46%;text-align:center;font-weight:600;pointer-events:none;transition:opacity .25s}#wait[hidden]{display:block;opacity:0}
+#view>img{position:absolute;inset:0;margin:auto;height:100%;width:100%;object-fit:contain}
+#bar{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;padding-block:4px 24px}
+.set{display:flex;flex-wrap:wrap;justify-content:center;border:2px solid var(--ink);background:#fffaf0}
+button{font-size:16px;line-height:1.2;min-height:44px;padding:8px 15px;border:0;background:none;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:#fff3d2}button:focus-visible,canvas:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media(hover:hover){button[aria-pressed=false]:hover{background:#f3dfae}}
+.tag{display:inline-block;background:var(--ink);color:#fff3d2;font-size:16px;line-height:1.2;padding:6px 14px}
+#ten{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:20px}#ten figure{margin:0;text-align:center}#ten img{width:100%}
+#dirs{background:var(--blue);color:#fff}
+#ring{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));margin-top:16px}
+#ring div{aspect-ratio:240/270;background:url(img/run8.webp) 0 0/1200% 800% no-repeat}
+#town{background:#3f4d2b;color:#fbf4e0}
+.two{display:grid;gap:18px;margin-top:22px}.two figure{margin:0}.two .tag{background:#fbf4e0;color:var(--ink)}.two img{width:100%}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px clamp(20px,5vw,64px);margin-top:18px}ul{margin:.5em 0 0;padding-left:1.2em}li{margin:.25em 0}
+@media(max-width:560px){[data-k=job]{display:grid;grid-template-columns:repeat(6,1fr);width:100%}[data-k=job] button{grid-column:span 2}[data-k=job] button:nth-child(n+4){grid-column:span 3}}
+@media(max-width:760px){#bar{gap:10px}button{padding:8px 11px;font-size:15px}#ten{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 0}#ten figure:first-child{grid-column:1/-1;width:50%;margin:auto}#ring{grid-template-columns:repeat(4,minmax(0,1fr))}.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<section id="show">
+  <div class="in" id="title"><h1>ตัวละคร REO แบบ 3D</h1><p>ลากซ้ายขวาเพื่อหมุนดูรอบตัว ยังเป็นแบบร่าง ไม่ได้ใส่ในเกม</p></div>
+  <div id="view"><canvas id="cv" tabindex="0" role="img" aria-label="ตัวละคร 3D ลากหรือกดปุ่มลูกศรซ้ายขวาเพื่อหมุน"></canvas><div id="wait">กำลังปั้นตัวละคร</div></div>
+  <div class="in" id="bar">
+    <div class="set" role="group" aria-label="อาชีพ" data-k="job"><button data-v="beginner">Beginner</button><button data-v="fighter">Fighter</button><button data-v="ranger">Ranger</button><button data-v="spellcaster">Spellcaster</button><button data-v="supporter">Supporter</button></div>
+    <div class="set" role="group" aria-label="เพศ" data-k="girl"><button data-v="0">ชาย</button><button data-v="1">หญิง</button></div>
+    <div class="set" role="group" aria-label="ท่า" data-k="move"><button data-v="idle">ยืน</button><button data-v="run">วิ่ง</button><button data-v="act">โจมตี</button></div>
+    <div class="set" role="group" aria-label="ระยะกล้อง" data-k="zoom"><button data-v="0">เต็มตัว</button><button data-v="1">ใบหน้า</button></div>
+  </div>
+</section>
+<section class="band"><div class="in"><h2>ครบ 5 อาชีพ ชายและหญิง</h2><p>ใช้โครงกระดูกชุดเดียวกัน ทุกอาชีพจึงยืน วิ่ง และโจมตีได้แล้ว ผ้าคลุม กระโปรง และผมยาวขยับตามตัว</p><div id="ten"></div></div></section>
+<section class="band" id="dirs"><div class="in"><h2>วิ่งได้ครบ 8 ทิศ</h2><p>ภาพแถวนี้ถ่ายจากโมเดล 3D เก็บเป็นภาพนิ่งทีละเฟรม ถ้าใช้วิธีนี้ เกมยังวาดแบบ 2D ได้เหมือนเดิม</p><div id="ring" role="img" aria-label="Beginner วิ่ง 8 ทิศ"></div></div></section>
+<section class="band" id="town"><div class="in"><h2>ลองวางในเมืองจริง</h2><p>ภาพหน้าจอจากเกม ตำแหน่งเดียวกัน ภาพล่างสลับเป็นตัวละคร 3D เพื่อดูขนาดและความเข้ากัน</p>
+<div class="two"><figure><figcaption class="tag">ตอนนี้</figcaption><img src="img/town-now.jpg" width="1320" height="480" alt="ตัวละครปัจจุบัน 5 อาชีพในเมืองแกโดลิเนียม"></figure><figure><figcaption class="tag">แบบ 3D</figcaption><img src="img/town-3d.jpg" width="1320" height="480" alt="ตัวละคร 3D 5 อาชีพในเมืองแกโดลิเนียม"></figure></div></div></section>
+<section class="band"><div class="in"><h2>ถ้าจะใส่ในเกม</h2><div class="cols">
+<div><h3>มีแล้ว</h3><ul><li>โมเดล 10 ตัว หมุนได้ทุกมุม</li><li>ท่ายืน วิ่ง และโจมตี ครบทุกอาชีพ</li><li>เปลี่ยนสีผม สีตา และสีผิวได้</li></ul></div>
+<div><h3>ต้องทำเพิ่ม</h3><ul><li>ท่าร่าย นั่ง เจ็บ และตาย</li><li>ทรงผม ใบหน้า และหมวกในหน้าสร้างตัวละคร</li><li>อาวุธตามที่สวมใส่ และชุดคอสตูมเดิม</li><li>ลองความเร็วบนมือถือจริง</li></ul></div>
+</div></div></section>
+<script src="lib/three.min.js"></script>
+<script src="geo.js"></script>
+<script src="look.js"></script>
+<script src="hero.js"></script>
+<script src="motion.js"></script>
+<script src="ground3d.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion: reduce)').matches,JOB=[['beginner','Beginner'],['fighter','Fighter'],['ranger','Ranger'],['spellcaster','Spellcaster'],['supporter','Supporter']];
+$('ten').innerHTML=JOB.map(([k,n])=>`<figure><img src="img/${k}.webp" width="760" height="640" loading="lazy" alt="${n} ชายและหญิง"><figcaption class="tag">${n}</figcaption></figure>`).join('');
+/* baked strip: 12 frames across, 8 directions down */
+$('ring').innerHTML='<div></div>'.repeat(8);const cells=[...$('ring').children];let last=-1;
+const strip=t=>{const f=calm?2:Math.floor(t/50)%12;if(f!==last){last=f;cells.forEach((c,i)=>c.style.backgroundPosition=`${f/11*100}% ${i/7*100}%`)}};
+
+const st={job:'beginner',girl:0,move:'idle',zoom:0},cv=$('cv'),view=$('view'),small=matchMedia('(pointer:coarse)').matches;
+let R=null,scene,cam,light,table,hero=null,yaw=32,vy=0,pitch=9,drag=null,touched=false,seen=true,zm=0,dpr=Math.min(devicePixelRatio||1,2),slow=0;const made=new Map();
+try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){R=null}
+if(!R){cv.remove();$('wait').remove();$('bar').remove();view.insertAdjacentHTML('beforeend','<img src="img/stage.webp" alt="Beginner แบบ 3D">')}
+else{
+  GEO.Geo.q=small?1.25:1;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFShadowMap;R.setClearColor(0,0);
+  scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(22,1,.5,60);table=new THREE.Group();scene.add(table);
+  light=new THREE.DirectionalLight(0xffffff,1);light.position.set(-4,8,6.2);light.castShadow=true;light.shadow.mapSize.set(small?1024:2048,small?1024:2048);Object.assign(light.shadow.camera,{left:-2.7,right:2.7,top:3.4,bottom:-2.6,near:1,far:20});light.shadow.normalBias=.03;light.shadow.bias=-.0006;light.shadow.radius=2.2;light.target.position.set(0,1.6,0);scene.add(light,light.target);
+  const ground=STAGE3D.build();table.add(ground);
+  const size=()=>{const w=view.clientWidth,h=view.clientHeight;R.setPixelRatio(dpr);R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
+  const pick=()=>{const k=st.job+st.girl;if(made.has(k)){const m=made.get(k);made.delete(k);made.set(k,m);show(m);return}
+    $('wait').hidden=false;setTimeout(()=>{if(k!==st.job+st.girl)return;const m=H3D.build(st.job,+st.girl);made.set(k,m);if(made.size>4){const [k0,m0]=made.entries().next().value;made.delete(k0);if(m0!==hero)m0.userData.dispose()}M3D.apply(m,st.move,.2);show(m)},hero?40:60)};
+  const show=m=>{if(hero)table.remove(hero);hero=m;table.add(m);m.userData.move!==st.move?M3D.play(m,st.move,true):m.userData.loop=true;$('wait').hidden=true};
+  document.querySelectorAll('.set').forEach(s=>{const k=s.dataset.k,sync=()=>s.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(st[k])===b.dataset.v));sync();s.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st[k]=k==='girl'||k==='zoom'?+b.dataset.v:b.dataset.v;sync();if(k==='move'){if(hero)M3D.play(hero,st.move,true)}else if(k!=='zoom')pick()})});
+  cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];touched=true;vy=0;cv.setPointerCapture(e.pointerId)});
+  cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag[0],dy=e.clientY-drag[1];yaw+=dx*.55;vy=dx*.55;if(e.pointerType==='mouse')pitch=GEO.clamp(pitch+dy*.15,-4,48);drag=[e.clientX,e.clientY]});
+  for(const n of['pointerup','pointercancel'])cv.addEventListener(n,()=>{drag=null});
+  cv.addEventListener('keydown',e=>{const d=e.key==='ArrowLeft'?-15:e.key==='ArrowRight'?15:0;if(d){yaw+=d;touched=true;e.preventDefault()}});
+  new ResizeObserver(size).observe(view);new IntersectionObserver(e=>{seen=e[0].isIntersecting}).observe(view);size();pick();
+  let t0=0;const loop=t=>{requestAnimationFrame(loop);strip(t);const dt=Math.min(.05,(t-t0)/1000||.016);t0=t;if(!seen||document.hidden||!hero)return;
+    if(!drag){yaw+=vy;vy*=.92}const sway=touched||calm?0:Math.sin(t/2600)*24;table.rotation.y=(yaw+sway)*Math.PI/180;
+    zm+=((+st.zoom)-zm)*(calm?1:Math.min(1,dt*7));const a=cam.aspect,h=GEO.lerp(Math.max(5.05,3.95/a),Math.max(1.85,1.5/a),zm),y=GEO.lerp(1.60,2.80,zm),P=pitch*Math.PI/180,D=h/2/Math.tan(11*Math.PI/180);cam.position.set(0,y+D*Math.sin(P),D*Math.cos(P));cam.lookAt(0,y,0);
+    const w=Math.max(.0085*(1-zm*.35),1.15*h/view.clientHeight);[...hero.userData.mats,...ground.userData.mats].forEach(m=>{if(m.uniforms.uW)m.uniforms.uW.value=w});
+    if(!calm||st.move!=='idle')M3D.step(hero,dt);else if(!hero.userData.M)M3D.apply(hero,'idle',.2);
+    R.render(scene,cam);
+    /* a slow device gets fewer pixels instead of a jerky picture */
+    slow=dt>.034?slow+1:Math.max(0,slow-1);if(slow>40&&dpr>1){dpr=Math.max(1,dpr-.5);slow=0;size()}
+  };requestAnimationFrame(loop);
+  window.__stage={st,get hero(){return hero},set yaw(v){yaw=v;touched=true},set pitch(v){pitch=v}};
+}
+if(!R){const l=t=>{strip(t);requestAnimationFrame(l)};requestAnimationFrame(l)}
+}
+</script>
+</body>
+</html>
