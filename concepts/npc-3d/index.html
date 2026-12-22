@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<title>เซร่า 3D</title>
+<meta name="claude:search" content="Interactive 3D preview of Sera, a low-poly game NPC with a purple ponytail, lavender coat and floating crystal. She strolls, stands, looks around and greets. Drag to turn the camera, scroll or pinch to zoom, and pick walk, stand, greet or crystal poses. Pale cream paper look.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fcefe4;--ink:#43344d;--soft:#7d6a80;--plum:#5f4562;--gold:#d9a95f}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Anuphan,"Noto Sans Thai",sans-serif;overflow:hidden;position:relative;-webkit-user-select:none;user-select:none}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+header{position:absolute;left:clamp(16px,4vw,56px);top:clamp(16px,5vh,56px);pointer-events:none;max-width:min(320px,60vw)}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.1;font-weight:600;margin:0 0 6px}
+header p{margin:0;color:var(--soft)}
+nav{position:absolute;left:0;right:0;bottom:clamp(14px,3vh,28px);display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:0 12px;pointer-events:none}
+nav div{display:flex;pointer-events:auto;background:#fffaf5;border-radius:12px;box-shadow:0 2px 10px #6b4c6a22;overflow:hidden}
+button{font:500 16px/1 inherit;font-family:inherit;color:var(--ink);background:none;border:0;min-height:46px;padding:0 16px;cursor:pointer}
+button:hover{background:#f3e4e6}
+button[aria-pressed=true]{background:var(--plum);color:#fff}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+figure{position:absolute;margin:0;right:clamp(12px,3vw,40px);top:clamp(12px,4vh,40px);width:150px;pointer-events:none}
+figure i{display:block;height:130px;box-shadow:0 0 0 3px #fffaf5}
+figcaption{font-size:14px;color:var(--soft);margin-top:7px;text-align:center}
+#no{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center}
+#no[hidden]{display:none}
+@media(max-width:560px){header p+p{display:none}figure{width:104px}figure i{height:92px}nav div{border-radius:10px}button{padding:0 13px}}
+@media(max-height:560px){h1{font-size:28px}}
+</style></head>
+<body>
+<canvas id="c" aria-label="โมเดล 3D ของเซร่า ลากเพื่อหมุนกล้อง"></canvas>
+<header><h1>เซร่า</h1><p>ผู้แนะแนวอาร์คีไทป์</p><p>ลากเพื่อหมุน เลื่อนหรือถ่างนิ้วเพื่อซูม</p></header>
+<figure><i id="in"></i><figcaption>ขนาดจริงในเมือง</figcaption></figure>
+<nav>
+  <div id="modes"><button id="m-auto" data-m="auto" aria-pressed="true">อัตโนมัติ</button><button id="m-walk" data-m="walk" aria-pressed="false">เดิน</button><button id="m-stand" data-m="stand" aria-pressed="false">ยืน</button></div>
+  <div id="acts"><button data-a="wave">โบกมือ</button><button data-a="charm">คริสตัล</button><button data-a="bow">คำนับ</button></div>
+</nav>
+<div id="no" hidden>เบราว์เซอร์นี้เปิด WebGL2 ไม่ได้ จึงแสดงโมเดล 3D ไม่ได้</div>
+<script src="sera3d.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),cv=$("c"),q=new URLSearchParams(location.search),test=q.has("test");
+const hero=SERA3D(cv,{keep:test});
+if(!hero)$("no").hidden=false;else{
+  window.__sera=hero;
+  const cam=hero.cam;let zoom=1,vy=0,drag=null,moved=0;const pts=new Map();
+  const size=()=>{const r=Math.min(devicePixelRatio||1,2),w=Math.round(innerWidth*r),h=Math.round(innerHeight*r);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}return r};
+  const inset=()=>{const r=size(),b=$("in").getBoundingClientRect();return {x:Math.round(b.left*r),y:Math.round((innerHeight-b.bottom)*r),w:Math.round(b.width*r),h:Math.round(b.height*r),px:13.8*r,bg:[.80,.74,.83]}};
+  hero.frame=dt=>{hero.step(dt);
+    if(!drag){cam.yaw+=vy*dt;vy*=Math.exp(-dt*4)}
+    const a=innerWidth/innerHeight,fit=Math.max(1,.8/a),low=a<.8?.75:0,k=1-Math.exp(-dt*2.2),f=Math.max(0,zoom-1);
+    cam.dist+=(17.2*fit/zoom-cam.dist)*(1-Math.exp(-dt*10));
+    const ty=2.62+low+Math.min(1,f/1.6)*(2.15-low);cam.at[0]+=(hero.S.pos[0]-cam.at[0])*k;cam.at[2]+=(hero.S.pos[2]-cam.at[2])*k;cam.at[1]+=(ty-cam.at[1])*(1-Math.exp(-dt*8));
+    hero.draw(inset())};
+  cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);drag=true;moved=0;vy=0});
+  cv.addEventListener("pointermove",e=>{const p=pts.get(e.pointerId);if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];
+    if(pts.size===2){const o=[...pts].find(([i])=>i!==e.pointerId)[1],d0=Math.hypot(p[0]-o[0],p[1]-o[1]),d1=Math.hypot(e.clientX-o[0],e.clientY-o[1]);setZoom(zoom*d1/(d0||1))}
+    else{cam.yaw-=dx*.0085;vy=-dx*.35;cam.pitch=Math.min(.95,Math.max(-.02,cam.pitch+dy*.005))}
+    moved+=Math.abs(dx)+Math.abs(dy);p[0]=e.clientX;p[1]=e.clientY});
+  const up=e=>{pts.delete(e.pointerId);if(!pts.size){drag=null;if(e.type==="pointerup"&&moved<6)hero.act("wave")}};
+  cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
+  const setZoom=z=>{zoom=Math.min(4.2,Math.max(.75,z))};hero.zoom=setZoom;
+  cv.addEventListener("wheel",e=>{e.preventDefault();setZoom(zoom*Math.exp(-e.deltaY*.0014))},{passive:false});
+  $("modes").onclick=e=>{const m=e.target.dataset.m;if(!m)return;hero.setMode(m);for(const b of $("modes").children)b.setAttribute("aria-pressed",b===e.target)};
+  $("acts").onclick=e=>{const a=e.target.dataset.a;if(a)hero.act(a)};
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches)$("m-stand").click();
+  if(!test){let last=performance.now();const loop=n=>{hero.frame(Math.min(.05,(n-last)/1000));last=n;requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+}
+}
+</script>
+</body></html>

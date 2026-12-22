@@ -51,6 +51,9 @@
 - Equipment: 12 gear types (14 worn positions) × 5 rarities × tiers (Beginner Lv 1 and 10; archetypes Lv 10–50 in steps of 10) = **1,320** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
 
+## Changes in v25g (concept, no game change)
+- Added a low-poly 3D sample of Archetype Helper Sera in `concepts/npc-3d/`: a code-built model with a skeleton that strolls, stands, looks around, blinks, waves, plays with her crystal and bows; coat and ponytail are simulated. Open `concepts/npc-3d/index.html` (WebGL2, no libraries). `index.html` is unchanged.
+
 ## Changes in v25f
 - **Settings > Graphic > Town art (`S.townArt`):** Gadolinium can now be drawn in four styles: **Current** (default), **Art Deco**, **Low-poly** and **Origami**. The choice is saved; unknown values fall back to Current. Fields keep their normal look.
 - New `TA` module in `index.html` (before `/* ground */`). Low-poly and Origami build small triangle meshes from the town map, bake one sun shadow map for the whole town, and rasterise the ground into the normal ground chunks plus one cached sprite per building / prop (props share sprites by variant). Art Deco is drawn with canvas 2D the same way. Portals, warning signs, NPCs and players are unchanged.
