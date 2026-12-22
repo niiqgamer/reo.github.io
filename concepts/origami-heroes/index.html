@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>ตัวละครกระดาษพับ REO</title>
+<meta name="claude:search" content="Character concept sheet for Rare Earth Online: the five player jobs, male and female, redrawn as folded origami paper in SVG. Shows the line-up, each job large, the size they would have in town, the current art beside the new art, and a colour try-out for hair, skin, eyes and cloth. Text is in Thai.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#2b1d3d;--paper:#fff6e6;--rose:#d4708d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "IBM Plex Sans Thai",Tahoma,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Chakra Petch","IBM Plex Sans Thai",sans-serif;font-weight:700;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(28px,4vw,42px)}
+p{margin:.6em 0 0;max-width:62ch}img{display:block;max-width:100%;height:auto}
+.st{position:relative}.st::before{content:'';position:absolute;left:22%;right:8%;bottom:3.4%;height:4.6%;background:#1b0d38;opacity:.3;border-radius:50%;filter:blur(3px)}.st img{position:relative;width:100%}
+.in{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+.band{padding-block:clamp(32px,5vw,68px)}
+/* line-up */
+#top{position:relative;background:#ffe3c4;overflow:hidden}
+#top .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+#top .in{position:relative;padding-top:clamp(20px,3vw,36px)}
+.head{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}
+.seg{display:inline-flex;background:#fffaf1;border:2px solid var(--ink);padding:3px;gap:3px}
+.seg button{font:600 17px/1 "Chakra Petch","IBM Plex Sans Thai",sans-serif;min-height:44px;padding:0 20px;border:0;background:none;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+button:focus-visible{outline:3px solid #1d7fd6;outline-offset:2px}
+#line{display:flex;justify-content:center;margin:clamp(4px,1vw,12px) -10px 0;padding-bottom:14px}
+#line a{flex:1 1 0;max-width:262px;margin-inline:-1.2%;color:var(--ink);text-decoration:none;text-align:center;font:700 clamp(13px,1.7vw,19px)/1.2 "Chakra Petch","IBM Plex Sans Thai",sans-serif}
+#line a span{display:inline-block;background:#fffaf1;padding:4px 10px;margin-top:4px}
+/* jobs */
+.job{background:var(--f) 50% 100%/cover no-repeat;color:var(--t)}
+.job .in{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(16px,4vw,56px);align-items:center}
+.job:nth-of-type(even) .in{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}.job:nth-of-type(even) .pair{order:2}
+.pair{display:flex;justify-content:center}.pair .st{width:54%;margin-inline:-2%}
+.zoom{margin-top:22px;width:100%;clip-path:polygon(0 0,100% 0,100% 84%,90% 100%,0 100%);background:#fff6e6}
+.job dl{margin:18px 0 0;display:grid;gap:12px}.job dt{font-weight:600}.job dd{margin:0}
+.job{padding-block:clamp(22px,3vw,40px)}
+/* town */
+#town{background:#5b3a63;color:#fff3e2}
+.scroll{overflow-x:auto;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+#mock{position:relative;width:100%;min-width:780px;aspect-ratio:1560/800;margin-top:20px;background:url(town.jpg) 0 0/100% 100%}
+#mock img{position:absolute;width:6.62%;transform:translate(-50%,-95.2%)}#mock i{position:absolute;width:4.2%;aspect-ratio:2.6;background:#1b0d38;opacity:.36;border-radius:50%;transform:translate(-50%,-50%);filter:blur(1.5px)}
+/* compare */
+#cmp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px 10px;margin-top:22px}
+#cmp figure{margin:0;text-align:center;font-weight:600}
+#cmp .o{aspect-ratio:400/560;background:url(current.webp) var(--x) var(--y)/500% 200%}
+#cmp .c{display:grid;grid-template-columns:1fr;gap:0}
+/* try colours */
+#try{background:#2f6f74;color:#fff}
+#try .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(16px,4vw,56px);align-items:center}
+#try img{width:min(100%,430px);height:auto;margin:auto}
+.row{margin-top:16px}.row b{display:block;margin-bottom:6px}
+.sw{display:flex;flex-wrap:wrap;gap:8px}.sw button{width:44px;height:44px;border:3px solid #ffffff55;cursor:pointer;padding:0;background:var(--c);clip-path:polygon(0 0,74% 0,100% 26%,100% 100%,0 100%)}
+.sw button[aria-pressed=true]{border-color:#fff;box-shadow:inset 0 0 0 3px #2b1d3d}
+#try .seg{flex-wrap:wrap;color:var(--ink)}#try .seg button{padding:0 14px;font-size:16px}
+@media(max-width:700px){.job .in,.job:nth-of-type(even) .in,#try .in{grid-template-columns:minmax(0,1fr)}.job:nth-of-type(even) .pair{order:0}#line a{margin-inline:-2.6%}#line a span{padding:3px 5px}#cmp{gap:12px 2px;font-size:13px}#mock{min-width:720px}}
+</style>
+</head>
+<body>
+<section id="top"><img class="bg" alt=""><div class="in">
+  <div class="head"><div><h1>ตัวละครกระดาษพับ</h1><p>แบบร่างใหม่ครบ 5 อาชีพ ชายและหญิง วาดเป็น SVG ทั้งหมด ยังไม่ได้ใส่ในเกม</p></div>
+  <div class="seg" id="sex" role="group" aria-label="เพศ"><button data-s="m" aria-pressed="true">ชาย</button><button data-s="f" aria-pressed="false">หญิง</button></div></div>
+  <div id="line"></div>
+</div></section>
+<div id="jobs"></div>
+<section class="band" id="town"><div class="in"><h2>ขนาดเท่าในเกม</h2><p>วางบนฉากเมืองแบบ Origami ที่มีอยู่แล้ว สัดส่วนเท่าตัวละครในเกมตอนนี้ ทรงหมวก ผ้าคลุม และอาวุธต้องบอกอาชีพได้แม้ตัวเล็ก</p><div class="scroll"><div id="mock"></div></div></div></section>
+<section class="band"><div class="in"><h2>เทียบกับตัวละครปัจจุบัน</h2><p>แถวบนคือของในเกมตอนนี้ แถวล่างคือแบบกระดาษพับ สีประจำอาชีพและอาวุธยังเหมือนเดิม ที่เปลี่ยนชัดคือหมวก Beginner เป็นหมวกเรือกระดาษ หมวกเกราะ Fighter เป็นทรงคาบูโตะ และ Supporter มีวงรัศมีเพิ่ม</p><div id="cmp"></div></div></section>
+<section class="band" id="try"><div class="in"><img id="tryImg" alt="ตัวละครที่กำลังลองสี"><div><h2>ลองเปลี่ยนสี</h2><p>แสงเงาคำนวณจากรอยพับ จึงเปลี่ยนสีผม ตา ผิว และผ้าได้ทุกสีเหมือนหน้าสร้างตัวละคร</p>
+  <div class="row"><div class="seg" id="tJob" role="group" aria-label="อาชีพ"></div></div>
+  <div class="row"><div class="seg" id="tSex" role="group" aria-label="เพศที่ลองสี"><button data-s="m" aria-pressed="false">ชาย</button><button data-s="f" aria-pressed="true">หญิง</button></div></div>
+  <div class="row"><b>ผม</b><div class="sw" id="tHair"></div></div><div class="row"><b>ตา</b><div class="sw" id="tEye"></div></div><div class="row"><b>ผิว</b><div class="sw" id="tSkin"></div></div><div class="row"><b>ผ้า</b><div class="sw" id="tCloth"></div></div>
+</div></div></section>
+<script src="ori.js"></script><script src="heroes.js"></script><script src="scene.js"></script>
+<script>
+{
+const VIEW = "10 -70 350 620", $ = i => document.getElementById(i);
+const JOBS = [
+  { id: "beginner", n: "Beginner", f: "#ffcf78", t: "#2b1d3d", d: "นักเดินทางมือใหม่ เปิดเรื่องด้วยของที่ทุกคนเคยพับ", fold: "หมวกเรือกระดาษ เสื้อพับทบแบบซองจดหมาย โล่กลมเป็นดาวพับแปดแฉก", paper: "น้ำเงินลายใบป่าน (asanoha) หลังกระดาษสีครีม", z: ["f", "94 104 230 150"] },
+  { id: "fighter", n: "Fighter", f: "#23606b", t: "#fff6e6", d: "อัศวินแนวหน้า เงาใหญ่และกว้างที่สุดในห้าอาชีพ", fold: "หมวกคาบูโตะเขาทอง พู่แดง เกราะไหล่ซ้อนสามชั้น ผ้าคลุมจีบใหญ่", paper: "แดงลายเกล็ด (uroko) กับกระดาษเงินและขอบทอง", z: ["m", "94 100 230 150"] },
+  { id: "ranger", n: "Ranger", f: "#ffb9a0", t: "#2b1d3d", d: "นักธนู ทรงเรียว ปลายผ้าแหลมเหมือนใบไม้", fold: "หมวกปลายแหลมติดขนนก กระโปรงใบไม้พับ คันธนูเป็นแถบพับยาว ลูกธนู Byte สีฟ้า", paper: "เขียวลายขนลูกธนู (yagasuri)", z: ["m", "98 98 230 150"] },
+  { id: "spellcaster", n: "Spellcaster", f: "#a5e0d8", t: "#2b1d3d", d: "จอมเวท หมวกสูงปลายงอและแขนเสื้อยาวเป็นจุดจำ", fold: "หมวกกรวยพับสองทบ ชุดคลุมจีบเปิดหน้า คทาคริสตัล ดาวพับลอยเหนือมือ", paper: "ม่วงลายดาวทอง หลังกระดาษสีม่วงอ่อน", z: ["f", "84 102 230 150"] },
+  { id: "supporter", n: "Supporter", f: "#3c5fb0", t: "#fff6e6", d: "นักบวช สว่างที่สุดในทีม มองหาได้ทันทีในปาร์ตี้", fold: "วงรัศมีจีบมีแฉก มงกุฎฟันปลา ผ้าคลุมไหล่ คทาดาว โล่หกเหลี่ยม", paper: "ขาวขอบทอง แถบทองลายคลื่น (seigaiha)", z: ["m", "86 98 230 150"] }
+];
+const cache = {};
+function url(job, sex, o = {}) {
+  const k = job + sex + JSON.stringify(o);
+  return cache[k] || (cache[k] = URL.createObjectURL(new Blob([HEROES[job](sex === "f", o).svg(VIEW, 'width="700" height="1240"')], { type: "image/svg+xml" })));
+}
+const blob = (F, v, a) => URL.createObjectURL(new Blob([F.svg(v, a)], { type: "image/svg+xml" }));
+const img = (j, s) => `<div class="st"><img src="${url(j.id, s)}" width="350" height="620" alt="${j.n} ${s === "f" ? "หญิง" : "ชาย"} แบบกระดาษพับ"></div>`;
+const press = (box, el) => box.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b === el));
+
+document.querySelector("#top .bg").src = URL.createObjectURL(new Blob([ORI_SCENE(innerWidth > 1000).svg("0 0 1600 760", 'width="1600" height="760" preserveAspectRatio="xMidYMax slice"')], { type: "image/svg+xml" }));
+const line = s => $("line").innerHTML = JOBS.map(j => `<a href="#${j.id}">${img(j, s)}<span>${j.n}</span></a>`).join("");
+line("m");
+$("sex").onclick = e => { const b = e.target.closest("button"); if (b) { press($("sex"), b); line(b.dataset.s); } };
+
+$("jobs").innerHTML = JOBS.map(j => `<section class="job" id="${j.id}" style="--f:${j.f};--t:${j.t}"><div class="in"><div class="pair">${img(j, "m")}${img(j, "f")}</div><div><h2>${j.n}</h2><p>${j.d}</p><dl><div><dt>ส่วนที่พับ</dt><dd>${j.fold}</dd></div><div><dt>กระดาษ</dt><dd>${j.paper}</dd></div></dl><img class="zoom" width="460" height="300" alt="ภาพใกล้รอยพับของ ${j.n}" src="${blob(HEROES[j.id](j.z[0] === "f"), j.z[1], 'width="920" height="600"')}"></div></div></section>`).join("");
+JOBS.forEach(j => { $(j.id).style.backgroundImage = `url(${blob(ORI_FIELD(j.f), "0 0 1200 700", 'width="1200" height="700" preserveAspectRatio="xMidYMax slice"')})`; });
+
+/* town: [job, sex, x%, y%, flip] in painter's order */
+const T = [[4, "f", 52, 45, 0], [1, "m", 41, 55, 1], [3, "f", 62, 52, 0], [0, "f", 71, 40, 1], [2, "f", 30, 62, 1], [3, "m", 47, 70, 1], [2, "m", 81, 58, 0], [4, "m", 20, 80, 0], [1, "f", 65, 76, 0], [0, "m", 35, 86, 0]];
+$("mock").innerHTML = T.slice().sort((a, b) => a[3] - b[3]).map(([j, s, x, y, fl]) => `<i style="left:${x + .6}%;top:${y}%"></i><img src="${url(JOBS[j].id, s, { grain: false })}" alt="${JOBS[j].n}" style="left:${x}%;top:${y}%${fl ? ";transform:translate(-50%,-95.2%) scaleX(-1)" : ""}">`).join("");
+
+$("cmp").innerHTML = JOBS.map((j, i) => `<figure class="c"><div class="o" role="img" aria-label="${j.n} ปัจจุบัน" style="--x:${i * 25}%;--y:0"></div>${img(j, "m")}<figcaption>${j.n}</figcaption></figure>`).join("");
+
+/* colour try-out */
+const C = { hair: ["#8a5636", "#2f2a3a", "#d3daf0", "#ffdb76", "#c2532f", "#ff9fc6", "#5b8fe0", "#58b89a"], eye: ["#2f8fe6", "#2fae7c", "#8d52e6", "#e09a1c", "#d8485a", "#5a4a42"], skin: ["#ffe4d2", "#f6cfae", "#dba57c", "#a8714e", "#6f4937", "#a9d8a0", "#9fc4ee"], cloth: ["#7650c8", "#3d86e0", "#d8323f", "#3f9a57", "#f3b32f", "#e0669a", "#2b9aa6", "#4a4560"] };
+const st = { job: "spellcaster", sex: "f", hair: "#58b89a", eye: "#e09a1c", skin: "#f6cfae", cloth: "#e0669a" };
+$("tJob").innerHTML = JOBS.map(j => `<button data-j="${j.id}" aria-pressed="${j.id === st.job}">${j.n}</button>`).join("");
+const show = () => { $("tryImg").src = url(st.job, st.sex, { hair: st.hair, eye: st.eye, skin: st.skin, cloth: st.cloth }); };
+$("tJob").onclick = e => { const b = e.target.closest("button"); if (b) { st.job = b.dataset.j; press($("tJob"), b); show(); } };
+$("tSex").onclick = e => { const b = e.target.closest("button"); if (b) { st.sex = b.dataset.s; press($("tSex"), b); show(); } };
+for (const k in C) { const box = $("t" + k[0].toUpperCase() + k.slice(1)), nm = { hair: "ผม", eye: "ตา", skin: "ผิว", cloth: "ผ้า" }[k];
+  box.innerHTML = C[k].map((c, i) => `<button style="--c:${c}" data-c="${c}" aria-label="สี${nm} ${i + 1}" aria-pressed="${c === st[k]}"></button>`).join("");
+  box.onclick = e => { const b = e.target.closest("button"); if (b) { st[k] = b.dataset.c; press(box, b); show(); } }; }
+show();
+}
+</script>
+</body>
+</html>

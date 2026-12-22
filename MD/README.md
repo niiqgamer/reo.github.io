@@ -51,6 +51,9 @@
 - Equipment: 12 gear types (14 worn positions) × 5 rarities × tiers (Beginner Lv 1 and 10; archetypes Lv 10–50 in steps of 10) = **1,320** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
 
+## Changes in v25g (concept, no game change)
+- **Origami heroes concept sheet (`concepts/origami-heroes/`, NIIQ).** All five jobs, male and female, redrawn as folded origami paper in SVG: facets lit from their real folds, crease lines, washi patterns, paper tooth, gem-cut eyes. Open `concepts/origami-heroes/index.html` for the line-up, close-ups, in-game size, current vs new, and a colour try-out; `svg/` has ten standalone files. Idle pose only. `index.html`, the wiki and the hero docs are unchanged until the style is approved.
+
 ## Changes in v25f
 - **Settings > Graphic > Town art (`S.townArt`):** Gadolinium can now be drawn in four styles: **Current** (default), **Art Deco**, **Low-poly** and **Origami**. The choice is saved; unknown values fall back to Current. Fields keep their normal look.
 - New `TA` module in `index.html` (before `/* ground */`). Low-poly and Origami build small triangle meshes from the town map, bake one sun shadow map for the whole town, and rasterise the ground into the normal ground chunks plus one cached sprite per building / prop (props share sprites by variant). Art Deco is drawn with canvas 2D the same way. Portals, warning signs, NPCs and players are unchanged.
