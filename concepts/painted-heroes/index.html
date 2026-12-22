@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>ตัวละครลงสีแนวอนิเมะ REO</title>
+<meta name="claude:search" content="Character concept sheet for Rare Earth Online in a soft painted anime style: the five player jobs, male and female, drawn in code as SVG and posed with a skeleton. Shows idle, run and sword attack animation, all ten heroes, and a before and after mock-up in the real town.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#2a1a17;--paper:#f4ecd9;--moss:#3f4d2b;--gold:#e9b22e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "IBM Plex Sans Thai",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Chakra Petch","IBM Plex Sans Thai",sans-serif;font-weight:700;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(26px,3.6vw,38px)}h3{font-size:19px}
+p{margin:.6em 0 0;max-width:62ch}img{display:block;max-width:100%;height:auto}
+.in{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+.band{padding-block:clamp(32px,5vw,64px)}
+.intro{padding-block:clamp(24px,4vw,44px)}
+.stage{background:url(img/ground.jpg) 50% 60%/cover;overflow:hidden}
+.tag{display:inline-block;background:var(--ink);color:#fff6df;font:600 16px/1.2 "Chakra Petch","IBM Plex Sans Thai",sans-serif;padding:6px 14px}
+#moves{display:flex;justify-content:center;max-width:1240px;margin:auto;padding-block:10px 22px}
+#moves figure{margin:0 -4%;flex:0 1 460px;text-align:center}
+.cell{aspect-ratio:460/502;background-repeat:no-repeat;background-size:calc(var(--n)*100%) 100%}
+#ten{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px 0;padding-block:28px 34px}
+#ten figure{margin:0;text-align:center}#ten .pair{display:grid}#ten img{width:112%;max-width:none;margin-left:-6%}
+#town{background:var(--moss);color:#fbf4e0}
+.two{display:grid;gap:18px;margin-top:22px}.two figure{margin:0}.two .tag{background:#fbf4e0;color:var(--ink)}.two img{width:100%}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px clamp(20px,5vw,64px);margin-top:18px}
+ul{margin:.5em 0 0;padding-left:1.2em}li{margin:.25em 0}
+@media(max-width:760px){#moves figure{margin:0 -7%}#moves .tag{font-size:14px;padding:5px 9px}#ten{grid-template-columns:minmax(0,1fr);gap:0;padding:0}.stage:has(#ten){background:none}#ten figure{background:url(img/ground.jpg) 0 40%/cover;padding-bottom:16px}#ten figure:nth-child(even){background-position:78% 70%}#ten .pair{grid-template-columns:repeat(2,minmax(0,1fr))}#ten img{width:104%;margin-left:-2%}#ten .in{padding:0}.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="in intro"><h1>ตัวละครลงสีแนวอนิเมะ</h1><p>แบบร่างครบ 5 อาชีพ ชายและหญิง วาดด้วยโค้ดเป็น SVG ตามสไตล์ภาพที่ส่งมา ยังไม่ได้ใส่ในเกม</p></header>
+<section class="stage" aria-label="ท่าเคลื่อนไหว"><div id="moves">
+  <figure><div class="cell" data-m="idle" data-n="8" data-ms="150" role="img" aria-label="Beginner ยืนพร้อมสู้"></div><figcaption class="tag">ยืนพร้อมสู้</figcaption></figure>
+  <figure><div class="cell" data-m="run" data-n="12" data-ms="58" role="img" aria-label="Beginner วิ่ง"></div><figcaption class="tag">วิ่ง</figcaption></figure>
+  <figure><div class="cell" data-m="strike" data-n="14" data-ms="70" role="img" aria-label="Beginner ฟันดาบ"></div><figcaption class="tag">ฟันดาบ</figcaption></figure>
+</div></section>
+<section><div class="in intro"><h2>ครบ 5 อาชีพ</h2><p>แต่ละตัวมีท่าประจำอาชีพ วาดแยกเป็นชั้นตามข้อต่อ เปลี่ยนสีผม สีตา และสีผิวได้แล้ว</p></div>
+<div class="stage"><div class="in" id="ten"></div></div></section>
+<section class="band" id="town"><div class="in"><h2>ลองวางในเมืองจริง</h2><p>ภาพหน้าจอจากเกม ตำแหน่งเดียวกัน ภาพล่างสลับเป็นตัวละครแบบใหม่เพื่อดูขนาดและความเข้ากัน</p>
+<div class="two"><figure><figcaption class="tag">ตอนนี้</figcaption><img src="img/town-now.jpg" width="1320" height="480" alt="ตัวละครปัจจุบัน 5 อาชีพในเมืองแกโดลิเนียม"></figure><figure><figcaption class="tag">แบบใหม่</figcaption><img src="img/town-new.jpg" width="1320" height="480" alt="ตัวละครแบบใหม่ 5 อาชีพในเมืองแกโดลิเนียม"></figure></div></div></section>
+<section class="band"><div class="in"><h2>ถ้าจะใส่ในเกม</h2><div class="cols">
+<div><h3>มีแล้ว</h3><ul><li>ตัวละคร 10 ตัว คนละท่าประจำอาชีพ</li><li>โครงกระดูกแขนขา จัดท่าใหม่ได้</li><li>ท่ายืน วิ่ง และฟันดาบของ Beginner</li></ul></div>
+<div><h3>ต้องทำเพิ่ม</h3><ul><li>ท่าเดินและโจมตีของอีก 4 อาชีพ</li><li>ท่าร่าย นั่ง เจ็บ และตาย ของทุกอาชีพ</li><li>ทรงผม ใบหน้า และหมวกในหน้าสร้างตัวละคร</li><li>อาวุธตามที่สวมใส่ และชุดคอสตูมเดิม</li></ul></div>
+</div></div></section>
+<script>
+const J=[['beginner','Beginner'],['fighter','Fighter'],['ranger','Ranger'],['spellcaster','Spellcaster'],['supporter','Supporter']];
+document.getElementById('ten').innerHTML=J.map(([k,n])=>`<figure><div class="pair">${[['m','ชาย'],['f','หญิง']].map(([s,t])=>`<img src="img/${k}-${s}.webp" width="675" height="930" alt="${n} ${t}">`).join('')}</div><figcaption class="tag">${n}</figcaption></figure>`).join('');
+/* sprite strips: one row, n frames; a calm still frame when motion is reduced */
+const cells=[...document.querySelectorAll('.cell')],still=matchMedia('(prefers-reduced-motion: reduce)');
+cells.forEach(c=>{c.style.setProperty('--n',c.dataset.n);c.style.backgroundImage=`url(img/${c.dataset.m}.webp)`});
+const REST={idle:0,run:2,strike:8};
+function tick(t){cells.forEach(c=>{const n=+c.dataset.n,f=still.matches?REST[c.dataset.m]:Math.floor(t/c.dataset.ms)%n;if(c._f!==f){c._f=f;c.style.backgroundPosition=`${f/(n-1)*100}% 0`}});requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>
