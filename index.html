@@ -402,14 +402,16 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 .idle-stop:focus-visible{outline:2px solid #d3304a;outline-offset:2px}
 .P .idle-stop{padding:0 10px;font-size:12px}
 /* ---- v4 loader ---- */
-#loader{position:absolute;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,rgba(24,16,58,.84),rgba(4,6,16,.95));pointer-events:auto}
+#loader{position:absolute;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at center,var(--panel2) 30%,var(--panel));pointer-events:auto}   /* v25r: the veil, text and bar use the HUD theme colours (Light / Dim / System) */
 #loader.hidden{display:none !important}
-.ld-box{width:min(360px,80%);text-align:center;color:#eef0fb}
-.ld-title{font-size:18px;font-weight:600;margin-bottom:14px;color:#f3f0ff}
-.ld-bar{height:8px;border-radius:5px;background:rgba(255,255,255,.12);overflow:hidden}
-.ld-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#6e58e8,#e9c46a);transition:width .2s}
-.ld-pct{font-size:12px;color:#c8cbe6;margin-top:6px;font-variant-numeric:tabular-nums}
-.ld-tip{font-size:12.5px;color:#a9aed0;margin-top:16px;line-height:1.55;min-height:40px}
+.ld-box{width:min(360px,80%);text-align:center;color:var(--ink)}
+.ld-title{font-size:18px;font-weight:600;margin-bottom:6px;color:var(--ink)}
+.ld-run{position:relative;height:104px}
+.ld-run canvas{position:absolute;left:-80px;bottom:-14px;width:160px;height:130px;transform-origin:50% 88%;pointer-events:none}   /* the player's own character runs at the end of the bar */
+.ld-bar{height:8px;border-radius:5px;background:var(--slotb);overflow:hidden}
+.ld-bar i{display:block;height:100%;width:0;border-radius:5px;background:var(--accent)}
+.ld-pct{font-size:12px;color:var(--ink2);margin-top:6px;font-variant-numeric:tabular-nums}
+.ld-tip{font-size:12.5px;color:var(--ink2);margin-top:16px;line-height:1.55;min-height:40px}
 /* ---- v4.1 status ---- */
 .fx-row{display:flex;flex-wrap:wrap;gap:5px;margin-top:-2px}
 .fx-row:empty{display:none}
@@ -981,7 +983,7 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 /* ================= v15 window system: navy frame + periwinkle (after the character-info reference) =================
    Surfaces:  --nv1 frame/body  --nv2 raised  --nv3 buttons-dark   Accent: --pv periwinkle (active)   Neutral: --wh off-white (idle)
    Muted accents by job: gold = level/reward, mint = gain, rose = loss. Always dark, whatever the page theme. */
-.win,#dlg{--nv0:#0a0f3a;--nv1:#101a5c;--nv2:#1a2780;--nv3:#2b3a9a;--pv:#7c88d8;--pv2:#aab4f0;--wh:#f2f4ff;--navy-ink:#13206f;
+.win{--nv0:#0a0f3a;--nv1:#101a5c;--nv2:#1a2780;--nv3:#2b3a9a;--pv:#7c88d8;--pv2:#aab4f0;--wh:#f2f4ff;--navy-ink:#13206f;
  --panel:#111a5e;--panel2:rgba(96,112,214,.24);--ink:#eef0ff;--ink2:#aab4ea;--line:rgba(150,165,240,.3);--slot:#16217a;--slotb:rgba(150,165,240,.4);
  --accent:#7c88d8;--gold:#e8cb78;--gold2:#f6e1a0;--sys:#7ae6ac;--good:#7ae6ac;--bad:#f2909c;color:var(--ink)}
 .win{width:min(480px,calc(100% - 20px));max-height:min(94%,760px);padding:10px;border-radius:20px;border:2px solid rgba(124,136,216,.6);
@@ -1081,12 +1083,12 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 .xp.job i{background:linear-gradient(#9fe3c0,#3fa57c)}
 .cls-name em,.cls-head svg{color:var(--gold2)}
 .cls-head svg{color:#b9c1ff}
-/* NPC dialog follows the same frame */
-#dlg.panel{background:linear-gradient(180deg,#16227a,#0e1658);border:2px solid rgba(124,136,216,.6);border-radius:18px;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 14px 40px rgba(0,0,22,.55)}
-#dlg .d-name{display:inline-block;margin-bottom:5px;padding:2px 14px;border-radius:10px;background:var(--pv);color:#fff;font-weight:700}
+/* v25r: the NPC dialog uses the HUD theme colours (Light / Dim / System) */
+#dlg.panel{background:var(--panel2);border:2px solid var(--accent);border-radius:18px}
+#dlg .d-name{display:inline-block;margin-bottom:5px;padding:2px 14px;border-radius:10px;background:var(--accent);color:#fff;font-weight:700}
 #dlg .d-text{color:var(--ink)}
-#dlg .btn{border:0;border-radius:12px;background:var(--pv);color:#fff;box-shadow:0 2px 0 rgba(8,12,64,.5)}
-.d-por{border-color:var(--pv2)}
+#dlg .btn{border:0;border-radius:12px;background:var(--accent);color:#fff;box-shadow:0 2px 0 var(--line)}
+.d-por{border-color:var(--accent2)}
 /* phones */
 .P .win{width:calc(100% - 12px);max-height:94%;padding:8px}
 .P .win-h{font-size:19px;margin-bottom:8px}
@@ -1460,6 +1462,8 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 .P #pad #menu{background:var(--panel);border:1px solid var(--line);border-bottom:0;box-shadow:var(--shadow);border-radius:16px 16px 0 0;padding:4px 4px 6px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 /* ---- tablet windows (v23i, test): in landscape the menu windows open on a big tablet held in both hands ---- */
 #wins.tablet{z-index:40;pointer-events:auto;background:rgba(16,12,44,.36);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:tabBgIn .25s ease both;padding:8px 0 76px}
+#wins.warm{pointer-events:none !important}   /* v25u: tabWarm() */
+#loader.warm{--v:linear-gradient(var(--panel2),var(--panel2));background:var(--v),var(--v),var(--v),var(--v)}   /* the veil is solid while the tablet is prepared behind it (stacked see-through layers: behind a truly opaque one the browser would skip drawing the tablet) */
 #wins.tablet.closing{animation:tabBgOut .3s ease .6s both;pointer-events:none}
 @keyframes tabBgIn{from{background:rgba(16,12,44,0);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0)}}
 @keyframes tabBgOut{to{background:rgba(16,12,44,0);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0)}}
@@ -2556,7 +2560,7 @@ svg.ski{fill:none!important;stroke:#1b2030!important;stroke-width:1.6!important;
       <div id="toasts"></div>
       <div id="deathOv" class="hidden"><div class="d1" data-i18n="defeated"></div><div class="d2" data-i18n="returning"></div></div>
       <div id="fade"></div>
-      <div id="loader" class="hidden"><div class="ld-box"><div class="ld-title" id="ldTitle"></div><div class="ld-bar"><i id="ldBar"></i></div><div class="ld-pct" id="ldPct"></div><div class="ld-tip" id="ldTip"></div></div></div>
+      <div id="loader" class="hidden"><div class="ld-box"><div class="ld-title" id="ldTitle"></div><div class="ld-run"><canvas id="ldHero" width="320" height="260" aria-hidden="true"></canvas></div><div class="ld-bar"><i id="ldBar"></i></div><div class="ld-pct" id="ldPct"></div><div class="ld-tip" id="ldTip"></div></div></div>
       <div id="errBox" class="panel hidden"><b data-i18n="errTitle"></b><span id="errMsg"></span><div><button class="btn" id="errHide" data-i18n="close"></button><button class="btn danger" id="errReset" data-i18n="reset"></button></div></div>
     </div>
   </div>
@@ -5942,6 +5946,29 @@ function placeTownNpcs(){
     }
   }
 }
+/* v25s: the no-walk zone of an NPC shown as an aura on the ground: one smooth egg shape around the tiles of NPC_OCC_OFFS.
+   Every blocked tile centre is inside and every free one outside (NPC_AURA.inside), so change the curve together with NPC_OCC_OFFS.
+   Each colour is painted once into two small pictures; a frame only draws 2 images per visible NPC. */
+const NPC_AURA_COL={lumi:"#12b4cc",bors:"#f09a14",veyra:"#e8463c",helper:"#9a55f2",narvis:"#10b48c"};
+const NPC_AURA=(()=>{
+  const PAD=12,made={},x0=-73-PAD,y0=-44-PAD,w=146+PAD*2,h=136+PAD*2;   // world px, measured from the NPC's ground point
+  const egg=new Path2D("M0-44C44-44 76-28 72-4C69 18 58 34 52 60C46 83 26 92 0 92C-26 92-46 83-52 60C-58 34-69 18-72-4C-76-28-44-44 0-44Z");
+  function layer(col,wave){
+    const k=LITE?1.5:2,c=document.createElement("canvas");c.width=Math.ceil(w*k);c.height=Math.ceil(h*k);
+    const q=c.getContext("2d");q.scale(k,k);q.translate(-x0,-y0);
+    q.fillStyle=q.strokeStyle=col;const st=(a,lw)=>{q.globalAlpha=a;q.lineWidth=lw;q.stroke(egg)};
+    if(!wave){q.globalAlpha=.13;q.fill(egg)}
+    q.save();q.clip(egg);for(let i=1;i<=9;i++)st(wave?.09:.075,i*(wave?3:6));q.restore();   // light fading inwards from the edge
+    if(!wave){for(const lw of [12,8,5])st(.1,lw);st(.95,2.4);q.strokeStyle="#ffffff";st(.75,.9)}
+    return c;
+  }
+  return {inside:(dx,dy)=>document.createElement("canvas").getContext("2d").isPointInPath(egg,...P(dx,dy)),draw(n,x,y){   // x, y: the ground point of the NPC (middle of its tile)
+    const m=made[n.id]||(made[n.id]=[layer(NPC_AURA_COL[n.id]||"#f0b020",false),layer(NPC_AURA_COL[n.id]||"#f0b020",true)]);
+    g.globalAlpha=FXRM?.9:.86+.14*Math.sin(T*2.2+n.x);g.drawImage(m[0],x+x0,y+y0,w,h);
+    if(!FXRM){const u=(T*.38+n.x*.37)%1,s=.3+.7*u;g.globalAlpha=Math.sin(u*Math.PI)*.9;g.drawImage(m[1],x+x0*s,y+y0*s,w*s,h*s)}   // a wave of light that runs from the NPC out to the edge
+    g.globalAlpha=1;
+  }};
+})();
 /* v20.1: a player's own status sign: shaped like the NPC plate, in mint instead of gold */
 function statusPlate(x,y,txt){
   g.font=`600 12.5px ${FONT}`;g.textAlign="center";g.textBaseline="middle";const w=g.measureText(txt).width+26;
@@ -8046,15 +8073,25 @@ function checkWaiters(){
   for(const w of waiters)(w.maps.every(m=>m.ground)?done:rest).push(w);
   waiters.length=0;waiters.push(...rest);for(const w of done)w.cb();
 }
-let tipT=0,tipI=0;
+const loadPct=()=>{let p=1;for(const w of waiters)for(const m of w.maps)p=Math.min(p,m._gp||0);return p};
+/* v25r: every frame while loading: the bar eases to the real progress and the player's character runs at its end */
+const ldHero={dir:1,f8:2,moving:true,phase:0,seed:0};
+function drawLoader(dt){
+  if(!ldOn)return;
+  ldP+=(loadPct()-ldP)*Math.min(1,dt*10);if(!FXRM)ldHero.phase+=dt*18;
+  const c=$("#ldHero"),a=c.getContext("2d"),old=g;
+  $("#ldBar").style.width=(ldP*100).toFixed(1)+"%";$("#ldPct").textContent=Math.round(ldP*100)+"%";c.style.transform="translateX("+(ldP*c.parentNode.clientWidth).toFixed(1)+"px)"+(FXRM?"":" rotate(7deg)");
+  a.setTransform(1,0,0,1,0,0);a.clearRect(0,0,c.width,c.height);g=a;
+  try{drawHero(ldHero,160,230,(useMod25D()&&S.heroStyle!=="chibi")?2.5:2.3,{noShadow:1,still:FXRM,poseId:"loader"})}finally{g=old}
+}
+let tipT=0,tipI=0,ldP=0,ldOn=false;
 const TIPS=5;
 function updateLoader(dt){
   const el=$("#loader");
-  if(!waiters.length){el.classList.add("hidden");return}
+  if(!waiters.length){el.classList.add("hidden");ldOn=false;return}
+  if(!ldOn){ldOn=true;ldP=0;drawLoader(0)}
   el.classList.remove("hidden");
   $("#ldTitle").textContent=t(waiters[0].label);
-  let p=1;for(const w of waiters)for(const m of w.maps)p=Math.min(p,m._gp||0);
-  $("#ldBar").style.width=Math.round(p*100)+"%";$("#ldPct").textContent=Math.round(p*100)+"%";
   tipT-=dt;if(tipT<=0){tipT=3.2;tipI=(tipI+1)%TIPS}
   $("#ldTip").textContent=t("tip"+tipI);
 }
@@ -10474,11 +10511,12 @@ const WANDER_HAIR_C=["black","brown","blonde","orange","red","pink","purple","bl
 const WANDER_HAIR_M=["m_undercut","m_middle","m_messy","m_kr_part","m_kr_wavy","m_samurai","m_long","m_dreads"];
 const WANDER_HAIR_F=["f_bob_school","f_shoulder","f_shoulder_bangs","f_messy","f_wavy_short","f_wavy_long","f_home_bun","f_long","f_dreads_long"];
 const WANDER_FACES=["normal","smile","normal","frown","smile","eyeroll","normal"];
-/* v25p: other players in the painted style. Everyone gets a hairstyle of their own (n = place in town.wanderers); Fighters carry the
-   painted sword and shield of their gear level (px.gear) instead of the scythe costume, except the one in the full Death Warden set */
+/* v25p: other players in the painted style. Everyone gets a hairstyle of their own (n = place in town.wanderers); weapons and
+   shields are the painted ones of their gear level (px.gear), so Fighters do without their scythe costume, except the one in the full
+   Death Warden set, and one of the two Spellcasters does without the Frost Crystal Staff (v25x) */
 function wanderLookV2(c,arch){
   const L=c.px,n=L.n||0,sex=L.sex==="f"?"f":"m",H=APP_HAIRS_V2[sex],cos={...L.cos};
-  if(arch==="fighter"&&!cos.body)delete cos.weapon;
+  if((arch==="fighter"||(arch==="spellcaster"&&n%2===0))&&!cos.body)delete cos.weapon;
   const look=window.MODRIG.fromGameState({arch,sex,proportion:"v2",cos,gParseFn:gParse,app:{style:H[(n*3+2)%H.length],hc:WANDER_HAIR_C[(n*7+1)%10],face:WANDER_FACES[n%WANDER_FACES.length],
     ec:WANDER_HAIR_C[(n*3+7)%10],skin:["light","porcelain","warm","light","tan"][n%5],hat:APP_HATS[n%APP_HATS.length]}});
   look.usePng=true;look.crowd=true;look.gearLv={mainhand:L.gear||10,offhand:L.gear||10};
@@ -10542,13 +10580,13 @@ function drawHero25D(c,X,Y,sc,o){
       proportion:prop,
       gParseFn:gParse,
     });
-    look.usePng=isV2;
+    look.usePng=isV2;if(!me)look.crowd=true;   // v25t: SD and Chibi players use the finished pictures too
     if(!me){c._look25=look;c._look25Prop=prop}
   }
   window.MODRIG.draw(g,X,Y,sc,look,{
     time:T,
     seed:c.seed||0,
-    poseId:me?"player":("w-"+(c.name||c.seed||0)),
+    poseId:me?(o.poseId||"player"):("w-"+(c.name||c.seed||0)),
     kind,
     phase:c.phase||0,
     u,
@@ -10563,6 +10601,9 @@ function drawHero25D(c,X,Y,sc,o){
   return true;
 }
 
+/* v25t: building pixel frames may take about 5 ms per game frame; what does not fit waits (own frames are prepared every other game frame, so the other players get their turn) */
+let pxMs=0,pxTick=0;
+const pxFull=()=>pxBuilt>=2||pxMs>=5,pxTimed=fn=>{const t0=performance.now(),r=fn();pxMs+=performance.now()-t0;return r};
 function drawHeroPx(c,X,Y,sc,o){
   if(useMod25D())return drawHero25D(c,X,Y,sc,o);
   const me=!c.px,L=c.px||pxLook(),dir=c.f8!=null?c.f8:(c.back?(c.dir>0?3:5):(c.dir>0?1:7)),ms=PXH.atkMs(L.job,L.sex);
@@ -10583,36 +10624,37 @@ function drawHeroPx(c,X,Y,sc,o){
   const wk=o.noWing?null:cosOf(c,"weapon"),stf=wk&&COS[wk].job===L.job?wk:null,ng=!!stf,WR=stf?COSR[COS[stf].wr||"PXS"]:null;
   /* v24m head / body costumes (skull hood, smoke cloak) are drawn into the hero frame itself: the frame key names them (cs) */
   const hk=cosOf(c,"head"),bk=cosOf(c,"body"),cs=[ng?"ng":"",hk&&COS[hk].px?"h:"+COS[hk].px:"",bk&&COS[bk].px?"b:"+COS[bk].px:""].filter(Boolean).join(",");
-  if(!me){if(pxBT!==T){pxBT=T;pxBuilt=0}
-    if(!PXH.has(L.job,L.sex,L.hair,L.eye,dir,kind,i,cs)){if(pxBuilt>=2){kind="idle";i=0}else pxBuilt++}}
+  if(pxBT!==T){pxBT=T;pxBuilt=0;pxMs=0;pxTick^=1}
+  if(!me){
+    if(!PXH.has(L.job,L.sex,L.hair,L.eye,dir,kind,i,cs)){if(pxFull()){kind="idle";i=0}else pxBuilt++}}
   const key=[L.job,L.sex,L.hair,L.eye,cs].join("|");
   if(me&&(!pxWarm||pxWarm.key!==key)){pxWarm={key,q:[]};for(let d=0;d<8;d++){pxWarm.q.push([d,"idle",0],[d,"blink",0],[d,"sit",0],[d,"sit",1],[d,"hit",0],[d,"hit",1]);for(let w=0;w<4;w++)pxWarm.q.push([d,"walk",w]);ms.forEach((_,a)=>pxWarm.q.push([d,"atk",a]))}}
-  const cv=PXH.frame(L.job,L.sex,L.hair,L.eye,dir,kind,i,cs);
-  if(me&&pxWarm.q.length){const [d,k,n]=pxWarm.q.shift();PXH.frame(L.job,L.sex,L.hair,L.eye,d,k,n,cs)}
+  const cv=pxTimed(()=>PXH.frame(L.job,L.sex,L.hair,L.eye,dir,kind,i,cs));
+  if(me&&pxWarm.q.length&&pxTick&&!pxFull()){const [d,k,n]=pxWarm.q.shift();pxTimed(()=>PXH.frame(L.job,L.sex,L.hair,L.eye,d,k,n,cs))}
   const side=dir===2||dir===6,drop=kind==="sit"||(kind==="die"&&i===1)?(side?11:9):0,lie=kind==="die"&&i>=2;
   /* v24d costume wings (v24m: or the chain wings, PXL): 8 frames a beat (0.55 beats/s); the shoulders follow the walk bob and the sit / kneel drop; hidden while lying dead */
   const wg=o.noWing?null:cosOf(c,"wing"),WM=wg?COSR[COS[wg].wr||"PXW"]:null;
   let WL=null;if(WM&&!lie){const bob=kind==="walk"?(i%2?-1:0):drop;
-    let fi=o.still?2:Math.floor((((T+(c.seed||0))*.55)%1)*8);if(!me&&!WM.has(dir,fi,bob)){if(pxBuilt>=2)fi=-1;else pxBuilt++}
-    WL=fi<0?null:WM.frame(dir,fi,bob);
+    let fi=o.still?2:Math.floor((((T+(c.seed||0))*.55)%1)*8);if(!me&&!WM.has(dir,fi,bob)){if(pxFull())fi=-1;else pxBuilt++}
+    WL=fi<0?null:pxTimed(()=>WM.frame(dir,fi,bob));
     if(!me){}else if(!wingWarm.q.length&&wingWarm.k!==bob+wg){wingWarm.k=bob+wg;for(let d=0;d<8;d++)for(let f=0;f<8;f++)wingWarm.q.push([d,f,bob])}
-    else if(wingWarm.q.length){const [d,f,b]=wingWarm.q.shift();WM.frame(d,f,b)}}
+    else if(wingWarm.q.length&&pxTick&&!pxFull()){const [d,f,b]=wingWarm.q.shift();pxTimed(()=>WM.frame(d,f,b))}}
   /* v24m the smoke cloak: dark smoke rolls off the hem (PXM, 8 frames at 8 fps), following the walk bob and the sit drop */
   let ML=null;if(bk&&COS[bk].smoke&&!lie){const dy=kind==="walk"?(i%2?-1:0):drop;let fm=o.still?0:Math.floor((T+(c.seed||0))*8)%8;
-    if(!me&&!PXM.has(dir,fm,dy)){if(pxBuilt>=2)fm=-1;else pxBuilt++}
-    ML=fm<0?null:PXM.frame(dir,fm,dy);
+    if(!me&&!PXM.has(dir,fm,dy)){if(pxFull())fm=-1;else pxBuilt++}
+    ML=fm<0?null:pxTimed(()=>PXM.frame(dir,fm,dy));
     if(me){if(!smokeWarm.q.length&&smokeWarm.k!==dy){smokeWarm.k=dy;for(let d=0;d<8;d++)for(let f=0;f<8;f++)smokeWarm.q.push([d,f,dy])}
-      else if(smokeWarm.q.length){const [d,f,y]=smokeWarm.q.shift();PXM.frame(d,f,y)}}}
+      else if(smokeWarm.q.length&&pxTick&&!pxFull()){const [d,f,y]=smokeWarm.q.shift();pxTimed(()=>PXM.frame(d,f,y))}}}
   /* the staff costume: 6 frames (shards bob, sparkles twinkle); it follows the hand in walk frames and the sit / kneel drop,
      is swung with the hand in attack and cast poses (cv.wpn), and is hidden while lying dead */
   let SL=null,SH=null;
   if(stf&&!lie){let fs=o.still?0:Math.floor((T+(c.seed||0))*7)%6;const hd=WR===PXK?2:0;   // the held scythe uses its E-view frame
-    if(kind==="atk"){SH=cv.wpn||null;if(SH&&!me&&!WR.has(hd,fs,0)){if(pxBuilt>=2)SH=null;else pxBuilt++}if(SH)SH={...SH,fs}}
+    if(kind==="atk"){SH=cv.wpn||null;if(SH&&!me&&!WR.has(hd,fs,0)){if(pxFull())SH=null;else pxBuilt++}if(SH)SH={...SH,fs}}
     else{const dy=kind==="walk"?PXH.hand(dir,kind,i):drop;
-      if(me||WR.has(dir,fs,dy)||pxBuilt++<2)SL=WR.frame(dir,fs,dy)}
+      if(me||WR.has(dir,fs,dy)||(!pxFull()&&++pxBuilt))SL=pxTimed(()=>WR.frame(dir,fs,dy))}
     if(me){if(!staffWarm||staffWarm.k!==stf){const q=new Set();for(let d=0;d<8;d++){[0,1,2,3].forEach(w=>q.add(d+","+PXH.hand(d,"walk",w)));q.add(d+","+(d===2||d===6?11:9))}
         staffWarm={k:stf,q:[]};for(const k of q){const [d,dy]=k.split(",").map(Number);for(let f=0;f<6;f++)staffWarm.q.push([d,f,dy])}}
-      if(staffWarm.q.length){const [d,f,dy]=staffWarm.q.shift();WR.frame(d,f,dy)}}}
+      if(staffWarm.q.length&&pxTick&&!pxFull()){const [d,f,dy]=staffWarm.q.shift();pxTimed(()=>WR.frame(d,f,dy))}}}
   const p=sc*HERO_K*PX_K;
   const fl=dir>=5?-1:1;   // a body on the ground gets a long shadow under it
   if(!o.noShadow){g.beginPath();g.ellipse(lie?X-fl*(i===2?6:12)*p:X,Y-.5*p,(lie&&i!==2?28:13)*p,2.6*p,0,0,TAU);g.fillStyle="rgba(0,0,0,.28)";g.fill()}
@@ -11474,7 +11516,7 @@ const TOWN_NPC=(()=>{
 
   const DRAWERS={lumi:drawLumi,bors:drawBors,helper:drawSera,narvis:drawNarvis,veyra:drawVeyra};
 
-  /* v25q: painted town NPCs (npc/parts/*.webp, cut by npc/slice-npc.js, which prints this table). The drawings above only show until the paintings are loaded.
+  /* v25q: painted town NPCs (modular/npc/parts/*.webp, cut by modular/npc/slice-npc.js, which prints this table). The drawings above only show until the paintings are loaded.
      body / prop / lid: [x, y, w, h in the sheet, offset from the standing point], h: crown height in sheet px. */
   const NPC_ART={
     helper:{h:538.2,body:[0,0,268,549,-133.2,-539.3],prop:[270,0,56,74,83.5,-463.7],lid:[270,76,54,28,-11.2,-464.8]},
@@ -11495,7 +11537,7 @@ const TOWN_NPC=(()=>{
   const painted={};   // id → {sheet, face, k (scale the pictures were made for), body[], lid[], prop}
   function loadArt(){
     for(const id in NPC_ART){const R=painted[id]={};
-      for(const [key,file] of [["sheet",id],["face",id+"_face"]]){const im=new Image();im.onload=()=>{R[key]=im;if(key==="face"&&dlg&&dlg.pal&&dlg.pal.npcId===id)renderDlg()};im.src="npc/parts/"+file+".webp"}}
+      for(const [key,file] of [["sheet",id],["face",id+"_face"]]){const im=new Image();im.onload=()=>{R[key]=im;if(key==="face"&&dlg&&dlg.pal&&dlg.pal.npcId===id)renderDlg()};im.src="modular/npc/parts/"+file+".webp"}}
   }
   /* One finished picture (with the thin dark rim of the painted heroes) per part and breathing step, made at the exact screen size straight from
      the big sheet: resizing a small picture again every frame washes the paint out. br: -1..1, the feet stay on the ground */
@@ -14341,6 +14383,7 @@ function render(){
   g.strokeStyle="rgba(255,255,255,.55)";g.lineWidth=1.2;
   for(const e of cur.pools)for(let i=0;i<10;i++){const ph=(T*.3+hash(i,e[0]))%1,a=hash(i,8)*TAU,r=Math.sqrt(hash(i,2))*.8;const [sx,sy]=P(e[0]+Math.cos(a)*e[2]*r,e[1]+Math.sin(a)*e[3]*r);g.globalAlpha=Math.sin(ph*Math.PI)*.8;line([sx-4,sy],[sx+4,sy])}
   g.globalAlpha=1;
+  for(const n of cur.npcs){const [sx,sy]=P(n.x,n.y);if(sx>vx0-190&&sx<vx1+190&&sy>vy0-140&&sy<vy1+80)NPC_AURA.draw(n,sx,sy)}   // v25s: under everyone's feet
   if(BF.zone&&BF.zone.map===cur.id)drawZone(BF.zone);
   if(player.casting&&player.casting.id==="cloud_flare")cfCharge();   // v22i
   if(marker){const [mx,my]=P(marker.x,marker.y),p=marker.t%1;g.strokeStyle=`rgba(255,240,170,${.9-p*.6})`;g.lineWidth=2;g.beginPath();g.ellipse(mx,my,16*(1-p*.5),8*(1-p*.5),0,0,TAU);g.stroke();
@@ -14899,7 +14942,7 @@ function tabHead(){
   if(th!==_tabTH){_tabTH=th;$("#tabTabs").innerHTML=th}   // v24c: rebuilt only when it changes, so live updates do not restart the icon motion
   const cb=$("#tabCus");cb.innerHTML=svg("palette");cb.title=t("tab_skin");$("#tabPm").title=t("tb_pm_t");
 }
-function tabMount(on){
+function tabMount(on,quiet){
   if(on===tabOn)return;tabOn=on;const dev=$("#tabDev"),wins=$("#wins");
   for(const sl of WSLOT){$("#"+sl.el).classList.add("hidden");$("#"+sl.b).innerHTML="";_wkey[sl.k]="";_wsig[sl.k]=""}   // the old windows stay empty while the tablet is up
   const scr=$("#tabScr");   // v24c: lowering keeps the page out of the document; the next lift puts it back and only patches what changed
@@ -14908,8 +14951,32 @@ function tabMount(on){
   dev.classList.toggle("hidden",!on);wins.classList.toggle("tablet",on);wins.classList.remove("closing");dev.classList.remove("lift","drop");
   $("#tabSkin").classList.add("hidden");$("#tabCus").classList.remove("on");
   if(on){
-    tabSkinApply();    void dev.offsetWidth;dev.classList.add("lift");AUD.sfx("padUp");
+    tabSkinApply();    void dev.offsetWidth;dev.classList.add("lift");if(!quiet)AUD.sfx("padUp");
   }
+}
+/* v25u: the first time the tablet (and each page) is drawn, the graphics card has to prepare for it, which froze the game for up to a second.
+   That is done here behind the loading screen: lift the tablet behind a solid veil, show every page for a few frames, put it away. */
+let tabWarming=false;
+async function tabWarm(){
+  if(!useTab()||winId||document.hidden)return;
+  const m={ground:null,_gp:0},wins=$("#wins"),L=TAB_LIST().map(q=>q[0]),end=performance.now()+6000;
+  const frames=async n=>{while(n-->0)await new Promise(f=>{const h=setTimeout(f,500);requestAnimationFrame(()=>{clearTimeout(h);f()})})};
+  tabWarming=true;waiters.push({maps:[m],cb(){},label:"ld_boot"});   // keeps the loading screen up
+  try{
+    while(!cur.ground&&performance.now()<end)await frames(1);   // the map first: building it makes every frame slow
+    wins.classList.add("warm");$("#loader").classList.add("warm");
+    for(let i=0;i<L.length&&performance.now()<end;i++){
+      winId=L[i];wins.classList.remove("hidden");
+      if(!i){tabMount(true,true);tabRender();
+        const an=[...wins.getAnimations(),...$("#tabDev").getAnimations({subtree:true})];   // step through the lift by hand: by the clock, one slow frame would skip most of it
+        for(const a of an)a.pause();
+        for(const ms of [30,120,230,300,370,480,600,690,760,880]){for(const a of an)a.currentTime=ms;await frames(1)}
+        for(const a of an)a.play()}
+      else{tabRender();await frames(2)}
+      m._gp=(i+1)/L.length*.99;
+    }
+  }catch(e){console.error("tablet warm-up",e)}
+  finally{winId=winSide=winDet=null;tabDropping=false;if(tabOn)tabMount(false);renderWin();wins.classList.remove("warm");$("#loader").classList.remove("warm");tabLast="char";tabWarming=false;m._gp=1;m.ground=true}
 }
 function tabDrop(){
   tabDropping=true;const dev=$("#tabDev");dev.classList.remove("lift");void dev.offsetWidth;dev.classList.add("drop");$("#wins").classList.add("closing");AUD.sfx("padDown");
@@ -14936,7 +15003,7 @@ const COS_SLOTS=[["head","crown"],["body","shirt"],["weapon","sword"],["wing","w
    worn from the bag into a costume slot and taken off back into the bag. Looks only (no stats). Head, Clothes and Wings costumes fit every job;
    a weapon costume (job) fits only that job: it can only be bought and worn by that job, and it is drawn only on it (wings: PXW, staff: PXS). */
 /* v24m: px = the look drawn into the hero frame (head / body costumes), wr = the renderer of a weapon or wings costume (PXS staff, PXK scythe, PXW wings, PXL chains), smoke = the cloak's smoke layer (PXM) */
-const COS={wingWhite:{slot:"wing",y:60,img:"images/costume/wings-white.svg",wr:"PXW"},staffCrystal:{slot:"weapon",y:80,img:"images/costume/staff-crystal.png",job:"caster",wr:"PXS"},
+const COS={wingWhite:{slot:"wing",y:60,img:"images/costume/wings-white.svg",wr:"PXW"},staffCrystal:{slot:"weapon",y:80,img:"images/costume/staff-crystal.webp",job:"caster",wr:"PXS"},
   wardenHood:{slot:"head",y:70,img:"images/costume/warden-hood.png",px:"skull",set:"warden"},wardenCloak:{slot:"body",y:90,img:"images/costume/warden-cloak.png",px:"cloak",smoke:1,set:"warden"},
   wardenScythe:{slot:"weapon",y:100,img:"images/costume/warden-scythe.png",job:"fighter",wr:"PXK",set:"warden"},wardenChains:{slot:"wing",y:90,img:"images/costume/warden-chains.png",wr:"PXL",set:"warden"}};
 const isCos=id=>typeof id==="string"&&id.startsWith("cos_")&&!!COS[id.slice(4)];
@@ -15999,7 +16066,7 @@ $("#zIn").addEventListener("click",()=>setZoom(zIdx+1));
 $("#zOut").addEventListener("click",()=>setZoom(zIdx-1));
 $("#mmHome").addEventListener("click",()=>{if(player.dead||warping)return;if(cur===town){toast(t("inTown"));return}const c=tpCost("town");if(S.sc<c){AUD.sfx("err");toast(fmt("tp_need",{c:num(c)}));return}S.sc-=c;warpTown();save()});   // v21: same price as the World Map
 $("#mmTog").addEventListener("click",()=>{mmOpen=!mmOpen;renderMM();save();if(mmOpen)requestAnimationFrame(sizeMM)});
-document.addEventListener("keydown",e=>{
+document.addEventListener("keydown",e=>{if(tabWarming)return;
   if(e.target.tagName==="INPUT")return;
   if(e.key==="Enter"){if(dlg){$("#dNext").click();return}if(chatMode==="min")setChat("norm");$("#cin").focus();e.preventDefault();return}
   if(e.key==="Escape"){if(dlg)closeDlg();else if(chatMode==="full")setChat("norm");else if(winDet)closeSlot("C");else closeWin();return}
@@ -16087,9 +16154,9 @@ buildSlots();setChat(chatMode);layout();applyI18n();drawAvatar();setBanner();
 applyMenuState();renderIdle();applyUiMode();
 if(!S.app)openCreator("new");   // v20.17: every character picks a look once
 showHint(isField()?"hintField":"hint");
-whenReady([cur],()=>{},"ld_boot");
+whenReady([cur],()=>{},"ld_boot");tabWarm();
 queueBuild(MAPS[AHEAD[cur.id]],false);
-if(S.pending)setTimeout(()=>{if(!winId&&S.pending)openWin("idlerew")},1600);
+if(S.pending)setTimeout(function rew(){if(tabWarming){setTimeout(rew,200);return}if(!winId&&S.pending)openWin("idlerew")},1600);
 if(document.fonts)document.fonts.ready.then(drawAvatar);
 new ResizeObserver(()=>layout()).observe(app);
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")onLeave();else if(S.away){S.away=null;save()}});
@@ -16097,13 +16164,14 @@ window.addEventListener("pagehide",onLeave);
 let last=performance.now(),ldT=0,errCount=0,dollT=0,_mmT=0;
 function showErr(e){errCount++;if(errCount>3)return;const el=$("#errBox");el.classList.remove("hidden");$("#errMsg").textContent=String(e&&e.message||e).slice(0,160)}
 function frame(now){
-  const dt=Math.min(.05,(now-last)/1000);last=now;
+  const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;   // v25t: never negative (the first frame's time stamp can be older than `last` after a slow start)
   NET.fpsN++;NET.fpsT+=dt;if(NET.fpsT>=.5){NET.fps=Math.round(NET.fpsN/NET.fpsT);NET.fpsN=0;NET.fpsT=0}
   try{
     pumpJobs(waiters.length?40:4);checkWaiters();
     update(dt);
     if(W>=120&&H>=120&&cv.width>0){render();if(mmOpen&&(_mmT-=dt)<=0){_mmT=1/15;drawMini()}if(winId&&(dollT-=dt)<=0){dollT=1/30;drawDoll()}}   // v24c: the doll's idle motion at 30 fps is enough
   }catch(e){showErr(e);try{ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation="source-over"}catch(_){}}
+  if(ldOn)try{drawLoader(dt)}catch(_){}
   ldT-=dt;if(ldT<=0){ldT=.1;try{updateLoader(.1)}catch(_){}}
   requestAnimationFrame(frame);
 }
@@ -16114,7 +16182,7 @@ window.addEventListener("error",e=>showErr(e.error||e.message));
 function monPortrait(k,W,H,sc,o){const c=document.createElement("canvas");c.width=W;c.height=H;const A=c.getContext("2d"),g0=g;
   const fake=Object.assign({type:k,phase:1.3,dir:-1,moving:false,aggro:false,tele:null,rage:false,elite:false},o||{});
   g=A;A.translate(W/2,H-14);A.scale(sc,sc);try{MDRAW[MON[k].sprite](fake,MPAL[k])}finally{g=g0}return c.toDataURL("image/png")}
-window.__reo={get fx(){return fx},get scn(){return scnList},get me(){return player},PXH,PXW,PXS,PXK,PXL,PXM,TOWN_NPC,PORTAL_THEMES,portalKind,drawPortalVfx,cosOff,cosSlot,heroShot:(cv,c,X,Y,sc,o)=>{const old=g;g=cv.getContext("2d");try{drawHero(c,X,Y,sc,o||{})}finally{g=old}},npcShot:(ctx,c,X,Y,sc,o)=>TOWN_NPC.draw(ctx,c.id,X,Y,sc,c,o),npcPortrait:(ctx,id)=>TOWN_NPC.drawPortrait(ctx,id,0),cosBuy,cosWear,drawAvatar,damagePlayer,liveMon,applyHit,dmgRow,dmgDraw,monPortrait,openCreator,closeCreator,basicLv,basicRaise,hasBasic,stoMove,stoSlots,sitDown,createParty,helperTalk,narvisTalk,skAvail,skRaise,skLvOf,lvFor,slotLv,buildSlots,skFix,volleys,balls,GATE,gateCheck,MON,MSK,castMonSkill,updateMon,gainItem,AUD,npcBlocked,staticBox,netExpand,applyUiMode,acceptQuest,closeWin,t,tpCost,doTeleport,announce,sortInventory,invMax,stopIdle,mapDist,gFull,GBASE,itemArt,GEAR_TINT,RARN,ITEMDB,equipSlotOf,equipUid,gainBase,rollDropGear,gParse,gearMods,pd,setName,rollDrops,gReqs,setArch,cpV,inv:()=>S.inv,QD,getStill:()=>stillT,setStill:v=>{stillT=v},stopIdleManual:()=>{autoIdleBlock=true;setIdle(false)},talkTo,chooseArchetype,openWin,REOC,setLang,WIN,setArch,BF,CD,pd,useSkill,get SLOTS(){return SLOTS},LITE,S,player,goMap,MAPS,town,setIdle,get cur(){return cur},save,hitMon,useSlot,startNav,acceptQuest,offlineCalc,processAway,settleIdle,simClose,onLeave,whenReady,TA,freeGround};
+window.__reo={NPC_AURA,NPC_OCC_OFFS,get fx(){return fx},get scn(){return scnList},get me(){return player},PXH,PXW,PXS,PXK,PXL,PXM,TOWN_NPC,PORTAL_THEMES,portalKind,drawPortalVfx,cosOff,cosSlot,heroShot:(cv,c,X,Y,sc,o)=>{const old=g;g=cv.getContext("2d");try{drawHero(c,X,Y,sc,o||{})}finally{g=old}},npcShot:(ctx,c,X,Y,sc,o)=>TOWN_NPC.draw(ctx,c.id,X,Y,sc,c,o),npcPortrait:(ctx,id)=>TOWN_NPC.drawPortrait(ctx,id,0),cosBuy,cosWear,drawAvatar,damagePlayer,liveMon,applyHit,dmgRow,dmgDraw,monPortrait,openCreator,closeCreator,basicLv,basicRaise,hasBasic,stoMove,stoSlots,sitDown,createParty,helperTalk,narvisTalk,skAvail,skRaise,skLvOf,lvFor,slotLv,buildSlots,skFix,volleys,balls,GATE,gateCheck,MON,MSK,castMonSkill,updateMon,gainItem,AUD,npcBlocked,staticBox,netExpand,applyUiMode,acceptQuest,closeWin,t,tpCost,doTeleport,announce,sortInventory,invMax,stopIdle,mapDist,gFull,GBASE,itemArt,GEAR_TINT,RARN,ITEMDB,equipSlotOf,equipUid,gainBase,rollDropGear,gParse,gearMods,pd,setName,rollDrops,gReqs,setArch,cpV,inv:()=>S.inv,QD,getStill:()=>stillT,setStill:v=>{stillT=v},stopIdleManual:()=>{autoIdleBlock=true;setIdle(false)},talkTo,chooseArchetype,openWin,REOC,setLang,WIN,setArch,BF,CD,pd,useSkill,get SLOTS(){return SLOTS},LITE,S,player,goMap,MAPS,town,setIdle,get cur(){return cur},save,hitMon,useSlot,startNav,acceptQuest,offlineCalc,processAway,settleIdle,simClose,onLeave,whenReady,TA,freeGround};
 requestAnimationFrame(frame);
 };
 

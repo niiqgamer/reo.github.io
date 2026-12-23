@@ -1170,21 +1170,27 @@
   function tuneV2(pose, state, kind, u, breathe) {
     if (state.weaponKind === "magic" || state.weaponKind === "bow") {
       // staff, mace, bow: lean = tilt of the weapon itself (0 = upright, positive = towards the front), whatever the arm does
-      const bow = state.weaponKind === "bow", rest = bow ? -0.24 : -0.34;
-      let lean = rest;
+      const bow = state.weaponKind === "bow", rest = bow ? -0.24 : -0.44;
+      const tall = state.weaponId === "staff_crystal";       // the costume staff is about 1.6 times as tall as the hero, with a wide head
+      let lean = tall ? rest - 0.16 : rest;
       if (kind === "walk") {                                 // small swing, or the head of the staff passes in front of the face
         const s = Math.sin(state.phase || 0);
         pose.armF.rot = 0.16 + s * 0.22; pose.armF.bend = -0.30 - s * 0.06; lean += s * 0.06;
       }
-      else if (kind === "cast") lean = 0.30;                 // forward, clear of the face
-      else if (kind === "sit") lean = -0.42;
+      else if (kind === "cast") lean = bow ? 0.70 : 0.36;    // forward, clear of the face
+      else if (kind === "sit") lean = bow ? -1.15 : tall ? -1.05 : -0.80;      // clear of the ground and the face
       else if (kind === "hurt") lean = bow ? 0.5 : -1.0;
       else if (kind === "attack" && bow) {                   // bow arm straight ahead, the far hand pulls the string
         const up = easeOutCubic(clamp(u / 0.16, 0, 1)) * (1 - easeInOutSine(clamp((u - 0.80) / 0.20, 0, 1))), d = pose.bowDraw;
         pose.armF.rot = lerp(0.12, -1.46, up); pose.armF.bend = lerp(-0.26, -0.08, up);
         pose.armB.rot = lerp(-0.14, lerp(-1.25, 0.35, d), up); pose.armB.bend = lerp(-0.20, lerp(-0.25, -1.95, d), up);
         lean = lerp(rest, 0.02, up) - pose.torsoRot;
-      } else if (kind === "attack") lean = lerp(rest, 0.34, pose.castGlow);
+      } else if (kind === "attack") {                         // the head of the staff goes round the face: tilted forward while the arm is up, back before it comes down
+        const c = pose.castGlow, up = easeInOutSine(clamp((c - 0.35) / 0.4, 0, 1));
+        pose.armF.rot = lerp(0.12, -1.30, up); pose.armF.bend = lerp(-0.26, -0.30, up);
+        lean = lerp(rest, 0.42, up);
+        pose.castGlow = up * c;
+      }
       pose.wpnRot = lean - pose.armF.rot - pose.armF.bend;
     }
     if (state.weaponId === "greatsword") {
@@ -2210,7 +2216,13 @@
       const s = P.weaponScale;
       ctx.scale(s, s);
       ctx.rotate(pose.wpnRot);
-      drawImagePart(ctx, customImg);
+      if (customImg.string) drawV2Bow(ctx, customImg, pose.bowDraw);
+      else drawImagePart(ctx, customImg);
+      if (customImg.shards) drawV2Shards(ctx, customImg.shards, t);
+      if (customImg.head && pose.castGlow > 0.05) {
+        if (pose._lateGlow) pose._lateGlow = ctx.getTransform();       // field size: drawn after the dark rim, which would turn the light black
+        else drawV2Glow(ctx, customImg, pose.castGlow);
+      }
       ctx.restore();
       return;
     }
@@ -3977,7 +3989,7 @@
     drawAura(ctx, sl.aura, "back", P, t, seed);
 
     // V2 in the field: the painted lines are thinner than a pixel, so draw the hero on its own layer and rim it (see 3g2)
-    const field = isV2 && scale <= 2.4 ? v2Layer(ctx, sc, look.crowd ? V2_BOX : V2_FULL) : null, screen = ctx;
+    const field = isV2 && scale <= 2.4 ? v2Layer(ctx, sc, sl.mainhand === "staff_crystal" ? V2_TALL : look.crowd ? V2_BOX : V2_FULL) : null, screen = ctx;
     if (field) ctx = field.g;
 
     // 3. Torso Root Transform (with subtle squash & stretch!)
@@ -4154,6 +4166,7 @@
       ? (getImagePart("arm", sl.arm, cust, usePng) || getImagePart("arm_near", armSuit, cust, usePng))
       : getImagePart("arm_near", armSuit, cust, usePng);
     const wpnImg = isV2 && V2_GEAR[sl.mainhand] ? v2Gear(sl.mainhand, look.gearLv && look.gearLv.mainhand) : getImagePart("mainhand", sl.mainhand, cust, usePng);
+    pose._lateGlow = !!field;
     const drawWpnTip = () => {
       if (useBake && sl.mainhand && sl.mainhand !== "none" && !(sl.mainhand === "longbow" && pose.bowDraw > 0.05) && pose.castGlow <= 0.05) {
         const isScythe = sl.mainhand === "scythe_warden";
@@ -4186,7 +4199,11 @@
     ctx.restore(); // end torso
 
     // 3g2. V2 layer back to the screen with a dark rim
-    if (field) { ctx = screen; field.flush(ctx, 0.4); }
+    if (field) {
+      ctx = screen; field.flush(ctx, 0.4);
+      const m = pose._lateGlow;
+      if (m && m !== true) { ctx.save(); ctx.setTransform(m.a, m.b, m.c, m.d, m.e + field.ox, m.f + field.oy); drawV2Glow(ctx, wpnImg, pose.castGlow); ctx.restore(); }
+    }
 
     // 3h. Character-space Melee VFX (curved cleave arc for heavy blades, crisp linear piercing streak for dagger stab!)
     if (pose.slashArc > 0.05) {
@@ -4548,6 +4565,11 @@
       arm_far: {"px":120,"pivot":{"x":0.55,"y":0.1451},"joint":{"x":0.4291,"y":0.5424,"r":0.35},"tip":{"x":0.55,"y":0.986}},
       leg_near: {"px":256,"pivot":{"x":0.6563,"y":0.0747},"joint":{"x":0.4375,"y":0.408,"r":0.211},"tip":{"x":0.3242,"y":0.708}},
       leg_far: {"px":246,"pivot":{"x":0.374,"y":0.0659},"joint":{"x":0.3089,"y":0.3922,"r":0.191},"tip":{"x":0.3415,"y":0.6871}},
+      bow_10: {"px":190,"pivot":{"x":0.8105,"y":0.5275},"top":{"x":0.1136,"y":0.1098},"bottom":{"x":0.1136,"y":0.8559}},
+      bow_20: {"px":218,"pivot":{"x":0.6606,"y":0.5183},"top":{"x":0.1012,"y":0.1031},"bottom":{"x":0.1012,"y":0.8566}},
+      bow_30: {"px":234,"pivot":{"x":0.6667,"y":0.5194},"top":{"x":0.1116,"y":0.1009},"bottom":{"x":0.1116,"y":0.8446}},
+      bow_40: {"px":250,"pivot":{"x":0.696,"y":0.525},"top":{"x":0.0925,"y":0.0885},"bottom":{"x":0.0925,"y":0.839}},
+      bow_50: {"px":336,"pivot":{"x":0.6786,"y":0.5511},"top":{"x":0.1296,"y":0.1857},"bottom":{"x":0.1296,"y":0.806}},
     },
     spellcaster: {
       body: {"px":442,"pivot":{"x":0.5249,"y":0.7402}},
@@ -4555,6 +4577,18 @@
       arm_far: {"px":138,"pivot":{"x":0.5072,"y":0.2143},"joint":{"x":0.4021,"y":0.5794,"r":0.304},"tip":{"x":0.5072,"y":0.9871}},
       leg_near: {"px":256,"pivot":{"x":0.6563,"y":0.0792},"joint":{"x":0.4375,"y":0.409,"r":0.211},"tip":{"x":0.3242,"y":0.7058}},
       leg_far: {"px":244,"pivot":{"x":0.3689,"y":0.0657},"joint":{"x":0.3033,"y":0.391,"r":0.193},"tip":{"x":0.3361,"y":0.6851}},
+      staff_10: {"px":86,"pivot":{"x":0.4884,"y":0.6828},"head":{"x":0.506,"y":0.0834}},
+      staff_20: {"px":134,"pivot":{"x":0.4925,"y":0.6822},"head":{"x":0.4779,"y":0.1068}},
+      staff_30: {"px":212,"pivot":{"x":0.5283,"y":0.6777},"head":{"x":0.5132,"y":0.1746}},
+      staff_40: {"px":244,"pivot":{"x":0.5082,"y":0.712},"head":{"x":0.509,"y":0.226}},
+      staff_50: {"px":310,"pivot":{"x":0.4645,"y":0.719},"head":{"x":0.4982,"y":0.2187}},
+      shield_10: {"px":256,"pivot":{"x":0.5,"y":0.4937}},
+      shield_20: {"px":282,"pivot":{"x":0.4965,"y":0.4976}},
+      shield_30: {"px":336,"pivot":{"x":0.494,"y":0.4978}},
+      shield_40: {"px":344,"pivot":{"x":0.4942,"y":0.4981}},
+      shield_50: {"px":400,"pivot":{"x":0.5,"y":0.4983}},
+      icestaff_0: {"px":426,"pivot":{"x":0.4883,"y":0.7658},"head":{"x":0.467,"y":0.227}},
+      iceshards_0: {"px":430,"pivot":{"x":0.4744,"y":2.028},"s0":{"x":0.3477,"y":0.1295},"s1":{"x":0.614,"y":0.0814},"s2":{"x":0.0475,"y":0.4171},"s3":{"x":0.7377,"y":0.1999},"s4":{"x":0.1269,"y":0.6251},"s5":{"x":0.9469,"y":0.3889},"s6":{"x":0.1698,"y":0.914},"s7":{"x":0.8445,"y":0.591},"s8":{"x":0.724,"y":0.8971}},
     },
     supporter: {
       body: {"px":366,"pivot":{"x":0.541,"y":0.7966}},
@@ -4562,6 +4596,16 @@
       arm_far: {"px":126,"pivot":{"x":0.5397,"y":0.175},"joint":{"x":0.4246,"y":0.5584,"r":0.333},"tip":{"x":0.5397,"y":0.9864}},
       leg_near: {"px":252,"pivot":{"x":0.6667,"y":0.0792},"joint":{"x":0.4444,"y":0.409,"r":0.214},"tip":{"x":0.3294,"y":0.7058}},
       leg_far: {"px":244,"pivot":{"x":0.3689,"y":0.0657},"joint":{"x":0.3033,"y":0.391,"r":0.193},"tip":{"x":0.3361,"y":0.6851}},
+      scepter_10: {"px":104,"pivot":{"x":0.4615,"y":0.6667},"head":{"x":0.5087,"y":0.105}},
+      scepter_20: {"px":146,"pivot":{"x":0.4932,"y":0.6766},"head":{"x":0.5175,"y":0.1308}},
+      scepter_30: {"px":188,"pivot":{"x":0.5426,"y":0.6823},"head":{"x":0.5139,"y":0.1638}},
+      scepter_40: {"px":262,"pivot":{"x":0.4962,"y":0.6747},"head":{"x":0.5263,"y":0.1839}},
+      scepter_50: {"px":324,"pivot":{"x":0.5247,"y":0.6842},"head":{"x":0.5219,"y":0.2198}},
+      shield_10: {"px":234,"pivot":{"x":0.4957,"y":0.5}},
+      shield_20: {"px":302,"pivot":{"x":0.4967,"y":0.5}},
+      shield_30: {"px":356,"pivot":{"x":0.5,"y":0.4978}},
+      shield_40: {"px":446,"pivot":{"x":0.4978,"y":0.4982}},
+      shield_50: {"px":486,"pivot":{"x":0.4979,"y":0.5}},
     },
   };
   const V2_BODY_SUIT = { tunic_beg: "default", plate_red: "fighter", vest_ranger: "ranger", robe_caster: "spellcaster", vestment_sup: "supporter" };             // worn body part -> suit of the torso and arms
@@ -4569,6 +4613,12 @@
   const V2_GEAR = {                                                               // worn weapon / shield -> picture of its gear level
     greatsword:   { job: "fighter", file: "sword",  k: V2_K * 1.15, slot: "mainhand" },
     tower_shield: { job: "fighter", file: "shield", k: V2_K, slot: "offhand", ox: 3, oy: 0 },
+    longbow:      { job: "ranger", file: "bow", k: V2_K * 1.1, slot: "mainhand" },
+    staff_wood:   { job: "spellcaster", file: "staff", k: V2_K * 1.6, slot: "mainhand", glow: "196,140,255" },   // glow = light of the crystal while casting
+    arcane_ward:  { job: "spellcaster", file: "shield", k: V2_K * 0.9, slot: "offhand", ox: 3, oy: 0 },
+    staff_crystal: { job: "spellcaster", file: "icestaff", k: V2_K * 1.85, slot: "mainhand", glow: "164,218,255", shards: "iceshards_0" },   // weapon costume, one picture for every level
+    mace_holy:    { job: "supporter", file: "scepter", k: V2_K * 1.6, slot: "mainhand", glow: "130,240,190" },
+    grace_aegis:  { job: "supporter", file: "shield", k: V2_K * 0.85, slot: "offhand", ox: 3, oy: 0 },
   };
   const V2_JOBS = ["beginner", ...Object.keys(V2_SUITS)];                          // jobs that have painted art
   const v2JobPath = (job) => V2.path.replace(/[^/]+$/, job + "_v2");
@@ -4601,11 +4651,62 @@
   function v2Gear(id, level) {
     const G = V2_GEAR[id], tiers = Object.keys(V2_SUITS[G.job]).filter((n) => n.startsWith(G.file + "_")).map((n) => +n.split("_")[1]);
     const lv = tiers.filter((n) => n <= (level || 0)).pop() || tiers[0], key = id + "_" + lv;
-    return (IMAGE_PARTS[G.slot] && IMAGE_PARTS[G.slot][key]) || v2Reg(G.job, G.slot, key, G.file + "_" + lv, G.k, { ox: G.ox || 0, oy: G.oy || 0 });
+    const old = IMAGE_PARTS[G.slot] && IMAGE_PARTS[G.slot][key];
+    if (old) return old;
+    const M = V2_SUITS[G.job][G.file + "_" + lv];
+    return Object.assign(v2Reg(G.job, G.slot, key, G.file + "_" + lv, G.k, { ox: G.ox || 0, oy: G.oy || 0 }), { string: M.top && [M.top, M.bottom], head: M.head, glow: G.glow,
+      shards: G.shards && v2Reg(G.job, "v2_fx", G.shards, G.shards, G.k) });
+  }
+  const v2At = (rec, p) => [(p.x - rec.pivot.x) * rec.w, (p.y - rec.pivot.y) * rec.w * rec.img.naturalHeight / rec.img.naturalWidth];   // point on a gear picture -> rig units from the grip
+  /* painted bow: the string (and the Byte arrow while drawing) is not in the picture, so it can be pulled */
+  function drawV2Bow(ctx, rec, draw) {
+    if (!rec.ready) return;
+    const [x0, y0] = v2At(rec, rec.string[0]), [x1, y1] = v2At(rec, rec.string[1]), nx = x0 - draw * 13;
+    ctx.save();
+    ctx.lineCap = ctx.lineJoin = "round";
+    for (const [c, w] of [[OL, 1.5], ["#efe6cf", 0.7]]) {
+      ctx.strokeStyle = c; ctx.lineWidth = w;
+      ctx.beginPath(); ctx.moveTo(x0, y0); if (draw > 0.02) ctx.lineTo(nx, 0); ctx.lineTo(x1, y1); ctx.stroke();
+    }
+    drawImagePart(ctx, rec);
+    if (draw > 0.05) {
+      const tip = nx + 40;
+      for (const [c, w] of [["rgba(90,255,205,0.35)", 4.5], ["#8dffdf", 2], ["#ffffff", 0.8]]) {
+        ctx.strokeStyle = ctx.fillStyle = c; ctx.lineWidth = w;
+        ctx.beginPath(); ctx.moveTo(nx, 0); ctx.lineTo(tip, 0); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(tip + 5, 0); ctx.lineTo(tip - 1, -2.6); ctx.lineTo(tip - 1, 2.6); ctx.closePath(); ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+  /* Frost Crystal Staff costume: the loose shards float, each at its own pace, and ice sparkles twinkle around the head */
+  function drawV2Shards(ctx, rec, t) {
+    if (!rec.ready) return;
+    const M = V2_SUITS.spellcaster[rec.id], im = mipFor(ctx, rec.img, rec.w), W = im.naturalWidth || im.width, H = im.naturalHeight || im.height, h = rec.w * H / W, u = rec.w / M.px;   // u = rig units per art pixel
+    for (let i = 0; M["s" + i]; i++) {
+      const p = M["s" + i], [x, y] = v2At(rec, p), hw = 23 * u, hh = 39 * u;
+      const sx = clamp(p.x * W - hw / rec.w * W, 0, W), sy = clamp(p.y * H - hh / h * H, 0, H), ex = clamp(p.x * W + hw / rec.w * W, 0, W), ey = clamp(p.y * H + hh / h * H, 0, H);
+      ctx.drawImage(im, sx, sy, ex - sx, ey - sy, x + (sx / W - p.x) * rec.w, y + (sy / H - p.y) * h + Math.sin(t * 2.4 + i * 1.7) * 1.3, (ex - sx) / W * rec.w, (ey - sy) / H * h);
+    }
+    for (const [i, dx, dy] of [[1, 5, -5], [2, -5, -6], [5, 5, 3], [6, -4, 4]]) {
+      const [x, y] = v2At(rec, M["s" + i]), k = Math.pow(0.5 + 0.5 * Math.sin(t * 3.6 + i * 2.1), 2);
+      if (k < 0.15) continue;
+      const r = 1.6 + 2.2 * k, w = r * 0.2;
+      ctx.save(); ctx.translate(x + dx, y + dy); ctx.globalAlpha *= k; ctx.fillStyle = "#f2fbff";
+      ctx.beginPath(); for (let n = 0; n < 8; n++) { const a = n * Math.PI / 4, q = n % 2 ? w * 1.4 : r; ctx.lineTo(Math.sin(a) * q, -Math.cos(a) * q); } ctx.closePath(); ctx.fill(); ctx.restore();
+    }
+  }
+  /* light around the crystal of a painted staff or scepter while casting */
+  function drawV2Glow(ctx, rec, k) {
+    if (!rec.ready) return;
+    const [x, y] = v2At(rec, rec.head), r = 15 + rec.w * 0.35, g = ctx.createRadialGradient(x, y, 1, x, y, r);
+    g.addColorStop(0, "rgba(255,255,255,0.75)"); g.addColorStop(0.35, `rgba(${rec.glow},0.5)`); g.addColorStop(1, `rgba(${rec.glow},0)`);
+    ctx.save(); ctx.globalAlpha *= k * 0.85; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill(); ctx.restore();
   }
 
   /* Offscreen layer (device pixels) centred on the hero; flush() draws a dark silhouette around it, then the layer */
   const V2_FULL = { w: 260, h: 260, foot: 0.72 };                 // layer size in rig units, and how far down the feet are
+  const V2_TALL = { w: 340, h: 350, foot: 0.75 };                 // with the Frost Crystal Staff costume
   const V2_BOX = { w: 220, h: 220, foot: 0.82 };                  // other players: they never swing a weapon
   function v2Layer(ctx, sc, B) {
     const m = ctx.getTransform(), px = Math.hypot(m.b, m.d), k = Math.min(px, 1024 / B.w), W = Math.ceil(k * B.w), H = Math.ceil(k * B.h);   // px = device px per rig unit
@@ -4617,7 +4718,7 @@
     g.clearRect(0, 0, W, H);
     g.setTransform(m.a, m.b, m.c, m.d, m.e - ox, m.f - oy);
     return {
-      g,
+      g, ox, oy,
       flush(to, w) {                       // w = rim width in screen px, whatever the hero size
         const r = _v2Rim.getContext("2d"), d = Math.max(0.35, (w * px) / sc);
         r.globalCompositeOperation = "source-over"; r.clearRect(0, 0, W, H);
@@ -4633,25 +4734,38 @@
   }
 
   /* Other players in the field. Painting and rimming a hero every frame is too slow for a full town, so each one keeps
-     its finished picture and gets a new one 12 times a second (24 while walking), at most 3 players per frame. */
-  const CROWD = { at: -1, n: 0, map: new Map(), w: 124, h: 126, foot: 0.8 };   // picture size in hero units (scale 1)
+     its finished picture and gets a new one up to 12 times a second (24 while walking). v25t: repainting may use at most an
+     eighth of the real time that passes (and 3 players per frame), the most overdue player first. A slow device repaints
+     them less often instead of dropping the frame rate of the whole town. */
+  const CROWD = { at: -1, n: 0, ms: 0, last: 0, due: [], go: new Set(), map: new Map(), w: 124, h: 126, foot: 0.8 };   // picture size in hero units (scale 1)
   function drawCrowd(ctx, X, Y, scale, look, state) {
-    const m = ctx.getTransform(), u = Math.hypot(m.b, m.d) * scale, t = state.time || 0, W = Math.ceil(CROWD.w * u), H = Math.ceil(CROWD.h * u);
+    const m = ctx.getTransform(), u = Math.hypot(m.b, m.d) * scale, t = state.time || 0, tall = look.slots && look.slots.mainhand === "staff_crystal";
+    const W = Math.ceil((tall ? 180 : CROWD.w) * u), H = Math.ceil((tall ? 156 : CROWD.h) * u);   // tall: room for the Frost Crystal Staff costume
     const cx = Math.round(W / 2), cy = Math.round(H * CROWD.foot), flip = state.flipX != null ? state.flipX : 1;
-    if (CROWD.at !== t) { CROWD.at = t; CROWD.n = 0; }
+    if (CROWD.at !== t) {                      // new frame: refill the time budget and pick who may repaint
+      const now = performance.now();
+      CROWD.ms = Math.min(4, CROWD.ms + Math.min(100, now - CROWD.last) * 0.12);
+      CROWD.at = t; CROWD.n = 0; CROWD.last = now;
+      CROWD.go = new Set(CROWD.due.sort((a, b) => b[1] - a[1]).slice(0, 3).map((d) => d[0]));
+      CROWD.due = [];
+    }
     let R = CROWD.map.get(state.poseId);
     if (!R) {
       for (const [k, r] of CROWD.map) if (Math.abs(t - r.t) > 20) CROWD.map.delete(k);
       CROWD.map.set(state.poseId, (R = { c: document.createElement("canvas"), t: -9 }));
     }
     const fresh = R.look === look && R.c.width === W && R.c.height === H, age = Math.abs(t - R.t);
-    if (!fresh || ((age > (state.kind === "walk" ? 0.04 : 0.08) || R.kind !== state.kind || Math.abs(R.flip - flip) > 0.02) && CROWD.n < 3)) {
+    const late = age / (state.kind === "walk" ? 0.04 : 0.08) + (R.kind !== state.kind || Math.abs(R.flip - flip) > 0.02 ? 2 : 0);
+    if (late > 0.8) CROWD.due.push([state.poseId, late]);
+    if (!fresh || (late > 1 && CROWD.go.has(state.poseId) && CROWD.n < 3 && CROWD.ms > 0)) {
+      const t0 = performance.now();
       CROWD.n++;
       if (R.c.width !== W || R.c.height !== H) { R.c.width = W; R.c.height = H; }
       const g = R.c.getContext("2d");
       g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H); g.setTransform(u / scale, 0, 0, u / scale, cx, cy);
       draw(g, 0, 0, scale, look, { ...state, _bake: true });
       Object.assign(R, { t, look, flip, kind: state.kind });
+      CROWD.ms = Math.max(-20, CROWD.ms - (performance.now() - t0));
     }
     const p = m.transformPoint(new DOMPoint(X, Y));
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(R.c, Math.round(p.x) - cx, Math.round(p.y) - cy); ctx.restore();
