@@ -1,6 +1,6 @@
 # REO (Rare Earth Online): Docs Index
 
-> Synced with `index.html` v26d. Read `REO-INSTRUCTIONS.md` first; it is the rulebook.
+> Synced with `index.html` v26e. Read `REO-INSTRUCTIONS.md` first; it is the rulebook.
 
 ## Core
 | File | What it covers |
@@ -50,6 +50,10 @@
 - Gates: Geosyncline needs Base Lv 25+ and CP 2,000+; Ruins needs Base Lv 30+ and CP 3,000+; Ashfall Ruins needs Base Lv 40+ and CP 6,000+.
 - Equipment: 12 gear types (14 worn positions) × 5 rarities × tiers (Beginner Lv 1 and 10; archetypes Lv 10–50 in steps of 10) = **1,320** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
+
+## Changes in v26e
+- **Smoother background map builds (Low-poly / Origami).** The build steps now yield by the number of pixels done instead of the number of rows, so one step rarely overruns the ~4 ms budget. In a headless test, steps longer than 8 ms fell from 57 to 9 (Field 01) and from 161 to 6 (Ashfall Ruins) per map; the total build time is about the same.
+- **Honest FPS counter.** The FPS island was fed the frame time capped at 0.05 s, so it could never show less than 20. It now uses the real frame time. Game speed still uses the capped value.
 
 ## Changes in v26d
 - **Origami now covers every map.** With Settings > Graphic > **Map art** (was "Town art") on **Origami**, all six fields are folded paper too: waterbomb-creased ground sheets, creased kraft paths, pleated pools (glowing lava in the two ruins), torn cracks (Geosyncline, Ashfall), pleated boss arenas with a folded star (Field 03, Ashfall) and paper versions of every tree, mushroom, crystal, rock, stele, pillar, brazier, ore vein and the caldera gate. Each field keeps its own colours and has its own light and live glows. Art Deco and Low-poly still change Gadolinium only; **Current** is still the default. Tiles, collisions, monsters, portals, warning signs, NPCs, players and the minimap are unchanged.
