@@ -67,6 +67,33 @@
       wingScale: 1.25,
       worldScale: 0.585, // crown = 59.4, halo = 63.3 (matches Chibi height!)
     },
+    v2: {
+      id: "v2",
+      label: "Beginner V2 (painted art)",
+      headR: 18,         // skull of the painted head, so code-drawn hats sit on it
+      headY: -91.8,
+      torsoY: -42.9,     // hip pivot above the ground (0.065 units per art px)
+      torsoW: 20.0,
+      torsoH: 32.0,
+      shoulderY: -24.0,
+      shoulderX: 8.0,
+      armLen: 25.6,
+      armW: 6.0,
+      legX: 4.75,
+      legLen: 42.9,
+      legW: 7.0,
+      footW: 11.0,
+      footH: 6.0,
+      eyeScale: 0.84,
+      eyeY: 2.2,
+      weaponScale: 1,
+      wingScale: 1.25,
+      worldScale: 0.54,  // crown ~61 px, same height as SD
+      // joint positions measured on the art (relative to the hip pivot)
+      rest: { armF: [-8.0, -23.9], armB: [7.35, -25.35], legF: [-4.2, 0.3], legB: [5.1, -0.3] },
+      // knee, heel and toe of each leg (relative to its hip), used to keep the soles on the ground
+      feet: { legF: [[-2.8, 16.25], [-9.4, 40.0], [2.6, 43.2]], legB: [[-0.65, 14.2], [-4.8, 35.8], [8.8, 38.4]] },
+    },
   };
 
   /* ---------- Color Palettes ---------- */
@@ -278,6 +305,15 @@
    * Default slot socket coordinates are relative to that bone's pivot.
    * ------------------------------------------------------------------- */
   const IMAGE_PARTS = {};
+  const PART_LOAD_LISTENERS = [];
+  function onPartLoad(fn) {
+    if (typeof fn === "function") PART_LOAD_LISTENERS.push(fn);
+  }
+  function notifyPartLoad(rec) {
+    for (const fn of PART_LOAD_LISTENERS) {
+      try { fn(rec); } catch (e) {}
+    }
+  }
   const SOCKET_DEFAULTS = {
     head_base:  { ox: 0, oy: -4,  scale: 1, rot: 0 },
     head:       { ox: 0, oy: -20, scale: 1, rot: 0 },
@@ -314,19 +350,22 @@
       filter: opts.filter || "",
       pivot: opts.pivot || null,   // normalized {x, y} shoulder/hip pivot inside limb PNG
       joint: opts.joint || null,   // normalized {x, y, r} elbow/knee split for seamless 2-bone bending
+      anchor: !!opts.anchor,       // place the picture by its pivot instead of its centre
+      noDim: !!opts.noDim,         // far limb is already shaded in the art
+      hand: opts.hand || null,     // V2: {open, fist} hand pictures drawn at the wrist
       tip: opts.tip || null,       // normalized {x, y} fist/ankle attachment point
       _split: null,
     };
     if (typeof srcOrImg === "string") {
       const im = new Image();
-      im.onload = () => { rec.ready = true; };
+      im.onload = () => { rec.ready = true; notifyPartLoad(rec); };
       im.src = srcOrImg;
       rec.img = im;
     } else if (srcOrImg) {
       rec.img = srcOrImg;
       rec.ready = !!(srcOrImg.complete || srcOrImg.width > 0);
       if (!rec.ready && srcOrImg.addEventListener) {
-        srcOrImg.addEventListener("load", () => { rec.ready = true; });
+        srcOrImg.addEventListener("load", () => { rec.ready = true; notifyPartLoad(rec); });
       }
     }
     IMAGE_PARTS[slot][id] = rec;
@@ -361,9 +400,33 @@
     }
     ctx.translate(rec.ox, rec.oy);
     if (rec.rot) ctx.rotate(rec.rot);
-    ctx.drawImage(im, -dw * 0.5, -dh * 0.5, dw, dh);
+    if (rec.anchor && rec.pivot) ctx.drawImage(mipFor(ctx, im, dw), -dw * rec.pivot.x, -dh * rec.pivot.y, dw, dh);
+    else ctx.drawImage(mipFor(ctx, im, dw), -dw * 0.5, -dh * 0.5, dw, dh);
     ctx.restore();
     return true;
+  }
+
+  /* Half-size copies of big part pictures: the hero is ~60 px tall in the field, and shrinking
+     a 300 px part in one step shimmers. Picks the smallest copy that is still sharp enough. */
+  const MIPS = new WeakMap();
+  function mipFor(ctx, im, dw) {
+    const m = ctx.getTransform(), need = Math.hypot(m.a, m.b) * dw;
+    let list = MIPS.get(im);
+    if (!list) MIPS.set(im, list = [im]);
+    let i = 0, w = im.naturalWidth || im.width;
+    while (w * 0.5 >= need && w > 16) {
+      if (!list[i + 1]) {
+        const p = list[i], c = document.createElement("canvas");
+        c.width = Math.max(1, Math.round((p.naturalWidth || p.width) / 2));
+        c.height = Math.max(1, Math.round((p.naturalHeight || p.height) / 2));
+        const g = c.getContext("2d");
+        g.imageSmoothingQuality = "high";
+        g.drawImage(p, 0, 0, c.width, c.height);
+        list.push(c);
+      }
+      i++; w *= 0.5;
+    }
+    return list[i];
   }
 
   /* ---------- Automatic 2-Bone Circular Joint-Cap Limb Splitter ----------
@@ -418,7 +481,7 @@
     const tx = sp.tx * s, ty = sp.ty * s;
 
     ctx.save();
-    let flt = isBack ? "brightness(0.88)" : "";
+    let flt = isBack && !rec.noDim ? "brightness(0.88)" : "";
     if (rec.filter) flt = flt ? (flt + " " + rec.filter) : rec.filter;
     if (flt) ctx.filter = flt;
 
@@ -428,14 +491,14 @@
     ctx.translate(-px, -py);
 
     // 1. Upper segment (upper arm / thigh + circular joint cap)
-    ctx.drawImage(sp.upper, 0, 0, dw, dh);
+    ctx.drawImage(mipFor(ctx, sp.upper, dw), 0, 0, dw, dh);
 
     // 2. Rotate smoothly around exact elbow/knee center
     ctx.translate(jx, jy);
     if (lowerRot) ctx.rotate(lowerRot);
 
     // 3. Lower segment (forearm+hand / shin+foot + overlapping circular joint cap)
-    ctx.drawImage(sp.lower, -jx, -jy, dw, dh);
+    ctx.drawImage(mipFor(ctx, sp.lower, dw), -jx, -jy, dw, dh);
 
     // 4. Optional attached weapon/shield locked directly to the fist tip!
     if (tipDrawFn) {
@@ -514,10 +577,10 @@
 
   const POSE_CACHE = new Map();
 
-  /* ---------- Fast O(1) Catalog Lookups & 2x Bone-Part Sprite Cache ----------
+  /* ---------- Fast O(1) Catalog Lookups & Bone-Part Sprite Cache ----------
    * Eliminates per-frame vector path re-rasterization, gradient allocation, and
    * ctx.filter GPU passes in crowded scenes (e.g. Gadolinium Town with 13+ heroes).
-   * Each rigid bone segment is baked ONCE at 2x resolution and blitted via drawImage().
+   * Each rigid bone segment is baked ONCE at BAKE_DPR resolution and blitted via drawImage().
    * ------------------------------------------------------------------------ */
   const CATALOG_MAP = {
     head:     Object.fromEntries(CATALOG.head.map(x => [x.id, x])),
@@ -525,7 +588,7 @@
     mainhand: Object.fromEntries(CATALOG.mainhand.map(x => [x.id, x])),
   };
 
-  const BAKE_DPR = 2;
+  const BAKE_DPR = 3;   // world characters are drawn at 1.6 (CHAR_K in index.html)
   const BAKE_CACHE = new Map();
   function getBakedSprite(key, x0, y0, w, h, drawFn, darken = false) {
     let rec = BAKE_CACHE.get(key);
@@ -675,7 +738,7 @@
     }
     const dt = Math.max(0.001, Math.min(0.06, nowSec - prev._t));
     // Faster blending during snappy strikes, silky ~95ms blend for idle/walk/sit transitions
-    const speed = target._snappy ? 26 : 15;
+    const speed = target._speed || (target._snappy ? 26 : 15);
     const a = 1 - Math.exp(-speed * dt);
     const L = (p, q) => p + (q - p) * a;
     const LA = (p, q) => { let d = ((q - p + Math.PI) % TAU + TAU) % TAU - Math.PI; return p + d * a; };
@@ -774,6 +837,8 @@
       _snappy: false,
     };
 
+    if (P.rest) for (const k in P.rest) { pose[k].x = P.rest[k][0]; pose[k].y = P.rest[k][1]; }
+
     const breathe = still ? 0 : Math.sin(t * 2.5 + seed);
     const breatheLag = still ? 0 : Math.sin(t * 2.5 + seed - 0.55);
     pose.capeWave = still ? 0.2 : Math.sin(t * 3.0 + seed);
@@ -800,16 +865,14 @@
     } else if (kind === "walk") {
       // Double-frequency smooth contact/passing bounce (no sharp V-bounce!)
       const bob = -Math.cos(ph * 2);            // -1 at down, +1 at passing
-      const bobLag = -Math.cos(ph * 2 - 0.55);  // delayed head follow-through
       const s = Math.sin(ph);
       const c = Math.cos(ph);
 
-      pose.torsoY   += -bob * (P.id === "sd" ? 2.8 : 2.3) - 1.0;
-      pose.torsoSX   = 1 - bob * 0.025;
-      pose.torsoSY   = 1 + bob * 0.028;
-      pose.torsoRot  = 0.09 + c * 0.035;
-      pose.headY    += -bobLag * 0.9;
-      pose.headRot   = -0.06 + Math.sin(ph * 2 - 0.6) * 0.045;
+      // The head is fixed to the neck: no torso squash and no head bounce of its own here. At walking speed
+      // (~4.4 steps a second) either one reads as the head popping up and down on the body.
+      pose.torsoY   += -bob * (P.id !== "chibi" ? 1.3 : 1.1) - 1.0;
+      pose.torsoRot  = 0.09 + c * 0.018;
+      pose.headRot   = -0.06 - c * 0.012;       // keeps the face almost level while the body sways
 
       const lf = walkLegAngles(ph);
       const lb = walkLegAngles(ph + Math.PI);
@@ -1018,7 +1081,7 @@
       pose.castGlow  = pulse;
     } else if (kind === "sit") {
       pose.sitFold   = 1;
-      pose.torsoY    = P.torsoY + (P.id === "sd" ? 18.5 : 13.0) + breathe * 0.7;
+      pose.torsoY    = P.torsoY + (P.id === "v2" ? 21 : P.id === "sd" ? 18.5 : 13.0) + breathe * 0.7;
       pose.torsoRot  = 0.04;
       pose.headRot   = breatheLag * 0.025;
       pose.armF.rot  = -0.22;
@@ -1065,7 +1128,125 @@
       pose.hurtEye   = true;
       pose.shadowScale = 1 + 0.78 * fall;
     }
+    if (P.id === "v2") tuneV2(pose, state, kind, u, breathe);
     return pose;
+  }
+
+  /* ---------- Beginner V2: guard stance, shield arm, second attack ----------
+   * Arm angles: negative = forward / up. A blade in line with the forearm is wpnRot = PI.
+   * ------------------------------------------------------------------------ */
+  const keyed = (u, keys) => {           // keys: [time, value, value...] with an ease into each key
+    let i = 1;
+    while (i < keys.length - 1 && u > keys[i][0]) i++;
+    const a = keys[i - 1], b = keys[i], x = clamp((u - a[0]) / (b[0] - a[0]), 0, 1), e = (b.ease || easeInOutSine)(x);
+    return a.slice(1).map((v, n) => lerp(v, b[n + 1], e));
+  };
+  const K = (ease, ...v) => { v.ease = ease; return v; };
+  //            time  armF.rot bend  wpnRot torsoX torsoRot headRot legF.rot bend legB.rot bend
+  const V2_SLASH = [                       // cocks back past the hip, comes over the top (+2.75 -> +5.7 = -0.6)
+    [0,           0.02, -1.02, 2.02,  0,   0,     0,    -0.05, 0.09, 0.07, 0.07],
+    K(easeOutCubic, 0.28, 2.75, -0.55, 2.60, -5,  -0.18,  0.10, -0.30, 0.34, 0.24, 0.16),
+    K(easeOutCubic, 0.50, 5.70, -0.12, 3.00,  9,   0.20, -0.10, -0.62, 0.46, 0.46, 0.12),
+    [0.70,        5.95, -0.30, 3.05,  7,   0.14, -0.06, -0.54, 0.44, 0.40, 0.16],
+    [1,           6.303, -1.02, 2.02, 0,   0,     0,    -0.05, 0.09, 0.07, 0.07],
+  ];
+  // Sword (blade angle = arm + bend + wpnRot, 0 = straight up, positive = towards the front). The blade stays in line
+  // with the forearm through both swings; the arm goes once round (+-2 PI), so every key continues the last one.
+  const SW = [0.30, -0.62, -0.28];           // idle arm, bend, blade: held low beside the hip, blade up behind the shoulder
+  const V2_CLEAVE = [                        // over the head and down in front
+    [0,           SW[0], SW[1], SW[2],             0,    0,     0,    -0.05, 0.09, 0.07, 0.07],
+    K(easeOutCubic, 0.28, 2.60, -0.55, -2.90,     -5,   -0.20,  0.10, -0.26, 0.36, 0.32, 0.20),
+    K(easeOutCubic, 0.50, 5.25, -0.10, -3.12,     10,    0.24, -0.12, -0.62, 0.46, 0.50, 0.12),
+    [0.70,        5.45, -0.22, -3.10,              8,    0.17, -0.08, -0.54, 0.44, 0.44, 0.16],
+    [1,           SW[0] + TAU, SW[1], SW[2] - TAU, 0,    0,     0,    -0.05, 0.09, 0.07, 0.07],
+  ];
+  const V2_RISE = [                          // from behind the hip, up and forward
+    [0,           SW[0], SW[1], SW[2],             0,    0,     0,    -0.05, 0.09, 0.07, 0.07],
+    K(easeOutCubic, 0.28, 1.15, -0.45, -3.00,     -4,    0.10,  0.02, -0.30, 0.44, 0.26, 0.30),
+    K(easeOutCubic, 0.50, -1.95, -0.10, -3.14,     9,   -0.04, -0.04, -0.58, 0.40, 0.48, 0.10),
+    [0.70,       -2.05, -0.22, -3.20,              7,   -0.03, -0.02, -0.50, 0.40, 0.42, 0.14],
+    [1,           SW[0], SW[1], SW[2] - TAU,       0,    0,     0,    -0.05, 0.09, 0.07, 0.07],
+  ];
+  function tuneV2(pose, state, kind, u, breathe) {
+    if (state.weaponKind === "magic" || state.weaponKind === "bow") {
+      // staff, mace, bow: lean = tilt of the weapon itself (0 = upright, positive = towards the front), whatever the arm does
+      const bow = state.weaponKind === "bow", rest = bow ? -0.24 : -0.34;
+      let lean = rest;
+      if (kind === "walk") {                                 // small swing, or the head of the staff passes in front of the face
+        const s = Math.sin(state.phase || 0);
+        pose.armF.rot = 0.16 + s * 0.22; pose.armF.bend = -0.30 - s * 0.06; lean += s * 0.06;
+      }
+      else if (kind === "cast") lean = 0.30;                 // forward, clear of the face
+      else if (kind === "sit") lean = -0.42;
+      else if (kind === "hurt") lean = bow ? 0.5 : -1.0;
+      else if (kind === "attack" && bow) {                   // bow arm straight ahead, the far hand pulls the string
+        const up = easeOutCubic(clamp(u / 0.16, 0, 1)) * (1 - easeInOutSine(clamp((u - 0.80) / 0.20, 0, 1))), d = pose.bowDraw;
+        pose.armF.rot = lerp(0.12, -1.46, up); pose.armF.bend = lerp(-0.26, -0.08, up);
+        pose.armB.rot = lerp(-0.14, lerp(-1.25, 0.35, d), up); pose.armB.bend = lerp(-0.20, lerp(-0.25, -1.95, d), up);
+        lean = lerp(rest, 0.02, up) - pose.torsoRot;
+      } else if (kind === "attack") lean = lerp(rest, 0.34, pose.castGlow);
+      pose.wpnRot = lean - pose.armF.rot - pose.armF.bend;
+    }
+    if (state.weaponId === "greatsword") {
+      if (kind === "attack") {
+        const v = keyed(u, state.atk ? V2_RISE : V2_CLEAVE);
+        [pose.armF.rot, pose.armF.bend, pose.wpnRot, pose.torsoX, pose.torsoRot, pose.headRot, pose.legF.rot, pose.legF.bend, pose.legB.rot, pose.legB.bend] = v;
+        pose.torsoSX = pose.torsoSY = 1;
+        pose.thrustFx = 0;
+        pose.slashArc = Math.sin(clamp((u - 0.28) / 0.34, 0, 1) * Math.PI);
+      } else if (kind === "idle" || kind === "blink") {
+        pose.armF.rot = SW[0] + breathe * 0.03; pose.armF.bend = SW[1] - breathe * 0.04; pose.wpnRot = SW[2];
+      } else if (kind === "walk") {
+        const s = Math.sin(state.phase || 0);
+        pose.armF.rot = SW[0] + s * 0.20; pose.armF.bend = SW[1] - s * 0.06; pose.wpnRot = SW[2] - s * 0.09;
+      } else if (kind === "sit") {
+        pose.armF.rot = 0.30; pose.armF.bend = -0.55; pose.wpnRot = -0.35;
+      } else if (kind === "hurt") pose.wpnRot = 0.35;
+      else if (kind === "cast") pose.wpnRot = 2.15;   // blade forward, clear of the face
+    }
+    if (kind === "attack" && state.weaponKind === "dagger" && state.atk) {
+      const v = keyed(u, V2_SLASH);
+      pose.armF.rot = v[0]; pose.armF.bend = v[1]; pose.wpnRot = v[2];
+      pose.torsoX = v[3]; pose.torsoRot = v[4]; pose.headRot = v[5];
+      pose.torsoSX = pose.torsoSY = 1;
+      pose.legF.rot = v[6]; pose.legF.bend = v[7]; pose.legB.rot = v[8]; pose.legB.bend = v[9];
+      pose.thrustFx = 0;
+      pose.slashArc = Math.sin(clamp((u - 0.28) / 0.34, 0, 1) * Math.PI);
+    }
+    if (state.shield && kind !== "die") {
+      // shield up in front; pulled in on the wind-up, dropped back a little on the strike
+      const strike = kind === "attack" ? Math.sin(clamp((u - 0.2) / 0.6, 0, 1) * Math.PI) : 0;
+      const sway = kind === "walk" ? Math.sin(state.phase || 0) * 0.12 : breathe * 0.04;
+      pose.armB.rot  = (kind === "hurt" ? -0.85 : -0.45) + sway + strike * 0.35;
+      pose.armB.bend = (kind === "sit" ? -0.55 : -0.80) - sway * 0.5;
+    }
+    if (kind === "attack") {
+      pose._speed = 60;                        // swings last ~0.34 s: follow the keys closely
+      if (!state.atk && state.weaponId !== "greatsword") pose.legF.rot -= 0.14;   // the art stands with the near leg set back
+    }
+    if (kind === "walk") {                     // the art stands with its legs set back and apart
+      pose.legF.rot -= 0.20; pose.legB.rot -= 0.08;
+      pose.legF.x += 1.6; pose.legB.x -= 1.4;
+    } else if (kind === "sit") {               // on the ground, legs out in front
+      pose.torsoY = -7.5 + breathe * 0.4;
+      pose.legF.rot = -2.05; pose.legF.bend = 1.02;
+      pose.legB.rot = -1.90; pose.legB.bend = 0.72;
+    }
+    if (kind === "walk" || kind === "attack" || kind === "cast" || kind === "hurt") {
+      // drop or lift the hips until the lower sole is exactly on the ground
+      const P = PROPORTIONS.v2, ct = Math.cos(pose.torsoRot), st = Math.sin(pose.torsoRot);
+      let low = -1e9;
+      for (const k in P.feet) {
+        const L = pose[k], [kn, ...pts] = P.feet[k], c1 = Math.cos(L.rot), s1 = Math.sin(L.rot), c2 = Math.cos(L.rot + L.bend), s2 = Math.sin(L.rot + L.bend);
+        for (const q of pts) {
+          const dx = q[0] - kn[0], dy = q[1] - kn[1];
+          const x = L.x + kn[0] * c1 - kn[1] * s1 + dx * c2 - dy * s2, y = L.y + kn[0] * s1 + kn[1] * c1 + dx * s2 + dy * c2;
+          low = Math.max(low, x * st + y * ct - (P.rest[k][1] + q[1]));
+        }
+      }
+      // walking: follow the soles only partly (they stay within ~1 px of the ground), or the whole body jolts at every step
+      pose.torsoY = P.torsoY - (kind === "walk" ? 0.19 + (low - 0.19) * 0.3 : low);
+    }
   }
 
   /* ---------- Individual Slot Renderers (2.5D Shaded) ---------- */
@@ -2073,7 +2254,7 @@
       ctx.moveTo(0, -10); ctx.lineTo(0, -39);
       ctx.stroke();
     } else if (id === "longbow") {
-      ctx.rotate(pose.bowDraw > 0.05 ? 1.75 : 0.4);
+      if (P.id !== "v2") ctx.rotate(pose.bowDraw > 0.05 ? 1.75 : 0.4);   // V2 sets the tilt in tuneV2
       // Curved wooden limbs
       ctx.beginPath();
       ctx.moveTo(2, -26);
@@ -3741,6 +3922,7 @@
    * - scale: world/preview scale (1.0 = REO in-game size; higher for Character Creator / Lab)
    * ------------------------------------------------------------------------ */
   function draw(ctx, X, Y, scale, look, state = {}) {
+    if (look.crowd && !state.still && scale <= 2.4 && !state._bake) return drawCrowd(ctx, X, Y, scale, look, state);
     const P = PROPORTIONS[look.proportion] || PROPORTIONS.chibi;
     const skinKey = look.skin === "cosmic" ? "metallic" : (look.skin || "light");
     const skin = SKINS[skinKey] || SKINS.light;
@@ -3760,7 +3942,12 @@
     const hTint = (usePng && typeof look.hairColor === "string" && hairHueMap[look.hairColor]) || "";
     const withHairTint = rec => (rec && hTint) ? { ...rec, filter: rec.filter ? (rec.filter + " " + hTint) : hTint } : rec;
 
-    const rawPose = solvePose({ ...state, weaponKind: wpnMeta.kind, weaponId: sl.mainhand }, P);
+    const isV2 = P.id === "v2" && usePng;
+    const jobSuit = isV2 && V2_SUITS[look.job] ? look.job : "default";                   // V2: whose arms and legs to draw
+    const suit = (j) => (j === "default" || paintedReady(j) ? j : "default");             // the Beginner suit stands in while a suit loads
+    const armSuit = isV2 ? suit(V2_BODY_SUIT[sl.body] || jobSuit) : "default", legSuit = isV2 ? suit(V2_LEG_SUIT[sl.leg] || jobSuit) : "default";
+    const bodyId = isV2 && V2_BODY_SUIT[sl.body] && armSuit !== V2_BODY_SUIT[sl.body] ? "none" : sl.body;
+    const rawPose = solvePose({ ...state, weaponKind: wpnMeta.kind, weaponId: sl.mainhand, shield: sl.offhand && sl.offhand !== "none" }, P);
     const t = state.time || 0;
     const poseKey = state.poseId ? (state.poseId + ":" + P.id) : (state.seed != null ? "ent:" + state.seed + ":" + P.id : null);
     const pose = blendPose(poseKey, rawPose, t, !!state.still);
@@ -3789,6 +3976,10 @@
     // 2. Back Aura
     drawAura(ctx, sl.aura, "back", P, t, seed);
 
+    // V2 in the field: the painted lines are thinner than a pixel, so draw the hero on its own layer and rim it (see 3g2)
+    const field = isV2 && scale <= 2.4 ? v2Layer(ctx, sc, look.crowd ? V2_BOX : V2_FULL) : null, screen = ctx;
+    if (field) ctx = field.g;
+
     // 3. Torso Root Transform (with subtle squash & stretch!)
     ctx.save();
     ctx.translate(pose.torsoX, pose.torsoY);
@@ -3801,7 +3992,7 @@
     }
 
     // 3a2. Back Hair (rendered BEHIND torso, shoulders & clothes so long hair flows naturally down the back!)
-    if (!headMeta.hidesHair) {
+    if (!headMeta.hidesHair && !isV2) {
       ctx.save();
       ctx.translate(pose.headX, pose.headY);
       ctx.rotate(pose.headRot);
@@ -3818,15 +4009,24 @@
       ctx.restore();
     }
 
+    if (isV2 && !headMeta.hidesHair) {
+      const back = v2Head(look, "back", null, false, false, false, state.poseId);
+      if (back) { ctx.save(); ctx.translate(pose.headX, pose.headY); ctx.rotate(pose.headRot); drawImagePart(ctx, back); ctx.restore(); }
+    }
+
     // 3b. Far Arm (2-bone shoulder + elbow!) + Offhand (behind torso)
     ctx.save();
     ctx.translate(pose.armB.x, pose.armB.y);
     ctx.rotate(pose.armB.rot);
     const farArmImg = (sl.arm && sl.arm !== "none")
-      ? (getImagePart("arm", sl.arm, cust, usePng) || getImagePart("arm_far", "default", cust, usePng))
-      : getImagePart("arm_far", "default", cust, usePng);
-    const offImg = getImagePart("offhand", sl.offhand, cust, usePng);
+      ? (getImagePart("arm", sl.arm, cust, usePng) || getImagePart("arm_far", armSuit, cust, usePng))
+      : getImagePart("arm_far", armSuit, cust, usePng);
+    const offImg = isV2 && V2_GEAR[sl.offhand] ? v2Gear(sl.offhand, look.gearLv && look.gearLv.offhand) : getImagePart("offhand", sl.offhand, cust, usePng);
     const drawOffTip = () => {
+      if (isV2 && farArmImg && farArmImg.hand) {   // the shield itself is drawn over the torso, see 3e2
+        drawImagePart(ctx, v2Hand(offImg ? farArmImg.hand.fist : farArmImg.hand.open, skinKey));
+        if (offImg) return;
+      }
       if (useBake && sl.offhand && sl.offhand !== "none") {
         const ohSpr = getBakedSprite("oh|" + P.id + "|" + sl.offhand, -24, -28, 52, 56, (bctx) => {
           drawOffhand(bctx, sl.offhand, P, null);
@@ -3845,11 +4045,11 @@
     if (!bodyMeta.hidesLegs) {
       const hasLegGear = sl.leg && sl.leg !== "none";
       const farLegImg = hasLegGear
-        ? (getImagePart("leg_full", sl.leg, cust, usePng) || getImagePart("leg_far", "default", cust, usePng))
-        : getImagePart("leg_far", "default", cust, usePng);
+        ? (getImagePart("leg_full", sl.leg, cust, usePng) || getImagePart("leg_far", legSuit, cust, usePng))
+        : getImagePart("leg_far", legSuit, cust, usePng);
       const nearLegImg = hasLegGear
-        ? (getImagePart("leg_full", sl.leg, cust, usePng) || getImagePart("leg_near", "default", cust, usePng))
-        : getImagePart("leg_near", "default", cust, usePng);
+        ? (getImagePart("leg_full", sl.leg, cust, usePng) || getImagePart("leg_near", legSuit, cust, usePng))
+        : getImagePart("leg_near", legSuit, cust, usePng);
 
       ctx.save();
       ctx.translate(pose.legB.x, pose.legB.y);
@@ -3871,11 +4071,11 @@
 
     // 3e. Torso Base + Armor / Outfit
     const bodyBaseImg = getImagePart("body_base", "default", cust, usePng);
-    const bodyGearImg = (sl.body && sl.body !== "none") ? getImagePart("body", sl.body, cust, usePng) : null;
-    if (bodyBaseImg && (!bodyGearImg || sl.body === "none")) {
+    const bodyGearImg = (bodyId && bodyId !== "none") ? getImagePart("body", bodyId, cust, usePng) : null;
+    if (bodyBaseImg && (!bodyGearImg || bodyId === "none")) {
       drawImagePart(ctx, bodyBaseImg);
     }
-    const bodyIdDraw = (sl.body && sl.body !== "none") ? sl.body : (!bodyBaseImg ? "tunic_beg" : null);
+    const bodyIdDraw = (bodyId && bodyId !== "none") ? bodyId : (!bodyBaseImg ? "tunic_beg" : null);
     if (bodyIdDraw) {
       if (useBake) {
         const toKey = "to|" + P.id + "|" + (look.sex || "m") + "|" + bodyIdDraw + "|" + (bodyIdDraw === "tunic_beg" ? suitKey : "") + "|" + (sl.leg || "none");
@@ -3885,6 +4085,21 @@
         blitBaked(ctx, toSpr);
       } else {
         drawTorso(ctx, bodyIdDraw, sl.leg, look.sex || "m", skin, P, pose, bodyGearImg, suitKey);
+      }
+    }
+
+    // 3e2. V2 shield: follows the far fist but stays upright, in front of the body
+    if (isV2 && offImg) {
+      const sp = getSplitLimb(farArmImg);
+      if (sp) {
+        const s = farArmImg.w / sp.nw, B = pose.armB;
+        ctx.save();
+        ctx.translate(B.x, B.y); ctx.rotate(B.rot);
+        ctx.translate((sp.jx - sp.px) * s, (sp.jy - sp.py) * s); ctx.rotate(B.bend);
+        ctx.translate((sp.tx - sp.jx) * s, (sp.ty - sp.jy) * s);
+        ctx.rotate(-(B.rot + B.bend) * 0.92 - pose.torsoRot * 0.5);
+        drawImagePart(ctx, offImg);
+        ctx.restore();
       }
     }
 
@@ -3906,13 +4121,13 @@
       });
       blitBaked(ctx, headSpr);
     } else {
-      const custHeadBase = getImagePart("head_base", look.sex || "f", cust, usePng);
-      if (custHeadBase) {
+      const custHeadBase = isV2 ? v2Head(look, "head", state.kind, pose.blink, !!field, headMeta.hidesHair, state.poseId) : getImagePart("head_base", look.sex || "f", cust, usePng);
+      if (custHeadBase || isV2) {
         drawImagePart(ctx, custHeadBase);
         if (!headMeta.skullFace && sl.face && sl.face !== "none") {
           drawFaceGear(ctx, sl.face, P, getImagePart("face", sl.face, cust, usePng));
         }
-        if (custHeadBase.isBald && !headMeta.hidesHair) {
+        if (custHeadBase && custHeadBase.isBald && !headMeta.hidesHair) {
           drawHairFront(ctx, look.hairStyle, hCol, P, withHairTint(getImagePart("hair_front", look.hairStyle, cust, usePng)));
         }
       } else {
@@ -3924,7 +4139,9 @@
           drawHairFront(ctx, look.hairStyle, hCol, P, getImagePart("hair_front", look.hairStyle, cust, usePng));
         }
       }
+      if (isV2) { ctx.save(); v2HatFit(ctx); }
       drawHeadGear(ctx, sl.head, P, getImagePart("head", sl.head, cust, usePng));
+      if (isV2) ctx.restore();
     }
     drawOverhead(ctx, sl.overhead, P, t, getImagePart("overhead", sl.overhead, cust, usePng));
     ctx.restore();
@@ -3934,9 +4151,9 @@
     ctx.translate(pose.armF.x, pose.armF.y);
     ctx.rotate(pose.armF.rot);
     const nearArmImg = (sl.arm && sl.arm !== "none")
-      ? (getImagePart("arm", sl.arm, cust, usePng) || getImagePart("arm_near", "default", cust, usePng))
-      : getImagePart("arm_near", "default", cust, usePng);
-    const wpnImg = getImagePart("mainhand", sl.mainhand, cust, usePng);
+      ? (getImagePart("arm", sl.arm, cust, usePng) || getImagePart("arm_near", armSuit, cust, usePng))
+      : getImagePart("arm_near", armSuit, cust, usePng);
+    const wpnImg = isV2 && V2_GEAR[sl.mainhand] ? v2Gear(sl.mainhand, look.gearLv && look.gearLv.mainhand) : getImagePart("mainhand", sl.mainhand, cust, usePng);
     const drawWpnTip = () => {
       if (useBake && sl.mainhand && sl.mainhand !== "none" && !(sl.mainhand === "longbow" && pose.bowDraw > 0.05) && pose.castGlow <= 0.05) {
         const isScythe = sl.mainhand === "scythe_warden";
@@ -3959,6 +4176,7 @@
       } else {
         drawMainhand(ctx, sl.mainhand, P, pose, t, wpnImg);
       }
+      if (isV2 && nearArmImg && nearArmImg.hand) drawImagePart(ctx, v2Hand(sl.mainhand && sl.mainhand !== "none" ? nearArmImg.hand.fist : nearArmImg.hand.open, skinKey));
     };
     if (!drawArticulatedLimb(ctx, nearArmImg, pose.armF.bend, false, drawWpnTip)) {
       drawArm(ctx, sl.arm, sl.body, skin, P, false, nearArmImg, pose.armF.bend, drawWpnTip, useBake, skinKey, suitKey);
@@ -3966,6 +4184,9 @@
     ctx.restore();
 
     ctx.restore(); // end torso
+
+    // 3g2. V2 layer back to the screen with a dark rim
+    if (field) { ctx = screen; field.flush(ctx, 0.4); }
 
     // 3h. Character-space Melee VFX (curved cleave arc for heavy blades, crisp linear piercing streak for dagger stab!)
     if (pose.slashArc > 0.05) {
@@ -3977,11 +4198,12 @@
       ctx.strokeStyle = arcCol;
       ctx.lineWidth = 11 * a;
       ctx.lineCap = "round";
-      ctx.beginPath(); ctx.arc(8, cy, 42, -1.45, 0.65); ctx.stroke();
+      const wide = isV2 && sl.mainhand === "greatsword" ? 12 : 0, a0 = wide ? 0.4 : 0;   // the painted sword reaches further; keep the arc off the face
+      ctx.beginPath(); ctx.arc(8 + wide / 3, cy, 42 + wide, -1.45 + a0, 0.65); ctx.stroke();
       ctx.globalAlpha = a * 0.92;
       ctx.strokeStyle = "#ffffff";
       ctx.lineWidth = 3.8 * a;
-      ctx.beginPath(); ctx.arc(10, cy, 42, -1.25, 0.55); ctx.stroke();
+      ctx.beginPath(); ctx.arc(10 + wide / 3, cy, 42 + wide, -1.25 + a0, 0.55); ctx.stroke();
       ctx.restore();
     } else if (pose.thrustFx > 0.05) {
       ctx.save();
@@ -4079,7 +4301,8 @@
     "f_skinhead", "f_bob_school", "f_shoulder", "f_shoulder_bangs", "f_messy", "f_wavy_short", "f_wavy_long", "f_home_bun", "f_long", "f_dreads_long",
   ]);
 
-  function mapHairStyle(style, sex, jobDef) {
+  function mapHairStyle(style, sex, jobDef, painted) {
+    if (painted && V2_HAIRS[style]) return style;
     if (style && ALL_HAIR_SET.has(style)) return style;
     const isF = sex === "f";
     const legacy = {
@@ -4099,6 +4322,8 @@
       afro: isF ? "f_messy" : "m_messy",
       twin: "f_wavy_short",
       braid: "f_wavy_long",
+      m_tousled: "m_messy",      // painted-only styles: nearest code-drawn one
+      f_aline: "f_shoulder",
     };
     return (style && legacy[style]) || (isF ? jobDef.hairF : jobDef.hairM);
   }
@@ -4107,6 +4332,8 @@
     const jd = JOB_DEFAULTS[job] || JOB_DEFAULTS.beginner;
     return {
       proportion,
+      job,
+      gearLv: overrides.gearLv || null,
       sex,
       skin: overrides.skin || "light",
       face: overrides.face || "normal",
@@ -4133,6 +4360,7 @@
     };
 
     let headArch = null;
+    const gearLv = {};                       // level of each worn piece (painted weapons and shields change with it)
     if (equip && gParseFn) {
       for (const sl of Object.keys(EQ_PART_MAP)) {
         const it = equip[sl];
@@ -4140,7 +4368,7 @@
           const parsed = gParseFn(it.id);
           if (sl === "head") headArch = parsed.arch;
           const part = EQ_PART_MAP[sl][parsed.arch];
-          if (part) slots[sl] = part;
+          if (part) { slots[sl] = part; gearLv[sl] = parsed.L; }
         }
       }
     } else {
@@ -4166,13 +4394,20 @@
       }
     }
 
+    if (proportion === "v2" && V2_SUITS[arch]) {        // the painted suits have no cape or headgear yet, and the code-drawn ones do not match them
+      if (slots.back === jd.back) slots.back = "none";
+      if (slots.head === EQ_PART_MAP.head[arch]) slots.head = "none";
+    }
+
     return {
       proportion,
+      job: arch || "beginner",
+      gearLv,
       sex: sex || "m",
       skin: (app && (app.skin === "cosmic" ? "metallic" : app.skin)) || "light",
       face: (app && app.face) || "normal",
       outfitColor: (app && app.suit && OUTFIT_PALETTES[app.suit]) ? app.suit : "royal",
-      hairStyle: mapHairStyle(app && app.style, sex || "m", jd),
+      hairStyle: mapHairStyle(app && app.style, sex || "m", jd, proportion === "v2"),
       hairColor: (app && app.hc) || (arch === "spellcaster" ? (sex === "f" ? "pink" : "silver") : "brown"),
       eyeColor: (app && app.ec) || "blue",
       slots,
@@ -4239,6 +4474,346 @@
     ctx.restore();
   }
 
+  /* ---------- Beginner V2 painted art (lazy loaded) ----------
+   * Pictures come from modular/BEGINNER_V2_*.png, cut by "node modular/slice-v2.js",
+   * which also prints this table (px = width in art pixels, points are 0..1 in the picture).
+   * ------------------------------------------------------------------------ */
+  const V2_PARTS = {
+    body: {"px":332,"pivot":{"x":0.5,"y":0.9305}},
+    arm_near: {"px":140,"pivot":{"x":0.4286,"y":0.1617},"joint":{"x":0.3957,"y":0.5915},"tip":{"x":0.4286,"y":0.9999}},
+    hand_near: {"px":138,"pivot":{"x":0.4493,"y":0.0706}},
+    arm_far: {"px":130,"pivot":{"x":0.5692,"y":0.2143},"joint":{"x":0.5913,"y":0.62},"tip":{"x":0.5692,"y":0.9871}},
+    hand_far: {"px":124,"pivot":{"x":0.5645,"y":0.0526}},
+    leg_near: {"px":262,"pivot":{"x":0.6489,"y":0.0645},"joint":{"x":0.4847,"y":0.4005},"tip":{"x":0.3244,"y":0.703}},
+    leg_far: {"px":246,"pivot":{"x":0.3577,"y":0.0661},"joint":{"x":0.3171,"y":0.3934},"tip":{"x":0.3252,"y":0.6892}},
+    fist_near: {"px":96,"pivot":{"x":0.5,"y":0.16}},
+    fist_far: {"px":96,"pivot":{"x":0.5,"y":0.16}},
+    faces: {"cells":11,"cellHeadPx":409.6,"nose":[0.69375,0.65]},
+    faces_field: {"cells":11,"cellHeadPx":409.6,"nose":[0.69375,0.65]},
+    knife: {"px":222.2,"pivot":{"x":0.4875,"y":0.7309}},
+    shield: {"px":670,"pivot":{"x":0.5174,"y":0.5119}},
+  };
+  const V2_K = 0.065;                         // rig units per body art pixel
+  const V2_HEAD = 0.58;                       // head art scale on the body
+  const V2_NOSE = [852 - 660, 926 - 640];     // nose on the head art, relative to the head pivot
+  const V2 = { rec: {}, suits: {}, hair: {}, heads: new Map(), last: {}, path: "" };
+  let _v2Loaded = false;
+  function loadBeginnerV2(basePath = "modular/parts/beginner_v2") {
+    if (_v2Loaded) return;
+    _v2Loaded = true;
+    const p = V2.path = basePath.replace(/\/+$/, "");
+    const reg = (slot, id, file, k, extra) => (V2.rec[file] = registerImagePart(slot, id, `${p}/${file}.png`, {
+      ox: 0, oy: 0, w: V2_PARTS[file].px * k, anchor: true, noDim: true, ...V2_PARTS[file], ...extra,
+    }));
+    const joint = (file, r) => ({ joint: { ...V2_PARTS[file].joint, r } });
+    for (const h of ["hand_near", "fist_near", "hand_far", "fist_far"]) reg("v2_hand", h, h, V2_K);
+    reg("body_base", "default", "body", V2_K);
+    reg("body", "tunic_beg", "body", V2_K);
+    reg("arm_near", "default", "arm_near", V2_K, { ...joint("arm_near", 0.40), hand: { open: V2.rec.hand_near, fist: V2.rec.fist_near } });
+    reg("arm_far", "default", "arm_far", V2_K, { ...joint("arm_far", 0.38), hand: { open: V2.rec.hand_far, fist: V2.rec.fist_far } });
+    reg("leg_near", "default", "leg_near", V2_K, joint("leg_near", 0.27));
+    reg("leg_far", "default", "leg_far", V2_K, joint("leg_far", 0.27));
+    reg("v2_faces", "default", "faces", V2_K);
+    reg("v2_faces", "field", "faces_field", V2_K);
+    for (const f of ["faces", "faces_field"]) V2.rec[f + "_tint"] = registerImagePart("v2_faces", f + "_tint", `${p}/${f}_tint.png`);
+    reg("mainhand", "knife", "knife", V2_K * 0.6);
+    reg("offhand", "buckler", "shield", V2_K * 0.5, { ox: 3, oy: -1 });
+  }
+
+  /* ---------- Painted jobs (v25n) ----------
+   * Every job uses the Beginner skeleton, hands and heads; only the suit and the gear are its own pictures.
+   * Table printed by "node modular/slice-jobs.js". Add a job: cut its art there, then list its part ids below.
+   * ------------------------------------------------------------------------ */
+  const V2_SUITS = {
+    fighter: {
+      body: {"px":322,"pivot":{"x":0.5031,"y":0.9307}},
+      arm_near: {"px":162,"pivot":{"x":0.5926,"y":0.1545},"joint":{"x":0.6146,"y":0.5329,"r":0.333},"tip":{"x":0.5926,"y":0.9999}},
+      arm_far: {"px":160,"pivot":{"x":0.4625,"y":0.2217},"joint":{"x":0.3718,"y":0.5834,"r":0.313},"tip":{"x":0.4625,"y":0.9872}},
+      leg_near: {"px":260,"pivot":{"x":0.6615,"y":0.0792},"joint":{"x":0.4962,"y":0.409,"r":0.269},"tip":{"x":0.3346,"y":0.7058}},
+      leg_far: {"px":246,"pivot":{"x":0.3659,"y":0.0657},"joint":{"x":0.3252,"y":0.391,"r":0.268},"tip":{"x":0.3333,"y":0.6851}},
+      sword_10: {"px":186,"pivot":{"x":0.5376,"y":0.8325}},
+      sword_20: {"px":200,"pivot":{"x":0.53,"y":0.8338}},
+      sword_30: {"px":246,"pivot":{"x":0.5041,"y":0.835}},
+      sword_40: {"px":280,"pivot":{"x":0.4929,"y":0.8317}},
+      sword_50: {"px":366,"pivot":{"x":0.4863,"y":0.8271}},
+      shield_10: {"px":238,"pivot":{"x":0.4958,"y":0.5}},
+      shield_20: {"px":268,"pivot":{"x":0.5,"y":0.4982}},
+      shield_30: {"px":274,"pivot":{"x":0.4964,"y":0.5}},
+      shield_40: {"px":302,"pivot":{"x":0.4967,"y":0.5}},
+      shield_50: {"px":364,"pivot":{"x":0.5,"y":0.4986}},
+    },
+    ranger: {
+      body: {"px":328,"pivot":{"x":0.5,"y":0.9307}},
+      arm_near: {"px":112,"pivot":{"x":0.6964,"y":0.1086},"joint":{"x":0.7283,"y":0.5076,"r":0.402},"tip":{"x":0.6964,"y":0.9999}},
+      arm_far: {"px":120,"pivot":{"x":0.55,"y":0.1451},"joint":{"x":0.4291,"y":0.5424,"r":0.35},"tip":{"x":0.55,"y":0.986}},
+      leg_near: {"px":256,"pivot":{"x":0.6563,"y":0.0747},"joint":{"x":0.4375,"y":0.408,"r":0.211},"tip":{"x":0.3242,"y":0.708}},
+      leg_far: {"px":246,"pivot":{"x":0.374,"y":0.0659},"joint":{"x":0.3089,"y":0.3922,"r":0.191},"tip":{"x":0.3415,"y":0.6871}},
+    },
+    spellcaster: {
+      body: {"px":442,"pivot":{"x":0.5249,"y":0.7402}},
+      arm_near: {"px":140,"pivot":{"x":0.6571,"y":0.1757},"joint":{"x":0.6826,"y":0.5447,"r":0.321},"tip":{"x":0.6571,"y":0.9999}},
+      arm_far: {"px":138,"pivot":{"x":0.5072,"y":0.2143},"joint":{"x":0.4021,"y":0.5794,"r":0.304},"tip":{"x":0.5072,"y":0.9871}},
+      leg_near: {"px":256,"pivot":{"x":0.6563,"y":0.0792},"joint":{"x":0.4375,"y":0.409,"r":0.211},"tip":{"x":0.3242,"y":0.7058}},
+      leg_far: {"px":244,"pivot":{"x":0.3689,"y":0.0657},"joint":{"x":0.3033,"y":0.391,"r":0.193},"tip":{"x":0.3361,"y":0.6851}},
+    },
+    supporter: {
+      body: {"px":366,"pivot":{"x":0.541,"y":0.7966}},
+      arm_near: {"px":142,"pivot":{"x":0.5493,"y":0.1472},"joint":{"x":0.5744,"y":0.5289,"r":0.317},"tip":{"x":0.5493,"y":0.9999}},
+      arm_far: {"px":126,"pivot":{"x":0.5397,"y":0.175},"joint":{"x":0.4246,"y":0.5584,"r":0.333},"tip":{"x":0.5397,"y":0.9864}},
+      leg_near: {"px":252,"pivot":{"x":0.6667,"y":0.0792},"joint":{"x":0.4444,"y":0.409,"r":0.214},"tip":{"x":0.3294,"y":0.7058}},
+      leg_far: {"px":244,"pivot":{"x":0.3689,"y":0.0657},"joint":{"x":0.3033,"y":0.391,"r":0.193},"tip":{"x":0.3361,"y":0.6851}},
+    },
+  };
+  const V2_BODY_SUIT = { tunic_beg: "default", plate_red: "fighter", vest_ranger: "ranger", robe_caster: "spellcaster", vestment_sup: "supporter" };             // worn body part -> suit of the torso and arms
+  const V2_LEG_SUIT = { pants_trav: "default", greaves_plate: "fighter", leggings_scout: "ranger", skirt_mage: "spellcaster", skirt_cleric: "supporter" };         // worn leg part -> suit of the legs
+  const V2_GEAR = {                                                               // worn weapon / shield -> picture of its gear level
+    greatsword:   { job: "fighter", file: "sword",  k: V2_K * 1.15, slot: "mainhand" },
+    tower_shield: { job: "fighter", file: "shield", k: V2_K, slot: "offhand", ox: 3, oy: 0 },
+  };
+  const V2_JOBS = ["beginner", ...Object.keys(V2_SUITS)];                          // jobs that have painted art
+  const v2JobPath = (job) => V2.path.replace(/[^/]+$/, job + "_v2");
+  const v2Reg = (job, slot, id, file, k, extra) => {
+    const M = V2_SUITS[job][file];
+    return registerImagePart(slot, id, `${v2JobPath(job)}/${file}.webp`, { ox: 0, oy: 0, w: M.px * k, anchor: true, noDim: true, ...M, ...extra });
+  };
+  function loadPainted(job) {                  // Beginner base + the suit of one job
+    loadBeginnerV2();
+    if (!V2_SUITS[job] || V2.suits[job]) return;
+    V2.suits[job] = true;
+    const near = V2.rec.arm_near.hand, far = V2.rec.arm_far.hand;
+    for (const id in V2_BODY_SUIT) if (V2_BODY_SUIT[id] === job) v2Reg(job, "body", id, "body", V2_K);
+    v2Reg(job, "arm_near", job, "arm_near", V2_K, { hand: near });
+    v2Reg(job, "arm_far", job, "arm_far", V2_K, { hand: far });
+    v2Reg(job, "leg_near", job, "leg_near", V2_K);
+    v2Reg(job, "leg_far", job, "leg_far", V2_K);
+  }
+  function paintedReady(job) {
+    loadPainted(job);
+    return ["arm_near", "arm_far", "leg_near", "leg_far"].every((s) => IMAGE_PARTS[s][job].ready) && Object.keys(V2_BODY_SUIT).every((id) => V2_BODY_SUIT[id] !== job || IMAGE_PARTS.body[id].ready);
+  }
+  /* everything one character needs is loaded (other players are drawn in SD until then) */
+  function paintedLookReady(look) {
+    loadPainted(look.job);
+    const h = v2Hair(look.hairStyle);
+    return h.ready && Object.values(V2.rec).every((r) => r.ready) && (!V2_SUITS[look.job] || paintedReady(look.job));
+  }
+  /* weapon / shield picture for a gear level (10, 20 ... 50), loaded the first time it is worn */
+  function v2Gear(id, level) {
+    const G = V2_GEAR[id], tiers = Object.keys(V2_SUITS[G.job]).filter((n) => n.startsWith(G.file + "_")).map((n) => +n.split("_")[1]);
+    const lv = tiers.filter((n) => n <= (level || 0)).pop() || tiers[0], key = id + "_" + lv;
+    return (IMAGE_PARTS[G.slot] && IMAGE_PARTS[G.slot][key]) || v2Reg(G.job, G.slot, key, G.file + "_" + lv, G.k, { ox: G.ox || 0, oy: G.oy || 0 });
+  }
+
+  /* Offscreen layer (device pixels) centred on the hero; flush() draws a dark silhouette around it, then the layer */
+  const V2_FULL = { w: 260, h: 260, foot: 0.72 };                 // layer size in rig units, and how far down the feet are
+  const V2_BOX = { w: 220, h: 220, foot: 0.82 };                  // other players: they never swing a weapon
+  function v2Layer(ctx, sc, B) {
+    const m = ctx.getTransform(), px = Math.hypot(m.b, m.d), k = Math.min(px, 1024 / B.w), W = Math.ceil(k * B.w), H = Math.ceil(k * B.h);   // px = device px per rig unit
+    if (!B.cv) { B.cv = document.createElement("canvas"); B.rim = document.createElement("canvas"); }
+    const _v2Cv = B.cv, _v2Rim = B.rim;
+    if (_v2Cv.width !== W || _v2Cv.height !== H) { _v2Cv.width = _v2Rim.width = W; _v2Cv.height = _v2Rim.height = H; }
+    const g = _v2Cv.getContext("2d"), cx = Math.round(W / 2), cy = Math.round(H * B.foot), ox = Math.round(m.e) - cx, oy = Math.round(m.f) - cy;
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.clearRect(0, 0, W, H);
+    g.setTransform(m.a, m.b, m.c, m.d, m.e - ox, m.f - oy);
+    return {
+      g,
+      flush(to, w) {                       // w = rim width in screen px, whatever the hero size
+        const r = _v2Rim.getContext("2d"), d = Math.max(0.35, (w * px) / sc);
+        r.globalCompositeOperation = "source-over"; r.clearRect(0, 0, W, H);
+        for (const [x, y] of [[1, 0], [-1, 0], [0, 1], [0, -1], [0.7, 0.7], [-0.7, 0.7], [0.7, -0.7], [-0.7, -0.7]]) r.drawImage(_v2Cv, x * d, y * d);
+        r.globalCompositeOperation = "source-in"; r.fillStyle = OL; r.fillRect(0, 0, W, H);
+        to.save(); to.setTransform(1, 0, 0, 1, 0, 0);
+        to.drawImage(_v2Rim, ox, oy);
+        to.filter = "contrast(1.18) saturate(1.2)";   // small sizes wash the paint out (browsers without canvas filters just skip this)
+        to.drawImage(_v2Cv, ox, oy);
+        to.restore();
+      },
+    };
+  }
+
+  /* Other players in the field. Painting and rimming a hero every frame is too slow for a full town, so each one keeps
+     its finished picture and gets a new one 12 times a second (24 while walking), at most 3 players per frame. */
+  const CROWD = { at: -1, n: 0, map: new Map(), w: 124, h: 126, foot: 0.8 };   // picture size in hero units (scale 1)
+  function drawCrowd(ctx, X, Y, scale, look, state) {
+    const m = ctx.getTransform(), u = Math.hypot(m.b, m.d) * scale, t = state.time || 0, W = Math.ceil(CROWD.w * u), H = Math.ceil(CROWD.h * u);
+    const cx = Math.round(W / 2), cy = Math.round(H * CROWD.foot), flip = state.flipX != null ? state.flipX : 1;
+    if (CROWD.at !== t) { CROWD.at = t; CROWD.n = 0; }
+    let R = CROWD.map.get(state.poseId);
+    if (!R) {
+      for (const [k, r] of CROWD.map) if (Math.abs(t - r.t) > 20) CROWD.map.delete(k);
+      CROWD.map.set(state.poseId, (R = { c: document.createElement("canvas"), t: -9 }));
+    }
+    const fresh = R.look === look && R.c.width === W && R.c.height === H, age = Math.abs(t - R.t);
+    if (!fresh || ((age > (state.kind === "walk" ? 0.04 : 0.08) || R.kind !== state.kind || Math.abs(R.flip - flip) > 0.02) && CROWD.n < 3)) {
+      CROWD.n++;
+      if (R.c.width !== W || R.c.height !== H) { R.c.width = W; R.c.height = H; }
+      const g = R.c.getContext("2d");
+      g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H); g.setTransform(u / scale, 0, 0, u / scale, cx, cy);
+      draw(g, 0, 0, scale, look, { ...state, _bake: true });
+      Object.assign(R, { t, look, flip, kind: state.kind });
+    }
+    const p = m.transformPoint(new DOMPoint(X, Y));
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(R.c, Math.round(p.x) - cx, Math.round(p.y) - cy); ctx.restore();
+  }
+
+  /* ---------- Painted heads: 21 hairstyles, any hair / eye / skin colour ----------
+   * One picture per style, cut by "node modular/slice-hair.js": 5 cells = skin + ear, earpiece, then masks for
+   * the hair shape, its shadow and its highlight. Colours are laid on with blend modes only: reading pixels is
+   * blocked when the game is opened from a file. long = hair below the jaw goes behind the body.
+   * ------------------------------------------------------------------------ */
+  const V2_HAIRS = {
+    m_tousled: {"px":1093.4,"pivot":{"x":0.4966,"y":0.5716}},
+    m_skinhead: {"px":746.9,"pivot":{"x":0.4947,"y":0.4584}},
+    m_crew: {"px":771.7,"pivot":{"x":0.4874,"y":0.4738}},
+    m_undercut: {"px":787.6,"pivot":{"x":0.4942,"y":0.49}},
+    m_middle: {"px":854.5,"pivot":{"x":0.4896,"y":0.4733}},
+    m_messy: {"px":950.4,"pivot":{"x":0.4858,"y":0.504}},
+    m_kr_part: {"px":853.1,"pivot":{"x":0.494,"y":0.4609}},
+    m_kr_wavy: {"px":926.5,"pivot":{"x":0.4938,"y":0.4726}},
+    m_samurai: {"px":858.7,"pivot":{"x":0.5152,"y":0.5389}},
+    m_long: {"long":1,"px":921,"pivot":{"x":0.5348,"y":0.3103}},
+    m_dreads: {"px":910.6,"pivot":{"x":0.5027,"y":0.4621}},
+    f_bob_school: {"px":882.8,"pivot":{"x":0.5261,"y":0.447}},
+    f_aline: {"long":1,"px":866.3,"pivot":{"x":0.522,"y":0.3638}},
+    f_shoulder: {"long":1,"px":925.5,"pivot":{"x":0.5213,"y":0.3742}},
+    f_shoulder_bangs: {"long":1,"px":869.9,"pivot":{"x":0.5242,"y":0.3714}},
+    f_messy: {"long":1,"px":1036.8,"pivot":{"x":0.5041,"y":0.4464}},
+    f_wavy_short: {"px":939.7,"pivot":{"x":0.5172,"y":0.4688}},
+    f_wavy_long: {"long":1,"px":1077.5,"pivot":{"x":0.5556,"y":0.2632}},
+    f_home_bun: {"px":1055.3,"pivot":{"x":0.566,"y":0.455}},
+    f_long: {"long":1,"px":991.4,"pivot":{"x":0.5829,"y":0.2628}},
+    f_dreads_long: {"long":1,"px":1012,"pivot":{"x":0.5783,"y":0.2833}},
+  };
+  const V2_JAW = [[-900, 1000], [520, 1000], [600, 1045], [700, 1080], [755, 1092], [800, 1075], [880, 1010], [945, 950], [955, 880], [2200, 880], [2200, 4000], [-900, 4000]];   // head-art px
+  const V2_COPPER = ["#ffd0b0", "#dd8054", "#87401f"];   // "orange" on the painted hero = the copper hair of the original art
+  const V2_SKIN = [255, 220, 198];            // the painted skin; other tones multiply it
+  const rgbOf = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  const css = (c, k = 1) => "rgb(" + c.map((v) => Math.round(Math.min(255, v * k))) + ")";
+  function v2Hair(id) {                       // loads a style the first time it is needed
+    const im = V2_HAIRS[id] ? id : "m_tousled";
+    let rec = V2.hair[im];
+    if (!rec) {
+      rec = V2.hair[im] = { id: im, img: new Image(), ready: false, ...V2_HAIRS[im] };
+      rec.img.onload = () => { rec.ready = true; notifyPartLoad(rec); };
+      rec.img.src = V2.path + "/hair/" + im + ".webp";
+    }
+    return rec;
+  }
+  const v2Styles = (sex) => Object.keys(V2_HAIRS).filter((k) => k[0] === sex);
+  const skinMul = (key) => {                   // multiply colour that turns the painted skin into another tone
+    const s = SKINS[key]; if (!s || key === "light" || key === "porcelain") return null;
+    const m = rgbOf(s.base).map((v, i) => v / V2_SKIN[i]), top = Math.max(1, ...m);
+    return m.map((v) => (v / top) * 255);
+  };
+
+  /* Paints one head on its own canvas. part = "head" or "back" (the hair behind the body); q = size factor for thumbnails */
+  function v2Compose(h, o, part, q = 1) {
+    const cw = h.img.naturalWidth / 5, ch = h.img.naturalHeight, W = Math.max(1, Math.round(cw * q)), H = Math.max(1, Math.round(ch * q));
+    const mk = () => { const c = document.createElement("canvas"); c.width = W; c.height = H; const g = c.getContext("2d"); g.imageSmoothingQuality = "high"; return [c, g]; };
+    const [c, g] = mk(), [t, tg] = mk(), r = W / h.px;       // r = canvas px per head-art px
+    const cell = (to, n) => to.drawImage(h.img, n * cw, 0, cw, ch, 0, 0, W, H);
+    const layer = (paint, alpha = 1, mode = "source-over") => {
+      tg.globalCompositeOperation = "source-over"; tg.clearRect(0, 0, W, H); paint();
+      g.globalAlpha = alpha; g.globalCompositeOperation = mode; g.drawImage(t, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
+    };
+    const flat = (col) => { tg.globalCompositeOperation = "source-in"; tg.fillStyle = col; tg.fillRect(0, 0, W, H); };
+    const px = h.pivot.x * W, py = h.pivot.y * H;
+    const [hi, base, sh] = o.hair.map(rgbOf);
+    const hair = () => {
+      layer(() => { cell(tg, 2); flat(css(base)); });
+      layer(() => { cell(tg, 3); flat(css(sh, 0.7)); }, 0.92);
+      layer(() => { cell(tg, 4); flat(css(hi)); }, 0.8);
+    };
+    if (part === "back") { hair(); return c; }
+    cell(g, 0);
+    const mul = skinMul(o.skin);
+    if (mul) layer(() => { cell(tg, 0); flat(css(mul)); }, 1, "multiply");
+    if (o.skin === "porcelain") layer(() => { cell(tg, 0); flat("#fff"); }, 0.35);
+    cell(g, 1);
+    hair();
+    if (h.long) {
+      g.globalCompositeOperation = "destination-out"; g.beginPath();
+      V2_JAW.forEach(([x, y], i) => { const X = px + (x - 660) * r, Y = py + (y - 640) * r; i ? g.lineTo(X, Y) : g.moveTo(X, Y); });
+      g.fill(); g.globalCompositeOperation = "source-over";
+    }
+    const fr = o.small ? V2.rec.faces_field : V2.rec.faces, tm = o.small ? V2.rec.faces_field_tint : V2.rec.faces_tint;
+    if (o.face != null && fr.ready && tm.ready) {
+      const M = V2_PARTS.faces, fw = fr.img.naturalWidth / M.cells, fh = fr.img.naturalHeight, d = M.cellHeadPx * r;
+      const at = (to, im, row) => to.drawImage(im, o.face * fw, row * fh, fw, fh, px + V2_NOSE[0] * r - M.nose[0] * d, py + V2_NOSE[1] * r - M.nose[1] * d, d, d);
+      at(g, fr.img, 0);
+      if (o.eye) {
+        const e = rgbOf(o.eye[1]), dark = 1 - (e[0] * 0.3 + e[1] * 0.59 + e[2] * 0.11) / 255;
+        layer(() => { at(tg, tm.img, 0); flat(css(e)); }, 1, "color");
+        layer(() => { at(tg, tm.img, 0); flat(css(e)); }, Math.min(1, 0.25 + dark * 0.9), "multiply");
+      }
+      layer(() => { at(tg, tm.img, 1); flat(css(sh, 0.85)); }, 0.85);        // brows follow the hair
+    }
+    return c;
+  }
+  const v2Opts = (look) => ({
+    hair: Array.isArray(look.hairColor) ? look.hairColor : look.hairColor === "orange" ? V2_COPPER : (HAIR_COLORS[look.hairColor] || V2_COPPER),
+    eye: look.eyeColor === "blonde" || !look.eyeColor ? null : (Array.isArray(look.eyeColor) ? look.eyeColor : EYE_COLORS[look.eyeColor] || null),   // gold = as painted
+    skin: look.skin === "cosmic" ? "metallic" : (look.skin || "light"),
+  });
+
+  /* Head (or the hair behind the body) as an image part, kept for reuse. The action picks the expression: angry in a
+     fight, worn out when hit, asleep when sitting or down. small = in the field: the face version with bigger eyes and
+     darker lines, because the fine paint blends into the skin there. */
+  function v2Head(look, part, kind, blink, small, noHair, who) {
+    const h = v2Hair(noHair ? "m_skinhead" : look.hairStyle);
+    if (part === "back" && !h.long) return null;
+    let i = Math.max(0, FACES.findIndex((f) => f.id === (look.face || "normal")));
+    if (kind === "attack" || kind === "cast") i = 3;
+    else if (kind === "hurt") i = 8;
+    else if (kind === "sit" || kind === "die") i = 5;
+    else if (blink && i === 0) i = 10;
+    const ok = h.ready && (part === "back" || ["faces", "faces_tint", "faces_field", "faces_field_tint"].every((f) => V2.rec[f].ready));
+    const last = part + "|" + (who || "");
+    if (!ok) return V2.last[last] || null;    // still loading: keep the previous head of this character for a moment
+    const key = [part, h.id, look.hairColor, part === "back" ? "" : [look.eyeColor, look.skin, i, small ? 1 : 0]].join("|") + (look.crowd ? "|c" : "");
+    let rec = V2.heads.get(key);
+    if (rec) V2.heads.delete(key);            // re-insert: the oldest entry is dropped first
+    else rec = { ready: true, img: v2Compose(h, { ...v2Opts(look), face: i, small }, part, look.crowd ? 0.5 : 1), ox: 0, oy: 0, scale: 1, rot: 0, w: h.px * V2_K * V2_HEAD, pivot: h.pivot, anchor: true };
+    V2.heads.set(key, rec);
+    if (V2.heads.size > 64) V2.heads.delete(V2.heads.keys().next().value);
+    return (V2.last[last] = rec);
+  }
+  /* hands in the chosen skin tone */
+  function v2Hand(rec, skinKey) {
+    const mul = skinMul(skinKey);
+    if (!mul || !rec.ready) return rec;
+    if (!rec._tone || rec._tone.key !== skinKey) {
+      const c = document.createElement("canvas"), g = c.getContext("2d"); c.width = rec.img.naturalWidth; c.height = rec.img.naturalHeight;
+      g.fillStyle = css(mul); g.fillRect(0, 0, c.width, c.height);
+      g.globalCompositeOperation = "multiply"; g.drawImage(rec.img, 0, 0);
+      g.globalCompositeOperation = "destination-in"; g.drawImage(rec.img, 0, 0);
+      rec._tone = { ...rec, img: c, key: skinKey };
+    }
+    return rec._tone;
+  }
+  /* Creator thumbnails: a painted head fitted into w x h. fit = "hair" (whole hairstyle), "face" (close-up) or "hat" */
+  function drawPaintedPreview(ctx, w, h, look, fit) {
+    ctx.clearRect(0, 0, w, h);
+    loadBeginnerV2();
+    const s = v2Hair(look.hairStyle), rec = V2.rec;
+    if (!s.ready || !rec.faces_field.ready || !rec.faces_field_tint.ready) return;
+    const ratio = s.img.naturalHeight / (s.img.naturalWidth / 5), top = s.pivot.y * s.px * ratio, all = s.px * ratio;   // head-art px
+    const k = fit === "face" ? w / 760 : fit === "hat" ? h / 1500 : Math.min((w - 6) / Math.max(s.px, 1000), (h - 6) / Math.max(all, 1060));
+    const c = v2Compose(s, { ...v2Opts(look), face: Math.max(0, FACES.findIndex((f) => f.id === (look.face || "normal"))), small: fit !== "face" }, "head", Math.min(1, (k * s.px * 1.5) / (s.img.naturalWidth / 5)));
+    const X = fit === "face" ? w * 0.36 : fit === "hat" ? w * 0.47 : w * 0.5 + (s.pivot.x - 0.5) * s.px * k, Y = fit === "face" ? h * 0.22 : fit === "hat" ? h * 0.58 : (h - all * k) / 2 + top * k;
+    const put = (im) => ctx.drawImage(im, X - s.pivot.x * s.px * k, Y - top * k, s.px * k, all * k);
+    ctx.save(); ctx.imageSmoothingQuality = "high";
+    if (fit !== "hair") {                     // close-ups sit in a rounded frame, so the cropped hair looks intended
+      roundRectPath(ctx, 0, 0, w, h, 14); ctx.fillStyle = "#e6dcf3"; ctx.fill(); ctx.clip();
+    }
+    if (s.long && fit !== "face") put(v2Compose(s, v2Opts(look), "back", 0.6));
+    put(c);
+    if (fit === "hat") { const u = k / (V2_K * V2_HEAD); ctx.translate(X, Y); ctx.scale(u, u); v2HatFit(ctx, s); drawHeadGear(ctx, look.hat, PROPORTIONS.v2, null); }
+    ctx.restore();
+  }
+  function v2HatFit(ctx) { ctx.translate(0.5, 5.5); ctx.scale(1.14, 1.14); }   // painted hair is wider than the code-drawn skull: pull hats down over it
+
   global.MODRIG = {
     PROPORTIONS,
     SKINS,
@@ -4252,11 +4827,18 @@
     SOCKET_DEFAULTS,
     IMAGE_PARTS,
     registerImagePart,
+    onPartLoad,
+    loadBeginnerV2,
+    loadPainted,
+    paintedLookReady,
+    PAINTED_JOBS: V2_JOBS,
     makeJobLook,
     fromGameState,
     draw,
     drawHairPreview,
     drawFacePreview,
     drawHatPreview,
+    drawPaintedPreview,
+    paintedStyles: v2Styles,
   };
 })(window);

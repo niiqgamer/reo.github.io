@@ -1,6 +1,6 @@
 # REO (Rare Earth Online): Docs Index
 
-> Synced with `index.html` v25f. Read `REO-INSTRUCTIONS.md` first; it is the rulebook.
+> Synced with `index.html` v25p. Read `REO-INSTRUCTIONS.md` first; it is the rulebook.
 
 ## Core
 | File | What it covers |
@@ -41,7 +41,7 @@
 | File | What it covers |
 |---|---|
 | UI-UX.md | Screen layouts and components (not re-checked line by line) |
-| PIXEL-HEROES.md | Hero rendering: default **2.5D SD modular skeletal rig** (`modular-rig.js`, v25a–v25b) with live 14-slot equipment, 4-slot costumes, 10 gender-specific hairstyles (5M+5F), 10 faces, 10 hair/eye colours, 10 skin tones (incl. Metallic Silver), 10 outfit colour pairs, 4 Beginner hats, and 2-sided smooth turn-flip; plus the preserved **Pixel** hero (`PXH` / `PXW` / `PXS` / `PXK` / `PXL` / `PXM`) selectable in Settings → Graphics |
+| PIXEL-HEROES.md | Hero rendering: painted heroes (v25h, all five archetypes and other players since v25p); default **2.5D SD modular skeletal rig** (`modular-rig.js`, v25a–v25b) with live 14-slot equipment, 4-slot costumes, 10 gender-specific hairstyles (5M+5F), 10 faces, 10 hair/eye colours, 10 skin tones (incl. Metallic Silver), 10 outfit colour pairs, 4 Beginner hats, and 2-sided smooth turn-flip; plus the preserved **Pixel** hero (`PXH` / `PXW` / `PXS` / `PXK` / `PXL` / `PXM`) selectable in Settings → Graphics |
 | COMBAT-TEST-REPORT.md | Simulator results and balance evidence (historical) |
 | `../costume-wings.html`, `../costume-staff.html`, `../costume-warden.html` | Costume preview sheets (wings: pixel vs SVG; crystal staff; Death Warden set). Re-sync with `python3 costume-sync.py` after any `PXH` / `PXW` / `PXS` / `PXK` / `PXL` / `PXM` change |
 
@@ -50,6 +50,40 @@
 - Gates: Geosyncline needs Base Lv 25+ and CP 2,000+; Ruins needs Base Lv 30+ and CP 3,000+; Ashfall Ruins needs Base Lv 40+ and CP 6,000+.
 - Equipment: 12 gear types (14 worn positions) × 5 rarities × tiers (Beginner Lv 1 and 10; archetypes Lv 10–50 in steps of 10) = **1,320** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
+
+## Changes in v25p
+- **Painted Ranger, Spellcaster and Supporter.** The Painted style now covers all five archetypes. The three suits come from `modular/RANGER_V2_BODY.png`, `SPELLCASTERFIGHTER_V2_BODY.png` (Spellcaster) and `SUPPORTER_V2_BODY.png`, cut by `modular/slice-jobs.js` into `modular/parts/<job>_v2/` (~70 KB each). Their hats and the Ranger's cape are not drawn on the painted suits. **Weapons and off-hands are still the code-drawn ones until painted art arrives**; staff, mace and bow got new hold, cast and shooting poses so they stay clear of the face.
+- **The 12 other players in town are painted too** when the player uses the Painted style, each with their own hairstyle, colours and face. Fighters carry the painted sword and shield (Lv 30 and 50) instead of the scythe costume; the player in the full Death Warden set keeps it. In SD, Chibi and Pixel they look as before.
+- **Speed:** each other player keeps a finished picture that is redrawn 12 times a second (24 while walking, at most 3 players per frame). With all 12 on screen the game runs at 60 fps on the test computer.
+
+## Changes in v25o
+- **Fighter shields redrawn.** The five painted shields (Lv 10–50) are now seen from the same three-quarter angle as the body, with a visible edge, instead of flat from the front. New `modular/FIGHTER_SHIELD_10-20-30-40-50.png`, cut again with `modular/slice-jobs.js`; size in the hand and poses are unchanged.
+
+## Changes in v25n
+- **Painted Fighter.** The Painted style now also draws the Fighter: red plate suit, five swords and five shields. The sword and shield change with the level of the worn piece (Lv 10, 20, 30, 40, 50). Two attacks alternate: an overhead cleave and a rising slash. Hairstyles, faces, hair / eye / skin colours and the creator work as for the painted Beginner.
+- The painted Fighter shows no cape or iron helm (there is no painted art for them yet); costumes still show. Art is cut by the new `modular/slice-jobs.js` into `modular/parts/fighter_v2/`. Ranger, Spellcaster and Supporter still fall back to SD.
+
+## Changes in v25m
+- **21 painted hairstyles (11 male, 10 female) for the painted Beginner.** Cut from the pearl-white sheets `modular/HAIRS_*.png` by `modular/slice-hair.js` into `modular/parts/beginner_v2/hair/<style>.webp` and coloured live, so every hair colour works on every style. Two styles are new: `m_tousled` (the original look) and `f_aline`. Long hair falls behind the body. Brows follow the hair colour; eye colour and skin tone (head and hands) now work on the painted hero too.
+- **Character creator.** New characters start in the painted style with the creator showing the painted art: a bigger preview, 6 hairstyles per row with the hair colours in view, painted thumbnails for hair, faces and hats, eye colour on all ten faces. The outfit tab is hidden because the painted outfit has one colour. SD / Chibi / Pixel keep the old creator, and saves that already have an appearance keep their hero style; a painted save now shows the hairstyle and colours chosen in the creator.
+
+## Changes in v25l
+- **Clearer face on the painted Beginner in the field.** An eye is only ~5 px wide there and its brown-gold paint blended into the skin. At field size the hero now uses `faces_field.png`: eyes 1.25x wider and 1.5x taller, dark lash lines, white eye whites, a richer iris, darker brows and mouth, for all ten faces and the blink. `modular/slice-v2.js` makes it from the same art. Big pictures (character creator) keep the original paint.
+
+## Changes in v25k
+- **The head no longer pops up and down while walking (`solvePose` / `tuneV2` in `modular-rig.js`).** The walk stretched the torso and bounced the head separately on every step (~4.4 a second). Now the head is fixed to the neck, the torso keeps its shape and the body bob is about half of what it was; the painted Beginner follows its soles only 30% while walking. Applies to the painted, SD and Chibi heroes and other players. All other poses are unchanged.
+
+## Changes in v25j
+- **Every character in the world is 1.6x bigger (`CHAR_K` in `index.html`).** The player in all four hero styles, other players and the 5 town NPCs now stand as tall as the painted Beginner (~95–98 px). Name plates, quest marks, chat bubbles, status / cast / gathering bars, click areas, body auras and skill effects around a character scale or move with it. NPC positions are unchanged; the kept-clear tiles in front of an NPC go two rows deeper so nobody stands over it. Monsters, buildings, portraits and dolls keep their size. `heroK()` from v25i is gone. `BAKE_DPR` in `modular-rig.js` went from 2 to 3 so the bigger SD / Chibi characters stay sharp.
+
+## Changes in v25i
+- **Painted Beginner V2 is 1.6x taller in the world, with a rim half as thick (`index.html`, `modular-rig.js`).** `heroK()` scales the player's hero in towns and fields; the HUD avatar, Tablet doll and character creator keep their size. `heroLift()` raises the AUTO tag, cast bar, chat bubble, status plate, EXP / loot texts and damage numbers over the player to match. The dark rim went from 0.8 to 0.4 px. Other hero styles are unchanged.
+
+## Changes in v25h
+- **Painted Beginner V2 replaces the Origami test hero (`modular-rig.js`, `index.html`, `modular/slice-v2.js`, `modular/parts/beginner_v2/`).** The new `modular/BEGINNER_V2_*.png` and `BEGINNER_KNIFE_SHIELD.png` art is cut into 13 pictures and moves on the skeletal rig: idle, walk, two alternating attacks (stab, slash), cast, hurt, sit and die, with knife, shield and 10 faces that follow the action. **Settings > Graphic > Hero style** now offers `sd` (default) | `chibi` | `v2` (Painted / ภาพวาด / イラスト) | `pixel`; a saved `origami` becomes `v2`. Only the player's own Beginner uses it. Hairstyle, hair / eye / skin colour and outfit colour have no effect on it yet. See PIXEL-HEROES.md.
+
+## Changes in v25g (replaced by v25h)
+- **Origami Beginner Hero Style Toggle (`modular/parts/beginner/`, `modular-rig.js`, `index.html`):** Sliced `modular/BEGINNER.png` into 6 articulated, joint-aligned PNG parts (`head.png`, `body.png`, `arm_near.png`, `arm_far.png`, `leg_near.png`, `leg_far.png`; ~162 KB total) and added a `PROPORTIONS.origami` preset + lazy loader `MODRIG.loadOrigamiBeginner()` and `MODRIG.onPartLoad()` refresh hook. Added an optional **Origami** (`โอริกามิ` / `折り紙`) toggle to **Settings > Graphic > Hero style** (`S.heroStyle`: `sd` | `chibi` | `origami` | `pixel`; default remains `sd`). When `origami` is selected, Beginner characters render with the 2-bone articulated Origami PNG rig across idle, walk, dagger stab, cast, sit, hurt, HUD avatar, Tablet doll, and Character Creator while non-Beginner archetypes fall back to `sd`. Synced `MD/index.html` and `MD/modular-rig.js`.
 
 ## Changes in v25f
 - **Settings > Graphic > Town art (`S.townArt`):** Gadolinium can now be drawn in four styles: **Current** (default), **Art Deco**, **Low-poly** and **Origami**. The choice is saved; unknown values fall back to Current. Fields keep their normal look.

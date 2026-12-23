@@ -783,6 +783,7 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 .cc-sh em.muted-b{color:var(--ti2);background:rgba(120,110,140,.12)}
 /* Visual thumbnail grid (Hairstyles 5x2, Faces 5x2) */
 .cc-tgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.cc-tgrid.six{grid-template-columns:repeat(6,minmax(0,1fr))}
 .cc-tile{position:relative;display:flex;flex-direction:column;align-items:center;padding:4px 4px 22px;border-radius:14px;
  border:2px solid #e7d9cd;background:#fffcf9;cursor:pointer;overflow:hidden;box-shadow:0 3px 0 #e5d4c6;transition:transform .1s,border-color .12s}
 .cc-tile:hover{border-color:#b5a1de;transform:translateY(-1px)}
@@ -883,6 +884,7 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
  .cc-sec{margin-bottom:8px}
  .cc-sh{font-size:12px;margin:0 0 5px}.cc-sh em{font-size:11px;padding:1px 7px}
  .cc-tgrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+ .cc-tgrid.six{grid-template-columns:repeat(4,minmax(0,1fr))}
  .cc-tile{padding:2px 2px 15px;border-radius:10px;border-width:1.5px;box-shadow:0 2px 0 #e5d4c6}
  .cc-tile canvas{aspect-ratio:1/0.86;max-height:54px;width:auto;margin:0 auto}
  .cc-tile span{font-size:9px;bottom:2px;padding:0 1px}
@@ -5517,6 +5519,11 @@ const AUD=(()=>{
 })();
 
 /* ================= world basics ================= */
+/* v25j: every character in the world (you in any hero style, other players, NPCs) is drawn CHAR_K times bigger than the UI scale 1.
+   Offsets over a head were set for the old ~60 px height: add charLift(c). Portraits and dolls pass their own scale and are not affected. */
+const CHAR_K=1.6,charLift=c=>Math.round((CHAR_K-1)*(c&&c.sit?44:62)),heroLift=()=>charLift(player);
+/* run a drawing made for the old size, enlarged around the feet (x, y) */
+const atBody=(x,y,fn)=>{g.save();g.translate(x,y);g.scale(CHAR_K,CHAR_K);g.translate(-x,-y);fn(x,y);g.restore()};
 const TW=64,TH=32,HW=32,HH=16,N0=49;
 /* v20: every map has its own grid size. Every map, Gadolinium included, is 2× the old 49×49 (98×98).
    N always holds the size of the CURRENT map; code that works on another map uses m.N. */
@@ -5898,11 +5905,11 @@ function staticBox(o){
   return null;
 }
 function npcBlocked(x,y){
-  const [sx,sy]=P(x,y),k=x+y,box=[sx-26,sy-132,sx+26,sy+22];
+  const [sx,sy]=P(x,y),k=x+y,box=[sx-30,sy-132-charLift(),sx+30,sy+22];
   for(const o of town.statics){if(o.kind==="portal")continue;const bb=staticBox(o);if(!bb||o.k<k-.05)continue;if(bb[0]<box[2]&&bb[2]>box[0]&&bb[1]<box[3]&&bb[3]>box[1])return true}
   return false;
 }
-const NPC_OCC_OFFS=[[0,0],[-1,0],[1,0],[0,-1],[0,1],[-1,-1],[1,-1],[-1,1],[1,1],[2,1],[1,2]];   // 3x3 ring + front isometric occlusion tiles so players never block an NPC
+const NPC_OCC_OFFS=[[0,0],[-1,0],[1,0],[0,-1],[0,1],[-1,-1],[1,-1],[-1,1],[1,1],[2,1],[1,2],[2,2],[3,2],[2,3]];   // 3x3 ring + front isometric occlusion tiles (v25j: two rows deeper for CHAR_K) so players never block an NPC
 function placeTownNpcs(){
   const taken=[];
   for(const n of town.npcs){
@@ -8945,13 +8952,13 @@ function drawHero(c,X,Y,sc=1,o={}){return drawHeroPx(c,X,Y,sc,o)}
 Object.assign(D.en,{set_townart:"Town art",set_townart_d:"Art style for Gadolinium town. Low-poly and Origami are drawn once when the town loads (a few seconds). Fields keep their normal look.",ta_cur:"Current",ta_deco:"Art Deco",ta_lowpoly:"Low-poly",ta_origami:"Origami"});
 Object.assign(D.th,{set_townart:"สไตล์ภาพในเมือง",set_townart_d:"เลือกสไตล์ภาพของเมือง Gadolinium แบบ Low-poly และ Origami จะวาดครั้งเดียวตอนโหลดเมือง (รอไม่กี่วินาที) ส่วนฟิลด์ยังเป็นภาพแบบเดิม",ta_cur:"แบบเดิม",ta_deco:"อาร์ตเดโค",ta_lowpoly:"โลว์โพลี",ta_origami:"โอริกามิ"});
 Object.assign(D.jp,{set_townart:"街のアートスタイル",set_townart_d:"ガドリニウムの街の描き方を選びます。ローポリと折り紙は街の読み込み時に一度だけ描画します（数秒）。フィールドは通常の見た目のままです。",ta_cur:"通常",ta_deco:"アールデコ",ta_lowpoly:"ローポリ",ta_origami:"折り紙"});
-Object.assign(D.en,{set_px:"Pixel hero (test)",set_px_d:"Draws your character as pixel art. The outfit and hairstyle follow your job; with the My character look your hair and eye colours are kept.",set_hero:"Hero style",set_hero_d:"2.5D modular hero shows your equipped gear, hairstyle and costumes live.",hero_sd:"2.5D SD",hero_chibi:"2.5D Chibi",hero_pixel:"Pixel",look_custom:"My character",set_app:"Appearance",set_app_d:"Gender, hairstyle, face, colours, hat and name.",cc_edit:"Edit",
+Object.assign(D.en,{set_px:"Pixel hero (test)",set_px_d:"Draws your character as pixel art. The outfit and hairstyle follow your job; with the My character look your hair and eye colours are kept.",set_hero:"Hero style",set_hero_d:"2.5D modular hero shows your equipped gear, hairstyle and costumes live. Painted uses the new hand-painted art for every archetype and for the other players in town.",hero_sd:"2.5D SD",hero_chibi:"2.5D Chibi",hero_v2:"Painted",hero_pixel:"Pixel",look_custom:"My character",set_app:"Appearance",set_app_d:"Gender, hairstyle, face, colours, hat and name.",cc_edit:"Edit",
   cc_title:"Create your character",cc_title_e:"Edit appearance",cc_sub:"Choose your look before you set out from Gadolinium.",cc_sex:"Gender",cc_hair:"Hairstyle",cc_hair_job:"Your hairstyle comes with your job and changes when you pick an archetype.",cc_hc:"Hair colour",cc_ec:"Eye colour",cc_face:"Face",cc_skin:"Skin tone",cc_hat:"Beginner hat",cc_suit:"Outfit colour",cc_def:"Default",
   cc_tab_hair:"Hair",cc_tab_face:"Face",cc_tab_skin:"Skin",cc_tab_suit:"Outfit",cc_tab_hat:"Hat",
   cc_skin_nat:"Natural tones (6)",cc_skin_fan:"Fantasy & Metallic (4)",cc_eye_fixed:"Fixed eyes",cc_eye_fixed_h:"This expression uses stylized eyes and does not change eye colour.",cc_hat_h:"Choose your starting Beginner headwear (you can remove or change it anytime).",cc_suit_h:"Choose your starting Beginner outfit colour pair (10 pairs).",
   cc_name:"Character name",cc_name_h:"2–12 characters: letters, numbers, _ - or space",cc_name_bad:"Use 2–12 letters or numbers (_ - and spaces are allowed).",cc_dice:"Random name",cc_rand:"Randomise all",
   cc_go:"Start adventure",cc_save:"Save",cc_cancel:"Cancel",cc_idle:"Stand",cc_walk:"Walk",cc_turnL:"Turn left",cc_turnR:"Turn right",cc_saved:"Appearance saved.",
-  hs_m_skinhead:"Skinhead",hs_m_crew:"Buzz cut",hs_m_undercut:"High fade",hs_m_middle:"Center part",hs_m_messy:"Messy",
+  hs_m_tousled:"Tousled",hs_f_aline:"A-line bob",hs_m_skinhead:"Skinhead",hs_m_crew:"Buzz cut",hs_m_undercut:"High fade",hs_m_middle:"Center part",hs_m_messy:"Messy",
   hs_m_kr_part:"Korean part",hs_m_kr_wavy:"Korean wavy",hs_m_samurai:"Samurai bun",hs_m_long:"Long straight",hs_m_dreads:"Short dreads",
   hs_f_skinhead:"Skinhead",hs_f_bob_school:"School bob",hs_f_shoulder:"Shoulder straight",hs_f_shoulder_bangs:"Shoulder bangs",hs_f_messy:"Messy",
   hs_f_wavy_short:"Short wavy",hs_f_wavy_long:"Long wavy",hs_f_home_bun:"Home bun",hs_f_long:"Long straight",hs_f_dreads_long:"Long dreads",
@@ -8965,13 +8972,13 @@ Object.assign(D.en,{set_px:"Pixel hero (test)",set_px_d:"Draws your character as
   su_royal:"Royal & Cream",su_crimson:"Crimson & Gold",su_emerald:"Emerald & Cream",su_violet:"Violet & Silver",su_sakura:"Sakura & White",
   su_obsidian:"Obsidian & Gold",su_ivory:"Ivory & Gold",su_sunset:"Sunset & Navy",su_aqua:"Aqua & White",su_cocoa:"Cocoa & Beige",
   su_def:"Royal & Cream",su_silver:"Ivory & Gold",su_copper:"Cocoa & Beige",su_green:"Emerald & Cream",su_purple:"Violet & Silver"});
-Object.assign(D.th,{set_px:"ตัวละคร Pixel (ทดลอง)",set_px_d:"วาดตัวละครเป็นภาพพิกเซล ชุดและทรงผมเปลี่ยนตามอาชีพ ถ้าเลือกรูปแบบ \"ตัวละครของฉัน\" จะใช้สีผมและสีตาที่ตั้งไว้",set_hero:"สไตล์ตัวละคร",set_hero_d:"ตัวละครโมดูลาร์ 2.5D แสดงชุด เกราะ ทรงผม อาวุธ และคอสตูมที่สวมใส่จริง",hero_sd:"2.5D SD",hero_chibi:"2.5D Chibi",hero_pixel:"Pixel",look_custom:"ตัวละครของฉัน",set_app:"รูปลักษณ์",set_app_d:"เพศ ทรงผม ใบหน้า สี หมวก และชื่อ",cc_edit:"แก้ไข",
+Object.assign(D.th,{set_px:"ตัวละคร Pixel (ทดลอง)",set_px_d:"วาดตัวละครเป็นภาพพิกเซล ชุดและทรงผมเปลี่ยนตามอาชีพ ถ้าเลือกรูปแบบ \"ตัวละครของฉัน\" จะใช้สีผมและสีตาที่ตั้งไว้",set_hero:"สไตล์ตัวละคร",set_hero_d:"ตัวละครโมดูลาร์ 2.5D แสดงชุด เกราะ ทรงผม อาวุธ และคอสตูมที่สวมใส่จริง แบบภาพวาดใช้ภาพวาดชุดใหม่ทุกอาร์คีไทป์ รวมถึงผู้เล่นคนอื่นในเมือง",hero_sd:"2.5D SD",hero_chibi:"2.5D Chibi",hero_v2:"ภาพวาด",hero_pixel:"Pixel",look_custom:"ตัวละครของฉัน",set_app:"รูปลักษณ์",set_app_d:"เพศ ทรงผม ใบหน้า สี หมวก และชื่อ",cc_edit:"แก้ไข",
   cc_title:"สร้างตัวละคร",cc_title_e:"แก้ไขรูปลักษณ์",cc_sub:"ปรับแต่งรูปลักษณ์ก่อนออกเดินทางจาก Gadolinium",cc_sex:"เพศ",cc_hair:"ทรงผม",cc_hair_job:"ทรงผมมาตามอาชีพ และจะเปลี่ยนเมื่อเลือกสายอาชีพ",cc_hc:"สีผม",cc_ec:"สีตา",cc_face:"ใบหน้า",cc_skin:"สีผิว",cc_hat:"หมวก Beginner",cc_suit:"สีชุด",cc_def:"ค่าเริ่มต้น",
   cc_tab_hair:"ทรงผม",cc_tab_face:"ใบหน้า",cc_tab_skin:"สีผิว",cc_tab_suit:"สีชุด",cc_tab_hat:"หมวก",
   cc_skin_nat:"โทนสีผิวธรรมชาติ (6 โทน)",cc_skin_fan:"สีผิวแฟนตาซีและเมทัลลิก (4 โทน)",cc_eye_fixed:"รูปแบบตาเฉพาะ",cc_eye_fixed_h:"ใบหน้านี้ใช้รูปแบบดวงตาเฉพาะ จึงไม่สามารถเปลี่ยนสีตาได้",cc_hat_h:"เลือกหมวกเริ่มต้นสำหรับ Beginner (ปรับเปลี่ยนภายหลังได้ตลอด)",cc_suit_h:"เลือกคู่สีชุดเริ่มต้นสำหรับ Beginner (10 คู่สี)",
   cc_name:"ชื่อตัวละคร",cc_name_h:"2–12 ตัวอักษร: ตัวอักษร ตัวเลข _ - หรือเว้นวรรค",cc_name_bad:"ใช้ตัวอักษรหรือตัวเลข 2–12 ตัว (ใช้ _ - และเว้นวรรคได้)",cc_dice:"สุ่มชื่อ",cc_rand:"สุ่มทั้งหมด",
   cc_go:"เริ่มผจญภัย",cc_save:"บันทึก",cc_cancel:"ยกเลิก",cc_idle:"ยืน",cc_walk:"เดิน",cc_turnL:"หมุนซ้าย",cc_turnR:"หมุนขวา",cc_saved:"บันทึกรูปลักษณ์แล้ว",
-  hs_m_skinhead:"สกินเฮด",hs_m_crew:"นักเรียนเกรียน",hs_m_undercut:"รองทรงสูง",hs_m_middle:"แสกกลางตรง",hs_m_messy:"หัวฟูยุ่ง",
+  hs_m_tousled:"ผมฟูปอยเด้ง",hs_f_aline:"บ็อบเทหน้า",hs_m_skinhead:"สกินเฮด",hs_m_crew:"นักเรียนเกรียน",hs_m_undercut:"รองทรงสูง",hs_m_middle:"แสกกลางตรง",hs_m_messy:"หัวฟูยุ่ง",
   hs_m_kr_part:"เกาหลีแสกกลาง",hs_m_kr_wavy:"เกาหลีหยักศก",hs_m_samurai:"มัดซามูไร",hs_m_long:"ยาวตรง",hs_m_dreads:"เดรดล็อคสั้น",
   hs_f_skinhead:"สกินเฮด",hs_f_bob_school:"บ็อบสั้นติ่งหู",hs_f_shoulder:"ยาวตรงบ่า",hs_f_shoulder_bangs:"ยาวบ่า หน้าม้า",hs_f_messy:"หัวฟูยุ่ง",
   hs_f_wavy_short:"หยักศกสั้น",hs_f_wavy_long:"หยักศกยาว",hs_f_home_bun:"มัดผมอยู่บ้าน",hs_f_long:"ยาวตรง",hs_f_dreads_long:"เดรดล็อคยาว",
@@ -8985,13 +8992,13 @@ Object.assign(D.th,{set_px:"ตัวละคร Pixel (ทดลอง)",set_p
   su_royal:"น้ำเงิน-ครีม",su_crimson:"แดง-ทอง",su_emerald:"เขียว-ครีม",su_violet:"ม่วง-เงิน",su_sakura:"ชมพู-ขาว",
   su_obsidian:"ดำ-ทอง",su_ivory:"ขาว-ทอง",su_sunset:"ส้ม-กรม",su_aqua:"ฟ้า-ขาว",su_cocoa:"น้ำตาล-เบจ",
   su_def:"น้ำเงิน-ครีม",su_silver:"ขาว-ทอง",su_copper:"น้ำตาล-เบจ",su_green:"เขียว-ครีม",su_purple:"ม่วง-เงิน"});
-Object.assign(D.jp,{set_px:"ドット絵キャラ（テスト）",set_px_d:"キャラをドット絵で表示します。服と髪型は職業で決まり、「マイキャラ」では髪と目の色が反映されます。",set_hero:"キャラ表示",set_hero_d:"2.5Dモジュラーキャラは装備・髪型・コスチュームをリアルタイムに反映します。",hero_sd:"2.5D SD",hero_chibi:"2.5D Chibi",hero_pixel:"ドット絵",look_custom:"マイキャラ",set_app:"見た目",set_app_d:"性別・髪型・顔・色・帽子・名前",cc_edit:"変更",
+Object.assign(D.jp,{set_px:"ドット絵キャラ（テスト）",set_px_d:"キャラをドット絵で表示します。服と髪型は職業で決まり、「マイキャラ」では髪と目の色が反映されます。",set_hero:"キャラ表示",set_hero_d:"2.5Dモジュラーキャラは装備・髪型・コスチュームをリアルタイムに反映します。イラストは全アーキタイプと町の他プレイヤーを新しい手描き画像で表示します。",hero_sd:"2.5D SD",hero_chibi:"2.5D Chibi",hero_v2:"イラスト",hero_pixel:"ドット絵",look_custom:"マイキャラ",set_app:"見た目",set_app_d:"性別・髪型・顔・色・帽子・名前",cc_edit:"変更",
   cc_title:"キャラクター作成",cc_title_e:"見た目の変更",cc_sub:"ガドリニウムから旅立つ前に見た目を決めよう。",cc_sex:"性別",cc_hair:"髪型",cc_hair_job:"髪型は職業で決まり、アーキタイプを選ぶと変わります。",cc_hc:"髪の色",cc_ec:"目の色",cc_face:"表情",cc_skin:"肌の色",cc_hat:"初心者帽子",cc_suit:"服の色",cc_def:"デフォルト",
   cc_tab_hair:"髪型",cc_tab_face:"表情",cc_tab_skin:"肌の色",cc_tab_suit:"服の色",cc_tab_hat:"帽子",
   cc_skin_nat:"ナチュラルトーン（6色）",cc_skin_fan:"ファンタジー＆メタリック（4色）",cc_eye_fixed:"固定の目",cc_eye_fixed_h:"この表情は専用の目を使うため、目の色は変更できません。",cc_hat_h:"ビギナーの初期帽子を選べます（いつでも変更可能）。",cc_suit_h:"ビギナー衣装のカラーペアを選べます（10種類）。",
   cc_name:"キャラクター名",cc_name_h:"2–12文字：文字・数字・_ ・- ・スペース",cc_name_bad:"2–12文字の文字か数字にしてください（_ ・- ・スペース可）。",cc_dice:"ランダムな名前",cc_rand:"全部ランダム",
   cc_go:"冒険を始める",cc_save:"保存",cc_cancel:"キャンセル",cc_idle:"立ち",cc_walk:"歩き",cc_turnL:"左に回す",cc_turnR:"右に回す",cc_saved:"見た目を保存しました。",
-  hs_m_skinhead:"スキンヘッド",hs_m_crew:"坊主刈り",hs_m_undercut:"ツーブロック",hs_m_middle:"センターパート",hs_m_messy:"無造作ヘア",
+  hs_m_tousled:"アホ毛くせ毛",hs_f_aline:"前下がりボブ",hs_m_skinhead:"スキンヘッド",hs_m_crew:"坊主刈り",hs_m_undercut:"ツーブロック",hs_m_middle:"センターパート",hs_m_messy:"無造作ヘア",
   hs_m_kr_part:"韓国コンマ",hs_m_kr_wavy:"韓国ウェーブ",hs_m_samurai:"侍ちょんまげ",hs_m_long:"ストレートロング",hs_m_dreads:"ショートドレッド",
   hs_f_skinhead:"スキンヘッド",hs_f_bob_school:"おかっぱボブ",hs_f_shoulder:"肩ストレート",hs_f_shoulder_bangs:"ぱっつん肩ロング",hs_f_messy:"ふわふわ無造作",
   hs_f_wavy_short:"ショートウェーブ",hs_f_wavy_long:"ロングウェーブ",hs_f_home_bun:"お団子ヘア",hs_f_long:"ストレートロング",hs_f_dreads_long:"ロングドレッド",
@@ -9021,6 +9028,13 @@ const APP_EYE_OLD={green:"mint",amber:"blonde",grey:"silver"};
 const APP_HAIRS={
   m:["m_crew","m_undercut","m_messy","m_kr_part","m_dreads"],
   f:["f_bob_school","f_shoulder_bangs","f_home_bun","f_long","f_dreads_long"]};
+/* v25m: the painted Beginner has its own 21 hairstyles (modular/slice-hair.js); SD / Chibi keep the short list above */
+const APP_HAIRS_V2={
+  m:["m_tousled","m_skinhead","m_crew","m_undercut","m_middle","m_messy","m_kr_part","m_kr_wavy","m_samurai","m_long","m_dreads"],
+  f:["f_bob_school","f_aline","f_shoulder","f_shoulder_bangs","f_messy","f_wavy_short","f_wavy_long","f_home_bun","f_long","f_dreads_long"]};
+const isPainted=()=>S.heroStyle==="v2"&&!!window.MODRIG&&window.MODRIG.PAINTED_JOBS.includes(S.arch);   // the player is drawn with the painted art
+const hairList=sex=>(isPainted()?APP_HAIRS_V2:APP_HAIRS)[sex==="f"?"f":"m"];
+const eyeTintOK=f=>isPainted()||APP_FACE_EYE.has(f||"normal");                 // every painted face can take an eye colour
 const APP_FACES=[
   {id:"normal",eye:true},{id:"smile",eye:true},{id:"frown",eye:true},{id:"angry",eye:true},{id:"love",eye:false},
   {id:"sleepy",eye:false},{id:"confused",eye:true},{id:"crazy",eye:false},{id:"gaunt",eye:false},{id:"eyeroll",eye:true}];
@@ -9042,12 +9056,17 @@ const APP_SUIT_OLD={def:"royal",silver:"ivory",copper:"cocoa",green:"emerald",pu
 const APP_DEF={
   m:{style:"m_undercut",hc:"black",face:"normal",ec:"blue",skin:"light",hat:"none",suit:"royal"},
   f:{style:"f_bob_school",hc:"brown",face:"normal",ec:"purple",skin:"light",hat:"none",suit:"royal"}};
+/* a new painted character starts with the colours of the original art */
+const APP_DEF_V2={
+  m:{style:"m_tousled",hc:"orange",face:"normal",ec:"blonde",skin:"light",hat:"none",suit:"royal"},
+  f:{style:"f_shoulder_bangs",hc:"brown",face:"normal",ec:"blonde",skin:"light",hat:"none",suit:"royal"}};
+const appDef=()=>isPainted()?APP_DEF_V2:APP_DEF;
 /* migrate legacy saved hairstyles, eye colours & outfit palettes cleanly */
 function appClean(a){if(!a||typeof a!=="object")return null;const sex=a.sex==="f"?"f":a.sex==="m"?"m":null;if(!sex)return null;
   const isF=sex==="f",legH={spiky:isF?"f_messy":"m_messy",upright:isF?"f_messy":"m_messy",fluffy:isF?"f_messy":"m_messy",curly:isF?"f_wavy_short":"m_kr_wavy",
     student:isF?"f_bob_school":"m_undercut",bald:isF?"f_skinhead":"m_skinhead",long:isF?"f_long":"m_long",straight:isF?"f_long":"m_long",longcurly:isF?"f_wavy_long":"m_kr_wavy",
     ponytail:isF?"f_home_bun":"m_samurai",bob:"f_bob_school",bobS:"f_bob_school",bobL:"f_shoulder",afro:isF?"f_messy":"m_messy",twin:"f_wavy_short",braid:"f_wavy_long"};
-  const st=APP_HAIRS[sex].includes(a.style)?a.style:(legH[a.style]&&APP_HAIRS[sex].includes(legH[a.style])?legH[a.style]:APP_DEF[sex].style);
+  const st=APP_HAIRS_V2[sex].includes(a.style)?a.style:(legH[a.style]&&APP_HAIRS[sex].includes(legH[a.style])?legH[a.style]:APP_DEF[sex].style);
   const ecKey=APP_EYE[a.ec]?a.ec:(APP_EYE_OLD[a.ec]||APP_DEF[sex].ec);
   const fc=APP_FACES.some(x=>x.id===a.face)?a.face:"normal";
   const ht=APP_HATS.includes(a.hat)?a.hat:"cap_blue";
@@ -10455,6 +10474,15 @@ const WANDER_HAIR_C=["black","brown","blonde","orange","red","pink","purple","bl
 const WANDER_HAIR_M=["m_undercut","m_middle","m_messy","m_kr_part","m_kr_wavy","m_samurai","m_long","m_dreads"];
 const WANDER_HAIR_F=["f_bob_school","f_shoulder","f_shoulder_bangs","f_messy","f_wavy_short","f_wavy_long","f_home_bun","f_long","f_dreads_long"];
 const WANDER_FACES=["normal","smile","normal","frown","smile","eyeroll","normal"];
+/* v25p: other players in the painted style. Everyone gets a hairstyle of their own (n = place in town.wanderers); Fighters carry the
+   painted sword and shield of their gear level (px.gear) instead of the scythe costume, except the one in the full Death Warden set */
+function wanderLookV2(c,arch){
+  const L=c.px,n=L.n||0,sex=L.sex==="f"?"f":"m",H=APP_HAIRS_V2[sex],cos={...L.cos};
+  if(arch==="fighter"&&!cos.body)delete cos.weapon;
+  const look=window.MODRIG.fromGameState({arch,sex,proportion:"v2",cos,gParseFn:gParse,app:{style:H[(n*3+2)%H.length],hc:WANDER_HAIR_C[(n*7+1)%10],face:WANDER_FACES[n%WANDER_FACES.length],
+    ec:WANDER_HAIR_C[(n*3+7)%10],skin:["light","porcelain","warm","light","tan"][n%5],hat:APP_HATS[n%APP_HATS.length]}});
+  look.usePng=true;look.crowd=true;look.gearLv={mainhand:L.gear||10,offhand:L.gear||10};
+  return look}
 function drawHero25D(c,X,Y,sc,o){
   if(!window.MODRIG)return false;
   const me=!c.px,L=c.px||pxLook();
@@ -10468,6 +10496,8 @@ function drawHero25D(c,X,Y,sc,o){
   else if(c.hurtT>0){kind="hurt";u=Math.max(0,Math.min(1,1-c.hurtT/0.4))}
   else if(c.sit){kind="sit"}
 
+  if(kind==="attack"&&!physCast(c)){if(c._atkU==null||u<c._atkU)c._atkN=((c._atkN||0)+1);c._atkU=u}else c._atkU=null;   // each new swing alternates stab / slash (V2)
+
   let wantDir=1;
   if(c.dir!=null&&c.dir!==0)wantDir=c.dir<0?-1:1;
   else if(c.f8!=null)wantDir=c.f8>=5?-1:1;
@@ -10479,12 +10509,18 @@ function drawHero25D(c,X,Y,sc,o){
     else c._flipX=wantDir;
   }
 
-  const prop=S.heroStyle==="chibi"?"chibi":"sd";
+  let isV2=me?isPainted():S.heroStyle==="v2"&&window.MODRIG.PAINTED_JOBS.includes(arch);   // painted art
+  if(isV2&&me)window.MODRIG.loadPainted(arch);
+  if(isV2&&!me){   // SD until this player's pictures are loaded; the first one seen starts loading everyone's, so nobody changes style while walking into view
+    if(!c._lookV2)for(const w of new Set([c,...town.wanderers]))if(!w._lookV2){w._lookV2=wanderLookV2(w,JOB_ARCH[w.px.job]||"beginner");window.MODRIG.paintedLookReady(w._lookV2)}
+    if(!window.MODRIG.paintedLookReady(c._lookV2))isV2=false}
+  const prop=isV2?"v2":(S.heroStyle==="chibi"?"chibi":"sd");
   let look;
-  if(!me&&c._look25&&c._look25Prop===prop){
+  if(!me&&isV2)look=c._lookV2;
+  else if(!me&&c._look25&&c._look25Prop===prop){
     look=c._look25;
   }else{
-    let app=me?S.app:null;
+    let app=me?S.app||(isV2?APP_DEF_V2[L.sex||"m"]:null):null;
     if(!me){
       const hIdx=Math.abs(Math.floor((c.seed||0)*97))%WANDER_HAIR_C.length;
       app={
@@ -10506,7 +10542,7 @@ function drawHero25D(c,X,Y,sc,o){
       proportion:prop,
       gParseFn:gParse,
     });
-    look.usePng=false;
+    look.usePng=isV2;
     if(!me){c._look25=look;c._look25Prop=prop}
   }
   window.MODRIG.draw(g,X,Y,sc,look,{
@@ -10517,6 +10553,7 @@ function drawHero25D(c,X,Y,sc,o){
     phase:c.phase||0,
     u,
     slash:!!c.slash,
+    atk:c._atkN&1,
     dir:wantDir,
     flipX:c._flipX,
     still:!!o.still,
@@ -10588,7 +10625,8 @@ const ccNameOK=n=>AUTH.nameOK?AUTH.nameOK(n):/^[\p{L}\p{M}\p{N}_\- ]{2,12}$/u.te
 const CC_NAMES=["Arin","Kael","Nova","Rin","Sora","Mika","Lumi","Taro","Yuki","Ezra","Ploy","Fah","Ton","Mew","Kira","Zen"];
 let cc=null;   // open creator: {mode:"new"|"edit", a:appearance, touched, name, pose, dir, tab}
 function openCreator(mode){
-  const a=appClean(S.app)||Object.assign({sex:"m",suit:"def"},APP_DEF.m);
+  if(mode==="new"&&!S.app&&window.MODRIG){S.heroStyle="v2";window.MODRIG.loadBeginnerV2()}   // v25m: new characters start as the painted Beginner
+  const a=appClean(S.app)||Object.assign({sex:"m",suit:"def"},appDef().m);
   cc={mode,a,touched:{hc:!!S.app,ec:!!S.app},pose:"idle",dir:0,name:player.name,tab:"hair"};
   const r=$("#cc");r.classList.remove("hidden");ccRender();requestAnimationFrame(ccFrame);
 }
@@ -10602,13 +10640,13 @@ function ccBodyHTML(){
       <section class="cc-sec"><h3 class="cc-sh">${t("cc_ec")}<em id="ccEcN"></em></h3><div class="cc-sw">${swE}</div></section>`;
   }
   if(tb==="hair"){
-    const list=APP_HAIRS[A.sex]||APP_HAIRS.m;
+    const list=hairList(A.sex);
     const tiles=list.map(id=>`<button class="cc-tile" data-cc="hair" data-v="${id}" title="${t("hs_"+id)}"><canvas width="144" height="132" data-prev="hair" data-v="${id}"></canvas><span>${t("hs_"+id)}</span></button>`).join("");
-    return `<section class="cc-sec"><h3 class="cc-sh">${t("cc_hair")}<em id="ccHairN"></em></h3><div class="cc-tgrid">${tiles}</div></section>
+    return `<section class="cc-sec"><h3 class="cc-sh">${t("cc_hair")}<em id="ccHairN"></em></h3><div class="cc-tgrid${isPainted()?" six":""}">${tiles}</div></section>
       <section class="cc-sec"><h3 class="cc-sh">${t("cc_hc")}<em id="ccHcN"></em></h3><div class="cc-sw">${swH}</div></section>`;
   }
   if(tb==="face"){
-    const eyeOK=APP_FACE_EYE.has(A.face||"normal");
+    const eyeOK=eyeTintOK(A.face);
     const swEDis=Object.entries(APP_EYE).map(([k,c])=>`<button data-cc="ec" data-v="${k}"${eyeOK?"":" disabled"} style="--c:radial-gradient(circle at 40% 35%,${c[0]},${c[1]} 50%,${c[2]})" title="${t("ec_"+k)}" aria-label="${t("cc_ec")}: ${t("ec_"+k)}"></button>`).join("");
     const tiles=APP_FACES.map(f=>`<button class="cc-tile" data-cc="face" data-v="${f.id}" title="${t("fc_"+f.id)}"><canvas width="144" height="132" data-prev="face" data-v="${f.id}"></canvas><span>${t("fc_"+f.id)}</span></button>`).join("");
     return `<section class="cc-sec"><h3 class="cc-sh">${t("cc_face")}<em id="ccFaceN"></em></h3><div class="cc-tgrid">${tiles}</div></section>
@@ -10632,6 +10670,7 @@ function ccDrawThumbs(){
   r.querySelectorAll("canvas[data-prev]").forEach(cv=>{
     const kind=cv.dataset.prev,v=cv.dataset.v,x=cv.getContext("2d");
     if(!x)return;
+    if(isPainted()){window.MODRIG.drawPaintedPreview(x,cv.width,cv.height,{hairStyle:kind==="hair"?v:A.style,face:kind==="face"?v:A.face,hat:kind==="hat"?v:"none",hairColor:A.hc,eyeColor:A.ec,skin:A.skin},kind);return}
     if(kind==="hair"){
       window.MODRIG.drawHairPreview(x,cv.width,cv.height,{style:v,hairColor:A.hc,eyeColor:A.ec,skin:A.skin,sex:A.sex,face:A.face});
     }else if(kind==="face"){
@@ -10649,7 +10688,7 @@ function ccRenderBody(){
 }
 function ccRender(){if(!cc)return;const r=$("#cc"),edit=cc.mode==="edit",m25=useMod25D(),dim=uiDim();
   const langs=[["th","ไทย"],["en","EN"],["jp","日本語"]].map(([k,lb])=>`<button data-cc="lang" data-v="${k}" class="${lang===k?"on":""}">${lb}</button>`).join("");
-  const cats=m25?[["hair","cc_tab_hair","5"],["face","cc_tab_face","10"],["skin","cc_tab_skin","10"],["suit","cc_tab_suit","10"],["hat","cc_tab_hat","4"]].map(([k,lk,n])=>`<button class="cc-cat" data-cc="tab" data-v="${k}">${t(lk)}<small>${n}</small></button>`).join(""):"";
+  const cats=m25?[["hair","cc_tab_hair",hairList(cc.a.sex).length],["face","cc_tab_face","10"],["skin","cc_tab_skin","10"],["suit","cc_tab_suit","10"],["hat","cc_tab_hat","4"]].filter(q=>q[0]!=="suit"||!isPainted()).map(([k,lk,n])=>`<button class="cc-cat" data-cc="tab" data-v="${k}">${t(lk)}<small${k==="hair"?` id="ccHairCnt"`:""}>${n}</small></button>`).join(""):"";
   r.innerHTML=`<div class="cc-tab${dim?" dim":""}"><i class="cc-tab-bg"></i>
     <header class="cc-thead">
       <svg class="cc-gem" viewBox="0 0 40 50" aria-hidden="true"><path d="M20 0 40 15 20 50 0 15Z" fill="#9884ee"/><path d="M20 0 0 15 23 17Z" fill="#fff"/><path d="M20 0 40 15 23 17Z" fill="#bfb0ff"/><path d="M0 15 20 50 23 17Z" fill="#7c64dc"/><path d="M23 17 20 50 40 15Z" fill="#5640b4"/></svg>
@@ -10686,12 +10725,12 @@ function ccRender(){if(!cc)return;const r=$("#cc"),edit=cc.mode==="edit",m25=use
   inp.addEventListener("keydown",e=>{e.stopPropagation();if(e.key==="Enter"&&!$("#ccGo").disabled)ccDone()});
   ccSync();ccDrawThumbs();if(AUTH.galaxy)AUTH.galaxy(r);
 }
-function ccSync(){if(!cc)return;const A=cc.a,r=$("#cc"),eyeOK=APP_FACE_EYE.has(A.face||"normal");
+function ccSync(){if(!cc)return;const A=cc.a,r=$("#cc"),eyeOK=eyeTintOK(A.face);
   r.querySelectorAll("[data-cc]").forEach(b=>{const k=b.dataset.cc,v=b.dataset.v;if(!["sex","hair","hc","face","ec","skin","suit","hat","pose","tab"].includes(k))return;
     const on=k==="sex"?A.sex===v:k==="hair"?A.style===v:k==="face"?(A.face||"normal")===v:k==="hat"?(A.hat||"none")===v:k==="suit"?(A.suit||"royal")===v:k==="pose"?cc.pose===v:k==="skin"?(A.skin||"light")===v:k==="tab"?(cc.tab||"hair")===v:A[k]===v;
     b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
   const setT=(id,txt)=>{const el=$(id);if(el)el.textContent=txt};
-  setT("#ccHairN",t("hs_"+A.style));setT("#ccHcN",t("hc_"+A.hc));setT("#ccFaceN",t("fc_"+(A.face||"normal")));
+  setT("#ccHairCnt",hairList(A.sex).length);setT("#ccHairN",t("hs_"+A.style));setT("#ccHcN",t("hc_"+A.hc));setT("#ccFaceN",t("fc_"+(A.face||"normal")));
   setT("#ccEcN",eyeOK?t("ec_"+A.ec):t("cc_eye_fixed"));setT("#ccSkN",t("sk_"+(A.skin||"light")));setT("#ccSuitN",t("su_"+(A.suit||"royal")));setT("#ccHatN",t("ht_"+(A.hat||"none")));
   const ecN=$("#ccEcN");if(ecN)ecN.classList.toggle("muted-b",!eyeOK);
   const swE=$("#ccSwE");if(swE){swE.classList.toggle("dis",!eyeOK);swE.querySelectorAll("button").forEach(b=>b.disabled=!eyeOK)}
@@ -10705,18 +10744,18 @@ const cleanCC=n=>String(n||"").replace(/\s+/g," ").trim();
 function ccClick(e){const b=e.target.closest("[data-cc]");if(!b||!cc)return;const k=b.dataset.cc,v=b.dataset.v,A=cc.a;
   if(k==="lang"){if(v!==lang){try{localStorage.setItem("reo.authLang",v)}catch{}setLang(v)}return}
   if(k==="tab"){if(cc.tab!==v){cc.tab=v;AUD.sfx("click");ccRenderBody()}return}
-  if(k==="sex"){if(v===A.sex)return;const oldIdx=(APP_HAIRS[A.sex]||[]).indexOf(A.style);A.sex=v;A.style=APP_HAIRS[v][oldIdx>=0&&oldIdx<APP_HAIRS[v].length?oldIdx:0];if(!cc.touched.hc)A.hc=APP_DEF[v].hc;if(!cc.touched.ec)A.ec=APP_DEF[v].ec;AUD.sfx("click");ccRenderBody();return}
+  if(k==="sex"){if(v===A.sex)return;const D=appDef()[v],H=hairList(v),twin=v+A.style.slice(1),i=hairList(A.sex).indexOf(A.style);A.sex=v;A.style=isPainted()?(H.includes(twin)?twin:D.style):H[i>=0&&i<H.length?i:0];if(!cc.touched.hc)A.hc=D.hc;if(!cc.touched.ec)A.ec=D.ec;AUD.sfx("click");ccRenderBody();return}
   else if(k==="hair")A.style=v;
   else if(k==="hc"){A.hc=v;cc.touched.hc=true;AUD.sfx("click");ccSync();ccDrawThumbs();return}
-  else if(k==="face"){const was=APP_FACE_EYE.has(A.face||"normal"),now=APP_FACE_EYE.has(v);A.face=v;AUD.sfx("click");if(was!==now)ccRenderBody();else ccSync();return}
-  else if(k==="ec"){if(!APP_FACE_EYE.has(A.face||"normal"))return;A.ec=v;cc.touched.ec=true;AUD.sfx("click");ccSync();ccDrawThumbs();return}
+  else if(k==="face"){const was=eyeTintOK(A.face),now=eyeTintOK(v);A.face=v;AUD.sfx("click");if(was!==now)ccRenderBody();else ccSync();return}
+  else if(k==="ec"){if(!eyeTintOK(A.face))return;A.ec=v;cc.touched.ec=true;AUD.sfx("click");ccSync();ccDrawThumbs();return}
   else if(k==="skin"){A.skin=v;AUD.sfx("click");ccSync();ccDrawThumbs();return}
   else if(k==="suit"){A.suit=v}
   else if(k==="hat"){A.hat=v}
   else if(k==="pose")cc.pose=v;
   else if(k==="turn"){if(useMod25D())cc.dir=cc.dir>=5?1:6;else cc.dir=(cc.dir+ +v)%8}
   else if(k==="dice"){cc.name=CC_NAMES[Math.floor(Math.random()*CC_NAMES.length)];$("#ccName").value=cc.name}
-  else if(k==="rand"){const R=a=>a[Math.floor(Math.random()*a.length)];A.sex=R(["m","f"]);A.style=R(APP_HAIRS[A.sex]);A.hc=R(Object.keys(APP_HAIR));A.face=R(APP_FACES).id;A.ec=R(Object.keys(APP_EYE));A.skin=R(Object.keys(APP_SKIN));A.suit=R(APP_SUITS)[0];A.hat=R(APP_HATS);cc.touched={hc:true,ec:true};AUD.sfx("click");ccRenderBody();return}
+  else if(k==="rand"){const R=a=>a[Math.floor(Math.random()*a.length)];A.sex=R(["m","f"]);A.style=R(hairList(A.sex));A.hc=R(Object.keys(APP_HAIR));A.face=R(APP_FACES).id;A.ec=R(Object.keys(APP_EYE));A.skin=R(Object.keys(APP_SKIN));A.suit=R(APP_SUITS)[0];A.hat=R(APP_HATS);cc.touched={hc:true,ec:true};AUD.sfx("click");ccRenderBody();return}
   else if(k==="cancel"){closeCreator();return}
   else if(k==="go"){ccDone();return}
   AUD.sfx("click");ccSync();
@@ -10742,14 +10781,16 @@ function ccPx(x,X,Y,t2){const A=cc.a,job=PXJ[S.arch]||"beginner",hair=APP_HAIR[A
     if(cc._flipX==null)cc._flipX=wantDir;
     const diff=wantDir-cc._flipX;
     if(Math.abs(diff)>0.02){cc._flipX+=diff*0.24;if(Math.abs(cc._flipX)<0.1)cc._flipX=wantDir>0?0.1:-0.1}else cc._flipX=wantDir;
-    const prop=S.heroStyle==="chibi"?"chibi":"sd";
+    const isV2=isPainted();
+    if(isV2)window.MODRIG.loadPainted(S.arch);
+    const prop=isV2?"v2":(S.heroStyle==="chibi"?"chibi":"sd");
     const look=window.MODRIG.fromGameState({arch:S.arch,sex:A.sex,app:A,equip:S.equip,cos:S.cos&&S.cos.on,proportion:prop,gParseFn:gParse});
-    look.usePng=false;
+    look.usePng=isV2;
     look.slots.face="none";
     if(cc.mode==="new"||S.arch==="beginner"||cc.tab==="hat")look.slots.head=A.hat||"none";
     else if(cc.tab==="hair"||cc.tab==="face")look.slots.head="none";
     if(cc.tab==="suit"&&S.arch!=="beginner"){look.slots.body="tunic_beg";look.slots.leg="pants_trav"}
-    window.MODRIG.draw(x,X,Y,6.1,look,{time:t2,seed:0,poseId:"cc-preview",kind,phase:t2*8,dir:wantDir,flipX:cc._flipX});
+    window.MODRIG.draw(x,X,Y,isV2?8.6:6.1,look,{time:t2,seed:0,poseId:"cc-preview",kind,phase:t2*8,dir:wantDir,flipX:cc._flipX});
     return;
   }
   const kind=cc.pose==="walk"?"walk":t2%3.5<.14?"blink":"idle",i=kind==="walk"?Math.floor(t2*6)%4:0;
@@ -12513,7 +12554,7 @@ function clickAt(sx,sy){
   if(player.casting){const c=player.casting;S.sp=Math.min(spMax(),S.sp+(c.cost!=null?c.cost:Math.ceil(REOC.SK[c.id].sp*pd().spCost)));CD[c.id]=0;player.casting=null}
   for(const mo of liveMon().sort((a,b)=>(b.x+b.y)-(a.x+a.y))){const [mx,my]=P(mo.x,mo.y),d=MON[mo.type],sz=mSize(mo);
     if(Math.abs(wx-mx)<20*sz&&wy>my-d.h*sz-6&&wy<my+8){player.target=mo;player.chaseT=0;marker=null;return}}
-  for(const c of [...cur.npcs,...cur.wanderers].sort((a,b)=>(b.x+b.y)-(a.x+a.y))){const [cx,cy]=P(c.x,c.y),hw=c.npc?20:15,ht=c.npc?68:60;if(Math.abs(wx-cx)<hw&&wy>cy-ht&&wy<cy+8){
+  for(const c of [...cur.npcs,...cur.wanderers].sort((a,b)=>(b.x+b.y)-(a.x+a.y))){const [cx,cy]=P(c.x,c.y),hw=(c.npc?20:15)*CHAR_K,ht=(c.npc?68:60)*CHAR_K;if(Math.abs(wx-cx)<hw&&wy>cy-ht&&wy<cy+8){
     player.target=null;if(c.npc){talkTo(c);return}toast(`${c.name} · Lv ${c.lv}`);walkTo(player,Math.floor(c.x),Math.floor(c.y));setMarker(c.x,c.y);return}}
   for(const p of cur.portals){const [px,py]=P(p.x+.5,p.y+.5);if(Math.abs(wx-px)<30&&wy>py-72&&wy<py+14){player.target=null;walkTo(player,p.x,p.y);setMarker(p.x+.5,p.y+.5);return}}
   if(cur===town){const [kx,ky]=P(CRY[0],CRY[1]);if(((wx-kx)/200)**2+((wy-ky)/100)**2<1||(Math.abs(wx-kx)<70&&wy>ky-320&&wy<ky)){player.target=null;touchCrystal();return}}
@@ -12537,7 +12578,7 @@ const findPlayer=n=>town.wanderers.find(w=>w.name===n)||null;   // other players
 /* the character drawn under a screen point: you, an NPC or another player */
 function charAtScreen(sx,sy){
   const [wx,wy]=toWorld(sx,sy),list=[...cur.npcs,...cur.wanderers];if(!player.dead)list.push(player);
-  for(const c of list.sort((a,b)=>(b.x+b.y)-(a.x+a.y))){const [cx,cy]=P(c.x,c.y),hw=c.npc?20:16,top=c.npc?68:(c.sit?50:60);if(Math.abs(wx-cx)<hw&&wy>cy-top&&wy<cy+8)return c}
+  for(const c of list.sort((a,b)=>(b.x+b.y)-(a.x+a.y))){const [cx,cy]=P(c.x,c.y),hw=(c.npc?20:16)*CHAR_K,top=(c.npc?68:(c.sit?50:60))*CHAR_K;if(Math.abs(wx-cx)<hw&&wy>cy-top&&wy<cy+8)return c}
   return null;
 }
 function ctxItem(k,ic,label,o){o=o||{};return `<button class="ctx-i" role="menuitem" data-ctx="${k}"${o.dis?" disabled":""}>${svg(ic)}<span class="ctx-t">${label}${o.hint?`<small>${o.hint}</small>`:""}</span>${o.soon?`<span class="ctx-soon">${t("soon")}</span>`:""}</button>`}
@@ -12631,7 +12672,7 @@ town.wanderers.forEach((w,i)=>{w.hasParty=i%4===1;w.hasGuild=i%3===0});
 /* v24e: other players are drawn as pixel heroes: a job, a sex and the job's own colours each (shared frames), and their costumes (every third wears the wings; v24f: every Spellcaster carries the crystal staff;
    v24m: every Fighter carries the Death Warden's scythe and the 6th player wears the whole Death Warden set) */
 {const SX=["f","m","f","m","m","f","f","f","f","m","m","f"],JB=["support","fighter","caster","ranger","beginner"],WARDEN={head:"wardenHood",body:"wardenCloak",weapon:"wardenScythe",wing:"wardenChains"};
- town.wanderers.forEach((w,i)=>{const job=JB[(i*3+1)%5];w.px={job,sex:SX[i]||"m",hair:null,eye:null,cos:i===5?{...WARDEN}:Object.assign(i%3===0?{wing:"wingWhite"}:{},job==="caster"?{weapon:"staffCrystal"}:{},job==="fighter"?{weapon:"wardenScythe"}:{})}})}
+ town.wanderers.forEach((w,i)=>{const job=JB[(i*3+1)%5];w.px={job,n:i,gear:10*(1+(i*2+2+(i>5?2:0))%5),sex:SX[i]||"m",hair:null,eye:null,cos:i===5?{...WARDEN}:Object.assign(i%3===0?{wing:"wingWhite"}:{},job==="caster"?{weapon:"staffCrystal"}:{},job==="fighter"?{weapon:"wardenScythe"}:{})}})}
 const inMyParty=n=>!!(S.party&&S.party.members.some(m=>m.name===n));
 const guildCanInvite=()=>!!(S.guild&&(S.guild.rank==="master"||S.guild.rank==="officer"||S.guild.canInvite));
 const ptClean=s=>graphemes(String(s||"").replace(/\s+/g," ").trim()).slice(0,PT_NAME_MAX).join("");
@@ -12971,7 +13012,7 @@ function payArrows(n){const c=arrowCost()*n;if(!c)return true;
   S.sc-=c;if(S.idle&&S.sess)S.sess.arrowSc=(S.sess.arrowSc||0)+c;return true}
 /* an arrow in flight: arcs to the target and lands after `dur` s. o: {from:[x,y] start point instead of the player, t0: delay, spread} */
 function shootArrow(mo,dur,o){o=o||{};const f=o.from||[player.x,player.y];
-  fx.push({k:"arrow",x:f[0],y:f[1],tx:mo.x,ty:mo.y,m:mo,t:-(o.t0||0),d:dur,sc:arrowCost()>0,arc:o.arc==null?22:o.arc,z0:o.from?o.z0||40:26,c:o.c||null})}
+  fx.push({k:"arrow",x:f[0],y:f[1],tx:mo.x,ty:mo.y,m:mo,t:-(o.t0||0),d:dur,sc:arrowCost()>0,arc:o.arc==null?22:o.arc,z0:o.from?o.z0||40:Math.round(26*CHAR_K),c:o.c||null})}
 function basicAttack(mo){
   const d=pd(),b=d.basic||REOC.ARCH[S.arch].basic,x=player.x,y=player.y;
   const snap=S.arch==="beginner"&&b.kind==="phys"&&!d.ranged;   // v23d: the Beginner's basic swing is quicker and punchier
@@ -13065,10 +13106,10 @@ function physFlinch(){
 function damagePlayer(dmg,tag){
   AUD.sfx("hurt");
   { const rd=pd().ab&&pd().ab.red; if(rd)dmg=Math.round(dmg*(1-rd/100)); }
-  if(BF.shield>0){const a=Math.min(BF.shield,dmg);BF.shield-=a;dmg-=a;if(a>0)fx.push({k:"dmg",x:player.x,y:player.y,t:0,d:.8,txt:"-"+num(a),c:"#ffe9a0",ox:-14,h:62})}
+  if(BF.shield>0){const a=Math.min(BF.shield,dmg);BF.shield-=a;dmg-=a;if(a>0)fx.push({k:"dmg",x:player.x,y:player.y,t:0,d:.8,txt:"-"+num(a),c:"#ffe9a0",ox:-14,h:62+heroLift()})}
   if(player.sit)standUp(t("sit_hit"));
   if(dmg<=0)return;
-  S.hp-=dmg;player.hurtT=.4;fx.push({k:"dmg",x:player.x,y:player.y,t:0,d:.95,txt:(tag?tag+" ":"")+num(dmg),c:tag?"#ff9a5a":"#ff5a6a",big:!!tag,ox:(rnd()-.5)*24,h:52});
+  S.hp-=dmg;player.hurtT=.4;fx.push({k:"dmg",x:player.x,y:player.y,t:0,d:.95,txt:(tag?tag+" ":"")+num(dmg),c:tag?"#ff9a5a":"#ff5a6a",big:!!tag,ox:(rnd()-.5)*24,h:52+heroLift()});
   if(S.hp<=0){S.hp=0;die()}
 }
 /* v22: magic hits (Pyroclast Magus, magic skills) never miss and ignore armor: ATK x (1 - MDEF) - soft MDEF */
@@ -13077,7 +13118,7 @@ function monHit(mo){
   player.combatT=0;
   if(MON[mo.type].mag){damagePlayer(magDmg(mprof(mo).atk*(.85+.3*rnd()),pd()));return}
   const res=REOC.monHit(mprof(mo),pd(),rnd);
-  if(res.miss){fx.push({k:"dmg",x:player.x,y:player.y,t:0,d:.9,txt:t(res.lucky?"lucky":"miss"),c:res.lucky?"#ffe28a":"#c8c8d8",ox:(rnd()-.5)*24,h:52});return}
+  if(res.miss){fx.push({k:"dmg",x:player.x,y:player.y,t:0,d:.9,txt:t(res.lucky?"lucky":"miss"),c:res.lucky?"#ffe28a":"#c8c8d8",ox:(rnd()-.5)*24,h:52+heroLift()});return}
   damagePlayer(res.dmg);physFlinch();
   { const th=pd().ab&&pd().ab.th; if(th&&!mo.dead&&mo.dieT<=0){ mo.hp-=Math.max(1,Math.round(res.dmg*th/100)); if(mo.hp<=0)killMon(mo); } }
 }
@@ -13806,7 +13847,7 @@ function logOrbit(x,y){
   g.restore()}
 function timberCharge(x,y){
   const c=player.casting,u=Math.max(0,Math.min(1,1-c.t/c.total)),hx=x+player.dir*6,hy=y-58-u*10;   // the raised weapon
-  g.save();g.globalCompositeOperation="lighter";
+  g.save();g.translate(x,y);g.scale(CHAR_K,CHAR_K);g.translate(-x,-y);g.globalCompositeOperation="lighter";
   glow(hx,hy,(14+u*22)*(1+.08*Math.sin(T*40)),"rgba(255,190,80,"+(.35+u*.4).toFixed(2)+")");
   glow(x,y-28,34+u*14,"rgba(255,170,60,"+(.18+u*.25).toFixed(2)+")");   // body aura
   for(let k=0;k<8;k++){const ph=(T*1.6+hash(k,13))%1,ox=(hash(k,14)-.5)*34,h=10+u*16;   // gold flames rising round the body
@@ -13980,13 +14021,15 @@ function supFx(f,x,y,p){
     if(p>.55){const q=(p-.55)/.45;g.globalAlpha=1-q;g.strokeStyle="rgba(220,190,255,1)";g.lineWidth=3*(1-q)+1;g.beginPath();g.ellipse(x,y,20+q*56*s,(20+q*56*s)*.5,0,0,TAU);g.stroke()}
     return true}
   return false}
+const BODY_FX={healfx:1,rise:1,dome:1,tpout:1,tpin:1,accelfx:1,starfx:1};   // effects wrapped around a character: they grow with it
 function drawFx(f){
   if(f.t<0)return;const p=Math.max(0,f.t/f.d);
   const [x,y]=f.follow?P(player.x,player.y):P(f.x,f.y);
   g.save();g.globalCompositeOperation="lighter";
+  if(BODY_FX[f.k]||(f.k==="pillar"&&f.follow)){g.translate(x,y);g.scale(CHAR_K,CHAR_K);g.translate(-x,-y)}
   if(supFx(f,x,y,p)){}   // v22i Supporter effects
   else if(f.k==="spear"){   // v24j Slash: a gold lance of light shoots from the hero past the target, then thins and fades
-    const [tx,ty]=P(f.tx,f.ty),zz=30,ex=Math.min(1,p/.3),fd=p<.3?1:1-(p-.3)/.7,ax=x,ay=y-zz,bx=x+(tx-x)*ex,by=ty-zz+(1-ex)*0,ang=Math.atan2(by-ay,bx-ax),L=Math.hypot(bx-ax,by-ay),w=(7*fd+1.5);
+    const [tx,ty]=P(f.tx,f.ty),zz=30,ex=Math.min(1,p/.3),fd=p<.3?1:1-(p-.3)/.7,ax=x,ay=y-zz*CHAR_K,bx=x+(tx-x)*ex,by=ty-zz+(1-ex)*0,ang=Math.atan2(by-ay,bx-ax),L=Math.hypot(bx-ax,by-ay),w=(7*fd+1.5);
     g.save();g.translate(ax,ay);g.rotate(ang);
     const gr=g.createLinearGradient(0,0,L,0);gr.addColorStop(0,"rgba(242,160,58,0)");gr.addColorStop(.55,"rgba(255,216,74,"+(.8*fd).toFixed(2)+")");gr.addColorStop(1,"rgba(255,255,255,"+fd.toFixed(2)+")");
     g.fillStyle=gr;g.beginPath();g.moveTo(0,-w*.4);g.lineTo(L-16,-w);g.lineTo(L+8,0);g.lineTo(L-16,w);g.lineTo(0,w*.4);g.closePath();g.fill();   // the shaft and its spearhead
@@ -13996,12 +14039,12 @@ function drawFx(f){
   else if(f.k==="dashfx"){   // v24j Slash dash: a gold trail on the ground and afterglow puffs along the path
     const [tx,ty]=P(f.tx,f.ty),q=Math.min(1,p/.32),a=1-p,hx=x+(tx-x)*q,hy=y+(ty-y)*q;
     g.globalAlpha=a*.8;g.strokeStyle="#ffd84a";g.lineWidth=6*a+1;g.lineCap="round";line([x,y],[hx,hy]);g.strokeStyle="#fff6d0";g.lineWidth=2*a+.5;line([x,y-2],[hx,hy-2]);
-    for(let i=0;i<4;i++){const k=i/4*q,px=x+(tx-x)*k,py=y+(ty-y)*k;g.globalAlpha=a*(.25+.15*i);ell(px,py-26,11,22,"rgba(255,226,140,1)")}   // afterimages of the body
+    for(let i=0;i<4;i++){const k=i/4*q,px=x+(tx-x)*k,py=y+(ty-y)*k;g.globalAlpha=a*(.25+.15*i);ell(px,py-26*CHAR_K,11*CHAR_K,22*CHAR_K,"rgba(255,226,140,1)")}   // afterimages of the body
     for(let i=0;i<6;i++){const k=hash(i,71)*q,px=x+(tx-x)*k,py=y+(ty-y)*k-8-hash(i,72)*44;g.globalAlpha=a;g.strokeStyle="rgba(255,250,220,1)";g.lineWidth=1.5;const dl=Math.hypot(tx-x,ty-y)||1;line([px,py],[px-(tx-x)/dl*18,py-(ty-y)/dl*18])}}
   else if(f.k==="slashflash"){   // v24j Slash impact: a 4-point star flash on the target
     const e=1-Math.pow(1-p,2);g.globalAlpha=1-p;glow(x,y-f.h,40*(1-p)+10,"rgba(255,236,150,.9)");star4(x,y-f.h,(16+e*26),p*1.5,"#fffbe8")}
   else if(f.k==="ring"){g.strokeStyle=f.c;g.globalAlpha=1-p;g.lineWidth=4*(1-p)+1;g.beginPath();g.ellipse(x,y,f.r*p,f.r*p*.5,0,0,TAU);g.stroke()}
-  else if(f.k==="crumble"){const [px,py0]=P(player.x,player.y),py=py0-30,tt=f.t,HOME=.55;g.globalCompositeOperation="source-over";   // solid shards keep the monster colour; only the trails glow
+  else if(f.k==="crumble"){const [px,py0]=P(player.x,player.y),py=py0-30*CHAR_K,tt=f.t,HOME=.55;g.globalCompositeOperation="source-over";   // solid shards keep the monster colour; only the trails glow
     for(const q of f.ps){
       const e=Math.min(1,tt/q.t1),ee=1-Math.pow(1-e,3),fl=Math.sin(tt*7+q.fl)*5*ee;   // scatter outward, float up, flutter
       const sx=x+q.ox+Math.cos(q.a)*q.R*ee+fl,sy=y-q.z0+Math.sin(q.a)*q.R*.5*ee-q.up*ee;
@@ -14059,7 +14102,7 @@ function drawFx(f){
     for(let i=0;i<9;i++){const an=hash(i,f.seed+1)*TAU,d=20+p*46*(.6+hash(i,2)*.6),rr=(5+hash(i,3)*6)*(.6+p);ell(x+Math.cos(an)*d,y+Math.sin(an)*d*.5-p*10,rr,rr*.6,"rgba(176,150,120,"+(.55*(1-p)).toFixed(2)+")")}}
   else if(f.k==="sqarea"){const a=Math.min(1,p*6)*(1-Math.max(0,p-.8)*5),r=f.r,c=[[f.x-r,f.y-r],[f.x+r,f.y-r],[f.x+r,f.y+r],[f.x-r,f.y+r]].map(q=>P(q[0],q[1]));   // v20.18 square area on the ground (5x5 / 7x7)
     g.globalAlpha=.35*a;g.fillStyle=f.c;g.beginPath();c.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fill();g.globalAlpha=.9*a;g.strokeStyle=f.c;g.lineWidth=2;g.setLineDash([6,4]);g.stroke();g.setLineDash([])}
-  else if(f.k==="float"){g.globalCompositeOperation="source-over";g.globalAlpha=1-p*p;g.font=`600 13px ${FONT}`;g.textAlign="center";g.textBaseline="middle";g.lineWidth=3;g.strokeStyle="rgba(20,10,30,.8)";const yy=y-70-(f.oy||0)-p*30;g.strokeText(f.txt,x,yy);g.fillStyle=f.c;g.fillText(f.txt,x,yy)}
+  else if(f.k==="float"){g.globalCompositeOperation="source-over";g.globalAlpha=1-p*p;g.font=`600 13px ${FONT}`;g.textAlign="center";g.textBaseline="middle";g.lineWidth=3;g.strokeStyle="rgba(20,10,30,.8)";const yy=y-70-heroLift()-(f.oy||0)-p*30;g.strokeText(f.txt,x,yy);g.fillStyle=f.c;g.fillText(f.txt,x,yy)}
   else if(f.k==="hfx"){g.globalCompositeOperation="source-over";g.globalAlpha=1;hfxDraw(f,x,y-(f.z||0))}
   else if(f.k==="dmg"&&f.pop){g.globalCompositeOperation="source-over";
     const e=1-Math.pow(1-p,3),c=!!f.crit,ph=(a,b)=>(p-a)/(b-a);let sc,rot=0;
@@ -14248,7 +14291,7 @@ function render(){
   for(const mo of cur.monsters)if(mo.tele&&!mo.dead)drawTele(mo);
   const list=[];
   for(const o of cur.statics)if(o.sx>vx0-200-(o.cull||0)*.4&&o.sx<vx1+200+(o.cull||0)*.4&&o.sy>vy0-40-(o.cull?120:0)&&o.sy<vy1+(o.cull||260))list.push(o);
-  for(const c of chars()){const [sx,sy]=P(c.x,c.y);if(sx>vx0-40&&sx<vx1+40&&sy>vy0-20&&sy<vy1+90)list.push({kind:"char",c,k:c.x+c.y,sx,sy})}
+  for(const c of chars()){const [sx,sy]=P(c.x,c.y);if(sx>vx0-90&&sx<vx1+90&&sy>vy0-20&&sy<vy1+170)list.push({kind:"char",c,k:c.x+c.y,sx,sy})}
   for(const mo of cur.monsters){if(mo.dead)continue;const [sx,sy]=P(mo.x,mo.y);if(sx>vx0-120&&sx<vx1+120&&sy>vy0-20&&sy<vy1+240)list.push({kind:"mon",c:mo,k:mo.x+mo.y,sx,sy})}
   if(scnOn())for(const n of scnNodes()){const [sx,sy]=P(n.x,n.y);if(sx>vx0-40&&sx<vx1+40&&sy>vy0-20&&sy<vy1+90)list.push({kind:"scn",n,k:n.x+n.y,sx,sy})}
   list.sort((a,b)=>a.k-b.k);
@@ -14262,7 +14305,7 @@ function render(){
       case "scn":drawScn(o);break;
       case "char":{const c=o.c;let sx=o.sx,sy=o.sy;
         if(c.me&&c.lunge>0&&c.target){const [tx,ty]=P(c.target.x,c.target.y),u=1-c.lunge/(c.lungeD||.2),l=(c.lungeD<.2?(u<.3?Math.sin(u/.3*Math.PI/2):Math.cos((u-.3)/.7*Math.PI/2)):Math.sin(u*Math.PI))*(c.lungeL||7),d=Math.hypot(tx-sx,ty-sy)||1;sx+=(tx-sx)/d*l;sy+=(ty-sy)/d*l}
-        if(c.me&&c.dead&&!heroDeath()){g.save();g.globalAlpha=.65;g.translate(sx,sy-4);g.rotate(-1.35*c.dir);drawChibi(c,0,0);g.restore()}else drawChibi(c,sx,sy);break}
+        if(c.me&&c.dead&&!heroDeath()){g.save();g.globalAlpha=.65;g.translate(sx,sy-4);g.rotate(-1.35*c.dir);drawChibi(c,0,0,CHAR_K);g.restore()}else drawChibi(c,sx,sy,CHAR_K);break}
     }
   }
   for(const f of fx)drawFx(f);
@@ -14277,11 +14320,11 @@ function render(){
       const col=mo.boss?"#ffb0a0":mo.elite?"#ffd76a":lv<=S.lv-3?"#9be7a0":lv>S.lv+2?"#ff9a9a":"#ffffff";const lbl=`${mo.boss?"◆ "+t("boss")+" ":mo.elite?"★ "+t("elite")+" ":""}${t(d.nameK)} Lv${lv}`,ly=o.sy+12+(mo.elite||mo.boss?4:0);nameTag(o.sx,ly,lbl,col,mo.boss?13:mo.elite?11.5:10.5);
       const ew=g.measureText(lbl).width;ell(o.sx-ew/2-7,ly,3.4,3.4,ELC[REOC.MONC[mo.type].elem]||"#ccc");g.strokeStyle="rgba(10,12,26,.85)";g.lineWidth=1;g.stroke()}
     else if(o.kind==="char"){const c=o.c;
-      if(c.npc){const py=TOWN_NPC.PLATE_Y[c.id]||100;npcPlate(o.sx,o.sy-py,t(c.nameK),t("npcr_"+c.id),"#ffd76a");if(talkNpc.has(c.id)||(c.id==="helper"&&S.arch==="beginner"&&S.jlv>=10&&hasBasic("arch")&&!S.q.arch))questMark(o.sx,o.sy-py-38)}
-      else if(c.me){titleTag(o.sx,o.sy+14,titleOn()?t(TITLES[S.title][0]):"",c.name,"#ffffff",11.5);if(BF.logging>0&&!c.dead)logOrbit(o.sx,o.sy);if(BF.accel>0&&!c.dead)accelAura(o.sx,o.sy);if(BF.star>0&&!c.dead)starAura(o.sx,o.sy);if(c.status&&c.sit&&!c.dead)statusPlate(o.sx,o.sy-74,c.status);if(player.casting&&!c.dead){if(player.casting.id==="fire_bolt")fireRune(o.sx,o.sy);if(player.casting.id==="timber")timberCharge(o.sx,o.sy);if(player.casting.id==="logging")logCharge(o.sx,o.sy);castBar(o.sx,o.sy-(S.idle?96:82))}if(scnG&&!c.dead)scnBar(o.sx,o.sy-82);
-        if(S.idle&&!c.dead){g.font=`600 9px ${FONT}`;rr(o.sx-17,o.sy-78,34,14,7);g.fillStyle="rgba(63,198,168,.92)";g.fill();g.fillStyle="#04261d";g.textAlign="center";g.textBaseline="middle";g.fillText(t("auto"),o.sx,o.sy-70.5)}}
+      if(c.npc){const py=(TOWN_NPC.PLATE_Y[c.id]||100)+charLift(c);npcPlate(o.sx,o.sy-py,t(c.nameK),t("npcr_"+c.id),"#ffd76a");if(talkNpc.has(c.id)||(c.id==="helper"&&S.arch==="beginner"&&S.jlv>=10&&hasBasic("arch")&&!S.q.arch))questMark(o.sx,o.sy-py-38)}
+      else if(c.me){titleTag(o.sx,o.sy+14,titleOn()?t(TITLES[S.title][0]):"",c.name,"#ffffff",11.5);if(BF.logging>0&&!c.dead)atBody(o.sx,o.sy,logOrbit);if(BF.accel>0&&!c.dead)atBody(o.sx,o.sy,accelAura);if(BF.star>0&&!c.dead)atBody(o.sx,o.sy,starAura);if(c.status&&c.sit&&!c.dead)statusPlate(o.sx,o.sy-74-heroLift(),c.status);if(player.casting&&!c.dead){if(player.casting.id==="fire_bolt")atBody(o.sx,o.sy,fireRune);if(player.casting.id==="timber")timberCharge(o.sx,o.sy);if(player.casting.id==="logging")atBody(o.sx,o.sy,logCharge);castBar(o.sx,o.sy-(S.idle?96:82)-heroLift())}if(scnG&&!c.dead)scnBar(o.sx,o.sy-82-heroLift());
+        if(S.idle&&!c.dead){g.font=`600 9px ${FONT}`;const ay=o.sy-78-heroLift();rr(o.sx-17,ay,34,14,7);g.fillStyle="rgba(63,198,168,.92)";g.fill();g.fillStyle="#04261d";g.textAlign="center";g.textBaseline="middle";g.fillText(t("auto"),o.sx,ay+7.5)}}
       else nameTag(o.sx,o.sy+14,c.name,inMyParty(c.name)?"#8ec0ff":"#bfe3ff");   // party members get the party colour
-      if(c.bubble)bubble(o.sx,o.sy-(c.me&&S.idle?84:c.me&&c.status&&c.sit?104:68),typeof c.bubble.txt==="string"?c.bubble.txt:PT(c.bubble.txt));
+      if(c.bubble)bubble(o.sx,o.sy-(c.me&&S.idle?84:c.me&&c.status&&c.sit?104:68)-charLift(c),typeof c.bubble.txt==="string"?c.bubble.txt:PT(c.bubble.txt));
     }
   }
   g.setTransform(dpr,0,0,dpr,0,0);
@@ -14724,7 +14767,7 @@ function winSig(id){
     case "quest":return JSON.stringify(S.q)+"|"+S.pins.join();
     case "social":return socTab+"|"+(S.friends||[]).join()+"|"+frArm+"|"+ptArm+"|"+ptRen+"|"+S.lv+"|"+JSON.stringify(S.party)+"|"+JSON.stringify(S.guild);
     case "shop":return [S.sc,S.y,S.la,shopTab,S.invPacks,SHOP.map(([k])=>S.inv[k]).join(),JSON.stringify(S.cos||0),Object.keys(COS).map(cosBag).join()].join("|");
-    case "set":return [S.sound,S.music,S.vip,S.autoIdle,S.gfx,S.townArt,S.look,lang,layoutMode,zIdx,S.gm,S.pxHero,setTab,Math.floor(lastSave/30000)].join("|");
+    case "set":return [S.sound,S.music,S.vip,S.autoIdle,S.gfx,S.heroStyle,S.townArt,S.look,lang,layoutMode,zIdx,S.gm,S.pxHero,setTab,Math.floor(lastSave/30000)].join("|");
     case "idleset":return [S.vip,S.arch,lang,cur.id,basicLv(),isTab,JSON.stringify(isPick)].join("|");
     case "skinfo":return skSel+"|"+(skSel?skLearned(skSel):0)+"|"+S.arch+"|"+lang+"|"+_pdKey;
     case "itemdet":{const e=detEntry();return e?[e.id,e.ref,e.qty,S.inv.refine_ore,JSON.stringify(e.roll)].join("|"):"x"}
@@ -15406,7 +15449,7 @@ WIN.set=()=>{
   const tabs=`<div class="seg set-tabs">${[["gfx","set_t_gfx"],["snd","set_t_snd"],["oth","set_t_oth"],["acc","set_t_acc"]].map(([k,n])=>`<button class="${setTab===k?"on":""}" data-act="settab" data-v="${k}">${t(n)}</button>`).join("")}</div>`;
   let body="";
   if(setTab==="gfx")body=sRow(t("set_ui"),t("set_ui_d"),sSeg([["system",t("ui_sys")],["light",t("ui_light")],["dim",t("ui_dim")]],S.uiMode,"uimode"))
-    +sRow(t("set_hero"),t("set_hero_d"),sSeg([["sd",t("hero_sd")],["chibi",t("hero_chibi")],["pixel",t("hero_pixel")]],S.heroStyle||"sd","herostyle"))
+    +sRow(t("set_hero"),t("set_hero_d"),sSeg([["sd",t("hero_sd")],["chibi",t("hero_chibi")],["v2",t("hero_v2")],["pixel",t("hero_pixel")]],S.heroStyle||"sd","herostyle"))
     +sRow(t("set_townart"),t("set_townart_d"),sSeg([["cur",t("ta_cur")],["deco",t("ta_deco")],["lowpoly",t("ta_lowpoly")],["origami",t("ta_origami")]],S.townArt||"cur","townart"))
     +sRow(t("set_gfx"),t("set_gfx_d"),sSeg([["hi",t("gfx_hi")],["lo",t("gfx_lo")]],S.gfx,"gfx"))
     +sRow(t("layout"),t("set_lay_d"),sSeg([["auto",t("lay_auto")],["h",t("lay_h")],["v",t("lay_v")]],layoutMode,"lay"))
@@ -15439,7 +15482,7 @@ function winClick(e){if(_lpEat){_lpEat=false;return}const b=e.target.closest("[d
   if(/^is(tab|v|arch|slot|pick|pickx|picklv|pickclr)?$/.test(a)){isClick(a,b);return}
   if(a==="uimode"){S.uiMode=b.dataset.v;applyUiMode();renderWin();save()}
   else if(a==="townart"){S.townArt=b.dataset.v;TA.set(S.townArt);renderWin();save()}
-  else if(a==="herostyle"){S.heroStyle=b.dataset.v;drawAvatar();drawDoll();renderWin();save()}
+  else if(a==="herostyle"){S.heroStyle=b.dataset.v;if(S.heroStyle==="v2"&&window.MODRIG)window.MODRIG.loadBeginnerV2();drawAvatar();drawDoll();renderWin();save()}
   else if(a==="nav")navTo(b.dataset.w);
   else if(a==="invpage"){invPage[invTab]=Math.max(0,(invPage[invTab]|0)+ +b.dataset.d);renderWin()}
   else if(a==="invsort"){const order=invTab==="gear"?["name","rarity","price"]:["name","price"];const i=order.indexOf(invSortMode);invSortMode=order[(i+1)%order.length];sortInventory(invSortMode);renderWin();save()}
@@ -15915,6 +15958,7 @@ function drawAvatar(){const c=$("#av"),a=c.getContext("2d");a.setTransform(1,0,0
     g=old;return;
   }
   if(!(heroOn()&&drawHero({f8:0,moving:false,phase:0,seed:0},64,238,3.3,{noShadow:1,still:1,noWing:1})))drawChibi({pal:PAL.player,dir:1,back:false,moving:false,phase:0,seed:0},64,190,3.05);g=old}
+if(window.MODRIG&&window.MODRIG.onPartLoad){let _ptTimer=0;window.MODRIG.onPartLoad(()=>{clearTimeout(_ptTimer);_ptTimer=setTimeout(()=>{drawAvatar();drawDoll();if(cc)ccDrawThumbs()},40)})}
 
 /* ================= boot ================= */
 let saved=loadSave();
@@ -15933,7 +15977,7 @@ try{if(saved){
   {const st={};for(const k of REOC.STATS)st[k]=Math.max(1,Math.min(99,Math.floor(+(S.stats&&S.stats[k])||1)));S.stats=st}
   if(typeof S.autoStat!=="boolean")S.autoStat=true;
   if(typeof S.autoIdle!=="boolean")S.autoIdle=true;
-  S.app=appClean(S.app);if(S.look==="new")S.look="male";if(!["custom","male","female"].includes(S.look))S.look="custom";S.pxHero=true;if(!["sd","chibi","pixel"].includes(S.heroStyle))S.heroStyle="sd";if(!["cur","deco","lowpoly","origami"].includes(S.townArt))S.townArt="cur";TA.set(S.townArt);
+  S.app=appClean(S.app);if(S.look==="new")S.look="male";if(!["custom","male","female"].includes(S.look))S.look="custom";S.pxHero=true;if(S.heroStyle==="origami")S.heroStyle="v2";if(!["sd","chibi","v2","pixel"].includes(S.heroStyle))S.heroStyle="sd";if(S.heroStyle==="v2"&&window.MODRIG)window.MODRIG.loadBeginnerV2();if(!["cur","deco","lowpoly","origami"].includes(S.townArt))S.townArt="cur";TA.set(S.townArt);
   cosMigrate();
   sanitizeGear();
   if(S.autoStat||REOC.spent(S.stats)>REOC.statPointsTotal(Math.max(1,Math.floor(+S.lv||1))))S.stats=REOC.autoStats(S.arch,Math.max(1,Math.floor(+S.lv||1)));
