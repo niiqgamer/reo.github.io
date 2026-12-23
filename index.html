@@ -3006,7 +3006,7 @@ function simulate(arch,lv,monKeys,opt){
       x.atkCd-=dt;if(x.atkCd<=0){x.atkCd=x.aspd;const res=monHit(x,d,r);if(!res.miss){let dmg=res.dmg;if(shield>0){const a=Math.min(shield,dmg);shield-=a;dmg-=a}hp-=dmg;taken+=dmg}}}
     if(hp<=0){deaths++;hp=d.maxHP;sp=d.maxSP;momentum=0;shield=0;zone=0;wait=20;casting=null;pending=[];spawn();continue}
     // player
-    if(d.type==="MELEE"&&m.dist>d.range){m.dist=Math.max(d.range,m.dist-4.32*dt);continue}   // v23: player walk speed 4.32 tiles/s
+    if(d.type==="MELEE"&&m.dist>d.range){m.dist=Math.max(d.range,m.dist-4.968*dt);continue}   // v26b: player walk speed, same as PLAYER_SPEED
     if(casting){casting.t-=dt;if(casting.t<=0){const c=casting;casting=null;doSkill(c.id,tgt(),c.lv)}continue}
     swing-=dt;
     const near=mobs.filter(x=>x.hpNow>0&&x.dist<=2.5).length;
@@ -5802,7 +5802,7 @@ const PAL={
 };
 const NARVIS_AT=[41.5,57.5];
 function mk(o){return Object.assign({x:0,y:0,path:[],speed:3,moving:false,phase:0,dir:1,back:false,seed:Math.random()*9,bubble:null,onArrive:null,wait:0},o)}
-const PLAYER_SPEED=4.32;   // v23: walk speed in tiles/s (was 3.6, +20%)
+const PLAYER_SPEED=4.968;   // v26b: walk speed in tiles/s (v23: 4.32, +15%)
 const player=mk({x:TOWN_SPAWN[0],y:TOWN_SPAWN[1],name:(AUTH.session&&AUTH.session.charName)||"Arin",pal:PAL.player,speed:PLAYER_SPEED,me:true,target:null,atkCd:0,chaseT:0,lunge:0,combatT:99,manualT:0,dead:false,guardT:0});
 town.npcs=[
  mk({id:"lumi",x:55.5,y:43.5,nameK:"n_lumi",pal:PAL.lumi,dir:-1,npc:true}),
@@ -14455,7 +14455,8 @@ function moveChar(c,dt){
   if(!c.path.length){c.moving=false;return}
   const [tx,ty]=c.path[0],dx=tx-c.x,dy=ty-c.y,d=Math.hypot(dx,dy),st=c.speed*dt;
   const sdx=dx-dy,sdy=dx+dy;if(Math.abs(sdx)+Math.abs(sdy)>.01){c.dir=sdx>=0?1:-1;c.back=sdy<-.3*Math.abs(sdx);face8(c,dx,dy)}
-  if(d<=st){c.x=tx;c.y=ty;c.path.shift();if(!c.path.length){c.moving=false;const f=c.onArrive;c.onArrive=null;if(f)f();return}}
+  if(d<=st){c.x=tx;c.y=ty;c.path.shift();if(!c.path.length){c.moving=false;const f=c.onArrive;c.onArrive=null;if(f)f();return}
+    if(c.me&&st>d){c.phase+=d*3.2;moveChar(c,dt-d/c.speed);return}}   // v26b: the player spends the rest of the step on the next tile, so the real speed matches PLAYER_SPEED at any frame rate
   else{c.x+=dx/d*st;c.y+=dy/d*st}
   c.moving=true;c.phase+=dt*c.speed*3.2;
 }

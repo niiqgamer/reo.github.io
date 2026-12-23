@@ -1,6 +1,6 @@
 # REO (Rare Earth Online): Docs Index
 
-> Synced with `index.html` v26a. Read `REO-INSTRUCTIONS.md` first; it is the rulebook.
+> Synced with `index.html` v26c. Read `REO-INSTRUCTIONS.md` first; it is the rulebook.
 
 ## Core
 | File | What it covers |
@@ -50,6 +50,13 @@
 - Gates: Geosyncline needs Base Lv 25+ and CP 2,000+; Ruins needs Base Lv 30+ and CP 3,000+; Ashfall Ruins needs Base Lv 40+ and CP 6,000+.
 - Equipment: 12 gear types (14 worn positions) × 5 rarities × tiers (Beginner Lv 1 and 10; archetypes Lv 10–50 in steps of 10) = **1,320** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
+
+## Changes in v26c
+- **Painted Beginner hats 10% smaller** (6% on the two widest hairstyles, long wavy and home bun). New `V2_HAT_SCALE` in `modular-rig.js`; the brim stays just above the eyes. Applies in the game, the portrait and the character creator. SD, Chibi and Pixel hats are unchanged. Details: `PIXEL-HEROES.md`.
+
+## Changes in v26b
+- **Walk speed +15%.** The player walks at **4.968 tiles/s** (was 4.32), `PLAYER_SPEED`. Accelerator (+25%) and Soaked (×0.65) still multiply it. The idle simulator uses the same speed. Monsters and other townspeople are unchanged.
+- **No distance lost at tile centers.** `moveChar` used to drop the rest of the frame's step at every path point, so at 60 fps the player really walked about 4.29 tiles/s (and would have reached only 4.62 now). The player now carries that step on to the next tile, so the real speed is 4.968 at any frame rate.
 
 ## Changes in v26a
 - **Three painted Beginner hats** in the character creator's Hat tab: Yellow School Hat, Sky Blue Cap and Camouflage Bucket Hat (art in `modular/headgears/`). They replace the code-drawn hats in the Painted style and are oversized on purpose, pulled down to just above the eyes. Short hairstyles wear a slightly smaller hat (6–15%), because they do not fill the full size. Hair under the hat is hidden, so all 21 hairstyles fit. Cut by the new `modular/slice-hats.js` into `modular/parts/beginner_v2/hat/` (3 files, ~185 KB, loaded when first needed).
