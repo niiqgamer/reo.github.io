@@ -20,6 +20,8 @@ First hunting map, reached through the **east gate portal** of Gadolinium.
 
 98 × 98 tiles (the original 49 × 49 layout scaled 2×; props keep their size, 3× monsters, 2 Elites per kind; portals sit 2 tiles from the map edge), alien meadow (teal grass, glowing flowers), winding dirt paths, two glowing pools, giant mushrooms, crystal clusters, mossy rocks, teal-canopy forest edge.
 
+**Origami look (v26d, Settings > Graphic > Map art):** mid-teal ground sheets, sand-coloured kraft path, blue-green pleated pools with paper lily pads, teal and violet umbrella mushrooms, green and teal fir and dome trees. Same tiles, blocks and spawns as the normal look.
+
 ## 3. Monsters (passive — they never attack first)
 
 **Packs (v21c):** besides the scattered monsters, the map has 3 packs, one per kind (Lumite ×6, Crawlix ×5, Oculoth ×4, normal monsters, no Elites). Each pack gathers within 2.5 tiles of a centre picked at load inside that kind's zone (at least 8 tiles from portals, 14 tiles from the other packs), wanders only 3 tiles around it and respawns next to it. When one member is hit or spots you, every member within 10 tiles charges too.

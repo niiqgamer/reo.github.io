@@ -7169,13 +7169,16 @@ function drawCached(key,ax,ay,rxL,rxR,ryT,ryB,bakeFn,sc=1){
 }
 
 /* ================= v25f town art styles: Current / Art Deco / Low-poly / Origami =================
-   Gadolinium can be drawn in four styles (Settings > Graphic > Town art). "cur" is the normal look.
+   Gadolinium can be drawn in four styles (Settings > Graphic > Map art). "cur" is the normal look.
+   v26d: Origami also covers every field (ORI.FP holds one paper palette per field); Art Deco and Low-poly are town only.
    Low-poly and Origami are built as small 3D triangle meshes from the town map (m.B, m.statics, tiles)
    and rasterised once when the town loads: the ground (with baked sun shadows and contact shade) goes into
    the normal ground chunks, every building / prop becomes a cached sprite drawn in the usual depth order.
-   Art Deco is drawn with canvas 2D. Portals, warning signs, NPCs and characters keep the normal look. */
-const TA={spr:Object.create(null),style:"cur"};
-TA.on=m=>m&&m.id==="town"&&TA.style!=="cur";
+   Art Deco is drawn with canvas 2D. Every map keeps its own sprites and state (TA.of). Portals, warning signs, NPCs and characters keep the normal look. */
+const TA={style:"cur",st:Object.create(null)};
+/* per-map state: sprites, the style they were built in, the compressed ground copy, and a flag after a failed build */
+TA.of=m=>TA.st[m.id]||(TA.st[m.id]={ver:0,spr:Object.create(null),built:"",gcache:null,fail:0});
+TA.on=m=>!!m&&TA.style!=="cur"&&(m.id==="town"||(TA.style==="origami"&&!!TA.ORI.FP[m.id]))&&!TA.of(m).fail;
 {
 const SXY=45.25,SZ=1/.866;TA.SXY=SXY;TA.SZ=SZ;
 const hex=h=>{const n=parseInt(h.slice(1),16);return [(n>>16)/255,(n>>8&255)/255,(n&255)/255]};
@@ -7241,13 +7244,13 @@ L.lit=(SM,mx,my,mz,N)=>{const qx=mx+N[0]*2.5,qy=my+N[1]*2.5,qz=mz+N[2]*2.5;const
 const L=TA.L,{norm,cross,dot,sub,toM,vn3,H3,SXY,SZ}=L;
 /* paper grain field for near-horizontal ground: 1024² metric texels, tiled; channels cloud, fibre (x), fibre (y), tooth */
 let GF=null;
-L.grainField=()=>{if(GF)return GF;const n=1024,A=new Uint8Array(n*n),B=new Uint8Array(n*n),C=new Uint8Array(n*n),D=new Uint8Array(n*n);
-  for(let y=0;y<n;y++)for(let x=0;x<n;x++){const i=y*n+x;const X=x,Y=y,Z=7;
+L.grainField=function*(){if(GF)return GF;const n=1024,A=new Uint8Array(n*n),B=new Uint8Array(n*n),C=new Uint8Array(n*n),D=new Uint8Array(n*n);
+  for(let y=0;y<n;y++){if((y&7)===7)yield;for(let x=0;x<n;x++){const i=y*n+x;const X=x,Y=y,Z=7;
     const cloud=vn3(X/16,Y/16,Z)*.6+vn3(X/5,Y/5,Z+3)*.4;
     const fa=vn3(X*.05,Y*.9,Z),fa2=vn3(X*.085+31,Y*1.53+7,Z),fb=vn3(X*.9,Y*.05,Z+11),fb2=vn3(X*1.53+5,Y*.085+19,Z+11);
     const fibA=Math.max(0,fa-.6)*2.8+Math.max(0,fa2-.68)*2.4-Math.max(0,.3-fa)*.9,fibB=Math.max(0,fb-.6)*2.8+Math.max(0,fb2-.68)*2.4-Math.max(0,.3-fb)*.9;
     const tooth=H3(Math.floor(X*1.6),Math.floor(Y*1.6),9)*.55+vn3(X*.8,Y*.8,Z+5)*.45;
-    A[i]=Math.round(cloud*255);B[i]=Math.round((fibA+.3)/1.6*255);C[i]=Math.round((fibB+.3)/1.6*255);D[i]=Math.round(tooth*255)}
+    A[i]=Math.round(cloud*255);B[i]=Math.round((fibA+.3)/1.6*255);C[i]=Math.round((fibB+.3)/1.6*255);D[i]=Math.round(tooth*255)}}
   return GF={n,A,B,C,D}};
 L.rastG=function*(tris,o){
   const SS=o.SS||1,W=o.w,H=o.h,w=W*SS,h=H*SS,k=o.sc*SS,X0=o.X0,Y0=o.Y0;
@@ -7256,8 +7259,8 @@ L.rastG=function*(tris,o){
   for(let t=0;t<nT;t++){const T=tris[t],A=toM(T.a),B=toM(T.b),C=toM(T.c);let N=norm(cross(sub(B,A),sub(C,A)));if(dot(N,V)<0)N=[-N[0],-N[1],-N[2]];nrm[t*3]=N[0];nrm[t*3+1]=N[1];nrm[t*3+2]=N[2];
     const j=T.o.jit??o.jit??.03,cx=(T.a[0]+T.b[0]+T.c[0])/3,cy=(T.a[1]+T.b[1]+T.c[1])/3,cz=(T.a[2]+T.b[2]+T.c[2])/3,r=(H3(Math.round(cx*97),Math.round(cy*97),Math.round(cz*7))-.5)*2*j;
     base[t*3]=T.col[0]*(1+r);base[t*3+1]=T.col[1]*(1+r);base[t*3+2]=T.col[2]*(1+r);emit[t]=T.o.emit||0;lamb[t]=Math.max(0,dot(N,Lv));gd[t]=T.o.gd??0;
-    const P3=[T.a,T.b,T.c];for(let q=0;q<3;q++){const p=P3[q];sc[t*9+q*3]=((p[0]-p[1])*32-X0)*k;sc[t*9+q*3+1]=((p[0]+p[1])*16-p[2]-Y0)*k;sc[t*9+q*3+2]=p[0]+p[1]+p[2]/32}}
-  const zb=new Float32Array(w*h).fill(-1e9),id=new Int32Array(w*h).fill(-1);
+    const P3=[T.a,T.b,T.c];for(let q=0;q<3;q++){const p=P3[q];sc[t*9+q*3]=((p[0]-p[1])*32-X0)*k;sc[t*9+q*3+1]=((p[0]+p[1])*16-p[2]-Y0)*k;sc[t*9+q*3+2]=p[0]+p[1]+p[2]/32}if((t&1023)===1023)yield}
+  yield;const zb=new Float32Array(w*h).fill(-1e9),id=new Int32Array(w*h).fill(-1);yield;
   for(let t=0;t<nT;t++){const q=t*9;const x0=sc[q],y0=sc[q+1],d0=sc[q+2],x1=sc[q+3],y1=sc[q+4],d1=sc[q+5],x2=sc[q+6],y2=sc[q+7],d2=sc[q+8];
     const area=(x1-x0)*(y2-y0)-(x2-x0)*(y1-y0);if(Math.abs(area)<1e-6)continue;
     const mnx=Math.max(0,Math.floor(Math.min(x0,x1,x2))),mxx=Math.min(w-1,Math.ceil(Math.max(x0,x1,x2))),mny=Math.max(0,Math.floor(Math.min(y0,y1,y2))),mxy=Math.min(h-1,Math.ceil(Math.max(y0,y1,y2)));
@@ -7276,7 +7279,7 @@ L.rastG=function*(tris,o){
         const dp=d-(n0*(Pj[0]-Pi[0])*SXY+n1*(Pj[1]-Pi[1])*SXY+n2*(Pj[2]-Pi[2])*SZ)/den,dd=zb[j]-dp;cnt++;if(dd>.02&&dd<1.6)occ+=Math.min(1,dd/.25)*(1-f*.4)}
       ao[i]=cnt?occ/cnt:0}}}
   /* shade */
-  const sun=o.sun,amb=o.amb,gnd=o.gnd,G=o.paper,GFd=G&&G.tex2D?L.grainField():null;
+  const sun=o.sun,amb=o.amb,gnd=o.gnd,G=o.paper,GFd=G&&G.tex2D?yield* L.grainField():null;
   const gA=G?G.cloud:0,gF=G?G.fibre:0,gR=G?G.rough:0;
   const out=new Float32Array(w*h*3),Pw=[0,0,0];
   for(let y=0;y<h;y++){if((y&15)===15)yield;for(let x=0;x<w;x++){const i=y*w+x,t=id[i];if(t<0)continue;
@@ -7309,11 +7312,11 @@ L.rastG=function*(tris,o){
       wpos(xi,yi,zb[i],Pi);wpos(xj,yj,zb[j],Pj);const convex=(nrm[ti*3]*(Pj[0]-Pi[0])*SXY+nrm[ti*3+1]*(Pj[1]-Pi[1])*SXY+nrm[ti*3+2]*(Pj[2]-Pi[2])*SZ)<0;const kk=Math.min(1,(1-c)*gain);
       if(convex){mark[i]=Math.max(mark[i],1+(mtn-1)*kk);mark[j]=Math.max(mark[j],1+(mtn-1)*kk*.5)}else{mark[i]=Math.min(mark[i],1-(1-val)*kk);mark[j]=Math.min(mark[j],1-(1-val)*kk)}};
     for(let y=0;y<h-1;y++){if((y&31)===31)yield;for(let x=0;x<w-1;x++){const i=y*w+x;edge(i,i+1,x,y,x+1,y);edge(i,i+w,x,y,x,y+1)}}
-    for(let i=0;i<w*h;i++){const m=mark[i];if(m===1||id[i]<0)continue;if(m>1){for(let q=0;q<3;q++){const v=out[i*3+q];out[i*3+q]=v+(Math.max(v,.92)-v)*(m-1)*3.2}}else for(let q=0;q<3;q++)out[i*3+q]*=m}}
+    for(let i=0;i<w*h;i++){if((i&131071)===131071)yield;const m=mark[i];if(m===1||id[i]<0)continue;if(m>1){for(let q=0;q<3;q++){const v=out[i*3+q];out[i*3+q]=v+(Math.max(v,.92)-v)*(m-1)*3.2}}else for(let q=0;q<3;q++)out[i*3+q]*=m}}
   /* resolve to RGBA */
   const cv=document.createElement("canvas");cv.width=W;cv.height=H;const g2=cv.getContext("2d"),img=g2.createImageData(W,H),D=img.data,n=SS*SS;
-  for(let y=0;y<H;y++)for(let x=0;x<W;x++){let r=0,gg=0,b=0,c=0;for(let j=0;j<SS;j++)for(let q=0;q<SS;q++){const i=(y*SS+j)*w+x*SS+q;if(id[i]<0)continue;r+=out[i*3];gg+=out[i*3+1];b+=out[i*3+2];c++}
-    const p=(y*W+x)*4;if(!c){D[p+3]=0;continue}D[p]=Math.min(255,Math.max(0,r/c*255+.5));D[p+1]=Math.min(255,Math.max(0,gg/c*255+.5));D[p+2]=Math.min(255,Math.max(0,b/c*255+.5));D[p+3]=Math.round(c/n*255)}
+  for(let y=0;y<H;y++){if((y&63)===63)yield;for(let x=0;x<W;x++){let r=0,gg=0,b=0,c=0;for(let j=0;j<SS;j++)for(let q=0;q<SS;q++){const i=(y*SS+j)*w+x*SS+q;if(id[i]<0)continue;r+=out[i*3];gg+=out[i*3+1];b+=out[i*3+2];c++}
+    const p=(y*W+x)*4;if(!c){D[p+3]=0;continue}D[p]=Math.min(255,Math.max(0,r/c*255+.5));D[p+1]=Math.min(255,Math.max(0,gg/c*255+.5));D[p+2]=Math.min(255,Math.max(0,b/c*255+.5));D[p+3]=Math.round(c/n*255)}}
   g2.putImageData(img,0,0);return cv};
 L.run=it=>{let r;while(!(r=it.next()).done);return r.value};
 L.rast=(t,o)=>L.run(L.rastG(t,o));
@@ -7549,8 +7552,8 @@ O.ground=(S,m,P)=>{const N=m.N,map=m.map;const tp=(x,y)=>(x<0||y<0||x>=N||y>=N)?
     let f=0,wt=0,c=0;for(let y=sy;y<sy+SZ;y++)for(let x=sx;x<sx+SZ;x++){const t=tp(x,y);if(t===5)f++;if(t===3)wt++;c++}
     const r=H2(sx*3+1,sy*7+2);const col=wt>c*.4?P.water:f>c*.4?P.forest[r<.5?0:1]:P.sheet[Math.floor(r*3)];const o={gd:r<.5?0:1,jit:0,gk:P.groundGK||1,gkT:P.groundGKT};
     const top=ovl&&((sx/SZ+sy/SZ)%2===0);const lift=top?(P.lift??.7):0,ex=top?ovl:-ins;
-    const V=(x,y)=>{const u=(x-sx-half)/half,v=(y-sy-half)/half;let X=x,Y=y;if(x===sx)X=sx-ex;if(x===sx+SZ)X=sx+SZ+ex;if(y===sy)Y=sy-ex;if(y===sy+SZ)Y=sy+SZ+ex;return [X,Y,wb(u,v)*mask(x,y)+lift]};
-    for(let y=sy;y<sy+SZ;y++)for(let x=sx;x<sx+SZ;x++){if(!true)continue;const a=V(x,y),b=V(x+1,y),cc=V(x+1,y+1),d=V(x,y+1);
+    const V=(x,y)=>{const u=(x-sx-half)/half,v=(y-sy-half)/half;let X=x,Y=y;if(x===sx)X=sx-ex;if(x===sx+SZ)X=sx+SZ+ex;if(y===sy)Y=sy-ex;if(y===sy+SZ)Y=sy+SZ+ex;return x>=N||y>=N?[Math.min(X,N),Math.min(Y,N),0]:[X,Y,wb(u,v)*mask(x,y)+lift]};
+    for(let y=sy;y<sy+SZ;y++)for(let x=sx;x<sx+SZ;x++){if(x>=N||y>=N)continue;const a=V(x,y),b=V(x+1,y),cc=V(x+1,y+1),d=V(x,y+1);
       const qu=(x+.5-sx-half),qv=(y+.5-sy-half);if(qu*qv>0){T(S,a,b,cc,col,o);T(S,a,cc,d,col,o)}else{T(S,a,b,d,col,o);T(S,b,cc,d,col,o)}}
     if(!ovl){const cor=[[sx+ins,sy+ins],[sx+SZ-ins,sy+ins],[sx+SZ-ins,sy+SZ-ins],[sx+ins,sy+SZ-ins]];
     for(let i=0;i<4;i++){const a=cor[i],d=cor[(i+1)%4];Q(S,[a[0],a[1],-1],[d[0],d[1],-1],[d[0],d[1],0],[a[0],a[1],0],LP.mixc(col,'#ffffff',.25),{nograin:1,cast:false})}}}
@@ -7664,10 +7667,156 @@ O.PAL_OF=Object.assign({},O.PAL,{overlap:.1,sheetIns:0,roadCrease:2.2,roadGK:1.3
 TA.ORI=O;
 }
 {
+/* ---- v26d origami fields: themed papers, folded pools, torn cracks, pleated arenas and the field props ---- */
+const L=TA.L,T3=L.tri,Q=L.quad,O=TA.ORI,mix=L.mixc,H2=hash;
+const B=O.PAL_OF,F=(o)=>Object.assign({},B,{trunk:'#a47e5a',paper:'#f4f0e7',lava:0,v:1},o);
+/* one palette per field: ground sheets, path, leaves, mushrooms [teal, violet], crystals [plain, violet], pools, light */
+O.FP={
+ field1:F({sheet:['#6faea0','#68a396','#78b5a7'],forest:['#569588','#508a80'],road:'#dcc7a0',roadFold:'#b99f78',leaf:['#4fa08c','#3b8a94','#93c08c'],rock:'#8b95a2',moss:'#5fb79c',tuft:'#3f8f7d',
+   shroom:[['#2fa7a0','#b4efe4'],['#8a66cf','#dccdf8']],crys:['#8fe9f0','#bda4ff'],water:'#62c3d0',waterHi:'#a5e6e8',shore:'#ece2cb',pad:'#4fae8e',bloom:['#a9f3f7','#d3bcff','#ffe39a'],
+   side:['#4d8578','#23443f','#3f7165','#1b3632'],rim:'#bfe3d8',sun:[.94,.87,.72],amb:[.40,.41,.47],poolL:[.45,.9,.95]}),
+ field2:F({sheet:['#9872a4','#906a9d','#a07aac'],forest:['#7d5c90','#755689'],road:'#e0b083',roadFold:'#b5835a',leaf:['#cb6ca5','#9a5cb8','#e2935f'],rock:'#8a7f96',moss:'#d07ab0',tuft:'#a45a9c',trunk:'#8a5f4c',
+   shroom:[['#ee8c3a','#ffdca6'],['#dd58a8','#ffcbe8']],crys:['#ff9fd8','#ffca8a'],water:'#dc7f8c',waterHi:'#ffcf9a',shore:'#f1ddc4',pad:'#c9704a',bloom:['#ffc27f','#ff9fdc','#fff0b8'],
+   side:['#6f4b7c','#34203e','#5d3e6a','#271730'],rim:'#e6c7ea',sun:[.98,.82,.68],amb:[.41,.36,.48],poolL:[1,.6,.5]}),
+ field3:F({sheet:['#9abad6','#92b1ce','#a5c3de'],forest:['#7ea0c4','#7798bc'],road:'#e4e9f0',roadFold:'#b3c1d3',leaf:['#b4d6ea','#7fb2d6','#d3e2f2'],rock:'#9aa8bc',moss:'#e8f3fb',tuft:'#6f9cc4',trunk:'#8d97ad',
+   shroom:[['#5a9be0','#e0f0ff'],['#8f7fe0','#e6deff']],crys:['#c6eeff','#d2c6ff'],water:'#79d0ec',waterHi:'#d6f7ff',shore:'#f3f6fa',pad:'#a9d8ea',bloom:['#ffffff','#c5eaff','#dccfff'],
+   side:['#6d8cb0','#2f4262','#5c7a9d','#25364f'],rim:'#eaf4ff',sun:[.86,.86,.80],amb:[.42,.45,.55],poolL:[.6,.9,1],
+   arena:{a:'#7f9fd0',b:'#8dadd9',rim:'#4a649a',s1:'#eef7ff',s2:'#b9d6f5',em:.22}}),
+ geo:F({sheet:['#9e8974','#96826e','#a7917b'],forest:['#857262','#7d6b5c'],road:'#dcc38a',roadFold:'#b0945e',leaf:['#94905f','#7d6e58','#a99a6c'],rock:'#8d857c',moss:'#b09a68',tuft:'#a08a5c',trunk:'#7a5f48',
+   shroom:[['#4fb4d4','#dcf5fb'],['#b08a5c','#f0dfbf']],crys:['#9fe8fa','#ffdfac'],water:'#55c0dc',waterHi:'#b6f1fa',shore:'#e6d8bb',pad:'#5f9f8a',bloom:['#9ff0fb','#e9d7a6','#ffe6b0'],
+   side:['#7a6350','#392c22','#69543f','#2b2119'],rim:'#e8d6b8',sun:[.96,.86,.70],amb:[.38,.37,.42],poolL:[.45,.9,1],
+   chasm:'#5fe0ff',chasmD:'#2a3a44',tear:'#efe3cc',stone:'#a39c91',stoneD:'#8a8378',rune:'#8af0ff',runeG:'110,235,255'}),
+ ruins:F({sheet:['#82625c','#7a5c57','#8b6a62'],forest:['#6a504c','#644c47'],road:'#c27f68',roadFold:'#8f5545',leaf:['#a0452a','#7c362d','#c4642f'],rock:'#7d6f72',moss:'#a85a3c',tuft:'#8a4432',trunk:'#4b3530',
+   shroom:[['#ff7a2a','#ffd9a0'],['#ffb030','#fff0b8']],crys:['#ffa066','#ffd27f'],water:'#ff8a2e',waterHi:'#ffd06a',shore:'#4d3834',pad:'#5a3328',bloom:['#ffa552','#ffd787','#ff7a48'],lava:1,
+   side:['#5b3d37','#241412','#4b312c','#1a0e0c'],rim:'#e09a78',sun:[.92,.76,.60],amb:[.38,.33,.38],poolL:[1,.5,.18],
+   stone:'#95857c',stoneD:'#75655d',rune:'#ff8a3c',runeG:'255,120,50'}),
+ ashfall:F({sheet:['#8a8480','#827c78','#938d88'],forest:['#6f6966','#696262'],road:'#b7937f',roadFold:'#836656',leaf:['#6b5753','#95523a','#574b4a'],rock:'#767070',moss:'#a39a94',tuft:'#6a5a55',trunk:'#443835',
+   shroom:[['#ff7a2a','#ffd9a0'],['#ffb030','#fff0b8']],crys:['#ffa066','#ffd27f'],water:'#ff7a24',waterHi:'#ffc65a',shore:'#443a38',pad:'#4a3530',bloom:['#e8ddd6','#ffa552','#d9b8ff'],lava:1,
+   side:['#5c5552','#221d1c','#4c4643','#181413'],rim:'#d9cfc8',sun:[.90,.79,.68],amb:[.38,.36,.41],poolL:[1,.46,.15],
+   chasm:'#ff7a28',chasmD:'#3a1c12',tear:'#cbbfb6',stone:'#8f837d',stoneD:'#6e635e',rune:'#ff8a3c',runeG:'255,120,50',vein:['#c3b4ff','#ffcb80','#8cf3ce'],veinG:['184,168,255','255,200,120','127,240,200'],
+   arena:{a:'#5b4844',b:'#6a544d',rim:'#38292a',s1:'#ffb768',s2:'#d8662c',em:.5}})
+};
+/* ring stack: bands of a pleated round shape; rings = [[r,z],…], last one is the tip z */
+const stack=(S,cx,cy,n,inner,rings,cols,tip,tipCol,o,rot=0)=>{const R=rings.map(([r,z,dz=0])=>{const a=[];for(let i=0;i<2*n;i++){const u=rot+i/(2*n)*Math.PI*2,rr=i%2?r*inner:r;a.push([cx+Math.cos(u)*rr,cy+Math.sin(u)*rr,z+(i%2?dz:0)])}return a});
+  for(let k=0;k<R.length-1;k++)for(let i=0;i<2*n;i++){const j=(i+1)%(2*n);Q(S,R[k][i],R[k][j],R[k+1][j],R[k+1][i],cols[k%cols.length],o)}
+  if(tip!=null){const A=R[R.length-1];for(let i=0;i<2*n;i++)T3(S,A[i],A[(i+1)%(2*n)],[cx,cy,tip],tipCol||cols[0],o)}return R};
+const lp3=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
+/* small folded diamond lying on the panel a b (bottom) c d (top) */
+const patch=(S,a,b,c,d,ku,kv,col,o)=>{const at=(u,v)=>{const p=lp3(lp3(a,b,u),lp3(d,c,u),v);p[2]+=1.3;p[0]+=.012;p[1]+=.012;return p};Q(S,at(.5-ku,.5),at(.5,.5-kv),at(.5+ku,.5),at(.5,.5+kv),col,o)};
+const inArena=(m,x,y,pad)=>m.arena&&Math.hypot(x-m.arena[0],y-m.arena[1])<=m.arena[2]+pad;
+O.fground=function*(S,m,P){const N=m.N,map=m.map,tp=(x,y)=>(x<0||y<0||x>=N||y>=N)?0:map[y*N+x],W=N+1;
+  /* relief mask: 1 on open ground, easing to 0 (flat) next to paths, water, cracks and the arena */
+  const m0=new Float32Array(W*W),mk=new Float32Array(W*W),flat=(x,y)=>{const t=tp(x,y);return t===3||t===4||t===6||inArena(m,x+.5,y+.5,1)};
+  for(let y=0;y<W;y++)for(let x=0;x<W;x++)m0[y*W+x]=(flat(x,y)||flat(x-1,y)||flat(x,y-1)||flat(x-1,y-1))?0:1;
+  yield;for(let y=0;y<W;y++)for(let x=0;x<W;x++){if(x===0&&(y&15)===15)yield;if(!m0[y*W+x]||x===N||y===N)continue;let s=0,c=0;for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++){const X=x+i,Y=y+j;s+=X<0||Y<0||X>=W||Y>=W?1:m0[Y*W+X];c++}const f=s/c;mk[y*W+x]=f*f*(3-2*f)}
+  const SZ=8,half=4,hc=P.hc,hm=P.hm,ov=.1;
+  const wb=(u,v)=>{const au=Math.abs(u),av=Math.abs(v),mx=Math.max(au,av),mn=Math.min(au,av);return hc*(1-mx)+hm*(mx-mn)};
+  for(let sy=0;sy<N;sy+=SZ)for(let sx=0;sx<N;sx+=SZ){if(sx===0)yield;let f=0,c=0;for(let y=sy;y<Math.min(N,sy+SZ);y++)for(let x=sx;x<Math.min(N,sx+SZ);x++){if(tp(x,y)===5)f++;c++}
+    const r=H2(sx*3+1,sy*7+2),r2=H2(sx+9,sy*3+5),col=f>c*.16?P.forest[r<.5?0:1]:P.sheet[Math.floor(r*3)],o={gd:r2<.5?0:1,jit:0,gk:2.3,gkT:1.25};
+    const top=((sx/SZ+sy/SZ)%2===0),lift=top?1.6:0,ex=top?ov:0;
+    const V=(x,y)=>{let X=x,Y=y;if(x===sx&&x>0)X-=ex;if(x===sx+SZ&&x<N)X+=ex;if(y===sy&&y>0)Y-=ex;if(y===sy+SZ&&y<N)Y+=ex;const k=mk[y*W+x];return [X,Y,wb((x-sx-half)/half,(y-sy-half)/half)*k+lift*Math.min(1,k*3)]};
+    for(let y=sy;y<Math.min(N,sy+SZ);y++)for(let x=sx;x<Math.min(N,sx+SZ);x++){if(tp(x,y)===6)continue;const a=V(x,y),b=V(x+1,y),cc=V(x+1,y+1),d=V(x,y+1);
+      if((x+.5-sx-half)*(y+.5-sy-half)>0){T3(S,a,b,cc,col,o);T3(S,a,cc,d,col,o)}else{T3(S,a,b,d,col,o);T3(S,b,cc,d,col,o)}}}
+  /* paths: creased kraft strips with their edges folded down */
+  const RZ=3.4,path=(x,y)=>tp(x,y)===4&&!inArena(m,x+.5,y+.5,.8);
+  const nearP=(x,y)=>m.pools.some(e=>((x-e[0])/(e[2]+.9))**2+((y-e[1])/(e[3]+.9))**2<1);
+  const rz=(x,y)=>nearP(x,y)?.4:path(x,y)&&path(x-1,y)&&path(x,y-1)&&path(x-1,y-1)?RZ+((x+((y>>1)&1))%2)*2.4:RZ;
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){if(x===0&&(y&7)===7)yield;if(!path(x,y))continue;const o={jit:0,gd:1,gk:1.3};
+    const a=[x,y,rz(x,y)],b=[x+1,y,rz(x+1,y)],c=[x+1,y+1,rz(x+1,y+1)],d=[x,y+1,rz(x,y+1)];T3(S,a,b,c,P.road,o);T3(S,a,c,d,P.road,o);
+    const e=.13,side=(ax,ay,bx,by,nx,ny)=>Q(S,[ax,ay,rz(ax,ay)],[bx,by,rz(bx,by)],[bx+nx*e,by+ny*e,0],[ax+nx*e,ay+ny*e,0],P.roadFold,{jit:0});
+    if(tp(x,y+1)!==4&&y+1<N)side(x,y+1,x+1,y+1,0,1);if(tp(x+1,y)!==4&&x+1<N)side(x+1,y,x+1,y+1,1,0);if(tp(x,y-1)!==4&&y>0)side(x,y,x+1,y,0,-1);if(tp(x-1,y)!==4&&x>0)side(x,y,x,y+1,-1,0)}
+  /* pools: a paper rim folded up round a fan of water (or lava) pleats */
+  for(const [cx,cy,rx,ry] of m.pools){yield;const n=22,ring=(k,z,dz,add=0)=>{const a=[];for(let i=0;i<2*n;i++){const u=i/(2*n)*Math.PI*2;a.push([cx+Math.cos(u)*(rx*k+add),cy+Math.sin(u)*(ry*k+add),z+(i%2?dz:0)])}return a};
+    const band=(A,C,col,o)=>{for(let i=0;i<2*n;i++){const j=(i+1)%(2*n);Q(S,A[i],A[j],C[j],C[i],typeof col==='function'?col(i):col,o)}};
+    band(ring(1,0,0,1),ring(1,7,1.6,.5),P.shore,{jit:.01,gd:2});band(ring(1,7,1.6,.5),ring(1,1.2,0,-.05),mix(P.shore,'#000000',.1),{jit:.01,gd:2});
+    const em=P.lava?.8:.16,K=[1.0,.8,.58,.34,.12],Z=[1.6,2,2.4,2.2,1.6],D=[2.2,4,4.4,3.4,0],o={emit:em,jit:.02,gd:2,gk:.8};
+    for(let k=0;k<K.length-1;k++)band(ring(K[k],Z[k],k%2?-0+D[k]:D[k],k?0:-.05),ring(K[k+1],Z[k+1],D[k+1]),i=>mix(P.water,P.waterHi,Math.min(1,(k*.22)+(i%2?.18:0))),o);
+    const A=ring(K[4],Z[4],0);for(let i=0;i<2*n;i++)T3(S,A[i],A[(i+1)%(2*n)],[cx,cy,3],P.waterHi,o);
+    /* paper lily pads (cooled crust on lava) and one paper boat of a flower */
+    for(let k=0;k<8;k++){const a=H2(k,cx)*6.283,r=.35+.42*Math.sqrt(H2(cy,k)),x=cx+Math.cos(a)*rx*r,y=cy+Math.sin(a)*ry*r;O.starCone(S,x,y,P.lava?4:6,.26+.12*H2(k,7),P.lava?.7:.9,6.6,8.4,P.pad,{gd:2,jit:.05},k);
+      if(!P.lava&&k%3===0)O.starCone(S,x+.03,y+.03,5,.13,.5,9,13,P.bloom[k%P.bloom.length],{gd:2,emit:.2},k)}}
+  /* cracks: the sheet is torn open; pale torn edges, folded walls and a glow at the bottom */
+  if(P.chasm)for(let y=0;y<N;y++)for(let x=0;x<N;x++){if(x===0&&(y&7)===7)yield;if(tp(x,y)!==6)continue;const C=(i,j)=>tp(x+i,y+j)===6,DZ=-34;
+    const fz=(px,py)=>DZ+((px+py)&1?12:0)+H2(px,py*3)*4,o={emit:.55,jit:.1,gd:2,cast:false};
+    const a=[x,y,fz(x,y)],b=[x+1,y,fz(x+1,y)],c=[x+1,y+1,fz(x+1,y+1)],d=[x,y+1,fz(x,y+1)],hot=mix(P.chasmD,P.chasm,.55+.4*H2(x*5,y)),cool=mix(P.chasmD,P.chasm,.12+.2*H2(x,y*7));
+    if((x+y)&1){T3(S,a,b,d,hot,o);T3(S,b,c,d,cool,o)}else{T3(S,a,b,c,cool,o);T3(S,a,c,d,hot,o)}
+    const wall=(p,q)=>{const md=lp3(p,q,.5),z1=-15-H2(p[0]*3,p[1])*5;Q(S,[p[0],p[1],0],[q[0],q[1],0],[q[0],q[1],z1],[p[0],p[1],z1],mix(P.sheet[0],'#000000',.32),{jit:.08,gd:2});
+      T3(S,[p[0],p[1],z1],[q[0],q[1],z1],[md[0],md[1],DZ],mix(P.chasmD,P.chasm,.3),{jit:.06,emit:.35});T3(S,[p[0],p[1],z1],[md[0],md[1],DZ],[p[0],p[1],DZ],P.chasmD,{emit:.3});T3(S,[q[0],q[1],z1],[md[0],md[1],DZ],[q[0],q[1],DZ],P.chasmD,{emit:.3})};
+    if(!C(-1,0))wall([x,y,0],[x,y+1,0]);if(!C(0,-1))wall([x,y,0],[x+1,y,0]);
+    const tear=(ax,ay,bx,by,nx,ny)=>{const n=4,w=i=>(i%n===0?.13:.07+.17*H2((ax+bx)*7+i*3,(ay+by)*5+i));for(let i=0;i<n;i++){const u=i/n,v=(i+1)/n,p=[ax+(bx-ax)*u,ay+(by-ay)*u],q=[ax+(bx-ax)*v,ay+(by-ay)*v];
+      Q(S,[p[0]-nx*w(i),p[1]-ny*w(i),2.2],[q[0]-nx*w(i+1),q[1]-ny*w(i+1),2.2],[q[0]+nx*.12,q[1]+ny*.12,.5],[p[0]+nx*.12,p[1]+ny*.12,.5],P.tear,{jit:.03,gd:0})}};
+    if(!C(0,1))tear(x,y+1,x+1,y+1,0,1);if(!C(1,0))tear(x+1,y,x+1,y+1,1,0);if(!C(0,-1))tear(x,y,x+1,y,0,-1);if(!C(-1,0))tear(x,y,x,y+1,-1,0)}
+  /* boss arena: a pleated rosette with a folded six-point star */
+  yield;if(m.arena&&P.arena){const [cx,cy]=m.arena,R=m.arena[2]+.7,A=P.arena,PZ=4.2,n=24,amp=3.6,r0=2,rr=[r0,R*.36,R*.58,R*.8,R-.5];
+    L.frustum(S,cx,cy,64,R+.3,R+.12,0,PZ,A.rim,{cap:false,jit:0},0);
+    const z=(r,k)=>PZ+(k%2?amp*Math.sin(Math.PI*Math.min(1,(r-r0)/(R-.5-r0))):0),p=(r,a,k)=>[cx+Math.cos(a)*r,cy+Math.sin(a)*r,k==null?PZ:z(r,k)];
+    for(let k=0;k<2*n;k++){const a0=k/(2*n)*Math.PI*2,a1=(k+1)/(2*n)*Math.PI*2;T3(S,[cx,cy,PZ],p(r0,a0),p(r0,a1),A.a,{gd:2});
+      for(let j=0;j<rr.length-1;j++)Q(S,p(rr[j],a0,k),p(rr[j+1],a0,k),p(rr[j+1],a1,k+1),p(rr[j],a1,k+1),j%2?A.b:A.a,{jit:.01,gd:2});
+      Q(S,p(R-.5,a0),p(R+.12,a0),p(R+.12,a1),p(R-.5,a1),k%4<2?A.rim:mix(A.rim,A.s1,.35),{jit:0})}
+    const o={gd:2,emit:A.em,jit:.01};for(let k=0;k<6;k++){const a=k/6*Math.PI*2+Math.PI/6,h=Math.PI/6,tip=[cx+Math.cos(a)*R*.7,cy+Math.sin(a)*R*.7,PZ+3.2],v1=[cx+Math.cos(a-h)*R*.27,cy+Math.sin(a-h)*R*.27,PZ+4.4],v2=[cx+Math.cos(a+h)*R*.27,cy+Math.sin(a+h)*R*.27,PZ+4.4],c0=[cx,cy,PZ+9];
+      T3(S,c0,tip,v1,A.s1,o);T3(S,c0,tip,v2,A.s2,o)}}
+};
+/* small paper litter on open ground: folded flowers, grass blades, pebbles and a rare crane */
+O.fscatter=function*(S,m,P){const N=m.N,tp=(x,y)=>(x<0||y<0||x>=N||y>=N)?0:m.map[y*N+x],used=new Uint8Array(N*N);for(const s of m.statics)if(s.x!=null)used[s.y*N+s.x]=1;
+  for(let y=2;y<N-2;y++)for(let x=2;x<N-2;x++){if(x===2&&(y&7)===7)yield;const r=H2(x*31+7,y*17+3);if(r>.17||used[y*N+x])continue;let ok=!inArena(m,x+.5,y+.5,2);for(let j=-1;j<=1&&ok;j++)for(let i=-1;i<=1;i++){const t=tp(x+i,y+j);if(t!==0&&t!==5){ok=false;break}}if(!ok)continue;
+    const ox=x+.3+H2(x,y*3)*.4,oy=y+.3+H2(x*5,y)*.4,h=H2(x*3,y);
+    if(r<.045){const c=P.bloom[Math.floor(h*P.bloom.length)];for(let i=0;i<3;i++){const a=i*2.1+h*6,qx=ox+Math.cos(a)*.24*(i?1:0),qy=oy+Math.sin(a)*.24*(i?1:0);O.starCone(S,qx,qy,4,.15-.02*i,.42,7+i,3+i,c,{gd:2,emit:.12,cast:false},a);T3(S,[qx-.02,qy+.02,1],[qx+.02,qy-.02,1],[qx,qy,5],P.tuft,{cast:false})}}
+    else if(r<.115){for(let i=0;i<4;i++){const a=i*1.57+h*3,qx=ox+Math.cos(a)*.1,qy=oy+Math.sin(a)*.1;T3(S,[qx-.05,qy+.05,1],[qx+.05,qy-.05,1],[qx+Math.cos(a)*.13,qy+Math.sin(a)*.13,12+6*H2(i,x)],i%2?P.tuft:mix(P.tuft,'#ffffff',.15),{gd:1})}}
+    else if(r<.165)O.starCone(S,ox,oy,3,.2+.14*h,.75,1,5+5*h,P.rock,{gd:2},r*80);
+    else O.crane(S,ox,oy,2,.75,h*6.28,P.bloom[Math.floor(h*3)%P.bloom.length],{gd:1,wing:.5,wz:18})}};
+/* ---- props ---- */
+const crack=(S,x,y,r,pts,col,w=.022)=>{for(let i=0;i<pts.length-1;i++){const [u0,z0]=pts[i],[u1,z1]=pts[i+1],q=(u,z)=>[x+Math.cos(u)*r,y+Math.sin(u)*r,z];const a=q(u0,z0),b=q(u1,z1);Q(S,[a[0]-w,a[1]+w,z0],[a[0]+w,a[1]-w,z0],[b[0]+w,b[1]-w,z1],[b[0]-w,b[1]+w,z1],col,{emit:1,nograin:1,norim:1,cast:false})}};
+const shard=(S,x,y,z,ax,ay,len,r,col,k)=>L.shard(S,[x,y,z],[ax,ay,1],len,r,5,col,{emit:.72,lantern:1,jit:.09,cast:false,tipCol:mix(col,'#ffffff',.35),sink:.2,body:.55});
+O.fprop={
+  tree:(S,s,P)=>O.tree(S,s.cx,s.cy,(s.s||1)*1.12,s.hv,P),
+  shroom:(S,s,P)=>{const k=(s.s||1)*1.05,x=s.cx,y=s.cy,[c,hi]=P.shroom[s.v<.5?0:1],n=8;
+    stack(S,x,y,5,.8,[[.15*k,0],[.085*k,14*k],[.10*k,31*k]],[P.paper],null,null,{gd:2});
+    stack(S,x,y,n,.8,[[.1*k,31*k],[.56*k,29*k,2*k]],[mix(hi,'#8a7a6a',.25)],null,null,{gd:2});
+    const R=stack(S,x,y,n,.86,[[.58*k,28*k,3*k],[.47*k,40*k,1.5*k],[.24*k,49*k]],[c,mix(c,hi,.22)],53*k,mix(c,hi,.4),{gd:2});
+    for(let i=0;i<2*n;i++){const j=(i+1)%(2*n);if(i%4===1)patch(S,R[0][i],R[0][j],R[1][j],R[1][i],.34,.32,hi,{emit:.35,cast:false,nograin:1});if(i%4===3)patch(S,R[1][i],R[1][j],R[2][j],R[2][i],.32,.28,hi,{emit:.35,cast:false,nograin:1})}},
+  crys:(S,s,P)=>{const k=(s.s||1)*1.12,x=s.cx,y=s.cy,c=P.crys[s.v<.5?1:0];O.starCone(S,x,y,5,.34*k,.72,0,5*k,mix(P.rock,c,.25),{gd:2},s.hv*3);
+    shard(S,x,y,2,0,0,33*k,.105*k,c);const n=s.hv<.5?4:3;for(let i=0;i<n;i++){const a=i/n*6.283+s.hv*4+.5,d=.17*k,l=(15+9*H2(i,Math.round(s.hv*9)))*k;shard(S,x+Math.cos(a)*d,y+Math.sin(a)*d,1,Math.cos(a)*.42,Math.sin(a)*.42,l,.075*k,mix(c,'#ffffff',i%2?.18:0))}},
+  rock:(S,s,P)=>{const k=(s.s||1),x=s.cx,y=s.cy,h=s.hv,o={half:1,jit3:.42,rot:h*6,gd:2,base:false,jit:.05};
+    L.blob(S,[x,y,0],.34*k,.3*k,(17+6*h)*k,4,6,P.rock,o);L.blob(S,[x+.26*k*Math.cos(h*9),y+.26*k*Math.sin(h*9),0],.17*k,.17*k,9*k,4,5,mix(P.rock,'#ffffff',.12),o);
+    if(h>.4)O.starCone(S,x-.02,y-.02,4,.17*k,.6,(15+5*h)*k,(20+6*h)*k,P.moss,{gd:2,cast:false},h*5)},
+  stele:(S,s,P)=>{const k=1.05+s.v*.25,x=s.cx,y=s.cy,w=.27*k,d=.15*k,h=46*k,o={gd:0};L.prism(S,L.rect(x-w-.09,y-d-.09,x+w+.09,y+d+.09),0,5,P.stoneD,P.stoneD,{gd:1});
+    const t=.86,a=[x-w,y+d],b=[x+w,y+d],c=[x+w,y-d],e=[x-w,y-d],up=(p,z)=>[x+(p[0]-x)*t,y+(p[1]-y)*t,z],lo=p=>[p[0],p[1],5],A=up(a,h-6),Bz=up(b,h),C=up(c,h+4),E=up(e,h-2);
+    Q(S,lo(a),lo(b),Bz,A,P.stone,o);Q(S,lo(b),lo(c),C,Bz,P.stoneD,{gd:1});Q(S,lo(c),lo(e),E,C,P.stone,o);Q(S,lo(e),lo(a),A,E,P.stone,o);T3(S,A,Bz,C,mix(P.stone,'#ffffff',.25),o);T3(S,A,C,E,mix(P.stone,'#ffffff',.12),o);
+    /* runes cut through the front sheet */
+    const fy=z=>y+d*(1-(1-t)*(z-5)/(h-5))+.014,g1=(x0,z0,x1,z1,q=.018)=>{const v=Math.abs(x1-x0)<.02;v?Q(S,[x0-q,fy(z0),z0],[x0+q,fy(z0),z0],[x1+q,fy(z1),z1],[x1-q,fy(z1),z1],P.rune,{emit:1,nograin:1,norim:1,cast:false}):Q(S,[x0,fy(z0),z0-1.1],[x1,fy(z1),z1-1.1],[x1,fy(z1),z1+1.1],[x0,fy(z0),z0+1.1],P.rune,{emit:1,nograin:1,norim:1,cast:false})};
+    g1(x-.12,h*.76,x+.12,h*.76);g1(x,h*.74,x,h*.32);g1(x-.13,h*.5,x,h*.6);g1(x,h*.6,x+.13,h*.5);g1(x-.12,h*.25,x+.12,h*.25)},
+  pillar:(S,s,P)=>{const k=1+s.v*.2,x=s.cx,y=s.cy,h=(30+s.v*30)*k,r=.21*k,n=7;L.prism(S,L.rect(x-.31*k,y-.31*k,x+.31*k,y+.31*k),0,6,P.stoneD,mix(P.stoneD,'#ffffff',.12),{gd:1});
+    const lo=[],hi=[];for(let i=0;i<2*n;i++){const a=i/(2*n)*6.283,rr=i%2?r*.8:r;lo.push([x+Math.cos(a)*rr,y+Math.sin(a)*rr,6]);hi.push([x+Math.cos(a)*rr*.94,y+Math.sin(a)*rr*.94,h+(H2(i,Math.round(s.v*8))-.6)*13])}
+    for(let i=0;i<2*n;i++){const j=(i+1)%(2*n);Q(S,lo[i],lo[j],hi[j],hi[i],P.stone,{gd:2});T3(S,hi[i],hi[j],[x,y,h-10],mix(P.stoneD,'#000000',.15),{gd:2})}
+    crack(S,x,y,r+.02,[[1.25,h*.72],[.95,h*.58],[1.2,h*.44],[.7,h*.3]],P.rune);
+    O.starTube(S,x+.42,y-.12,5,.13,.8,0,8,P.stone,{gd:2},mix(P.stone,'#ffffff',.15))},
+  brazier:(S,s,P)=>{const x=s.cx,y=s.cy,d=mix(P.stoneD,'#000000',.2);O.starCone(S,x,y,4,.24,.9,0,6,d,{gd:2},.785);O.tube(S,x,y,.05,2,19,d,false);
+    stack(S,x,y,7,.85,[[.09,17],[.25,27,-1.5]],[P.stone],null,null,{gd:2});stack(S,x,y,7,.85,[[.24,26.5,-1.5]],[d],22,'#5a2412',{gd:2,emit:.5});
+    const fl=(r,z0,z1,c,rot,ax)=>O.starCone(S,x,y,4,r,.55,z0,z1,c,{emit:.95,lantern:1,cast:false,gd:2},rot,[x+ax,y-ax,z1]);fl(.2,23,45,'#ff6d24',.2,.05);fl(.15,25,40,'#ffa43a',.9,-.06);fl(.1,27,37,'#ffe39a',.4,.02)},
+  vein:(S,s,P)=>{const k=.95+s.v*.3,x=s.cx,y=s.cy,c=P.vein[Math.floor(s.v*2.999)],o={half:1,jit3:.35,rot:s.v*6,gd:2,base:false,jit:.05};L.blob(S,[x,y,0],.4*k,.36*k,25*k,4,6,mix(P.rock,'#000000',.25),o);L.blob(S,[x-.3*k,y+.12*k,0],.18*k,.18*k,10*k,4,5,P.rock,o);
+    for(const [a,d,z,l] of [[.8,.2,13,15],[.2,.3,7,11],[1.5,.28,8,12],[-.5,.1,20,13]])shard(S,x+Math.cos(a)*d*k,y+Math.sin(a)*d*k,z*k,Math.cos(a)*.7,Math.sin(a)*.7,l*k,.07*k,c)},
+  /* the sealed caldera gate, turned to face the camera: u runs across the screen, v towards it */
+  bgate:(S,s,P)=>{const cx=s.cx,cy=s.cy,G=(u,v,z)=>[cx+u+v,cy-u+v,z],st=P.stone,sd=P.stoneD,dk='#4a3a37';
+    const box=(u0,u1,v0,v1,z0,z1,c,ct,o={})=>{Q(S,G(u0,v1,z0),G(u1,v1,z0),G(u1,v1,z1),G(u0,v1,z1),c,o);Q(S,G(u1,v0,z0),G(u1,v1,z0),G(u1,v1,z1),G(u1,v0,z1),c,o);Q(S,G(u0,v0,z0),G(u0,v1,z0),G(u0,v1,z1),G(u0,v0,z1),c,o);Q(S,G(u0,v0,z0),G(u1,v0,z0),G(u1,v0,z1),G(u0,v0,z1),c,o);if(ct)Q(S,G(u0,v0,z1),G(u1,v0,z1),G(u1,v1,z1),G(u0,v1,z1),ct,o)};
+    for(const u of [-1.24,1.24]){box(u-.4,u+.4,-.3,.4,0,12,sd,mix(sd,'#ffffff',.15),{gd:1});
+      const n=5;for(let i=0;i<2*n;i++){const f=j=>[u-.31+.62*j/(2*n),.24+(j%2?.09:0)],a=f(i),b=f(i+1);Q(S,G(a[0],a[1],12),G(b[0],b[1],12),G(b[0]*.98+u*.02,b[1]-.03,142),G(a[0]*.98+u*.02,a[1]-.03,142),st,{gd:2})}
+      for(const q of [-.31,.31])Q(S,G(u+q,-.24,12),G(u+q,.24,12),G(u+q,.21,142),G(u+q,-.21,142),sd,{gd:2});
+      box(u-.39,u+.39,-.3,.36,142,152,sd,null,{gd:1});const tp=G(u,0,186),c=[G(u-.42,-.32,152),G(u+.42,-.32,152),G(u+.42,.4,152),G(u-.42,.4,152)];for(let i=0;i<4;i++)T3(S,c[i],c[(i+1)%4],tp,'#b5562f',{gd:2});
+      const e=(p,q)=>Q(S,G(p[0]-.02,.36,p[1]),G(p[0]+.02,.36,p[1]),G(q[0]+.02,.36,q[1]),G(q[0]-.02,.36,q[1]),P.rune,{emit:1,nograin:1,norim:1,cast:false}),z=[[u-.14,122],[u-.02,102],[u-.1,82],[u+.08,58],[u,40]];for(let i=0;i<4;i++)e(z[i],z[i+1])}
+    /* portcullis of folded lava strips */
+    const n=9;Q(S,G(-.94,-.06,0),G(.94,-.06,0),G(.94,-.06,118),G(-.94,-.06,118),'#5a1c0c',{emit:.35});
+    for(let i=0;i<n;i++){const u=-.86+1.72*i/(n-1),w=.055,o={emit:.85,lantern:1,gd:2,cast:false};Q(S,G(u-w,.02,2),G(u,.1,2),G(u,.1,118),G(u-w,.02,118),'#ffab4a',o);Q(S,G(u,.1,2),G(u+w,.02,2),G(u+w,.02,118),G(u,.1,118),'#e8601f',o)}
+    for(const z of [34,76])box(-.94,.94,.1,.15,z,z+6,dk,dk,{gd:0});
+    /* lintel with the burning seal */
+    box(-1.0,1.0,-.24,.3,114,142,st,mix(st,'#ffffff',.12),{gd:0});box(-1.05,1.05,-.28,.36,138,146,sd,mix(sd,'#ffffff',.15),{gd:1});
+    const A=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?7:17;A.push([Math.cos(a)*r/64,-Math.sin(a)*r])}
+    for(let i=0;i<10;i++){const a=A[i],b=A[(i+1)%10];T3(S,G(0,.4,127),G(a[0],.33,127+a[1]*.8),G(b[0],.33,127+b[1]*.8),i%2?'#ffd98a':'#ffb24e',{emit:.9,lantern:1,cast:false})}}
+};
+}
+{
 /* ---- raster styles: build meshes, bake shadows, rasterise ground chunks and sprites ---- */
 const L=TA.L,{toM,norm}=L,C0=49;
 const cl=v=>v<0?0:v>1?1:v;
-TA.ver=0;TA.gcache=null;TA.built="";
 TA.STY={
   lowpoly:{X:()=>TA.LPS.A,P:()=>TA.LPS.PAL,el:.42,Ld:[-.45,.89],sun:[.98,.6,.4],amb:[.26,.24,.42],gnd:[.16,.1,.2],jit:.04,
     cry:{p:[C0,C0,120],col:[.72,.52,1],k:1.85,r:6.4,rmax:24,wrap:.55},lamp:{z:66,col:[.45,.95,1],k:.55,r:1.3,rmax:3.6,wrap:.8},
@@ -7685,7 +7834,10 @@ const SKIP={portal:1,warnsign:1};
 const lightVec=st=>[st.Ld[0]*Math.cos(st.el),st.Ld[1]*Math.cos(st.el),Math.sin(st.el)];
 const sprScale=TA.sprScale=()=>LITE?1.25:Math.min(2,Math.max(1.25,dpr));
 /* variant key for props, so the 330 trees share a few dozen sprites */
-function variant(o){const k=o.kind,hv=hash(o.x,o.y),d=Math.hypot(o.cx-C0,o.cy-C0),gb=d<18?0:d<32?1:2;
+function variant(o,fld){const k=o.kind,hv=hash(o.x,o.y);
+  if(fld){const q=(v,n)=>(Math.floor(v*n)+.5)/n,f={kind:k,x:0,y:0,cx:.5,cy:.5,s:o.s!=null?Math.round(o.s*10)/10:1,v:k==="stele"||k==="bgate"?o.v:q(o.v%1,k==="vein"?6:k==="pillar"?5:2),hv:k==="tree"?q(hv,8):k==="rock"||k==="crys"?q(hv,4):0,alt:o.alt|0};
+    if(k==="stele")f.v=q(f.v,3);if(k==="brazier"||k==="tree"||k==="rock")f.v=0;return {key:[k,f.s,f.v,f.hv].join("|"),f,gd:0}}
+  const d=Math.hypot(o.cx-C0,o.cy-C0),gb=d<18?0:d<32?1:2;
   const f=Object.assign({},o,{x:0,y:0,cx:o.cx-o.x,cy:o.cy-o.y,hv,hv2:hash(o.y,o.x)});let key=k+"|"+gb;
   if(o.s!=null){f.s=Math.round(o.s*10)/10;key+="|s"+f.s}
   if(k==="tree"){f.v=Math.floor(((o.v%1)+hv)%1*8)/8+.0625;f.hv=0;key+="|v"+f.v}
@@ -7704,36 +7856,55 @@ TA.sides=(m,ctx,st)=>{const N=m.N,ext=48,Lp=P(0,N),Sx=P(N,N),R=P(N,0);g=ctx;
   gr=g.createLinearGradient(0,R[1],0,Sx[1]+ext);gr.addColorStop(0,st.side[2]);gr.addColorStop(1,st.side[3]);fillPoly([Sx,R,[R[0],R[1]+ext],[Sx[0],Sx[1]+ext]],gr);
   g.strokeStyle="rgba(0,0,0,.14)";g.lineWidth=1.2;for(const k of [12,22,32,42]){g.beginPath();g.moveTo(Lp[0],Lp[1]+k);g.lineTo(Sx[0],Sx[1]+k);g.lineTo(R[0],R[1]+k);g.stroke()}
   g.strokeStyle=st.rim;g.lineWidth=2.5;g.beginPath();g.moveTo(Lp[0],Lp[1]+1);g.lineTo(Sx[0],Sx[1]+1);g.lineTo(R[0],R[1]+1);g.stroke()};
+/* v26d fields: the origami look with the field's own light, sides and point lights */
+const FS={};function fieldSty(m){if(FS[m.id])return FS[m.id];const P0=TA.ORI.FP[m.id],k=P0.v;return FS[m.id]=Object.assign({},TA.STY.origami,{P:()=>P0,sun:P0.sun,amb:P0.amb,side:P0.side,rim:P0.rim,grade:(r,gg,b)=>[(r*.95+.03)*k,(gg*.94+.028)*k,(b*.94+.03)*k]})}
+function fieldLights(m,P0){const l=[];for(const o of m.statics){if(o.kind==="crys")l.push({p:[o.cx,o.cy,16],col:L.hex(P0.crys[o.v<.5?1:0]),k:.42,r:.9,rmax:2.6,wrap:.8});
+    else if(o.kind==="brazier")l.push({p:[o.cx,o.cy,36],col:[1,.55,.2],k:.95,r:1.5,rmax:4.6,wrap:.7});
+    else if(o.kind==="vein")l.push({p:[o.cx,o.cy,20],col:L.hex(P0.vein[Math.floor(o.v*2.999)]),k:.45,r:1,rmax:2.8,wrap:.8});
+    else if(o.kind==="stele")l.push({p:[o.cx+.1,o.cy+.5,24],col:L.hex(P0.rune),k:.35,r:.9,rmax:2.4,wrap:.8});
+    else if(o.kind==="bgate")l.push({p:[o.cx+.9,o.cy+.9,60],col:[1,.45,.15],k:1.1,r:3,rmax:9,wrap:.6})}
+  for(const e of m.pools)for(let i=0;i<8;i++){const a=i/8*TAU;l.push({p:[e[0]+Math.cos(a)*e[2]*.85,e[1]+Math.sin(a)*e[3]*.85,20],col:P0.poolL,k:P0.lava?.7:.22,r:1.6,rmax:5,wrap:.8})}
+  return l}
+/* live glow on top of the cached field sprites */
+const glowOf=(P0,o)=>P0._g||(P0._g={crys:P0.crys.map(c=>L.hex(c).map(v=>Math.round(v*255)).join()),shroom:P0.shroom.map(c=>L.hex(c[1]).map(v=>Math.round(v*255)).join())});
+function fieldFx(o){const P0=TA.ORI.FP[cur.id],G=glowOf(P0),k=o.kind,s=o.s||1,[x,y]=P(o.cx,o.cy);
+  if(k==="crys")TA.glow(x,y-15*s,30*s,G.crys[o.v<.5?1:0],.2+.06*Math.sin(T*1.6+o.x));
+  else if(k==="shroom")TA.glow(x,y-38*s,38*s,G.shroom[o.v<.5?0:1],.08+.05*Math.sin(T*1.8+o.x));
+  else if(k==="brazier"){const f=Math.sin(T*9+o.x*3)*.04+Math.sin(T*5.3+o.y)*.05;TA.glow(x,y-34,36,"255,140,50",.42+f);const q=(T*.7+hash(o.x,o.y))%1;ell(x+Math.sin(q*7+o.x)*4,y-42-q*24,1.5*(1-q)+.3,1.5*(1-q)+.3,`rgba(255,200,110,${1-q})`)}
+  else if(k==="stele")TA.glow(x-3,y-26,28,P0.runeG,.16+.08*Math.sin(T*2+o.x*1.7));
+  else if(k==="pillar")TA.glow(x,y-20,18,P0.runeG,.14+.07*Math.sin(T*3+o.x));
+  else if(k==="vein"){const c=P0.veinG[Math.floor(o.v*2.999)];TA.glow(x,y-16,30,c,.22+.1*Math.sin(T*2.2+o.x*1.3))}
+  else if(k==="bgate"){const p=.6+Math.sin(T*2)*.3;TA.glow(x,y-60,110,"255,110,40",.14+.1*p);TA.glow(x,y-127,36,"255,180,80",.25+.2*p)}}
 TA.gen=function*(m){
   if(TA.style==="deco"){yield* TA.genDeco(m);return}
-  const st=TA.STY[TA.style],X=st.X(),PL=st.P(),sty=TA.style;m._gp=0;
+  const fld=m.id!=="town",ME=TA.of(m),st=fld?fieldSty(m):TA.STY[TA.style],X=st.X(),PL=st.P(),sty=TA.style;m._gp=0;
   const N=m.N,gs=groundScale(m),ext=48,Wp=Math.ceil(N*TW*gs),Hp=Math.ceil((N*TH+ext)*gs),chunks=[];
   for(let y0=0;y0<Hp;y0+=GCH)for(let x0=0;x0<Wp;x0+=GCH){const c=document.createElement("canvas");c.width=Math.min(GCH+2,Wp-x0);c.height=Math.min(GCH+2,Hp-y0);
     chunks.push({c,x0,y0,wx0:x0/gs-N*HW,wy0:y0/gs,wx1:(x0+c.width)/gs-N*HW,wy1:(y0+c.height)/gs})}
   const ck=sty+"|"+gs+"|"+chunks.length;
   /* fast path: ground already rendered once this session (kept as compressed images), sprites still in memory */
-  if(TA.built===sty&&TA.gcache&&TA.gcache.key===ck&&TA.gcache.blobs.every(Boolean)){let done=0;
-    chunks.forEach((ch,i)=>createImageBitmap(TA.gcache.blobs[i]).then(bm=>{ch.c.getContext("2d").drawImage(bm,0,0);bm.close();done++}).catch(()=>{done=-1e9}));
+  if(ME.built===sty&&ME.gcache&&ME.gcache.key===ck&&ME.gcache.blobs.every(Boolean)){let done=0;
+    chunks.forEach((ch,i)=>createImageBitmap(ME.gcache.blobs[i]).then(bm=>{ch.c.getContext("2d").drawImage(bm,0,0);bm.close();done++}).catch(()=>{done=-1e9}));
     while(done>=0&&done<chunks.length){m._gp=done/chunks.length;yield}
     if(done===chunks.length){m._gp=1;m.ground={gs,chunks};return}}
-  const ver=++TA.ver;TA.spr=Object.create(null);TA.built="";
+  const ver=++ME.ver;ME.spr=Object.create(null);ME.built="";
   const Lv=lightVec(st),t0=performance.now();
   /* 1 ground mesh */
-  L.seed(11);const SG=L.scene();X.ground(SG,m,PL);X.scatter(SG,m,PL);yield;
+  L.seed(11);const SG=L.scene();const PR=fld?X.fprop:X.prop;if(fld){yield* X.fground(SG,m,PL);yield;yield* X.fscatter(SG,m,PL)}else{X.ground(SG,m,PL);X.scatter(SG,m,PL)}yield;
   /* 2 object meshes (whole town) */
   const objs=[],vars=Object.create(null),inst=[];
-  for(const o of m.statics){if(SKIP[o.kind])continue;if(o.kind!=="bld"&&o.kind!=="crystal"&&!X.prop[o.kind])continue;
+  for(const o of m.statics){if(SKIP[o.kind])continue;if(o.kind!=="bld"&&o.kind!=="crystal"&&!PR[o.kind])continue;
     if(o.kind==="bld"||o.kind==="crystal"){const S=L.scene();L.seed(o.kind==="bld"?o.b.x*131+o.b.y*7:77);st.obj(X,PL,S,o);const key=o.kind==="bld"?"b:"+o.b.id:"cry";
       objs.push({key,tris:S.tris,glob:1,b:o.kind==="bld"?o.b:null});o._ta={v:ver,key,ox:0,oy:0};inst.push(S.tris);continue}
-    const V=variant(o);let e=vars[V.key];
-    if(!e){const S=L.scene();L.seed(Math.floor(hash(V.key.length*7,V.key.charCodeAt(0))*1e6)+V.key.length);st.obj(X,PL,S,V.f);e=vars[V.key]={key:V.key,tris:S.tris,gd:V.gd};objs.push(e)}
-    o._ta={v:ver,key:V.key,ox:(o.x-o.y)*HW,oy:(o.x+o.y)*HH};inst.push(offT(e.tris,o.x,o.y))}
+    const V=variant(o,fld);let e=vars[V.key];
+    if(!e){const S=L.scene();L.seed(Math.floor(hash(V.key.length*7,V.key.charCodeAt(0))*1e6)+V.key.length);fld?PR[o.kind](S,V.f,PL):st.obj(X,PL,S,V.f);e=vars[V.key]={key:V.key,tris:S.tris,gd:V.gd};objs.push(e)}
+    o._ta={v:ver,key:V.key,ox:(o.x-o.y)*HW,oy:(o.x+o.y)*HH};inst.push(offT(e.tris,o.x,o.y));if(inst.length%60===59)yield}
   yield;
   /* 3 global shadow map (sun) from ground + every object */
   const all=SG.tris.concat(...inst);inst.length=0;
   const SM=yield* L.shadowMap(all,Lv,LITE?2048:4096,.5,1);
   /* 4 point lights binned per tile */
-  const lights=[Object.assign({},st.cry)];for(const o of m.statics)if(o.kind==="lamp")lights.push(Object.assign({},st.lamp,{p:[o.cx,o.cy,st.lamp.z]}));
+  const lights=fld?fieldLights(m,PL):[Object.assign({},st.cry)];for(const o of m.statics)if(o.kind==="lamp")lights.push(Object.assign({},st.lamp,{p:[o.cx,o.cy,st.lamp.z]}));
   const bins=new Array(N*N);for(const l of lights){l.M=toM(l.p);l.r2=l.r*l.r;l.r2max=l.rmax*l.rmax;
     for(let y=Math.max(0,Math.floor(l.p[1]-l.rmax));y<=Math.min(N-1,Math.ceil(l.p[1]+l.rmax));y++)for(let x=Math.max(0,Math.floor(l.p[0]-l.rmax));x<=Math.min(N-1,Math.ceil(l.p[0]+l.rmax));x++){const i=y*N+x;(bins[i]||(bins[i]=[])).push(l)}}
   const NONE=[],pts=(wx,wy)=>{const x=wx|0,y=wy|0;return x<0||y<0||x>=N||y>=N?NONE:bins[y*N+x]||NONE};
@@ -7750,12 +7921,12 @@ TA.gen=function*(m){
   yield;
   /* 6 ground chunks */
   const tb=SG.tris.map(T=>{let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const p of [T.a,T.b,T.c]){const sx=(p[0]-p[1])*32,sy=(p[0]+p[1])*16-p[2];if(sx<a)a=sx;if(sx>c)c=sx;if(sy<b)b=sy;if(sy>d)d=sy}return [a,b,c,d]});
-  const gGrade=(r,gg,b,wx,wy)=>st.grade(r,gg,b,Math.hypot(wx-C0,wy-C0));
+  const gGrade=fld?st.grade:(r,gg,b,wx,wy)=>st.grade(r,gg,b,Math.hypot(wx-C0,wy-C0));
   for(let i=0;i<chunks.length;i++){const ch=chunks[i],ctx=ch.c.getContext("2d");
     ctx.setTransform(gs,0,0,gs,N*HW*gs-ch.x0,-ch.y0);TA.sides(m,ctx,st);
     const tr=[];for(let t=0;t<SG.tris.length;t++){const B=tb[t];if(B[2]>=ch.wx0-2&&B[0]<=ch.wx1+2&&B[3]>=ch.wy0-2&&B[1]<=ch.wy1+2)tr.push(SG.tris[t])}
     if(tr.length){const it=L.rastG(tr,Object.assign({},base,{w:ch.c.width,h:ch.c.height,SS:1,X0:ch.wx0,Y0:ch.wy0,sc:gs,SM,pts,aoField,grade:gGrade,
-      paper:st.paper&&Object.assign({tex2D:1},st.paper)}));let r;while(!(r=it.next()).done){m._gp=.1+.6*(i+.5)/chunks.length;yield}
+      paper:st.paper&&Object.assign({tex2D:1},st.paper)}));let r;yield;while(!(r=it.next()).done){m._gp=.1+.6*(i+.5)/chunks.length;yield}yield;
       ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(r.value,0,0);r.value.width=0}
     m._gp=.1+.6*(i+1)/chunks.length;yield}
   /* 7 sprites */
@@ -7764,17 +7935,18 @@ TA.gen=function*(m){
     let sm=SM,pp=pts,gr=gGrade;
     if(!e.glob){sm=yield* L.shadowMap(e.tris,Lv,512,.8,1);pp=null;const d=e.gd;gr=(r,gg,b)=>st.grade(r,gg,b,d)}
     const it=L.rastG(e.tris,Object.assign({},base,{w,h,SS:LITE?1:2,X0:bb[0],Y0:bb[1],sc:S2,SM:sm,pts:pp,grade:gr,ao:st.ao,rimBg:!!st.folds,paper:st.paper}));
-    let r;while(!(r=it.next()).done)yield;TA.spr[e.key]={c:r.value,x0:bb[0],y0:bb[1],sc:S2};if(e.b)TA.setTop(e.b,TA.spr[e.key],sty);
+    let r;while(!(r=it.next()).done)yield;ME.spr[e.key]={c:r.value,x0:bb[0],y0:bb[1],sc:S2};if(e.b)TA.setTop(e.b,ME.spr[e.key],sty);
     m._gp=.7+.3*(q+1)/objs.length;yield}
-  TA.built=sty;m._gp=1;m.ground={gs,chunks};
-  TA.lastGen={ms:Math.round(performance.now()-t0),tris:all.length,sprites:objs.length};
-  /* keep a compressed copy of the ground so re-entering town is quick */
-  const gc=TA.gcache={key:ck,blobs:chunks.map(()=>null)};chunks.forEach((ch,i)=>ch.c.toBlob(b=>{if(TA.gcache===gc)gc.blobs[i]=b},"image/webp",.92));
+  ME.built=sty;m._gp=1;m.ground={gs,chunks};
+  TA.lastGen={id:m.id,ms:Math.round(performance.now()-t0),tris:all.length,sprites:objs.length};
+  /* keep a compressed copy of the ground so coming back to a map is quick */
+  const gc=ME.gcache={key:ck,blobs:chunks.map(()=>null)};const nx=i=>{if(i<chunks.length&&ME.gcache===gc&&chunks[i].c.width)chunks[i].c.toBlob(b=>{gc.blobs[i]=b;setTimeout(nx,120,i+1)},"image/webp",.92)};setTimeout(nx,400,0);
 };
 /* draw a static in the active style; false = fall back to the normal drawing */
-TA.draw=o=>{const r=o._ta;if(!r||r.v!==TA.ver||TA.built!==TA.style)return false;const sp=TA.spr[r.key];if(!sp)return false;
+TA.draw=o=>{const r=o._ta,ME=TA.of(cur);if(!r||r.v!==ME.ver||ME.built!==TA.style)return false;const sp=ME.spr[r.key];if(!sp)return false;
   if(TA.style==="deco")return TA.drawDeco(o,sp,r);
   const st=TA.STY[TA.style];g.drawImage(sp.c,sp.x0+r.ox,sp.y0+r.oy,sp.c.width/sp.sc,sp.c.height/sp.sc);
+  if(cur!==town){fieldFx(o);return true}
   if(o.kind==="crystal"){const p=.75+Math.sin(T*2)*.25,[x,y]=P(C0,C0,130),[x2,y2]=P(C0,C0,200);TA.glow(x,y,300,st.glowCry,st.glowA[0]*p);TA.glow(x2,y2,100,st.glowCore,st.glowA[1]*p)}
   else if(o.kind==="lamp"){const [x,y]=P(o.cx,o.cy,st.lamp.z);TA.glow(x,y,26,st.glowLamp,.38+Math.sin(T*3+o.x)*.05)}
   else if(o.kind==="bld"&&o.b.style==="foundry"){const b=o.b,x1=b.x+b.w,y0=b.y;
@@ -7782,10 +7954,13 @@ TA.draw=o=>{const r=o._ta;if(!r||r.v!==TA.ver||TA.built!==TA.style)return false;
       for(let i=0;i<4;i++){const u=(T*.4+i/4+ph*.2)%1;ell(px+u*14+Math.sin(u*6+i)*3,py-th-4-u*38,3.5+u*8,2.5+u*6,`rgba(225,225,235,${.4*(1-u)})`)}}}
   return true};
 /* label plates sit on top of the restyled building */
-TA.setTop=(b,sp,s)=>{const v=TA.ver;b._taTop={z:(b.x+b.w/2+b.y+b.h/2)*16-sp.y0-8,live:()=>TA.ver===v&&TA.built===s&&TA.style===s}};
-/* switch style from Settings */
-TA.set=s=>{if(s===TA.style)return;TA.style=s;TA.ver++;TA.built="";TA.spr=Object.create(null);TA.gcache=null;
-  if(typeof town!=="undefined"&&town.ground){freeGround(town);if(cur===town)whenReady([town],()=>{})}};
+TA.setTop=(b,sp,s)=>{const ME=TA.of(town),v=ME.ver;b._taTop={z:(b.x+b.w/2+b.y+b.h/2)*16-sp.y0-8,live:()=>ME.ver===v&&ME.built===s&&TA.style===s}};
+/* switch style from Settings: only the maps whose look changes are thrown away and rebuilt */
+TA.set=s=>{if(s===TA.style)return;const was=TA.style,all=was==="origami"||s==="origami";TA.style=s;
+  if(typeof MAPS==="undefined")return;const ms=all?Object.values(MAPS):[town];
+  for(const m of ms){const ME=TA.of(m);ME.ver++;ME.spr=Object.create(null);ME.built="";ME.gcache=null;ME.fail=0;freeGround(m);const i=jobQ.findIndex(j=>j.m===m);if(i>=0)jobQ.splice(i,1)}
+  if(typeof waiters!=="undefined")for(const w of waiters)for(const m of w.maps)if(!m.ground)queueBuild(m,true);
+  if(!cur.ground){cur._gp=0;queueBuild(cur,true);waiters.push({maps:[cur],cb:()=>{},label:"ld_map",art:1})}queueBuild(MAPS[AHEAD[cur.id]],false)};
 }
 {
 /* ---- Art Deco: canvas 2D. Ground goes into the ground chunks; buildings and props become cached sprites ---- */
@@ -8019,9 +8194,9 @@ TA.genDeco=function*(m){m._gp=0;const st={side:["#26332f","#0e1614","#1c2724","#
   const N=m.N,gs=groundScale(m),ext=48,Wp=Math.ceil(N*TW*gs),Hp=Math.ceil((N*TH+ext)*gs),chunks=[];
   for(let y0=0;y0<Hp;y0+=GCH)for(let x0=0;x0<Wp;x0+=GCH){const c=document.createElement("canvas");c.width=Math.min(GCH+2,Wp-x0);c.height=Math.min(GCH+2,Hp-y0);
     chunks.push({c,x0,y0,wx0:x0/gs-N*HW,wy0:y0/gs,wx1:(x0+c.width)/gs-N*HW,wy1:(y0+c.height)/gs})}
-  const ver=++TA.ver;const t0=performance.now();
+  const ME=TA.of(m),ver=++ME.ver;const t0=performance.now();
   for(let i=0;i<chunks.length;i++){const ch=chunks[i],ctx=ch.c.getContext("2d");ctx.setTransform(gs,0,0,gs,N*HW*gs-ch.x0,-ch.y0);TA.sides(m,ctx,st);groundDeco(m,ctx,ch,gs);m._gp=.6*(i+1)/chunks.length;yield}
-  if(TA.built!=="deco"){TA.spr=Object.create(null);
+  if(ME.built!=="deco"){ME.spr=Object.create(null);
     const S2=TA.sprScale(),objs=[];const seen=Object.create(null);
     for(const o of m.statics){let key,fn,bb,ox=0,oy=0;
       if(o.kind==="bld"){const b=o.b,L=specs(b);key="b:"+b.id;fn=()=>{for(const s of L)tower(s)};const top=Math.max(...L.map(s=>s.tiers[s.tiers.length-1][1]+(s.spire?s.spire.reduce((a,v)=>a+v[1],0)+s.needle:0)))+40;
@@ -8036,12 +8211,12 @@ TA.genDeco=function*(m){m._gp=0;const st={side:["#26332f","#0e1614","#1c2724","#
       const cv=document.createElement("canvas");cv.width=w;cv.height=h;const ctx=cv.getContext("2d");ctx.setTransform(S2,0,0,S2,0,0);D.use(ctx,-x0,-y0);e.fn();
       /* trim the empty margin */
       const d=ctx.getImageData(0,0,w,h).data;let a=w,b=h,c=-1,dd=-1;for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(d[(y*w+x)*4+3]>2){if(x<a)a=x;if(x>c)c=x;if(y<b)b=y;if(y>dd)dd=y}
-      if(c<0){TA.spr[e.key]={c:cv,x0,y0,sc:S2}}else{const t=document.createElement("canvas");t.width=c-a+1;t.height=dd-b+1;t.getContext("2d").drawImage(cv,-a,-b);cv.width=0;TA.spr[e.key]={c:t,x0:x0+a/S2,y0:y0+b/S2,sc:S2}}
-      if(e.b)TA.setTop(e.b,TA.spr[e.key],"deco");
+      if(c<0){ME.spr[e.key]={c:cv,x0,y0,sc:S2}}else{const t=document.createElement("canvas");t.width=c-a+1;t.height=dd-b+1;t.getContext("2d").drawImage(cv,-a,-b);cv.width=0;ME.spr[e.key]={c:t,x0:x0+a/S2,y0:y0+b/S2,sc:S2}}
+      if(e.b)TA.setTop(e.b,ME.spr[e.key],"deco");
       m._gp=.6+.4*(q+1)/objs.length;yield}
-    TA.built="deco"}
-  else{for(const o of m.statics)if(o._ta)o._ta.v=ver;for(const o of m.statics)if(o.kind==="bld"&&TA.spr["b:"+o.b.id])TA.setTop(o.b,TA.spr["b:"+o.b.id],"deco")}
-  m._gp=1;m.ground={gs,chunks};TA.lastGen={ms:Math.round(performance.now()-t0),sprites:Object.keys(TA.spr).length}};
+    ME.built="deco"}
+  else{for(const o of m.statics)if(o._ta)o._ta.v=ver;for(const o of m.statics)if(o.kind==="bld"&&ME.spr["b:"+o.b.id])TA.setTop(o.b,ME.spr["b:"+o.b.id],"deco")}
+  m._gp=1;m.ground={gs,chunks};TA.lastGen={id:m.id,ms:Math.round(performance.now()-t0),sprites:Object.keys(ME.spr).length}};
 TA.drawDeco=(o,sp,r)=>{g.drawImage(sp.c,sp.x0+r.ox,sp.y0+r.oy,sp.c.width/sp.sc,sp.c.height/sp.sc);
   if(o.kind==="crystal"){const p=.75+Math.sin(T*2)*.25,[x,y]=P(C0,C0,150);TA.glow(x,y,150,"180,140,255",.22*p);TA.glow(x,y-60,46,"255,255,255",.12*p)}
   else if(o.kind==="lamp"){const [x,y]=P(o.cx,o.cy,60);TA.glow(x,y,20,"255,212,154",.42)}
@@ -8070,7 +8245,7 @@ function whenReady(maps,cb,label){
 function cutscene(maps,fn){whenReady(maps,fn,"ld_cut")}
 function checkWaiters(){
   if(!waiters.length)return;const done=[],rest=[];
-  for(const w of waiters)(w.maps.every(m=>m.ground)?done:rest).push(w);
+  for(const w of waiters)((w.art?cur.ground:w.maps.every(m=>m.ground))?done:rest).push(w);   // v26d: an art style change only waits for the map the player is on
   waiters.length=0;waiters.push(...rest);for(const w of done)w.cb();
 }
 const loadPct=()=>{let p=1;for(const w of waiters)for(const m of w.maps)p=Math.min(p,m._gp||0);return p};
@@ -8100,7 +8275,7 @@ function updateLoader(dt){
 const GCH=2048;
 function freeGround(m){if(!m.ground)return;for(const c of m.ground.chunks)c.c.width=c.c.height=0;m.ground=null}
 function* groundGen(m){
-  if(m.ground)return;if(TA.on(m)){try{yield* TA.gen(m);return}catch(e){console.error("town art",e);TA.style="cur";TA.built=""}}m._gp=0;
+  if(m.ground)return;if(TA.on(m)){try{yield* TA.gen(m);return}catch(e){console.error("town art",e);TA.of(m).fail=1}}m._gp=0;
   const N=m.N,gs=groundScale(m),ext=48,Wp=Math.ceil(N*TW*gs),Hp=Math.ceil((N*TH+ext)*gs),chunks=[];
   for(let y0=0;y0<Hp;y0+=GCH)for(let x0=0;x0<Wp;x0+=GCH){const c=document.createElement("canvas");c.width=Math.min(GCH+2,Wp-x0);c.height=Math.min(GCH+2,Hp-y0);
     chunks.push({c,x0,y0,wx0:x0/gs-N*HW,wy0:y0/gs,wx1:(x0+c.width)/gs-N*HW,wy1:(y0+c.height)/gs})}
@@ -8986,9 +9161,9 @@ function drawHero(c,X,Y,sc=1,o={}){return drawHeroPx(c,X,Y,sc,o)}
 
 /* v25b character creator (Tablet interface + 20 gender hairstyles, 10 faces, 10 hair/eye colours, 10 skins, 4 beginner hats) */
 /* v25f town art styles (Settings > Graphic) */
-Object.assign(D.en,{set_townart:"Town art",set_townart_d:"Art style for Gadolinium town. Low-poly and Origami are drawn once when the town loads (a few seconds). Fields keep their normal look.",ta_cur:"Current",ta_deco:"Art Deco",ta_lowpoly:"Low-poly",ta_origami:"Origami"});
-Object.assign(D.th,{set_townart:"สไตล์ภาพในเมือง",set_townart_d:"เลือกสไตล์ภาพของเมือง Gadolinium แบบ Low-poly และ Origami จะวาดครั้งเดียวตอนโหลดเมือง (รอไม่กี่วินาที) ส่วนฟิลด์ยังเป็นภาพแบบเดิม",ta_cur:"แบบเดิม",ta_deco:"อาร์ตเดโค",ta_lowpoly:"โลว์โพลี",ta_origami:"โอริกามิ"});
-Object.assign(D.jp,{set_townart:"街のアートスタイル",set_townart_d:"ガドリニウムの街の描き方を選びます。ローポリと折り紙は街の読み込み時に一度だけ描画します（数秒）。フィールドは通常の見た目のままです。",ta_cur:"通常",ta_deco:"アールデコ",ta_lowpoly:"ローポリ",ta_origami:"折り紙"});
+Object.assign(D.en,{set_townart:"Map art",set_townart_d:"Art style of the maps. Origami covers the town and every field; Art Deco and Low-poly are for Gadolinium town only. Low-poly and Origami are drawn once when a map loads (a few seconds).",ta_cur:"Current",ta_deco:"Art Deco",ta_lowpoly:"Low-poly",ta_origami:"Origami"});
+Object.assign(D.th,{set_townart:"สไตล์ภาพแมพ",set_townart_d:"เลือกสไตล์ภาพของแมพ แบบ Origami ใช้ทั้งเมืองและฟิลด์ทุกแมพ ส่วน Art Deco และ Low-poly ใช้เฉพาะเมือง Gadolinium แบบ Low-poly และ Origami จะวาดครั้งเดียวตอนโหลดแมพ (รอไม่กี่วินาที)",ta_cur:"แบบเดิม",ta_deco:"อาร์ตเดโค",ta_lowpoly:"โลว์โพลี",ta_origami:"โอริกามิ"});
+Object.assign(D.jp,{set_townart:"マップのアートスタイル",set_townart_d:"マップの描き方を選びます。折り紙は街とすべてのフィールドに、アールデコとローポリはガドリニウムの街だけに適用されます。ローポリと折り紙はマップの読み込み時に一度だけ描画します（数秒）。",ta_cur:"通常",ta_deco:"アールデコ",ta_lowpoly:"ローポリ",ta_origami:"折り紙"});
 Object.assign(D.en,{set_px:"Pixel hero (test)",set_px_d:"Draws your character as pixel art. The outfit and hairstyle follow your job; with the My character look your hair and eye colours are kept.",set_hero:"Hero style",set_hero_d:"2.5D modular hero shows your equipped gear, hairstyle and costumes live. Painted uses the new hand-painted art for every archetype and for the other players in town.",hero_sd:"2.5D SD",hero_chibi:"2.5D Chibi",hero_v2:"Painted",hero_pixel:"Pixel",look_custom:"My character",set_app:"Appearance",set_app_d:"Gender, hairstyle, face, colours, hat and name.",cc_edit:"Edit",
   cc_title:"Create your character",cc_title_e:"Edit appearance",cc_sub:"Choose your look before you set out from Gadolinium.",cc_sex:"Gender",cc_hair:"Hairstyle",cc_hair_job:"Your hairstyle comes with your job and changes when you pick an archetype.",cc_hc:"Hair colour",cc_ec:"Eye colour",cc_face:"Face",cc_skin:"Skin tone",cc_hat:"Beginner hat",cc_suit:"Outfit colour",cc_def:"Default",
   cc_tab_hair:"Hair",cc_tab_face:"Face",cc_tab_skin:"Skin",cc_tab_suit:"Outfit",cc_tab_hat:"Hat",
@@ -14398,7 +14573,7 @@ function render(){
   if(scnOn())for(const n of scnNodes()){const [sx,sy]=P(n.x,n.y);if(sx>vx0-40&&sx<vx1+40&&sy>vy0-20&&sy<vy1+90)list.push({kind:"scn",n,k:n.x+n.y,sx,sy})}
   list.sort((a,b)=>a.k-b.k);
   for(const o of list){
-    if(o._ta&&cur===town&&TA.draw(o))continue;
+    if(o._ta&&TA.draw(o))continue;
     switch(o.kind){
       case "tree":drawTree(o);break;case "lamp":drawLamp(o);break;case "bld":drawBuilding(o.b);break;case "crystal":drawCrystal();break;case "eye":drawEye(o);break;case "pod":drawPod(o);break;case "tent":drawTent(o);break;case "mono":drawMono(o);break;case "float":drawFloat(o);break;
       case "barrel":drawBarrel(o);break;case "crate":drawCrate(o);break;case "stall":drawStall(o);break;case "solar":drawSolar(o);break;case "rover":drawRover(o);break;case "dish":drawDish(o);break;case "lander":drawLander(o);break;

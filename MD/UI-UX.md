@@ -200,7 +200,7 @@ Every earlier feature is still there; Status is where the old right-hand panel w
 - On phones windows stop above the menu bar, so the menu is always reachable.
 - Esc closes the item detail first, then everything. **M** opens the World Map.
 
-**Settings:** Graphic | Sound | Other | Account. Each setting has a short description and, for switches, an ON/OFF label. (**v20.11:** Graphic also has Character look, see §27. **v23b:** and Damage numbers, see §14a.) **v25f:** and Town art: Current / Art Deco / Low-poly / Origami, `S.townArt`, Gadolinium only; switching rebuilds the town behind the loading screen.
+**Settings:** Graphic | Sound | Other | Account. Each setting has a short description and, for switches, an ON/OFF label. (**v20.11:** Graphic also has Character look, see §27. **v23b:** and Damage numbers, see §14a.) **v25f:** and Map art (called Town art before v26d): Current / Art Deco / Low-poly / Origami, `S.townArt`. Origami covers the town and every field; Art Deco and Low-poly change Gadolinium only. Switching rebuilds the current map behind the loading screen if its look changes.
 
 
 ---
