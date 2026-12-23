@@ -4914,7 +4914,7 @@
   /* ---------- Painted Beginner hats ----------
    * Cleaned by "node modular/slice-hats.js". Points are pixels of the hat art (w x h); at = the hat point that sits on
    * "to" (head-art px), k = head-art px per hat px. cut = a line hidden by the brim: hair above it is erased, so no
-   * hairstyle sticks out of the hat. The hats are oversized on purpose (NIIQ): k 1.7 would fit the head.
+   * hairstyle sticks out of the hat. The hats are a little oversized on purpose (NIIQ): k x V2_HAT_SCALE = 1.8, 1.7 would fit the head.
    * ------------------------------------------------------------------------ */
   const V2_HATS = {
     hat_kindergarten: { w: 609, h: 461, at: [300, 330], to: [676, 594], k: 2.0, rot: -0.06, cut: [[-150, 410], [18, 318], [90, 365], [180, 395], [270, 402], [380, 385], [480, 350], [574, 298], [740, 390]] },
@@ -4922,19 +4922,21 @@
     hat_hiking:       { w: 605, h: 451, at: [300, 330], to: [676, 594], k: 2.0, rot: -0.06, cut: [[-150, 420], [14, 326], [90, 375], [180, 402], [280, 412], [400, 398], [500, 362], [582, 304], [745, 395]] },
   };
   const v2HatAt = (H, x, y) => { const c = Math.cos(H.rot) * H.k, s = Math.sin(H.rot) * H.k, u = x - H.at[0], v = y - H.at[1]; return [H.to[0] + u * c - v * s, H.to[1] + u * s + v * c]; };   // hat px -> head-art px
-  /* Thick hair fills an oversized hat, short hair does not: these styles wear a smaller one (1 = full size) */
-  const V2_HAT_SIZE = { m_skinhead: 0.85, m_crew: 0.85, m_undercut: 0.86, m_middle: 0.92, m_kr_part: 0.92, m_samurai: 0.91, m_messy: 0.94, m_kr_wavy: 0.94 };
+  /* Thick hair fills an oversized hat, short hair does not: these styles wear a smaller one; the two widest a bigger one, or cut strands float beside the brim (1 = full size) */
+  const V2_HAT_SIZE = { m_skinhead: 0.85, m_crew: 0.85, m_undercut: 0.86, m_middle: 0.92, m_kr_part: 0.92, m_samurai: 0.91, m_messy: 0.94, m_kr_wavy: 0.94, f_wavy_long: 1.04, f_home_bun: 1.04 };
   const V2_HAT_BRIM = { hat_kindergarten: [290, 425], cap_blue: [290, 445], hat_hiking: [290, 432] };   // front of the brim (hat px): stays above the eyes at every size
+  const V2_HAT_SCALE = 0.9;                   // all painted hats, on top of the size for the hairstyle (v26c: 10% smaller)
+  const v2HatSize = (hair) => (V2_HAT_SIZE[hair] || 1) * V2_HAT_SCALE;
   function v2HatFor(id, hair) {               // V2_HATS entry in the size for a hairstyle
-    const H = V2_HATS[id], f = V2_HAT_SIZE[hair] || 1;
-    if (!H || f === 1) return H;
+    const H = V2_HATS[id], f = v2HatSize(hair);
+    if (!H) return H;
     const b = v2HatAt(H, ...V2_HAT_BRIM[id]);
     return { ...H, k: H.k * f, to: H.to.map((v, i) => b[i] + (v - b[i]) * f) };
   }
   function v2Hat(id, hair) {                  // loads a hat the first time it is needed; null = not a painted hat
     if (!V2_HATS[id]) return null;
     const u = V2_K * V2_HEAD, place = (H) => { const o = v2HatAt(H, H.w / 2, H.h / 2); return { ox: (o[0] - 660) * u, oy: (o[1] - 640) * u, w: H.w * H.k * u, rot: H.rot, scale: 1 }; };   // placed by its centre, in rig units from the neck pivot
-    const rec = (IMAGE_PARTS.head && IMAGE_PARTS.head[id]) || registerImagePart("head", id, `${V2.path}/hat/${id}.webp`, place(V2_HATS[id]));
+    const rec = (IMAGE_PARTS.head && IMAGE_PARTS.head[id]) || registerImagePart("head", id, `${V2.path}/hat/${id}.webp`, place(v2HatFor(id)));
     if (!rec.ready || !V2_HAT_SIZE[hair]) return rec;
     const sizes = rec._sizes || (rec._sizes = {});
     return sizes[hair] || (sizes[hair] = { ...rec, ...place(v2HatFor(id, hair)) });
