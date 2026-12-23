@@ -95,6 +95,7 @@ With `m` as above: Mainhand ATK m×2.2 (Spellcaster: MATK); Body DEF m×0.9, HP 
   | Death Warden's Smoke Cloak / ผ้าคลุมควันมืดผู้คุมความตาย (`wardenCloak`, v24m) | `cos_wardenCloak` | Clothes | 90 Tokens (placeholder) | every job | inside the hero frame (`PXH`, `px:"cloak"`) + smoke layer `PXM`; hides the clothes, legs and feet |
   | Death Warden's Scythe / เคียวแดงดำผู้คุมความตาย (`wardenScythe`, v24m) | `cos_wardenScythe` | Weapon | 100 Tokens (placeholder) | Fighter only | `PXK` on the pixel hero, in place of the greatsword |
   | Death Warden's Chain Wings / ปีกโซ่ตรวนผู้คุมความตาย (`wardenChains`, v24m) | `cos_wardenChains` | Wings | 90 Tokens (placeholder) | every job | `PXL` on the pixel hero (the `PXW` wing rig) |
+- **Painted style (v25z):** all four Death Warden pieces use painted art there (`PIXEL-HEROES.md`); the table above names the pixel renderers.
 - **Sets (v24m):** the four Death Warden pieces (`set:"warden"`) are bought and worn one by one; there is no set bonus (looks only).
 - Drawn on the pixel hero, which every player is since v24e, so **other players see your costumes** and you see theirs (the simulated players in town carry their own `cos`; every third wears the wings, every Spellcaster carries the crystal staff, every Fighter the Death Warden's scythe, and the 6th player wears the whole Death Warden set). Not drawn on the head portraits.
 - Storage is per character for now, so passing a costume to another character needs shared storage or trading, which are not built yet.

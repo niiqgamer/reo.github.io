@@ -1,6 +1,6 @@
 # REO (Rare Earth Online): Docs Index
 
-> Synced with `index.html` v25x. Read `REO-INSTRUCTIONS.md` first; it is the rulebook.
+> Synced with `index.html` v26a. Read `REO-INSTRUCTIONS.md` first; it is the rulebook.
 
 ## Core
 | File | What it covers |
@@ -50,6 +50,18 @@
 - Gates: Geosyncline needs Base Lv 25+ and CP 2,000+; Ruins needs Base Lv 30+ and CP 3,000+; Ashfall Ruins needs Base Lv 40+ and CP 6,000+.
 - Equipment: 12 gear types (14 worn positions) × 5 rarities × tiers (Beginner Lv 1 and 10; archetypes Lv 10–50 in steps of 10) = **1,320** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
+
+## Changes in v26a
+- **Three painted Beginner hats** in the character creator's Hat tab: Yellow School Hat, Sky Blue Cap and Camouflage Bucket Hat (art in `modular/headgears/`). They replace the code-drawn hats in the Painted style and are oversized on purpose, pulled down to just above the eyes. Short hairstyles wear a slightly smaller hat (6–15%), because they do not fill the full size. Hair under the hat is hidden, so all 21 hairstyles fit. Cut by the new `modular/slice-hats.js` into `modular/parts/beginner_v2/hat/` (3 files, ~185 KB, loaded when first needed).
+- The ids (`hat_kindergarten`, `cap_blue`, `hat_hiking`) are unchanged, so saved characters keep their hat; the names changed in all three languages. In SD / Chibi the brown hiking hat became a camouflage bucket hat too. Details: `PIXEL-HEROES.md`.
+
+## Changes in v25z
+- **Painted Death Warden set.** In the Painted style the four costumes (skull hood, smoke cloak, scythe, chain wings) are now the painted art from `modular/COSTUME_ALL_Death-Warden-Suit.png`, on every archetype (the scythe stays Fighter-only). The cloak hides the legs, its hem drifts, trails behind while walking and spreads on the ground when sitting; the sleeves and gloves turn dark purple; the chain wings sway; the scythe has its own idle, walk, sit and two attack poses. Cut by the new `modular/slice-warden.js` into `modular/parts/warden_v2/` (7 files, ~260 KB, loaded when first worn or seen on another player).
+- The Shop, bag and costume slots show the new pictures (`images/costume/warden-*.webp`). The hood's text now says "glowing eyes" (purple in the painted art, red in the other styles). Prices and rules are unchanged; SD, Chibi and Pixel keep their own drawings.
+- The character creator draws the hero smaller while a tall weapon costume (scythe, ice staff) is worn, so its top is no longer cut off. Details: `PIXEL-HEROES.md`.
+
+## Changes in v25y
+- **Combo damage numbers are easier to read.** A dark line now separates the coloured digits from the white rim, the white rim only runs around the outside of the number, the digits overlap less (4% instead of 10%) and the top of the gradients is no longer near white. CRITICAL! / OVERLOAD! have a dark rim only. Classic is unchanged. Details: `UI-UX.md` §14a.
 
 ## Changes in v25x
 - **Painted Frost Crystal Staff.** In the Painted style the weapon costume (`cos_staffCrystal`) is now the painted ice staff from `modular/COSTUME_WEAPON_Crystal-Ice-Staff.png` instead of the code-drawn one. It is about 1.6 times as tall as the hero, a little longer than the Death Warden's scythe. Its nine loose shards float, ice sparkles twinkle and the crystal lights up while casting. The Shop, bag and costume slots show the new picture (`images/costume/staff-crystal.webp`). Price, rules and texts are unchanged. SD, Chibi and Pixel keep their own drawing of the staff.
