@@ -5219,7 +5219,7 @@ Object.assign(JPX,{"Scoria Fang":"スコリアの牙","A fang of porous volcanic
  "Promethium Ore":"プロメチウム鉱石","The rarest earth of all. It glows on its own.":"もっとも希少な希土類。ひとりでに光を放つ。",
  "Caldera Heart":"カルデラの心臓","Heart of the Magma Gatekeeper. Keep it for quests.":"マグマ・ゲートキーパーの心臓。クエストのために保管しておこう。",
  "Wings of Pure Light":"純光の翼","Costume for the Wings slot, every job. White wings with gold horns that flap. Looks only.":"翼スロットのコスチューム。全職業で着用可。金の角がついた白い翼が羽ばたく。見た目だけ。",
- "Death Warden's Skull Hood":"死の看守の髑髏フード","Costume for the Head slot, every job. A dark hood over a skull with glowing red eyes; it hides your hair and headgear. Part of the Death Warden set. Looks only.":"頭スロットのコスチューム。全職業。赤く光る目の髑髏を黒いフードが覆い、髪とかぶり物を隠します。死の看守セット。見た目だけ。","Death Warden's Smoke Cloak":"死の看守の煙の外套","Costume for the Clothes slot, every job. A long tattered cloak that floats above the ground and trails dark smoke; it hides your clothes. Part of the Death Warden set. Looks only.":"服スロットのコスチューム。全職業。地面から浮かぶぼろぼろの長い外套で、黒い煙をたなびかせます。元の服は隠れます。死の看守セット。見た目だけ。","Death Warden's Scythe":"死の看守の大鎌","Costume for the Weapon slot, Fighter only. A long scythe with a huge red-black blade, shown in place of your greatsword; its swings leave a blood-red arc. Part of the Death Warden set. Looks only.":"武器スロットのコスチューム。ファイター専用。赤黒い巨大な刃の長い大鎌が大剣の代わりに表示され、振ると血のように赤い弧が残ります。死の看守セット。見た目だけ。","Death Warden's Chain Wings":"死の看守の鎖の翼","Costume for the Wings slot, every job. Black-purple chains fan out from your back like wings and sway, with purple sparks. Part of the Death Warden set. Looks only.":"翼スロットのコスチューム。全職業。黒紫の鎖が翼のように背中から広がって揺れ、紫の火花が走ります。死の看守セット。見た目だけ。","Frost Crystal Staff":"氷晶の杖","Costume for the Weapon slot, Spellcaster only. A crystal staff as tall as you, shown in place of your staff. Looks only.":"武器スロットのコスチューム。スペルキャスター専用。背丈ほどの水晶の杖が、いつもの杖の代わりに表示される。見た目だけ。"});
+ "Death Warden's Skull Hood":"死の看守の髑髏フード","Costume for the Head slot, every job. A dark hood over a skull with glowing eyes; it hides your hair and headgear. Part of the Death Warden set. Looks only.":"頭スロットのコスチューム。全職業。光る目の髑髏を黒いフードが覆い、髪とかぶり物を隠します。死の看守セット。見た目だけ。","Death Warden's Smoke Cloak":"死の看守の煙の外套","Costume for the Clothes slot, every job. A long tattered cloak that floats above the ground and trails dark smoke; it hides your clothes. Part of the Death Warden set. Looks only.":"服スロットのコスチューム。全職業。地面から浮かぶぼろぼろの長い外套で、黒い煙をたなびかせます。元の服は隠れます。死の看守セット。見た目だけ。","Death Warden's Scythe":"死の看守の大鎌","Costume for the Weapon slot, Fighter only. A long scythe with a huge red-black blade, shown in place of your greatsword; its swings leave a blood-red arc. Part of the Death Warden set. Looks only.":"武器スロットのコスチューム。ファイター専用。赤黒い巨大な刃の長い大鎌が大剣の代わりに表示され、振ると血のように赤い弧が残ります。死の看守セット。見た目だけ。","Death Warden's Chain Wings":"死の看守の鎖の翼","Costume for the Wings slot, every job. Black-purple chains fan out from your back like wings and sway, with purple sparks. Part of the Death Warden set. Looks only.":"翼スロットのコスチューム。全職業。黒紫の鎖が翼のように背中から広がって揺れ、紫の火花が走ります。死の看守セット。見た目だけ。","Frost Crystal Staff":"氷晶の杖","Costume for the Weapon slot, Spellcaster only. A crystal staff as tall as you, shown in place of your staff. Looks only.":"武器スロットのコスチューム。スペルキャスター専用。背丈ほどの水晶の杖が、いつもの杖の代わりに表示される。見た目だけ。"});
 const LOCALE={th:"th-TH",en:"en-US",jp:"ja-JP"};
 const htmlLang=l=>l==="jp"?"ja":l;
 const LP=p=>lang==="jp"?(JPX[p[0]]??p[0]):p[lang==="th"?1:0];                 // [en, th, ...] pair
@@ -6487,7 +6487,7 @@ const ITEMDB={
  cos_wingWhite:{t:"cos",cash:1,p:0,c:"#eef0ff",ic:"wing",n:["Wings of Pure Light","ปีกแห่งแสงบริสุทธิ์"],d:["Costume for the Wings slot, every job. White wings with gold horns that flap. Looks only.","คอสตูมช่องปีก ใส่ได้ทุกอาชีพ ปีกขาวเขาทอง กระพือได้ เปลี่ยนแค่หน้าตา"]},
  cos_staffCrystal:{t:"cos",cash:1,p:0,c:"#a4ccff",ic:"staff",n:["Frost Crystal Staff","คทาคริสตัลน้ำแข็ง"],d:["Costume for the Weapon slot, Spellcaster only. A crystal staff as tall as you, shown in place of your staff. Looks only.","คอสตูมช่องอาวุธ เฉพาะ Spellcaster คทาคริสตัลสูงเท่าตัว แสดงแทนคทาเดิม เปลี่ยนแค่หน้าตา"]},
  /* v24m Death Warden set (NIIQ): head, clothes, weapon (Fighter), wings */
- cos_wardenHood:{t:"cos",cash:1,p:0,c:"#ebe0c4",ic:"crown",n:["Death Warden's Skull Hood","ฮู้ดกะโหลกผู้คุมความตาย"],d:["Costume for the Head slot, every job. A dark hood over a skull with glowing red eyes; it hides your hair and headgear. Part of the Death Warden set. Looks only.","คอสตูมช่องหัว ใส่ได้ทุกอาชีพ ฮู้ดดำคลุมหัวกะโหลกตาแดงเรือง ซ่อนผมและหมวกเดิม ชุดผู้คุมความตาย เปลี่ยนแค่หน้าตา"]},
+ cos_wardenHood:{t:"cos",cash:1,p:0,c:"#ebe0c4",ic:"crown",n:["Death Warden's Skull Hood","ฮู้ดกะโหลกผู้คุมความตาย"],d:["Costume for the Head slot, every job. A dark hood over a skull with glowing eyes; it hides your hair and headgear. Part of the Death Warden set. Looks only.","คอสตูมช่องหัว ใส่ได้ทุกอาชีพ ฮู้ดดำคลุมหัวกะโหลกตาเรืองแสง ซ่อนผมและหมวกเดิม ชุดผู้คุมความตาย เปลี่ยนแค่หน้าตา"]},
  cos_wardenCloak:{t:"cos",cash:1,p:0,c:"#433c52",ic:"shirt",n:["Death Warden's Smoke Cloak","ผ้าคลุมควันมืดผู้คุมความตาย"],d:["Costume for the Clothes slot, every job. A long tattered cloak that floats above the ground and trails dark smoke; it hides your clothes. Part of the Death Warden set. Looks only.","คอสตูมช่องเสื้อผ้า ใส่ได้ทุกอาชีพ ผ้าคลุมยาวขาดรุ่ย ลอยเหนือพื้น ปลิวเป็นควันมืด ซ่อนชุดเดิม ชุดผู้คุมความตาย เปลี่ยนแค่หน้าตา"]},
  cos_wardenScythe:{t:"cos",cash:1,p:0,c:"#e8233f",ic:"sword",n:["Death Warden's Scythe","เคียวแดงดำผู้คุมความตาย"],d:["Costume for the Weapon slot, Fighter only. A long scythe with a huge red-black blade, shown in place of your greatsword; its swings leave a blood-red arc. Part of the Death Warden set. Looks only.","คอสตูมช่องอาวุธ เฉพาะ Fighter เคียวด้ามยาว ใบโค้งใหญ่สีแดงดำ แสดงแทนดาบใหญ่เดิม ฟันแล้วเป็นเส้นโค้งสีแดงเลือด ชุดผู้คุมความตาย เปลี่ยนแค่หน้าตา"]},
  cos_wardenChains:{t:"cos",cash:1,p:0,c:"#9884c8",ic:"wing",n:["Death Warden's Chain Wings","ปีกโซ่ตรวนผู้คุมความตาย"],d:["Costume for the Wings slot, every job. Black-purple chains fan out from your back like wings and sway, with purple sparks. Part of the Death Warden set. Looks only.","คอสตูมช่องปีก ใส่ได้ทุกอาชีพ โซ่ตรวนสีดำม่วงแผ่ออกจากหลังเหมือนปีก แกว่งไหว มีประกายสีม่วง ชุดผู้คุมความตาย เปลี่ยนแค่หน้าตา"]},
@@ -9005,7 +9005,7 @@ Object.assign(D.en,{set_px:"Pixel hero (test)",set_px_d:"Draws your character as
   ec_black:"Black",ec_brown:"Brown",ec_blonde:"Gold",ec_orange:"Orange",ec_red:"Red",ec_pink:"Pink",ec_purple:"Purple",ec_blue:"Blue",ec_mint:"Mint",ec_silver:"Silver",ec_green:"Mint",ec_amber:"Gold",ec_grey:"Silver",
   fc_normal:"Normal",fc_smile:"Smile",fc_frown:"Pout",fc_angry:"Angry",fc_love:"In love",fc_sleepy:"Sleepy",fc_confused:"Confused",fc_crazy:"Crazy",fc_gaunt:"Gaunt",fc_eyeroll:"Eye roll",
   sk_porcelain:"Porcelain",sk_light:"Fair",sk_warm:"Warm",sk_tan:"Tan",sk_deep:"Deep",sk_ebony:"Ebony",sk_green:"Green",sk_blue:"Blue",sk_red:"Red",sk_metallic:"Metallic Silver",sk_cosmic:"Metallic Silver",
-  ht_none:"No hat",ht_hat_kindergarten:"Kindergarten hat",ht_cap_blue:"Blue cap",ht_hat_hiking:"Brown hiking hat",
+  ht_none:"No hat",ht_hat_kindergarten:"Yellow School Hat",ht_cap_blue:"Sky Blue Cap",ht_hat_hiking:"Camouflage Bucket Hat",
   su_royal:"Royal & Cream",su_crimson:"Crimson & Gold",su_emerald:"Emerald & Cream",su_violet:"Violet & Silver",su_sakura:"Sakura & White",
   su_obsidian:"Obsidian & Gold",su_ivory:"Ivory & Gold",su_sunset:"Sunset & Navy",su_aqua:"Aqua & White",su_cocoa:"Cocoa & Beige",
   su_def:"Royal & Cream",su_silver:"Ivory & Gold",su_copper:"Cocoa & Beige",su_green:"Emerald & Cream",su_purple:"Violet & Silver"});
@@ -9025,7 +9025,7 @@ Object.assign(D.th,{set_px:"ตัวละคร Pixel (ทดลอง)",set_p
   ec_black:"ดำ",ec_brown:"น้ำตาล",ec_blonde:"ทอง",ec_orange:"ส้ม",ec_red:"แดง",ec_pink:"ชมพู",ec_purple:"ม่วง",ec_blue:"ฟ้า",ec_mint:"มิ้นต์",ec_silver:"เงิน",ec_green:"มิ้นต์",ec_amber:"ทอง",ec_grey:"เงิน",
   fc_normal:"หน้าปกติ",fc_smile:"หน้ายิ้ม",fc_frown:"หน้าบึ้ง",fc_angry:"หน้าโกรธ",fc_love:"หน้ามีความรัก",fc_sleepy:"หน้าง่วง",fc_confused:"หน้างง",fc_crazy:"หน้าบ้า",fc_gaunt:"หน้าซูบผอม",fc_eyeroll:"หน้ามองบน",
   sk_porcelain:"ขาวจัด",sk_light:"ขาวใส",sk_warm:"ขาวเหลือง",sk_tan:"ผิวแทน",sk_deep:"น้ำตาลเข้ม",sk_ebony:"ผิวเข้มมาก",sk_green:"ผิวเขียว",sk_blue:"ผิวฟ้า",sk_red:"ผิวแดง",sk_metallic:"เงินเมทัลลิก",sk_cosmic:"เงินเมทัลลิก",
-  ht_none:"ไม่ใส่",ht_hat_kindergarten:"หมวกอนุบาลญี่ปุ่น",ht_cap_blue:"หมวกแก๊ปสีฟ้า",ht_hat_hiking:"หมวกเดินป่าสีน้ำตาล",
+  ht_none:"ไม่ใส่",ht_hat_kindergarten:"หมวกนักเรียนสีเหลือง",ht_cap_blue:"หมวกแก๊ปสีฟ้า",ht_hat_hiking:"หมวกบัคเก็ตลายพราง",
   su_royal:"น้ำเงิน-ครีม",su_crimson:"แดง-ทอง",su_emerald:"เขียว-ครีม",su_violet:"ม่วง-เงิน",su_sakura:"ชมพู-ขาว",
   su_obsidian:"ดำ-ทอง",su_ivory:"ขาว-ทอง",su_sunset:"ส้ม-กรม",su_aqua:"ฟ้า-ขาว",su_cocoa:"น้ำตาล-เบจ",
   su_def:"น้ำเงิน-ครีม",su_silver:"ขาว-ทอง",su_copper:"น้ำตาล-เบจ",su_green:"เขียว-ครีม",su_purple:"ม่วง-เงิน"});
@@ -9045,7 +9045,7 @@ Object.assign(D.jp,{set_px:"ドット絵キャラ（テスト）",set_px_d:"キ�
   ec_black:"黒",ec_brown:"茶",ec_blonde:"金",ec_orange:"オレンジ",ec_red:"赤",ec_pink:"ピンク",ec_purple:"紫",ec_blue:"青",ec_mint:"ミント",ec_silver:"銀",ec_green:"ミント",ec_amber:"金",ec_grey:"銀",
   fc_normal:"ふつう",fc_smile:"笑顔",fc_frown:"むすっと",fc_angry:"怒り",fc_love:"恋する顔",fc_sleepy:"眠い",fc_confused:"困惑",fc_crazy:"狂気",fc_gaunt:"やつれ顔",fc_eyeroll:"ジト目上見",
   sk_porcelain:"色白",sk_light:"明るめ",sk_warm:"標準",sk_tan:"小麦色",sk_deep:"褐色",sk_ebony:"ダーク",sk_green:"グリーン",sk_blue:"ブルー",sk_red:"レッド",sk_metallic:"メタリック銀",sk_cosmic:"メタリック銀",
-  ht_none:"なし",ht_hat_kindergarten:"幼稚園帽",ht_cap_blue:"青いキャップ",ht_hat_hiking:"探検ハット",
+  ht_none:"なし",ht_hat_kindergarten:"黄色い通園帽",ht_cap_blue:"空色キャップ",ht_hat_hiking:"迷彩バケットハット",
   su_royal:"ロイヤル＆白",su_crimson:"クリムゾン＆金",su_emerald:"エメラルド＆白",su_violet:"バイオレット＆銀",su_sakura:"桜＆ホワイト",
   su_obsidian:"漆黒＆ゴールド",su_ivory:"アイボリー＆金",su_sunset:"サンセット＆紺",su_aqua:"アクア＆白",su_cocoa:"ココア＆ベージュ",
   su_def:"ロイヤル＆白",su_silver:"アイボリー＆金",su_copper:"ココア＆ベージュ",su_green:"エメラルド＆白",su_purple:"バイオレット＆銀"});
@@ -10832,7 +10832,8 @@ function ccPx(x,X,Y,t2){const A=cc.a,job=PXJ[S.arch]||"beginner",hair=APP_HAIR[A
     if(cc.mode==="new"||S.arch==="beginner"||cc.tab==="hat")look.slots.head=A.hat||"none";
     else if(cc.tab==="hair"||cc.tab==="face")look.slots.head="none";
     if(cc.tab==="suit"&&S.arch!=="beginner"){look.slots.body="tunic_beg";look.slots.leg="pants_trav"}
-    window.MODRIG.draw(x,X,Y,isV2?8.6:6.1,look,{time:t2,seed:0,poseId:"cc-preview",kind,phase:t2*8,dir:wantDir,flipX:cc._flipX});
+    const tall=look.slots.mainhand==="scythe_warden"||look.slots.mainhand==="staff_crystal";   // weapon costumes taller than the stage
+    window.MODRIG.draw(x,X,Y,(isV2?8.6:6.1)*(isV2&&tall?.74:1),look,{time:t2,seed:0,poseId:"cc-preview",kind,phase:t2*8,dir:wantDir,flipX:cc._flipX});
     return;
   }
   const kind=cc.pose==="walk"?"walk":t2%3.5<.14?"blink":"idle",i=kind==="walk"?Math.floor(t2*6)%4:0;
@@ -13782,27 +13783,28 @@ const DMGF={
   classic:{f:FONT,w:700,st:"rgba(13,18,48,.92)",lw:1}
 };
 /* combo palettes by hit colour: [top, middle, bottom] of the fill gradient */
-const DPAL={"#ffffff":["#ffe3f2","#ff4fa6","#c0127a"],"#ffd84a":["#fff8c8","#ffb21e","#e0500c"],"#ff8a3c":["#ffe2cc","#ff7a2a","#c42e0a"],
-  "#8ff0ff":["#eafdff","#4fd8ff","#1572d6"],"#ff5a6a":["#f2e2ff","#b06bff","#5a1fc8"],"#ff9a5a":["#fff0e0","#ff9a5a","#c8501a"]};
-/* combo: each character drawn on its own (skewed, overlapping the one before, the first digit larger) with a dark rim, a white rim and a gradient */
+const DPAL={"#ffffff":["#ff9ccb","#ff3d9c","#c0127a"],"#ffd84a":["#ffe45c","#ffab14","#e0500c"],"#ff8a3c":["#ffb070","#ff6a1a","#c42e0a"],
+  "#8ff0ff":["#9beeff","#35c4fb","#1572d6"],"#ff5a6a":["#d3a6ff","#a058ff","#5a1fc8"],"#ff9a5a":["#ffc38a","#ff8a45","#c8501a"]};
+/* combo: each character drawn on its own (skewed, overlapping the one before, the first digit larger) with a gradient fill, a dark line around it and a thin white rim outside.
+   Each rim is one pass over the whole number, so the rim of a digit never covers the digit before it (v25y) */
 const _gseg=typeof Intl!=="undefined"&&Intl.Segmenter?new Intl.Segmenter(undefined,{granularity:"grapheme"}):null;
-/* combo layout: numbers lose their commas, overlap 10% and get a big first digit; words (CRITICAL!, คริติคอล!) are split into
+/* combo layout: numbers lose their commas, overlap 4% and get a big first digit; words (CRITICAL!, คริติคอล!) are split into
    graphemes (Thai vowels and tone marks stay on their letter), use Kanit / Noto Sans JP when not Latin, and get a little extra spacing */
 function digLay(ctx,txt,sz,P){
   const num=/^[-+]?[\d,]+$/.test(txt),s=num?txt.replace(/,/g,""):txt,ch=num?[...s]:_gseg?[..._gseg.segment(s)].map(q=>q.segment):[...s];
   const lat=/^[\x00-\x7f]*$/.test(s),font=lat?`${P.w} ${sz}px ${P.f}`:`700 ${sz}px Kanit,"Noto Sans JP",sans-serif`;ctx.font=font;
-  const cs=ch.map((q,i)=>num&&i===0&&ch.length>1&&/\d/.test(q)?1.22:1),w=ch.map((q,i)=>ctx.measureText(q).width*cs[i]),adv=w.map(v=>num?v*.9:v+sz*(lat?.08:.02));
+  const cs=ch.map((q,i)=>num&&i===0&&ch.length>1&&/\d/.test(q)?1.22:1),w=ch.map((q,i)=>ctx.measureText(q).width*cs[i]),adv=w.map(v=>num?v*.96:v+sz*(lat?.08:.02));
   let tot=0;w.forEach((v,i)=>tot+=i<w.length-1?adv[i]:v);return {num,ch,cs,w,adv,tot,font}}
 function digDraw(ctx,txt,x,y,sz,c,P){
   const L=digLay(ctx,txt,sz,P),pal=DPAL[c]||["#ffffff",c,c];ctx.font=L.font;ctx.textAlign="center";ctx.textBaseline="middle";ctx.lineJoin="round";
-  let cx=x-L.tot/2;
-  const rd=L.num?.24:.2,rw=L.num?.12:.09,wv=L.num?1:.5;   // words: thinner rims and a smaller bob so Thai letters stay readable
-  for(let i=0;i<L.ch.length;i++){const yo=(i%2?sz*.05:-sz*.03)*wv,k=L.cs[i];
-    ctx.save();ctx.translate(cx+L.w[i]/2,y+yo-(k-1)*sz*.25);ctx.transform(1,0,-.2,1,0,0);ctx.scale(k,k);
-    ctx.lineWidth=sz*rd;ctx.strokeStyle="rgba(42,6,30,.95)";ctx.strokeText(L.ch[i],0,0);
-    ctx.lineWidth=sz*rw;ctx.strokeStyle="#ffffff";ctx.strokeText(L.ch[i],0,0);
-    const gr=ctx.createLinearGradient(0,-sz*.42,0,sz*.42);gr.addColorStop(0,pal[0]);gr.addColorStop(.45,pal[1]);gr.addColorStop(1,pal[2]);
-    ctx.fillStyle=gr;ctx.fillText(L.ch[i],0,0);ctx.restore();cx+=L.adv[i]}
+  const wv=L.num?1:.5;   // words: a smaller bob so Thai letters stay readable
+  const pass=f=>{let cx=x-L.tot/2;
+    for(let i=0;i<L.ch.length;i++){const yo=(i%2?sz*.05:-sz*.03)*wv,k=L.cs[i];
+      ctx.save();ctx.translate(cx+L.w[i]/2,y+yo-(k-1)*sz*.25);ctx.transform(1,0,-.2,1,0,0);ctx.scale(k,k);f(L.ch[i]);ctx.restore();cx+=L.adv[i]}};
+  const rim=(w,s)=>pass(q=>{ctx.lineWidth=sz*w;ctx.strokeStyle=s;ctx.strokeText(q,0,0)});
+  if(L.num){rim(.28,"rgba(42,6,30,.95)");rim(.22,"#ffffff");rim(.13,"#2a061e")}else rim(.18,"rgba(42,6,30,.95)");   // words sit on top of a number: no white rim
+  const gr=ctx.createLinearGradient(0,-sz*.42,0,sz*.42);gr.addColorStop(0,pal[0]);gr.addColorStop(.45,pal[1]);gr.addColorStop(1,pal[2]);
+  pass(q=>{ctx.fillStyle=gr;ctx.fillText(q,0,0)});
   return sz}
 /* row for a new number over monster mo when the preset stacks: one above the highest number still showing there */
 /* yo: height above the first row in 26-px row units scaled later by the size setting; a row with a CRITICAL! / OVERLOAD! word (lab) leaves 14 px more above it.
@@ -15004,8 +15006,8 @@ const COS_SLOTS=[["head","crown"],["body","shirt"],["weapon","sword"],["wing","w
    a weapon costume (job) fits only that job: it can only be bought and worn by that job, and it is drawn only on it (wings: PXW, staff: PXS). */
 /* v24m: px = the look drawn into the hero frame (head / body costumes), wr = the renderer of a weapon or wings costume (PXS staff, PXK scythe, PXW wings, PXL chains), smoke = the cloak's smoke layer (PXM) */
 const COS={wingWhite:{slot:"wing",y:60,img:"images/costume/wings-white.svg",wr:"PXW"},staffCrystal:{slot:"weapon",y:80,img:"images/costume/staff-crystal.webp",job:"caster",wr:"PXS"},
-  wardenHood:{slot:"head",y:70,img:"images/costume/warden-hood.png",px:"skull",set:"warden"},wardenCloak:{slot:"body",y:90,img:"images/costume/warden-cloak.png",px:"cloak",smoke:1,set:"warden"},
-  wardenScythe:{slot:"weapon",y:100,img:"images/costume/warden-scythe.png",job:"fighter",wr:"PXK",set:"warden"},wardenChains:{slot:"wing",y:90,img:"images/costume/warden-chains.png",wr:"PXL",set:"warden"}};
+  wardenHood:{slot:"head",y:70,img:"images/costume/warden-hood.webp",px:"skull",set:"warden"},wardenCloak:{slot:"body",y:90,img:"images/costume/warden-cloak.webp",px:"cloak",smoke:1,set:"warden"},
+  wardenScythe:{slot:"weapon",y:100,img:"images/costume/warden-scythe.webp",job:"fighter",wr:"PXK",set:"warden"},wardenChains:{slot:"wing",y:90,img:"images/costume/warden-chains.webp",wr:"PXL",set:"warden"}};
 const isCos=id=>typeof id==="string"&&id.startsWith("cos_")&&!!COS[id.slice(4)];
 const JOB_ARCH={beginner:"beginner",fighter:"fighter",ranger:"ranger",caster:"spellcaster",support:"supporter"};
 const cosJobOK=k=>!COS[k].job||PXJ[S.arch]===COS[k].job;

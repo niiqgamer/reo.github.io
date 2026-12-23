@@ -203,9 +203,9 @@
     ],
     head: [
       { id: "none",             label: "ไม่ใส่ (None)" },
-      { id: "hat_kindergarten", label: "Kindergarten Hat (หมวกเหลืองอนุบาล)" },
-      { id: "cap_blue",         label: "Blue Cap (หมวกแก๊ปสีฟ้า)" },
-      { id: "hat_hiking",       label: "Hiking Hat (หมวกเดินป่าสีน้ำตาล)" },
+      { id: "hat_kindergarten", label: "Yellow School Hat (หมวกนักเรียนอนุบาลสีเหลือง)" },
+      { id: "cap_blue",         label: "Sky Blue Cap (หมวกแก๊ปสีฟ้า)" },
+      { id: "hat_hiking",       label: "Camouflage Bucket Hat (หมวกบัคเก็ตลายพราง)" },
       { id: "helm_iron",        label: "Iron Helm (หมวกเหล็กอัศวิน)" },
       { id: "hat_ranger",       label: "Feather Cap (หมวกขนนก)" },
       { id: "hat_wizard",       label: "Wizard Hat (หมวกจอมเวท)" },
@@ -1167,7 +1167,40 @@
     [0.70,       -2.05, -0.22, -3.20,              7,   -0.03, -0.02, -0.50, 0.40, 0.42, 0.14],
     [1,           SW[0], SW[1], SW[2] - TAU,       0,    0,     0,    -0.05, 0.09, 0.07, 0.07],
   ];
+  // Death Warden's scythe: the third value is the tilt of the shaft itself (0 = upright, blade over the head; positive = forward and down)
+  const SC = [0.12, -0.40, -0.14];
+  const V2_REAP = [                          // from behind the shoulder, over the head and down in front
+    [0,           SC[0], SC[1], SC[2],        0,    0,     0,    -0.05, 0.09, 0.07, 0.07],
+    K(easeOutCubic, 0.28, 2.40, -0.60, -0.95, -5,   -0.20,  0.10, -0.26, 0.36, 0.32, 0.20),
+    K(easeOutCubic, 0.50, 5.15, -0.15, 1.20,  10,    0.24, -0.12, -0.62, 0.46, 0.50, 0.12),
+    [0.70,        5.30, -0.25, 1.28,          8,    0.17, -0.08, -0.54, 0.44, 0.44, 0.16],
+    [1,           SC[0] + TAU, SC[1], SC[2],  0,    0,     0,    -0.05, 0.09, 0.07, 0.07],
+  ];
+  const V2_SWEEP = [                         // arm low: drawn back past the hip, then swept out in front
+    [0,           SC[0], SC[1], SC[2],        0,    0,     0,    -0.05, 0.09, 0.07, 0.07],
+    K(easeOutCubic, 0.28, 0.95, -0.50, -1.10, -4,   -0.10,  0.06, -0.30, 0.44, 0.26, 0.30),
+    K(easeOutCubic, 0.50, -1.25, -0.10, 1.05,  9,    0.12, -0.08, -0.58, 0.40, 0.48, 0.10),
+    [0.70,       -1.15, -0.20, 1.12,          7,    0.09, -0.05, -0.50, 0.40, 0.42, 0.14],
+    [1,           SC[0], SC[1], SC[2],        0,    0,     0,    -0.05, 0.09, 0.07, 0.07],
+  ];
   function tuneV2(pose, state, kind, u, breathe) {
+    if (state.weaponId === "scythe_warden" && kind !== "die") {
+      let tilt = SC[2];
+      if (kind === "attack") {
+        const v = keyed(u, state.atk ? V2_SWEEP : V2_REAP);
+        [pose.armF.rot, pose.armF.bend, tilt, pose.torsoX, pose.torsoRot, pose.headRot, pose.legF.rot, pose.legF.bend, pose.legB.rot, pose.legB.bend] = v;
+        pose.torsoSX = pose.torsoSY = 1;
+        pose.thrustFx = 0;
+        pose.slashArc = Math.sin(clamp((u - 0.28) / 0.34, 0, 1) * Math.PI);
+      } else if (kind === "walk") {
+        const s = Math.sin(state.phase || 0);
+        pose.armF.rot = 0.16 + s * 0.18; pose.armF.bend = -0.40 - s * 0.06; tilt += s * 0.05;
+      } else if (kind === "cast") tilt = 0.30;
+      else if (kind === "sit") tilt = -1.22;                 // laid back, clear of the ground
+      else if (kind === "hurt") tilt = -0.55;
+      else { pose.armF.rot = SC[0] + breathe * 0.03; pose.armF.bend = SC[1] - breathe * 0.04; }
+      pose.wpnRot = tilt - pose.armF.rot - pose.armF.bend;
+    }
     if (state.weaponKind === "magic" || state.weaponKind === "bow") {
       // staff, mace, bow: lean = tilt of the weapon itself (0 = upright, positive = towards the front), whatever the arm does
       const bow = state.weaponKind === "bow", rest = bow ? -0.24 : -0.44;
@@ -1228,7 +1261,7 @@
     }
     if (kind === "attack") {
       pose._speed = 60;                        // swings last ~0.34 s: follow the keys closely
-      if (!state.atk && state.weaponId !== "greatsword") pose.legF.rot -= 0.14;   // the art stands with the near leg set back
+      if (!state.atk && state.weaponId !== "greatsword" && state.weaponId !== "scythe_warden") pose.legF.rot -= 0.14;   // the art stands with the near leg set back
     }
     if (kind === "walk") {                     // the art stands with its legs set back and apart
       pose.legF.rot -= 0.20; pose.legB.rot -= 0.08;
@@ -1271,6 +1304,12 @@
         const rx = Math.cos(ang) * (16 + life * 10);
         const ry = -4 - life * 44;
         const r = (6.5 - life * 4.5) * (0.8 + 0.2 * Math.sin(t * 4 + i));
+        if (P.id === "v2") {                                  // painted cloak: soft purple wisps instead of flat puffs
+          const R = Math.max(3, r * 1.9), g = ctx.createRadialGradient(rx, ry, 0, rx, ry, R), a = Math.sin(life * Math.PI) * 0.5;
+          g.addColorStop(0, `rgba(104,58,140,${a})`); g.addColorStop(1, "rgba(104,58,140,0)");
+          ctx.fillStyle = g; ctx.fillRect(rx - R, ry - R, R * 2, R * 2);
+          continue;
+        }
         ctx.fillStyle = `rgba(62,48,92,${(1 - life) * 0.45})`;
         ctx.beginPath();
         ctx.arc(rx, ry, Math.max(1.5, r), 0, TAU);
@@ -3755,31 +3794,41 @@
       ctx.ellipse(r * 0.64, -r * 0.28, r * 0.68, r * 0.22, 0.08, 0, TAU);
       strokeFill(ctx, gradV(ctx, -r * 0.45, -r * 0.08, "#3e7be0", "#1f428a"), OL, 1.5);
     } else if (id === "hat_hiking") {
-      // Explorer brown hiking/safari hat (หมวกเดินป่าสีน้ำตาล)
-      // Wide sturdy curved adventure brim
+      // Camouflage bucket hat (หมวกบัคเก็ตลายพราง): sloping brim, flat-topped crown, both with camo patches
+      const patches = (list) => { for (const [c, x, y, w, h, q] of list) { ctx.fillStyle = c; ctx.beginPath(); ctx.ellipse(x * r, y * r, w * r, h * r, q, 0, TAU); ctx.fill(); } };
+      const camo = (path, base, list) => {
+        path(); strokeFill(ctx, base, OL, 1.7);
+        ctx.save(); path(); ctx.clip(); patches(list); ctx.restore();
+        path(); ctx.strokeStyle = OL; ctx.lineWidth = 1.5; ctx.stroke();
+      };
+      camo(() => {
+        ctx.beginPath();
+        ctx.moveTo(-r * 0.94, -r * 0.56);
+        ctx.quadraticCurveTo(-r * 1.14, -r * 0.34, -r * 1.36, -r * 0.20);
+        ctx.quadraticCurveTo(0, r * 0.20, r * 1.40, -r * 0.20);
+        ctx.quadraticCurveTo(r * 1.14, -r * 0.34, r * 0.94, -r * 0.56);
+        ctx.closePath();
+      }, gradV(ctx, -r * 0.56, 0, "#7f8452", "#565c36"), [["#b89d68", -0.86, -0.22, 0.26, 0.12, 0.3], ["#514c44", -0.22, -0.14, 0.30, 0.12, 0], ["#b89d68", 0.42, -0.14, 0.28, 0.12, -0.1], ["#514c44", 1.06, -0.28, 0.20, 0.10, -0.4]]);
+      camo(() => {
+        ctx.beginPath();
+        ctx.moveTo(-r * 0.98, -r * 0.46);
+        ctx.quadraticCurveTo(-r * 0.92, -r * 1.02, -r * 0.74, -r * 1.24);
+        ctx.quadraticCurveTo(0, -r * 1.46, r * 0.74, -r * 1.24);
+        ctx.quadraticCurveTo(r * 0.92, -r * 1.02, r * 0.98, -r * 0.46);
+        ctx.quadraticCurveTo(0, -r * 0.20, -r * 0.98, -r * 0.46);
+        ctx.closePath();
+      }, gradDiag(ctx, -r * 0.8, -r * 1.3, r * 0.8, -r * 0.2, "#979b68", "#767b4b", "#565c36"), [["#b89d68", -0.42, -1.10, 0.34, 0.13, 0.2], ["#514c44", -0.60, -0.74, 0.24, 0.16, 0.5], ["#b89d68", 0.24, -0.72, 0.34, 0.17, -0.3], ["#514c44", 0.66, -0.98, 0.20, 0.15, 0.4], ["#514c44", 0.10, -0.40, 0.26, 0.09, 0], ["#b89d68", -0.76, -0.46, 0.20, 0.09, 0.3]]);
+      // Seam of the hatband and two brass eyelets
+      ctx.strokeStyle = "rgba(38,34,24,0.6)";
+      ctx.lineWidth = 1.1;
       ctx.beginPath();
-      ctx.ellipse(r * 0.04, -r * 0.34, r * 1.48, r * 0.36, -0.02, 0, TAU);
-      strokeFill(ctx, gradV(ctx, -r * 0.66, 0, "#b88250", "#693e1e"), OL, 1.7);
-      // Pinched adventure explorer crown
-      ctx.beginPath();
-      ctx.moveTo(-r * 0.92, -r * 0.38);
-      ctx.quadraticCurveTo(-r * 0.84, -r * 1.22, -r * 0.28, -r * 1.26);
-      ctx.quadraticCurveTo(0, -r * 1.12, r * 0.30, -r * 1.26);
-      ctx.quadraticCurveTo(r * 0.84, -r * 1.18, r * 0.90, -r * 0.38);
-      ctx.quadraticCurveTo(0, -r * 0.20, -r * 0.92, -r * 0.38);
-      ctx.closePath();
-      strokeFill(ctx, gradDiag(ctx, -r * 0.8, -r * 1.3, r * 0.8, -r * 0.2, "#d4a26e", "#945f36", "#583318"), OL, 1.7);
-      // Dark leather strap band
-      ctx.beginPath();
-      ctx.moveTo(-r * 0.90, -r * 0.42);
-      ctx.quadraticCurveTo(0, -r * 0.24, r * 0.88, -r * 0.42);
-      ctx.lineTo(r * 0.88, -r * 0.56);
-      ctx.quadraticCurveTo(0, -r * 0.38, -r * 0.90, -r * 0.56);
-      ctx.closePath();
-      strokeFill(ctx, "#3f2414", OL, 1.1);
-      // Brass strap buckle on front-left side
-      roundRectPath(ctx, -r * 0.24, -r * 0.48, 6.2, 4.4, 1.1);
-      strokeFill(ctx, gradV(ctx, -r * 0.5, -r * 0.35, "#ffe488", "#c28622"), OL, 1.0);
+      ctx.moveTo(-r * 0.95, -r * 0.64);
+      ctx.quadraticCurveTo(0, -r * 0.40, r * 0.95, -r * 0.64);
+      ctx.stroke();
+      for (const x of [-0.66, -0.34]) {
+        ctx.beginPath(); ctx.arc(x * r, -r * 0.80, 1.3, 0, TAU);
+        ctx.fillStyle = "#2c261c"; ctx.fill(); ctx.strokeStyle = "#c79a4c"; ctx.lineWidth = 0.9; ctx.stroke();
+      }
     } else if (id === "helm_iron") {
       // Open knight helm + flowing red plume
       ctx.beginPath();
@@ -3941,7 +3990,7 @@
     const suitKey = (look.outfitColor && OUTFIT_PALETTES[look.outfitColor]) ? look.outfitColor : "royal";
     const hCol = Array.isArray(look.hairColor) ? look.hairColor : (HAIR_COLORS[look.hairColor] || HAIR_COLORS.silver);
     const eCol = Array.isArray(look.eyeColor) ? look.eyeColor : (EYE_COLORS[look.eyeColor] || EYE_COLORS.blue);
-    const sl = look.slots || {};
+    const sl = P.id === "v2" && look.usePng !== false ? v2WardenSlots(look.slots || {}) : look.slots || {};
     const cust = look.customParts || null;
     const usePng = look.usePng !== false;
     const useBake = !usePng && !cust && scale <= 2.4;
@@ -3989,7 +4038,7 @@
     drawAura(ctx, sl.aura, "back", P, t, seed);
 
     // V2 in the field: the painted lines are thinner than a pixel, so draw the hero on its own layer and rim it (see 3g2)
-    const field = isV2 && scale <= 2.4 ? v2Layer(ctx, sc, sl.mainhand === "staff_crystal" ? V2_TALL : look.crowd ? V2_BOX : V2_FULL) : null, screen = ctx;
+    const field = isV2 && scale <= 2.4 ? v2Layer(ctx, sc, V2_LONG.has(sl.mainhand) ? V2_TALL : look.crowd ? V2_BOX : V2_FULL) : null, screen = ctx;
     if (field) ctx = field.g;
 
     // 3. Torso Root Transform (with subtle squash & stretch!)
@@ -3999,7 +4048,9 @@
     if (pose.torsoSX !== 1 || pose.torsoSY !== 1) ctx.scale(pose.torsoSX, pose.torsoSY);
 
     // 3a. Back slot (Wings / Cape)
-    if (!state.noWing) {
+    const cloak = isV2 && sl.body === "cloak_warden", handTone = cloak ? "glove" : skinKey;
+    if (!state.noWing && isV2 && sl.back === "wings_chains") drawV2Chains(ctx, P, pose, t);
+    else if (!state.noWing) {
       drawBackPiece(ctx, sl.back, P, pose, t, getImagePart("back", sl.back, cust, usePng));
     }
 
@@ -4036,7 +4087,7 @@
     const offImg = isV2 && V2_GEAR[sl.offhand] ? v2Gear(sl.offhand, look.gearLv && look.gearLv.offhand) : getImagePart("offhand", sl.offhand, cust, usePng);
     const drawOffTip = () => {
       if (isV2 && farArmImg && farArmImg.hand) {   // the shield itself is drawn over the torso, see 3e2
-        drawImagePart(ctx, v2Hand(offImg ? farArmImg.hand.fist : farArmImg.hand.open, skinKey));
+        drawImagePart(ctx, v2Hand(offImg ? farArmImg.hand.fist : farArmImg.hand.open, handTone));
         if (offImg) return;
       }
       if (useBake && sl.offhand && sl.offhand !== "none") {
@@ -4088,7 +4139,8 @@
       drawImagePart(ctx, bodyBaseImg);
     }
     const bodyIdDraw = (bodyId && bodyId !== "none") ? bodyId : (!bodyBaseImg ? "tunic_beg" : null);
-    if (bodyIdDraw) {
+    if (cloak) drawV2Cloak(ctx, pose, t, state);
+    else if (bodyIdDraw) {
       if (useBake) {
         const toKey = "to|" + P.id + "|" + (look.sex || "m") + "|" + bodyIdDraw + "|" + (bodyIdDraw === "tunic_beg" ? suitKey : "") + "|" + (sl.leg || "none");
         const toSpr = getBakedSprite(toKey, -34, -P.torsoH - 16, 68, P.torsoH + P.legLen + 30, (bctx) => {
@@ -4120,7 +4172,9 @@
     ctx.translate(pose.headX, pose.headY);
     ctx.rotate(pose.headRot);
     const faceId = look.face || "normal";
-    if (useBake) {
+    if (isV2 && sl.head === "hood_warden") {
+      drawImagePart(ctx, IMAGE_PARTS.head.hood_warden);      // the painted hood has its own skull: no head, face or hair below it
+    } else if (useBake) {
       const hKey = Array.isArray(look.hairColor) ? look.hairColor.join(",") : (look.hairColor || "silver");
       const eKey = Array.isArray(look.eyeColor) ? look.eyeColor.join(",") : (look.eyeColor || "blue");
       const hfKey = "hf2|" + P.id + "|" + (look.sex || "m") + "|" + skinKey + "|" + (look.hairStyle || "m_undercut") + "|" + hKey + "|" + faceId + "|" + eKey + "|" + (sl.face || "none") + "|" + (sl.head || "none") + "|" + (pose.blink ? 1 : 0);
@@ -4151,9 +4205,12 @@
           drawHairFront(ctx, look.hairStyle, hCol, P, getImagePart("hair_front", look.hairStyle, cust, usePng));
         }
       }
-      if (isV2) { ctx.save(); v2HatFit(ctx); }
-      drawHeadGear(ctx, sl.head, P, getImagePart("head", sl.head, cust, usePng));
-      if (isV2) ctx.restore();
+      if (isV2 && V2_HATS[sl.head]) drawImagePart(ctx, v2Hat(sl.head, v2Hair(look.hairStyle).id));     // painted hat; nothing until its picture is loaded
+      else {
+        if (isV2) { ctx.save(); v2HatFit(ctx); }
+        drawHeadGear(ctx, sl.head, P, getImagePart("head", sl.head, cust, usePng));
+        if (isV2) ctx.restore();
+      }
     }
     drawOverhead(ctx, sl.overhead, P, t, getImagePart("overhead", sl.overhead, cust, usePng));
     ctx.restore();
@@ -4189,7 +4246,7 @@
       } else {
         drawMainhand(ctx, sl.mainhand, P, pose, t, wpnImg);
       }
-      if (isV2 && nearArmImg && nearArmImg.hand) drawImagePart(ctx, v2Hand(sl.mainhand && sl.mainhand !== "none" ? nearArmImg.hand.fist : nearArmImg.hand.open, skinKey));
+      if (isV2 && nearArmImg && nearArmImg.hand) drawImagePart(ctx, v2Hand(sl.mainhand && sl.mainhand !== "none" ? nearArmImg.hand.fist : nearArmImg.hand.open, handTone));
     };
     if (!drawArticulatedLimb(ctx, nearArmImg, pose.armF.bend, false, drawWpnTip)) {
       drawArm(ctx, sl.arm, sl.body, skin, P, false, nearArmImg, pose.armF.bend, drawWpnTip, useBake, skinKey, suitKey);
@@ -4215,7 +4272,7 @@
       ctx.strokeStyle = arcCol;
       ctx.lineWidth = 11 * a;
       ctx.lineCap = "round";
-      const wide = isV2 && sl.mainhand === "greatsword" ? 12 : 0, a0 = wide ? 0.4 : 0;   // the painted sword reaches further; keep the arc off the face
+      const wide = isV2 && sl.mainhand === "scythe_warden" ? 34 : isV2 && sl.mainhand === "greatsword" ? 12 : 0, a0 = wide ? 0.4 : 0;   // the painted sword reaches further; keep the arc off the face
       ctx.beginPath(); ctx.arc(8 + wide / 3, cy, 42 + wide, -1.45 + a0, 0.65); ctx.stroke();
       ctx.globalAlpha = a * 0.92;
       ctx.strokeStyle = "#ffffff";
@@ -4607,8 +4664,17 @@
       shield_40: {"px":446,"pivot":{"x":0.4978,"y":0.4982}},
       shield_50: {"px":486,"pivot":{"x":0.4979,"y":0.5}},
     },
+    warden: {                                  // costume set, cut by "node modular/slice-warden.js"; the sleeves are the Spellcaster's, dyed
+      arm_near: {"px":140,"pivot":{"x":0.6571,"y":0.1757},"joint":{"x":0.6826,"y":0.5447,"r":0.321},"tip":{"x":0.6571,"y":0.9999}},
+      arm_far: {"px":138,"pivot":{"x":0.5072,"y":0.2143},"joint":{"x":0.4021,"y":0.5794,"r":0.304},"tip":{"x":0.5072,"y":0.9871}},
+      hood: {"px":280,"pivot":{"x":0.625,"y":0.4613}},
+      body: {"px":489,"pivot":{"x":0.5521,"y":0.4552}},
+      scythe_0: {"px":423,"pivot":{"x":0.3664,"y":0.7138}},
+      chain_l: {"px":258,"pivot":{"x":0.9574,"y":0.3244}},
+      chain_r: {"px":258,"pivot":{"x":0.0388,"y":0.3197}},
+    },
   };
-  const V2_BODY_SUIT = { tunic_beg: "default", plate_red: "fighter", vest_ranger: "ranger", robe_caster: "spellcaster", vestment_sup: "supporter" };             // worn body part -> suit of the torso and arms
+  const V2_BODY_SUIT = { tunic_beg: "default", plate_red: "fighter", vest_ranger: "ranger", robe_caster: "spellcaster", vestment_sup: "supporter", cloak_warden: "warden" };             // worn body part -> suit of the torso and arms
   const V2_LEG_SUIT = { pants_trav: "default", greaves_plate: "fighter", leggings_scout: "ranger", skirt_mage: "spellcaster", skirt_cleric: "supporter" };         // worn leg part -> suit of the legs
   const V2_GEAR = {                                                               // worn weapon / shield -> picture of its gear level
     greatsword:   { job: "fighter", file: "sword",  k: V2_K * 1.15, slot: "mainhand" },
@@ -4617,10 +4683,11 @@
     staff_wood:   { job: "spellcaster", file: "staff", k: V2_K * 1.6, slot: "mainhand", glow: "196,140,255" },   // glow = light of the crystal while casting
     arcane_ward:  { job: "spellcaster", file: "shield", k: V2_K * 0.9, slot: "offhand", ox: 3, oy: 0 },
     staff_crystal: { job: "spellcaster", file: "icestaff", k: V2_K * 1.85, slot: "mainhand", glow: "164,218,255", shards: "iceshards_0" },   // weapon costume, one picture for every level
+    scythe_warden: { job: "warden", file: "scythe", k: V2_K * 4, slot: "mainhand" },   // weapon costume, one picture for every level
     mace_holy:    { job: "supporter", file: "scepter", k: V2_K * 1.6, slot: "mainhand", glow: "130,240,190" },
     grace_aegis:  { job: "supporter", file: "shield", k: V2_K * 0.85, slot: "offhand", ox: 3, oy: 0 },
   };
-  const V2_JOBS = ["beginner", ...Object.keys(V2_SUITS)];                          // jobs that have painted art
+  const V2_JOBS = ["beginner", ...Object.keys(V2_SUITS).filter((j) => j !== "warden")];   // jobs that have painted art
   const v2JobPath = (job) => V2.path.replace(/[^/]+$/, job + "_v2");
   const v2Reg = (job, slot, id, file, k, extra) => {
     const M = V2_SUITS[job][file];
@@ -4631,21 +4698,65 @@
     if (!V2_SUITS[job] || V2.suits[job]) return;
     V2.suits[job] = true;
     const near = V2.rec.arm_near.hand, far = V2.rec.arm_far.hand;
-    for (const id in V2_BODY_SUIT) if (V2_BODY_SUIT[id] === job) v2Reg(job, "body", id, "body", V2_K);
+    for (const id in V2_BODY_SUIT) if (V2_BODY_SUIT[id] === job) v2Reg(job, "body", id, "body", job === "warden" ? V2_CLOAK_K : V2_K);
     v2Reg(job, "arm_near", job, "arm_near", V2_K, { hand: near });
     v2Reg(job, "arm_far", job, "arm_far", V2_K, { hand: far });
+    if (job === "warden") {                    // no legs of its own (the cloak hides them), but a hood and two chain wings
+      v2Reg(job, "head", "hood_warden", "hood", V2_HOOD_K);
+      for (const c of ["chain_l", "chain_r"]) v2Reg(job, "v2_fx", c, c, V2_CHAIN_K);
+      return;
+    }
     v2Reg(job, "leg_near", job, "leg_near", V2_K);
     v2Reg(job, "leg_far", job, "leg_far", V2_K);
   }
   function paintedReady(job) {
     loadPainted(job);
-    return ["arm_near", "arm_far", "leg_near", "leg_far"].every((s) => IMAGE_PARTS[s][job].ready) && Object.keys(V2_BODY_SUIT).every((id) => V2_BODY_SUIT[id] !== job || IMAGE_PARTS.body[id].ready);
+    return ["arm_near", "arm_far", "leg_near", "leg_far"].every((s) => !IMAGE_PARTS[s][job] || IMAGE_PARTS[s][job].ready) && Object.keys(V2_BODY_SUIT).every((id) => V2_BODY_SUIT[id] !== job || IMAGE_PARTS.body[id].ready);
   }
   /* everything one character needs is loaded (other players are drawn in SD until then) */
   function paintedLookReady(look) {
     loadPainted(look.job);
     const h = v2Hair(look.hairStyle);
-    return h.ready && Object.values(V2.rec).every((r) => r.ready) && (!V2_SUITS[look.job] || paintedReady(look.job));
+    return h.ready && Object.values(V2.rec).every((r) => r.ready) && (!V2_SUITS[look.job] || paintedReady(look.job)) && (!V2_HATS[look.slots.head] || v2Hat(look.slots.head).ready) && (!wearsWarden(look.slots) || wardenReady());
+  }
+  /* ---------- Death Warden costume set (hood, cloak, chain wings; the scythe is in V2_GEAR) ---------- */
+  const V2_CLOAK_K = V2_K * 2.15, V2_HOOD_K = V2_K * 2.9, V2_CHAIN_K = V2_K * 3.1;   // rig units per art pixel
+  const wearsWarden = (sl) => sl.head === "hood_warden" || sl.body === "cloak_warden" || sl.back === "wings_chains";
+  const wardenReady = () => paintedReady("warden") && IMAGE_PARTS.head.hood_warden.ready && IMAGE_PARTS.v2_fx.chain_l.ready && IMAGE_PARTS.v2_fx.chain_r.ready;
+  /* until its pictures are loaded, the hero wears what is under the costume */
+  function v2WardenSlots(sl) {
+    if (!wearsWarden(sl) || wardenReady()) return sl;
+    const bare = (id, own) => (id === own ? "none" : id);
+    return { ...sl, head: bare(sl.head, "hood_warden"), body: bare(sl.body, "cloak_warden"), back: bare(sl.back, "wings_chains") };
+  }
+  /* draws a picture in thin bands so it can bend: at(y) gets the height in rig units from the pivot and returns [shift x, new y, stretch x] */
+  function drawBands(ctx, rec, n, at) {
+    const im = mipFor(ctx, rec.img, rec.w), W = im.naturalWidth || im.width, H = im.naturalHeight || im.height, h = rec.w * H / W, y0 = -rec.pivot.y * h;
+    for (let i = 0; i < n; i++) {
+      const a = Math.round(H * i / n), b = Math.round(H * (i + 1) / n); if (b <= a) continue;
+      const ya = y0 + h * a / H, yb = y0 + h * b / H, [dx, ny, sx] = at((ya + yb) / 2), top = ny - (yb - ya) / 2, over = Math.min(1, H - b);   // one more row of pixels, so no gap shows between bands
+      const next = at((ya + yb) / 2 + (yb - ya))[1], dh = Math.abs(next - ny);
+      ctx.drawImage(im, 0, a, W, b - a + over, dx - rec.pivot.x * rec.w * sx, top + ((yb - ya) - dh) / 2, rec.w * sx, dh * (1 + over / (b - a)));
+    }
+  }
+  /* the cloak hangs from the shoulders: its hem drifts like smoke, trails behind while walking and spreads on the ground when sitting */
+  function drawV2Cloak(ctx, pose, t, state) {
+    const rec = IMAGE_PARTS.body.cloak_warden, sit = pose.sitFold, seed = state.seed || 0, still = !!state.still, top = -20;
+    const trail = state.kind === "walk" ? -7 : state.kind === "attack" ? -pose.torsoX * 0.6 : 0;
+    drawBands(ctx, rec, 36, (y) => {
+      const f = Math.max(0, (y - top) / 60), wave = still ? 0 : Math.sin(t * 2.3 + seed - f * 3.4) * 2.6 * f;
+      return [wave + trail * f * f - Math.sin(pose.torsoRot) * 30 * f * f, sit && y > top ? top + (y - top) * lerp(1, 0.52, sit) : y, 1 + sit * 0.25 * f];
+    });
+  }
+  function drawV2Chains(ctx, P, pose, t) {
+    for (const [id, side] of [["chain_r", 1], ["chain_l", -1]]) {
+      ctx.save();
+      ctx.translate(side * 3, -P.torsoH * 0.78 - pose.sitFold * 12);
+      if (pose.sitFold) ctx.scale(1 - pose.sitFold * 0.15, 1 - pose.sitFold * 0.15);   // off the ground when sitting
+      ctx.rotate(side * (0.02 - pose.wingFlap * 0.055));
+      drawBands(ctx, IMAGE_PARTS.v2_fx[id], 24, (y) => [Math.sin(pose.wingFlap * 1.3 - y * 0.05) * 1.1 * side, y, 1]);
+      ctx.restore();
+    }
   }
   /* weapon / shield picture for a gear level (10, 20 ... 50), loaded the first time it is worn */
   function v2Gear(id, level) {
@@ -4706,7 +4817,8 @@
 
   /* Offscreen layer (device pixels) centred on the hero; flush() draws a dark silhouette around it, then the layer */
   const V2_FULL = { w: 260, h: 260, foot: 0.72 };                 // layer size in rig units, and how far down the feet are
-  const V2_TALL = { w: 340, h: 350, foot: 0.75 };                 // with the Frost Crystal Staff costume
+  const V2_TALL = { w: 340, h: 350, foot: 0.75 };                 // with a weapon of V2_LONG
+  const V2_LONG = new Set(["staff_crystal", "scythe_warden"]);    // weapon costumes much taller than the hero
   const V2_BOX = { w: 220, h: 220, foot: 0.82 };                  // other players: they never swing a weapon
   function v2Layer(ctx, sc, B) {
     const m = ctx.getTransform(), px = Math.hypot(m.b, m.d), k = Math.min(px, 1024 / B.w), W = Math.ceil(k * B.w), H = Math.ceil(k * B.h);   // px = device px per rig unit
@@ -4739,8 +4851,8 @@
      them less often instead of dropping the frame rate of the whole town. */
   const CROWD = { at: -1, n: 0, ms: 0, last: 0, due: [], go: new Set(), map: new Map(), w: 124, h: 126, foot: 0.8 };   // picture size in hero units (scale 1)
   function drawCrowd(ctx, X, Y, scale, look, state) {
-    const m = ctx.getTransform(), u = Math.hypot(m.b, m.d) * scale, t = state.time || 0, tall = look.slots && look.slots.mainhand === "staff_crystal";
-    const W = Math.ceil((tall ? 180 : CROWD.w) * u), H = Math.ceil((tall ? 156 : CROWD.h) * u);   // tall: room for the Frost Crystal Staff costume
+    const m = ctx.getTransform(), u = Math.hypot(m.b, m.d) * scale, t = state.time || 0, tall = look.slots && V2_LONG.has(look.slots.mainhand);
+    const W = Math.ceil((tall ? 180 : CROWD.w) * u), H = Math.ceil((tall ? 156 : CROWD.h) * u);   // tall: room for the Frost Crystal Staff and the Death Warden's scythe
     const cx = Math.round(W / 2), cy = Math.round(H * CROWD.foot), flip = state.flipX != null ? state.flipX : 1;
     if (CROWD.at !== t) {                      // new frame: refill the time budget and pick who may repaint
       const now = performance.now();
@@ -4799,6 +4911,34 @@
     f_long: {"long":1,"px":991.4,"pivot":{"x":0.5829,"y":0.2628}},
     f_dreads_long: {"long":1,"px":1012,"pivot":{"x":0.5783,"y":0.2833}},
   };
+  /* ---------- Painted Beginner hats ----------
+   * Cleaned by "node modular/slice-hats.js". Points are pixels of the hat art (w x h); at = the hat point that sits on
+   * "to" (head-art px), k = head-art px per hat px. cut = a line hidden by the brim: hair above it is erased, so no
+   * hairstyle sticks out of the hat. The hats are oversized on purpose (NIIQ): k 1.7 would fit the head.
+   * ------------------------------------------------------------------------ */
+  const V2_HATS = {
+    hat_kindergarten: { w: 609, h: 461, at: [300, 330], to: [676, 594], k: 2.0, rot: -0.06, cut: [[-150, 410], [18, 318], [90, 365], [180, 395], [270, 402], [380, 385], [480, 350], [574, 298], [740, 390]] },
+    cap_blue:         { w: 633, h: 461, at: [270, 300], to: [654, 548], k: 2.0, rot: -0.22, cut: [[-60, 440], [42, 306], [110, 338], [195, 342], [330, 312], [500, 268], [596, 358], [740, 440]] },
+    hat_hiking:       { w: 605, h: 451, at: [300, 330], to: [676, 594], k: 2.0, rot: -0.06, cut: [[-150, 420], [14, 326], [90, 375], [180, 402], [280, 412], [400, 398], [500, 362], [582, 304], [745, 395]] },
+  };
+  const v2HatAt = (H, x, y) => { const c = Math.cos(H.rot) * H.k, s = Math.sin(H.rot) * H.k, u = x - H.at[0], v = y - H.at[1]; return [H.to[0] + u * c - v * s, H.to[1] + u * s + v * c]; };   // hat px -> head-art px
+  /* Thick hair fills an oversized hat, short hair does not: these styles wear a smaller one (1 = full size) */
+  const V2_HAT_SIZE = { m_skinhead: 0.85, m_crew: 0.85, m_undercut: 0.86, m_middle: 0.92, m_kr_part: 0.92, m_samurai: 0.91, m_messy: 0.94, m_kr_wavy: 0.94 };
+  const V2_HAT_BRIM = { hat_kindergarten: [290, 425], cap_blue: [290, 445], hat_hiking: [290, 432] };   // front of the brim (hat px): stays above the eyes at every size
+  function v2HatFor(id, hair) {               // V2_HATS entry in the size for a hairstyle
+    const H = V2_HATS[id], f = V2_HAT_SIZE[hair] || 1;
+    if (!H || f === 1) return H;
+    const b = v2HatAt(H, ...V2_HAT_BRIM[id]);
+    return { ...H, k: H.k * f, to: H.to.map((v, i) => b[i] + (v - b[i]) * f) };
+  }
+  function v2Hat(id, hair) {                  // loads a hat the first time it is needed; null = not a painted hat
+    if (!V2_HATS[id]) return null;
+    const u = V2_K * V2_HEAD, place = (H) => { const o = v2HatAt(H, H.w / 2, H.h / 2); return { ox: (o[0] - 660) * u, oy: (o[1] - 640) * u, w: H.w * H.k * u, rot: H.rot, scale: 1 }; };   // placed by its centre, in rig units from the neck pivot
+    const rec = (IMAGE_PARTS.head && IMAGE_PARTS.head[id]) || registerImagePart("head", id, `${V2.path}/hat/${id}.webp`, place(V2_HATS[id]));
+    if (!rec.ready || !V2_HAT_SIZE[hair]) return rec;
+    const sizes = rec._sizes || (rec._sizes = {});
+    return sizes[hair] || (sizes[hair] = { ...rec, ...place(v2HatFor(id, hair)) });
+  }
   const V2_JAW = [[-900, 1000], [520, 1000], [600, 1045], [700, 1080], [755, 1092], [800, 1075], [880, 1010], [945, 950], [955, 880], [2200, 880], [2200, 4000], [-900, 4000]];   // head-art px
   const V2_COPPER = ["#ffd0b0", "#dd8054", "#87401f"];   // "orange" on the painted hero = the copper hair of the original art
   const V2_SKIN = [255, 220, 198];            // the painted skin; other tones multiply it
@@ -4816,6 +4956,7 @@
   }
   const v2Styles = (sex) => Object.keys(V2_HAIRS).filter((k) => k[0] === sex);
   const skinMul = (key) => {                   // multiply colour that turns the painted skin into another tone
+    if (key === "glove") return [104, 78, 106];                  // the Death Warden cloak: dark gloves
     const s = SKINS[key]; if (!s || key === "light" || key === "porcelain") return null;
     const m = rgbOf(s.base).map((v, i) => v / V2_SKIN[i]), top = Math.max(1, ...m);
     return m.map((v) => (v / top) * 255);
@@ -4839,7 +4980,14 @@
       layer(() => { cell(tg, 3); flat(css(sh, 0.7)); }, 0.92);
       layer(() => { cell(tg, 4); flat(css(hi)); }, 0.8);
     };
-    if (part === "back") { hair(); return c; }
+    const under = () => {                      // hair hidden by the hat
+      const H = v2HatFor(o.hat, h.id); if (!H) return;
+      const L = H.cut.map(([x, y]) => { const p = v2HatAt(H, x, y); return [px + (p[0] - 660) * r, py + (p[1] - 640) * r]; }), a = L[0], b = L[L.length - 1];
+      g.globalCompositeOperation = "destination-out"; g.beginPath(); g.moveTo(-9, -9); g.lineTo(-9, a[1]);
+      for (const p of L) g.lineTo(p[0], p[1]);
+      g.lineTo(W + 9, b[1]); g.lineTo(W + 9, -9); g.fill(); g.globalCompositeOperation = "source-over";
+    };
+    if (part === "back") { hair(); under(); return c; }
     cell(g, 0);
     const mul = skinMul(o.skin);
     if (mul) layer(() => { cell(tg, 0); flat(css(mul)); }, 1, "multiply");
@@ -4851,6 +4999,7 @@
       V2_JAW.forEach(([x, y], i) => { const X = px + (x - 660) * r, Y = py + (y - 640) * r; i ? g.lineTo(X, Y) : g.moveTo(X, Y); });
       g.fill(); g.globalCompositeOperation = "source-over";
     }
+    under();
     const fr = o.small ? V2.rec.faces_field : V2.rec.faces, tm = o.small ? V2.rec.faces_field_tint : V2.rec.faces_tint;
     if (o.face != null && fr.ready && tm.ready) {
       const M = V2_PARTS.faces, fw = fr.img.naturalWidth / M.cells, fh = fr.img.naturalHeight, d = M.cellHeadPx * r;
@@ -4885,10 +5034,11 @@
     const ok = h.ready && (part === "back" || ["faces", "faces_tint", "faces_field", "faces_field_tint"].every((f) => V2.rec[f].ready));
     const last = part + "|" + (who || "");
     if (!ok) return V2.last[last] || null;    // still loading: keep the previous head of this character for a moment
-    const key = [part, h.id, look.hairColor, part === "back" ? "" : [look.eyeColor, look.skin, i, small ? 1 : 0]].join("|") + (look.crowd ? "|c" : "");
+    const hat = look.slots && !noHair && v2Hat(look.slots.head), hatId = hat && hat.ready ? hat.id : "";
+    const key = [part, h.id, hatId, look.hairColor, part === "back" ? "" : [look.eyeColor, look.skin, i, small ? 1 : 0]].join("|") + (look.crowd ? "|c" : "");
     let rec = V2.heads.get(key);
     if (rec) V2.heads.delete(key);            // re-insert: the oldest entry is dropped first
-    else rec = { ready: true, img: v2Compose(h, { ...v2Opts(look), face: i, small }, part, look.crowd ? 0.5 : 1), ox: 0, oy: 0, scale: 1, rot: 0, w: h.px * V2_K * V2_HEAD, pivot: h.pivot, anchor: true };
+    else rec = { ready: true, img: v2Compose(h, { ...v2Opts(look), face: i, small, hat: hatId }, part, look.crowd ? 0.5 : 1), ox: 0, oy: 0, scale: 1, rot: 0, w: h.px * V2_K * V2_HEAD, pivot: h.pivot, anchor: true };
     V2.heads.set(key, rec);
     if (V2.heads.size > 64) V2.heads.delete(V2.heads.keys().next().value);
     return (V2.last[last] = rec);
@@ -4897,14 +5047,15 @@
   function v2Hand(rec, skinKey) {
     const mul = skinMul(skinKey);
     if (!mul || !rec.ready) return rec;
-    if (!rec._tone || rec._tone.key !== skinKey) {
+    const tones = rec._tones || (rec._tones = {});
+    if (!tones[skinKey]) {
       const c = document.createElement("canvas"), g = c.getContext("2d"); c.width = rec.img.naturalWidth; c.height = rec.img.naturalHeight;
       g.fillStyle = css(mul); g.fillRect(0, 0, c.width, c.height);
       g.globalCompositeOperation = "multiply"; g.drawImage(rec.img, 0, 0);
       g.globalCompositeOperation = "destination-in"; g.drawImage(rec.img, 0, 0);
-      rec._tone = { ...rec, img: c, key: skinKey };
+      tones[skinKey] = { ...rec, img: c };
     }
-    return rec._tone;
+    return tones[skinKey];
   }
   /* Creator thumbnails: a painted head fitted into w x h. fit = "hair" (whole hairstyle), "face" (close-up) or "hat" */
   function drawPaintedPreview(ctx, w, h, look, fit) {
@@ -4912,18 +5063,21 @@
     loadBeginnerV2();
     const s = v2Hair(look.hairStyle), rec = V2.rec;
     if (!s.ready || !rec.faces_field.ready || !rec.faces_field_tint.ready) return;
+    const hat = fit === "hat" ? v2Hat(look.hat, s.id) : null;
+    if (hat && !hat.ready) return;
+    const o = { ...v2Opts(look), hat: hat ? hat.id : "" };
     const ratio = s.img.naturalHeight / (s.img.naturalWidth / 5), top = s.pivot.y * s.px * ratio, all = s.px * ratio;   // head-art px
     const k = fit === "face" ? w / 760 : fit === "hat" ? h / 1500 : Math.min((w - 6) / Math.max(s.px, 1000), (h - 6) / Math.max(all, 1060));
-    const c = v2Compose(s, { ...v2Opts(look), face: Math.max(0, FACES.findIndex((f) => f.id === (look.face || "normal"))), small: fit !== "face" }, "head", Math.min(1, (k * s.px * 1.5) / (s.img.naturalWidth / 5)));
+    const c = v2Compose(s, { ...o, face: Math.max(0, FACES.findIndex((f) => f.id === (look.face || "normal"))), small: fit !== "face" }, "head", Math.min(1, (k * s.px * 1.5) / (s.img.naturalWidth / 5)));
     const X = fit === "face" ? w * 0.36 : fit === "hat" ? w * 0.47 : w * 0.5 + (s.pivot.x - 0.5) * s.px * k, Y = fit === "face" ? h * 0.22 : fit === "hat" ? h * 0.58 : (h - all * k) / 2 + top * k;
     const put = (im) => ctx.drawImage(im, X - s.pivot.x * s.px * k, Y - top * k, s.px * k, all * k);
     ctx.save(); ctx.imageSmoothingQuality = "high";
     if (fit !== "hair") {                     // close-ups sit in a rounded frame, so the cropped hair looks intended
       roundRectPath(ctx, 0, 0, w, h, 14); ctx.fillStyle = "#e6dcf3"; ctx.fill(); ctx.clip();
     }
-    if (s.long && fit !== "face") put(v2Compose(s, v2Opts(look), "back", 0.6));
+    if (s.long && fit !== "face") put(v2Compose(s, o, "back", 0.6));
     put(c);
-    if (fit === "hat") { const u = k / (V2_K * V2_HEAD); ctx.translate(X, Y); ctx.scale(u, u); v2HatFit(ctx, s); drawHeadGear(ctx, look.hat, PROPORTIONS.v2, null); }
+    if (hat) { const u = k / (V2_K * V2_HEAD); ctx.translate(X, Y); ctx.scale(u, u); drawImagePart(ctx, hat); }
     ctx.restore();
   }
   function v2HatFit(ctx) { ctx.translate(0.5, 5.5); ctx.scale(1.14, 1.14); }   // painted hair is wider than the code-drawn skull: pull hats down over it
