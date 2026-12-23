@@ -90,7 +90,7 @@ With `m` as above: Mainhand ATK m×2.2 (Spellcaster: MATK); Body DEF m×0.9, HP 
 - | Costume | Item id | Slot | Price | Fits | Drawn by |
   |---|---|---|---|---|---|
   | Wings of Pure Light / ปีกแห่งแสงบริสุทธิ์ (`wingWhite`) | `cos_wingWhite` | Wings | 60 Tokens (placeholder) | every job | `PXW` on the pixel hero (`PIXEL-HEROES.md`) |
-  | Frost Crystal Staff / คทาคริสตัลน้ำแข็ง (`staffCrystal`, v24f) | `cos_staffCrystal` | Weapon | 80 Tokens (placeholder) | Spellcaster only | `PXS` on the pixel hero, in place of the job's staff |
+  | Frost Crystal Staff / คทาคริสตัลน้ำแข็ง (`staffCrystal`, v24f) | `cos_staffCrystal` | Weapon | 80 Tokens (placeholder) | Spellcaster only | Painted staff in the Painted style (v25x), `PXS` on the pixel hero, in place of the job's staff |
   | Death Warden's Skull Hood / ฮู้ดกะโหลกผู้คุมความตาย (`wardenHood`, v24m) | `cos_wardenHood` | Head | 70 Tokens (placeholder) | every job | inside the hero frame (`PXH`, `px:"skull"`); hides hair and headgear |
   | Death Warden's Smoke Cloak / ผ้าคลุมควันมืดผู้คุมความตาย (`wardenCloak`, v24m) | `cos_wardenCloak` | Clothes | 90 Tokens (placeholder) | every job | inside the hero frame (`PXH`, `px:"cloak"`) + smoke layer `PXM`; hides the clothes, legs and feet |
   | Death Warden's Scythe / เคียวแดงดำผู้คุมความตาย (`wardenScythe`, v24m) | `cos_wardenScythe` | Weapon | 100 Tokens (placeholder) | Fighter only | `PXK` on the pixel hero, in place of the greatsword |

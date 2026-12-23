@@ -53,7 +53,7 @@
 | Hotbar | 10 free slots, keys 1–0, cooldown overlay, SP cost; drag and drop (§25) |
 | Menu | Character, Status, Bag, Skills, Quests, Social, Shop, Settings (+ Dungeons later). Social holds the Friends, Party and Guild tabs |
 | Windows | Centered, draggable in horizontal, Esc closes |
-| Dialog | NPC portrait, name, text, Next / Close |
+| Dialog | NPC portrait, name, text, Next / Close. **v25r:** follows Light / Dim (§21) |
 | Toasts | Neutral and gold (level-up, quest complete, job change). v24g: drawn above the tablet (z-index 65), so messages show while it is open |
 
 ### Changes required by the new design
@@ -501,6 +501,8 @@ What stays the same in both: the blue title bars and accent (`#0a6fc2`, slightly
 - **Stat tiles and item tiles** (Idle Summary, Idle reward): card colour with a line.
 
 **How it works (code):** all window colours are CSS variables `--w-*` set on `.win.lt` (the Light values), with the Dim values under `:root[data-theme="dark"] .win.lt` and, for System on a dark device, under `@media (prefers-color-scheme: dark)`. The `lt` class is now on every window (`LIGHT_W` matches all ids). The CSS of §17–§20 was changed to use these variables instead of fixed colours, and a few colours written by JavaScript in Item Info (item name, common rarity, category and REQ pills) use them too. New CSS block: `v19.6 window theme`.
+
+**NPC dialog and loading screen (v25r):** both follow the same setting, with the HUD variables instead of `--w-*`. Dialog (`#dlg`): panel `--panel2`, border, name tag and button `--accent`, text `--ink`. Loading screen: see `LOADING.md`.
 
 **Not changed:** the HUD itself (player card, minimap, status islands, hotbar, 3 × 3 menu buttons) already followed System / Light / Dim and keeps its own look.
 

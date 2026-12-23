@@ -10,7 +10,7 @@ Assets load in the background. The player only sees a loading screen when someth
 
 | Moment | Behavior |
 |---|---|
-| Game start | Loading screen until the starting map’s ground is ready (“Loading Gadolinium…”) |
+| Game start | Loading screen until the starting map’s ground and (v25u, landscape) the tablet are ready (“Loading Gadolinium…”) |
 | Change map (portal, return to town) | Ready neighbors are instant. If not ready: loading screen with progress, then fade and travel |
 | Cut scene (e.g. crystal scene) | Required maps are prepared first; the dialog opens when ready (“Preparing scene…”) |
 | Anything else | Background only. No loading screen |
@@ -21,6 +21,9 @@ Assets load in the background. The player only sees a loading screen when someth
 - While someone is waiting (loading screen visible), the build budget rises to about 40 ms per frame.
 - After boot, the **neighbor maps** of the current map are prefetched. On phones (Lite mode), only the **current map and the one map ahead** stay in memory (`AHEAD`: Town→01→02→03, and 03→02); every other ground is freed. That keeps phones at about 39 MB for ground textures. Going back one map can show the loading screen for a moment. Desktops keep the neighbors.
 - The loading screen shows a title, a progress bar, and a rotating tip. Tips are in both languages.
+- **Look (v25r):** every colour is a HUD theme variable, so the screen follows Light / Dim / System: veil `--panel2` (centre) to `--panel` (edges), text `--ink` / `--ink2`, bar track `--slotb`, bar fill solid `--accent` (no gradient).
+- **Runner (v25r):** the player's own character (current look, gear and hero style) runs at the end of the bar. `drawLoader(dt)` draws it on `#ldHero` every frame while the loader is visible; the bar, the % and the runner share one eased value (`ldP`). It uses the walk frames, played faster and leaning 7° forward. With `prefers-reduced-motion` it stands still and only moves along with the bar.
+- **Tablet warm-up (v25u):** at game start, once the map is ready, `tabWarm()` lifts the tablet behind the loading screen, steps through the lift animation by hand (10 poses) and shows every page for 2 frames, without sound. A waiter with its own `_gp` keeps the loader up; it starts no page after 6 s. The veil is solid meanwhile (`#loader.warm`): it is made of stacked see-through layers, because behind a truly opaque one the browser skips drawing the tablet. Keys are ignored while `tabWarming` is true. A new tablet page is covered as soon as it is in `TAB_LIST`.
 - Clicks are blocked only while the loading screen is visible.
 
 ## Helper API (prototype)

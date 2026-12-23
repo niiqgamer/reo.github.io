@@ -31,7 +31,10 @@ const JOBS = {
     armFar: { S: [648, 300], E: [724, 434], W: [834, 566], cap: 42, pad: [646, 298, 46, [672, 296]], p: [[636, 244], [690, 246], [724, 300], [726, 340], [770, 380], [840, 470], [880, 520], [872, 548], [866, 545], [804, 584], [780, 580], [700, 500], [680, 450], [655, 412], [634, 386], [648, 360], [655, 330], [654, 290], [642, 262]] },
     legNear: { p: [[376, 696], [400, 688], [456, 664], [480, 676], [504, 688], [530, 645], [552, 700], [534, 728], [526, 800], [518, 900], [512, 1100], [528, 1300], [540, 1400], [280, 1400], [280, 1100], [340, 900], [370, 720]], hip: [470, 708, 80, 56], K: [414, 945], A: [385, 1170], pivot: [470, 695], cap: 54 },
     legFar: { p: [[540, 716], [556, 712], [570, 680], [610, 668], [640, 668], [670, 655], [690, 800], [690, 1000], [780, 1200], [780, 1320], [528, 1320], [522, 1080], [536, 900], [534, 790], [530, 730]], hip: [614, 694, 50, 48], K: [598, 903], A: [606, 1100], pivot: [614, 685], cap: 47 },
-    gear: [],
+    gear: [
+      { sheet: "RANGER_BOW_10-20-30-40-50.png", name: "bow", q: 0.5, flip: 1, string: 1, items: [   // [grip, string top, string bottom]: turned string-upright and mirrored (string behind the hand); the string is cut away, the rig draws it
+        [10, [82, 437], [305, 120], [135, 748]], [20, [441, 437], [654, 118], [481, 755]], [30, [775, 441], [993, 118], [829, 750]], [40, [1090, 440], [1331, 105], [1168, 745]], [50, [1445, 445], [1703, 170], [1569, 712]]] },
+    ],
   },
   // coat and skirt hang over the thighs: they belong to the torso, "under" is the thigh painted in behind them
   spellcaster: {
@@ -45,7 +48,15 @@ const JOBS = {
       under: { p: [[410, 670], [388, 700], [384, 780], [386, 892], [470, 892], [492, 850], [530, 728], [545, 690], [530, 640]], edges: [[[400, 676], [387, 700], [384, 780], [386, 892]]] } },
     legFar: { p: [[556, 712], [570, 680], [628, 664], [642, 700], [652, 745], [657, 765], [656, 800], [653, 814], [660, 900], [690, 1000], [780, 1200], [780, 1320], [528, 1320], [522, 1080], [536, 900], [534, 790], [530, 736]], hip: [614, 694, 50, 48], K: [598, 903], A: [606, 1100], pivot: [614, 685], cap: 47,
       under: { p: [[600, 660], [655, 660], [666, 690], [661, 740], [653, 802], [600, 802]], edges: [[[655, 655], [666, 690], [661, 740], [653, 802]]] } },
-    gear: [],
+    gear: [
+      { sheet: "SPELLCASTER_STAFF_10-20-30-40-50.png", name: "staff", q: 0.5, items: [   // [grip, two points along the shaft, crystal, loose pieces]
+        [10, [161, 521], [290, 280], [120, 598], [337, 195]], [20, [570, 512], [655, 340], [519, 615], [732, 180]], [30, [988, 505], [1068, 345], [940, 600], [1135, 205]], [40, [1407, 512], [1476, 372], [1358, 612], [1568, 185]], [50, [1846, 510], [1917, 356], [1803, 605], [2020, 155], [[1912, 200]]]] },
+      { sheet: "SPELLCASTER_SHIELD_10-20-30-40-50.png", name: "shield", q: 0.5, items: [   // [centre, , , , a point on the art when the centre is open]
+        [10, [219, 350]], [20, [621, 342]], [30, [1053, 344], , , , [[1090, 320]]], [40, [1490, 328], , , , [[1528, 300]]], [50, [1940, 323], , , , [[1990, 260]]]] },
+      // weapon costume (Frost Crystal Staff): the staff, and its loose shards on their own so they can float (points = shard centres)
+      { sheet: "COSTUME_WEAPON_Crystal-Ice-Staff.png", name: "icestaff", q: 0.5, R: 1400, items: [[0, [278, 1080], [836, 126], [110, 1368], [665, 400]]] },
+      { sheet: "COSTUME_WEAPON_Crystal-Ice-Staff.png", name: "iceshards", q: 0.5, R: 1400, shards: 1, items: [[0, [278, 1080], [836, 126], [110, 1368], , [[710, 233], [821, 270], [526, 292], [837, 348], [503, 399], [867, 475], [446, 533], [778, 540], [656, 646]]]] },
+    ],
   },
   supporter: {
     body: "SUPPORTER_V2_BODY.png",
@@ -58,7 +69,12 @@ const JOBS = {
       under: { p: [[410, 670], [388, 700], [380, 740], [380, 840], [480, 850], [500, 815], [530, 728], [545, 690], [530, 640]], edges: [[[400, 676], [386, 702], [380, 740], [379, 790]], [[546, 694], [530, 728], [494, 832]]] } },
     legFar: { p: [[530, 712], [592, 708], [601, 824], [608, 832], [665, 768], [672, 800], [690, 1000], [780, 1200], [780, 1320], [528, 1320], [522, 1080], [536, 900], [534, 790]], hip: [614, 694, 50, 48], K: [598, 903], A: [606, 1100], pivot: [614, 685], cap: 47,
       under: { p: [[545, 690], [600, 660], [655, 660], [666, 690], [662, 780], [600, 840], [560, 760], [534, 720]], edges: [[[655, 655], [666, 690], [661, 775]]] } },
-    gear: [],
+    gear: [
+      { sheet: "SUPPORTER_SCEPTER_10-20-30-40-50.png", name: "scepter", q: 0.5, items: [   // as the staff
+        [10, [161, 490], [240, 305], [117, 595], [280, 222]], [20, [557, 490], [632, 318], [515, 588], [677, 222]], [30, [962, 490], [1030, 335], [914, 598], [1073, 225]], [40, [1382, 480], [1443, 345], [1328, 600], [1507, 222]], [50, [1833, 480], [1890, 350], [1780, 600], [1953, 205]]] },
+      { sheet: "SUPPORTER_SHIELD_10-20-30-40-50.png", name: "shield", q: 0.5, items: [
+        [10, [175, 378]], [20, [546, 375]], [30, [958, 361]], [40, [1400, 369]], [50, [1904, 353]]] },
+    ],
   },
 };
 
@@ -84,18 +100,33 @@ async function slice([jobs, urls]) {
     }
     g.putImageData(o, 0, 0); return c;
   };
+  // takes the painted bow string away: thin runs of pixels along the line from a to b
+  const unstring = (c, a, b) => {
+    const g = c.getContext("2d"), d = g.getImageData(0, 0, c.width, c.height), on = (x, y) => d.data[(y * c.width + x) * 4 + 3] > 0;
+    for (let y = a[1] - 30; y <= b[1] + 30; y++) {
+      const cx = Math.round(a[0] + (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]));
+      for (let x = cx - 8; x <= cx + 8; x++) {
+        if (!on(x, y)) continue;
+        let e = x, s = x; while (on(e + 1, y)) e++; while (on(s - 1, y)) s--;
+        if (e - s < 9) for (let i = s; i <= e; i++) d.data[(y * c.width + i) * 4 + 3] = 0;
+        x = e;
+      }
+    }
+    g.putImageData(d, 0, 0);
+  };
   for (const job in jobs) {
     const J = jobs[job], T = meta[job] = {}, files = out[job] = {};
     const body = clean(await load(urls[J.body]));
     const avg = ([x, y], r = 7) => { const d = body.getContext("2d").getImageData(x - r, y - r, r * 2, r * 2).data, s = [0, 0, 0]; for (let i = 0; i < d.length; i += 4) for (let k = 0; k < 3; k++) s[k] += d[i + k]; return `rgb(${s.map(v => Math.round(v / (d.length / 4)))})`; };
     const SUIT = avg(J.suit), PANTS = avg(J.pants);
-    const emit = (name, layer, { pivot, rot = 0, q = Q, pts = {}, cap }) => {
-      const R = 1000, [c, g] = mk(R * 2 * q, R * 2 * q);
-      g.scale(q, q); g.translate(R, R); g.rotate(rot); g.translate(-pivot[0], -pivot[1]); g.drawImage(layer, 0, 0);
+    const emit = (name, layer, { pivot, rot = 0, q = Q, pts = {}, cap, flip, R = 1000 }) => {
+      const [c, g] = mk(R * 2 * q, R * 2 * q);
+      g.scale(q, q); g.translate(R, R); if (flip) g.scale(-1, 1); g.rotate(rot); g.translate(-pivot[0], -pivot[1]); g.drawImage(layer, 0, 0);
       const d = g.getImageData(0, 0, c.width, c.height).data; let x0 = 1e9, y0 = 1e9, x1 = 0, y1 = 0;
       for (let y = 0, i = 3; y < c.height; y++) for (let x = 0; x < c.width; x++, i += 4) if (d[i] > 8) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+      if (x0 < 1 || y0 < 1 || x1 > c.width - 2 || y1 > c.height - 2) throw Error(name + " is cut off: raise R");
       x0 -= 2; y0 -= 2; x1 += 3; y1 += 3; const w = x1 - x0, h = y1 - y0, [o, og] = mk(w, h); og.drawImage(c, -x0, -y0);
-      const at = ([x, y]) => { const dx = x - pivot[0], dy = y - pivot[1], cs = Math.cos(rot), sn = Math.sin(rot); return { x: +(((dx * cs - dy * sn + R) * q - x0) / w).toFixed(4), y: +(((dx * sn + dy * cs + R) * q - y0) / h).toFixed(4) }; };
+      const at = ([x, y]) => { const dx = x - pivot[0], dy = y - pivot[1], cs = Math.cos(rot), sn = Math.sin(rot); return { x: +((((flip ? -1 : 1) * (dx * cs - dy * sn) + R) * q - x0) / w).toFixed(4), y: +(((dx * sn + dy * cs + R) * q - y0) / h).toFixed(4) }; };
       files[name] = o.toDataURL("image/webp", 0.92); T[name] = { px: +(w / q).toFixed(1), pivot: at(pivot) }; for (const k in pts) T[name][k] = at(pts[k]);
       if (cap) T[name].joint.r = +(cap * q / w).toFixed(3);          // radius of the elbow / knee cap
     };
@@ -123,7 +154,12 @@ async function slice([jobs, urls]) {
     }
     for (const G of J.gear) {
       const sheet = clean(await load(urls[G.sheet]));
-      for (const [lv, at, tip, end] of G.items) emit(G.name + "_" + lv, piece(sheet, at), { pivot: at, rot: tip ? -Math.atan2(tip[0] - end[0], end[1] - tip[1]) : 0, q: G.q });
+      for (const [lv, at, tip, end, head, more] of G.items) {
+        const c = piece(sheet, G.shards || (more && !tip) ? more[0] : at);
+        if (more && tip) for (const m of more) c.getContext("2d").drawImage(piece(sheet, m), 0, 0);
+        if (G.string) unstring(c, tip, end);
+        emit(G.name + "_" + lv, c, { pivot: at, rot: tip ? -Math.atan2(tip[0] - end[0], end[1] - tip[1]) : 0, q: G.q, R: G.R, flip: G.flip, pts: G.string ? { top: tip, bottom: end } : G.shards ? Object.fromEntries(more.map((m, i) => ["s" + i, m])) : head ? { head } : {} });
+      }
     }
   }
   return { out, meta };

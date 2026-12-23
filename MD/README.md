@@ -1,6 +1,6 @@
 # REO (Rare Earth Online): Docs Index
 
-> Synced with `index.html` v25q. Read `REO-INSTRUCTIONS.md` first; it is the rulebook.
+> Synced with `index.html` v25x. Read `REO-INSTRUCTIONS.md` first; it is the rulebook.
 
 ## Core
 | File | What it covers |
@@ -50,6 +50,33 @@
 - Gates: Geosyncline needs Base Lv 25+ and CP 2,000+; Ruins needs Base Lv 30+ and CP 3,000+; Ashfall Ruins needs Base Lv 40+ and CP 6,000+.
 - Equipment: 12 gear types (14 worn positions) × 5 rarities × tiers (Beginner Lv 1 and 10; archetypes Lv 10–50 in steps of 10) = **1,320** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
+
+## Changes in v25x
+- **Painted Frost Crystal Staff.** In the Painted style the weapon costume (`cos_staffCrystal`) is now the painted ice staff from `modular/COSTUME_WEAPON_Crystal-Ice-Staff.png` instead of the code-drawn one. It is about 1.6 times as tall as the hero, a little longer than the Death Warden's scythe. Its nine loose shards float, ice sparkles twinkle and the crystal lights up while casting. The Shop, bag and costume slots show the new picture (`images/costume/staff-crystal.webp`). Price, rules and texts are unchanged. SD, Chibi and Pixel keep their own drawing of the staff.
+- One of the two Spellcasters in town wears it; the other shows the painted staff of its gear level. Details: `PIXEL-HEROES.md`.
+
+## Changes in v25w
+- **Painted weapons for the Ranger, Spellcaster and Supporter.** Five bows, five staffs with five shields, and five scepters with five shields (Lv 10, 20, 30, 40, 50) replace the code-drawn ones in the Painted style. The picture follows the level of the worn piece. With this every archetype has painted gear. Cut by `modular/slice-jobs.js` from `modular/RANGER_BOW_*`, `SPELLCASTER_STAFF_*`, `SPELLCASTER_SHIELD_*`, `SUPPORTER_SCEPTER_*` and `SUPPORTER_SHIELD_*` (25 files, ~430 KB together, each loaded when first worn).
+- **Poses:** the bow string is drawn by the game, so it really bends when shooting; the crystal of a staff or scepter lights up while casting (violet / green); staffs are held further from the face, also when attacking and sitting.
+- **Other players in town** carry the new art too, at their own gear level.  SD, Chibi and Pixel look as before. Details: `PIXEL-HEROES.md`.
+
+## Changes in v25v
+- **NPC art moved into `modular/`.** The folder `npc/` is now `modular/npc/` (source paintings, `slice-npc.js` and `parts/`), next to the hero art. The game loads the pictures from there; nothing looks different.
+
+## Changes in v25u
+- **The tablet no longer freezes the first time it is opened.** The first lift stopped the game for 0.2–1 s, and the first visit to a page for up to 0.3 s, while the graphics card prepared the effects. This now happens behind the loading screen at game start (`tabWarm()`), which makes that screen about 1 s longer (2–3 s the very first time in a browser). Phones and portrait screens do not use the tablet and skip it. Details: `LOADING.md`.
+
+## Changes in v25t
+- **Town frame rate on slow devices.** Repainting the 12 other players took most of each frame, and it was a fixed number of players per frame, so a slow device got slower still. It now has a time budget (an eighth of the real time, at most 3 players per frame) and the most overdue player goes first. SD and Chibi players use the same finished pictures. With the CPU slowed down 4×, the middle of town went from about 16–21 to 30–45 fps (Painted) and from about 22–35 to 30–43 fps (SD). On a slow device the other players move less smoothly; nothing else looks different.
+- **Pixel style no longer stalls on entering town.** Building its frames is limited to about 5 ms per game frame: about 49 instead of 20 fps in the first 2 seconds.
+- **Fixed:** after a slow start the game clock could begin below zero, which showed an "ellipse … radius is negative" error box.
+
+## Changes in v25s
+- **NPC zones are visible.** The area around each town NPC where nobody can stand now shows as a soft aura on the ground, in a colour per NPC, with a slow wave of light running out to its edge. The blocked tiles did not change. FPS with the aura on and off is the same within measuring noise. Details: `GADOLINIUM.md` §2.
+
+## Changes in v25r
+- **Loading screen follows the theme.** The see-through veil, text and bar use the HUD colours, so they change with Light / Dim / System. The bar is one solid accent colour (no gradient), and the player's own character, with its current look and gear, runs at the end of it. Details: `LOADING.md`.
+- **NPC dialog follows the theme.** The dialog was always navy; its panel, border, name tag, text and button now use the HUD colours too. Details: `UI-UX.md` §21.
 
 ## Changes in v25q
 - **Painted town NPCs.** Guide Lumi, Bors, Captain Veyra, Sera and Narvis now use the painted art in `npc/`, both in town and as the portrait in the dialogue window, in every hero style. They breathe, blink and turn to the player; Sera's crystal and Narvis's ring float and glow. Same size and thin dark rim as the painted heroes. Cut by the new `npc/slice-npc.js` into `npc/parts/` (10 files, ~360 KB together). The older code drawings only show while the pictures load. Details: `GADOLINIUM.md` §2.

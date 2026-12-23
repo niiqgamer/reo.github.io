@@ -345,6 +345,8 @@ Beginner มีสกิลเดียวคือ **Basic Skill** 10 เลเ
 | Captain Veyra | เคล็ดลับการต่อสู้ · เควสต์ข้าง |
 | Archetype Helper Sera | สอน Archetype · ให้ Archetype Trial |
 
+วงออร่าสีบนพื้นรอบ NPC คือเขตที่ยืนหรือเดินทับไม่ได้
+
 NPC ตีบวก/การ์ด และผู้ดูแลดันเจี้ยนรายวัน: *Coming Soon*
 
 ### วาร์ป

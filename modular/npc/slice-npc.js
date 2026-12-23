@@ -1,7 +1,7 @@
-// Cuts the painted town NPC art into game images: node npc/slice-npc.js   (needs Node 22+ and Google Chrome, no npm packages)
-// Reads  npc/NPC_*.png   Writes npc/parts/<id>.webp (body, floating prop and closed eyes in one sheet) and npc/parts/<id>_face.webp
+// Cuts the painted town NPC art into game images: node modular/npc/slice-npc.js   (needs Node 22+ and Google Chrome, no npm packages)
+// Reads  modular/npc/NPC_*.png   Writes modular/npc/parts/<id>.webp (body, floating prop and closed eyes in one sheet) and modular/npc/parts/<id>_face.webp
 // (dialogue portrait, transparent), and prints the NPC_ART table used by TOWN_NPC in index.html.
-const fs = require("fs"), path = require("path"), { run, fileUrl } = require("../modular/chrome-run.js");
+const fs = require("fs"), path = require("path"), { run, fileUrl } = require("../chrome-run.js");
 const OUT = path.join(__dirname, "parts");
 // All numbers are source pixels. foot: point that stands on the tile. top: crown. face: portrait square [x, y, size].
 // prop: outline of the part that floats on its own. eyes: [skin patch outline, closed lash [from, control, to], lash width]. skin: where the eyelid colour is taken.
