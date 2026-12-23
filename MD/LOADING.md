@@ -17,9 +17,10 @@ Assets load in the background. The player only sees a loading screen when someth
 
 ## How it works
 
-- Each map has a **ground texture** (the expensive asset). It is built in **slices of about 4 ms per frame** in the background, so gameplay keeps running.
+- Each map has a **ground texture** (the expensive asset). It is built in **slices of about 4 ms per frame** in the background, so gameplay keeps running. Low-poly and Origami builds yield by pixels done (v26e), so a wide ground chunk gives the frame back as often as a small sprite.
 - While someone is waiting (loading screen visible), the build budget rises to about 40 ms per frame.
 - After boot, the **neighbor maps** of the current map are prefetched. On phones (Lite mode), only the **current map and the one map ahead** stay in memory (`AHEAD`: Town→01→02→03, and 03→02); every other ground is freed. That keeps phones at about 39 MB for ground textures. Going back one map can show the loading screen for a moment. Desktops keep the neighbors.
+- **Map art (v26d):** with Origami the map grounds take ~6–7 s to build (headless test) instead of ~1 s. The map ahead is still built in the background; a neighbour that is not the map ahead shows the loading screen the first time. A finished ground is kept as compressed images, so coming back takes ~1.3 s. A style change makes its own waiter (`art:1`) that only waits for the map the player is on.
 - The loading screen shows a title, a progress bar, and a rotating tip. Tips are in both languages.
 - **Look (v25r):** every colour is a HUD theme variable, so the screen follows Light / Dim / System: veil `--panel2` (centre) to `--panel` (edges), text `--ink` / `--ink2`, bar track `--slotb`, bar fill solid `--accent` (no gradient).
 - **Runner (v25r):** the player's own character (current look, gear and hero style) runs at the end of the bar. `drawLoader(dt)` draws it on `#ldHero` every frame while the loader is visible; the bar, the % and the runner share one eased value (`ldP`). It uses the walk frames, played faster and leaning 7° forward. With `prefers-reduced-motion` it stands still and only moves along with the bar.

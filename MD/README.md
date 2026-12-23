@@ -1,6 +1,6 @@
 # REO (Rare Earth Online): Docs Index
 
-> Synced with `index.html` v26c. Read `REO-INSTRUCTIONS.md` first; it is the rulebook.
+> Synced with `index.html` v26e. Read `REO-INSTRUCTIONS.md` first; it is the rulebook.
 
 ## Core
 | File | What it covers |
@@ -50,6 +50,16 @@
 - Gates: Geosyncline needs Base Lv 25+ and CP 2,000+; Ruins needs Base Lv 30+ and CP 3,000+; Ashfall Ruins needs Base Lv 40+ and CP 6,000+.
 - Equipment: 12 gear types (14 worn positions) × 5 rarities × tiers (Beginner Lv 1 and 10; archetypes Lv 10–50 in steps of 10) = **1,320** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
+
+## Changes in v26e
+- **Smoother background map builds (Low-poly / Origami).** The build steps now yield by the number of pixels done instead of the number of rows, so one step rarely overruns the ~4 ms budget. In a headless test, steps longer than 8 ms fell from 57 to 9 (Field 01) and from 161 to 6 (Ashfall Ruins) per map; the total build time is about the same.
+- **Honest FPS counter.** The FPS island was fed the frame time capped at 0.05 s, so it could never show less than 20. It now uses the real frame time. Game speed still uses the capped value.
+
+## Changes in v26d
+- **Origami now covers every map.** With Settings > Graphic > **Map art** (was "Town art") on **Origami**, all six fields are folded paper too: waterbomb-creased ground sheets, creased kraft paths, pleated pools (glowing lava in the two ruins), torn cracks (Geosyncline, Ashfall), pleated boss arenas with a folded star (Field 03, Ashfall) and paper versions of every tree, mushroom, crystal, rock, stele, pillar, brazier, ore vein and the caldera gate. Each field keeps its own colours and has its own light and live glows. Art Deco and Low-poly still change Gadolinium only; **Current** is still the default. Tiles, collisions, monsters, portals, warning signs, NPCs, players and the minimap are unchanged.
+- **Code:** palettes in `TA.ORI.FP`, ground in `O.fground`, small paper litter in `O.fscatter`, props in `O.fprop`; `TA.of(map)` holds sprites, style and the compressed ground copy **per map**, because the current map and the map ahead are both in memory. `TA.set` rebuilds only the maps whose look changes. If a field fails to build, only that map falls back to its normal look.
+- **Build time** (headless test on a CPU, one map at a time): ~6–7 s per field in LITE, up to ~15 s at 2× pixel density; not measured on a real phone; coming back to a field takes ~1.3 s. The map ahead is built in the background, and the long steps are now cut into short slices so play does not stutter.
+- Fixed: a dark gap between the origami town ground and the cliff at the map edge; the loading screen could keep waiting for the old map if the map changed during a style switch. Details: `GADOLINIUM.md` and the `FIELD-*.md` files. Screenshots: `concepts/fields-origami-ingame/`.
 
 ## Changes in v26c
 - **Painted Beginner hats 10% smaller** (6% on the two widest hairstyles, long wavy and home bun). New `V2_HAT_SCALE` in `modular-rig.js`; the brim stays just above the eyes. Applies in the game, the portrait and the character creator. SD, Chibi and Pixel hats are unchanged. Details: `PIXEL-HEROES.md`.

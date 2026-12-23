@@ -20,7 +20,7 @@ Four separate islands in a column beside the minimap (portrait: one row at the v
 
 | Island | Source |
 |---|---|
-| FPS | measured every 0.5 s from the game loop; green ≥ 50, amber ≥ 30, red below |
+| FPS | measured every 0.5 s from the game loop with the real frame time (v26e; before, it could not show less than 20); green ≥ 50, amber ≥ 30, red below |
 | ms (ping) | `REO_SERVER` round trip; simulated until a server exists; green < 40, amber < 120, red above, `—` if unknown |
 | ONLINE | server count; simulated now |
 | Clock | device clock, locale format (Thai: 24-hour) |

@@ -23,6 +23,8 @@ Arrival follows the portal rule in `FIELD-01.md` (nearest walkable tile beside t
 ## 3. Look
 98 × 98 tiles (the original 49 × 49 layout scaled 2×; 3× monsters, 2 Elites per kind; portals sit 2 tiles from the map edge). Dark slate-brown ground with grey dead trees. **Fault cracks** (4 glowing teal fissures) are blocked tiles that only break where a road crosses; they never reach the map edge, so no area is cut off. 5 blocked pools of glowing water. **Ancient steles** with pulsing teal glyphs, teal crystals, mossy rocks, and two steles flanking the east portal. Roads: one east–west road (`y = 24 + round(sin(0.2x+1)·3)`) and one north–south road (`x = 22 + round(sin(0.17y)·3)`). Music: `geo` (76 BPM, harmonic minor, soft drums).
 
+**Origami look (v26d, Settings > Graphic > Map art):** earth-brown ground sheets, ochre path, turquoise pools. The fault cracks are torn open: pale torn edges, dark walls and folded cyan light at the bottom. Steles are paper slabs with glowing cut-out runes. Same tiles, blocks and spawns as the normal look.
+
 ## 4. Monsters (**aggressive**, with skills)
 
 **Packs (v21c):** besides the scattered monsters, the map has 3 packs, one per kind (Faultcrawler ×6, Tidewraith ×5, Strata Golem ×4, normal monsters, no Elites). Each pack gathers within 2.5 tiles of a centre picked at load inside that kind's zone (at least 8 tiles from portals, 14 tiles from the other packs), wanders only 3 tiles around it and respawns next to it. When one member is hit or spots you, every member within 10 tiles charges too.

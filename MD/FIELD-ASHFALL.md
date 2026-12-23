@@ -31,6 +31,8 @@
 - **Boss arena:** circle at design (24.5, 40), radius 5.6, ember rune rings (`FPAL.ashfall.arenaC`). Behind it (south) stands the **Sealed Caldera Gate** (`bgate` prop, 7 × 3 tiles blocked): two cracked towers, a lava portcullis and a burning seal.
 - Music: `ashfall` (118 BPM, Phrygian dominant, driving drums, pulsing bass). The `boss` track plays while any boss on the current map is fighting.
 
+**Origami look (v26d, Settings > Graphic > Map art):** ash-grey ground sheets, clay path, lava pools, torn lava cracks, ore veins with coloured paper crystals. The arena is a dark pleated rosette with an ember six-point star; the caldera gate is two pleated towers with a portcullis of folded lava strips and a burning star seal. Same tiles, blocks and spawns as the normal look.
+
 ## 4. Monsters (all **aggressive**, ~3× Road to the Ruins)
 Every type is fast, sees far (aggro range 6.5–8, Elites +1 = up to 9), comes in large numbers, and two of the three attack from range. Counts: 3× the base count scattered + 2 Elites per kind + 1 pack per kind (Scoria Hound ×6, Cinderbow ×6, Magus ×5). About 95 monsters in total.
 

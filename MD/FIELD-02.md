@@ -6,6 +6,8 @@ Reached from the **upper-right portal** of Gadolinium Field 01 (tile 30, 2). Arr
 
 Look: violet dusk grass, amber/rose glowing mushrooms and crystals, amber nectar pools, dusk-violet and autumn trees.
 
+**Origami look (v26d, Settings > Graphic > Map art):** plum ground sheets, apricot kraft path, coral pleated pools with a cream rim, orange and pink umbrella mushrooms, pink, violet and amber trees. Same tiles, blocks and spawns as the normal look.
+
 ## Travel
 The lower-left portal leads to Field 01. The new **upper portal (19, 2)** leads to Field 03.
 
