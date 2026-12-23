@@ -10799,7 +10799,7 @@ function ccPx(x,X,Y,t2){const A=cc.a,job=PXJ[S.arch]||"beginner",hair=APP_HAIR[A
   PXH.blit(x,cv,Math.round(X-(PXH.OX+24)*p),Math.round(Y-(PXH.OY+PXH.FEET)*p),p)}
 $("#cc").addEventListener("click",ccClick);
 
-/* ================= v25c 2.5D SD Town NPCs (MODRIG cel-shaded tone: Lumi, Bors, Sera, Narvis, Captain Veyra) ================= */
+/* ================= Town NPCs: Lumi, Bors, Sera, Narvis, Captain Veyra (v25q painted; v25c cel-shaded drawings as the stand-in while loading) ================= */
 const TOWN_NPC=(()=>{
   const OL="#251a33",SK_OL="#4a272a";
   /* Matched directly to MODRIG PROPORTIONS.sd (crown ~59.4 px at worldScale 0.585) */
@@ -11474,6 +11474,59 @@ const TOWN_NPC=(()=>{
 
   const DRAWERS={lumi:drawLumi,bors:drawBors,helper:drawSera,narvis:drawNarvis,veyra:drawVeyra};
 
+  /* v25q: painted town NPCs (npc/parts/*.webp, cut by npc/slice-npc.js, which prints this table). The drawings above only show until the paintings are loaded.
+     body / prop / lid: [x, y, w, h in the sheet, offset from the standing point], h: crown height in sheet px. */
+  const NPC_ART={
+    helper:{h:538.2,body:[0,0,268,549,-133.2,-539.3],prop:[270,0,56,74,83.5,-463.7],lid:[270,76,54,28,-11.2,-464.8]},
+    lumi:{h:538.2,body:[0,0,316,551,-123.5,-539.3],prop:null,lid:[318,0,68,31,-9.7,-470.5]},
+    narvis:{h:536.8,body:[0,0,251,549,-119.2,-537.8],prop:[253,0,90,109,53.3,-499.7],lid:[253,111,54,26,-20.5,-479.2]},
+    veyra:{h:528.8,body:[0,0,282,541,-108,-529.9],prop:null,lid:[284,0,53,29,-17.3,-475.9]},
+    bors:{h:461.2,body:[0,0,364,471,-211.7,-462.2],prop:null,lid:null}
+  };
+  /* tall: height at scale 1; face: the side the painting looks to; sh: shadow [rx, ry, x offset]; glow: light around the floating prop */
+  const NPC_FIT={
+    helper:{tall:66,face:1,sh:[15,5.4,0],glow:"rgba(190,130,255,"},
+    lumi:{tall:62,face:1,sh:[18,6,0]},
+    narvis:{tall:65,face:1,sh:[14,5.2,0],glow:"rgba(100,240,225,"},
+    veyra:{tall:65,face:-1,sh:[21,6.2,2]},
+    bors:{tall:61,face:1,sh:[21,6.8,0]}
+  };
+  const BREATH=7;     // breathing steps kept per NPC
+  const painted={};   // id → {sheet, face, k (scale the pictures were made for), body[], lid[], prop}
+  function loadArt(){
+    for(const id in NPC_ART){const R=painted[id]={};
+      for(const [key,file] of [["sheet",id],["face",id+"_face"]]){const im=new Image();im.onload=()=>{R[key]=im;if(key==="face"&&dlg&&dlg.pal&&dlg.pal.npcId===id)renderDlg()};im.src="npc/parts/"+file+".webp"}}
+  }
+  /* One finished picture (with the thin dark rim of the painted heroes) per part and breathing step, made at the exact screen size straight from
+     the big sheet: resizing a small picture again every frame washes the paint out. br: -1..1, the feet stay on the ground */
+  function finish(sheet,cells,q,rim,br=0){
+    const [,,w,h,ox,oy]=cells[0],p=Math.ceil(rim+Math.abs(br)*h*q*.012)+2,W=Math.ceil(w*q)+p*2,H=Math.ceil(h*q)+p*2;
+    const mk=()=>{const c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");x.imageSmoothingQuality="high";return [c,x]};
+    const [a,ag]=mk(),[r,rg]=mk(),[out,og]=mk();
+    ag.setTransform((1-br*.003)*q,0,br*.004*q,(1+br*.007)*q,Math.round(p-ox*q),Math.round(p-oy*q));
+    for(const [x,y,cw,ch,cx,cy] of cells)ag.drawImage(sheet,x,y,cw,ch,cx,cy,cw,ch);
+    for(const [x,y] of [[1,0],[-1,0],[0,1],[0,-1],[.7,.7],[-.7,.7],[.7,-.7],[-.7,-.7]])rg.drawImage(a,x*rim,y*rim);
+    rg.globalCompositeOperation="source-in";rg.fillStyle=OL;rg.fillRect(0,0,W,H);
+    og.drawImage(r,0,0);og.filter="contrast(1.18) saturate(1.1)";og.drawImage(a,0,0);
+    return {c:out,x:-Math.round(p-ox*q),y:-Math.round(p-oy*q)};   // where to put it around the standing point, in screen px
+  }
+  function drawPainted(ctx,id,X,Y,sc,fx,t,seed,blink){
+    const R=painted[id];if(!R||!R.sheet)return false;
+    const A=NPC_ART[id],F=NPC_FIT[id],m=ctx.getTransform(),u=F.tall/A.h*sc,q=Math.min(1,Math.hypot(m.b,m.d)*u);
+    const px=Math.hypot(m.b,m.d),rim=Math.max(.35,.4*px);
+    if(!(Math.abs(R.k-q)<q*.01)){R.k=q;R.body=[];R.lid=[];R.prop=A.prop?finish(R.sheet,[A.prop],q,rim):null}   // zoom or screen changed: redo the pictures
+    const i=Math.round((Math.sin(t*1.9+seed)+1)/2*(BREATH-1)),set=blink&&A.lid?R.lid:R.body,br=i/(BREATH-1)*2-1;
+    const pic=set[i]||(set[i]=finish(R.sheet,set===R.lid?[A.body,A.lid]:[A.body],q,rim,br));
+    ctx.save();ctx.translate(X,Y);ctx.scale(sc*fx,sc);shadow(ctx,...F.sh);ctx.restore();
+    const o=m.transformPoint(new DOMPoint(X,Y)),side=fx*F.face;
+    ctx.save();ctx.setTransform(side,0,0,1,Math.round(o.x),Math.round(o.y));   // whole screen pixels keep the picture crisp
+    ctx.drawImage(pic.c,pic.x,pic.y);
+    if(R.prop){const dy=(Math.sin(t*1.7+seed)*13-5)*q,[,,w,h,ox,oy]=A.prop,cx=(ox+w/2)*q,cy=(oy+h/2)*q+dy,r=h*q,gl=ctx.createRadialGradient(cx,cy,1,cx,cy,r),a=.55+.15*Math.sin(t*2.6+seed);
+      gl.addColorStop(0,F.glow+a+")");gl.addColorStop(1,F.glow+"0)");ctx.fillStyle=gl;ctx.beginPath();ctx.arc(cx,cy,r,0,TAU);ctx.fill();ctx.drawImage(R.prop.c,R.prop.x,R.prop.y+dy)}
+    ctx.restore();
+    return true;
+  }
+
   function draw(ctx,id,X,Y,sc=1,c=null,o=null){
     const fn=DRAWERS[id];if(!fn)return false;
     const t=(o&&o.still)?0:T,seed=(c&&c.seed)||0;
@@ -11487,6 +11540,7 @@ const TOWN_NPC=(()=>{
       fx=c._flipX;
     }
     const blink=!(o&&o.still)&&((t+seed*1.37)%4.2)>4.06;
+    if(drawPainted(ctx,id,X,Y,sc,fx,t,seed,blink))return true;
     const s=(SCALE[id]||.585)*sc;
     ctx.save();
     ctx.translate(X,Y);
@@ -11522,6 +11576,8 @@ const TOWN_NPC=(()=>{
     ctx.globalAlpha=.16;
     ctx.beginPath();ctx.arc(76,76,38,0,TAU);ctx.fillStyle="#ffffff";ctx.fill();
     ctx.restore();
+    const face=painted[id]&&painted[id].face;
+    if(face){ctx.save();ctx.imageSmoothingQuality="high";ctx.drawImage(face,0,0,152,152);ctx.restore();return true}
     ctx.save();
     ctx.translate(cf.x,cf.y);
     ctx.scale(cf.sc,cf.sc);
@@ -11530,8 +11586,9 @@ const TOWN_NPC=(()=>{
     return true;
   }
 
-  return {draw,drawPortrait,PLATE_Y,SCALE};
+  return {draw,drawPortrait,loadArt,PLATE_Y,SCALE};
 })();
+TOWN_NPC.loadArt();
 
 function drawChibi(c,X,Y,sc=1){
   if(c.px){drawHeroPx(c,X,Y,sc,{});return}   // v24e: other players are pixel heroes with their own look and costumes

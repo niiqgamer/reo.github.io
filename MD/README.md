@@ -1,6 +1,6 @@
 # REO (Rare Earth Online): Docs Index
 
-> Synced with `index.html` v25p. Read `REO-INSTRUCTIONS.md` first; it is the rulebook.
+> Synced with `index.html` v25q. Read `REO-INSTRUCTIONS.md` first; it is the rulebook.
 
 ## Core
 | File | What it covers |
@@ -50,6 +50,9 @@
 - Gates: Geosyncline needs Base Lv 25+ and CP 2,000+; Ruins needs Base Lv 30+ and CP 3,000+; Ashfall Ruins needs Base Lv 40+ and CP 6,000+.
 - Equipment: 12 gear types (14 worn positions) × 5 rarities × tiers (Beginner Lv 1 and 10; archetypes Lv 10–50 in steps of 10) = **1,320** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
+
+## Changes in v25q
+- **Painted town NPCs.** Guide Lumi, Bors, Captain Veyra, Sera and Narvis now use the painted art in `npc/`, both in town and as the portrait in the dialogue window, in every hero style. They breathe, blink and turn to the player; Sera's crystal and Narvis's ring float and glow. Same size and thin dark rim as the painted heroes. Cut by the new `npc/slice-npc.js` into `npc/parts/` (10 files, ~360 KB together). The older code drawings only show while the pictures load. Details: `GADOLINIUM.md` §2.
 
 ## Changes in v25p
 - **Painted Ranger, Spellcaster and Supporter.** The Painted style now covers all five archetypes. The three suits come from `modular/RANGER_V2_BODY.png`, `SPELLCASTERFIGHTER_V2_BODY.png` (Spellcaster) and `SUPPORTER_V2_BODY.png`, cut by `modular/slice-jobs.js` into `modular/parts/<job>_v2/` (~70 KB each). Their hats and the Ranger's cape are not drawn on the painted suits. **Weapons and off-hands are still the code-drawn ones until painted art arrives**; staff, mace and bow got new hold, cast and shooting poses so they stay clear of the face.

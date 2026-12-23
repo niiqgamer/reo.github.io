@@ -78,7 +78,7 @@ Every building airlock is connected to the main walkway with a modular alloy pat
 | `veyra` | Captain Veyra / กัปตันเวย์รา | (19, 26) | Combat and idle tips |
 | `helper` | Archetype Helper Sera / ผู้แนะแนวอาร์คีไทป์ เซร่า | (28, 27) | Explains the 4 archetypes; Archetype Trial at Job Lv 10 |
 
-NPCs turn to face the player when within 3.5 tiles. Click an NPC → walk to an adjacent tile → open dialog on arrival.
+NPCs turn to face the player when within 3.5 tiles. Click an NPC → walk to an adjacent tile → open dialog on arrival. **v25q:** the town NPCs are painted (`npc/`, `GADOLINIUM.md` §2); a new NPC needs a transparent full-body painting there, cut with `npc/slice-npc.js`.
 
 ### Starter quest chain — “A New Beginning / จุดเริ่มต้นใหม่”
 
