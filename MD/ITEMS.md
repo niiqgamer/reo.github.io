@@ -157,7 +157,7 @@ Every monster has a loot table (`LOOT`). Elites roll their table at ×1.6 chance
 | Ashen Sentinel | Scorched Relic, Inferno Shard, Aether Dew, Super Red Potion (3%) |
 | Gadolith (boss) | Crystal Heart (quest), Elite Core ×3, Gadolinium Ore ×5, Refine Ore ×2–4, **2 gear pieces** |
 
-**Refine Ore** drops from every monster (chance 2%–6%, ×3 for Elites). **Gear** drops: normal 3%, Elite 12%, boss 2 pieces.
+**Refine Ore** drops from every monster (chance 2%–6%, ×3 for Elites). The AI-Droid also digs up Gadolinium Ore, Refine Ore and, in the later fields, rare ores (v27d, chances in `AI-DROID.md`). **Gear** drops: normal 3%, Elite 12%, boss 2 pieces.
 
 Gear rarity odds (normal / Elite / boss): ✪ 70 / 45 / 10, ✪✪ 22 / 30 / 30, ✪✪✪ 6 / 15 / 35, ✪✪✪✪ 1.8 / 8 / 20, ✪✪✪✪✪ 0.2 / 2 / 5.
 A drop's tier = the monster's level rounded down to a multiple of 10 (v24). Archetype gear is at least Lv 10 (monsters Lv 1–9 drop Lv 10) and at most Lv 50. Beginner gear is Lv 1 (monsters Lv 1–9) or Lv 10 (monsters Lv 10–20).

@@ -34,6 +34,8 @@ First hunting map, reached through the **east gate portal** of Gadolinium.
 
 All monsters: 8% chance of **Gadolinium Ore**. Respawn 8–15 s after death at a random point in their zone.
 
+**Skill (v27a):** once it fights, each kind uses one skill with a red circle: Lumite Pounce, Crawlix Shell Spin, Oculoth Piercing Gaze. Numbers: `COMBAT-FORMULAS.md` §9.
+
 Behavior: wander near home → when hit, become aggressive, chase at 1.6× speed and attack in melee → give up beyond 14 tiles and return home. Out-of-combat monsters regenerate 5% HP/s.
 
 ## 4. Combat

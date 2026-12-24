@@ -15,7 +15,7 @@ Grid **98 × 98** tiles (2× the old 49 × 49 town). Center **(49, 49)**; spawn 
 |---|---|---|
 | Main walkways | 4 tiles wide (rows/columns 47–50) | Modular alloy deck panels with cyan perimeter trim, edge to edge |
 | Central Hub Plaza | circle radius 11.5 around (49, 49) | Titanium-silver colony hub deck, radial cyan/violet energy conduits, docking rings, steel curb, 12 solar beacon pylons on the rim |
-| Gadolinium Crystal monument | center (49, 49), blocked radius 4.4 | About 2× the old crystal: 3-tier round dais with rune bands, 4 crystal pylons feeding light arcs, the original four-face crystal scaled 2.8× and floating, rune rings, orbiting shards, light beam, pulse ring. Interactable |
+| Gadolinium Crystal monument | center (49, 49), blocked radius 4.4 | An excavation kept as a monument (v27b, `drawCrystal`, `PIT`). The settlers dug the crystal up, found it too big to lift, and built the town around the dig. Open pit (opening radius 3.95, 3 soil terraces, floor 62 px below the plaza) with ladders, a scaffold, an ore cart and raw gadolinium seams; the giant crystal is still rooted in its rock and rises about 290 px above the plaza. Slate curb with gold trim and a glass balustrade, 4 lifting masts with chains and a gold harness, a founding stone at the front. The crystal fades to 42% while the player stands behind it. Interactable |
 | Supply Kiosk ring | 8 modular trade pods at radius 14.5 between the roads | Metallic trade consoles with holographic/solar canopies and glowing supply canisters |
 | Adventurers’ Guild (Command Center) | x 26, y 26, 5 × 4 | Multi-tier ceramic-white modular HQ with Kapton thermal foil panels, pressurized airlock, twin roof solar wings, observation bridge, radar dish and comms mast |
 | Tool Dealer (Research & Supply Station) | x 58, y 30, 3 × 3 | Modular research station with exterior telemetry display, Kapton panel, pressurized airlock, and roof parabolic satellite dish |
@@ -38,7 +38,7 @@ The ground texture is drawn in chunks of up to 2048 px (`groundGen` / `groundChu
 
 ### Map art styles (v25f, fields v26d)
 Settings > Graphic > **Map art** (`S.townArt`: `cur`, `deco`, `lowpoly`, `origami`) redraws Gadolinium without changing the layout, tiles, collisions or NPC spots. The plaza and crystal stay centred on `CRY` (49, 49).
-- **Current:** the normal town art.
+- **Current:** the normal town art. The excavation-pit monument (v27b) exists only in this style; the other three keep their own crystal.
 - **Art Deco** (canvas 2D): green lawn panels, cream paving with granite curbs and brass inlay, brass chevrons on the roads pointing to the crystal, a terrazzo sunburst plaza. The Guild is a stepped tower with a spire, the Smith has two fluted chimneys, the landing pad (32, 36) becomes a mooring mast with a zeppelin. Lamps become deco lamps, stalls become kiosks, trees become topiary.
 - **Low-poly** (3D, dusk light): faceted terrain, raised road slabs, a faceted crystal on a two-tier dais, crystal and lamp point lights, baked sun shadows.
 - **Origami** (3D, paper): waterbomb-creased paper sheets, kraft road strips, a pleated plaza rosette, a folded crystal lantern, paper grain and fold lines.

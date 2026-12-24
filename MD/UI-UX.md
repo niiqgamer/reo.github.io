@@ -51,6 +51,7 @@
 | Quest tracker | Title, objective, progress (e.g. “Job Lv 7 / 10”), **Go** button |
 | Chat | Tabs All / Party / Guild / System, Enter to focus, speech bubbles. Whispers show in All in pink |
 | Hotbar | 10 free slots, keys 1–0, cooldown overlay, SP cost; drag and drop (§25) |
+| Dodge button | Space or tap (v27a, last section) |
 | Menu | Character, Status, Bag, Skills, Quests, Social, Shop, Settings (+ Dungeons later). Social holds the Friends, Party and Guild tabs |
 | Windows | Centered, draggable in horizontal, Esc closes |
 | Dialog | NPC portrait, name, text, Next / Close. **v25r:** follows Light / Dim (§21) |
@@ -529,13 +530,14 @@ What stays the same in both: the blue title bars and accent (`#0a6fc2`, slightly
 
 ## 23. Right-click menu, Social window, sitting and whispers (v20.1)
 
-The browser menu ("Save image as…") never opens on the game. Right-click (phones: long-press about 0.55 s) on a character opens the game menu; right-click anywhere else does nothing. The menu closes on any other click, Escape, the mouse wheel or a map change.
+The browser menu ("Save image as…") never opens on the game. Right-click (phones: long-press about 0.55 s) on a character or the AI-Droid opens the game menu; right-click anywhere else does nothing. The menu closes on any other click, Escape, the mouse wheel or a map change.
 
 | Target | Menu items |
 |---|---|
 | Another player | Add friend (Remove friend if already a friend) · Whisper · Invite to party (only for a party leader; hidden for your own members) · Invite to guild (only with invite rights: guild master or officer; hidden without a guild) · Trade (*Soon*, disabled) |
 | Yourself | Sit and rest / Stand up · Set status / Clear status · Create a party (only when you have no party) · Open a stall (*Soon*, disabled) |
 | NPC | Talk (desktop right-click only; on phones a tap already talks) |
+| AI-Droid, its drill or its tent (v27d) | Dig / Stop digging · Setup a tent · with a tent up: Go in and rest / Leave, Change design and colours, Decorate (*Soon*), Pack up. While it works, your own menu has Call the AI-Droid back |
 
 **Sit and rest.** HP and SP recover 3× faster (`SIT_REGEN`). You can sit anywhere except within 3 tiles of an NPC (`SIT_NPC_GAP`), while Idle is on, or while casting. You stand up by yourself when a monster hits you, when you walk, attack, cast, use quest auto-walk, start Idle, die or change map. The chibi sits cross-legged.
 
@@ -700,7 +702,7 @@ The player is drawn from sprite sheets instead of the canvas chibi. Two sets: **
 - Missing art for later: true SW and NW death rows for the male set.
 
 
-**Timber!! (v22e): a melee wind-up, not a spell.** A physical skill with a cast time (`physCast`) never shows the casting circles: the code-drawn hero holds the sword-attack pose and raises the weapon over the cast (sprite sets play their attack animation). `timberCharge` draws embers rushing to the raised weapon, a gold body aura with rising flames, hopping pebbles and a heat shimmer, and a cyan **hologram log** (scan lines, gold grain, glitch slices while it forms) high over the target. On release `fx` "tlog" drops the log in 0.15 s with speed lines; the damage lands at impact (`timber()`, 150 ms later), with a flash over the 3 × 3 square, a double shockwave ring, cyan / gold light shards, `fx` "crack" (ground cracks and dust) and a 0.2 s screen shake (off with reduced motion). The cast bar stays.
+**Timber!! (v22e; v27a: no cast, so the wind-up, `timberCharge` and the cast bar below are gone; the log still drops the same way).** A physical skill with a cast time (`physCast`) never shows the casting circles: the code-drawn hero holds the sword-attack pose and raises the weapon over the cast (sprite sets play their attack animation). `timberCharge` draws embers rushing to the raised weapon, a gold body aura with rising flames, hopping pebbles and a heat shimmer, and a cyan **hologram log** (scan lines, gold grain, glitch slices while it forms) high over the target. On release `fx` "tlog" drops the log in 0.15 s with speed lines; the damage lands at impact (`timber()`, 150 ms later), with a flash over the 3 × 3 square, a double shockwave ring, cyan / gold light shards, `fx` "crack" (ground cracks and dust) and a 0.2 s screen shake (off with reduced motion). The cast bar stays.
 ## 28. Code-drawn hero and character creator (v20.17)
 **v24e:** the code-drawn hero (`drawHero8`, `drawHeroApp`) and its preview sheet `hero-poses.html` are removed. The character creator (below) stays and previews the pixel hero. **Settings > Graphic > Character look** now offers My character, Male and Female (pixel hero in the creator's colours, or the job's own colours with that sex); a save holding `"classic"` loads as `"custom"`, `"new"` as `"male"`.
 
@@ -761,7 +763,7 @@ Status effects on monsters are drawn in `drawMon` (helpers `stRecolor`, `stIceBa
 
 ## 30. Arrows and Ranger skill effects (v21f)
 - **Arrows are real arrows.** Every Ranger shot (basic attack and every ranged skill) flies as an arrow (`fx` kind `arrow`, `arrowDraw`): dark outline, shaft, steel head and fletching, turned along its arc. A Ranger with **No Arrow** shoots **Byte arrows**: pale-gold metal shaft, white head, gold feathers (the skill's colour), a soft glow and a sparkling trail. Without No Arrow it is a wooden arrow with red feathers. The old round projectile (`proj`) is left only for the magic basic attacks.
-- **Aim Strike (v21h, v22a timings):** a cast bar (about 0.8 s), then the arrow flies; when it splits, a white-gold burst and **SPLIT ×N** (แยก ×N) pop at the halfway point, and the extra arrows fan out from there and land 0.1 s apart. The 3 × 3 splash square shows once per cast. Aiming Shower also has a cast bar now (about 0.8 s).
+- **Aim Strike (v21h; v27a: no cast bar):** the arrow flies at once; when it splits, a white-gold burst and **SPLIT ×N** (แยก ×N) pop at the halfway point, and the extra arrows fan out from there and land 0.1 s apart. The 3 × 3 splash square shows once per cast.
 - **Aiming Shower:** the target slides back 2 tiles (12 tiles/s, stops at a wall) with a puff of dust.
 - **Focusing:** a ring at the feet and the buff icon (eye, ranger green) in the status island with its time left.
 - **Skills Tree requirements:** a skill whose requirement is not met shows a small grey **lock** pill under its tile instead of its level (v23c; before, a pill with the skill name and level, e.g. "Elemental Attunement 5", which was wider than the tile). Tapping the lock (or the tile) selects the skill: a toast says "Learn No Arrow Lv 3 first" and Skill Info opens with the requirement; hovering shows the same text. Skill Info shows a **Requires:** line (red while not met). Lowering a draft of No Arrow drops the drafts that needed it.
@@ -773,6 +775,8 @@ Status effects on monsters are drawn in `drawMon` (helpers `stRecolor`, `stIceBa
 - **Monster status chips** (`#moSt`, `mobStatus()`): under the HP bar in the monster panel, one chip per status with seconds left: Stun, Freeze, Petrifaction, Burning, Gaslighting (Stun is hidden while Freeze / Petrifaction holds the monster). Click a chip for its name and effect.
 - **Gaslighting text:** the full skill name ("Gaslighting!") floats once over the 3 × 3 square, larger, instead of a short word on every monster.
 - **Illustrated status icons (v22f).** Every icon is a full-colour picture on the 64 × 64 grid with the skill-icon gradients (`fxArt`): a buff from a skill uses that skill's icon (Forbear, War Cry, Focusing, Overload Energy, Blessing, Sanctuary, Divine Grace for the Grace shield, Gaslighting, Freezer for Freeze, Petrifaction); herbs use their item art; new pictures in `ST_ART` for Momentum (three rising red-gold chevrons), Burning (layered flame), Slow (ice-blue snail with a down badge) and Stun (gold stars round a dizzy spiral). The player tile is a 42 px gem frame (gold rim, glossy top, inner shade; debuffs: red rim and red glow) with a **clock sweep**: a dark wedge grows as time runs out (`--p`, against the longest time seen for that effect); under 3 s the tile pulses gold. Monster chips: a 28 px round picture with the same sweep, then the seconds, on a dark pill with a gold edge. The popover shows the picture beside the name.
+
+**v27a: Logging is an attack skill. There is no 5 s cast (`logCharge` is gone) and the bundle flies when the player uses the skill, not at the limit; the ring of logs and the bundle effect are unchanged.**
 
 **Logging effects (v22h), green hologram (`HOLO_G`, drawn without additive blending so it stays green on any ground; Timber!! is cyan).** The 5 s cast is a melee wind-up too (`melee: true` → `physCast`, no spell circle): green motes rise and up to six green hologram logs appear one by one round the Fighter (`logCharge`). While the buff lasts, the Timber Logging built so far circle the Fighter as small green logs, faster and brighter near the limit (`logOrbit`); each log pops "Logging n/m". At the limit `fx` "bundle" (1.3 s): the logs fly together over the Fighter and are bound by two glowing ropes (0–0.35 s), the bundle (`holoBundle`) is hurled in an arc with a trail (to 0.7 s), then the 5 × 5 square lights green, three shockwave rings, two crack patterns, green and gold shards, a 0.4 s screen shake and "TIMBER LOGGING ×n!"; the damage lands on impact. The buff column shows Logging with the log count as its badge.
 
@@ -838,3 +842,17 @@ In landscape the menu pages no longer open as separate windows. They open on one
 - Gear cells (bag) and worn slots have a 5 px **class-colour stripe** on the left edge (Beginner grey, Fighter red, Ranger green, Spellcaster violet, Supporter amber). Own-class gear in the bag shows a **green ▲** (CP goes up if you wear it) or a **red ▼** (CP goes down) at the top left, right of the stripe. Other classes' gear has no arrow.
 - Gear cell rows: top row = arrow or Lv (left) and +refine (right); then the icon (30 px in the tablet); then the stars. A lock sits on the left beside the icon, which moves right. Nothing overlaps in the tablet grid, the classic Inventory or the worn slots. Rules and code: `ITEMS.md` (v24l).
 - **Item Info column shadow (NIIQ).** In the tablet's Inventory the Item Info column (`.tb-col`) had no card shadow, so its bottom edge looked unfinished next to the character card and the page card. It now uses the same `0 4px 0` shadow, top highlight and gradient as `.tb-main`, in light and dim. Checked in light (cream screen) and dim (night screen) with the stripe and arrows.
+
+## v27a: active combat UI
+- **Dodge button** (`#dodgeBtn`): blue, two pips = charges, a sweep for the next charge, grey in town. Its border pulses gold while a red circle is on you. Desktop and tablet: beside Idle in the hotbar panel. Portrait: above Idle. **Phone landscape: at the left thumb, above Chat** (54 px), because the menu tablet covers the right end of the bar.
+- **Red circles:** the rim turns solid gold for the last 0.5 s, the Perfect Dodge window. A Perfect shows "PERFECT!", a gold ring and slow motion (none with reduced motion).
+- **First circle:** one tip per character says how to dodge (Space or the button, by input type).
+- **Break gauge:** a thin gold bar under a monster's HP bar once it has been hit; "BREAK!" (or "INTERRUPTED!") and stars when it is full. The target panel shows a Broken chip with the time left.
+- **Marks / Halos:** up to 5 pips over the target's HP bar. **Counter:** a buff icon with its time.
+- **Logging slot:** green glow with a full bundle, dim with no logs.
+
+## v27c: AI-Droid halo setting
+- **Settings > Graphic > AI-Droid halo:** a preview (`#droidPrev`, drawn by `DROID.prev()` from `dmgPrev()`) beside 8 colour buttons in a 4 x 2 grid, at least 44 px high. The choice applies at once and is saved as `S.droidHalo`. Rules and colours: `AI-DROID.md`.
+
+## v27d: tent window
+- **Setup a tent** (`WIN.tent`, 440 x 600): preview (`#tentPrev`), 3 design buttons with their own small previews in the chosen colours, 8 colour sets shown as six-colour strips (4 x 2), then **Set up here** or **Pack up the tent**. Choices apply at once, also to a tent that is standing. Drawn by `tentPrev()` from `DROID.prev()`.

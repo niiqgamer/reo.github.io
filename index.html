@@ -1278,6 +1278,20 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 .det .det-btns{margin-top:10px}
 
 /* ---- settings ---- */
+.tn-prev{display:block;width:100%;max-width:200px;margin:0 auto;border-radius:14px;background:linear-gradient(180deg,#33466f,#5d7f78 62%,#6f9079)}
+.tn-kinds{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tn-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tn-k,.tn-s{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;min-height:48px;padding:6px 4px;border-radius:12px;background:#232d55;border:1px solid rgba(150,165,240,.35);color:#e8ecff;cursor:pointer;font:inherit;font-size:12px}
+.tn-k canvas{width:100%;max-width:120px;aspect-ratio:4/3}
+.tn-s i{display:flex;width:100%;height:20px;border-radius:6px;overflow:hidden}.tn-s u{flex:1}
+.tn-k.on,.tn-s.on{border-color:var(--gold,#ffd76a);box-shadow:0 0 0 2px rgba(255,215,106,.45) inset}
+.tn-foot{display:flex;align-items:center;gap:10px;margin-top:10px}.tn-foot .btn{flex:none;min-height:44px}.tn-foot .muted{font-size:12px}
+.win[data-w=tent]{--wiw:440px;--wih:600px}
+.halo-set{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.halo-set canvas{width:120px;height:100px;flex:none;border-radius:12px;background:linear-gradient(180deg,#2c3b66,#1c2440)}
+.halo-grid{flex:1;min-width:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.halo-b{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:44px;padding:6px 2px;border-radius:12px;background:#232d55;border:1px solid rgba(150,165,240,.35);color:#e8ecff;cursor:pointer;font:inherit;font-size:11px}
+.halo-b i{width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--c) 60%);box-shadow:0 0 8px var(--c)}
+.halo-b.on{border-color:var(--gold,#ffd76a);box-shadow:0 0 0 2px rgba(255,215,106,.45) inset}
 .dmgf-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:6px}
 .dmgf-b{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;border-radius:12px;background:#232d55;border:1px solid rgba(150,165,240,.35);color:#e8ecff;cursor:pointer;font:inherit;font-size:12px}
 .dmgf-b.on{border-color:var(--gold,#ffd76a);box-shadow:0 0 0 2px rgba(255,215,106,.45) inset}
@@ -2011,6 +2025,19 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 #claimBtn.has{right:0;bottom:calc(100% + 8px)}
 .P #botC{left:50%;right:auto;transform:translateX(-50%);padding:6px;gap:9px;align-items:flex-end}
 @media (pointer:coarse){#botC{-webkit-backdrop-filter:none !important;backdrop-filter:none !important}}
+/* v27a dodge button: beside Idle in landscape, above it in portrait; two pips = charges, the sweep = the next charge; gold pulse = a red circle is on you */
+#actC{display:flex;align-items:center;gap:9px}.P #actC{flex-direction:column}
+.L.cmp #dodgeBtn{position:absolute;left:-116px;bottom:52px;width:54px;height:54px}   /* phone landscape: under the left thumb, above Chat; the tablet covers the right end of the bar */
+#dodgeBtn{position:relative;width:46px;height:46px;flex:none;padding:0;border-radius:11px;border:1.5px solid #bdefff;overflow:hidden;cursor:pointer;color:#fff;font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:none;user-select:none;-webkit-user-select:none;
+ background:linear-gradient(160deg,#6fd6ff,#1d78d6 60%,#124a9a);box-shadow:0 3px 10px rgba(30,120,220,.45),inset 0 1px 0 rgba(255,255,255,.5)}
+#dodgeBtn svg{width:19px;height:19px;stroke:#fff;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#dodgeBtn b{font-size:8.4px;font-weight:800;line-height:1.15;white-space:nowrap}
+#dodgeBtn span{display:flex;gap:3px;margin-top:2px}#dodgeBtn i{width:9px;height:3px;border-radius:2px;background:rgba(6,20,50,.55)}#dodgeBtn i.on{background:#fff}
+#dodgeBtn::after{content:"";position:absolute;inset:0;background:conic-gradient(rgba(8,8,22,.42) calc(var(--cd,0)*1turn),transparent 0);pointer-events:none}
+#dodgeBtn:active{transform:scale(.93)}#dodgeBtn.off{filter:grayscale(.8) brightness(.75)}
+#dodgeBtn.hot{border-color:#fff3b0;box-shadow:0 0 0 2px #ffcf3f,0 0 16px rgba(255,200,60,.9);animation:dgHot .4s ease-in-out infinite alternate}@keyframes dgHot{to{filter:brightness(1.35)}}
+.slot.rdy{box-shadow:0 0 0 2px #8dff5a,0 0 12px rgba(141,255,90,.8)}
+@media (prefers-reduced-motion:reduce){#dodgeBtn.hot{animation:none}}
 /* 2) idling: four arrows chase each other round a circle (navy-to-sky, matching the gear badge) */
 #idleDock .ib-cyc{width:26px;height:26px;display:block;animation:idSpin 1.6s linear infinite;filter:drop-shadow(0 1px 1px rgba(255,255,255,.55))}
 #idleDock .ib-cyc .seg{fill:none;stroke:url(#cycG);stroke-width:3.2}
@@ -2521,7 +2548,7 @@ svg.ski{fill:none!important;stroke:#1b2030!important;stroke-width:1.6!important;
         </div>
       </div>
 
-      <div id="botC"><div id="hotbar"></div><div id="idleDock"><button id="claimBtn" class="btn gold"></button><div class="id-row"><button id="idleBtn" class="idle-btn" aria-pressed="false"></button><button id="idleCfg" class="idle-cfg" aria-label="Idle settings"><svg viewBox="0 0 24 24"><g fill="currentColor"><circle cx="12" cy="12" r="6.3"/><rect x="10.4" y="1.6" width="3.2" height="5.2" rx="1" transform="rotate(0 12 12)"/><rect x="10.4" y="1.6" width="3.2" height="5.2" rx="1" transform="rotate(45 12 12)"/><rect x="10.4" y="1.6" width="3.2" height="5.2" rx="1" transform="rotate(90 12 12)"/><rect x="10.4" y="1.6" width="3.2" height="5.2" rx="1" transform="rotate(135 12 12)"/><rect x="10.4" y="1.6" width="3.2" height="5.2" rx="1" transform="rotate(180 12 12)"/><rect x="10.4" y="1.6" width="3.2" height="5.2" rx="1" transform="rotate(225 12 12)"/><rect x="10.4" y="1.6" width="3.2" height="5.2" rx="1" transform="rotate(270 12 12)"/><rect x="10.4" y="1.6" width="3.2" height="5.2" rx="1" transform="rotate(315 12 12)"/></g><circle cx="12" cy="12" r="2.7" fill="var(--gbg,#16207a)"/></svg></button></div></div></div>
+      <div id="botC"><div id="hotbar"></div><div id="actC"><button id="dodgeBtn" class="off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5l7 7-7 7M6 5l7 7-7 7"/></svg><b></b><span><i></i><i></i></span></button><div id="idleDock"><button id="claimBtn" class="btn gold"></button><div class="id-row"><button id="idleBtn" class="idle-btn" aria-pressed="false"></button><button id="idleCfg" class="idle-cfg" aria-label="Idle settings"><svg viewBox="0 0 24 24"><g fill="currentColor"><circle cx="12" cy="12" r="6.3"/><rect x="10.4" y="1.6" width="3.2" height="5.2" rx="1" transform="rotate(0 12 12)"/><rect x="10.4" y="1.6" width="3.2" height="5.2" rx="1" transform="rotate(45 12 12)"/><rect x="10.4" y="1.6" width="3.2" height="5.2" rx="1" transform="rotate(90 12 12)"/><rect x="10.4" y="1.6" width="3.2" height="5.2" rx="1" transform="rotate(135 12 12)"/><rect x="10.4" y="1.6" width="3.2" height="5.2" rx="1" transform="rotate(180 12 12)"/><rect x="10.4" y="1.6" width="3.2" height="5.2" rx="1" transform="rotate(225 12 12)"/><rect x="10.4" y="1.6" width="3.2" height="5.2" rx="1" transform="rotate(270 12 12)"/><rect x="10.4" y="1.6" width="3.2" height="5.2" rx="1" transform="rotate(315 12 12)"/></g><circle cx="12" cy="12" r="2.7" fill="var(--gbg,#16207a)"/></svg></button></div></div></div></div>
 
       <div id="botR"><button id="menuTog" class="menu-tog" aria-label="Menu"></button><div id="pad"><div class="pad-scr"><div class="pad-top"><b id="padName"></b><span><i id="padClock"></i><em class="pad-bat"></em></span></div><div id="menu"></div><span class="pad-line"></span></div></div></div>
 
@@ -2604,18 +2631,18 @@ function elemMult(a,d,attune){
 // hpLv/spLv: growth per Base Lv. aspd: base seconds between basic attacks. tpl: stat-build weights for auto-assign.
 const ARCH={
  beginner:{type:"MELEE",range:1.6,hpLv:30,spLv:5,aspd:1.0,weapon:{atk:17,lvAtk:1,ranged:false},armor:.05,
-   tpl:{str:3,agi:2,vit:2,int:0,dex:2,luk:1},basic:{kind:"phys",ratio:1,splash:.6,splashR:2.5,combo:[1,1,1.5]},actives:["bash","first_aid"],passives:[]},
+   tpl:{str:3,agi:2,vit:2,int:0,dex:2,luk:1},basic:{kind:"phys",ratio:1,splash:.6,splashR:2.5,combo:[1,1,1.5],dash:true},actives:["bash","first_aid"],passives:[]},
  fighter:{type:"MELEE",range:1.8,hpLv:55,spLv:5,aspd:.95,weapon:{atk:40,lvAtk:2.2,ranged:false},armor:.20,
-   tpl:{str:5,agi:3,vit:3,int:0,dex:2,luk:0},basic:{kind:"phys",ratio:1},
+   tpl:{str:5,agi:3,vit:3,int:0,dex:2,luk:0},basic:{kind:"phys",ratio:1,combo:[.9,.9,1.4],splash:.5,splashR:1.5,splashFin:true},   // v27a: every archetype has a 3-step chain; the last step is the Finisher (splashFin: only the Finisher splashes)
    actives:["timber","gaslighting","logging"],passives:["weapon_mastery","shield_mastery"]},   // v22h: Forbear replaced by Logging   // v22g: the prototype skills (Power Strike, Whirlwind Cleave, Crushing Blow, War Cry, Iron Body) and Momentum are out of the Fighter   // v22e: Timber!!, Gaslighting, Forbear, Shield Mastery from NIIQ (SKILL-SPEC.md §3o-3t); Weapon(s) Mastery now Lv 1-10
  ranger:{type:"RANGED",range:9,hpLv:38,spLv:6,aspd:1.0,weapon:{atk:34,lvAtk:2.2,ranged:true},armor:.10,
-   tpl:{str:0,agi:4,vit:1,int:0,dex:6,luk:2},basic:{kind:"phys",ratio:1},
+   tpl:{str:0,agi:4,vit:1,int:0,dex:6,luk:2},basic:{kind:"phys",ratio:1,combo:[.9,.9,1.5]},
    actives:["focusing","aim_strike","aiming_shower"],passives:["no_arrow","ranger_mastery"]},   // v22b: the prototype skills (Double Strafe, Arrow Shower, Piercing Shot, Evasive Leap, Eagle Eye, Steady Aim) are out of the Ranger
  spellcaster:{type:"MAGIC",range:7,hpLv:30,spLv:11,aspd:1.3,weapon:{atk:12,lvAtk:1,ranged:false,matkBase:2,matkLv:.65},armor:.05,
-   tpl:{str:0,agi:0,vit:2,int:6,dex:4,luk:0},basic:{kind:"magic",ratio:.7,elem:"neutral"},
+   tpl:{str:0,agi:0,vit:2,int:6,dex:4,luk:0},basic:{kind:"magic",ratio:.7,elem:"neutral",combo:[.9,.9,1.5]},
    actives:["fire_bolt","freezer","lightning_spear","petrifaction","overload_energy"],passives:["mana_flow","elemental_attunement"]},
  supporter:{type:"SUPPORT",range:1.8,hpLv:42,spLv:9,aspd:1.1,weapon:{atk:25,lvAtk:1.5,ranged:false,matkPct:.10},armor:.12,
-   tpl:{str:0,agi:0,vit:4,int:5,dex:3,luk:0},basic:{kind:"phys",ratio:1},   // v22i: without an Edict the Supporter swings the mace (melee); derive() swaps the basic attack and range for Edict of Collapse / Radiance
+   tpl:{str:0,agi:0,vit:4,int:5,dex:3,luk:0},basic:{kind:"phys",ratio:1,combo:[.9,.9,1.5]},   // v22i: without an Edict the Supporter swings the mace (melee); derive() swaps the basic attack and range for Edict of Collapse / Radiance
    actives:["heal","teleport","cloud_flare","accelerator","star_bless"],passives:["edict_collapse","edict_radiance"]}   // v22i Archetype Supporter skills from NIIQ (SKILL-SPEC.md §3v-3ab); Holy Light, Blessing, Sanctuary, Divine Grace and Guardian Aura are out
 };
 
@@ -2624,16 +2651,16 @@ const ARCH={
  aoe: radius in tiles; at: "self" | "target". range in tiles. vct / fct: variable / fixed cast time in seconds (v20.9; vct is shortened by DEX and INT, fct only by gear). */
 const SK={
  // beginner
- bash:{arch:"beginner",kind:"phys",ratio:2.0,sp:5,cd:5,range:1.6,ic:"sword"},   // v20.4: "Heavy Strike", Basic Skill Lv 4 (JOBS.md §1b): 200% ATK, SP 5, cooldown 5 s, no cast, range 1.6 tiles (= Beginner basic attack)
+ bash:{arch:"beginner",kind:"phys",ratio:2.0,sp:5,cd:5,range:1.6,brk:4,ic:"sword"},   // v20.4: "Heavy Strike", Basic Skill Lv 4 (JOBS.md §1b): 200% ATK, SP 5, cooldown 5 s, no cast, range 1.6 tiles (= Beginner basic attack)
  first_aid:{arch:"beginner",kind:"heal",flat:50,sp:10,cd:5,ic:"plus"},   // v20.4: Basic Skill Lv 3 (JOBS.md §1b): 50 HP, SP 10, cooldown 5 s, no cast
  // fighter. v22g: the four prototype actives below and Iron Body are no longer in ARCH.fighter (kept here unused)
  power_strike:{arch:"fighter",kind:"phys",ratio:2.5,sp:8,cd:1.5,range:1.8,momentum:1,ic:"sword"},
  cleave:{arch:"fighter",kind:"phys",ratio:2.0,sp:14,cd:3.5,range:1.8,aoe:2,at:"self",ic:"cleave"},
  crushing_blow:{arch:"fighter",kind:"phys",ratio:1.8,perStack:.5,sp:12,cd:5,range:1.8,spend:true,stunAt:3,stun:1.5,ic:"hammer"},
  // v22e Fighter skills from NIIQ (SKILL-SPEC.md §3o-3t). Lv 10 rows; skAt() gives every level.
- timber:{arch:"fighter",kind:"phys",ratio:4,sp:15,cd:1.5,gd:.5,vct:.5,fct:0,range:1.8,hitBonus:50,splashAll:.7,splashR:1.5,stunCh:.2,stunT:3,lv:10,ic:"hammer"},   // 1 enemy + 70% ATK on the others in a 3x3 square round it; 20% Stun 3 s (bosses immune); cannot crit; HIT bonus +5 per level
- gaslighting:{arch:"fighter",kind:"debuff",ground:true,at:"target",aoe:1.5,sq:true,range:9,defD:.55,atkU:.32,dur:10,sp:13,cd:1,gd:.3,lv:10,ic:"eye"},   // ground 3x3 at the target: every non-boss monster inside turns on the caster, soft DEF (from VIT) -10..55%, its ATK +5..32%, for 5 / 10 s
- logging:{arch:"fighter",kind:"buff",buff:"logging",dur:100,sp:50,cd:100,gd:0,vct:5,fct:0,per:3.5,logMax:5,melee:true,lv:10,ic:"hammer"},   // v22h (SKILL-SPEC.md §3u): Self Cast; while it lasts every Timber!! hit adds a Timber Logging; at logMax they are bundled and hurled at the target: logs x per x ATK on a 5x5 square. melee: wind-up pose, no spell circle
+ timber:{arch:"fighter",kind:"phys",ratio:4,sp:15,cd:1.5,gd:.5,vct:0,fct:0,brk:3,range:1.8,hitBonus:50,splashAll:.7,splashR:1.5,stunCh:.2,stunT:3,lv:10,ic:"hammer"},   // 1 enemy + 70% ATK on the others in a 3x3 square round it; 20% Stun 3 s (bosses immune); cannot crit; HIT bonus +5 per level
+ gaslighting:{arch:"fighter",kind:"debuff",ground:true,at:"target",aoe:2.5,sq:true,range:9,defD:.55,atkU:.32,dur:10,sp:13,cd:6,gd:.3,pull:true,brk:1,lv:10,ic:"eye"},   // v27a: 5x5 (was 3x3), CD 6 s (was 1), and it drags the pack together. Ground area at the target: every non-boss monster inside turns on the caster, soft DEF (from VIT) -10..55%, its ATK +5..32%, for 5 / 10 s
+ logging:{arch:"fighter",kind:"phys",hurl:true,ratio:0,per:1.8,logMax:5,keep:20,sp:16,cd:2,gd:.5,range:9,aoe:2.5,at:"target",sq:true,brk:3,lv:10,ic:"hammer"},   // v27a (SKILL-SPEC.md §3u): the spender of the Fighter. Every Timber!! that hits adds a log (kept `keep` s after the last one); Logging hurls all of them: logs x per x ATK on a 5x5 square, no crit
  forbear:{arch:"fighter",kind:"buff",buff:"forbear",dur:37,sp:10,cd:10,gd:0,fbHits:7,mdef:.10,lv:10,ic:"shield"},   // Self Cast: physical hits do not make the Fighter flinch; ends after 7 hits; MDEF +1..10%
  war_cry:{arch:"fighter",kind:"buff",buff:"warCry",dur:8,sp:15,cd:20,taunt:5,ic:"shout"},
  // ranger. v22b: the four prototype actives below and Eagle Eye / Steady Aim are no longer in ARCH.ranger (kept here unused)
@@ -2642,19 +2669,19 @@ const SK={
  piercing_shot:{arch:"ranger",kind:"phys",ratio:3.2,ignoreDef:.5,canCrit:true,critMul:2,sp:18,cd:6,range:12,ranged:true,ic:"pierce"},
  evasive_leap:{arch:"ranger",kind:"move",leap:3,buff:"leap",dur:4,sp:10,cd:10,ic:"wing"},
  // v21f Ranger skills from NIIQ (SKILL-SPEC.md §3i-3n). Lv 10 rows; skAt() gives every level. Need No Arrow (SKREQ).
- focusing:{arch:"ranger",kind:"buff",buff:"focus",focus:.12,dur:240,sp:70,cd:0,gd:0,lv:10,ic:"aim"},   // Self Cast: DEX and AGI +3..12% for 60..240 s
- aim_strike:{arch:"ranger",kind:"phys",ratio:2,sp:10,cd:1,gd:1,vct:.5,fct:.5,gap:.1,range:12,ranged:true,canCrit:true,critMul:.5,split:3,splitCh:.38,splash:.5,splashR:1.5,lv:10,ic:"aim"},   // v21h: 1 arrow of ratio x ATK in total; splitCh: it splits into `split` arrows (0.1 s apart) that share the ratio; every arrow splashes 50% of its share on a 3x3 square
- aiming_shower:{arch:"ranger",kind:"phys",ratio:2.5,sp:20,cd:1,gd:.1,vct:.5,fct:.5,range:12,ranged:true,knock:2,lv:10,ic:"arrows"},   // 1 arrow, pushes the target 2 tiles back (bosses too), cannot crit. v22a: FCT 0.5, VCT 0.5, GD 0.1, CD 1
+ focusing:{arch:"ranger",kind:"buff",buff:"focus",focus:.24,dur:10,sp:25,cd:25,gd:0,lv:10,ic:"aim"},   // v27a: a burst window (was a 60-240 s upkeep buff). Self Cast: DEX and AGI +6..24% for 5.5..10 s, and every Aim Strike splits
+ aim_strike:{arch:"ranger",kind:"phys",ratio:2,sp:10,cd:1.5,gd:.5,vct:0,fct:0,mark:1,brk:2,gap:.1,range:12,ranged:true,canCrit:true,critMul:.5,split:3,splitCh:.38,splash:.5,splashR:1.5,lv:10,ic:"aim"},   // v21h: 1 arrow of ratio x ATK in total; splitCh: it splits into `split` arrows (0.1 s apart) that share the ratio; every arrow splashes 50% of its share on a 3x3 square
+ aiming_shower:{arch:"ranger",kind:"phys",ratio:2.5,sp:20,cd:3,gd:.3,vct:0,fct:0,det:.35,wall:1,brk:3,range:12,ranged:true,knock:2,lv:10,ic:"arrows"},   // 1 arrow, pushes the target 2 tiles back (bosses too), cannot crit. v22a: FCT 0.5, VCT 0.5, GD 0.1, CD 1
  // spellcaster — Casting (DEX and INT shorten the variable cast) + elemental weakness; spells never miss
- fire_bolt:{arch:"spellcaster",kind:"magic",elem:"fire",ratio:1.6,hits:10,sp:32,cd:2,gap:.1,range:7,overMul:.5,splashFlat:.7,splashR:2.5,st:"brn",stCh:.7,stDur:7,debuff:true,lv:5,ic:"flame"},   // v20.18: Lv 5 row (Lv 1-5); skAt() gives every level (SKILL-SPEC.md §3). v23c: no cast / Global Delay, CD 2 s; every fireball splashes 70% MATK on a 5x5 square
- freezer:{arch:"spellcaster",kind:"magic",elem:"water",ratio:1.2,hits:5,gap:.3,sp:25,cd:1,aoe:2.5,at:"self",sq:true,st:"frz",stCh:.75,stDur:7,debuff:true,lv:5,ic:"snow"},   // v23c: Self Cast, waves of cold on the 5x5 square round the caster + Freeze (Wind resistance -50%); no cast / Global Delay, CD 1 s
- lightning_spear:{arch:"spellcaster",kind:"magic",elem:"wind",ratio:6,hits:10,sp:46,cd:3,gap:.1,range:7,aoe:2.5,at:"target",sq:true,ground:true,overMul:.5,lv:5,ic:"bolt"},   // v20.18: ground magic, spears fall 0.1 s apart on a 5x5 area fixed where it was used. v23c: 120-600% MATK per spear (NIIQ: per spear), no cast / Global Delay, CD 3 s
- petrifaction:{arch:"spellcaster",kind:"magic",elem:"earth",ratio:1.2,hits:5,gap:.1,sp:35,cd:1.5,aoe:3.5,at:"self",sq:true,st:"ptr",stCh:.75,stDur:7,debuff:true,lv:5,ic:"rock"},   // v20.18 (was Stone Spike): Self Cast, waves on the 7x7 around the caster + Petrifaction (Fire resistance -50%). v23c: no cast / Global Delay, CD 1.5 s
+ fire_bolt:{arch:"spellcaster",kind:"magic",elem:"fire",ratio:1.6,hits:10,sp:32,cd:2,gap:.1,range:7,overMul:.5,splashFlat:.7,splashR:2.5,st:"brn",stCh:.7,stDur:7,debuff:true,brk:3,lv:5,ic:"flame"},   // v20.18: Lv 5 row (Lv 1-5); skAt() gives every level (SKILL-SPEC.md §3). v23c: no cast / Global Delay, CD 2 s; every fireball splashes 70% MATK on a 5x5 square
+ freezer:{arch:"spellcaster",kind:"magic",elem:"water",ratio:1.2,hits:5,gap:.3,sp:25,cd:1,aoe:2.5,at:"self",sq:true,st:"frz",stCh:.75,stDur:7,debuff:true,brk:3,lv:5,ic:"snow"},   // v23c: Self Cast, waves of cold on the 5x5 square round the caster + Freeze (Wind resistance -50%); no cast / Global Delay, CD 1 s
+ lightning_spear:{arch:"spellcaster",kind:"magic",elem:"wind",ratio:6,hits:10,sp:46,cd:3,gap:.1,range:7,aoe:2.5,at:"target",sq:true,ground:true,overMul:.5,brk:4,lv:5,ic:"bolt"},   // v20.18: ground magic, spears fall 0.1 s apart on a 5x5 area fixed where it was used. v23c: 120-600% MATK per spear (NIIQ: per spear), no cast / Global Delay, CD 3 s
+ petrifaction:{arch:"spellcaster",kind:"magic",elem:"earth",ratio:1.2,hits:5,gap:.1,sp:35,cd:1.5,aoe:3.5,at:"self",sq:true,st:"ptr",stCh:.75,stDur:7,debuff:true,brk:4,lv:5,ic:"rock"},   // v20.18 (was Stone Spike): Self Cast, waves on the 7x7 around the caster + Petrifaction (Fire resistance -50%). v23c: no cast / Global Delay, CD 1.5 s
  overload_energy:{arch:"spellcaster",kind:"buff",buff:"overEn",over:5,dur:100,sp:110,cd:100,area:6.5,lv:5,ic:"sparkle"},   // v20.6: Lv 5 row; skAt() gives every level. +Lv% Overload Rate to self and party in a 13x13 square. SP 50/65/80/95/110. v23c: no cast / Global Delay
  // supporter. v22i: Holy Light, Blessing and Sanctuary are no longer in ARCH.supporter (kept here unused). Lv rows; skAt() gives every level.
  heal:{arch:"supporter",kind:"heal",sp:40,cd:1,gd:0,vct:0,fct:0,area:3,lv:10,ic:"plus"},   // v22i (SKILL-SPEC.md §3x): Self Cast, self + party members in a 7x7 square (area 3); HP from healAmount(); Recovery Effect +Lv%
  teleport:{arch:"supporter",kind:"warp",sp:20,cd:0,gd:0,lv:2,ic:"wing"},   // v22i (§3y): Lv 1 = a random spot on this map, Lv 2 = the safe area of the nearest town
- cloud_flare:{arch:"supporter",kind:"magic",elem:"holy",ground:true,at:"target",aoe:2.5,sq:true,range:9,ratio:1.6,hits:5,gap:.1,sp:28,cd:0,gd:1,vct:1,fct:0,overMul:1,lv:5,ic:"sun"},   // v22i (§3z): ground magic 5x5 at the target; Lv beams (0.1 s apart), each hits everything in the square; Overload Rate x1
+ cloud_flare:{arch:"supporter",kind:"magic",elem:"holy",ground:true,at:"target",aoe:2.5,sq:true,range:9,ratio:1.6,hits:5,gap:.1,sp:28,cd:1.5,gd:.5,vct:.4,fct:0,overMul:1,det:.2,detHeal:.015,brk:3,lv:5,ic:"sun"},   // v22i (§3z): ground magic 5x5 at the target; Lv beams (0.1 s apart), each hits everything in the square; Overload Rate x1
  accelerator:{arch:"supporter",kind:"buff",buff:"accel",agi:12,aspdUp:.10,move:.25,dur:240,sp:45,cd:0,gd:.4,vct:.5,fct:.2,area:3,lv:10,ic:"wing"},   // v22i (§3aa): self + party in 7x7; AGI +, attack speed +%, walk speed +25%
  star_bless:{arch:"supporter",kind:"buff",buff:"star",all:10,hitUp:20,dur:240,sp:64,cd:0,gd:.4,vct:.5,fct:.2,area:3,lv:10,ic:"star"},   // v22i (§3ab): self + party in 7x7; all stats +Lv, HIT +2 x Lv
  holy_light:{arch:"supporter",kind:"magic",elem:"holy",ratio:2.0,sp:15,cd:1.5,vct:.8,fct:0,range:9,ic:"sun"},
@@ -2677,6 +2704,15 @@ const PASSIVE={
  edict_radiance:{arch:"supporter",ratio:1,range:9}   // v22i (§3w): basic attack = Radiance, 100% MATK Holy magic, range 9. Not with Edict of Collapse (SKX)
 };
 
+/* ---------- v27a active combat (COMBAT-FORMULAS.md §9) ----------
+ FIN: a Finisher (last step of a basic chain) that hits takes `cd` s off every running skill cooldown and returns `sp` of Max SP.
+ MK: marks on a monster (Ranger: Mark from Aim Strike, Supporter: Halo from basic attacks), spent by the skill with `det` (+det per mark).
+ RX: elemental reaction - Wind on Freeze, Fire on Petrifaction, Water on Burning. Once per status: (base + per x skill Lv) x MATK on a square of r tiles each way.
+ BRK: Break gauge. max by kind; a hit adds its weight, x tele while the monster winds up a skill; full = Broken: held for t s and takes x dmg.
+ DG: dodge. n charges, cd s each, dist tiles in t s, iv s untouchable; pf = the Perfect window before a red circle lands; ctr s of Counter (x ctrDmg damage, x2 Break). */
+const FIN={cd:.6,sp:.02},MK={max:5},RX={base:2,per:.4,r:2.5,brk:6};
+const BRK={max:{normal:8,elite:20,boss:45},t:{normal:2.5,elite:3,boss:4},tele:3,dmg:1.4,grow:1.25,cap:2,hold:5,decay:2};
+const DG={n:2,cd:3.2,dist:2.8,t:.2,iv:.38,pf:.5,ctr:3,ctrDmg:1.5,sp:.08,auto:.6};
 /* ---------- derived stats (substats) ---------- */
 /* Mana Flow (v20.6): Lv N = Max SP +N%, SP regen +(8+2N)%, SP cost -N% ; Lv 10 = +12% / +30% / -12% */
 function manaFlow(lv){lv=Math.max(0,Math.min(10,lv|0));if(!lv)return {sp:0,regen:0,cost:0};return lv>=10?{sp:.12,regen:.30,cost:.12}:{sp:lv/100,regen:(8+2*lv)/100,cost:lv/100}}
@@ -2734,7 +2770,7 @@ function derive(p){
   const d={arch:p.arch,type:A.type,lv:p.lv,s,ranged,statusAtk,watk,mastery,matkMin,matkMax,maxHP,maxSP,hit,flee,crit,pdodge,interval,aspd,softDef,hardDef,mdef,softMdef,vctStat,vctMul,fctMul,cdMul,gdMul,range,hpRegen,spRegen,
     attune:PASSIVE.elemental_attunement.per*pl("elemental_attunement"),perTile:has("steady_aim")?PASSIVE.steady_aim.perTile:0,spCost:1-mf.cost,over:p.over||0,
     healMul:1+(has("divine_grace")?PASSIVE.divine_grace.healPct:0),shieldCap:has("divine_grace")?PASSIVE.divine_grace.shieldCap:0,healRange:A.healRange||A.range,
-    basic:er?{kind:"magic",ratio:PASSIVE.edict_radiance.ratio,elem:"holy",radiance:true}:ec?{kind:"phys",ratio:1,matk:true}:A.basic,edict:er?"radiance":ec?"collapse":""};   // v22i: the basic attack the character really uses
+    basic:er?{kind:"magic",ratio:PASSIVE.edict_radiance.ratio,elem:"holy",radiance:true,combo:[.9,.9,1.4]}:ec?{kind:"phys",ratio:1,matk:true,combo:[.9,.9,1.4]}:A.basic,edict:er?"radiance":ec?"collapse":""};   // v22i: the basic attack the character really uses
   if(A.type==="SUPPORT")d.type=er?"MAGIC":"MELEE";
   // gear: flat bonuses from equipped items (weapon ATK, DEF, HP, ...)
   const G=p.gear||{};
@@ -2844,11 +2880,11 @@ const SKREQ={overload_energy:{elemental_attunement:5},teleport:{heal:2},cloud_fl
 const SKX={edict_collapse:"edict_radiance",edict_radiance:"edict_collapse"};   // v22i: skills that cannot be learned together
 const CF_R=[1.2,1.3,1.4,1.5,1.6];   // v22i Cloud Flare: MATK per beam; beams = Lv, SP 18+2*Lv, gap 0.1 s (Lv 2-5); VCT 1, FCT 0, GD 1, CD 0
 const NA_SC=[20,16,12,8,4];                                                                     // No Arrow: Bytes per arrow shot, Lv 1-5
-const FO_P=[.03,.04,.05,.06,.07,.08,.09,.1,.11,.12];                                              // Focusing: DEX / AGI +%, time 40+20*Lv s, SP 20+5*Lv; no cast, GD 0, CD 0
+const FO_P=[.06,.08,.1,.12,.14,.16,.18,.2,.22,.24];                                              // Focusing (v27a): DEX / AGI +%, time 5+0.5*Lv s, SP 15+Lv, CD 25 s
 const AS_R=[1,1.1,1.2,1.3,1.4,1.5,1.6,1.7,1.8,2],AS_N=[2,2,2,2,2,3,3,3,3,3],AS_CH=[.2,.22,.24,.26,.28,.3,.32,.34,.36,.38],AS_SP=[10,10,10,10,10,10,10,10,10,10];   // Aim Strike (v21h): ATK in total, arrows when split, split chance, SP (v22a: 10 at every level); FCT 0.5, VCT 0.5, GD 1, CD 1
 const TB_R=[1.3,1.6,1.9,2.2,2.5,2.8,3.1,3.4,3.7,4],TB_SP=[8,8,8,8,8,15,15,15,15,15];   // v22e Timber!!: ATK, SP; HIT bonus +5 per level; FCT 0, VCT 0.5, GD 0.5, CD 1.5
 const GL_D=[.1,.15,.2,.25,.3,.35,.4,.45,.5,.55],GL_A=[.05,.08,.11,.14,.17,.2,.23,.26,.29,.32];   // v22e Gaslighting: soft DEF down, ATK up; time 5 s (Lv 1-5) / 10 s (Lv 6-10); SP 3+Lv; GD 0.3, CD 1
-const LG_P=[.2,.4,.6,.9,1.2,1.5,2,2.4,2.8,3.5],LG_N=[2,2,2,3,3,3,4,4,4,5],LG_SP=[20,20,20,30,30,30,40,40,40,50];   // v22h Logging (rev. 2): ATK per log, logs to bundle (max 5), SP
+const LG_P=[.3,.4,.5,.6,.8,1,1.2,1.4,1.6,1.8],LG_N=[2,2,2,3,3,3,4,4,4,5],LG_SP=[10,10,10,12,12,12,14,14,14,16];   // Logging: ATK per log, most logs carried, SP per throw (v27a)
 const AW_R=[1.6,1.7,1.8,1.9,2,2.1,2.2,2.3,2.4,2.5];                                              // Aiming Shower: SP 20, FCT 0.1, GD 0.1   // v20.6: passives with levels too (derive reads them)
 /* v23c Spellcaster: no VCT, FCT or Global Delay on any spell - only the skill cooldown */
 const OE_DUR=[20,40,60,80,100];   // v22j Overload Energy Lv 1-5: +Lv% Overload Rate for 20-100 s, cooldown = duration, SP 35+15*Lv; needs Elemental Attunement Lv 5
@@ -2868,13 +2904,13 @@ function skAt(id,lv){
   if(id==="lightning_spear")return Object.assign({},k,{lv:L,hits:2*L,ratio:LS_R[i],sp:LS_SP[i]});
   if(id==="petrifaction")return Object.assign({},k,{lv:L,hits:L,ratio:PT_T[i]/L,gap:L>1?.1:0,stCh:PT_CH[i],sp:PT_SP[i],stDur:ST_DUR[i]});
   if(id==="overload_energy")return Object.assign({},k,{lv:L,over:L,dur:OE_DUR[i],cd:OE_DUR[i],sp:35+15*L});
-  if(id==="focusing")return Object.assign({},k,{lv:L,focus:FO_P[i],dur:40+20*L,sp:20+5*L});
+  if(id==="focusing")return Object.assign({},k,{lv:L,focus:FO_P[i],dur:5+.5*L,sp:15+L});
   if(id==="aim_strike")return Object.assign({},k,{lv:L,ratio:AS_R[i],split:AS_N[i],splitCh:AS_CH[i],sp:AS_SP[i]});
   if(id==="aiming_shower")return Object.assign({},k,{lv:L,ratio:AW_R[i]});
   if(id==="timber")return Object.assign({},k,{lv:L,ratio:TB_R[i],sp:TB_SP[i],hitBonus:5*L});
   if(id==="gaslighting")return Object.assign({},k,{lv:L,defD:GL_D[i],atkU:GL_A[i],dur:L>5?10:5,sp:3+L});
   if(id==="forbear")return Object.assign({},k,{lv:L,dur:7+3*L,mdef:L/100});
-  if(id==="logging")return Object.assign({},k,{lv:L,dur:10*L,cd:10*L,per:LG_P[i],logMax:LG_N[i],sp:LG_SP[i]});   // v22h Logging: 10-100 s; VCT 5
+  if(id==="logging")return Object.assign({},k,{lv:L,per:LG_P[i],logMax:LG_N[i],sp:LG_SP[i]});
   if(id==="heal")return Object.assign({},k,{lv:L,sp:10+3*L});   // v22i Heal: SP 13-40, Recovery Effect +Lv%
   if(id==="teleport")return Object.assign({},k,{lv:L,sp:10*L});
   if(id==="cloud_flare")return Object.assign({},k,{lv:L,hits:L,ratio:CF_R[i],sp:18+2*L,gap:L>1?.1:0});
@@ -2895,14 +2931,14 @@ function pickSkill(ctx){
     if(hpPct<.5&&ready("first_aid"))return "first_aid";
     if(reserve&&ready("bash")&&ctx.dist<=Math.max(SK.bash.range,d.range))return "bash";   // the game steps in to the skill range firstreturn null;
    case "fighter":
-    if(!ctx.buffs.logging&&ctx.dist<=6&&ready("logging"))return "logging";   // v22h: keep Logging up so Timber!! builds logs
+    if((ctx.logs||0)>=skx("logging").logMax&&ctx.dist<=SK.logging.range&&ready("logging"))return "logging";   // v27a: hurl a full bundle
     if(ctx.near>=2&&!ctx.boss&&!ctx.tgtGas&&ctx.dist<=SK.gaslighting.range&&ready("gaslighting"))return "gaslighting";   // v22e: pull a pack and lower its DEF
     if(ctx.dist>SK.timber.range)return null;
     if((reserve||ctx.near>=2)&&ready("timber"))return "timber";return null;   // v22g: the old Fighter skills are gone
    case "ranger":
     if(!ctx.buffs.focus&&ctx.dist<=d.range+3&&ready("focusing"))return "focusing";   // v21f: keep Focusing up while fighting
     if(ctx.dist>d.range)return null;
-    if(ctx.dist<=2.5&&ready("aiming_shower"))return "aiming_shower";   // v21f: push a monster that came close back 2 tiles
+    if((ctx.dist<=2.5||(ctx.marks||0)>=4)&&ready("aiming_shower"))return "aiming_shower";   // push a monster that came close away; v27a: or cash in 4+ Marks
     if((reserve||ctx.near>=2)&&ready("aim_strike"))return "aim_strike";return null;   // v22b: the old Ranger skills are gone
    case "spellcaster":{
     if(!ctx.buffs.overEn&&ctx.dist<=d.range&&ready("overload_energy"))return "overload_energy";   // v20.6: keep the Overload Energy buff up while fighting
@@ -2933,7 +2969,7 @@ function pickSkill(ctx){
     if(hpPct<.55&&ready("heal"))return "heal";   // v22i
     if(!ctx.buffs.star&&ctx.dist<=12&&ready("star_bless"))return "star_bless";
     if(!ctx.buffs.accel&&ctx.dist<=12&&ready("accelerator"))return "accelerator";
-    if(ctx.dist<=SK.cloud_flare.range&&(reserve||ctx.near>=2)&&ready("cloud_flare"))return "cloud_flare";
+    if(ctx.dist<=SK.cloud_flare.range&&(ctx.near>=2||(reserve&&(ctx.marks||0)>=2))&&ready("cloud_flare"))return "cloud_flare";   // v27a: one target = wait for 2 Halos
     return null;
   }
   return null;
@@ -2945,7 +2981,7 @@ function pickSkill(ctx){
 function simulate(arch,lv,monKeys,opt){
   opt=opt||{};const KL=id=>skAt(id,(opt.skLv||{})[id]||0);const r=rngOf(opt.seed||7),secs=opt.secs||300,pack=opt.pack||1,dt=.05,travel=opt.travel??4;
   const stats=opt.stats||autoStats(arch,lv);
-  const buffs={},cd={};let zone=0,shield=0,momentum=0,momT=0,ovV=0,focV=0,fbV=0,logN=0,logPer=0,logMax=0,accV=null,starV=0,arrows=0;   // arrows: arrows shot (v21f No Arrow costs Bytes per arrow)
+  const buffs={},cd={};let zone=0,shield=0,momentum=0,momT=0,ovV=0,focV=0,fbV=0,logN=0,accV=null,starV=0,arrows=0;   // arrows: arrows shot (v21f No Arrow costs Bytes per arrow)
   const DV=()=>derive({arch,lv,stats,buffs,gear:opt.gear,over:buffs.overEn>0?ovV:0,focus:buffs.focus>0?focV:0,forbear:buffs.forbear>0?fbV:0,accel:buffs.accel>0?accV:null,star:buffs.star>0?starV:0,edict:opt.edict});
   let d=DV();
   let hp=d.maxHP,sp=d.maxSP,t=0,kills=0,deaths=0,dealt=0,taken=0,hpSum=0,hpN=0,casting=null,swing=0,mi=0,wait=0;
@@ -2956,32 +2992,39 @@ function simulate(arch,lv,monKeys,opt){
   const tgt=()=>mobs.find(m=>m.hpNow>0);
   let step=0;   // v24i Hit & Slash: place in the basic attack combo (Beginner: Hit, Hit, Slash)
   const hitMob=(m,res)=>{if(res.miss)return;m.hpNow-=res.dmg;dealt+=res.dmg;if(pack>1)mobs.forEach(x=>x.aggro=true);else m.aggro=true};
-  const doBasic=m=>{const b=d.basic||ARCH[arch].basic,cm=b.combo?b.combo[step++%b.combo.length]:1;   // v24i: Hit 100%, Hit 100%, Slash 150% (the splash follows the hit)
-    if(b.kind==="phys"){if(d.ranged)arrows++;const res=physHit(d,m,{ratio:b.ratio*cm,dist:d.ranged?m.dist:0,matk:b.matk},r);hitMob(m,res);
-      if(b.splash&&!res.miss)for(const x of mobs){if(x===m||x.hpNow<=0||Math.abs(x.dist-m.dist)>b.splashR)continue;hitMob(x,physHit(d,x,{ratio:b.ratio*cm*b.splash,canCrit:false},r))}}   // v23: Beginner basic attack splashes 60% on the others in a 5x5 square
-    else hitMob(m,magicHit(d,m,{ratio:b.ratio,elem:b.elem},r))};
+  const addMk=(m,v)=>{m.mk=Math.min(MK.max,(m.mk||0)+v)};   // v27a marks
+  const doBasic=m=>{const b=d.basic||ARCH[arch].basic,st=b.combo?step++%b.combo.length:0,cm=b.combo?b.combo[st]:1,fin=!!b.combo&&st===b.combo.length-1;let ok=true;   // v24i: Hit 100%, Hit 100%, Slash 150% (the splash follows the hit)
+    if(b.kind==="phys"){if(d.ranged)arrows++;const res=physHit(d,m,{ratio:b.ratio*cm,dist:d.ranged?m.dist:0,matk:b.matk},r);hitMob(m,res);ok=!res.miss;
+      if(b.splash&&ok&&(!b.splashFin||fin))for(const x of mobs){if(x===m||x.hpNow<=0||Math.abs(x.dist-m.dist)>b.splashR)continue;hitMob(x,physHit(d,x,{ratio:b.ratio*cm*b.splash,canCrit:false},r))}}   // v23: Beginner basic attack splashes 60% on the others in a 5x5 square
+    else hitMob(m,magicHit(d,m,{ratio:b.ratio*cm,elem:b.elem},r));
+    if(ok&&arch==="supporter")addMk(m,1);
+    if(ok&&fin){for(const q in cd)cd[q]=Math.max(0,cd[q]-FIN.cd);sp=Math.min(d.maxSP,sp+d.maxSP*FIN.sp)}};   // v27a Finisher reward
   const doSkill=(id,m,L)=>{const k=L?skAt(id,L):KL(id);sp-=k.sp*d.spCost;cd[id]=k.cd*d.cdMul;if(k.gd)gdT=k.gd*d.gdMul;
     const targets=k.aoe?mobs.filter(x=>x.hpNow>0&&(k.at==="self"?x.dist<=k.aoe+.5:true)):(m?[m]:[]);
     if(k.kind==="phys"&&k.split){arrows++;   // v21h Aim Strike: one arrow of k.ratio in total; when it splits the arrows share it; each arrow splashes 50% of its share
-      const n=r()<k.splitCh?k.split:1,per=k.ratio/n;for(let h=0;h<n&&m&&m.hpNow>0;h++){const res=physHit(d,m,{ratio:per,canCrit:true,critMul:k.critMul,dist:m.dist},r);hitMob(m,res);
+      const n=buffs.focus>0||r()<k.splitCh?k.split:1,per=k.ratio/n;if(m)addMk(m,k.mark||0);for(let h=0;h<n&&m&&m.hpNow>0;h++){const res=physHit(d,m,{ratio:per,canCrit:true,critMul:k.critMul,dist:m.dist},r);hitMob(m,res);
         if(!res.miss)for(const x of mobs){if(x===m||x.hpNow<=0||Math.abs(x.dist-m.dist)>k.splashR)continue;hitMob(x,physHit(d,x,{ratio:per*k.splash,canCrit:false,dist:x.dist},r))}}}
-    else if(k.kind==="phys"&&k.knock){arrows++;if(m){hitMob(m,physHit(d,m,{ratio:k.ratio,canCrit:false,dist:m.dist},r));m.dist=Math.min(d.range,m.dist+k.knock)}}   // v21f Aiming Shower: push back 2 tiles
+    else if(k.kind==="phys"&&k.knock){arrows++;if(m){hitMob(m,physHit(d,m,{ratio:k.ratio*(1+(k.det||0)*(m.mk||0)),canCrit:false,dist:m.dist},r));m.mk=0;m.dist=Math.min(d.range,m.dist+k.knock)}}   // v21f Aiming Shower: push back 2 tiles
+    else if(k.hurl){const rr=logN*k.per;logN=0;for(const y of mobs)if(y.hpNow>0)hitMob(y,physHit(d,y,{ratio:rr,canCrit:false},r))}   // v27a Logging: the pack stands together here
     else if(k.kind==="phys"){if(k.ranged)arrows+=(k.hits||1)*targets.length;for(const x of targets)for(let h=0;h<(k.hits||1);h++){
         const ratio=k.ratio+(k.spend?k.perStack*momentum:0);
         const res=physHit(d,x,{ratio,ignoreDef:k.ignoreDef,canCrit:!!k.canCrit,critMul:k.critMul,dist:k.ranged?x.dist:0,hitBonus:k.hitBonus,bonus:buffs.leapShot?1.6:1},r);hitMob(x,res);
         if(k.splashAll&&!res.miss)for(const y of mobs){if(y===x||y.hpNow<=0||Math.abs(y.dist-x.dist)>k.splashR)continue;hitMob(y,physHit(d,y,{ratio:k.splashAll,canCrit:false},r))}   // v22e Timber!!: 70% on the others in 3x3
         if(k.stunCh&&!res.miss&&!x.boss&&r()<k.stunCh)x.stun=Math.max(x.stun,k.stunT)
-        if(k.splashAll&&x===m&&!res.miss&&buffs.logging>0&&++logN>=logMax){const rr=logN*logPer;logN=0;for(const y of mobs)if(y.hpNow>0)hitMob(y,physHit(d,y,{ratio:rr,canCrit:false},r))}}   // v22h Logging: the bundle hits the 5x5 (the pack stands together here)
+        if(k.splashAll&&x===m&&!res.miss)logN=Math.min(KL("logging").logMax,logN+1)}
       if(buffs.leapShot&&k.ranged)buffs.leapShot=0;
       if(k.momentum)momentum=Math.min(5,momentum+k.momentum),momT=5;
       if(k.spend){if(momentum>=k.stunAt&&m)m.stun=k.stun;momentum=0}}
-    else if(k.kind==="magic"){for(const x of targets)for(let h=0;h<(k.hits||1);h++){if(k.gap)pending.push({t:(k.gap||0)*h+(k.gap?k.gap-.02:0),x,k});else hitMob(x,magicHit(d,x,{ratio:k.ratio,elem:k.elem,overMul:k.overMul},r))};
-      if(k.st)for(const x of targets){if(x.hpNow<=0)continue;const sd=stRoll(k,x,r);if(sd>0){if(STATUS[k.st].hold)x.stun=Math.max(x.stun,sd);x[k.st]=Math.max(x[k.st]||0,sd);if(k.st==="frz")x.brn=0}}
+    else if(k.kind==="magic"){
+      for(const x of targets){const q=Object.keys(STATUS).find(q=>x[q]>0&&STATUS[q].elem===k.elem);if(!q||x["rx_"+q])continue;x["rx_"+q]=true;for(const y of mobs)if(y.hpNow>0&&Math.abs(y.dist-x.dist)<=RX.r)hitMob(y,magicHit(d,y,{ratio:RX.base+RX.per*(k.lv||1),elem:k.elem},r))}   // v27a reaction
+      const hal=k.det&&m?(m.mk||0):0;if(hal){m.mk=0;hp=Math.min(d.maxHP,hp+d.maxHP*k.detHeal*hal)}const kr=hal?Object.assign({},k,{ratio:k.ratio*(1+k.det*hal)}):k;   // v27a Cloud Flare spends Halos
+      for(const x of targets)for(let h=0;h<(k.hits||1);h++){if(k.gap)pending.push({t:(k.gap||0)*h+(k.gap?k.gap-.02:0),x,k:kr});else hitMob(x,magicHit(d,x,{ratio:kr.ratio,elem:k.elem,overMul:k.overMul},r))};
+      if(k.st)for(const x of targets){if(x.hpNow<=0)continue;const sd=stRoll(k,x,r);if(sd>0){if(STATUS[k.st].hold)x.stun=Math.max(x.stun,sd);x[k.st]=Math.max(x[k.st]||0,sd);x["rx_"+k.st]=false;if(k.st==="frz")x.brn=0}}
       // splash (v23c Fire Bolt: every fireball, 70% MATK on the others in a 5x5 square round the target). No positions here, so "close" = a similar distance
       if((k.splash||k.splashFlat)&&m&&(!k.splashOn||m[k.splashOn]>0))for(const x of mobs){if(x===m||x.hpNow<=0||Math.abs(x.dist-m.dist)>k.splashR)continue;for(let h=0;h<(k.hits||1);h++)hitMob(x,magicHit(d,x,{ratio:k.splashFlat||k.ratio*k.splash,elem:k.elem},r))}}
     else if(k.kind==="heal"){const h=healAmount(d,k,r),over=Math.max(0,hp+h-d.maxHP);hp=Math.min(d.maxHP,hp+h);if(d.shieldCap)shield=Math.min(d.maxHP*d.shieldCap,shield+over)}
     else if(k.kind==="debuff"){for(const x of mobs){if(x.hpNow<=0||x.boss)continue;if(x.sd0==null){x.sd0=x.softDef;x.atk0=x.atk}x.softDef=x.sd0*(1-k.defD);x.atk=x.atk0*(1+k.atkU);x.gasT=k.dur;x.aggro=true}}   // v22e Gaslighting (the pack stands together here)
-    else if(k.kind==="buff"){buffs[k.buff]=k.dur;if(k.over)ovV=k.over;if(k.focus)focV=k.focus;if(k.buff==="forbear")fbV=k.mdef;if(k.buff==="logging"){logN=0;logPer=k.per;logMax=k.logMax}if(k.buff==="accel")accV={agi:k.agi,aspd:k.aspdUp};if(k.buff==="star")starV=k.all;if(k.buff==="blessing"||k.over||k.focus||k.buff==="forbear"||k.buff==="accel"||k.buff==="star")d=DV();
+    else if(k.kind==="buff"){buffs[k.buff]=k.dur;if(k.over)ovV=k.over;if(k.focus)focV=k.focus;if(k.buff==="forbear")fbV=k.mdef;if(k.buff==="accel")accV={agi:k.agi,aspd:k.aspdUp};if(k.buff==="star")starV=k.all;if(k.buff==="blessing"||k.over||k.focus||k.buff==="forbear"||k.buff==="accel"||k.buff==="star")d=DV();
       if(k.taunt)mobs.forEach(x=>x.aggro=true)}
     else if(k.kind==="move"){for(const x of mobs)x.dist+=k.leap;buffs.leap=k.dur;buffs.leapShot=1;d=DV()}
     else if(k.kind==="zone"){zone=k.dur}};
@@ -3010,7 +3053,7 @@ function simulate(arch,lv,monKeys,opt){
     if(casting){casting.t-=dt;if(casting.t<=0){const c=casting;casting=null;doSkill(c.id,tgt(),c.lv)}continue}
     swing-=dt;
     const near=mobs.filter(x=>x.hpNow>0&&x.dist<=2.5).length;
-    const ctx={d,hp,sp,cd,momentum,buffs,dist:m.dist,near:pack>1?mobs.filter(x=>x.hpNow>0).length:1,nearMe:mobs.filter(x=>x.hpNow>0&&x.dist<=4).length,tgtSt:{frz:m.frz,ptr:m.ptr,brn:m.brn,stun:m.stun},tgtGas:m.gasT>0,boss:!!m.boss,autoLv:!opt.skLv,tgtHp:m.hpNow,tgtMdef:m.mdef,tgtElem:m.elem,inZone:zone>0,engaged:m.aggro,skLv:opt.skLv,gd:gdT};
+    const ctx={d,hp,sp,cd,momentum,buffs,dist:m.dist,near:pack>1?mobs.filter(x=>x.hpNow>0).length:1,nearMe:mobs.filter(x=>x.hpNow>0&&x.dist<=4).length,tgtSt:{frz:m.frz,ptr:m.ptr,brn:m.brn,stun:m.stun},tgtGas:m.gasT>0,boss:!!m.boss,autoLv:!opt.skLv,tgtHp:m.hpNow,tgtMdef:m.mdef,tgtElem:m.elem,inZone:zone>0,engaged:m.aggro,skLv:opt.skLv,gd:gdT,logs:logN,marks:m.mk||0};
     const id=pickSkill(ctx);
     if(id){const L=ctx.pickLv||0,k=L?skAt(id,L):KL(id);{const ct=castTime(k,d);if(ct>.05){casting={id,t:ct,lv:L};continue}}doSkill(id,m,L);continue}
     if(swing<=0&&m.dist<=d.range){swing=d.interval;doBasic(m)}
@@ -3038,7 +3081,7 @@ function combatPower(arch,lv,stats,gear){
   const ehp=d.maxHP/(1-d.hardDef)+d.softDef*30;
   const v=Math.round(sim.dps*6+ehp/20);_cpc.set(key,v);return v;
 }
-return {SKX,manaFlow,STATS,statPointsTotal,raiseCost,costTo,spent,elemMult,ARCH,SK,PASSIVE,derive,MONC,eliteOf,rngOf,physHit,magicHit,healAmount,monHit,autoStats,pickSkill,simulate,killsPerHour,combatPower,skAt,SKLV,skMax,castTime,stRoll,stAdd,STATUS,SKREQ,NA_SC};
+return {SKX,manaFlow,STATS,statPointsTotal,raiseCost,costTo,spent,elemMult,ARCH,SK,PASSIVE,derive,MONC,eliteOf,rngOf,physHit,magicHit,healAmount,monHit,autoStats,pickSkill,simulate,killsPerHour,combatPower,skAt,SKLV,skMax,castTime,stRoll,stAdd,STATUS,SKREQ,NA_SC,FIN,MK,RX,BRK,DG};
 })();
 
 
@@ -4979,6 +5022,36 @@ let lang=(window.REO_AUTH&&window.REO_AUTH.lang)||"th";
  "skd_forbear":["Make the mind steady as a bear, afraid of no blow. Physical hits do not make you flinch, so you can run or strike back. After 7 hits Forbear breaks.","ทำจิตใจให้มั่นคงดั่งหมี ไม่เกรงกลัวต่อการโจมตีใดใด เมื่อถูกโจมตีโดย Physical Attack ร่างกายจะไม่ชะงัก ทำให้สามารถหนี หรือโจมตีกลับได้อย่างง่าย แต่หากถูกโจมตีมากกว่า 7 ครั้ง Forbear จะหายไป","熊のように揺るがぬ心。物理攻撃を受けても怯まず、逃げることも反撃することもたやすい。7回を超えて攻撃を受けるとフォーベアは解ける。"],
  "si_fbr":["{a} s, MDEF +{b}% · no flinch for 7 hits · SP {c}","ระยะเวลา {a} วินาที, MDEF +{b}% · ไม่ชะงัก 7 ครั้ง · SP {c}","{a} 秒、MDEF +{b}% · 7回まで怯まない · SP {c}"],
  "fx_fb_end":["Forbear broke","Forbear หายไป","フォーベア解除"]};for(const k in L){D.en[k]=L[k][0];D.th[k]=L[k][1];D.jp[k]=L[k][2]}}
+/* v27a active combat: dodge, Break, marks, reactions, reworked skills */
+{const L={
+ dg_btn:["Dodge","หลบ","回避"],dg_perfect:["PERFECT!","PERFECT!","PERFECT!"],dg_evade:["Evaded","หลบพ้น","回避"],
+ dg_tip:["Red circle = a heavy attack is coming. Press Space to dodge; dodge as it turns gold for a Perfect!","วงแดง = มอนกำลังใช้ท่าหนัก กด Space เพื่อหลบ · หลบตอนวงเปลี่ยนเป็นสีทองจะได้ Perfect!","赤い円＝強攻撃の予告。スペースキーで回避！金色になった瞬間ならパーフェクト！"],
+ dg_tipT:["Red circle = a heavy attack is coming. Tap Dodge; dodge as it turns gold for a Perfect!","วงแดง = มอนกำลังใช้ท่าหนัก แตะปุ่มหลบ · หลบตอนวงเปลี่ยนเป็นสีทองจะได้ Perfect!","赤い円＝強攻撃の予告。回避ボタンをタップ！金色になった瞬間ならパーフェクト！"],
+ brk_txt:["BREAK!","BREAK!","ブレイク！"],brk_int:["INTERRUPTED!","ขัดจังหวะ!","阻止！"],
+ mst_brkT:["Broken","Broken (เสียหลัก)","ブレイク"],mst_brkT_d:["Cannot move or attack; takes 1.4× damage.","ขยับและโจมตีไม่ได้ · รับดาเมจ 1.4 เท่า","移動・攻撃できず、受けるダメージ1.4倍。"],
+ fx_counter:["Counter","Counter (สวนกลับ)","カウンター"],fx_counter_d:["After a Perfect Dodge: 1.5× damage and 2× Break.","หลังหลบแบบ Perfect: ดาเมจ 1.5 เท่า และเกจ Break เพิ่ม 2 เท่า","パーフェクト回避後：ダメージ1.5倍、ブレイク2倍。"],
+ rx_frz:["SHATTER!","น้ำแข็งแตก!","シャッター！"],rx_ptr:["MAGMA BURST!","แมกมาระเบิด!","マグマバースト！"],rx_brn:["STEAM BURST!","ไอน้ำระเบิด!","スチームバースト！"],
+ msk_pounce:["Pounce","กระโจนใส่","とびかかり"],msk_shellspin:["Shell Spin","หมุนกระดอง","シェルスピン"],msk_gaze:["Piercing Gaze","จ้องทะลวง","貫く視線"],msk_shardrain:["Shard Rain","ฝนเศษคริสตัล","シャードレイン"],
+ lg_none:["No logs yet. Hit with Timber!! first.","ยังไม่มีท่อนซุง ใช้ Timber!! ตีให้โดนก่อน","丸太がありません。先にティンバー!!を当ててください。"],
+ skd_timber:["One blow on the target as heavy as a giant log falling on its head, with no cast time. 20% chance to Stun it for 3 s; 70% ATK on every other enemy in the 3 × 3 area round it. Fills the Break gauge fast. Once Logging is learned, every hit adds a log (two on a Broken monster). Cannot crit.","ฟาดเป้าหมาย 1 ครั้ง รุนแรงราวกับท่อนซุงยักษ์หล่นใส่หัว ออกท่าทันทีไม่ต้องร่าย มีโอกาส 20% ทำให้ติด Stun (มึนงง) 3 วินาที และสะเทือนใส่ศัตรูอื่นในระยะ 3x3 รอบเป้าหมาย 70% ATK เติมเกจ Break ได้เร็ว เมื่อเรียน Logging แล้ว ทุกครั้งที่ตีโดนจะได้ท่อนซุง 1 ท่อน (2 ท่อนถ้าเป้าหมาย Broken อยู่) คริติคอลไม่ได้","巨大な丸太が頭上に落ちたかのような一撃。詠唱なし。20%の確率で3秒間スタンし、対象の周り3×3の敵にも攻撃力70%。ブレイクゲージを大きく溜める。ロギング習得後は命中ごとに丸太1本（ブレイク中の敵なら2本）。クリティカルなし。"],
+ skd_logging:["Hurl every log you have gathered at the target, bound into one bundle: a very heavy blow over a 5 × 5 area. The more logs, the harder it hits (logs × ATK) and the more it fills the Break gauge. Logs come from Timber!! hits and stay for 20 s after the last one. Throw early to interrupt, or wait for a full bundle. Cannot crit.","มัดท่อนซุงทั้งหมดที่สะสมไว้แล้วเหวี่ยงใส่เป้าหมาย รุนแรงมากในพื้นที่ 5x5 ยิ่งมีหลายท่อนยิ่งแรง (จำนวนท่อน × ATK) และยิ่งเติมเกจ Break มาก ท่อนซุงได้จาก Timber!! ที่ตีโดน อยู่ได้ 20 วินาทีหลังได้ท่อนล่าสุด จะรีบปาเพื่อขัดจังหวะ หรือรอให้ครบแล้วปาทีเดียวก็ได้ คริติคอลไม่ได้","集めた丸太をすべて束ねて対象に投げつけ、5×5範囲に非常に強い一撃。本数が多いほど威力（本数×攻撃力）とブレイク量が増える。丸太はティンバー!!の命中で得られ、最後の1本から20秒間残る。早めに投げて阻止するか、満タンを待つか。クリティカルなし。"],
+ si_lg:["ATK +{a}% per log · up to {b} logs = {c}% · SP {d}","ATK +{a}% ต่อ 1 ท่อน · สูงสุด {b} ท่อน = {c}% · SP {d}","丸太1本につき攻撃力 +{a}% · 最大 {b} 本 = {c}% · SP {d}"],
+ fx_logging_d:["Logs ready to throw. Use Logging to hurl them all (5 × 5).","ท่อนซุงพร้อมปา ใช้ Logging เพื่อเหวี่ยงทั้งหมด (5x5)","投げられる丸太。ロギングですべて投げつける（5×5）。"],
+ skd_gaslighting:["Bend the minds of every enemy in a 5 × 5 area: they are dragged together and turn on you (not bosses). Their DEF from VIT drops, but they hit harder. Follow up with Timber!! or Logging.","ปั่นหัวศัตรูทุกตัวในระยะ 5x5 ดึงมากองรวมกันและหันมาสนใจที่ตัวเรา (ใช้กับบอสไม่ได้) Def จาก VIT ของเป้าหมายลดลง แต่พลังโจมตีเพิ่มขึ้น เหมาะใช้ก่อน Timber!! หรือ Logging","5×5範囲の敵の心を操り、一か所に引き寄せて自分に注意を向けさせる（ボスには無効）。VITによるDEFが下がるが、攻撃力は上がる。ティンバー!!やロギングへつなげよう。"],
+ skd_focusing:["A short burst of total focus: DEX and AGI +6–24% for 5.5–10 s, and every Aim Strike splits into its full number of arrows. Self Cast, no cast time, cooldown 25 s.","ระเบิดสมาธิช่วงสั้น ๆ: DEX และ AGI +6–24% นาน 5.5–10 วินาที และ Aim Strike แยกลูกธนูเต็มจำนวนทุกครั้ง ร่ายใส่ตัวเอง ไม่มีเวลาร่าย คูลดาวน์ 25 วินาที","短時間の極限集中：DEXとAGI +6–24%（5.5–10秒）。その間、エイムストライクは必ず最大数に分裂。自己詠唱、詠唱なし、クールダウン25秒。"],
+ fx_focus_d:["DEX and AGI raised; every Aim Strike splits.","DEX และ AGI เพิ่มขึ้น · Aim Strike แยกดอกทุกครั้ง","DEXとAGIが上昇。エイムストライクが必ず分裂。"],
+ skd_aim_strike:["A full-strength shot with no cast time. It leaves a Mark on the target (up to 5) for Aiming Shower to set off. Sometimes the arrow splits in mid-air into several arrows that strike 0.1 s apart and share the damage. Every arrow that hits also sends a blast over a 3 × 3 area for 50% of its damage. Can crit (crit chance ×0.5).","ยิงสุดกำลังโดยไม่ต้องร่าย และทิ้ง Mark ไว้บนเป้าหมาย (สูงสุด 5) ให้ Aiming Shower จุดระเบิด บางครั้งลูกธนูจะแยกกลางอากาศเป็นหลายดอก (ห่างกัน 0.1 วินาที แบ่งดาเมจรวมกัน) ทุกดอกที่โดนมีแรงอัดอากาศ Splash 50% ในระยะ 3x3 ติดคริติคอลได้ (โอกาสคริ ×0.5)","詠唱なしの全力射撃。対象にマークを残し（最大5）、エイミングシャワーで起爆できる。時に矢は空中で分かれ、0.1秒間隔で命中してダメージを分け合う。命中した矢は周囲3×3マスにダメージの50%を与える。クリティカル可能（確率×0.5）。"],
+ skd_aiming_shower:["One heavy arrow that sets off every Mark on the target: +35% damage per Mark. It pushes the target 2 tiles back (bosses too); a target thrown into a wall takes 100% ATK more and a big hit to its Break gauge. Cannot crit.","ลูกธนูหนัก 1 ดอกที่จุดระเบิด Mark ทั้งหมดบนเป้าหมาย: ดาเมจ +35% ต่อ 1 Mark และผลักถอย 2 ช่อง (ใช้กับบอสได้) ถ้าเป้าหมายกระแทกกำแพงจะโดนเพิ่มอีก 100% ATK และเกจ Break เพิ่มมาก ติดคริติคอลไม่ได้","重い矢1本で対象のマークをすべて起爆：マーク1つにつきダメージ+35%。対象を2マス押し戻し（ボスにも有効）、壁にぶつかるとさらに攻撃力100%と大きなブレイク。クリティカルなし。"],
+ si_aw:["ATK {a}% (+35% per Mark) · push back 2 tiles · SP {c}","ATK {a}% (+35% ต่อ Mark) · ผลักถอย 2 ช่อง · SP {c}","攻撃力 {a}%（マークごとに+35%）· 2マス押し戻し · SP {c}"],
+ skd_cloud_flare:["Call a holy cloud over a 5 × 5 area and pour its beams down. Every beam hits every enemy in the area: Holy magic, Overload Rate ×1. It spends the Halos your basic attacks left on the target (up to 5): +20% damage and 1.5% Max HP back per Halo. Lv 1: 1 beam, Lv 5: 5 beams.","เรียกเมฆศักดิ์สิทธิ์เหนือพื้นที่ 5x5 แล้วสาดลำแสงลงมา ทุกลำแสงโดนศัตรูทุกตัวในพื้นที่ เวทธาตุ Holy · Overload Rate x1 ใช้ Halo ที่โจมตีธรรมดาทิ้งไว้บนเป้าหมาย (สูงสุด 5): ดาเมจ +20% และฟื้น 1.5% Max HP ต่อ 1 Halo · Lv 1: 1 ลำแสง, Lv 5: 5 ลำแสง","聖なる雲を呼び、5×5に光線を降らせる。光線はそれぞれ範囲内の全ての敵に命中。聖属性魔法、オーバーロード率×1。通常攻撃が対象に残したヘイロー（最大5）を消費し、1つにつきダメージ+20%、最大HPの1.5%回復。Lv 1：1本、Lv 5：5本。"],
+ mech_fighter:["Shield and log: Gaslighting drags a pack together, Timber!! smashes it and gathers logs, Logging hurls them all at once.","โล่และท่อนซุง: Gaslighting ดึงมอนมากองรวมกัน · Timber!! ฟาดและสะสมท่อนซุง · Logging เหวี่ยงทั้งหมดในทีเดียว","盾と丸太：ガスライティングで群れをまとめ、ティンバー!!で叩いて丸太を集め、ロギングで一気に投げつける。"],
+ mech_ranger:["Byte arrows: shoots from up to 9 tiles (No Arrow; each arrow costs Bytes). Aim Strike leaves Marks, Aiming Shower sets them off and pushes the target back, Focusing is a short burst window.","ลูกธนู Byte: ยิงไกลได้ 9 ช่อง (No Arrow ทุกดอกเสีย Byte) · Aim Strike ทิ้ง Mark · Aiming Shower จุดระเบิด Mark และผลักถอย · Focusing คือช่วงระเบิดพลังสั้น ๆ","バイトの矢：最大9マスから射撃（ノーアロー、矢ごとにバイト消費）。エイムストライクでマークを付け、エイミングシャワーで起爆して押し戻す。フォーカシングは短時間の集中攻撃。"],
+ mech_spellcaster:["Spells + elements: spells go off at once and never miss. A weakness deals 150% (up to 175%). Freeze then Wind, Petrifaction then Fire, or Burning then Water sets off a Reaction over 5 × 5.","เวท + ธาตุ: เวทออกทันทีและไม่มีวันพลาด โจมตีธาตุที่แพ้ได้ 150% (สูงสุด 175%) · แช่แข็งแล้วตามด้วยลม, เป็นหินแล้วตามด้วยไฟ หรือติดไฟแล้วตามด้วยน้ำ จะเกิดปฏิกิริยาระเบิด 5x5","魔法と属性：魔法は即時発動・必中。弱点に150%（最大175%）。凍結に風、石化に火、炎上に水を当てると5×5のリアクションが起きる。"],
+ helper_i1:["Fighters stand in front, 1–3 tiles away. They drag whole packs together, smash them with a giant log and hurl the logs they gather. The toughest of all.","Fighter ยืนแนวหน้า ระยะ 1–3 ช่อง ดึงมอนทั้งกลุ่มมากองรวมกัน ฟาดด้วยท่อนซุงยักษ์ แล้วเหวี่ยงท่อนซุงที่สะสมไว้ ทนทานที่สุด","ファイターは前線に立ち、1–3マスの距離で戦います。群れを一か所に引き寄せ、巨大な丸太で叩き、集めた丸太を投げつけます。最も頑強な型です。"]
+};for(const k in L){D.en[k]=L[k][0];D.th[k]=L[k][1];D.jp[k]=L[k][2]}
+/* spells: one more sentence on the reaction they set off */
+const X={fire_bolt:["On a Petrified target it sets off Magma Burst (5 × 5).","ถ้าโดนเป้าหมายที่เป็นหิน จะเกิดแมกมาระเบิด (5x5)","石化した対象に当てるとマグマバースト（5×5）。"],freezer:["On a Burning target it sets off Steam Burst (5 × 5).","ถ้าโดนเป้าหมายที่ติดไฟ จะเกิดไอน้ำระเบิด (5x5)","炎上中の対象に当てるとスチームバースト（5×5）。"],lightning_spear:["On a Frozen target it sets off Shatter (5 × 5).","ถ้าโดนเป้าหมายที่ถูกแช่แข็ง น้ำแข็งจะแตกระเบิด (5x5)","凍結した対象に当てるとシャッター（5×5）。"]};
+for(const k in X)["en","th","jp"].forEach((l,i)=>{D[l]["skd_"+k]+=" "+X[k][i]})}
 /* v24d: costumes (shop, slots, Wear / Remove) */
 {const L={cos_wingWhite:["Wings of Pure Light","ปีกแห่งแสงบริสุทธิ์","純光の翼"],cos_staffCrystal:["Frost Crystal Staff","คทาคริสตัลน้ำแข็ง","氷晶の杖"],
  cos_wardenHood:["Death Warden's Skull Hood","ฮู้ดกะโหลกผู้คุมความตาย","死の看守の髑髏フード"],cos_wardenCloak:["Death Warden's Smoke Cloak","ผ้าคลุมควันมืดผู้คุมความตาย","死の看守の煙の外套"],
@@ -5267,6 +5340,8 @@ const IC={
  pierce:'<path d="M3 12h15"/><path d="m14 7 6 5-6 5"/><circle cx="8" cy="12" r="3"/>',
  spike:'<path d="m4 20 4-10 3 6 3-12 3 9 3-3v10z"/>',
  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',
+ drill:'<path d="M7 4h10l-1.5 6h-7z"/><path d="M8.5 10h7L12 21z"/><path d="m9 13 5.6-1.6M10.2 16.6l3.6-1.2"/>',
+ tent:'<path d="M12 4 2.5 20h19z"/><path d="M12 11 8 20M12 11l4 9"/><path d="M12 4V2.5"/>',
  halo:'<ellipse cx="12" cy="7" rx="7" ry="2.5"/><path d="M12 11v10M8 15l4-4 4 4"/>',
  armor:'<path d="M8 4 3.5 7l2 4 2-1v10h9V10l2 1 2-4L16 4c-.6 1.4-2 2-4 2s-3.4-.6-4-2z"/>',
  legs:'<path d="M7 3h10l1.2 18h-5.4L12 11l-1.2 10H5.8z"/><path d="M7 7h10"/>',
@@ -5499,17 +5574,22 @@ const AUD=(()=>{
     idleon:t=>{tone(t,523,.08,"square",.14,sfxG);tone(t+.08,784,.14,"square",.14,sfxG)},
     idleoff:t=>{tone(t,784,.08,"square",.14,sfxG);tone(t+.08,523,.14,"square",.14,sfxG)},
     announce:t=>[659,784,1047,784,1047].forEach((f,i)=>tone(t+i*.12,f,.22,"triangle",.3,sfxG)),
+    drill:t=>{tone(t,92,.36,"sawtooth",.05,sfxG,118);noise(t,.34,.045,520,sfxG)},   // v27d AI-Droid digging
+    tent:t=>{noise(t,.7,.09,1500,sfxG);[392,523,659,784].forEach((f,i)=>tone(t+.35+i*.09,f,.14,"triangle",.14,sfxG))},
     warn:t=>{tone(t,220,.14,"square",.2,sfxG);tone(t+.2,220,.14,"square",.2,sfxG)},
     slam:t=>{tone(t,110,.5,"sine",.6,sfxG,35);noise(t,.3,.4,200,sfxG)},
     slash:t=>{noise(t,.13,.3,2600,sfxG);tone(t+.02,190,.12,"sawtooth",.22,sfxG,70)},
     hit2:t=>tone(t+.01,620,.05,"square",.1,sfxG,880),   // v24j: second Hit of the combo, a brighter tick on top of the hit   // v24i: the Beginner's Slash (whoosh and a low thump)
+    dodge:t=>{noise(t,.14,.22,1900,sfxG);tone(t,420,.1,"sine",.12,sfxG,900)},   // v27a
+    perfect:t=>[1047,1568,2093].forEach((f,i)=>tone(t+i*.05,f,.2,"triangle",.24,sfxG)),
+    brk:t=>{noise(t,.18,.35,3200,sfxG);tone(t,240,.28,"square",.24,sfxG,60);tone(t+.03,1760,.12,"triangle",.16,sfxG)},
     err:t=>tone(t,160,.14,"square",.16,sfxG),
     padUp:t=>{noise(t,.2,.06,2400,sfxG);tone(t+.34,880,.05,"square",.09,sfxG);tone(t+.4,1319,.09,"triangle",.12,sfxG)},   // v23i: tablet lifted (whoosh, screen boots)
     padDown:t=>{tone(t,1175,.05,"square",.08,sfxG);tone(t+.05,659,.07,"square",.08,sfxG);noise(t+.14,.22,.05,1600,sfxG)},
     absorb:t=>{noise(t,.22,.07,4500,sfxG);tone(t+.12,1175,.16,"triangle",.16,sfxG,1760);[1568,2093,2637].forEach((f,i)=>tone(t+.2+i*.05,f,.12,"triangle",.11,sfxG))},   // v21d: crumble shards reach the player (whoosh, rising sparkle)
     absorbbig:t=>{noise(t,.3,.09,3500,sfxG);tone(t+.12,880,.22,"triangle",.18,sfxG,1760);[1319,1568,2093,2637,3136].forEach((f,i)=>tone(t+.2+i*.05,f,.16,"triangle",.12,sfxG))}
   };
-  const MIN={hit:60,crit:60,miss:90,click:35,pickup:50,kill:80,coin:60,absorb:120,absorbbig:120};
+  const MIN={drill:300,hit:60,crit:60,miss:90,click:35,pickup:50,kill:80,coin:60,absorb:120,absorbbig:120};
   function sfx(name,delay){   // delay (s): schedule the sound ahead on the audio clock
     if(!ctx||!S.sound||!SFX[name])return;
     const now=performance.now();if(last[name]&&now-last[name]<(MIN[name]||0))return;last[name]=now;
@@ -5803,7 +5883,7 @@ const PAL={
 const NARVIS_AT=[41.5,57.5];
 function mk(o){return Object.assign({x:0,y:0,path:[],speed:3,moving:false,phase:0,dir:1,back:false,seed:Math.random()*9,bubble:null,onArrive:null,wait:0},o)}
 const PLAYER_SPEED=4.968;   // v26b: walk speed in tiles/s (v23: 4.32, +15%)
-const player=mk({x:TOWN_SPAWN[0],y:TOWN_SPAWN[1],name:(AUTH.session&&AUTH.session.charName)||"Arin",pal:PAL.player,speed:PLAYER_SPEED,me:true,target:null,atkCd:0,chaseT:0,lunge:0,combatT:99,manualT:0,dead:false,guardT:0});
+const player=mk({x:TOWN_SPAWN[0],y:TOWN_SPAWN[1],name:(AUTH.session&&AUTH.session.charName)||"Arin",pal:PAL.player,speed:PLAYER_SPEED,me:true,target:null,atkCd:0,chaseT:0,lunge:0,combatT:99,manualT:0,dead:false,guardT:0,roll:null,inv:0,dgN:2,dgT:0});
 town.npcs=[
  mk({id:"lumi",x:55.5,y:43.5,nameK:"n_lumi",pal:PAL.lumi,dir:-1,npc:true}),
  mk({id:"bors",x:61.5,y:36.5,nameK:"n_bors",pal:PAL.bors,dir:-1,npc:true}),
@@ -6011,22 +6091,22 @@ const MPAL={
  magmagk:{r1:"#3a3030",r2:"#1c1616",r3:"#4e4240",lava:"255,120,30",core:"#fff0b0",horn:"#2a2220",gate:"#5a4a44",rune:"255,180,90"}
 };
 const MON={
- lumite:{sprite:"lumite",map:"field1",nameK:"mon_lumite",lv:1,hp:60,atk:10,def:1,aspd:1.6,speed:1.3,exp:[20,14],drop:["mat_gel",.45],h:50,size:1.05,zone:[5,24,3,45],count:9},
- crawlix:{sprite:"crawlix",map:"field1",nameK:"mon_crawlix",lv:3,hp:125,atk:17,def:4,aspd:1.5,speed:1.7,exp:[42,30],drop:["mat_shell",.35],h:32,size:1.15,zone:[17,36,3,45],count:7},
- oculoth:{sprite:"oculoth",map:"field1",nameK:"mon_oculoth",lv:6,hp:250,atk:32,def:7,aspd:1.8,speed:1.1,exp:[90,60],drop:["mat_lens",.3],h:66,size:1.2,zone:[30,46,3,45],count:5},
- nebulite:{sprite:"lumite",map:"field2",nameK:"mon_nebulite",lv:7,hp:170,atk:26,def:6,aspd:1.5,speed:1.4,exp:[64,42],drop:["mat_gel2",.4],h:50,size:1.1,zone:[4,30,28,45],count:9},
- shardback:{sprite:"crawlix",map:"field2",nameK:"mon_shardback",lv:9,hp:280,atk:34,def:10,aspd:1.5,speed:1.8,exp:[100,68],drop:["mat_amber",.35],h:32,size:1.2,zone:[8,44,13,32],count:7},
- cryoculus:{sprite:"oculoth",map:"field2",nameK:"mon_cryoculus",lv:11,hp:450,atk:46,def:13,aspd:1.7,speed:1.15,exp:[170,110],drop:["mat_frost",.3],h:66,size:1.25,zone:[20,46,3,18],count:5},
-  glacilite:{sprite:"lumite",map:"field3",nameK:"mon_glacilite",lv:13,hp:540,atk:44,def:10,aspd:1.5,speed:1.4,exp:[230,150],drop:["mat_gel3",.4],h:50,size:1.15,zone:[5,26,24,45],count:9},
-  rimeback:{sprite:"crawlix",map:"field3",nameK:"mon_rimeback",lv:15,hp:760,atk:54,def:13,aspd:1.5,speed:1.8,exp:[330,215],drop:["mat_rime",.35],h:32,size:1.25,zone:[24,45,24,45],count:7},
-  magnoculus:{sprite:"oculoth",map:"field3",nameK:"mon_magnoculus",lv:17,hp:1000,atk:66,def:15,aspd:1.7,speed:1.15,exp:[470,300],drop:["mat_mag",.3],h:66,size:1.3,zone:[4,45,3,26],count:5},
+ lumite:{sprite:"lumite",map:"field1",nameK:"mon_lumite",lv:1,hp:60,atk:10,def:1,aspd:1.6,speed:1.3,exp:[20,14],drop:["mat_gel",.45],h:50,size:1.05,zone:[5,24,3,45],count:9,skills:["pounce"]},
+ crawlix:{sprite:"crawlix",map:"field1",nameK:"mon_crawlix",lv:3,hp:125,atk:17,def:4,aspd:1.5,speed:1.7,exp:[42,30],drop:["mat_shell",.35],h:32,size:1.15,zone:[17,36,3,45],count:7,skills:["shellspin"]},
+ oculoth:{sprite:"oculoth",map:"field1",nameK:"mon_oculoth",lv:6,hp:250,atk:32,def:7,aspd:1.8,speed:1.1,exp:[90,60],drop:["mat_lens",.3],h:66,size:1.2,zone:[30,46,3,45],count:5,skills:["gaze"]},
+ nebulite:{sprite:"lumite",map:"field2",nameK:"mon_nebulite",lv:7,hp:170,atk:26,def:6,aspd:1.5,speed:1.4,exp:[64,42],drop:["mat_gel2",.4],h:50,size:1.1,zone:[4,30,28,45],count:9,skills:["pounce"]},
+ shardback:{sprite:"crawlix",map:"field2",nameK:"mon_shardback",lv:9,hp:280,atk:34,def:10,aspd:1.5,speed:1.8,exp:[100,68],drop:["mat_amber",.35],h:32,size:1.2,zone:[8,44,13,32],count:7,skills:["shellspin"]},
+ cryoculus:{sprite:"oculoth",map:"field2",nameK:"mon_cryoculus",lv:11,hp:450,atk:46,def:13,aspd:1.7,speed:1.15,exp:[170,110],drop:["mat_frost",.3],h:66,size:1.25,zone:[20,46,3,18],count:5,skills:["gaze"]},
+  glacilite:{sprite:"lumite",map:"field3",nameK:"mon_glacilite",lv:13,hp:540,atk:44,def:10,aspd:1.5,speed:1.4,exp:[230,150],drop:["mat_gel3",.4],h:50,size:1.15,zone:[5,26,24,45],count:9,skills:["pounce"]},
+  rimeback:{sprite:"crawlix",map:"field3",nameK:"mon_rimeback",lv:15,hp:760,atk:54,def:13,aspd:1.5,speed:1.8,exp:[330,215],drop:["mat_rime",.35],h:32,size:1.25,zone:[24,45,24,45],count:7,skills:["shellspin"]},
+  magnoculus:{sprite:"oculoth",map:"field3",nameK:"mon_magnoculus",lv:17,hp:1000,atk:66,def:15,aspd:1.7,speed:1.15,exp:[470,300],drop:["mat_mag",.3],h:66,size:1.3,zone:[4,45,3,26],count:5,skills:["gaze"]},
   faultcrawler:{sprite:"faultcrawler",map:"geo",nameK:"mon_faultcrawler",lv:25,hp:2000,atk:78,def:22,aspd:1.5,speed:1.5,exp:[750,480],drop:["mat_fault",.4],h:38,size:1.25,zone:[24,45,3,45],count:8,aggr:5.5,skills:["tremor"]},
   tidewraith:{sprite:"tidewraith",map:"geo",nameK:"mon_tidewraith",lv:27,hp:2300,atk:84,def:16,aspd:1.7,speed:1.4,exp:[880,560],drop:["mat_tide",.38],h:66,size:1.15,zone:[10,36,3,45],count:7,aggr:6,skills:["undertow"]},
   stratagolem:{sprite:"stratagolem",map:"geo",nameK:"mon_stratagolem",lv:30,hp:3200,atk:100,def:26,aspd:2.0,speed:1.0,exp:[1060,680],drop:["mat_strata",.35],h:76,size:1.25,zone:[3,24,3,45],count:5,aggr:4.5,skills:["crust","debris"]},
   cinderling:{sprite:"cinderling",map:"ruins",nameK:"mon_cinderling",lv:32,hp:3000,atk:104,def:24,aspd:1.4,speed:1.9,exp:[1250,800],drop:["mat_cinder",.4],h:56,size:1.1,zone:[3,45,5,24],count:8,aggr:6.5,skills:["emberburst"]},
   magmaback:{sprite:"magmaback",map:"ruins",nameK:"mon_magmaback",lv:35,hp:4000,atk:122,def:34,aspd:1.6,speed:1.6,exp:[1480,940],drop:["mat_magma",.36],h:38,size:1.3,zone:[3,45,16,38],count:7,aggr:5.5,skills:["lavaspit"]},
   ashsentinel:{sprite:"ashsentinel",map:"ruins",nameK:"mon_ashsentinel",lv:38,hp:5200,atk:140,def:38,aspd:1.9,speed:1.1,exp:[1750,1110],drop:["mat_relic",.32],h:84,size:1.3,zone:[3,45,28,45],count:5,aggr:5,skills:["inferno","ashwave"]},
-  gadolith:{sprite:"gadolith",map:"field3",nameK:"mon_gadolith",boss:true,lv:20,hp:8000,atk:58,def:12,aspd:2.6,speed:1.0,exp:[2600,1700],drop:["mat_gheart",1],h:100,size:2.2,zone:[22,27,12,17],count:0},
+  gadolith:{sprite:"gadolith",map:"field3",nameK:"mon_gadolith",boss:true,lv:20,hp:8000,atk:58,def:12,aspd:2.6,speed:1.0,exp:[2600,1700],drop:["mat_gheart",1],h:100,size:2.2,zone:[22,27,12,17],count:0,skills:["shardrain"]},
   /* v22 Ashfall Ruins: 3x Road to the Ruins, fast, see far (aggr 6.5-8, Elites +1), ranged (rng) and magic (mag) attackers, many of them */
   scoriahound:{sprite:"scoriahound",map:"ashfall",nameK:"mon_scoriahound",lv:42,hp:9000,atk:312,def:60,aspd:1.2,speed:2.6,exp:[3750,2400],drop:["mat_scoria",.4],h:44,size:1.25,zone:[3,45,4,30],count:10,aggr:7,skills:["moltenpounce"]},
   cinderbow:{sprite:"cinderbow",map:"ashfall",nameK:"mon_cinderbow",lv:45,hp:12000,atk:366,def:70,aspd:1.5,speed:2.3,exp:[4440,2820],drop:["mat_revash",.38],h:72,size:1.2,zone:[3,45,8,36],count:8,aggr:8,rng:7,skills:["cindervolley"]},
@@ -7046,10 +7126,10 @@ const SAVE_KEY=AUTH.saveKey,OLD_KEY=AUTH.oldKey;
 const gameState={lv:1,exp:0,jlv:1,jexp:0,hp:420,sp:120,sc:1250,y:0,la:0,arch:"beginner",basicLv:1,stats:REOC.autoStats("beginner",1),autoStat:true,
   inv:{red:50,blue:50,wing:2,apple:8,mat_gel:0,mat_shell:0,mat_lens:0,mat_ore:0,mat_gel2:0,mat_amber:0,mat_frost:0,mat_core:0,mat_gel3:0,mat_rime:0,mat_mag:0,mat_gheart:0},
   q:{main:{s:"active",st:0,p:0,n:0}},pins:["main"],kills:0,deaths:0,idle:false,vip:false,sess:{t:0,kills:0,base:0,job:0,sc:0,mats:0,items:{},gear:0},offline:null,visited:{town:1},uiMode:"system",invPacks:0,menuHide:false,gm:false,
-  sound:true,music:true,gfx:"hi",heroStyle:"sd",townArt:"cur",dmgFont:"classic",dmgSize:"m",look:"custom",app:null,pxHero:true,autoIdle:true,bag:[],equip:null,cos:{on:{}},uidN:1,skLv:{},hot:null,hotArch:"",store:{inv:{},bag:[]}};
+  sound:true,music:true,gfx:"hi",heroStyle:"sd",droidHalo:"white",tentKind:0,tentCol:"aurora",townArt:"cur",dmgFont:"classic",dmgSize:"m",look:"custom",app:null,pxHero:true,autoIdle:true,bag:[],equip:null,cos:{on:{}},uidN:1,skLv:{},hot:null,hotArch:"",store:{inv:{},bag:[]}};
 const S=gameState;
 /* ---- combat state: buffs, cooldowns, derived stats (REOC) ---- */
-const BF={accel:0,accelV:null,star:0,starV:0,logging:0,logN:0,logPer:0,logMax:0,forbear:0,fbV:0,fbN:0,focus:0,focusV:0,overEn:0,overEnV:0,warCry:0,blessing:0,leap:0,leapShot:false,shield:0,momentum:0,momT:0,zone:null,regen:0,herbAtk:0,herbDef:0,sage:0,burn:0,burnDps:0,burnAcc:0,slow:0};
+const BF={accel:0,accelV:null,star:0,starV:0,logging:0,logN:0,logMax:0,counter:0,forbear:0,fbV:0,fbN:0,focus:0,focusV:0,overEn:0,overEnV:0,warCry:0,blessing:0,leap:0,leapShot:false,shield:0,momentum:0,momT:0,zone:null,regen:0,herbAtk:0,herbDef:0,sage:0,burn:0,burnDps:0,burnAcc:0,slow:0};
 /* v19: gates of the two new maps (Base Lv and Combat Power both needed) */
 let gateT=0,aggroGrace=0;
 const CD={};
@@ -9064,91 +9144,133 @@ function bakeBuilding(b){
     drawSolarPanel(sx,sy,.95);
   }
 }
-/* v20: the Gadolinium Crystal monument, about twice the old size: a three-tier round dais with glowing rune bands,
-   four crystal pylons that feed arcs of light into a large floating crystal, rune rings, orbiting shards, a light beam
-   and rising sparks. Center CRY, footprint radius CRY_R. */
+/* v27b: the Gadolinium Crystal monument. The settlers dug the crystal up, found it too big to lift and built the town
+   around the dig: an open pit with cut soil terraces (part of a ladder, a scaffold and an ore cart still stand in it), the
+   giant crystal still rooted in its rock, a gold-trimmed stone curb with a glass balustrade, and the four lifting masts
+   with their chains and harness kept as part of the monument. Center CRY, footprint radius CRY_R. "Current" map art only. */
+const PIT={R:3.95,OUT:4.45,Z:10,LV:[[3.95,10,-16],[3.4,-16,-38],[2.8,-38,-62]],FLOOR:-62};
 function drawCrystal(){
-  const [cx,cy]=P(CRY[0],CRY[1]),R2=Math.SQRT2,ER=r=>[r*HW*R2,r*HH*R2];
-  const pulse=.55+Math.sin(T*2)*.35,beat=(Math.sin(T*1.3)+1)/2;
-  const L=(f)=>{g.save();g.globalCompositeOperation="lighter";f();g.restore()};
-  /* a round tier: side band then top face */
-  const tier=(r,z0,z1,top,sL,sR,trim,rune)=>{const [rx,ry]=ER(r),yt=cy-z1,yb=cy-z0;
-    const sg=g.createLinearGradient(cx-rx,0,cx+rx,0);sg.addColorStop(0,sL);sg.addColorStop(.55,shade(sL,-.12));sg.addColorStop(1,sR);
-    g.beginPath();g.ellipse(cx,yb,rx,ry,0,0,Math.PI);g.lineTo(cx-rx,yt);g.ellipse(cx,yt,rx,ry,0,Math.PI,0,true);g.closePath();g.fillStyle=sg;g.fill();
-    g.strokeStyle="rgba(40,30,60,.45)";g.lineWidth=1.2;g.stroke();
-    if(rune){L(()=>{for(let i=0;i<18;i++){const a=i/18*Math.PI+.09,ph=(Math.sin(T*2.4-i*.7)+1)/2,px=cx+Math.cos(a)*rx,py=(yb+yt)/2+Math.sin(a)*ry;
-      g.fillStyle=`rgba(${i%3?"170,150,255":"120,255,230"},${.25+ph*.6})`;g.fillRect(px-1.6,py-(z1-z0)*.28,3.2,(z1-z0)*.56)}})}
-    const tg=g.createRadialGradient(cx-rx*.3,yt-ry*.4,4,cx,yt,rx);tg.addColorStop(0,shade(top,.25));tg.addColorStop(1,top);
-    g.beginPath();g.ellipse(cx,yt,rx,ry,0,0,TAU);g.fillStyle=tg;g.fill();
-    g.strokeStyle=trim;g.lineWidth=2;g.beginPath();g.ellipse(cx,yt,rx-2,ry-1,0,0,TAU);g.stroke();
-    g.strokeStyle="rgba(255,255,255,.5)";g.lineWidth=1;g.beginPath();g.ellipse(cx,yt,rx,ry,0,Math.PI*1.05,Math.PI*1.95);g.stroke()};
-  /* pylons stand on the bottom tier at four corners; arcs of light run from their tips to the crystal */
-  const PY=[0,1,2,3].map(i=>{const a=i*Math.PI/2+T*0,[px,py]=P(CRY[0]+Math.cos(a)*3.6,CRY[1]+Math.sin(a)*3.6);return {px,py:py-18,i,front:Math.cos(a)+Math.sin(a)>0}});
-  const pylon=p=>{const {px,py,i}=p,h=104+(i%2)*14;
-    fillPoly([[px-9,py],[px,py+5],[px+9,py],[px+9,py-12],[px,py-7],[px-9,py-12]],"#b8b0a1","rgba(60,50,40,.5)",1);fillPoly([[px-9,py-12],[px,py-17],[px+9,py-12],[px,py-7]],"#e6e1d6");
-    const sg=g.createLinearGradient(px-7,0,px+7,0);sg.addColorStop(0,"#efeaff");sg.addColorStop(.5,"#a796f4");sg.addColorStop(1,"#5a44c4");
-    fillPoly([[px-7,py-14],[px,py-h],[px+7,py-14],[px,py-9]],sg,"rgba(255,255,255,.65)",1);
-    g.strokeStyle="rgba(255,255,255,.6)";g.lineWidth=1;line([px-2,py-20],[px-1,py-h+16]);
-    const ty=py-h-14+Math.sin(T*2+i)*4;L(()=>glow(px,ty,18+beat*6,`rgba(170,150,255,${.22+beat*.18})`));
-    fillPoly([[px,ty-9],[px+5,ty],[px,ty+9],[px-5,ty]],"#f2eeff","rgba(255,255,255,.9)",1);p.tip=[px,ty]};
-  /* cached static dais tiers + back pylons + back clusters; live animated runes, crystal, rings, arcs, sparks */
-  const [r1x,r1y]=ER(CRY_R+.25);
-  {const ph=(T*.35)%1;g.strokeStyle=`rgba(190,175,255,${.55*(1-ph)})`;g.lineWidth=3*(1-ph)+.5;g.beginPath();g.ellipse(cx,cy,r1x*(1+ph*1.9),r1y*(1+ph*1.9),0,0,TAU);g.stroke()}
-  glow(cx,cy,r1x*1.25,`rgba(160,140,255,${.24+pulse*.1})`);
-  const CL=[[-1.3,-.5,54,12],[.9,-1.2,46,11],[-1.55,.55,34,9],[1.45,.35,40,10],[.3,1.4,28,9],[-.3,-1.6,38,9],[1.1,1.05,24,8],[-1,1.2,22,7]].sort((a,b)=>(a[0]+a[1])-(b[0]+b[1]));
-  const cl=(dx,dy,h,w,c1,c2)=>{const [x,y]=P(CRY[0]+dx,CRY[1]+dy,66);
-    const gr=g.createLinearGradient(x-w,y-h,x+w,y);gr.addColorStop(0,c1);gr.addColorStop(1,c2);fillPoly([[x-w,y],[x-w*.5,y-h*.78],[x,y-h],[x+w*.6,y-h*.7],[x+w,y]],gr,"rgba(255,255,255,.6)",1);
-    g.strokeStyle="rgba(255,255,255,.5)";line([x-w*.2,y-h*.85],[x-w*.1,y-4])};
-  const pylonBody=p=>{const {px,py,i}=p,h=104+(i%2)*14;
-    fillPoly([[px-9,py],[px,py+5],[px+9,py],[px+9,py-12],[px,py-7],[px-9,py-12]],"#b8b0a1","rgba(60,50,40,.5)",1);fillPoly([[px-9,py-12],[px,py-17],[px+9,py-12],[px,py-7]],"#e6e1d6");
-    const sg=g.createLinearGradient(px-7,0,px+7,0);sg.addColorStop(0,"#efeaff");sg.addColorStop(.5,"#a796f4");sg.addColorStop(1,"#5a44c4");
-    fillPoly([[px-7,py-14],[px,py-h],[px+7,py-14],[px,py-9]],sg,"rgba(255,255,255,.65)",1);
-    g.strokeStyle="rgba(255,255,255,.6)";g.lineWidth=1;line([px-2,py-20],[px-1,py-h+16])};
-  const pylonTip=p=>{const {px,py,i}=p,h=104+(i%2)*14,ty=py-h-14+Math.sin(T*2+i)*4;
-    glow(px,ty,18+beat*6,`rgba(170,150,255,${.22+beat*.18})`);
-    fillPoly([[px,ty-9],[px+5,ty],[px,ty+9],[px-5,ty]],"#f2eeff","rgba(255,255,255,.9)",1);p.tip=[px,ty]};
-  drawCached("cry_back",cx,cy,215,215,200,110,()=>{
-    tier(CRY_R+.1,0,18,"#d9d2c4","#d4cdbf","#8a8273","#c9a85c",false);
-    for(const p of PY)if(!p.front)pylonBody(p);
-    tier(3.15,18,44,"#544b88","#5e578c","#2a2448","#e6c06a",false);
-    tier(2.05,44,66,"#d6cfc0","#d9d3c6","#948c7c","#c9a85c",false);
-    const [rx,ry]=ER(1.45),yt=cy-66,dg=g.createRadialGradient(cx,yt,2,cx,yt,rx);dg.addColorStop(0,"rgba(230,220,255,.85)");dg.addColorStop(.6,"rgba(124,100,220,.75)");dg.addColorStop(1,"rgba(60,40,140,.85)");
-    g.beginPath();g.ellipse(cx,yt,rx,ry,0,0,TAU);g.fillStyle=dg;g.fill();g.strokeStyle="#e6c06a";g.lineWidth=2;g.stroke();
-    for(const c of CL)if(c[0]+c[1]<0)cl(c[0],c[1],c[2],c[3],"#f4f0ff","#7c64dc");
+  const [cx,cy]=P(CRY[0],CRY[1]),K2=Math.SQRT2,ex=r=>r*HW*K2,ey=r=>r*HH*K2;
+  const beat=(Math.sin(T*1.3)+1)/2,L=f=>{g.save();g.globalCompositeOperation="lighter";f();g.restore()};
+  const at=(r,a,z)=>[cx+Math.cos(a)*ex(r),cy-z+Math.sin(a)*ey(r)];   // a: screen angle (0 = right, PI/2 = front)
+  const arc=(r,z,a0,a1,c,w)=>{g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.ellipse(cx,cy-z,ex(r),ey(r),0,a0,a1);g.stroke()};
+  const disc=(r,z,c)=>ell(cx,cy-z,ex(r),ey(r),c);
+  /* everything that stands in the pit is cut off by the front lip of the opening */
+  const inPit=f=>{const rx=ex(PIT.R),ry=ey(PIT.R),y=cy-PIT.Z;g.save();g.beginPath();g.moveTo(cx-rx-60,y-420);g.lineTo(cx+rx+60,y-420);g.lineTo(cx+rx+60,y);g.lineTo(cx+rx,y);g.ellipse(cx,y,rx,ry,0,0,Math.PI);g.lineTo(cx-rx-60,y);g.closePath();g.clip();f();g.restore()};
+  /* a rough crystal: lit left face, dark right face, pointed tip; (x,y) = root, lean in radians */
+  const spike=(x,y,h,w,lean,tone=0)=>{const c=Math.cos(lean),s=Math.sin(lean),q=(u,v)=>[x+u*c+v*s,y-v*c+u*s*.5];
+    const a=q(-w,0),b=q(-w*1.08,h*.7),t=q(w*.12,h),d=q(w*1.05,h*.62),e=q(w,0),m=q(w*.2,h*.6),n=q(w*.15,-w*.35);
+    const gl=g.createLinearGradient(b[0],b[1],n[0],n[1]);gl.addColorStop(0,tone?"#cfc4ff":"#f6f2ff");gl.addColorStop(1,tone?"#5a46b4":"#7a63da");
+    const gd=g.createLinearGradient(d[0],d[1],n[0],n[1]);gd.addColorStop(0,tone?"#7059cc":"#8f7aea");gd.addColorStop(1,"#3a2a8c");
+    fillPoly([a,b,m,n],gl);fillPoly([b,t,m],tone?"#e6deff":"#ffffff");fillPoly([n,m,d,e],gd);fillPoly([m,t,d],tone?"#8a76e0":"#a795f4");
+    fillPoly([a,b,t,d,e],null,"rgba(255,255,255,.45)",1);g.strokeStyle="rgba(255,255,255,.7)";g.lineWidth=1;line(m,t);line(m,n)};
+  const rock=(x,y,w,h,s)=>{const j=i=>(hash(s,i)-.5)*w*.3,a=[x-w,y],b=[x-w*.72+j(1),y-h*.68],c=[x-w*.1+j(2),y-h],d=[x+w*.66+j(3),y-h*.6],e=[x+w,y],m=[x+w*.05+j(4),y-h*.42],n=[x+w*.1,y+h*.22];
+    fillPoly([a,b,m,n],"#6d6088");fillPoly([b,c,d,m],"#9a8cb4");fillPoly([m,d,e,n],"#3f3560");fillPoly([a,b,c,d,e,n],null,"rgba(28,18,48,.55)",1)};
+  /* ---- masts: curved lifting arms on the curb, one towards each main road; chains run from the tips to the harness ---- */
+  const MA=[[Math.PI*.25,1],[Math.PI*.75,1],[Math.PI*1.25,0],[Math.PI*1.75,0]].map(([a,front],i)=>{const [x,y]=at(4.2,a,PIT.Z),d=Math.cos(a)<0?1:-1;
+    return {i,front,x,y,d,tip:[x+d*(front?34:44),y-(front?150:172)],hook:front?[cx-d*61,cy-52]:[cx-d*58,cy-152]}});
+  const mast=m=>{const {x,y,d,tip:[tx,ty]}=m;
+    fillPoly([[x-13,y-2],[x,y+5],[x+13,y-2],[x+13,y-14],[x,y-7],[x-13,y-14]],"#b9c3d4","rgba(34,40,66,.55)",1);fillPoly([[x-13,y-14],[x,y-21],[x+13,y-14],[x,y-7]],"#eef2f9","#d2ab58",1);
+    const sg=g.createLinearGradient(x-8,0,x+8,0);sg.addColorStop(0,"#f6f8fc");sg.addColorStop(.5,"#c4cede");sg.addColorStop(1,"#6d7a96");
+    g.beginPath();g.moveTo(x-d*8,y-13);g.quadraticCurveTo(x-d*11,ty+44,tx-d*2,ty-7);g.lineTo(tx+d*3,ty+1);g.quadraticCurveTo(x+d*7,ty+52,x+d*8,y-13);g.quadraticCurveTo(x,y-8,x-d*8,y-13);g.closePath();g.fillStyle=sg;g.fill();g.strokeStyle="rgba(34,40,66,.55)";g.lineWidth=1.1;g.stroke();
+    for(const h of [30,62]){g.strokeStyle="#d9b15c";g.lineWidth=3.2;line([x-7.6,y-h],[x+7.4,y-h+1])}
+    ell(tx,ty,7,7,"#d9b15c");g.strokeStyle="#7a5a22";g.lineWidth=1.2;g.stroke();ell(tx,ty,3,3,"#fff2c8")};
+  const chainPt=(m,u)=>{const [ax,ay]=m.tip,[bx,by]=m.hook,sag=m.front?10:14;return [ax+(bx-ax)*u,ay+(by-ay)*u+Math.sin(u*Math.PI)*sag]};
+  const chain=m=>{const [ax,ay]=m.tip,[bx,by]=m.hook,n=Math.round(Math.hypot(bx-ax,by-ay)/6);
+    for(let i=0;i<=n;i++){const [x,y]=chainPt(m,i/n),[x2,y2]=chainPt(m,Math.min(1,(i+.5)/n)),r=Math.atan2(y2-y,x2-x)||0;
+      g.beginPath();g.ellipse(x,y,3.7,i%2?1.1:2.2,r,0,TAU);g.strokeStyle="#5b4720";g.lineWidth=2.4;g.stroke();g.strokeStyle="#e3c077";g.lineWidth=1.2;g.stroke()}};
+  /* ---- curb balustrade: gold rails, glass and lamp posts over the arc a0..a1 ---- */
+  const rail=(a0,a1)=>{const r=4.24,z=PIT.Z,n=9;
+    g.beginPath();g.ellipse(cx,cy-z-17,ex(r),ey(r),0,a0,a1);g.ellipse(cx,cy-z-2,ex(r),ey(r),0,a1,a0,true);g.closePath();g.fillStyle="rgba(150,235,255,.13)";g.fill();
+    arc(r,z+7,a0,a1,"rgba(210,240,255,.4)",1);arc(r,z+18,a0,a1,"#7a5a22",3.6);arc(r,z+18.5,a0,a1,"#ecca80",2);
+    for(let i=0;i<=n;i++){const [x,y]=at(r,a0+(a1-a0)*i/n,z);g.fillStyle="#5d6a86";g.fillRect(x-2.4,y-20,4.8,21);g.fillStyle="#eef2f9";g.fillRect(x-2.4,y-20,2,21);ell(x,y-22,3.6,3.2,"#ecca80");ell(x,y-24,2,2,"#eafcff")}};
+
+  /* pulse on the plaza floor + light coming up out of the pit */
+  {const ph=(T*.3)%1,r=PIT.OUT;g.strokeStyle=`rgba(190,175,255,${.5*(1-ph)})`;g.lineWidth=3*(1-ph)+.5;g.beginPath();g.ellipse(cx,cy,ex(r)*(1+ph*1.3),ey(r)*(1+ph*1.3),0,0,TAU);g.stroke()}
+  drawCached("cry_back",cx,cy,225,225,300,120,()=>{
+    /* stone curb */
+    const O=PIT.OUT,Z=PIT.Z,sg=g.createLinearGradient(cx-ex(O),0,cx+ex(O),0);sg.addColorStop(0,"#7c86a6");sg.addColorStop(.5,"#5c6588");sg.addColorStop(1,"#3a4164");
+    g.beginPath();g.ellipse(cx,cy+3,ex(O),ey(O),0,0,Math.PI);g.lineTo(cx-ex(O),cy-Z);g.ellipse(cx,cy-Z,ex(O),ey(O),0,Math.PI,0,true);g.closePath();g.fillStyle=sg;g.fill();g.strokeStyle="rgba(30,38,66,.5)";g.lineWidth=1.2;g.stroke();
+    arc(O,1,.02,Math.PI-.02,"#d2ab58",2);
+    const tg=g.createLinearGradient(cx-ex(O),cy-ey(O),cx+ex(O),cy+ey(O));tg.addColorStop(0,"#a9b3cd");tg.addColorStop(1,"#7681a3");disc(O,Z,tg);
+    g.strokeStyle="rgba(30,36,66,.45)";g.lineWidth=1;for(let i=0;i<32;i++){const a=i/32*TAU;line(at(PIT.R,a,Z),at(O,a,Z))}
+    arc(O-.05,Z,0,TAU,"#d2ab58",1.6);
+    /* the dig: each level is a wall of soil layers over a bench */
+    const SO=[["#8d98ae","#7b6a76","#8a6a5e","#a67e5c"],["#8f6a5c","#74566a","#7d5f86","#5f4a78"],["#5b4776","#4c3c70","#574a8c","#3d3168"]],BN=["#b39478","#85708f","#4b3f74"];
+    g.save();g.beginPath();g.ellipse(cx,cy-Z,ex(PIT.R),ey(PIT.R),0,0,TAU);g.clip();
+    PIT.LV.forEach(([r,z0,z1],k)=>{const h=z0-z1;
+      SO[k].forEach((c,j)=>{const z=z0-h*j/4;disc(r,z,c);arc(r,z,Math.PI,TAU,j?"rgba(255,235,220,.12)":"rgba(20,12,34,.4)",j?1:2.5)});
+      for(let i=0;i<46;i++){const a=Math.PI+.06+(i+hash(i,k*7+1)*.8)/46*(Math.PI-.12),zt=z0-h*hash(i,k+3)*.6,[x,y]=at(r,a,zt),l=4+hash(k,i)*h*.34;g.strokeStyle=i%3?"rgba(26,16,40,.32)":"rgba(255,236,214,.2)";g.lineWidth=1.2;line([x,y],[x+(hash(i,9)-.5)*4,y+l])}
+      /* seams of raw gadolinium in the two lower walls */
+      if(k)for(let i=0;i<9;i++){const a=Math.PI+.25+i/8*(Math.PI-.5)+(hash(i,k)-.5)*.2,[x,y]=at(r,a,z0-h*(.45+hash(k,i*3)*.4));spike(x,y,8+hash(i,k+5)*10,3+hash(i,k+8)*2,(x-cx)/-230+(hash(i,2)-.5)*.6,1)}
+      disc(r,z1,BN[k]);arc(r,z1+.5,Math.PI,TAU,"rgba(20,12,34,.42)",3);
+      const nr=k<2?PIT.LV[k+1][0]:0;if(nr){arc(nr+.09,z1,0,TAU,"rgba(255,240,220,.38)",1.4);
+        for(let i=0;i<26;i++){const a=Math.PI*.95+hash(i,k+21)*Math.PI*1.1,[x,y]=at(nr+.12+hash(k,i+4)*(r-nr-.2),a,z1);ell(x,y,1.5+hash(i,6)*2,1+hash(i,6),i%2?"rgba(40,28,54,.4)":"rgba(255,240,222,.28)")}}});
+    /* the left wall lies in shadow, the right wall catches the sun */
+    const sh=g.createLinearGradient(cx-ex(4),cy-60,cx+ex(4),cy);sh.addColorStop(0,"rgba(18,10,38,.58)");sh.addColorStop(.5,"rgba(18,10,38,.26)");sh.addColorStop(1,"rgba(255,206,150,.08)");g.fillStyle=sh;g.fillRect(cx-ex(4),cy-ey(4)-Z,ex(8),ey(8));
+    const fl=g.createRadialGradient(cx,cy+50,8,cx,cy+50,150);fl.addColorStop(0,"rgba(170,140,255,.6)");fl.addColorStop(.5,"rgba(110,80,215,.22)");fl.addColorStop(1,"rgba(90,60,200,0)");g.fillStyle=fl;g.fillRect(cx-200,cy-110,400,220);
+    /* ladders, scaffold and ore cart left on the benches */
+    const ladder=(a,r,z0,r2,z1)=>{const [x,y]=at(r,a,z0),[u,v]=at(r2,a,z1);for(const o of [-5,5]){g.strokeStyle="#4a321e";g.lineWidth=3.4;line([x+o,y-10],[u+o,v]);g.strokeStyle="#c99a5e";g.lineWidth=1.8;line([x+o,y-10],[u+o,v])}
+      g.strokeStyle="#dcb074";g.lineWidth=1.8;for(let i=1;i<7;i++){const q=i/7,X=x+(u-x)*q,Y=y-10+(v-y+10)*q;line([X-5,Y],[X+5,Y])}};
+    ladder(Math.PI*1.16,3.9,8,3.6,-16);ladder(Math.PI*1.25,3.36,-16,3,-38);
+    {const [x,y]=at(3.62,Math.PI*1.36,-16);g.strokeStyle="#6b4a2c";g.lineWidth=2.6;for(const o of [-20,0,20])line([x+o,y+2],[x+o,y-24]);g.lineWidth=1.4;line([x-20,y],[x,y-22]);line([x,y],[x+20,y-22]);fillPoly([[x-25,y-24],[x+21,y-28],[x+26,y-23],[x-20,y-19]],"#d2a469","#5a3d22",1);
+      ell(x-12,y-28,4,4,"#ffd98a");ell(x-12,y-28,2,2,"#fffbe6")}
+    {const [x,y]=at(3.66,Math.PI*1.7,-16);spike(x-6,y-14,17,5,-.25);spike(x+5,y-14,20,5,.18);spike(x,y-12,13,5,0);
+      fillPoly([[x-17,y-15],[x+17,y-15],[x+12,y-1],[x-12,y-1]],"#5e6b87","#262d48",1.2);fillPoly([[x-17,y-15],[x+17,y-15],[x+16,y-12],[x-16,y-12]],"#d9b15c");for(const o of [-8,8]){ell(x+o,y,4,4,"#2a3150");ell(x+o,y,1.6,1.6,"#aeb9ce")}}
+    g.restore();
+    arc(PIT.R,Z,0,TAU,"#d2ab58",2.6);arc(PIT.R+.05,Z,Math.PI,TAU,"rgba(255,248,220,.8)",1);
+    rail(Math.PI*1.01,Math.PI*1.99);
+    for(const m of MA)if(!m.front){mast(m);chain(m)}
   });
-  for(const p of PY)if(!p.front)pylonTip(p);
-  {const [rx,ry]=ER(3.15),yt=cy-44,yb=cy-18;
-    L(()=>{for(let i=0;i<18;i++){const a=i/18*Math.PI+.09,ph=(Math.sin(T*2.4-i*.7)+1)/2,px=cx+Math.cos(a)*rx,py=(yb+yt)/2+Math.sin(a)*ry;
-      g.fillStyle=`rgba(${i%3?"170,150,255":"120,255,230"},${.25+ph*.6})`;g.fillRect(px-1.6,py-7.3,3.2,14.6)}});
-    const [rx2,ry2]=ER(1.45),yt2=cy-66;
-    for(let i=0;i<12;i++){const a=i/12*TAU+T*.4;ell(cx+Math.cos(a)*rx2*.78,yt2+Math.sin(a)*ry2*.78,2,1.1,"rgba(255,240,190,.85)")}}
-  /* main crystal */
-  const bob=Math.sin(T*1.6)*8,X=cx,Y=cy-66-110+bob,HT=101;
-  L(()=>{const bg=g.createLinearGradient(0,Y-HT-260,0,Y);bg.addColorStop(0,"rgba(180,160,255,0)");bg.addColorStop(.7,`rgba(180,160,255,${.12+beat*.1})`);bg.addColorStop(1,`rgba(220,210,255,${.28+beat*.12})`);
-    g.fillStyle=bg;g.beginPath();g.moveTo(X-26,Y);g.lineTo(X-10,Y-HT-260);g.lineTo(X+10,Y-HT-260);g.lineTo(X+26,Y);g.closePath();g.fill()});
-  glow(X,Y,190,`rgba(170,150,255,${.42+pulse*.15})`);
-  const ring=(back,rx,ry,dy,rot,col,dash,spd)=>{g.save();g.lineWidth=2;g.setLineDash(dash);g.lineDashOffset=-T*spd;g.strokeStyle=col;g.beginPath();g.ellipse(X,Y+dy,rx,ry,rot,back?Math.PI:0,back?TAU:Math.PI);g.stroke();g.restore()};
-  const rings=back=>{ring(back,100,26,18,0,"rgba(215,205,255,.8)",[12,8],30);ring(back,76,18,-16,-.22,"rgba(255,226,150,.75)",[5,7],-24);ring(back,124,33,52,.08,"rgba(120,255,230,.45)",[2,11],16)};
-  rings(true);
-  const shardO=front=>{for(let i=0;i<6;i++){const a=T*.9+i*TAU/6,sn=Math.sin(a);if((sn>0)!==front)continue;const sx=X+Math.cos(a)*112,sy=Y+22+sn*30+Math.sin(T*2+i)*5,s=.85+(sn+1)*.3;
-    fillPoly([[sx,sy-13*s],[sx+6*s,sy],[sx,sy+13*s],[sx-6*s,sy]],i%2?"#d8ceff":"#bff4ff","rgba(255,255,255,.85)",.8)}};
-  shardO(false);
-  /* the original Gadolinium Crystal shape (smooth four-face gem), scaled up */
-  const Q=2.8,top=[X,Y-36*Q],rt=[X+16*Q,Y-4*Q],bt=[X,Y+28*Q],lt=[X-16*Q,Y-4*Q],fr=[X+3*Q,Y-1*Q];
-  let gr=g.createLinearGradient(X-16*Q,Y-36*Q,X+4*Q,Y);gr.addColorStop(0,"#ffffff");gr.addColorStop(1,"#bfb0ff");fillPoly([top,lt,fr],gr);
-  fillPoly([top,fr,rt],"#9884ee");fillPoly([lt,bt,fr],"#7c64dc");fillPoly([fr,bt,rt],"#5640b4");
-  fillPoly([top,rt,bt,lt],null,"rgba(255,255,255,.7)",2);
-  glow(X,Y-4,44+beat*12,`rgba(235,230,255,${.35+beat*.2})`);
-  g.strokeStyle="rgba(255,255,255,.75)";g.lineWidth=2;line([X-6*Q,Y-20*Q],[X-2*Q,Y-8*Q]);
-  rings(false);shardO(true);
-  for(const c of CL)if(c[0]+c[1]>=0)cl(c[0],c[1],c[2],c[3],"#f4f0ff","#6a52d0");
-  for(const p of PY)if(p.front){pylonBody(p);pylonTip(p)}
-  /* arcs of light from each pylon tip into the crystal */
-  L(()=>{for(const p of PY){if(!p.tip)continue;const [ax,ay]=p.tip,fl=(Math.sin(T*7+p.i*2)+1)/2,mx=(ax+X)/2+Math.sin(T*3+p.i)*10,my=Math.min(ay,Y)-40-fl*14;
-    g.strokeStyle=`rgba(200,185,255,${.25+fl*.45})`;g.lineWidth=2.2;g.beginPath();g.moveTo(ax,ay);g.quadraticCurveTo(mx,my,X,Y-6);g.stroke();
-    g.strokeStyle=`rgba(255,255,255,${.2+fl*.4})`;g.lineWidth=.9;g.stroke();
-    const u=(T*.8+p.i*.25)%1,qx=(1-u)*(1-u)*ax+2*(1-u)*u*mx+u*u*X,qy=(1-u)*(1-u)*ay+2*(1-u)*u*my+u*u*(Y-6);ell(qx,qy,3,3,"rgba(255,255,255,.9)")}});
-  L(()=>{for(let i=0;i<26;i++){const ph=(T*.2+i/26)%1,a=i*2.4+T*.3,rr=30+hash(i,5)*150;ell(cx+Math.cos(a)*rr*(1-ph*.5),cy-10-ph*380+Math.sin(a)*rr*.35,1.8,1.8,`rgba(${i%3?"220,210,255":"150,255,230"},${(1-ph)*.85})`)}});
+  /* lamps along the benches */
+  for(let i=0;i<9;i++){const a=Math.PI*1.07+i/8*Math.PI*.86,k=i%2,[x,y]=at(k?3:3.55,a,k?-38:-16);glow(x,y-3,13,`rgba(${k?"150,235,255":"255,206,130"},${.45+Math.sin(T*2+i*1.7)*.12})`);ell(x,y-3,1.8,1.8,k?"#dffaff":"#fff0c4")}
+  /* ---- the crystal ---- */
+  const bx=cx,by=cy+50,lean=.045,q=(u,v)=>[bx+u+v*lean,by-v];
+  glow(cx,cy-110,190,`rgba(150,125,255,${.2+beat*.1})`);glow(cx,cy+40,105,`rgba(140,105,255,${.22+beat*.14})`);
+  L(()=>{const h=cy-560,bg=g.createLinearGradient(0,h,0,cy-230);bg.addColorStop(0,"rgba(180,160,255,0)");bg.addColorStop(1,`rgba(215,205,255,${.16+beat*.1})`);g.fillStyle=bg;g.beginPath();g.moveTo(cx-4,h);g.lineTo(cx+24,h);g.lineTo(cx+44,cy-150);g.lineTo(cx-24,cy-150);g.closePath();g.fill()});
+  {const [px,py]=P(player.x,player.y),hid=py<cy&&py>cy-330&&Math.abs(px-cx)<96;drawCrystal.a=(drawCrystal.a??1)+((hid?.42:1)-(drawCrystal.a??1))*.14}   // fades while the player stands behind it
+  g.save();g.globalAlpha=drawCrystal.a;
+  drawCached("cry_gem",cx,cy,190,190,310,110,()=>inPit(()=>{
+    for(const [x,y,w,h,s] of [[-92,34,34,26,1],[96,32,36,28,2],[-54,22,30,26,3],[56,20,32,24,4]])rock(cx+x,cy+y,w,h,s);
+    spike(cx-58,cy+36,122,17,-.4);spike(cx+60,cy+34,140,19,.36);spike(cx-92,cy+44,54,11,-.66,1);spike(cx+96,cy+42,62,12,.6,1);
+    const B0=q(-60,0),B1=q(-26,-16),B2=q(32,-15),B3=q(62,2),M0=q(-76,196),M1=q(-30,168),M2=q(35,160),M3=q(74,204),AP=q(-4,334),A2=q(17,316);
+    const lg=(a,b,...c)=>{const G=g.createLinearGradient(a[0],a[1],b[0],b[1]);c.forEach((v,i)=>G.addColorStop(i/(c.length-1),v));return G};
+    fillPoly([B0,B1,M1,M0],lg(M0,B1,"#fbf9ff","#c3b5ff","#7a62dc","#4a36a6"));
+    fillPoly([B1,B2,M2,M1],lg(M1,B2,"#cfc3ff","#9c88f2","#6d55d2","#3e2c96"));
+    fillPoly([B2,B3,M3,M2],lg(M2,B3,"#7c67dc","#5b45bc","#3f2d98","#2b1d70"));
+    fillPoly([M0,M1,AP],lg(AP,M0,"#ffffff","#f1edff"));fillPoly([M1,M2,A2,AP],lg(AP,M2,"#efeaff","#b3a2fa"));fillPoly([M2,M3,A2],lg(A2,M3,"#a996f6","#6a53cc"));
+    /* chipped edges, inner planes and growth lines */
+    fillPoly([q(-30,168),q(-19,146),q(-24,96),q(-29,120)],"rgba(255,255,255,.5)");fillPoly([q(35,160),q(47,140),q(41,104),q(34,122)],"rgba(190,176,255,.42)");
+    fillPoly([q(-14,150),q(20,128),q(4,30),q(-16,62)],"rgba(236,228,255,.17)");fillPoly([q(2,140),q(24,146),q(28,60),q(16,20)],"rgba(60,36,150,.2)");fillPoly([q(-68,176),q(-50,164),q(-48,70),q(-62,96)],"rgba(255,255,255,.3)");fillPoly([q(-46,226),q(-26,196),q(-10,286)],"rgba(255,255,255,.55)");fillPoly([q(6,190),q(28,186),q(12,276)],"rgba(255,255,255,.22)");
+    g.lineWidth=1;g.strokeStyle="rgba(255,255,255,.28)";for(let i=0;i<8;i++){const v=22+i*17,s=hash(i,31)*16;line(q(-22+s,v),q(2+s+hash(i,5)*18,v-3))}g.strokeStyle="rgba(190,175,255,.3)";for(let i=0;i<6;i++)line(q(42,30+i*22),q(58+hash(i,2)*8,36+i*23));
+    g.strokeStyle="rgba(255,255,255,.62)";g.lineWidth=1.3;for(const [a,b] of [[B1,M1],[M1,AP],[M0,M1],[M1,M2]])line(a,b);g.strokeStyle="rgba(214,204,255,.55)";for(const [a,b] of [[B2,M2],[M2,A2],[M2,M3]])line(a,b);
+    fillPoly([B0,M0,AP,A2,M3,B3,B2,B1],null,"rgba(255,255,255,.78)",2);
+    /* harness: two gold bands from the lift that never happened */
+    for(const v of [98,200]){const e=v>150?[q(-77,v-2),q(-31,v-34),q(36,v-40),q(74,v+2)]:[q(-69,v),q(-29,v-17),q(35,v-17),q(69,v+1)],up=p=>[p[0],p[1]-11];
+      for(let i=0;i<3;i++)fillPoly([e[i],e[i+1],up(e[i+1]),up(e[i])],["#f3d793","#cfa24e","#8a662a"][i],"rgba(70,46,14,.7)",1);
+      for(let i=0;i<3;i++)for(const u of [.25,.75]){const p=lerp(e[i],e[i+1],u);ell(p[0],p[1]-5.5,1.7,1.7,"#fff4cf")}}
+    /* the rock it is still rooted in, and young crystals around the foot */
+    spike(cx-48,cy+58,76,15,-.42);spike(cx+54,cy+60,88,16,.4);
+    for(const [x,y,w,h,s] of [[-74,62,34,27,11],[76,62,36,28,12],[-32,72,32,27,13],[36,74,34,26,14],[2,82,34,24,15]])rock(cx+x,cy+y,w,h,s);
+    spike(cx-14,cy+72,38,9,-.16);spike(cx+14,cy+76,27,8,.24);spike(cx-60,cy+68,30,8,-.5,1);spike(cx+66,cy+68,32,8,.48,1);
+    const hz=g.createLinearGradient(0,cy+84,0,cy);hz.addColorStop(0,"rgba(120,90,230,.34)");hz.addColorStop(1,"rgba(120,90,230,0)");g.fillStyle=hz;g.fillRect(cx-ex(PIT.R),cy,ex(PIT.R)*2,84);
+  }));
+  g.restore();
+  /* heart light and a slow shine that climbs the faces */
+  glow(cx-2,cy-60,58+beat*14,`rgba(200,180,255,${.12+beat*.16})`);
+  {const u=(T*.16)%1,v=-20+u*380;g.save();path([q(-60,0),q(-76,196),q(-4,334),q(17,316),q(74,204),q(62,2)]);g.clip();g.globalCompositeOperation="lighter";g.globalAlpha=Math.sin(u*Math.PI)*.26*drawCrystal.a;fillPoly([q(-90,v-34),q(90,v+26),q(90,v+58),q(-90,v-2)],"#d9ceff");g.globalAlpha*=.8;fillPoly([q(-90,v+8),q(90,v+68),q(90,v+76),q(-90,v+16)],"#ffffff");g.restore()}
+  for(let i=0;i<4;i++){const ph=(T*.45+i*.25)%1,s=Math.sin(ph*Math.PI)*8,[x,y]=[q(-30,168),q(-4,334),q(74,204),q(-76,196)][i];g.strokeStyle=`rgba(255,255,255,${Math.sin(ph*Math.PI)*.95})`;g.lineWidth=1.5;line([x-s,y],[x+s,y]);line([x,y-s],[x,y+s])}
+  /* ---- front of the curb ---- */
+  drawCached("cry_front",cx,cy,225,225,190,125,()=>{
+    rail(Math.PI*.01,Math.PI*.99);
+    for(const m of MA)if(m.front){chain(m);mast(m)}
+    /* founding stone with a crystal emblem */
+    const [x,y]=at(4.42,Math.PI/2,0);fillPoly([[x-34,y+6],[x+34,y+6],[x+29,y-27],[x-29,y-27]],"#dfe5ef","rgba(34,40,66,.6)",1.2);fillPoly([[x-29,y-27],[x+29,y-27],[x+24,y-33],[x-24,y-33]],"#ffffff","rgba(34,40,66,.4)",1);fillPoly([[x-27,y+1],[x+27,y+1],[x+23.5,y-22],[x-23.5,y-22]],"#2f2a5c","#d9b15c",2);
+    fillPoly([[x,y-20],[x-6,y-12],[x,y-1],[x+1,y-11]],"#efeaff");fillPoly([[x,y-20],[x+6,y-12],[x,y-1],[x+1,y-11]],"#8f7aea");g.strokeStyle="#d9b15c";g.lineWidth=1.3;for(const s of [-1,1])for(const o of [-15,-10,-5])line([x+s*11,y+o],[x+s*(19-(o+15)*.15),y+o]);
+  });
+  /* light running down the chains, sparks rising out of the dig */
+  for(const m of MA){const [x,y]=chainPt(m,(T*.35+m.i*.25)%1);glow(x,y,11,"rgba(190,170,255,.75)");glow(m.tip[0],m.tip[1],15+beat*5,`rgba(255,214,130,${.24+beat*.16})`)}
+  L(()=>{for(let i=0;i<24;i++){const ph=(T*.13+i/24)%1,a=i*2.4+T*.2,r=30+hash(i,5)*120;ell(cx+Math.cos(a)*r,cy+34-ph*330+Math.sin(a)*r*.3,1.7,1.7,`rgba(${i%4?"214,202,255":"255,222,150"},${Math.sin(ph*Math.PI)*.8})`)}});
 }
 
 /* ================= chibi ================= */
@@ -11810,6 +11932,233 @@ const TOWN_NPC=(()=>{
 })();
 TOWN_NPC.loadArt();
 
+/* v27c: the AI-Droid, the player's assistant. It floats at the right of the player's head on every map. The painting is cut into layers by modular/slice-droid.js
+   (which prints DROID_ART): the disc keeps its own colours, the halo (wings, tail) and the gems are grey and take the colour picked in Settings (S.droidHalo) */
+Object.assign(D.en,{set_halo:"AI-Droid halo",set_halo_d:"Colour of the wings and gems of the AI-Droid that floats beside you.",halo_white:"White",halo_blue:"Blue",halo_mint:"Mint",halo_green:"Green",halo_gold:"Gold",halo_red:"Red",halo_pink:"Pink",halo_purple:"Purple"});
+Object.assign(D.th,{set_halo:"สี Halo ของ AI-Droid",set_halo_d:"เลือกสีปีกและอัญมณีของ AI-Droid ที่ลอยอยู่ข้างตัวคุณ",halo_white:"ขาว",halo_blue:"ฟ้า",halo_mint:"มินต์",halo_green:"เขียว",halo_gold:"ทอง",halo_red:"แดง",halo_pink:"ชมพู",halo_purple:"ม่วง"});
+Object.assign(D.jp,{set_halo:"AIドロイドのハロー",set_halo_d:"そばに浮かぶAIドロイドの翼と宝石の色を選びます。",halo_white:"ホワイト",halo_blue:"ブルー",halo_mint:"ミント",halo_green:"グリーン",halo_gold:"ゴールド",halo_red:"レッド",halo_pink:"ピンク",halo_purple:"パープル"});
+/* v27d: AI-Droid work (dig, tent) */
+Object.assign(D.en,{m_tent:"Setup a tent",dr_name:"{n}'s AI-Droid",dr_name_dig:"{n}'s AI-Droid (Digging)",dr_name_tent:"{n}'s Tent",dr_name_rest:"{n}'s Tent (Resting)",dr_ready:"Ready to help",dr_found:"Digging · {n} ore from {m} tiles",dr_resting:"You are resting inside",dr_tentup:"The tent is up",dr_dig:"Dig",dr_dig_h:"Digs for ore tile by tile",dr_stop:"Stop digging",dr_tent:"Setup a tent",dr_tent_h:"Pick a design and colours",dr_enter:"Go in and rest",dr_leave:"Leave the tent",dr_change:"Change design and colours",dr_deco:"Decorate the tent",dr_pack:"Pack up the tent",dr_call:"Call the AI-Droid back",dr_digon:"The AI-Droid starts digging.",dr_fieldonly:"Only in the fields",dr_noground:"There is no ground to dig here.",dr_noroom:"Not enough room for a tent here.",dr_fight:"You can't rest while fighting.",dr_reston:"Resting in the tent: HP and SP recover {n}× faster. Move to leave.",dr_far:"You walked away, so the AI-Droid packed up the tent.",tn_kind:"Design",tn_col:"Colours",tn_k0:"Hex Dome",tn_k1:"Twin Arch",tn_k2:"Petal",tn_set:"Set up here",tn_note:"Click the tent to go in and rest.",tn_c_aurora:"Aurora",tn_c_sakura:"Sakura",tn_c_forest:"Forest",tn_c_sunset:"Sunset",tn_c_ocean:"Ocean",tn_c_desert:"Desert",tn_c_candy:"Candy",tn_c_midnight:"Midnight"});
+Object.assign(D.th,{m_tent:"ตั้งเต็นท์",dr_name:"{n}'s AI-Droid",dr_name_dig:"{n}'s AI-Droid (Digging)",dr_name_tent:"เต็นท์ของ {n}",dr_name_rest:"เต็นท์ของ {n} (กำลังพัก)",dr_ready:"พร้อมช่วยงาน",dr_found:"กำลังขุด · ได้แร่ {n} ก้อน จาก {m} ช่อง",dr_resting:"คุณกำลังพักอยู่ข้างใน",dr_tentup:"ตั้งเต็นท์อยู่",dr_dig:"ขุดแร่",dr_dig_h:"ขุดหาแร่ไล่ไปทีละช่อง",dr_stop:"หยุดขุด",dr_tent:"ตั้งเต็นท์",dr_tent_h:"เลือกแบบและสีเต็นท์",dr_enter:"เข้าไปพัก",dr_leave:"ออกจากเต็นท์",dr_change:"เปลี่ยนแบบและสี",dr_deco:"ตกแต่งเต็นท์",dr_pack:"เก็บเต็นท์",dr_call:"เรียก AI-Droid กลับ",dr_digon:"AI-Droid เริ่มขุดแร่แล้ว",dr_fieldonly:"ขุดได้เฉพาะในทุ่ง",dr_noground:"แถวนี้ไม่มีพื้นให้ขุด",dr_noroom:"ตรงนี้พื้นที่ไม่พอตั้งเต็นท์",dr_fight:"เข้าไปพักระหว่างต่อสู้ไม่ได้",dr_reston:"พักในเต็นท์: HP / SP ฟื้นเร็วขึ้น {n} เท่า เดินเพื่อออกจากเต็นท์",dr_far:"คุณเดินไปไกล AI-Droid เก็บเต็นท์ให้แล้ว",tn_kind:"แบบเต็นท์",tn_col:"ชุดสี",tn_k0:"โดมหกเหลี่ยม",tn_k1:"โค้งคู่",tn_k2:"กลีบดอกไม้",tn_set:"ตั้งเต็นท์ตรงนี้",tn_note:"คลิกที่เต็นท์เพื่อเข้าไปพัก",tn_c_aurora:"ออโรรา",tn_c_sakura:"ซากุระ",tn_c_forest:"ป่าไม้",tn_c_sunset:"อาทิตย์ตก",tn_c_ocean:"ทะเล",tn_c_desert:"ทะเลทราย",tn_c_candy:"ลูกกวาด",tn_c_midnight:"เที่ยงคืน"});
+Object.assign(D.jp,{m_tent:"テント設営",dr_name:"{n}のAIドロイド",dr_name_dig:"{n}のAIドロイド（採掘中）",dr_name_tent:"{n}のテント",dr_name_rest:"{n}のテント（休憩中）",dr_ready:"待機中",dr_found:"採掘中 · {m}マスで鉱石{n}個",dr_resting:"中で休憩中",dr_tentup:"テント設営中",dr_dig:"採掘",dr_dig_h:"1マスずつ鉱石を掘ります",dr_stop:"採掘をやめる",dr_tent:"テントを張る",dr_tent_h:"形と色を選べます",dr_enter:"中で休む",dr_leave:"テントを出る",dr_change:"形と色を変える",dr_deco:"テントを飾る",dr_pack:"テントをたたむ",dr_call:"AIドロイドを呼び戻す",dr_digon:"AIドロイドが採掘を始めました。",dr_fieldonly:"フィールドのみ",dr_noground:"ここには掘れる地面がありません。",dr_noroom:"ここにはテントを張る場所がありません。",dr_fight:"戦闘中は休めません。",dr_reston:"テントで休憩中：HP・SPの回復が{n}倍。移動すると外に出ます。",dr_far:"離れたため、AIドロイドがテントを片付けました。",tn_kind:"デザイン",tn_col:"カラー",tn_k0:"ヘックスドーム",tn_k1:"ツインアーチ",tn_k2:"ペタル",tn_set:"ここに張る",tn_note:"テントをクリックすると中で休めます。",tn_c_aurora:"オーロラ",tn_c_sakura:"サクラ",tn_c_forest:"フォレスト",tn_c_sunset:"サンセット",tn_c_ocean:"オーシャン",tn_c_desert:"デザート",tn_c_candy:"キャンディ",tn_c_midnight:"ミッドナイト"});
+const DROID=(()=>{
+  const DROID_ART={halo:[0,0,384,326,-220,-106.2],disc:[386,0,125,76,-62.3,-37.4],gem:[513,0,106,65,-47.2,-33.1]};   // x, y, w, h in the sheet, then the offset from the middle of the disc
+  const SPAN=384,SIZE=1;                                                    // wing span in the sheet; wing span in the game as a part of the head's size (NIIQ: as wide as the head)
+  const HEAD={sd:[38,83],chibi:[57,73],v2:[34,82],pixel:[40,90]};            // size and middle height of the player's head (hair and hat included) in world px at CHAR_K
+  const COL={white:[214,220,235],blue:[40,150,255],mint:[40,225,205],green:[80,215,90],gold:[255,190,50],red:[255,75,70],pink:[255,110,190],purple:[160,100,255]};
+  const im=new Image();let ready=false,pics=new Map(),st=null;
+  im.onload=()=>{ready=true;prev()};im.src="modular/ai-droid/parts/droid.webp";
+  const colOf=id=>COL[id]||COL.white,css=(c,a=1)=>`rgba(${c.map(Math.round).join()},${a})`;
+  const mk=(w,h)=>{const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");x.imageSmoothingQuality="high";return [c,x]};
+  /* grey layer -> halo colour: the shading is steepened, then dark = deep, light = pale tint of the colour. Blend modes only (reading pixels is blocked on file://) */
+  function tint(id,k,q,p,src=im,A=DROID_ART[k]){
+    const [x,y,w,h]=A,W=Math.ceil(w*q)+p*2,H=Math.ceil(h*q)+p*2,[c,a]=mk(W,H),put=()=>a.drawImage(src,x,y,w,h,p,p,w*q,h*q);
+    const b=colOf(id),deep=b.map(v=>v*(id==="white"?.72:.5)),pale=b.map(v=>v+(255-v)*(id==="white"?1:.62));
+    put();a.globalCompositeOperation="multiply";put();put();put();
+    a.fillStyle=css(pale.map((v,i)=>v-deep[i]));a.fillRect(0,0,W,H);
+    a.globalCompositeOperation="lighter";a.fillStyle=css(deep);a.fillRect(0,0,W,H);
+    a.globalCompositeOperation="destination-in";put();return c}
+  /* finished pictures for one colour and size: [wings with their light around them, disc with gems], q = canvas px per sheet px */
+  function pic(id,q){
+    const key=id+"|"+q.toFixed(4);let r=pics.get(key);if(r)return r;
+    if(pics.size>5)pics.clear();
+    const p=Math.ceil(SPAN*q*.16)+2,h=tint(id,"halo",q,p),[hc,hg]=mk(h.width,h.height);
+    hg.shadowColor=css(colOf(id),.9);hg.shadowBlur=p*.8;hg.drawImage(h,0,0);
+    hg.shadowColor=css(colOf(id).map(v=>v*.3),.95);hg.shadowBlur=Math.max(1.5,7*q);hg.drawImage(h,0,0);hg.drawImage(h,0,0);   // a thin dark rim keeps it readable on bright ground
+    const [,,w,hh]=DROID_ART.disc,D0=DROID_ART.disc,G=DROID_ART.gem,[dc,dg]=mk(Math.ceil(w*q)+p*2,Math.ceil(hh*q)+p*2);
+    dg.shadowColor="rgba(30,22,14,.9)";dg.shadowBlur=Math.max(1,5*q);dg.drawImage(im,D0[0],D0[1],w,hh,p,p,w*q,hh*q);dg.shadowColor="transparent";
+    dg.drawImage(tint(id,"gem",q,0),p+(G[4]-D0[4])*q,p+(G[5]-D0[5])*q);
+    r={q,p,hc,dc};pics.set(key,r);return r}
+  /* the droid with its disc centred on (x, y). u = world px per sheet px; o: flip (-1..1, the side the wings look to; the letters are never mirrored), flap, tilt */
+  function paint(ctx,x,y,u,id,o={}){
+    if(!ready)return false;
+    const m=ctx.getTransform(),R=pic(id,Math.min(1,Math.hypot(m.b,m.d)*u*1.5)),k=u/R.q,at=(c,A)=>ctx.drawImage(c,A[4]*u-R.p*k,A[5]*u-R.p*k,c.width*k,c.height*k);
+    ctx.save();ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";ctx.translate(x,y);ctx.rotate(o.tilt||0);
+    ctx.save();ctx.transform(o.flip||1,0,(o.flap||0)*.5,1+(o.flap||0),0,0);at(R.hc,DROID_ART.halo);ctx.restore();
+    at(R.dc,DROID_ART.disc);ctx.restore();return true}
+  /* In the world: X, Y = the player's standing point. It keeps to the player's right on screen, trails a little when the player moves and snaps along on a teleport */
+  function draw(X,Y){
+    if(!ready)return;
+    if(job){drawJob();return}
+    const [hd,hy]=HEAD[useMod25D()?S.heroStyle:"pixel"]||HEAD.sd,tx=X+hd*(.55+.55*SIZE)+5,sit=player.sit&&!player.moving?18*CHAR_K*.7:0;
+    if(!st||st.map!==cur||Math.hypot(tx-st.x,Y-st.y)>120)st={map:cur,x:tx,y:Y,t:T,flip:1,tilt:0,sit};
+    const dt=Math.max(0,Math.min(.1,T-st.t)),e=r=>1-Math.exp(-dt*r),LAG=6;st.t=T;
+    st.x+=(tx-st.x)*e(10);st.y+=(Y-st.y)*e(10);st.x=Math.max(tx-LAG,Math.min(tx+LAG,st.x));st.y=Math.max(Y-LAG,Math.min(Y+LAG,st.y));
+    const dir=player.dir<0?-1:1;st.flip+=(dir-st.flip)*e(9);st.sit+=(sit-st.sit)*e(8);st.tilt+=((player.moving?dir*.16:0)-st.tilt)*e(6);
+    const f=Math.abs(st.flip)<.15?(st.flip<0?-.15:.15):st.flip,mv=FXRM?0:1,x=st.x+Math.sin(T*.9)*1.5*mv,bob=Math.sin(T*2.1)*3*mv,y=st.y-hy-hd*.08+st.sit+bob;
+    ell(x,st.y,hd*SIZE*.3,hd*SIZE*.11,`rgba(0,0,0,${(.2-bob*.012).toFixed(3)})`);
+    glow(x,y,hd*(.2+.6*SIZE),css(colOf(S.droidHalo),(.16+.05*Math.sin(T*2.6)*mv).toFixed(3)));
+    at={x,y,w:hd*SIZE*.55,h0:hd*SIZE*.4,h1:hd*SIZE*.5};
+    paint(g,x,y,hd*SIZE/SPAN,S.droidHalo,{flip:f,flap:Math.sin(T*(player.moving?7:3.4))*.08*mv,tilt:st.tilt+Math.sin(T*1.3)*.04*mv})}
+  /* Settings > Graphic: the preview next to the colours */
+  function prev(){tentPrev();const c=document.getElementById("droidPrev");if(!c)return;const x=c.getContext("2d");x.clearRect(0,0,c.width,c.height);paint(x,c.width*.55,c.height*.38,c.width*.78/SPAN,S.droidHalo)}
+  const row=()=>`<div class="w-sec">${t("set_halo")}</div><p class="muted" style="margin:0 0 8px">${t("set_halo_d")}</p>
+      <div class="halo-set"><canvas id="droidPrev" width="300" height="250"></canvas><div class="halo-grid">${Object.keys(COL).map(k=>`<button class="halo-b${S.droidHalo===k?" on":""}" data-act="halo" data-v="${k}" aria-pressed="${S.droidHalo===k}"><i style="--c:${css(COL[k])}"></i><span>${t("halo_"+k)}</span></button>`).join("")}</div></div>`;
+  /* ---- v27d work (NIIQ): right click (or long press) the droid. Dig = the halo turns into a drill and digs tile after tile in rows; Setup a tent = the halo turns into a tent to rest in.
+     One job at a time: {k:"dig"|"tent", ph: phase, t: time in the phase, map, gx, gy: ground point in world px, h: height of the disc above it}. A job is not saved. ---- */
+  const DRILL_ART=[[0,0,256,242,-148,-110.9,1.109,-0.561],[258,0,234,247,-128.9,-106.3,1.053,-0.247],[494,0,188,242,-100.2,-75.7,1.044,0.216],[684,0,186,238,-92.6,-44.6,1.002,0.257],[872,0,173,255,-90.2,-38,0.986,0.349],[1047,0,168,257,-85.6,-38.1,1.002,0.354],[0,259,168,257,-85.6,-38.1,1.002,0.354],[170,259,168,257,-85.6,-38.1,1.002,0.354],[340,259,168,257,-85.6,-38.1,1.002,0.354],[510,259,168,257,-85.6,-38.1,1.002,0.354],[680,259,168,257,-85.6,-38.1,1.002,0.354],[850,259,168,257,-85.6,-38.1,1.002,0.354],[1020,259,168,257,-85.6,-38.1,1.002,0.354]];   // x, y, w, h, offset from the middle of the disc, scale, lean: 0-4 the wings wrap, 5-12 the drill turns
+  const TENT_ART=[{top:-294,tx:0,z:{a:[0,404,486,368,-240.8,-295.2],b:[488,404,407,340,-240,-268.8],c:[897,404,365,332,-215.2,-260],f:[520,0,501,394,-250.4,-298.4],d:[520,774,164,188,51.2,-119.2],t:[0,0,518,402,-260,-298.4],m:[0,774,518,256,-260,-152.8],g:[686,774,76,24,-130.4,-164.8]}},
+ {top:-299,tx:-8,z:{a:[0,415,526,374,-255.2,-276],b:[719,415,429,215,-251.2,-215.2],c:[473,791,280,156,-255.2,-76.8],f:[566,0,546,400,-275.2,-300.8],d:[528,415,189,224,27.2,-138.4],t:[0,0,564,413,-280.8,-300.8],m:[0,791,471,191,-207.2,-78.4],g:[755,791,404,99,-222.4,-110.4]}},
+ {top:-310,tx:-12,z:{a:[0,417,477,360,-240.8,-277.6],b:[930,0,510,379,-252.8,-310.4],c:[529,0,399,392,-240.8,-310.4],f:[479,417,272,265,-36,-173.6],d:[1282,417,163,194,56.8,-112],t:[0,0,527,415,-260,-310.4],m:[753,417,527,238,-260,-133.6],g:[0,779,58,39,-156.8,-175.2]}}];   // z: zones (a, b, c fabric, f frame, d door, t trim, m metal, g glass), offset from the middle of the floor; top, tx: the peak
+  const DRILL_LEN=232.8,DRILL_K=1.6,DIG_T=4,ROW=8,ROWS=6,FAR=14,TU=.26,TR=1.45,DOOR=[1.75,.4],REST_REGEN=6;   // FAR: tiles from the player before the droid follows; TU: tent scale (v27e: as big as the small white dome house; every tent size below follows it); TR: tent radius in tiles (3 x 3); DOOR: tiles from the middle of the tent
+  const ORE={field1:[["refine_ore",.008],["mat_ore",.15]],geo:[["mat_neodym",.005],["refine_ore",.01],["mat_ore",.12]],ashfall:[["mat_prometh",.004],["mat_samar",.006],["mat_neodym",.008],["refine_ore",.012],["mat_ore",.1]]};
+  ORE.field2=ORE.field3=ORE.field1;ORE.ruins=[["mat_samar",.005],...ORE.geo.slice(1)];
+  const SOIL={field3:["#a9bccd","#7f95ab","#e6f0f8"],ashfall:["#6a5a56","#3f3433","#94807a"]};
+  const TENT_COL={aurora:{a:"#f3efe6",b:"#5fc9c0",c:"#2f7f94",f:"#f4b860",d:"#ef7f5e",t:"#2b4a5e"},sakura:{a:"#fff1f3",b:"#f7a8bd",c:"#c97aa6",f:"#fdf6e8",d:"#8a5fa8",t:"#6a4a78"},
+    forest:{a:"#e9e2c8",b:"#8fb36a",c:"#567d4a",f:"#a8764a",d:"#d98a4a",t:"#4d4436"},sunset:{a:"#ffe3b0",b:"#ff9a62",c:"#d9566a",f:"#6b4a8a",d:"#ffc94f",t:"#4a3266"},
+    ocean:{a:"#e6f4fb",b:"#6db8ea",c:"#3a6fc4",f:"#ffffff",d:"#ffd35c",t:"#24406f"},desert:{a:"#f1ddb4",b:"#d9a066",c:"#a8583e",f:"#4f7f7a",d:"#79b7a8",t:"#5c3d30"},
+    candy:{a:"#fff6dd",b:"#8fe0d0",c:"#ff9ec4",f:"#b79cf0",d:"#ffe07a",t:"#7c6bc0"},midnight:{a:"#4b5688",b:"#7d6bc4",c:"#2f3866",f:"#e2c26e",d:"#59c9d6",t:"#1f2546"}};
+  const SH={};let job=null,at=null,holes=[],sndT=0;const tpics=new Map(),dpics=new Map();
+  const sheet=n=>SH[n]||(SH[n]=Object.assign(new Image(),{onload(){this.ok=true;prev()},src:"modular/ai-droid/parts/"+n+".webp"}));
+  const need=()=>["drill","tent0","tent1","tent2"].every(n=>sheet(n).ok),kind=()=>S.tentKind,scheme=()=>TENT_COL[S.tentCol]||TENT_COL.aurora;
+  const ease=u=>u<=0?0:u>=1?1:u*u*(3-2*u),mix=(a,b,u)=>a+(b-a)*u,headOf=()=>HEAD[useMod25D()?S.heroStyle:"pixel"]||HEAD.sd,hover=()=>{const [hd,hy]=headOf();return hy+hd*.08};
+  function drillPic(id,q,i){
+    const key=id+"|"+q.toFixed(4)+"|"+i;let r=dpics.get(key);if(r)return r;if(dpics.size>38)dpics.clear();
+    const p=Math.ceil(12*q)+2,c=tint(id,0,q,p,sheet("drill"),DRILL_ART[i]),[o,x]=mk(c.width,c.height);
+    x.shadowColor=css(colOf(id).map(v=>v*.3),.95);x.shadowBlur=Math.max(1.5,7*q);x.drawImage(c,0,0);x.drawImage(c,0,0);r={c:o,p};dpics.set(key,r);return r}
+  function paintDrill(ctx,x,y,u,id,i){
+    if(!ready||!sheet("drill").ok)return;
+    const m=ctx.getTransform(),A=DRILL_ART[i],s=Math.hypot(m.b,m.d)*u*1.5,q=Math.min(1,s*A[6]),R=drillPic(id,q,i),k=u*A[6]/q,D=pic(id,Math.min(1,s)),dk=u/D.q,D0=DROID_ART.disc;
+    ctx.save();ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";ctx.translate(x,y);ctx.rotate([0,.06,.14,.24][i]??A[7]);
+    ctx.drawImage(R.c,A[4]*u-R.p*k,A[5]*u-R.p*k,R.c.width*k,R.c.height*k);ctx.drawImage(D.dc,D0[4]*u-D.p*dk,D0[5]*u-D.p*dk,D.dc.width*dk,D.dc.height*dk);ctx.restore()}
+  /* a tent: every zone is grey art multiplied by its own colour */
+  const TB=[-290,-320,580,440];
+  function paintTent(ctx,x,y,u,d,sc,o={}){
+    const im=sheet("tent"+d);if(!im.ok)return false;
+    const m=ctx.getTransform(),q=Math.min(1,Math.hypot(m.b,m.d)*u*1.25/(o.s||1)),key=[d,sc,q.toFixed(3),o.lit?1:0].join("|");let c=tpics.get(key);
+    if(!c){if(tpics.size>9)tpics.clear();const C=TENT_COL[sc]||TENT_COL.aurora;let a;[c,a]=mk(Math.ceil(TB[2]*q),Math.ceil(TB[3]*q));
+      for(const z of "tabcfdmg"){const A=TENT_ART[d].z[z];if(!A)continue;const w=Math.ceil(A[2]*q),h=Math.ceil(A[3]*q),[l,b]=mk(w,h),put=()=>b.drawImage(im,A[0],A[1],A[2],A[3],0,0,A[2]*q,A[3]*q);
+        put();b.globalCompositeOperation="multiply";b.fillStyle=z==="m"?"#9aa0a8":z==="g"?(o.lit?"#ffc25e":"#8fc6dc"):C[z];b.fillRect(0,0,w,h);
+        if(z==="g"&&o.lit){b.globalCompositeOperation="lighter";b.fillStyle="rgba(255,150,60,.42)";b.fillRect(0,0,w,h)}
+        b.globalCompositeOperation="destination-in";put();a.drawImage(l,(A[4]-TB[0])*q,(A[5]-TB[1])*q)}
+      tpics.set(key,c)}
+    ctx.save();ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";ctx.translate(x,y);ctx.scale(o.sx??1,o.sy??1);ctx.drawImage(c,TB[0]*u,TB[1]*u,c.width*u/q,c.height*u/q);ctx.restore();return true}
+
+  /* ---- jobs ---- */
+  const phase=(p,o)=>Object.assign(job,{ph:p,t:0,x0:job.gx,y0:job.gy,h0:job.h},o);
+  function begin(k,o){const [X,Y]=P(player.x,player.y);need();holes=[];job=Object.assign({k,map:cur,gx:st?st.x:X,gy:st?st.y:Y,h:hover(),m:0},o)}
+  function back(msg){if(!job||job.ph==="back")return;if(player.rest)leave();if(job.k==="tent"&&(job.ph==="open"||job.ph==="up")){unblock();phase("close")}else phase("back",{m0:job.m});if(msg)toast(msg)}
+  function reset(){if(!job)return;if(player.rest)leave();unblock();job=null;st=null;holes=[]}
+  const free=(x,y)=>inb(x,y)&&walk(x,y)&&!cur.portals.some(p=>Math.hypot(p.x-x,p.y-y)<2);
+  /* dig in rows: ROW tiles along the row, one step to the next row, back again. Never at random; when the block is done or the player is far away a new block starts next to the player */
+  function nextTile(){
+    if(Math.hypot(player.x-job.ox,player.y-job.oy)>FAR)job.n=-1;
+    for(let k=0;k<2*ROW*(ROWS*2+1);k++){
+      if(job.n<0||job.n>=ROW*(ROWS*2+1)){job.n=0;job.ox=Math.floor(player.x);job.oy=Math.floor(player.y)}
+      const r=Math.floor(job.n/ROW),c=job.n++%ROW,x=job.ox+1+(r%2?ROW-1-c:c),y=job.oy+(r<=ROWS?r:ROWS-r);
+      if(free(x,y))return [x,y]}
+    return null}
+  function moveOn(p){const q=nextTile();if(!q){back(t("dr_noground"));return}job.tile=q;const [x,y]=P(q[0]+.5,q[1]+.5);phase(p,{x1:x,y1:y});job.d=p==="go"?Math.max(.8,Math.min(1.8,Math.hypot(x-job.gx,y-job.gy)/220)):Math.max(.4,Math.min(2,Math.hypot(x-job.gx,y-job.gy)/110))}
+  function dig(){
+    if(player.dead||warping)return;if(!isField()){AUD.sfx("err");toast(t("dr_fieldonly"));return}
+    if(job)return;begin("dig",{n:-1,ox:0,oy:0,found:0,tiles:0});job.ox=Math.floor(player.x);job.oy=Math.floor(player.y);moveOn("go");if(job.ph==="go"){AUD.sfx("skill");toast(t("dr_digon"))}}
+  function dug(){
+    job.tiles++;holes.push({x:job.gx,y:job.gy,t:T});if(holes.length>12)holes.shift();
+    let r=Math.random(),id=null;for(const [k,p] of ORE[cur.id]||ORE.field1){if(r<p){id=k;break}r-=p}
+    if(id){if(!gainItem(id,1)){back();return}
+      job.found++;const [x,y]=[job.tile[0]+.5,job.tile[1]+.5],c=itemColor(id);fx.push({k:"burst",x,y,t:0,d:.6,c,n:12,z:12});fx.push({k:"dmg",x,y,t:0,d:1.5,txt:"+1 "+itemName(id),c,ox:0,h:46});
+      checkInstant();refreshQuestUI();renderHotbar()}
+    moveOn("hop")}
+  /* the free spot whose door is nearest to the player */
+  function spot(){
+    let best=null,bd=1e9;const bx=Math.floor(player.x),by=Math.floor(player.y),k=Math.ceil(TR);
+    for(let j=-9;j<=9;j++)for(let i=-9;i<=9;i++){const x=bx+i+.5,y=by+j+.5,d=Math.hypot(x+DOOR[0]-player.x,y+DOOR[1]-player.y);
+      if(d>=bd||Math.hypot(x-player.x,y-player.y)<TR+.4||!walk(Math.floor(x+DOOR[0]),Math.floor(y+DOOR[1])))continue;
+      if(cur.npcs.some(n=>Math.hypot(n.x-x,n.y-y)<TR+3)||cur.portals.some(p=>Math.hypot(p.x+.5-x,p.y+.5-y)<TR+2.5)||(cur===town&&Math.hypot(TOWN_SPAWN[0]-x,TOWN_SPAWN[1]-y)<TR+1.5)||cur.monsters.some(m=>!m.dead&&Math.hypot(m.x-x,m.y-y)<TR+.6))continue;
+      let ok=true;for(let b=-k;b<=k&&ok;b++)for(let a=-k;a<=k;a++)if(Math.hypot(a,b)<=TR&&!(inb(bx+i+a,by+j+b)&&walk(bx+i+a,by+j+b))){ok=false;break}
+      if(ok){bd=d;best=[x,y]}}
+    return best}
+  function setup(){
+    if(player.dead||warping)return false;
+    if(job&&job.k==="tent"&&job.ph!=="back"&&job.ph!=="close")return false;
+    const p=spot();if(!p){AUD.sfx("err");toast(t("dr_noroom"));return false}
+    const old=job,g=old?{gx:old.gx,gy:old.gy,h:old.h}:{};begin("tent",Object.assign({tx:p[0],ty:p[1]},g));const [x,y]=P(p[0],p[1]);
+    phase("go",{x1:x,y1:y,d:Math.max(.6,Math.min(1.6,Math.hypot(x-job.gx,y-job.gy)/220))});return true}
+  function block(){job.blk=[];const m=job.map,k=Math.ceil(TR),X=Math.floor(job.tx),Y=Math.floor(job.ty),px=Math.floor(player.x),py=Math.floor(player.y);
+    for(let b=-k;b<=k;b++)for(let a=-k;a<=k;a++)if(Math.hypot(a,b)<=TR&&!(X+a===px&&Y+b===py)){const i=(Y+b)*m.N+X+a;if(!m.blk[i]){m.blk[i]=1;job.blk.push(i)}}}
+  function unblock(){if(job&&job.blk){for(const i of job.blk)job.map.blk[i]=0;job.blk=null}}
+  const isUp=()=>!!job&&job.k==="tent"&&job.ph==="up";
+  function enter(){
+    if(!isUp()||player.rest||player.dead)return;
+    const go=()=>{if(!isUp()||player.dead)return;
+      if(!(player.combatT>4)){AUD.sfx("err");toast(t("dr_fight"));return}
+      if(S.idle)setIdle(false);standUp();player.path=[];player.target=null;player.casting=null;player.nav=null;player.moving=false;marker=null;player.rest=true;deaggroAll();AUD.sfx("open");toast(fmt("dr_reston",{n:REST_REGEN}))};
+    const x=job.tx+DOOR[0],y=job.ty+DOOR[1];if(Math.hypot(player.x-x,player.y-y)<1.1){go();return}
+    player.target=null;player.nav=null;if(walkTo(player,Math.floor(x),Math.floor(y),go))setMarker(Math.floor(x)+.5,Math.floor(y)+.5)}
+  function leave(){if(!player.rest)return;player.rest=false;player.dir=1;aggroGrace=Math.max(aggroGrace,2);AUD.sfx("close")}
+  function tick(dt){
+    if(player.rest){if(!isUp()||player.path.length||player.target||player.casting||player.nav||S.idle||player.dead||warping)leave();else aggroGrace=Math.max(aggroGrace,.5)}
+    if(!job)return;if(job.map!==cur){reset();return}
+    if(player.dead&&job.k==="dig")back();
+    const j=job,[hd]=headOf(),U=hd*SIZE/SPAN*DRILL_K,len=DRILL_LEN*U;j.t+=dt;const u=j.d?j.t/j.d:0;
+    if(j.ph==="go"||j.ph==="hop"){
+      if(j.ph==="go"&&!sheet(j.k==="dig"?"drill":"tent"+kind()).ok){j.t=Math.min(j.t,j.d*.4)}   // wait for the picture
+      const e=ease(j.t/j.d);j.gx=mix(j.x0,j.x1,e);j.gy=mix(j.y0,j.y1,e);
+      if(j.k==="dig"){j.m=j.ph==="go"?Math.max(0,(u-.55)/.45):1;j.h=j.ph==="go"?mix(j.h0,len+8,e):len+Math.sin(Math.min(1,u)*Math.PI)*14}else j.h=mix(j.h0,-TENT_ART[kind()].top*TU*.55,e);
+      if(j.t>=j.d){if(j.k==="dig")phase("dig",{d:DIG_T,m:1});else{block();phase("open",{d:1.3});AUD.sfx("tent")}}}
+    else if(j.ph==="dig"){
+      const mv=FXRM?0:1;j.m=1;j.h=len-mix(1,9,Math.min(1,u*1.2))+(Math.sin(T*6.5)*3.4+Math.sin(T*41)*.9)*mv;   // pecks up and down and shivers while it goes deeper
+      sndT-=dt;if(sndT<=0){sndT=.42;if(Math.hypot(player.x-j.tile[0],player.y-j.tile[1])<12)AUD.sfx("drill")}
+      if(u>=1)dug()}
+    else if(j.ph==="open"){if(u>=1){phase("up",{d:0});prev()}}
+    else if(j.ph==="up"){if(!player.rest&&Math.hypot(player.x-j.tx,player.y-j.ty)>FAR+4)back(t("dr_far"))}
+    else if(j.ph==="close"){if(j.t>.8){j.h=-TENT_ART[kind()].top*TU*.55;j.m=0;phase("back",{m0:0})}}
+    else if(j.ph==="back"){const s=side(),e=ease(j.t/.9);j.m=Math.max(0,j.m0*(1-j.t/.45));j.gx=mix(j.x0,s.x,e);j.gy=mix(j.y0,s.y,e);j.h=mix(j.h0,hover(),e);if(j.t>=.9){st=null;job=null;if(winId==="tent")renderWin()}}}
+  const side=()=>{const [X,Y]=P(player.x,player.y);return {x:X+headOf()[0]*(.55+.55*SIZE)+5,y:Y}};
+
+  /* ---- drawing the jobs ---- */
+  function items(list,X,Y){if(!job)list.push({kind:"droid",k:player.x+player.y+.01,sx:X,sy:Y});else list.push({kind:"droid",k:job.gy/HH+.3,sx:job.gx,sy:job.gy})}
+  function ground(){if(!holes.length)return;holes=holes.filter(h=>T-h.t<16);const [c1,c2]=SOIL[cur.id]||["#8a6a4e","#5b4433"];
+    for(const h of holes){g.globalAlpha=Math.min(1,(16-T+h.t)/4)*.8;ell(h.x,h.y,13,6.5,c1);ell(h.x,h.y+.6,9,4.4,c2);ell(h.x,h.y+1.2,6,2.8,"rgba(20,12,10,.75)")}g.globalAlpha=1}
+  function drawJob(){
+    const j=job,[hd]=headOf(),u0=hd*SIZE/SPAN,id=S.droidHalo,mv=FXRM?0:1;
+    if(j.k==="dig"||j.ph==="go"||j.ph==="back"){
+      const x=j.gx,y=j.gy-j.h,u=u0*mix(1,DRILL_K,j.k==="dig"?ease(j.m):0),dg=j.ph==="dig";at={x,y,w:hd*.7,h0:hd*.5,h1:j.m>.5?DRILL_LEN*u:hd*.5};
+      ell(j.gx,j.gy,hd*.3,hd*.11,"rgba(0,0,0,.2)");glow(x,y,hd*.7,css(colOf(id),.18));
+      if(dg){const [c1,c2]=SOIL[cur.id]||["#8a6a4e","#5b4433"],p=Math.min(1,j.t/1.2);ell(j.gx,j.gy,14*p,7*p,c1);ell(j.gx,j.gy+.6,9.5*p,4.8*p,c2);ell(j.gx,j.gy+.8,6.5*p,3.2*p,"rgba(20,12,10,.8)");const c3=(SOIL[cur.id]||[0,0,"#c4a07a"])[2];
+        for(let i=0;i<11;i++){const f=(T*1.9*(mv||.3)+i*.37)%1,a=hash(i,Math.floor(T*1.9*(mv||.3)+i*.37))*TAU,r=7+f*20,z=(i%3?1.8:2.8)*(1-f*.4),px=j.gx+Math.cos(a)*r,py=j.gy+Math.sin(a)*r*.45-Math.sin(f*Math.PI)*19;ell(px,py,z+.7,z+.6,c2);ell(px,py-.3,z,z*.85,i%2?c1:c3)}}
+      if(j.k!=="dig"||j.m<=0){paint(g,x,y,u,id,{flip:player.dir<0?-1:1,flap:Math.sin(T*8)*.08*mv});return}
+      g.save();if(dg){g.beginPath();g.rect(j.gx-80,j.gy-200,160,200);g.ellipse(j.gx,j.gy,6.5,3.2,0,0,TAU);g.clip()}   // the tip disappears in the hole
+      paintDrill(g,x+(dg?Math.sin(T*53)*.6*mv:0),y,u,id,j.m<1?Math.min(4,Math.floor(j.m*5)):5+Math.floor(T*(dg?20:12)*(mv||.2))%8);g.restore();return}
+    /* tent: the halo spins, the tent grows out of it, and the disc stays on the peak */
+    const A=TENT_ART[kind()],k=j.ph==="open"?Math.min(1,j.t/1.3):j.ph==="close"?Math.max(0,1-j.t/.8):1,s=ease((k-.25)/.75),w=j.ph==="open"&&mv?Math.sin(Math.max(0,k-.45)*17)*.09*(1-k)*2:0;
+    const top=-A.top*TU,X=mix(j.gx,j.gx+A.tx*TU,s),Y=j.gy-mix(top*.55,top+3,s),hid=!player.rest&&player.x+player.y<j.gy/HH&&s===1,[px,py]=[camX-j.gx,camY-j.gy];at=null;
+    if(s>0){g.save();ell(j.gx+8*TU,j.gy+12*TU,284*TU*s,120*TU*s,"rgba(0,0,0,.24)");if(hid&&Math.abs(px)<260*TU&&py>-300*TU)g.globalAlpha=.55;
+      if(player.rest)glow(j.gx+140*TU,j.gy+40*TU,180*TU,"rgba(255,205,120,.28)");
+      paintTent(g,j.gx,j.gy,TU,kind(),S.tentCol,{lit:player.rest,sx:s*(1+w),sy:s*(1-w)});g.restore()}
+    if(k<1){const sp=k*k*46*(mv||.2),f=Math.cos(sp),q=1-s;for(let i=0;i<3;i++){g.globalAlpha=(1-k)*.5;g.strokeStyle=css(colOf(id),.9);g.lineWidth=2;g.beginPath();g.ellipse(X,Y+(i-1)*9,hd*(.6+k*4.8*TU),hd*(.2+k*1.6*TU),0,sp+i*2,sp+i*2+2.4);g.stroke()}g.globalAlpha=1;
+      if(q>.08){glow(X,Y,hd*(.8+k),css(colOf(id),.3));paint(g,X,Y,u0*(1+k*.6)*q,id,{flip:Math.abs(f)<.12?.12:f,flap:.1})}}
+    if(s>.6){const D=pic(id,Math.min(1,Math.hypot(g.getTransform().b,g.getTransform().d)*u0*1.5)),dk=u0/D.q,B=DROID_ART.disc;glow(X,Y,hd*.4,css(colOf(id),.3));g.drawImage(D.dc,X+B[4]*u0-D.p*dk,Y+B[5]*u0-D.p*dk,D.dc.width*dk,D.dc.height*dk)}
+    if(player.rest)for(let i=0;i<3;i++){const f=(T*.35+i/3)%1;g.globalAlpha=Math.sin(f*Math.PI);nameTag(j.gx+68*TU+f*22+Math.sin(T+i)*3,j.gy-top*.75-f*46,"z","#e6f1ff",10+f*8)}g.globalAlpha=1}
+  function tag(o){if(!job)return;
+    if(job.k==="dig"){if(job.ph!=="back")nameTag(o.sx,o.sy+19,fmt("dr_name_dig",{n:player.name}),"#a8ecff",11)}
+    else if(job.ph==="up")nameTag(o.sx+TENT_ART[kind()].tx*TU,o.sy+TENT_ART[kind()].top*TU-24,fmt(player.rest?"dr_name_rest":"dr_name_tent",{n:player.name}),"#ffe9b0",11.5)}
+
+  /* ---- menu and window ---- */
+  function hit(sx,sy,pad=4){const [x,y]=toWorld(sx,sy);if(isUp())return Math.abs(x-job.gx)<250*TU&&y>job.gy-300*TU&&y<job.gy+100*TU?"tent":null;
+    return at&&!(job&&job.k==="tent"&&job.ph!=="go"&&job.ph!=="back")&&Math.abs(x-at.x)<at.w+pad&&y>at.y-at.h0-pad&&y<at.y+at.h1+pad?"droid":null}
+  function menu(){need();
+    const j=job&&job.ph!=="back"&&job.ph!=="close"?job:null,F=isField();
+    const sub=!j?t("dr_ready"):j.k==="dig"?fmt("dr_found",{n:j.found,m:j.tiles}):t(player.rest?"dr_resting":"dr_tentup");let s="";
+    if(j&&j.k==="tent")s=ctxItem(player.rest?"drleave":"drenter",player.rest?"stand":"moon",t(player.rest?"dr_leave":"dr_enter"),{dis:j.ph!=="up",hint:player.rest?"":fmt("ctx_sitHint",{n:REST_REGEN})})+ctxItem("drtent","palette",t("dr_change"))+ctxItem("drdeco","star",t("dr_deco"),{dis:true,soon:true})+ctxItem("drback","halo",t("dr_pack"));
+    else s=(j?ctxItem("drback","halo",t("dr_stop")):ctxItem("drdig","drill",t("dr_dig"),{dis:!F||!!job,hint:t(F?"dr_dig_h":"dr_fieldonly")}))+ctxItem("drtent","tent",t("dr_tent"),{hint:t("dr_tent_h")});
+    return {head:`<b>${esc(fmt("dr_name",{n:player.name}))}</b><small>${sub}</small>`,items:s}}
+  function act(k){if(k==="drdig")dig();else if(k==="drback")back();else if(k==="drenter")enter();else if(k==="drleave")leave();else if(k==="drtent"){need();openWin("tent")}}
+  const working=()=>!!job&&job.ph!=="back"&&job.ph!=="close";
+  const win=()=>{const up=job&&job.k==="tent"&&working();
+    return `<canvas id="tentPrev" class="tn-prev" width="720" height="440"></canvas>
+      <div class="w-sec">${t("tn_kind")}</div><div class="tn-kinds">${TENT_ART.map((_,i)=>`<button class="tn-k${S.tentKind===i?" on":""}" data-act="tnkind" data-v="${i}" aria-pressed="${S.tentKind===i}"><canvas class="tn-c" data-k="${i}" width="240" height="180"></canvas><span>${t("tn_k"+i)}</span></button>`).join("")}</div>
+      <div class="w-sec">${t("tn_col")}</div><div class="tn-cols">${Object.entries(TENT_COL).map(([k,c])=>`<button class="tn-s${S.tentCol===k?" on":""}" data-act="tncol" data-v="${k}" aria-pressed="${S.tentCol===k}"><i>${["a","b","c","f","d","t"].map(z=>`<u style="background:${c[z]}"></u>`).join("")}</i><span>${t("tn_c_"+k)}</span></button>`).join("")}</div>
+      <div class="tn-foot">${up?`<button class="btn" data-act="tnpack">${t("dr_pack")}</button>`:`<button class="btn pri" data-act="tnset">${t("tn_set")}</button>`}<span class="muted">${t("tn_note")}</span></div>`};
+  function click(a,v){
+    if(a==="tnkind"&&TENT_ART[+v]&&S.tentKind!==+v){S.tentKind=+v;save()}else if(a==="tncol"&&TENT_COL[v]){S.tentCol=v;save()}
+    else if(a==="tnpack"){back()}else if(a==="tnset"){if(setup())closeWin();return}
+    renderWin()}
+  function tentPrev(){const c=document.getElementById("tentPrev");if(!c)return;need();
+    const x=c.getContext("2d");x.clearRect(0,0,c.width,c.height);x.fillStyle="rgba(0,0,0,.25)";x.beginPath();x.ellipse(c.width/2,c.height*.79,c.width*.36,c.height*.17,0,0,TAU);x.fill();paintTent(x,c.width/2,c.height*.76,.98,S.tentKind,S.tentCol);
+    for(const e of document.querySelectorAll("canvas.tn-c")){const y=e.getContext("2d");y.clearRect(0,0,e.width,e.height);paintTent(y,e.width/2,e.height*.75,.4,+e.dataset.k,S.tentCol)}}
+  return {COL,TENT_COL,ORE,draw,paint,prev,row,items,ground,tag,tick,reset,hit,menu,act,working,win,click,dig,setup,enter,leave,back,isUp,need,REST_REGEN,get job(){return job},get pos(){return st},get at(){return at},get ready(){return ready},SIZE,HEAD}
+})();
 function drawChibi(c,X,Y,sc=1){
   if(c.px){drawHeroPx(c,X,Y,sc,{});return}   // v24e: other players are pixel heroes with their own look and costumes
   if(c.me&&heroOn()&&drawHero(c,X,Y,sc))return;
@@ -12616,6 +12965,7 @@ function drawTele(mo){
   g.fillStyle=`rgba(255,70,60,${.10+.14*p})`;g.beginPath();g.ellipse(x,y,rx,ry,0,0,TAU);g.fill();
   g.fillStyle=`rgba(255,100,70,${.20+.22*p})`;g.beginPath();g.ellipse(x,y,rx*p,ry*p,0,0,TAU);g.fill();
   g.strokeStyle=`rgba(255,120,90,${.65+.3*Math.sin(T*18)})`;g.lineWidth=3;g.setLineDash([10,7]);g.lineDashOffset=-T*30;g.beginPath();g.ellipse(x,y,rx,ry,0,0,TAU);g.stroke();
+  if(tl.t<=REOC.DG.pf&&inTele(mo)){g.setLineDash([]);g.strokeStyle="rgba(255,240,150,.95)";g.lineWidth=5;g.beginPath();g.ellipse(x,y,rx,ry,0,0,TAU);g.stroke();g.fillStyle="rgba(255,236,140,.18)";g.fill()}   // v27a: gold = dodge now for a Perfect
   g.restore();
 }
 function eliteCircle(sx,sy,r){
@@ -12749,7 +13099,7 @@ function drawMon(mo,sx,sy){
   if(sm)stRecolor(mo,d,MPAL[mo.type],sm);else MDRAW[d.sprite](mo,MPAL[mo.type]);
   if(mo.hitT>0)glow(0,-d.h*.55,d.h*.55,`rgba(255,255,255,${Math.min(.8,mo.hitT*5)})`);
   if(sm==="frz")stIceFront(mo,d);else if(sm==="ptr")stStone(mo,d);else if(sm==="brn")stFire(mo,d);
-  if(mo.stun>0&&!(mo.frz>0||mo.ptr>0)&&mo.dieT<=0)stStars(mo,d);
+  if((mo.brkT>0||mo.stun>0&&!(mo.frz>0||mo.ptr>0))&&mo.dieT<=0)stStars(mo,d);
   g.restore();
 }
 
@@ -12833,6 +13183,7 @@ function clickAt(sx,sy){
     if(Math.abs(wx-mx)<20*sz&&wy>my-d.h*sz-6&&wy<my+8){player.target=mo;player.chaseT=0;marker=null;return}}
   for(const c of [...cur.npcs,...cur.wanderers].sort((a,b)=>(b.x+b.y)-(a.x+a.y))){const [cx,cy]=P(c.x,c.y),hw=(c.npc?20:15)*CHAR_K,ht=(c.npc?68:60)*CHAR_K;if(Math.abs(wx-cx)<hw&&wy>cy-ht&&wy<cy+8){
     player.target=null;if(c.npc){talkTo(c);return}toast(`${c.name} · Lv ${c.lv}`);walkTo(player,Math.floor(c.x),Math.floor(c.y));setMarker(c.x,c.y);return}}
+  if(DROID.hit(sx,sy)==="tent"){if(player.rest)DROID.leave();else DROID.enter();return}
   for(const p of cur.portals){const [px,py]=P(p.x+.5,p.y+.5);if(Math.abs(wx-px)<30&&wy>py-72&&wy<py+14){player.target=null;walkTo(player,p.x,p.y);setMarker(p.x+.5,p.y+.5);return}}
   if(cur===town){const [kx,ky]=P(CRY[0],CRY[1]);if(((wx-kx)/200)**2+((wy-ky)/100)**2<1||(Math.abs(wx-kx)<70&&wy>ky-320&&wy<ky)){player.target=null;touchCrystal();return}}
   const [tx,ty]=isoToTile(wx,wy);const fx_=Math.floor(tx),fy_=Math.floor(ty);if(!inb(fx_,fy_))return;
@@ -12841,7 +13192,7 @@ function clickAt(sx,sy){
   if(walkTo(player,fx_,fy_)){const q=nearestWalk(fx_,fy_,Math.floor(player.x),Math.floor(player.y));setMarker(q[0]+.5,q[1]+.5)}
 }
 cv.addEventListener("pointerdown",e=>{if(dlg)return;if(e.pointerType==="mouse"&&e.button!==0)return;const p=localPt(cv,e);closeCtx();
-  if(e.pointerType!=="mouse"){clearTimeout(lpCtx.t);lpCtx.p=p;lpCtx.t=setTimeout(()=>{if(!holding||!lpCtx.p)return;const c=charAtScreen(lpCtx.p.x,lpCtx.p.y);if(c&&!c.npc){holding=false;player.path=[];marker=null;openCtx(c,lpCtx.p.x,lpCtx.p.y)}},550)}
+  if(e.pointerType!=="mouse"){clearTimeout(lpCtx.t);lpCtx.p=p;const d0=!player.dead&&!warping&&ctxAt(p,10);lpCtx.t=setTimeout(()=>{if(!holding||!lpCtx.p)return;const c=d0&&d0.droid?d0:charAtScreen(lpCtx.p.x,lpCtx.p.y);if(c&&!c.npc){holding=false;player.path=[];marker=null;openCtx(c,lpCtx.p.x,lpCtx.p.y)}},550)}
   holding=true;lastHold=p;holdTimer=0;clickAt(p.x,p.y);hideHint();try{cv.setPointerCapture(e.pointerId)}catch(_){}});
 cv.addEventListener("pointermove",e=>{if(holding)lastHold=localPt(cv,e);if(lpCtx.p&&lastHold&&Math.hypot(lastHold.x-lpCtx.p.x,lastHold.y-lpCtx.p.y)>12){clearTimeout(lpCtx.t);lpCtx.p=null}});
 const endHold=()=>{holding=false;clearTimeout(lpCtx.t);lpCtx.p=null};cv.addEventListener("pointerup",endHold);cv.addEventListener("pointercancel",endHold);
@@ -12854,14 +13205,17 @@ let ctxT=null,wspWith=null;const WSP={},frPending=new Set();
 const findPlayer=n=>town.wanderers.find(w=>w.name===n)||null;   // other players (simulated until the server exists)
 /* the character drawn under a screen point: you, an NPC or another player */
 function charAtScreen(sx,sy){
-  const [wx,wy]=toWorld(sx,sy),list=[...cur.npcs,...cur.wanderers];if(!player.dead)list.push(player);
+  const [wx,wy]=toWorld(sx,sy),list=[...cur.npcs,...cur.wanderers];if(!player.dead&&!player.rest)list.push(player);
   for(const c of list.sort((a,b)=>(b.x+b.y)-(a.x+a.y))){const [cx,cy]=P(c.x,c.y),hw=(c.npc?20:16)*CHAR_K,top=(c.npc?68:(c.sit?50:60))*CHAR_K;if(Math.abs(wx-cx)<hw&&wy>cy-top&&wy<cy+8)return c}
   return null;
 }
+/* what a right click (or a long press) is on: the AI-Droid (v27d), or the character under the pointer. A character in front of the tent wins over the tent */
+function ctxAt(p,pad){const d=DROID.hit(p.x,p.y,pad),c=charAtScreen(p.x,p.y);return d&&!(d==="tent"&&c)?{droid:true}:c}
 function ctxItem(k,ic,label,o){o=o||{};return `<button class="ctx-i" role="menuitem" data-ctx="${k}"${o.dis?" disabled":""}>${svg(ic)}<span class="ctx-t">${label}${o.hint?`<small>${o.hint}</small>`:""}</span>${o.soon?`<span class="ctx-soon">${t("soon")}</span>`:""}</button>`}
 function openCtx(c,sx,sy){
   if(!c||dlg)return;ctxT=c;let head,items="";
-  if(c.me){
+  if(c.droid){const m=DROID.menu();head=m.head;items=m.items}
+  else if(c.me){
     head=`<b>${esc(player.name)}</b><small>Lv ${S.lv} · ${t("ctx_you")}</small>`;
     const sitOk=hasBasic("sit");   // v20.4: every action below waits for its Basic Skill level
     items+=player.sit?ctxItem("stand","stand",t("ctx_stand")):ctxItem("sit","sit",t("ctx_sit"),{dis:!sitOk,hint:sitOk?fmt("ctx_sitHint",{n:SIT_REGEN}):basicNeed("sit")});
@@ -12869,6 +13223,7 @@ function openCtx(c,sx,sy){
     else{const ok=player.sit&&cur===town&&hasBasic("status");items+=ctxItem("stset","tag",t("ctx_stSet"),{dis:!ok,hint:ok?"":!hasBasic("status")?basicNeed("status"):t(cur!==town?"st_townOnly":"st_sitFirst")})}
     if(!S.party)items+=ctxItem("pcreate","users",t("ctx_ptCreate"),{dis:!hasBasic("party"),hint:hasBasic("party")?"":basicNeed("party")});
     items+=ctxItem("stall","store",t("ctx_stall"),{dis:true,soon:hasBasic("trade"),hint:hasBasic("trade")?"":basicNeed("trade")});
+    if(DROID.working())items+=ctxItem("drback","halo",t("dr_call"));
   }else if(c.npc){
     head=`<b>${esc(t(c.nameK))}</b><small>${esc(t("npcr_"+c.id))}</small>`;
     items+=ctxItem("talk","chat",t("ctx_talk"));
@@ -12889,7 +13244,8 @@ function openCtx(c,sx,sy){
 }
 function closeCtx(){ctxT=null;const el=$("#ctx");if(el&&!el.classList.contains("hidden")){el.classList.add("hidden");el.innerHTML=""}}
 $("#ctx").addEventListener("click",e=>{const b=e.target.closest("[data-ctx]");if(!b||b.disabled)return;const k=b.dataset.ctx,c=ctxT;closeCtx();if(!c)return;
-  if(k==="sit")sitDown();else if(k==="stand")standUp(t("sit_off"));
+  if(k.startsWith("dr"))DROID.act(k);
+  else if(k==="sit")sitDown();else if(k==="stand")standUp(t("sit_off"));
   else if(k==="stset")openStatusBar();else if(k==="stclr"){player.status=null;toast(t("st_cleared"))}
   else if(k==="talk")talkTo(c);
   else if(k==="friend")askFriend(c);else if(k==="unfriend"){S.friends=S.friends.filter(n=>n!==c.name);toast(fmt("fr_removed",{n:c.name}));save()}
@@ -12898,7 +13254,7 @@ $("#ctx").addEventListener("click",e=>{const b=e.target.closest("[data-ctx]");if
   else if(k==="pinvite")partyInvite(c);else if(k==="ginvite")guildInvite(c);
 });
 /* right click on the game: our menu on characters, nothing (and no browser menu) anywhere else */
-cv.addEventListener("contextmenu",e=>{e.preventDefault();if(player.dead||warping)return;const p=localPt(cv,e),c=charAtScreen(p.x,p.y);if(c)openCtx(c,p.x,p.y);else closeCtx()});
+cv.addEventListener("contextmenu",e=>{e.preventDefault();if(player.dead||warping)return;const p=localPt(cv,e),c=ctxAt(p);if(c)openCtx(c,p.x,p.y);else closeCtx()});
 $("#stage").addEventListener("contextmenu",e=>{if(!(e.target.closest&&e.target.closest("input,textarea")))e.preventDefault()});
 document.addEventListener("pointerdown",e=>{if(ctxT&&!(e.target.closest&&e.target.closest("#ctx"))&&e.target!==cv)closeCtx()},true);
 addEventListener("keydown",e=>{if(e.key==="Escape"){closeCtx();if(!$("#stBar").classList.contains("hidden"))closeStatusBar()}});
@@ -12908,6 +13264,7 @@ cv.addEventListener("wheel",closeCtx,{passive:true});
 function sitDown(){
   let why=null;
   if(player.dead||basicBlock("sit"))return;
+  DROID.leave();
   if(S.idle)why=t("sit_idle");
   else if(cur.npcs.some(n=>Math.hypot(n.x-player.x,n.y-player.y)<=SIT_NPC_GAP))why=fmt("sit_npc",{n:SIT_NPC_GAP});
   else if(player.casting)why=t("sit_busy");
@@ -13068,7 +13425,7 @@ function applyMap(id,ax,ay){
   if(S.idle){setIdle(false,true);toast(t("idleEnded"))}
   if(dlg){dlg=null;$("#dlg").classList.add("hidden");stage.classList.remove("dlg-open")}
   for(const m of Object.values(MAPS))if(m.id!==id&&m.id!==AHEAD[id])freeGround(m);   // v20 maps are big: every device keeps only the current map + the one ahead
-  standUp();closeCtx();
+  standUp();closeCtx();DROID.reset();
   setCur(MAPS[id]);S.visited[id]=1;netExpand();AUD.sfx("warp");AUD.setMap(id);buildMini(cur);
   player.x=ax;player.y=ay;player.path=[];player.target=null;player.onArrive=null;player.navPortal=null;marker=null;fx=[];
   deaggroAll();setBanner();aggroGrace=3;
@@ -13268,14 +13625,40 @@ function applyHit(mo,res,o){
   player.combatT=0;if(!mo.aggro){mo.aggro=true;mo.speed=MON[mo.type].speed*1.6;packAggro(mo)}
   const h=MON[mo.type].h*mSize(mo);
   if(res.miss){fx.push({k:"dmg",x:mo.x,y:mo.y,t:0,d:.8,txt:t("miss"),c:"#c8c8d8",ox:(rnd()-.5)*24,h,sid:mo,...dmgRow(mo,false)});return}
-  { const ab=pd().ab||{}; if(res.crit&&ab.cd)res.dmg=Math.round(res.dmg*(1+ab.cd/100)); mo.hp-=res.dmg; if(ab.ls)S.hp=Math.min(hpMax(),S.hp+res.dmg*ab.ls/100); }
+  { const ab=pd().ab||{}; if(res.crit&&ab.cd)res.dmg=Math.round(res.dmg*(1+ab.cd/100)); if(mo.brkT>0)res.dmg=Math.round(res.dmg*REOC.BRK.dmg); if(BF.counter>0)res.dmg=Math.round(res.dmg*REOC.DG.ctrDmg); mo.hp-=res.dmg; if(ab.ls)S.hp=Math.min(hpMax(),S.hp+res.dmg*ab.ls/100); }
   mo.hitT=.16;
   fx.push({k:"dmg",x:mo.x,y:mo.y,t:0,d:(res.crit||res.over)?1.15:.95,txt:num(res.dmg),c:res.over?"#ff8a3c":res.crit?"#ffd84a":res.weak?"#8ff0ff":(o&&o.c)||"#ffffff",big:res.crit||res.over||res.weak||!!(o&&o.big),pop:true,crit:!!(res.crit||res.over),lbl:res.over?"fctOver":null,ox:(rnd()-.5)*((res.crit||res.over)?18:30),h,sid:mo,...dmgRow(mo,!!(res.crit||res.over))});
   hitFx(mo,res,o,h);
-  if(mo.hp<=0)killMon(mo);
+  if(mo.hp<=0)killMon(mo);else if(o&&o.brk)addBreak(mo,o.brk);
 }
+/* ---- v27a Break gauge (COMBAT-FORMULAS.md §9): every hit adds its weight, three times as much while the monster winds up a skill.
+   Full = Broken: the skill is cut off, the monster is held (bosses too) and takes 1.4 x damage. Elites and bosses get a longer gauge each time. ---- */
+const brkMax=mo=>REOC.BRK.max[mo.boss?"boss":mo.elite?"elite":"normal"]*(mo.boss||mo.elite?Math.min(REOC.BRK.cap,Math.pow(REOC.BRK.grow,mo.brkN||0)):1);
+function addBreak(mo,w){
+  if(!alive(mo)||mo.brkT>0||!(w>0))return;
+  mo.brk=(mo.brk||0)+w*(mo.tele?REOC.BRK.tele:1)*(BF.counter>0?2:1);mo.brkI=REOC.BRK.hold;
+  if(mo.brk>=brkMax(mo))doBreak(mo)}
+function doBreak(mo){
+  const cutOff=!!mo.tele,B=mo.boss,h=MON[mo.type].h*mSize(mo);
+  mo.tele=null;mo.brk=0;mo.brkN=(mo.brkN||0)+1;mo.brkT=REOC.BRK.t[B?"boss":mo.elite?"elite":"normal"];mo.path=[];mo.moving=false;
+  AUD.sfx("brk");fx.push({k:"ring",x:mo.x,y:mo.y,t:0,d:.45,c:"#ffe28a",r:B?150:mo.elite?100:70});fx.push({k:"burst",x:mo.x,y:mo.y,t:0,d:.6,c:"#ffe9a0",n:B?34:18,z:h*.5});fx.push({k:"slashflash",x:mo.x,y:mo.y,t:0,d:.3,h:h*.55});
+  fx.push({k:"dmg",x:mo.x,y:mo.y,t:0,d:1.2,txt:t(cutOff?"brk_int":"brk_txt"),c:"#ffd84a",big:true,ox:0,h:h+22});
+  if(!FXRM){shakeT=Math.max(shakeT,B?.4:.2);if(hsCd<=0){hitStopT=.07;hsCd=.4}}}
+/* marks (Ranger: Mark, Supporter: Halo): pips over the HP bar, spent by Aiming Shower / Cloud Flare. They fade 12 s after the last one. */
+function addMark(mo,v){if(alive(mo)&&v>0){mo.mk=Math.min(REOC.MK.max,(mo.mk||0)+v);mo.mkT=12}}
+function takeMarks(mo){const m=mo.mk||0;mo.mk=0;if(m)fx.push({k:"ring",x:mo.x,y:mo.y,t:0,d:.45,c:S.arch==="supporter"?"#ffe9a0":"#ffe27a",r:40+m*14});return m}
+/* elemental reaction: Wind on Freeze, Fire on Petrifaction, Water on Burning. Once per status; hits everything in the 5x5 square */
+const RX_ST={frz:["rx_frz","#bff6ff"],ptr:["rx_ptr","#ffb060"],brn:["rx_brn","#e8f4ff"]};
+function reaction(mo,o){
+  const st=Object.keys(REOC.STATUS).find(k=>mo[k]>0&&REOC.STATUS[k].elem===o.elem);if(!st||mo["rx_"+st])return;mo["rx_"+st]=true;
+  const X=REOC.RX,[nk,c]=RX_ST[st],x=mo.x,y=mo.y;
+  AUD.sfx("brk");fx.push({k:"sqarea",x,y,t:0,d:.45,c,r:X.r});fx.push({k:"ring",x,y,t:0,d:.5,c,r:130});fx.push({k:"burst",x,y,t:0,d:.6,c,n:26,z:20});
+  fx.push({k:"dmg",x,y,t:0,d:1.2,txt:t(nk),c,big:true,ox:0,h:MON[mo.type].h*mSize(mo)+30});if(!FXRM)shakeT=Math.max(shakeT,.22);
+  for(const m of liveMon())if(Math.max(Math.abs(m.x-x),Math.abs(m.y-y))<=X.r)magicAttack(m,{ratio:X.base+X.per*o.rx,elem:o.elem,c,brk:X.brk})}
+/* a Finisher that hits: 0.6 s off every running cooldown, 2% Max SP back */
+function finReward(){const f=REOC.FIN;for(const k in CD)if(CD[k]>0)CD[k]=Math.max(0,CD[k]-f.cd);S.sp=Math.min(spMax(),S.sp+spMax()*f.sp);fx.push({k:"ring",follow:true,t:0,d:.3,c:"#ffe9a0",r:34})}
 function physAttack(mo,o){const d=pd();const res=REOC.physHit(d,mprof(mo),Object.assign({dist:d.ranged?dist(player,mo):0},o),rnd);applyHit(mo,res,o);return res}
-function magicAttack(mo,o){const res=REOC.magicHit(pd(),mprof(mo),Object.assign({st:mo},o),rnd);applyHit(mo,res,o);return res}   // st: the monster's Freeze / Petrifaction
+function magicAttack(mo,o){const res=REOC.magicHit(pd(),mprof(mo),Object.assign({st:mo},o),rnd);applyHit(mo,res,o);if(o&&o.rx&&alive(mo))reaction(mo,o);return res}   // st: the monster's Freeze / Petrifaction
 function hitMon(mo,mult){return physAttack(mo,{ratio:mult||1})}   // kept for debugging hooks
 const later=(ms,fn)=>setTimeout(fn,ms);
 const alive=mo=>mo&&!mo.dead&&mo.dieT<=0;
@@ -13295,21 +13678,22 @@ function basicAttack(mo){
   const snap=S.arch==="beginner"&&b.kind==="phys"&&!d.ranged;   // v23d: the Beginner's basic swing is quicker and punchier
   // v24i Hit & Slash: the swings run Hit, Hit, Slash (b.combo ratios). A pause of 2 s or more starts the chain again at Hit
   const now=performance.now();if(!b.combo||now-(player.comboAt||0)>2000)player.combo=0;player.comboAt=now;
-  const cn=b.combo?b.combo.length:1,cs=(player.combo||0)%cn,cm=b.combo?b.combo[cs]:1,slash=!!b.combo&&cs===cn-1;player.combo=cs+1;player.slash=slash;
+  const cn=b.combo?b.combo.length:1,cs=(player.combo||0)%cn,cm=b.combo?b.combo[cs]:1,fin=!!b.combo&&cs===cn-1,slash=fin&&!!b.dash;player.combo=cs+1;player.slash=slash;   // v27a: fin = the Finisher (every archetype), slash = the Beginner's dash version
   player.pose=b.kind==="phys"?"attack":"cast";player.poseD=slash?.34:snap?.22:.36;player.poseT=slash?.34:snap?.22:.32;   // hero sprite pose
-  if(b.radiance){fx.push({k:"radiance",x,y,tx:mo.x,ty:mo.y,t:0,d:.3});later(280,()=>{if(alive(mo)){magicAttack(mo,{ratio:b.ratio,elem:"holy",c:"#ffe9a0"});fx.push({k:"radhit",x:mo.x,y:mo.y,t:0,d:.45})}});return}   // v22i Edict of Radiance
-  if(b.matk){player.lunge=player.lungeD=.2;player.lungeL=7;const res=physAttack(mo,{ratio:b.ratio,matk:true,c:"#ffe9a0"});if(!res.miss)fx.push({k:"collapse",x:mo.x,y:mo.y,t:0,d:.42,dir:player.dir});return}   // v22i Edict of Collapse
+  const bk=fin?2:1,done=()=>{if(S.arch==="supporter")addMark(mo,1);if(fin)finReward()};   // v27a: Break weight; what a basic hit gives
+  if(b.radiance){fx.push({k:"radiance",x,y,tx:mo.x,ty:mo.y,t:0,d:.3});later(280,()=>{if(alive(mo)){magicAttack(mo,{ratio:b.ratio*cm,elem:"holy",c:"#ffe9a0",big:fin,brk:bk});done();fx.push({k:"radhit",x:mo.x,y:mo.y,t:0,d:.45})}});return}   // v22i Edict of Radiance
+  if(b.matk){player.lunge=player.lungeD=.2;player.lungeL=7;const res=physAttack(mo,{ratio:b.ratio*cm,matk:true,c:"#ffe9a0",big:fin,brk:bk});if(!res.miss)done();if(!res.miss)fx.push({k:"collapse",x:mo.x,y:mo.y,t:0,d:.42,dir:player.dir});return}   // v22i Edict of Collapse
   if(b.kind==="phys"){
     if(d.ranged){if(!payArrows(1))return;
-      shootArrow(mo,.2);later(190,()=>{if(alive(mo))physAttack(mo,{ratio:b.ratio})})}   // v21f: an arrow (No Arrow: Byte arrow)
+      shootArrow(mo,.2);later(190,()=>{if(!alive(mo))return;const res=physAttack(mo,{ratio:b.ratio*cm,big:fin,brk:bk});if(!res.miss){done();if(fin)impactFx(mo,2)}})}   // v21f: an arrow (No Arrow: Byte arrow)
     else{const tier=b.combo?cs+1:0;   // v24j: the impact grows along the combo: Hit 1 (tier 1) < Hit 2 (tier 2) < Slash (tier 3)
       if(!slash){player.lungeD=snap?.16:.2;player.lunge=player.lungeD;player.lungeL=snap?(tier===2?12:10):7}
-      const go=()=>{if(!alive(mo))return;const res=physAttack(mo,{ratio:b.ratio*cm,big:slash});   // v22g: no Momentum any more
-        if(snap&&!res.miss)impactFx(mo,tier);   // v23d impact spark; v24j: bigger every step of the combo
-        if(b.splash&&!res.miss){fx.push({k:"sqarea",x:mo.x,y:mo.y,t:0,d:slash?.34:snap?.22:.3,c:slash?"#ffe9a0":tier===2?"#ffe6c0":"#ffd9a0",r:b.splashR});   // v23 Beginner: the hit on the target + 60% of it on every other monster in the 5x5 square round it
+      const go=()=>{if(!alive(mo))return;const res=physAttack(mo,{ratio:b.ratio*cm,big:fin,brk:bk});if(!res.miss)done();   // v22g: no Momentum any more
+        if((snap||fin)&&!res.miss)impactFx(mo,tier);   // v23d impact spark; v24j: bigger every step of the combo
+        if(b.splash&&!res.miss&&(!b.splashFin||fin)){fx.push({k:"sqarea",x:mo.x,y:mo.y,t:0,d:slash?.34:snap?.22:.3,c:slash?"#ffe9a0":tier===2?"#ffe6c0":"#ffd9a0",r:b.splashR});   // v23 Beginner: the hit on the target + 60% of it on every other monster in the 5x5 square round it
           for(const m of liveMon())if(m!==mo&&Math.max(Math.abs(m.x-mo.x),Math.abs(m.y-mo.y))<=b.splashR)physAttack(m,{ratio:b.ratio*cm*b.splash,canCrit:false})}};
       if(slash)slashDash(mo,go);else go()}
-  }else{fx.push({k:"proj",x,y,tx:mo.x,ty:mo.y,t:0,d:.24,c:ELC[b.elem]||"#c9b8ff"});later(220,()=>{if(alive(mo))magicAttack(mo,{ratio:b.ratio,elem:b.elem,c:b.elem==="holy"?"#ffe9a0":null})})}
+  }else{fx.push({k:"proj",x,y,tx:mo.x,ty:mo.y,t:0,d:.24,c:ELC[b.elem]||"#c9b8ff"});later(220,()=>{if(alive(mo)){magicAttack(mo,{ratio:b.ratio*cm,elem:b.elem,c:b.elem==="holy"?"#ffe9a0":null,big:fin,brk:bk});done()}})}
 }
 /* v24j impact of a Beginner swing, growing along the combo. tier 1: white spark; 2: more sparks and a small blue ring;
    3 (Slash): gold sparks, two gold rings, a star flash, a whoosh, a small shake and a short hit-stop */
@@ -13339,6 +13723,47 @@ function updateDash(dt){const ds=player.dash;if(!ds)return;
   player.x=ds.x0+ds.ux*ds.len*e;player.y=ds.y0+ds.uy*ds.len*e;player.path=[];player.moving=false;
   if(!ds.hit&&e>=ds.hitAt-1e-6){ds.hit=true;ds.go()}
   if(u>=1){if(!ds.hit){ds.hit=true;ds.go()}player.dash=null}}
+/* ---- v27a Dodge (Space / the dodge button): a short dash with untouchable frames. `DG.n` charges, 3.2 s each. It cancels a cast (SP back) and works
+   while flinching. Direction: the way you are walking; else straight out of the red circle; else away from the nearest attacker.
+   Perfect Dodge: used in the last DG.pf s before a red circle lands on you = slow motion, the charge and some SP back, and Counter
+   for 3 s (1.5 x damage, 2 x Break). Idle dodges some skills by itself (auto) but never perfectly. ---- */
+const inTele=mo=>mo.tele&&!mo.dead&&mo.dieT<=0&&Math.hypot(player.x-mo.tele.x,player.y-mo.tele.y)<=mo.tele.r;
+const teleOnMe=()=>cur.monsters.filter(inTele).sort((a,b)=>a.tele.t-b.tele.t)[0]||null;
+function dodgeLen(ux,uy){let len=0;for(let st=.1;st<=REOC.DG.dist+1e-6;st+=.1){const x=player.x+ux*st,y=player.y+uy*st;if(!walk(Math.floor(x),Math.floor(y))||cur.portals.some(q=>Math.hypot(x-q.x-.5,y-q.y-.5)<1.4))break;len=st}return len}
+function dodge(auto){
+  const G=REOC.DG;if(!isField()||player.dead||warping||dlg||player.roll)return false;
+  if(player.dgN<1){if(!auto)AUD.sfx("err");return false}
+  if(player.sit)standUp();DROID.leave();
+  const th=teleOnMe();let dx=0,dy=0;
+  if(!auto&&player.path.length&&!player.target){dx=player.path[0][0]-player.x;dy=player.path[0][1]-player.y;if(player.path[1]&&Math.hypot(dx,dy)<.6){dx=player.path[1][0]-player.x;dy=player.path[1][1]-player.y}}
+  else if(th){dx=player.x-th.tele.x;dy=player.y-th.tele.y;if(Math.hypot(dx,dy)<.25){dx=player.x-th.x;dy=player.y-th.y}}
+  else{let b=null,bd=6;for(const m of liveMon())if(m.aggro){const d=dist(m,player);if(d<bd){bd=d;b=m}}if(b){dx=player.x-b.x;dy=player.y-b.y}}
+  if(Math.hypot(dx,dy)<.05){dx=-player.dir;dy=player.dir}
+  const a0=Math.atan2(dy,dx);let best=0,ba=a0;for(const o of [0,.6,-.6,1.2,-1.2,1.9,-1.9,Math.PI]){const l=dodgeLen(Math.cos(a0+o),Math.sin(a0+o));if(l>best+.4){best=l;ba=a0+o}if(best>=2)break}   // a wall in the way: the nearest open direction
+  if(player.casting){const c=player.casting;S.sp=Math.min(spMax(),S.sp+(c.cost||0));CD[c.id]=0;player.casting=null}
+  const perfect=!auto&&!!th&&th.tele.t<=G.pf;
+  if(player.dgN>=G.n)player.dgT=G.cd;player.dgN--;
+  player.roll={t:0,x0:player.x,y0:player.y,ux:Math.cos(ba),uy:Math.sin(ba),len:best,map:cur.id};player.inv=perfect?Math.max(G.iv,th.tele.t+.12):G.iv;
+  player.dash=null;player.path=[];player.moving=false;player.pend=null;player.flinch=0;player.lunge=0;player.chaseT=0;faceToward(player,player.x+Math.cos(ba),player.y+Math.sin(ba));
+  fx.push({k:"rollfx",x:player.x,y:player.y,tx:player.x+Math.cos(ba)*best,ty:player.y+Math.sin(ba)*best,t:0,d:.4,c:perfect?"255,226,120":"150,225,255"});AUD.sfx("dodge");
+  if(perfect){player.dgN=Math.min(G.n,player.dgN+1);BF.counter=G.ctr;S.sp=Math.min(spMax(),S.sp+spMax()*G.sp);if(!FXRM)slowT=.45;AUD.sfx("perfect");
+    fx.push({k:"ring",follow:true,t:0,d:.5,c:"#ffe28a",r:80});fx.push({k:"dmg",x:player.x,y:player.y,t:0,d:1.1,txt:t("dg_perfect"),c:"#ffd84a",big:true,ox:0,h:76+heroLift()})}
+  renderDodge();return true}
+function updateRoll(dt){
+  const G=REOC.DG;player.inv=Math.max(0,(player.inv||0)-dt);BF.counter=Math.max(0,BF.counter-dt);
+  if(player.dgN<G.n){player.dgT-=dt;if(player.dgT<=0){player.dgN++;player.dgT=G.cd}}
+  const r=player.roll;if(!r)return;if(r.map!==cur.id||player.dead){player.roll=null;return}
+  r.t+=dt;const u=Math.min(1,r.t/G.t),e=1-(1-u)*(1-u);player.x=r.x0+r.ux*r.len*e;player.y=r.y0+r.uy*r.len*e;if(u>=1)player.roll=null}
+function evade(){fx.push({k:"dmg",x:player.x,y:player.y,t:0,d:.8,txt:t("dg_evade"),c:"#9fe6ff",ox:0,h:56+heroLift()})}
+/* Idle: decides once per red circle whether it reacts (DG.auto) and then dodges late in the wind-up */
+function idleDodge(){const m=teleOnMe();if(!m)return;const tl=m.tele;if(tl.ai==null)tl.ai=Math.random()<REOC.DG.auto;if(tl.ai&&tl.t<=tl.total*.45)dodge(true)}
+let dgKey="";
+function renderDodge(){const b=$("#dodgeBtn"),G=REOC.DG,n=player.dgN,on=isField()&&!player.dead,th=on&&teleOnMe(),k=[n,on,!!th,lang].join();
+  b.style.setProperty("--cd",n<G.n?Math.max(0,player.dgT/G.cd).toFixed(3):"0");if(k===dgKey)return;dgKey=k;
+  b.classList.toggle("off",!on||n<1);b.classList.toggle("hot",!!th&&n>0);b.title=t("dg_btn")+" (Space)";b.setAttribute("aria-label",b.title);
+  b.querySelector("b").textContent=t("dg_btn");b.querySelectorAll("i").forEach((p,i)=>p.classList.toggle("on",i<n))}
+$("#dodgeBtn").addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation();dodge()});   // pointerdown, not click: no delay on touch
+$("#dodgeBtn").addEventListener("click",e=>{if(e.detail===0)dodge()});   // keyboard activation
 /* v21d: death crumble. The body breaks into shards that scatter and drift up on the wind (0.45-0.75 s), then curve into
    the player and flash on arrival. One fx item carries every shard; positions are worked out at draw time, so the shards
    home in on the player even while you move. Normal 22 shards, Elite 38, boss 70 (half on Low graphics). */
@@ -13352,7 +13777,7 @@ function crumbleFx(mo){
   fx.push({k:"ring",follow:true,t:-.95,d:.35,c:E?"#ffd76a":B?"#bfe8ff":base,r:E||B?70:44});   // flash when the shards reach you
 }
 function killMon(mo){
-  const d=MON[mo.type],E=mo.elite,B=mo.boss;AUD.sfx(B?"bossdown":"kill");mo.hp=0;mo.dieT=.45;mo.aggro=false;mo.path=[];mo.stun=0;mo.frz=0;mo.ptr=0;mo.brn=0;mo.gas=0;if(player.target===mo)player.target=null;
+  const d=MON[mo.type],E=mo.elite,B=mo.boss;AUD.sfx(B?"bossdown":"kill");mo.hp=0;mo.dieT=.45;mo.aggro=false;mo.path=[];mo.stun=0;mo.frz=0;mo.ptr=0;mo.brn=0;mo.gas=0;mo.brkT=0;mo.brk=0;mo.mk=0;mo.tele=null;if(player.target===mo)player.target=null;
   const sc0=byteDrop(mLv(mo),E||B),be0=d.exp[0]*(E?ELITE.exp:1),je0=d.exp[1]*(E?ELITE.exp:1);
   // party: the bonus multiplies what you receive; equal EXP sharing splits the EXP evenly; item sharing rotates the loot (ptTake)
   const PR=ptRewards(),lvM=mLv(mo),kind=B?"boss":E?"elite":"normal";
@@ -13392,7 +13817,7 @@ function damagePlayer(dmg,tag){
 /* v22: magic hits (Pyroclast Magus, magic skills) never miss and ignore armor: ATK x (1 - MDEF) - soft MDEF */
 const magDmg=(atk,d)=>Math.max(1,Math.round(atk*(1-(d.mdef||0))-(d.softMdef||0)));
 function monHit(mo){
-  player.combatT=0;
+  player.combatT=0;if(player.inv>0){evade();return}
   if(MON[mo.type].mag){damagePlayer(magDmg(mprof(mo).atk*(.85+.3*rnd()),pd()));return}
   const res=REOC.monHit(mprof(mo),pd(),rnd);
   if(res.miss){fx.push({k:"dmg",x:player.x,y:player.y,t:0,d:.9,txt:t(res.lucky?"lucky":"miss"),c:res.lucky?"#ffe28a":"#c8c8d8",ox:(rnd()-.5)*24,h:52+heroLift()});return}
@@ -13405,7 +13830,7 @@ function die(){
   $("#deathOv").classList.remove("hidden");pushChat({ch:"sys",k:"sys_dead"});
 }
 function respawn(){player.dead=false;S.hp=hpMax();S.sp=spMax();$("#deathOv").classList.add("hidden");goMap("town",TOWN_SPAWN[0],TOWN_SPAWN[1])}
-function resetCombatState(){volleys.length=0;balls.length=0;player.gd=0;BF.regen=BF.herbAtk=BF.herbDef=BF.sage=0;BF.warCry=BF.blessing=BF.leap=BF.overEn=BF.overEnV=BF.focus=BF.focusV=BF.forbear=BF.fbV=BF.fbN=0;BF.logging=BF.logN=0;BF.accel=BF.star=BF.starV=0;BF.accelV=null;player.flinch=0;BF.burn=BF.slow=BF.burnAcc=0;BF.leapShot=false;BF.shield=0;BF.momentum=0;BF.momT=0;BF.zone=null;for(const k in CD)CD[k]=0}
+function resetCombatState(){volleys.length=0;balls.length=0;player.gd=0;BF.regen=BF.herbAtk=BF.herbDef=BF.sage=0;BF.warCry=BF.blessing=BF.leap=BF.overEn=BF.overEnV=BF.focus=BF.focusV=BF.forbear=BF.fbV=BF.fbN=0;BF.logging=BF.logN=0;BF.counter=0;player.roll=null;player.inv=0;player.dgN=REOC.DG.n;player.dgT=0;slowT=0;BF.accel=BF.star=BF.starV=0;BF.accelV=null;player.flinch=0;BF.burn=BF.slow=BF.burnAcc=0;BF.leapShot=false;BF.shield=0;BF.momentum=0;BF.momT=0;BF.zone=null;for(const k in CD)CD[k]=0}
 function addMomentum(n){BF.momentum=Math.min(5,BF.momentum+n);BF.momT=5}
 /* ---- Fire Bolt volley: fireballs are released one at a time (Lv 2-3: 0.3 s apart, Lv 4-5: 0.2 s). v20.18: every fireball always falls,
    even after the target dies (they land on the spot and do nothing). A fireball falls for (gap - 0.02) s and deals its damage when it lands. ---- */
@@ -13415,7 +13840,8 @@ const ST_COL={frz:"#bfefff",ptr:"#d8cbb0",brn:"#ffb070"};
 function applySt(m,k){const sd=REOC.stRoll(k,mprof(m),Math.random);if(!(sd>0)||m.boss)return;
   if(k.st==="frz"&&m.brn>0){m.brn=0;fx.push({k:"burst",x:m.x,y:m.y,t:0,d:.6,c:"#dfe8ee",n:12,z:MON[m.type].h*mSize(m)*.6})}   // the ice puts the fire out (steam)
   if(k.st==="brn")m.brnAcc=0;
-  if(REOC.STATUS[k.st].hold)m.stun=Math.max(m.stun||0,sd);m[k.st]=Math.max(m[k.st]||0,sd);m[k.st+"0"]=m[k.st];
+  if(REOC.STATUS[k.st].hold)m.stun=Math.max(m.stun||0,sd);m[k.st]=Math.max(m[k.st]||0,sd);m[k.st+"0"]=m[k.st];m["rx_"+k.st]=false;   // v27a: a fresh status can react again
+ 
   fx.push({k:"stin",x:m.x,y:m.y,m,t:0,d:.7,st:k.st});
   fx.push({k:"dmg",x:m.x,y:m.y,t:0,d:.9,txt:t("st_"+k.st),c:ST_COL[k.st],ox:0,h:MON[m.type].h*mSize(m)+14})}
 function splashAt(m,k,col){const r=k.splashR||1.5,o={ratio:k.splashFlat||k.ratio*k.splash,elem:k.elem,c:col};   // v23c Fire Bolt: a flat 70% MATK (splashFlat)
@@ -13435,7 +13861,7 @@ function updateVolleys(dt){
   for(let i=balls.length-1;i>=0;i--){const b=balls[i];b.t+=dt;if(b.t>=b.fall){balls.splice(i,1);landBall(b)}}
 }
 function updateCombat(dt){
-  updateDash(dt);   // v24j Slash dash
+  updateRoll(dt);updateDash(dt);   // v27a dodge, v24j Slash dash
   player.atkCd=Math.max(0,player.atkCd-dt);player.lunge=Math.max(0,player.lunge-dt);player.poseT=Math.max(0,(player.poseT||0)-dt);player.hurtT=Math.max(0,(player.hurtT||0)-dt);player.flinch=Math.max(0,(player.flinch||0)-dt);player.combatT+=dt;
   for(const k of ["warCry","blessing","leap","overEn","focus","regen","herbAtk","herbDef","sage"])if(BF[k]>0)BF[k]=Math.max(0,BF[k]-dt);
   if(BF.forbear>0){BF.forbear=Math.max(0,BF.forbear-dt);if(BF.forbear<=0){BF.fbN=0;_pdKey=""}}
@@ -13451,6 +13877,7 @@ function updateCombat(dt){
     if(z.map===cur.id){if(Math.hypot(player.x-z.x,player.y-z.y)<=k.radius)S.hp=Math.min(hpMax(),S.hp+hpMax()*k.healPct*dt);
       z.acc+=dt;if(z.acc>=.5){z.acc-=.5;for(const m of liveMon())if(Math.hypot(m.x-z.x,m.y-z.y)<=k.radius)magicAttack(m,{ratio:k.ratio*.5,elem:"holy",c:"#ffe9a0"})}}
     if(z.t<=0)BF.zone=null}
+  if(player.roll){player.path=[];player.moving=false;return}   // no attack or chase during a dodge
   if(player.casting){const c=player.casting;c.t-=dt;if(c.t<=0){player.casting=null;finishSkill(c.id,c.tg,c.lv,c.gp)}return}
   const tg=player.target;if(!tg){player.pend=null;return}
   if(!alive(tg)){player.target=null;player.pend=null;return}
@@ -13464,6 +13891,11 @@ function updateCombat(dt){
 }
 /* ---- v19 monster skills: a red circle on the ground (around the monster, or on the player) that lands after a short wind-up; some leave Burning or Slow ---- */
 const MSK={
+ /* v27a Fields 01-03: every monster has one readable skill, so dodging and interrupting start at Lv 1 */
+ pounce:{k:"ground",r:1.4,wind:1.1,mult:2.2,cd:[6,9],rng:5,nameK:"msk_pounce",first:[.8,2.4]},
+ shellspin:{k:"self",r:2.2,wind:1.2,mult:2.3,cd:[7,10],rng:2.4,nameK:"msk_shellspin",first:[.8,2.4]},
+ gaze:{k:"ground",r:1.7,wind:1.1,mult:2.2,cd:[7,10],rng:7,nameK:"msk_gaze",first:[.8,2.4]},
+ shardrain:{k:"ground",r:2.4,wind:1.2,mult:2,cd:[6,9],rng:9,nameK:"msk_shardrain",first:[.8,2.4]},
  tremor:{k:"self",r:3.0,wind:1.1,mult:1.5,cd:[6,9],rng:3.2,nameK:"msk_tremor"},
  undertow:{k:"ground",r:1.8,wind:1.0,mult:1.4,cd:[5,8],rng:8,nameK:"msk_undertow",deb:{slow:4}},
  crust:{k:"self",r:3.6,wind:1.3,mult:1.9,cd:[8,11],rng:3.6,nameK:"msk_crust"},
@@ -13483,6 +13915,7 @@ function castMonSkill(mo,id){
   const s=MSK[id],self=s.k==="self";
   mo.tele={t:s.wind,total:s.wind,x:self?mo.x:player.x,y:self?mo.y:player.y,r:s.r,mult:s.mult,deb:s.deb||null,nameK:s.nameK,mg:!!s.mg};
   mo.path=[];mo.moving=false;faceToward(mo,player.x,player.y);
+  if(!S.dgTip&&!S.idle){S.dgTip=1;toast(t(matchMedia("(pointer:coarse)").matches?"dg_tipT":"dg_tip"),true)}   // v27a: once per character
   fx.push({k:"dmg",x:mo.x,y:mo.y,t:0,d:.9,txt:t(s.nameK),c:"#ffb08a",ox:0,h:MON[mo.type].h*mSize(mo)+16});
   AUD.sfx("warn");
 }
@@ -13490,7 +13923,7 @@ function monSkillTick(mo,d,dt){
   const ds=MON[mo.type].skills;if(!ds||mo.tele)return false;if(mo.rage)dt*=1.5;   // v22: an enraged boss casts 1.5x as often
   mo.skCd=mo.skCd||[];
   for(let i=0;i<ds.length;i++){const s=MSK[ds[i]];
-    if(mo.skCd[i]==null)mo.skCd[i]=s.cd[0]*(.35+rnd()*.5);
+    if(mo.skCd[i]==null)mo.skCd[i]=s.first?s.first[0]+rnd()*(s.first[1]-s.first[0]):s.cd[0]*(.35+rnd()*.5);   // first: early fields open with their skill, before they die
     mo.skCd[i]-=dt;
     if(mo.skCd[i]<=0&&d<=s.rng){mo.skCd[i]=s.cd[0]+rnd()*(s.cd[1]-s.cd[0]);castMonSkill(mo,ds[i]);return true}}
   return false;
@@ -13514,8 +13947,11 @@ function updateMon(mo,dt){
   if(mo.frz>0)mo.frz=Math.max(0,mo.frz-dt);if(mo.ptr>0)mo.ptr=Math.max(0,mo.ptr-dt);if(mo.brn>0){mo.brn=Math.max(0,mo.brn-dt);mo.brnAcc=(mo.brnAcc||0)+dt;   // Burning: 10% MATK Fire every second
     if(mo.brnAcc>=1||mo.brn<=0){mo.brnAcc=0;magicAttack(mo,{ratio:REOC.STATUS.brn.dot,elem:"fire",c:"#ff8a3a"});if(!alive(mo))return}}
   if(mo.kb){const st=Math.min(mo.kb.left,12*dt),nx=mo.x+mo.kb.vx*st,ny=mo.y+mo.kb.vy*st;   // v21f knock-back slide (Aiming Shower)
-    if(walk(Math.floor(nx),Math.floor(ny))){mo.x=nx;mo.y=ny;mo.kb.left-=st}else mo.kb.left=0;
+    if(walk(Math.floor(nx),Math.floor(ny))){mo.x=nx;mo.y=ny;mo.kb.left-=st}else{const w=mo.kb.wall;mo.kb.left=0;mo.kb.wall=0;if(w){fx.push({k:"crack",x:mo.x,y:mo.y,t:0,d:.8,seed:Math.floor(Math.random()*999)});physAttack(mo,{ratio:w,canCrit:false,c:"#ffcf8a",brk:4});if(!alive(mo))return}}   // v27a: thrown into a wall
     mo.path=[];mo.moving=false;if(mo.kb.left<=1e-3)mo.kb=null;return}
+  if(mo.mk>0){mo.mkT-=dt;if(mo.mkT<=0)mo.mk=0}
+  if(mo.brk>0&&!mo.tele){mo.brkI-=dt;if(mo.brkI<=0)mo.brk=Math.max(0,mo.brk-REOC.BRK.decay*dt)}   // the gauge drains after 5 s without a hit
+  if(mo.brkT>0){mo.brkT-=dt;mo.path=[];mo.moving=false;return}   // v27a Broken: bosses too
   if(mo.stun>0){mo.stun-=dt;mo.path=[];mo.moving=false;return}
   if(mo.hp<mo.maxHp&&!mo.aggro)mo.hp=Math.min(mo.maxHp,mo.hp+mo.maxHp*(mo.boss?.02:.05)*dt);
   if(mo.boss){const dd=MON[mo.type];   // v22: enrage below dd.enrage of max HP (Magma Gatekeeper 30%)
@@ -13525,7 +13961,7 @@ function updateMon(mo,dt){
     mo.tele={t:sl.wind||1.4,total:sl.wind||1.4,x:mo.x,y:mo.y,r:sl.r||3.4,mult:sl.mult,deb:sl.deb||null,nameK:sl.nameK,mg:!!sl.mg};AUD.sfx("warn");mo.slamT=(cd[0]+Math.random()*(cd[1]-cd[0]))*(mo.rage?.6:1);mo.path=[]}}
   if(mo.tele){mo.tele.t-=dt;if(mo.tele.t<=0){const tl=mo.tele;mo.tele=null;
     AUD.sfx("slam");fx.push({k:"ring",x:tl.x,y:tl.y,t:0,d:.6,c:"#ff9a7a",r:tl.r*55});fx.push({k:"burst",x:tl.x,y:tl.y,t:0,d:.6,c:"#ffd0b0",n:26,z:10});
-    if(!player.dead&&Math.hypot(player.x-tl.x,player.y-tl.y)<=tl.r){const raw=mprof(mo).atk*(tl.mult||1.8)*(.9+rnd()*.2);damagePlayer(tl.mg?magDmg(raw,pd()):Math.max(1,Math.round(raw*(1-pd().hardDef)-pd().softDef)),t(tl.nameK||"slam"));if(!tl.mg)physFlinch();if(tl.deb&&!player.dead)applyDeb(tl.deb,mo)}}}
+    const hit=!player.dead&&Math.hypot(player.x-tl.x,player.y-tl.y)<=tl.r;if(hit&&player.inv>0)evade();else if(hit){const raw=mprof(mo).atk*(tl.mult||1.8)*(.9+rnd()*.2);damagePlayer(tl.mg?magDmg(raw,pd()):Math.max(1,Math.round(raw*(1-pd().hardDef)-pd().softDef)),t(tl.nameK||"slam"));if(!tl.mg)physFlinch();if(tl.deb&&!player.dead)applyDeb(tl.deb,mo)}}}
   {const dd=MON[mo.type];   // aggressive monsters (v19) attack first when you come close
     if(!mo.aggro&&dd.aggr&&!mo.boss&&aggroGrace<=0&&!player.dead&&dist(mo,player)<=dd.aggr+(mo.elite?1:0)){mo.aggro=true;mo.speed=dd.speed*1.6;mo.path=[];mo.repath=0;fx.push({k:"dmg",x:mo.x,y:mo.y,t:0,d:.8,txt:"!",c:"#ff5a6a",big:true,ox:0,h:dd.h*mSize(mo)+10});packAggro(mo)}}
   if(mo.aggro&&!player.dead){
@@ -13760,9 +14196,11 @@ function partyNear(a){const L=[];if(S.party&&cur===town)for(const m of S.party.m
 function skillTargetRange(k,d){return k.ranged?d.range:(k.range||d.range)}
 function useSkill(id,auto,lvArg){
   const d=pd();let k=REOC.SK[id];if(!k||player.dead)return false;
+  if(player.rest)DROID.leave();
   if(skLvOf(id)<1){if(!auto)toast(BASIC_UNLOCK[id]?basicNeed(id):t("skNotLearned"));return false}   // not learned yet: spend a skill point in the Skills window
   const lv=REOC.SKLV[id]?Math.min(lvArg||lvFor(id),skLvOf(id)):0;if(lv)k=REOC.skAt(id,lv);
   if(CD[id]>0||player.casting||(player.gd||0)>0)return false;   // Global Delay: no skill until it ends (basic attacks are not blocked)
+  if(k.hurl&&!(BF.logN>0)){if(!auto)toast(t("lg_none"));return false}   // v27a Logging needs at least one log
   const cost=Math.ceil(k.sp*d.spCost);if(S.sp<cost){if(!auto)toast(t("noSp"));return false}
   if(k.kind==="phys"&&k.ranged&&S.sc<arrowCost()*(k.hits||1)){payArrows(k.hits||1);return false}   // v21f No Arrow: no Bytes, no shot (payArrows tells the player)
   let tg=null;
@@ -13798,9 +14236,9 @@ function leapAway(n){
    its share on every other monster in a 3x3 square round the target. Arrows that land after the target died hit nothing.
    One arrow leaves the bow, so No Arrow charges one arrow. */
 function aimStrike(tg,k,col){
-  const n=Math.random()<k.splitCh?k.split:1,fly=.24,o={ratio:k.ratio/n,canCrit:true,critMul:k.critMul,c:col},mid=[(player.x+tg.x)/2,(player.y+tg.y)/2],gap=k.gap||.1;let sq=0;
+  const n=BF.focus>0||Math.random()<k.splitCh?k.split:1,fly=.24,o={ratio:k.ratio/n,canCrit:true,critMul:k.critMul,c:col,brk:k.brk/n},mid=[(player.x+tg.x)/2,(player.y+tg.y)/2],gap=k.gap||.1;let sq=0;
   const land=()=>{if(!alive(tg)){fx.push({k:"burst",x:tg.x,y:tg.y,t:0,d:.3,c:"#fff3c0",n:6,z:4});return}
-    physAttack(tg,o);if(!sq++)fx.push({k:"sqarea",x:tg.x,y:tg.y,t:0,d:.25+n*gap,c:col,r:k.splashR});   // the 3x3 splash square, drawn once per cast
+    if(!physAttack(tg,o).miss&&!sq)addMark(tg,k.mark);if(!sq++)fx.push({k:"sqarea",x:tg.x,y:tg.y,t:0,d:.25+n*gap,c:col,r:k.splashR});   // the 3x3 splash square, drawn once per cast
     for(const m of liveMon())if(m!==tg&&Math.max(Math.abs(m.x-tg.x),Math.abs(m.y-tg.y))<=k.splashR)physAttack(m,{ratio:o.ratio*k.splash,canCrit:false,c:col})};
   shootArrow(tg,fly,{c:col});later(fly*1000,land);
   if(n<2)return;
@@ -13809,32 +14247,33 @@ function aimStrike(tg,k,col){
   for(let h=1;h<n;h++){const o2=((h%2?1:-1)*Math.ceil(h/2))*.35/pl;shootArrow(tg,fly*.5,{from:[mid[0]+px*o2,mid[1]+py*o2],t0:fly*.5+h*gap,z0:44,arc:8,c:col});later((fly+h*gap)*1000,land)}
 }
 /* v21f Aiming Shower: push the monster `n` tiles straight away from the player (bosses too); it slides and stops at a wall */
-function knockBack(m,n){const dx=m.x-player.x,dy=m.y-player.y,l=Math.hypot(dx,dy)||1;m.kb={vx:dx/l,vy:dy/l,left:n};m.path=[];m.moving=false;
+function knockBack(m,n,wall){const dx=m.x-player.x,dy=m.y-player.y,l=Math.hypot(dx,dy)||1;m.kb={vx:dx/l,vy:dy/l,left:n,wall:wall||0};m.path=[];m.moving=false;
   fx.push({k:"burst",x:m.x,y:m.y,t:0,d:.45,c:"#e8dcc0",n:12,z:4})}
 /* v22e Timber!! (SKILL-SPEC.md §3r): one heavy blow on the target (HIT bonus, no crit), then 70% ATK on every other monster in the
    3x3 square round it. 20% chance to Stun the target for 3 s (bosses are immune: updateMon clears it). */
-/* v22h Logging (SKILL-SPEC.md §3u): while the buff lasts, every Timber!! that hits adds a Timber Logging (a green hologram log that
-   joins the ring round the Fighter). At BF.logMax the logs are bound together and hurled at the target: one hit of logs x BF.logPer x ATK
-   on every monster in the 5x5 square there (no crit). The buff keeps running, so a new bundle can be built. */
-function addLog(tg,cx,cy){
-  BF.logN++;floatText(fmt("fx_log",{n:BF.logN,m:BF.logMax}),"#b6ff7a");
-  if(BF.logN<BF.logMax)return;
-  const n=BF.logN,ratio=n*BF.logPer,mp=cur.id,tx=alive(tg)?tg.x:cx,ty=alive(tg)?tg.y:cy;BF.logN=0;
+/* v27a Logging (SKILL-SPEC.md §3u): every Timber!! that hits adds a green hologram log to the ring round the Fighter (two on a Broken monster),
+   up to the skill's limit; they stay 20 s after the last one. Using Logging binds the logs together and hurls them at the target:
+   logs x k.per x ATK on every monster in the 5x5 square there (no crit). */
+function addLog(v){
+  if(skLvOf("logging")<1)return;const k=REOC.skAt("logging",lvFor("logging")||1);
+  BF.logMax=k.logMax;BF.logN=Math.min(k.logMax,BF.logN+v);BF.logging=k.keep;floatText(fmt("fx_log",{n:BF.logN,m:BF.logMax}),"#b6ff7a")}
+function hurlLogs(tg,k){
+  const n=BF.logN,mp=cur.id,tx=tg.x,ty=tg.y;if(!n)return;BF.logN=0;BF.logging=0;
   fx.push({k:"bundle",x:player.x,y:player.y,tx,ty,n,t:0,d:1.3});
   later(700,()=>{if(cur.id!==mp)return;
     const ax=alive(tg)?tg.x:tx,ay=alive(tg)?tg.y:ty;
     fx.push({k:"crack",x:ax,y:ay,t:0,d:1.1,seed:Math.floor(Math.random()*999)});fx.push({k:"crack",x:ax+.8,y:ay-.6,t:0,d:1,seed:Math.floor(Math.random()*999)});if(!FXRM)shakeT=Math.max(shakeT,.4);
     fx.push({k:"dmg",x:ax,y:ay,t:0,d:1.4,txt:fmt("fx_bundle",{n}),c:"#b6ff7a",big:true,ox:0,h:96});
-    for(const m of liveMon())if(Math.max(Math.abs(m.x-ax),Math.abs(m.y-ay))<=2.5)physAttack(m,{ratio,canCrit:false,c:"#b6ff7a"})})}
+    for(const m of liveMon())if(Math.max(Math.abs(m.x-ax),Math.abs(m.y-ay))<=k.aoe)physAttack(m,{ratio:n*k.per,canCrit:false,c:"#b6ff7a",brk:k.brk+n})})}
 function timber(tg,k,o,col){
   const cx=tg.x,cy=tg.y,mp=cur.id;
   fx.push({k:"slash",x:cx,y:cy,t:0,d:.3,c:col,dir:player.dir});fx.push({k:"tlog",x:cx,y:cy,t:0,d:.75,r:k.splashR});
   later(150,()=>{if(cur.id!==mp)return;   // the log lands: damage, cracks, dust, a small screen shake
     fx.push({k:"crack",x:cx,y:cy,t:0,d:.9,seed:Math.floor(Math.random()*999)});if(!FXRM)shakeT=Math.max(shakeT,.2);
-    const res=alive(tg)?physAttack(tg,o):null;
+    const wasBrk=alive(tg)&&tg.brkT>0,res=alive(tg)?physAttack(tg,o):null;
     for(const m of liveMon())if(m!==tg&&Math.max(Math.abs(m.x-cx),Math.abs(m.y-cy))<=k.splashR)physAttack(m,{ratio:k.splashAll,canCrit:false,c:col});
     if(res&&!res.miss&&alive(tg)&&!tg.boss&&Math.random()<k.stunCh){tg.stun=Math.max(tg.stun||0,k.stunT);fx.push({k:"ring",x:tg.x,y:tg.y,t:0,d:.6,c:"#ffe28a",r:40})}
-    if(res&&!res.miss&&BF.logging>0)addLog(tg,cx,cy)});
+    if(res&&!res.miss)addLog(wasBrk?2:1)});
 }
 function finishSkill(id,tg,lv,gp){
   const k=lv?REOC.skAt(id,lv):REOC.SK[id],d=pd(),x=player.x,y=player.y,col=SKC[id]||"#fff";
@@ -13849,11 +14288,12 @@ function finishSkill(id,tg,lv,gp){
      if(!area.length)return;
      const ratio=k.ratio+(k.spend?k.perStack*BF.momentum:0);
      const bonus=(k.ranged&&BF.leapShot)?1.6:1;if(k.ranged)BF.leapShot=false;
-     const o={ratio,ignoreDef:k.ignoreDef,canCrit:!!k.canCrit,critMul:k.critMul,hitBonus:k.hitBonus,bonus,c:col};
+     if(k.hurl){player.lunge=player.lungeD=.2;player.lungeL=7;hurlLogs(tg,k);break}   // v27a Logging
+     const o={ratio,ignoreDef:k.ignoreDef,canCrit:!!k.canCrit,critMul:k.critMul,hitBonus:k.hitBonus,bonus,c:col,brk:(k.brk||2)/(k.hits||1)};
      if(k.ranged){
        if(!payArrows(k.hits||1))break;   // v21f No Arrow: Bytes per arrow that leaves the bow
        if(k.split&&tg){aimStrike(tg,k,col);break}   // v21h Aim Strike
-       if(k.knock&&tg){shootArrow(tg,.2,{c:col});later(190,()=>{if(alive(tg)){physAttack(tg,o);if(alive(tg))knockBack(tg,k.knock)}});break}   // v21f Aiming Shower
+       if(k.knock&&tg){shootArrow(tg,.2,{c:col});later(190,()=>{if(!alive(tg))return;const mk=tg.mk||0,oo=Object.assign({},o,{ratio:o.ratio*(1+(k.det||0)*mk),big:mk>2,brk:k.brk+mk});if(physAttack(tg,oo).miss)return;takeMarks(tg);if(alive(tg))knockBack(tg,k.knock,k.wall)});break}   // v21f Aiming Shower
        if(k.aoe&&tg){fx.push({k:"burst",x:tg.x,y:tg.y,t:0,d:.6,c:col,n:20,z:8});fx.push({k:"ring",x:tg.x,y:tg.y,t:0,d:.5,c:col,r:k.aoe*48})}
        area.forEach(m=>{for(let h=0;h<(k.hits||1);h++){shootArrow(m,.18,{t0:h*.09,c:col});later(170+h*90,()=>{if(alive(m))physAttack(m,o)})}});
      }else{
@@ -13867,7 +14307,8 @@ function finishSkill(id,tg,lv,gp){
      break}
    case "magic":{
      player.atkCd=Math.max(player.atkCd,d.interval);   // v20.18: no basic-attack bolt from the hand right as a spell goes off
-     const o={ratio:k.ratio,elem:k.elem,overMul:k.overMul,c:col};
+     const o={ratio:k.ratio,elem:k.elem,overMul:k.overMul,c:col,rx:S.arch==="spellcaster"?k.lv||1:0,brk:(k.brk||2)/(k.hits||1)};   // v27a: rx = this spell can set off a reaction
+     if(k.det&&tg){const mk=takeMarks(tg);if(mk){o.ratio*=1+k.det*mk;o.brk+=mk/(k.hits||1);const h=Math.round(hpMax()*k.detHeal*mk);S.hp=Math.min(hpMax(),S.hp+h);floatText("+"+num(h)+" HP","#8af0b6")}}   // Cloud Flare spends the Halos on its target
      if(id==="cloud_flare"){const c=gp||(tg?{x:tg.x,y:tg.y,map:cur.id}:null);if(!c||c.map!==cur.id)break;cloudFlare(c,k,o);break}   // v22i
      if(k.ground){const c=gp||(tg?{x:tg.x,y:tg.y,map:cur.id}:null);if(!c||c.map!==cur.id)break;   // v20.18 Lightning Spear: spears fall one by one on the 5x5 square, each hits everything inside it
        fx.push({k:"sqarea",x:c.x,y:c.y,t:0,d:(k.hits-1)*k.gap+.5,c:col,r:k.aoe});
@@ -13894,7 +14335,8 @@ function finishSkill(id,tg,lv,gp){
      fx.push({k:"sqarea",x:c.x,y:c.y,t:0,d:.9,c:col,r:k.aoe});fx.push({k:"burst",x:c.x,y:c.y,t:0,d:.6,c:col,n:16,z:6});
      let n=0;for(const m of liveMon()){if(!inA(m,c.x,c.y))continue;
        if(m.boss){fx.push({k:"dmg",x:m.x,y:m.y,t:0,d:.8,txt:t("immune"),c:"#bfe8ff",ox:0,h:MON[m.type].h*mSize(m)});continue}
-       m.gas=k.dur;m.gasD=k.defD;m.gasA=k.atkU;
+       m.gas=k.dur;m.gasD=k.defD;m.gasA=k.atkU;addBreak(m,k.brk||0);
+       if(k.pull&&alive(m)){const dx=c.x-m.x,dy=c.y-m.y,l=Math.hypot(dx,dy);if(l>.8)m.kb={vx:dx/l,vy:dy/l,left:l-.6}}   // v27a: dragged together for the next Timber!! or Logging
        if(!m.aggro){m.aggro=true;m.speed=MON[m.type].speed*1.6}
        n++}
      if(n)fx.push({k:"dmg",x:c.x,y:c.y,t:0,d:1.3,txt:t("sk_gaslighting")+"!",c:col,big:true,ox:0,h:84});   // v22f: the full skill name once over the square, not a short word on every monster
@@ -13910,7 +14352,6 @@ function finishSkill(id,tg,lv,gp){
        const fk=k.buff==="accel"?"accelfx":"starfx";fx.push({k:fk,x,y,t:0,d:1.4,follow:true,s:1});for(const w of partyNear(k.area))fx.push({k:fk,x:w.x,y:w.y,t:-.15,d:1.2,s:.7});
        floatText(t("sk_"+id),col);break}
      if(k.focus){BF.focusV=k.focus;_pdKey="";fx.push({k:"ring",x,y,t:0,d:.7,c:col,r:56})}   // v21f Focusing: DEX and AGI +%
-     if(k.buff==="logging"){BF.logN=0;BF.logPer=k.per;BF.logMax=k.logMax;fx.push({k:"ring",x,y,t:0,d:.8,c:col,r:70});fx.push({k:"burst",x,y,t:0,d:.7,c:col,n:18,z:30})}   // v22h Logging
      if(k.buff==="forbear"){BF.fbV=k.mdef;BF.fbN=0;_pdKey="";fx.push({k:"ring",x,y,t:0,d:.7,c:col,r:56})}   // v22e Forbear: no flinch for 7 physical hits, MDEF +%
      if(k.over){BF.overEnV=k.over;_pdKey="";   // v22j Overload Energy: self + party members within 6.5 tiles (a 13x13 square). Party members are simulated (no combat stats yet), so on them it is only shown
        fx.push({k:"ring",x,y,t:0,d:.8,c:col,r:k.area*48});
@@ -14002,7 +14443,7 @@ function dmgDraw(ctx,txt,x,y,sz,c,lw,pre,size){const P=DMGF[pre||S.dmgFont]||DMG
 const FXN=["#ffffff","#ffe9a0","#ffb347","#d6562b","#5a2340"],FXG=["#ffffff","#fff2a8","#ffd84a","#f29a1d","#a3441a"],FXI=["#ffffff","#c9f6ff","#8ff0ff","#3aa5d6","#17336b"],FXF=["#ffffff","#fff2a8","#ffb347","#ff7a3a","#7a2a1a"],FXO=["#ffffff","#ffd0a0","#ff9a4a","#e0501e","#7a1e12"];
 const FXB=[[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]];
 const FXRM=(()=>{try{return matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){return false}})();
-let hitStopT=0,hsCd=0,shakeT=0;
+let hitStopT=0,hsCd=0,shakeT=0,slowT=0;   // slowT: slow motion after a Perfect Dodge (v27a)
 const fxQ=v=>Math.round(v/2)*2,fxCol=(r,p)=>r[Math.min(r.length-1,Math.max(0,(p*r.length)|0))],fxEo=p=>1-Math.pow(1-p,3);
 function fxSq(x,y,sz,c){g.fillStyle=c;g.fillRect(fxQ(x),fxQ(y),2*sz,2*sz)}
 function fxLine(x0,y0,x1,y1,c){x0=Math.round(x0/2);y0=Math.round(y0/2);x1=Math.round(x1/2);y1=Math.round(y1/2);const dx=Math.abs(x1-x0),dy=-Math.abs(y1-y0),sx=x0<x1?1:-1,sy=y0<y1?1:-1;let e=dx+dy;g.fillStyle=c;
@@ -14106,15 +14547,6 @@ function holoBundle(x,y,ang,n,al,gl,s){s=s||1;
   g.globalAlpha=al;g.globalCompositeOperation="source-over";g.shadowColor="rgba(90,230,40,.95)";g.shadowBlur=14;
   for(const f of [-.22,.22]){g.strokeStyle="rgba(240,255,200,1)";g.lineWidth=3*s;g.beginPath();g.ellipse(f*len,0,4*s,rad*2.6,0,0,TAU);g.stroke();g.strokeStyle="rgba(70,200,30,1)";g.lineWidth=1.4*s;g.setLineDash([3,3]);g.lineDashOffset=-T*30;g.stroke();g.setLineDash([])}
   g.shadowBlur=0;g.restore()}
-/* while casting Logging (5 s): green motes rise and hologram logs appear one by one round the Fighter */
-function logCharge(x,y){
-  const c=player.casting,u=Math.max(0,Math.min(1,1-c.t/c.total)),n=Math.min(6,1+Math.floor(u*6));
-  g.save();g.globalCompositeOperation="lighter";
-  glow(x,y-30,34+u*18,"rgba(120,240,60,"+(.15+u*.25).toFixed(2)+")");
-  for(let k=0;k<12;k++){const ph=(T*1.2+hash(k,31))%1,ox=(hash(k,32)-.5)*70;ell(x+ox,y+4-ph*70,2.6*(1-ph)+.6,2.6*(1-ph)+.6,"rgba(180,255,110,"+(.8*(1-ph)*(.3+u*.7)).toFixed(2)+")")}
-  for(let i=0;i<n;i++){const a=T*.9+i*TAU/6,lx=x+Math.cos(a)*44,ly=y-34+Math.sin(a)*14,fresh=Math.min(1,(u*6-i)*1.5);
-    holoLog(lx,ly-(1-fresh)*20,-.4+Math.cos(a)*.3,30,5.5,.25+.65*fresh,1-fresh,HOLO_G)}
-  g.restore()}
 /* the Timber Logging built up so far: small green hologram logs circling the Fighter (faster and brighter when the bundle is close) */
 function logOrbit(x,y){
   const n=BF.logN;if(!n)return;const full=n/BF.logMax;
@@ -14123,26 +14555,6 @@ function logOrbit(x,y){
   for(let i=0;i<n;i++){const a=T*(1.1+full*1.6)+i*TAU/n,lx=x+Math.cos(a)*34,ly=y-36+Math.sin(a)*11,front=Math.sin(a)>0;
     holoLog(lx,ly,-.5+Math.cos(a)*.25,22,4,front?.95:.55,0,HOLO_G)}
   g.restore()}
-function timberCharge(x,y){
-  const c=player.casting,u=Math.max(0,Math.min(1,1-c.t/c.total)),hx=x+player.dir*6,hy=y-58-u*10;   // the raised weapon
-  g.save();g.translate(x,y);g.scale(CHAR_K,CHAR_K);g.translate(-x,-y);g.globalCompositeOperation="lighter";
-  glow(hx,hy,(14+u*22)*(1+.08*Math.sin(T*40)),"rgba(255,190,80,"+(.35+u*.4).toFixed(2)+")");
-  glow(x,y-28,34+u*14,"rgba(255,170,60,"+(.18+u*.25).toFixed(2)+")");   // body aura
-  for(let k=0;k<8;k++){const ph=(T*1.6+hash(k,13))%1,ox=(hash(k,14)-.5)*34,h=10+u*16;   // gold flames rising round the body
-    g.strokeStyle="rgba(255,"+(200+Math.round(hash(k,15)*50))+",110,"+((1-ph)*(.35+u*.55)).toFixed(2)+")";g.lineWidth=2.4*(1-ph)+.6;
-    g.beginPath();g.moveTo(x+ox,y-4-ph*50);g.quadraticCurveTo(x+ox+Math.sin(T*9+k)*4,y-4-ph*50-h*.5,x+ox*.8,y-4-ph*50-h);g.stroke()}
-  for(let k=0;k<14;k++){const ph=(T*2.2+hash(k,3))%1,a=hash(k,11)*TAU,r=(70-60*ph)*(.7+hash(k,2)*.5);   // embers rushing in to the weapon
-    const px=hx+Math.cos(a)*r,py=hy+Math.sin(a)*r*.75,qx=hx+Math.cos(a)*(r+10),qy=hy+Math.sin(a)*(r+10)*.75;
-    g.strokeStyle="rgba(255,"+(170+Math.round(hash(k,5)*70))+",90,"+(.85*ph*(.4+u*.6)).toFixed(2)+")";g.lineWidth=2.2*ph+.4;g.beginPath();g.moveTo(qx,qy);g.lineTo(px,py);g.stroke()}
-  g.globalCompositeOperation="source-over";
-  for(let k=0;k<7;k++){const ph=(T*3+hash(k,8))%1,b=Math.sin(ph*Math.PI)*(4+u*10);ell(x+(hash(k,4)-.5)*46,y+3+(hash(k,6)-.5)*14-b,2+hash(k,1)*1.5,1.6+hash(k,1),"rgba(120,96,70,"+(.75*u).toFixed(2)+")")}   // pebbles hop
-  g.globalAlpha=.25*u;g.strokeStyle="#fff1c8";g.lineWidth=1.4;for(let k=0;k<3;k++){const yy=y-20-k*16,w=Math.sin(T*18+k)*3;g.beginPath();g.moveTo(x-16,yy);g.quadraticCurveTo(x,yy-6+w,x+16,yy);g.stroke()}   // heat shimmer
-  g.restore();
-  const tg=c.tg;if(tg&&alive(tg)){const [tx,ty]=P(tg.x,tg.y),z=150+Math.sin(T*5)*4;   // the hologram log forms high over the target
-    g.save();g.globalCompositeOperation="lighter";
-    g.globalAlpha=.25*u;ell(tx,ty,30*u,12*u,"rgba(120,220,255,.6)");   // its shadow-light on the ground
-    g.strokeStyle="rgba(140,235,255,"+(.35*u).toFixed(2)+")";g.lineWidth=1;g.setLineDash([2,5]);g.beginPath();g.moveTo(tx,ty-z+16);g.lineTo(tx,ty);g.stroke();g.setLineDash([]);
-    holoLog(tx,ty-z,-.18,70*(.55+.45*u),12*(.55+.45*u),.25+.7*u,1-u);g.restore()}}
 function fireRune(x,y){   // while casting Fire Bolt: a turning ring of fire at the caster's feet and rising embers
   const c=player.casting,u=1-c.t/c.total;g.save();g.globalCompositeOperation="lighter";
   for(let i=0;i<2;i++){g.strokeStyle=i?"rgba(255,215,130,.55)":"rgba(255,110,50,.75)";g.lineWidth=2;g.setLineDash(i?[3,5]:[10,6]);g.lineDashOffset=(i?1:-1)*T*40;
@@ -14319,6 +14731,9 @@ function drawFx(f){
     g.globalAlpha=a*.8;g.strokeStyle="#ffd84a";g.lineWidth=6*a+1;g.lineCap="round";line([x,y],[hx,hy]);g.strokeStyle="#fff6d0";g.lineWidth=2*a+.5;line([x,y-2],[hx,hy-2]);
     for(let i=0;i<4;i++){const k=i/4*q,px=x+(tx-x)*k,py=y+(ty-y)*k;g.globalAlpha=a*(.25+.15*i);ell(px,py-26*CHAR_K,11*CHAR_K,22*CHAR_K,"rgba(255,226,140,1)")}   // afterimages of the body
     for(let i=0;i<6;i++){const k=hash(i,71)*q,px=x+(tx-x)*k,py=y+(ty-y)*k-8-hash(i,72)*44;g.globalAlpha=a;g.strokeStyle="rgba(255,250,220,1)";g.lineWidth=1.5;const dl=Math.hypot(tx-x,ty-y)||1;line([px,py],[px-(tx-x)/dl*18,py-(ty-y)/dl*18])}}
+  else if(f.k==="rollfx"){   // v27a dodge: afterimages and a streak along the path
+    const [tx,ty]=P(f.tx,f.ty),a=1-p;g.lineCap="round";g.strokeStyle=`rgba(${f.c},${(.7*a).toFixed(2)})`;g.lineWidth=7*a+1;line([x,y],[tx,ty]);
+    for(let i=0;i<5;i++){const k=i/5,px=x+(tx-x)*k,py=y+(ty-y)*k;ell(px,py-26*CHAR_K,10*CHAR_K,21*CHAR_K,`rgba(${f.c},${(a*(.12+.09*i)).toFixed(2)})`)}}
   else if(f.k==="slashflash"){   // v24j Slash impact: a 4-point star flash on the target
     const e=1-Math.pow(1-p,2);g.globalAlpha=1-p;glow(x,y-f.h,40*(1-p)+10,"rgba(255,236,150,.9)");star4(x,y-f.h,(16+e*26),p*1.5,"#fffbe8")}
   else if(f.k==="ring"){g.strokeStyle=f.c;g.globalAlpha=1-p;g.lineWidth=4*(1-p)+1;g.beginPath();g.ellipse(x,y,f.r*p,f.r*p*.5,0,0,TAU);g.stroke()}
@@ -14477,6 +14892,7 @@ function fxList(){
   if(BF.logging>0)L.push({id:"lg",art:"logging",ic:"hammer",c:SKG.fighter,nk:"sk_logging",dk:"fx_logging_d",left:BF.logging,n:BF.logN});
   if(BF.forbear>0)L.push({id:"fb",art:"forbear",ic:"shield",c:"linear-gradient(135deg,#ffd27a,#c07a14)",nk:"sk_forbear",dk:"fx_fb_d",left:BF.forbear,max:37,n:Math.max(0,REOC.SK.forbear.fbHits-BF.fbN)});
   if(BF.warCry>0)L.push({id:"wc",art:"war_cry",ic:"shout",c:SKG.fighter,nk:"sk_war_cry",dk:"fx_warcry_d",left:BF.warCry,max:8});
+  if(BF.counter>0)L.push({id:"ct",art:"momentum",ic:"sword",c:"linear-gradient(135deg,#fff0a0,#e0890c)",nk:"fx_counter",dk:"fx_counter_d",left:BF.counter,max:REOC.DG.ctr});
   if(BF.focus>0)L.push({id:"fo",art:"focusing",ic:"aim",c:SKG.ranger,nk:"sk_focusing",dk:"fx_focus_d",left:BF.focus});
   if(BF.leap>0)L.push({id:"lp",art:"evasive_leap",ic:"wing",c:SKG.ranger,nk:"sk_evasive_leap",dk:"fx_leap_d",left:BF.leap});
   if(BF.leapShot)L.push({id:"ls",art:"piercing_shot",ic:"pierce",c:SKG.ranger,nk:"fx_leapshot",dk:"fx_leapshot_d",val:"+60%"});
@@ -14517,7 +14933,7 @@ function fxTipUpdate(list){
 $("#fxRow").addEventListener("click",e=>{const c=e.target.closest(".fxb");if(!c)return;e.stopPropagation();AUD.sfx("click");fxSel=fxSel===c.dataset.fx?null:c.dataset.fx;renderFx.key="";renderFx()});
 document.addEventListener("pointerdown",e=>{if(fxSel&&!e.target.closest(".fxb")&&!e.target.closest("#fxTip")){fxSel=null;renderFx.key="";renderFx()}},true);
 /* v22f status chips under the monster's HP bar (monster panel): Stun, Freeze, Petrifaction, Burning, Gaslighting, with seconds left */
-const MST=[["stun","stun","linear-gradient(135deg,#fff3a0,#e0a10c)"],["frz","freezer","linear-gradient(135deg,#d6f6ff,#3a9ae0)"],["ptr","petrifaction","linear-gradient(135deg,#d8c8a8,#7a6440)"],["brn","burn","linear-gradient(135deg,#ffb060,#d8340a)"],["gas","gaslighting","linear-gradient(135deg,#e2b8ff,#7a35e0)"]];
+const MST=[["brkT","stun","linear-gradient(135deg,#fff6c8,#ff9a2e)"],["stun","stun","linear-gradient(135deg,#fff3a0,#e0a10c)"],["frz","freezer","linear-gradient(135deg,#d6f6ff,#3a9ae0)"],["ptr","petrifaction","linear-gradient(135deg,#d8c8a8,#7a6440)"],["brn","burn","linear-gradient(135deg,#ffb060,#d8340a)"],["gas","gaslighting","linear-gradient(135deg,#e2b8ff,#7a35e0)"]];
 function mobStatus(m){
   const box=$("#moSt"),L=m&&m.dieT<=0?MST.filter(([k])=>m[k]>0&&!(k==="stun"&&(m.frz>0||m.ptr>0))):[];
   const mx=m._stMax||(m._stMax={});for(const k in mx)if(!(m[k]>0))delete mx[k];
@@ -14563,6 +14979,7 @@ function render(){
   for(const e of cur.pools)for(let i=0;i<10;i++){const ph=(T*.3+hash(i,e[0]))%1,a=hash(i,8)*TAU,r=Math.sqrt(hash(i,2))*.8;const [sx,sy]=P(e[0]+Math.cos(a)*e[2]*r,e[1]+Math.sin(a)*e[3]*r);g.globalAlpha=Math.sin(ph*Math.PI)*.8;line([sx-4,sy],[sx+4,sy])}
   g.globalAlpha=1;
   for(const n of cur.npcs){const [sx,sy]=P(n.x,n.y);if(sx>vx0-190&&sx<vx1+190&&sy>vy0-140&&sy<vy1+80)NPC_AURA.draw(n,sx,sy)}   // v25s: under everyone's feet
+  DROID.ground();   // v27d: dug holes
   if(BF.zone&&BF.zone.map===cur.id)drawZone(BF.zone);
   if(player.casting&&player.casting.id==="cloud_flare")cfCharge();   // v22i
   if(marker){const [mx,my]=P(marker.x,marker.y),p=marker.t%1;g.strokeStyle=`rgba(255,240,170,${.9-p*.6})`;g.lineWidth=2;g.beginPath();g.ellipse(mx,my,16*(1-p*.5),8*(1-p*.5),0,0,TAU);g.stroke();
@@ -14570,7 +14987,8 @@ function render(){
   for(const mo of cur.monsters)if(mo.tele&&!mo.dead)drawTele(mo);
   const list=[];
   for(const o of cur.statics)if(o.sx>vx0-200-(o.cull||0)*.4&&o.sx<vx1+200+(o.cull||0)*.4&&o.sy>vy0-40-(o.cull?120:0)&&o.sy<vy1+(o.cull||260))list.push(o);
-  for(const c of chars()){const [sx,sy]=P(c.x,c.y);if(sx>vx0-90&&sx<vx1+90&&sy>vy0-20&&sy<vy1+170)list.push({kind:"char",c,k:c.x+c.y,sx,sy})}
+  for(const c of chars()){if(c.rest)continue;const [sx,sy]=P(c.x,c.y);if(sx>vx0-90&&sx<vx1+90&&sy>vy0-20&&sy<vy1+170)list.push({kind:"char",c,k:c.x+c.y,sx,sy})}
+  DROID.items(list,camX,camY);   // v27c: right after the player, so whatever hides the player hides the droid too
   for(const mo of cur.monsters){if(mo.dead)continue;const [sx,sy]=P(mo.x,mo.y);if(sx>vx0-120&&sx<vx1+120&&sy>vy0-20&&sy<vy1+240)list.push({kind:"mon",c:mo,k:mo.x+mo.y,sx,sy})}
   if(scnOn())for(const n of scnNodes()){const [sx,sy]=P(n.x,n.y);if(sx>vx0-40&&sx<vx1+40&&sy>vy0-20&&sy<vy1+90)list.push({kind:"scn",n,k:n.x+n.y,sx,sy})}
   list.sort((a,b)=>a.k-b.k);
@@ -14582,6 +15000,7 @@ function render(){
       case "shroom":drawShroom(o);break;case "crys":drawCrys(o);break;case "rock":drawRock(o);break;case "portal":drawPortal(o);break;case "stele":drawStele(o);break;case "pillar":drawPillar(o);break;case "brazier":drawBrazier(o);break;case "warnsign":drawWarnSign(o);break;case "vein":drawVein(o);break;case "bgate":drawBGate(o);break;
       case "mon":drawMon(o.c,o.sx,o.sy);break;
       case "scn":drawScn(o);break;
+      case "droid":DROID.draw(o.sx,o.sy);break;
       case "char":{const c=o.c;let sx=o.sx,sy=o.sy;
         if(c.me&&c.lunge>0&&c.target){const [tx,ty]=P(c.target.x,c.target.y),u=1-c.lunge/(c.lungeD||.2),l=(c.lungeD<.2?(u<.3?Math.sin(u/.3*Math.PI/2):Math.cos((u-.3)/.7*Math.PI/2)):Math.sin(u*Math.PI))*(c.lungeL||7),d=Math.hypot(tx-sx,ty-sy)||1;sx+=(tx-sx)/d*l;sy+=(ty-sy)/d*l}
         if(c.me&&c.dead&&!heroDeath()){g.save();g.globalAlpha=.65;g.translate(sx,sy-4);g.rotate(-1.35*c.dir);drawChibi(c,0,0,CHAR_K);g.restore()}else drawChibi(c,sx,sy,CHAR_K);break}
@@ -14593,14 +15012,17 @@ function render(){
   for(const o of list){
     if(o.kind==="bld"&&o.b.label){const b=o.b;const [x,y]=P(b.x+b.w/2,b.y+b.h/2,bldTopZ(b)+10);plate(x,y,t(b.label))}
     else if(o.kind==="crystal"){const [x,y]=P(CRY[0],CRY[1]);plate(x,y-330,t("crystal"));if(crysQ)questMark(x,y-354)}
+    else if(o.kind==="droid")DROID.tag(o);
     else if(o.kind==="portal"){plate(o.sx,o.sy-86,"➜ "+t(o.p.labelK),true,PORTAL_THEMES[portalKind(o.p)])}
     else if(o.kind==="mon"){const mo=o.c,d=MON[mo.type];if(mo.dieT>0)continue;const top=o.sy-d.h*mSize(mo)-12,lv=mLv(mo);
-      if(mo.hp<mo.maxHp||player.target===mo||mo.boss){const bw=mo.boss?70:36,bh=mo.boss?8:4;rr(o.sx-bw/2-1,top-bh/2-2,bw+2,bh+2,3);g.fillStyle="rgba(10,10,20,.75)";g.fill();rr(o.sx-bw/2,top-bh/2-1,bw*Math.max(0,mo.hp/mo.maxHp),bh,2);g.fillStyle=mo.boss?"#ff5a8a":mo.aggro?"#ff4a5a":"#ff8a6a";g.fill()}
+      if(mo.hp<mo.maxHp||player.target===mo||mo.boss){const bw=mo.boss?70:36,bh=mo.boss?8:4;rr(o.sx-bw/2-1,top-bh/2-2,bw+2,bh+2,3);g.fillStyle="rgba(10,10,20,.75)";g.fill();rr(o.sx-bw/2,top-bh/2-1,bw*Math.max(0,mo.hp/mo.maxHp),bh,2);g.fillStyle=mo.boss?"#ff5a8a":mo.aggro?"#ff4a5a":"#ff8a6a";g.fill()
+        if(mo.brk>0||mo.brkT>0){const bp=mo.brkT>0?mo.brkT/REOC.BRK.t[mo.boss?"boss":mo.elite?"elite":"normal"]:mo.brk/brkMax(mo),by=top+bh/2+1;g.fillStyle="rgba(10,10,20,.75)";g.fillRect(o.sx-bw/2-1,by,bw+2,4);g.fillStyle=mo.brkT>0?(Math.sin(T*16)>0?"#fff6c8":"#ffb02e"):mo.tele?"#fff08a":"#ffc83a";g.fillRect(o.sx-bw/2,by+1,bw*Math.min(1,bp),2)}   // v27a Break gauge
+        for(let i=0;i<(mo.mk||0);i++){const px=o.sx+(i-(mo.mk-1)/2)*8,py=top-bh/2-8;g.save();g.translate(px,py);g.rotate(Math.PI/4);g.fillStyle="rgba(20,14,40,.9)";g.fillRect(-3.6,-3.6,7.2,7.2);g.fillStyle=S.arch==="supporter"?"#fff0b0":"#8fe8ff";g.fillRect(-2.4,-2.4,4.8,4.8);g.restore()}}   // marks
       const col=mo.boss?"#ffb0a0":mo.elite?"#ffd76a":lv<=S.lv-3?"#9be7a0":lv>S.lv+2?"#ff9a9a":"#ffffff";const lbl=`${mo.boss?"◆ "+t("boss")+" ":mo.elite?"★ "+t("elite")+" ":""}${t(d.nameK)} Lv${lv}`,ly=o.sy+12+(mo.elite||mo.boss?4:0);nameTag(o.sx,ly,lbl,col,mo.boss?13:mo.elite?11.5:10.5);
       const ew=g.measureText(lbl).width;ell(o.sx-ew/2-7,ly,3.4,3.4,ELC[REOC.MONC[mo.type].elem]||"#ccc");g.strokeStyle="rgba(10,12,26,.85)";g.lineWidth=1;g.stroke()}
     else if(o.kind==="char"){const c=o.c;
       if(c.npc){const py=(TOWN_NPC.PLATE_Y[c.id]||100)+charLift(c);npcPlate(o.sx,o.sy-py,t(c.nameK),t("npcr_"+c.id),"#ffd76a");if(talkNpc.has(c.id)||(c.id==="helper"&&S.arch==="beginner"&&S.jlv>=10&&hasBasic("arch")&&!S.q.arch))questMark(o.sx,o.sy-py-38)}
-      else if(c.me){titleTag(o.sx,o.sy+14,titleOn()?t(TITLES[S.title][0]):"",c.name,"#ffffff",11.5);if(BF.logging>0&&!c.dead)atBody(o.sx,o.sy,logOrbit);if(BF.accel>0&&!c.dead)atBody(o.sx,o.sy,accelAura);if(BF.star>0&&!c.dead)atBody(o.sx,o.sy,starAura);if(c.status&&c.sit&&!c.dead)statusPlate(o.sx,o.sy-74-heroLift(),c.status);if(player.casting&&!c.dead){if(player.casting.id==="fire_bolt")atBody(o.sx,o.sy,fireRune);if(player.casting.id==="timber")timberCharge(o.sx,o.sy);if(player.casting.id==="logging")atBody(o.sx,o.sy,logCharge);castBar(o.sx,o.sy-(S.idle?96:82)-heroLift())}if(scnG&&!c.dead)scnBar(o.sx,o.sy-82-heroLift());
+      else if(c.me){titleTag(o.sx,o.sy+14,titleOn()?t(TITLES[S.title][0]):"",c.name,"#ffffff",11.5);if(BF.logging>0&&!c.dead)atBody(o.sx,o.sy,logOrbit);if(BF.accel>0&&!c.dead)atBody(o.sx,o.sy,accelAura);if(BF.star>0&&!c.dead)atBody(o.sx,o.sy,starAura);if(c.status&&c.sit&&!c.dead)statusPlate(o.sx,o.sy-74-heroLift(),c.status);if(player.casting&&!c.dead){if(player.casting.id==="fire_bolt")atBody(o.sx,o.sy,fireRune);castBar(o.sx,o.sy-(S.idle?96:82)-heroLift())}if(scnG&&!c.dead)scnBar(o.sx,o.sy-82-heroLift());
         if(S.idle&&!c.dead){g.font=`600 9px ${FONT}`;const ay=o.sy-78-heroLift();rr(o.sx-17,ay,34,14,7);g.fillStyle="rgba(63,198,168,.92)";g.fill();g.fillStyle="#04261d";g.textAlign="center";g.textBaseline="middle";g.fillText(t("auto"),o.sx,ay+7.5)}}
       else nameTag(o.sx,o.sy+14,c.name,inMyParty(c.name)?"#8ec0ff":"#bfe3ff");   // party members get the party colour
       if(c.bubble)bubble(o.sx,o.sy-(c.me&&S.idle?84:c.me&&c.status&&c.sit?104:68)-charLift(c),typeof c.bubble.txt==="string"?c.bubble.txt:PT(c.bubble.txt));
@@ -14658,7 +15080,7 @@ function idleStatus(){
 const AUTO_IDLE_SECS=300;
 function updateStill(dt){
   if(player.path.length||player.moving)autoIdleBlock=false;   // moving again re-arms the rule after a manual stop
-  const still=S.autoIdle&&!S.idle&&!player.dead&&!warping&&!dlg&&!player.path.length&&!player.moving&&!player.target&&!player.casting&&!player.nav&&isField()&&!autoIdleBlock;
+  const still=S.autoIdle&&!S.idle&&!player.rest&&!player.dead&&!warping&&!dlg&&!player.path.length&&!player.moving&&!player.target&&!player.casting&&!player.nav&&isField()&&!autoIdleBlock;
   if(!still){stillT=0;return}
   stillT+=dt;
   if(stillT>=AUTO_IDLE_SECS){stillT=0;setIdle(true);toast(t("autoIdleOn"),true)}
@@ -14721,7 +15143,7 @@ function idleSit(){
 function autoPickId(){   // the built-in skill choice (used when every skill set is empty)
   const tg=alive(player.target)?player.target:null,d=pd();
   const near=tg?liveMon().filter(m=>(m===tg||m.aggro)&&dist(m,tg)<=2.5).length:0,nearMe=liveMon().filter(m=>(m===tg||m.aggro)&&Math.max(Math.abs(m.x-player.x),Math.abs(m.y-player.y))<=3.5).length;
-  return REOC.pickSkill({learned:learnedAct(),skLv:Object.fromEntries(Object.keys(REOC.SKLV).map(i=>[i,lvFor(i)])),gd:player.gd||0,d,hp:S.hp,sp:S.sp,cd:CD,momentum:BF.momentum,buffs:{warCry:BF.warCry>0,blessing:BF.blessing>0,overEn:BF.overEn>0,focus:BF.focus>0,forbear:BF.forbear>0,logging:BF.logging>0,accel:BF.accel>0,star:BF.star>0},
+  return REOC.pickSkill({learned:learnedAct(),skLv:Object.fromEntries(Object.keys(REOC.SKLV).map(i=>[i,lvFor(i)])),gd:player.gd||0,d,hp:S.hp,sp:S.sp,cd:CD,momentum:BF.momentum,buffs:{warCry:BF.warCry>0,blessing:BF.blessing>0,overEn:BF.overEn>0,focus:BF.focus>0,forbear:BF.forbear>0,accel:BF.accel>0,star:BF.star>0},logs:BF.logN,marks:tg?tg.mk||0:0,
     dist:tg?rdist(tg,player):99,near,nearMe,tgtSt:tg?{frz:tg.frz,ptr:tg.ptr,brn:tg.brn,stun:tg.stun}:null,tgtGas:!!(tg&&tg.gas>0),boss:!!(tg&&tg.boss),tgtElem:tg?mprof(tg).elem:null,inZone:!!BF.zone,engaged:tg?tg.aggro:false});
 }
 const isGrpOf=id=>{const k=REOC.SK[id];if(!k)return null;for(const g in IS_GRP)if(IS_GRP[g].includes(k.kind))return g;return null};
@@ -14786,6 +15208,7 @@ function updateIdle(dt){
   if(!S.idle||player.dead||warping||dlg)return;
   if(!isField()){setIdle(false,true);return}
   const I=S.iset;S.sess.t+=dt;
+  idleDodge();   // v27a
   if(I.timer&&S.sess.t>=I.timer*60){stopIdle();toast(t("is_timer_done"));return}
   idlePots(dt);
   if(idleTripCheck())return;
@@ -14800,6 +15223,7 @@ function updateIdle(dt){
 }
 function update(dt){
   hsCd-=dt;if(hitStopT>0){hitStopT-=dt;return}
+  if(slowT>0){slowT-=dt;dt*=.35}
   shakeT=Math.max(0,shakeT-dt);
   T+=dt;gateT=Math.max(0,gateT-dt);aggroGrace=Math.max(0,aggroGrace-dt);if((T*2|0)!==(update.q|0)){update.q=T*2;AUD.setBoss(cur.monsters.some(m=>m.boss&&m.aggro&&!m.dead&&m.dieT<=0))}watchWins(dt);updateMobBar(dt);updateAnn(dt);
   if(player.dead){deathT-=dt;if(deathT<=0)respawn()}
@@ -14820,9 +15244,9 @@ function update(dt){
   }else for(const mo of cur.monsters)updateMon(mo,dt);
   for(const c of [player,...town.wanderers])if(c.bubble){c.bubble.t-=dt;if(c.bubble.t<=0)c.bubble=null}
   for(const s of SLOTS)if(s.left>0)s.left=Math.max(0,s.left-dt);
-  if(!player.dead){const d=pd(),rg=player.sit?SIT_REGEN:1;S.sp=Math.min(spMax(),S.sp+dt*rg*Math.max(d.spRegen,1.5+S.lv*.2));if(BF.regen>0)S.hp=Math.min(hpMax(),S.hp+hpMax()*.015*dt);if(player.combatT>4)S.hp=Math.min(hpMax(),S.hp+rg*(d.hpRegen+hpMax()*(cur===town?.08:.015))*dt)}
+  if(!player.dead){const d=pd(),rg=player.rest?DROID.REST_REGEN:player.sit?SIT_REGEN:1;S.sp=Math.min(spMax(),S.sp+dt*rg*Math.max(d.spRegen,1.5+S.lv*.2));if(BF.regen>0)S.hp=Math.min(hpMax(),S.hp+hpMax()*.015*dt);if(player.combatT>4)S.hp=Math.min(hpMax(),S.hp+rg*(d.hpRegen+hpMax()*(cur===town?.08:.015))*dt)}
   updateStill(dt);
-  updateIdle(dt);updateNav(dt);scnUpdate(dt);
+  updateIdle(dt);updateNav(dt);scnUpdate(dt);DROID.tick(dt);
   for(const f of fx)f.t+=dt;fx=fx.filter(f=>f.t<f.d);
   ambT-=dt;if(ambT<=0){ambT=7+Math.random()*8;const m=AMB[(Math.random()*AMB.length)|0],w=town.wanderers[(Math.random()*town.wanderers.length)|0];
     if(cur===town)w.bubble={txt:{en:m.en,th:m.th},t:4.5};pushChat({ch:m.ch,name:w.name,en:m.en,th:m.th})}
@@ -14839,11 +15263,11 @@ function updateUI(){
   $("#lv").textContent=S.lv;$("#wSc").textContent=num(S.sc);$("#scLbl").textContent=t("cur_sc");$("#cpV").textContent=num(cpV());
   $("#coord").textContent=`${Math.floor(player.x)}, ${Math.floor(player.y)}`;
   if(Math.random()<.05)online+=Math.round((Math.random()-.5)*6);$("#online").textContent=fmt("online",{n:num(online)});
-  renderNet();renderFx();
+  renderNet();renderFx();renderDodge();
   if(S.idle)$("#idleBtn").title=t("idle_lb_on")+" "+fmtClock(S.sess.t)+" · "+idleStatus();
   SLOTS.forEach((sl,i)=>{const b=document.querySelector(`.slot[data-i="${i}"]`);if(!b)return;let v=0;
     if(sl.item)v=sl.left>0?sl.left/sl.cd:0;else if(sl.id){const kc=REOC.SK[sl.id].cd;if(CD[sl.id]>0&&kc>0)v=CD[sl.id]/kc;if((player.gd||0)>0&&player.gdMax>0)v=Math.max(v,player.gd/player.gdMax)}b.style.setProperty("--cd",v.toFixed(3));
-    if(sl.id&&!sl.item){const lv=slotLv(sl)||1,k=REOC.SKLV[sl.id]?REOC.skAt(sl.id,lv):REOC.SK[sl.id];b.classList.toggle("nosp",S.sp<Math.ceil(k.sp*pd().spCost));b.classList.toggle("unl",skLvOf(sl.id)<1)}});
+    if(sl.id&&!sl.item){const lv=slotLv(sl)||1,k=REOC.SKLV[sl.id]?REOC.skAt(sl.id,lv):REOC.SK[sl.id];b.classList.toggle("nosp",S.sp<Math.ceil(k.sp*pd().spCost)||(!!k.hurl&&!(BF.logN>0)));b.classList.toggle("rdy",!!k.hurl&&BF.logN>0&&BF.logN>=BF.logMax);b.classList.toggle("unl",skLvOf(sl.id)<1)}});
   document.querySelectorAll(".slot .n").forEach(n=>{const sl=SLOTS[+n.parentElement.dataset.i];if(sl&&sl.item)n.textContent=S.inv[sl.item]||0});
   $("#pcJob").textContent=t("ar_"+S.arch);$("#pcTier").textContent=S.arch==="beginner"?"C0":"C1";
 }
@@ -15047,7 +15471,8 @@ function winSig(id){
     case "quest":return JSON.stringify(S.q)+"|"+S.pins.join();
     case "social":return socTab+"|"+(S.friends||[]).join()+"|"+frArm+"|"+ptArm+"|"+ptRen+"|"+S.lv+"|"+JSON.stringify(S.party)+"|"+JSON.stringify(S.guild);
     case "shop":return [S.sc,S.y,S.la,shopTab,S.invPacks,SHOP.map(([k])=>S.inv[k]).join(),JSON.stringify(S.cos||0),Object.keys(COS).map(cosBag).join()].join("|");
-    case "set":return [S.sound,S.music,S.vip,S.autoIdle,S.gfx,S.heroStyle,S.townArt,S.look,lang,layoutMode,zIdx,S.gm,S.pxHero,setTab,Math.floor(lastSave/30000)].join("|");
+    case "set":return [S.sound,S.music,S.vip,S.autoIdle,S.gfx,S.heroStyle,S.droidHalo,S.townArt,S.look,lang,layoutMode,zIdx,S.gm,S.pxHero,setTab,Math.floor(lastSave/30000)].join("|");
+    case "tent":return [S.tentKind,S.tentCol,lang,DROID.working()&&DROID.job.k].join("|");
     case "idleset":return [S.vip,S.arch,lang,cur.id,basicLv(),isTab,JSON.stringify(isPick)].join("|");
     case "skinfo":return skSel+"|"+(skSel?skLearned(skSel):0)+"|"+S.arch+"|"+lang+"|"+_pdKey;
     case "itemdet":{const e=detEntry();return e?[e.id,e.ref,e.qty,S.inv.refine_ore,JSON.stringify(e.roll)].join("|"):"x"}
@@ -15055,7 +15480,7 @@ function winSig(id){
     default:return "";
   }}catch(e){return ""}
 }
-const LIGHT_W={has:()=>true},W_IC={char:"person",status:"pillars",inv:"backpack",itemdet:"note",storage:"vault",skill:"sparkle",skinfo:"note"};   // v19.6: every window uses the new frame
+const LIGHT_W={has:()=>true},W_IC={char:"person",status:"pillars",inv:"backpack",itemdet:"note",storage:"vault",tent:"tent",skill:"sparkle",skinfo:"note"};   // v19.6: every window uses the new frame
 function drawSlot(sl,id,portrait){
   const el=$("#"+sl.el),B=$("#"+sl.b);el.classList.remove("hidden");el.dataset.w=id;
   const key=id+"|"+(id==="char"?charView:id==="itemdet"?(cosSel?"c:"+cosSel:eqSel||invSel||""):id==="skinfo"?skSel:id==="mapinfo"?mapSel+"|"+mapTab:id==="idleset"?isTab+"|"+(isPick?isPick.g+isPick.i:""):""),top=B.scrollTop;
@@ -15331,6 +15756,7 @@ function renderWin(){
 }
 /* Settings > Graphic: draws each preset's sample on its button and a larger preview of the chosen one */
 function dmgPrev(){
+  DROID.prev();
   for(const cv of document.querySelectorAll("canvas.dmgf-c")){const x=cv.getContext("2d");x.clearRect(0,0,cv.width,cv.height);dmgDraw(x,"1,234",100,32,30,"#ffffff",5,cv.dataset.p,"m")}
   const cv=document.getElementById("dmgPrev");if(!cv)return;const x=cv.getContext("2d");x.clearRect(0,0,cv.width,cv.height);
   const s=[["1,234","#ffffff",18,4,90,0],["5,678","#ffd84a",30,5,250,1],["890","#8ff0ff",22,4,400,0],[t("miss"),"#c8c8d8",16,4,510,0],["-321","#ff5a6a",16,4,590,0]];
@@ -15532,7 +15958,7 @@ function siLevel(id,n){   // what one level gives
   if(id==="cloud_flare")return fmt("si_cf",{a:k.hits,b:Math.round(k.ratio*100),c:sp});
   if(id==="accelerator")return fmt("si_ac",{a:k.agi,b:Math.round(k.aspdUp*100),d:k.dur,c:sp});
   if(id==="star_bless")return fmt("si_sb",{a:k.all,b:k.hitUp,d:k.dur,c:sp});
-  if(id==="logging")return fmt("si_lg",{a:Math.round(k.per*100),b:k.logMax,c:k.dur,d:sp});
+  if(id==="logging")return fmt("si_lg",{a:Math.round(k.per*100),b:k.logMax,c:Math.round(k.per*k.logMax*100),d:sp});
   if(id==="forbear")return fmt("si_fbr",{a:k.dur,b:Math.round(k.mdef*100),c:sp});
   const rg=k.range||k.aoe?` · ${t("rangeLbl")} ${k.ranged?d.range:(k.range||k.aoe)}`:"";
   return `SP ${sp}${rg}`}
@@ -15749,6 +16175,7 @@ WIN.shop=()=>{
 };
 
 /* ---------- Settings: Graphic | Sound | Other | Account ---------- */
+WIN.tent=()=>DROID.win();   // v27d
 WIN.set=()=>{
   const tabs=`<div class="seg set-tabs">${[["gfx","set_t_gfx"],["snd","set_t_snd"],["oth","set_t_oth"],["acc","set_t_acc"]].map(([k,n])=>`<button class="${setTab===k?"on":""}" data-act="settab" data-v="${k}">${t(n)}</button>`).join("")}</div>`;
   let body="";
@@ -15760,6 +16187,7 @@ WIN.set=()=>{
     +sRow(t("set_zoom"),t("set_zoom_d"),sSeg(ZL.map((z,i)=>[i,z+"×"]),zIdx,"zoomL"))
     +sRow(t("set_look"),t("set_look_d"),sSeg([["custom",t("look_custom")],["male",t("look_male")],["female",t("look_female")]],heroCustom()?"custom":S.look==="female"?"female":"male","look"))
     +sRow(t("set_app"),t("set_app_d"),`<button class="btn pri" data-act="ccEdit">${t("cc_edit")}</button>`)
+    +DROID.row()
     +`<div class="w-sec">${t("set_dmgf")}</div><p class="muted" style="margin:0 0 8px">${t("set_dmgf_d")}</p>
       <div class="dmgf-grid">${Object.keys(DMGF).map(k=>`<button class="dmgf-b${S.dmgFont===k?" on":""}" data-act="dmgf" data-v="${k}"><canvas class="dmgf-c" data-p="${k}" width="200" height="60"></canvas><span>${t("dmgf_"+k)}</span></button>`).join("")}</div>`
     +sRow(t("set_dmgsz"),"",sSeg([["s",t("dmgsz_s")],["m",t("dmgsz_m")],["l",t("dmgsz_l")]],S.dmgSize,"dmgsz"))
@@ -15785,6 +16213,8 @@ function winClick(e){if(_lpEat){_lpEat=false;return}const b=e.target.closest("[d
   if(_dblK&&!invMulti&&(!b||(b.dataset.act!=="invsel"&&b.dataset.act!=="infdbl"&&b.dataset.act!=="eqsel"&&b.dataset.act!=="cosSlot"))&&performance.now()-_dblT<380&&_dblXY&&Math.hypot(e.clientX-_dblXY[0],e.clientY-_dblXY[1])<8){const k=_dblK;_dblT=0;if(k[0]==="c"){_dblK=null;cosOff(k.slice(2))}else if(k[0]!=="e"){invSel=k;eqSel=null;cosSel=null;winDet="itemdet";invDouble(k)}return}if(!b)return;const a=b.dataset.act;
   if(/^is(tab|v|arch|slot|pick|pickx|picklv|pickclr)?$/.test(a)){isClick(a,b);return}
   if(a==="uimode"){S.uiMode=b.dataset.v;applyUiMode();renderWin();save()}
+  else if(/^tn(kind|col|set|pack)$/.test(a))DROID.click(a,b.dataset.v);
+  else if(a==="halo"){if(DROID.COL[b.dataset.v]){S.droidHalo=b.dataset.v;renderWin();save()}}
   else if(a==="townart"){S.townArt=b.dataset.v;TA.set(S.townArt);renderWin();save()}
   else if(a==="herostyle"){S.heroStyle=b.dataset.v;if(S.heroStyle==="v2"&&window.MODRIG)window.MODRIG.loadBeginnerV2();drawAvatar();drawDoll();renderWin();save()}
   else if(a==="nav")navTo(b.dataset.w);
@@ -16251,6 +16681,7 @@ document.addEventListener("keydown",e=>{if(tabWarming)return;
   if(e.key==="Enter"){if(dlg){$("#dNext").click();return}if(chatMode==="min")setChat("norm");$("#cin").focus();e.preventDefault();return}
   if(e.key==="Escape"){if(dlg)closeDlg();else if(chatMode==="full")setChat("norm");else if(winDet)closeSlot("C");else closeWin();return}
   if(e.key==="m"||e.key==="M"){if(winId==="worldmap")closeWin();else openWin("worldmap");return}
+  if(e.code==="Space"){if(dlg||(e.target.closest&&e.target.closest("#wins,#cc,#auth,#ctx")))return;e.preventDefault();if(!e.repeat)dodge();return}   // v27a
   if(/^[0-9]$/.test(e.key))useSlot((+e.key+9)%10);
 });
 
@@ -16281,7 +16712,7 @@ try{if(saved){
   {const st={};for(const k of REOC.STATS)st[k]=Math.max(1,Math.min(99,Math.floor(+(S.stats&&S.stats[k])||1)));S.stats=st}
   if(typeof S.autoStat!=="boolean")S.autoStat=true;
   if(typeof S.autoIdle!=="boolean")S.autoIdle=true;
-  S.app=appClean(S.app);if(S.look==="new")S.look="male";if(!["custom","male","female"].includes(S.look))S.look="custom";S.pxHero=true;if(S.heroStyle==="origami")S.heroStyle="v2";if(!["sd","chibi","v2","pixel"].includes(S.heroStyle))S.heroStyle="sd";if(S.heroStyle==="v2"&&window.MODRIG)window.MODRIG.loadBeginnerV2();if(!["cur","deco","lowpoly","origami"].includes(S.townArt))S.townArt="cur";TA.set(S.townArt);
+  S.app=appClean(S.app);if(S.look==="new")S.look="male";if(!["custom","male","female"].includes(S.look))S.look="custom";S.pxHero=true;if(S.heroStyle==="origami")S.heroStyle="v2";if(!["sd","chibi","v2","pixel"].includes(S.heroStyle))S.heroStyle="sd";if(S.heroStyle==="v2"&&window.MODRIG)window.MODRIG.loadBeginnerV2();if(!Object.hasOwn(DROID.COL,S.droidHalo))S.droidHalo="white";if(![0,1,2].includes(S.tentKind))S.tentKind=0;if(!Object.hasOwn(DROID.TENT_COL,S.tentCol))S.tentCol="aurora";if(!["cur","deco","lowpoly","origami"].includes(S.townArt))S.townArt="cur";TA.set(S.townArt);
   cosMigrate();
   sanitizeGear();
   if(S.autoStat||REOC.spent(S.stats)>REOC.statPointsTotal(Math.max(1,Math.floor(+S.lv||1))))S.stats=REOC.autoStats(S.arch,Math.max(1,Math.floor(+S.lv||1)));
@@ -16362,7 +16793,7 @@ window.addEventListener("error",e=>showErr(e.error||e.message));
 function monPortrait(k,W,H,sc,o){const c=document.createElement("canvas");c.width=W;c.height=H;const A=c.getContext("2d"),g0=g;
   const fake=Object.assign({type:k,phase:1.3,dir:-1,moving:false,aggro:false,tele:null,rage:false,elite:false},o||{});
   g=A;A.translate(W/2,H-14);A.scale(sc,sc);try{MDRAW[MON[k].sprite](fake,MPAL[k])}finally{g=g0}return c.toDataURL("image/png")}
-window.__reo={NPC_AURA,NPC_OCC_OFFS,get fx(){return fx},get scn(){return scnList},get me(){return player},PXH,PXW,PXS,PXK,PXL,PXM,TOWN_NPC,PORTAL_THEMES,portalKind,drawPortalVfx,cosOff,cosSlot,heroShot:(cv,c,X,Y,sc,o)=>{const old=g;g=cv.getContext("2d");try{drawHero(c,X,Y,sc,o||{})}finally{g=old}},npcShot:(ctx,c,X,Y,sc,o)=>TOWN_NPC.draw(ctx,c.id,X,Y,sc,c,o),npcPortrait:(ctx,id)=>TOWN_NPC.drawPortrait(ctx,id,0),cosBuy,cosWear,drawAvatar,damagePlayer,liveMon,applyHit,dmgRow,dmgDraw,monPortrait,openCreator,closeCreator,basicLv,basicRaise,hasBasic,stoMove,stoSlots,sitDown,createParty,helperTalk,narvisTalk,skAvail,skRaise,skLvOf,lvFor,slotLv,buildSlots,skFix,volleys,balls,GATE,gateCheck,MON,MSK,castMonSkill,updateMon,gainItem,AUD,npcBlocked,staticBox,netExpand,applyUiMode,acceptQuest,closeWin,t,tpCost,doTeleport,announce,sortInventory,invMax,stopIdle,mapDist,gFull,GBASE,itemArt,GEAR_TINT,RARN,ITEMDB,equipSlotOf,equipUid,gainBase,rollDropGear,gParse,gearMods,pd,setName,rollDrops,gReqs,setArch,cpV,inv:()=>S.inv,QD,getStill:()=>stillT,setStill:v=>{stillT=v},stopIdleManual:()=>{autoIdleBlock=true;setIdle(false)},talkTo,chooseArchetype,openWin,REOC,setLang,WIN,setArch,BF,CD,pd,useSkill,get SLOTS(){return SLOTS},LITE,S,player,goMap,MAPS,town,setIdle,get cur(){return cur},save,hitMon,useSlot,startNav,acceptQuest,offlineCalc,processAway,settleIdle,simClose,onLeave,whenReady,TA,freeGround};
+window.__reo={DROID,toScr:(x,y)=>[x*zoom+ox,y*zoom+oy],NPC_AURA,NPC_OCC_OFFS,get fx(){return fx},get scn(){return scnList},get me(){return player},PXH,PXW,PXS,PXK,PXL,PXM,TOWN_NPC,PORTAL_THEMES,portalKind,drawPortalVfx,cosOff,cosSlot,heroShot:(cv,c,X,Y,sc,o)=>{const old=g;g=cv.getContext("2d");try{drawHero(c,X,Y,sc,o||{})}finally{g=old}},npcShot:(ctx,c,X,Y,sc,o)=>TOWN_NPC.draw(ctx,c.id,X,Y,sc,c,o),npcPortrait:(ctx,id)=>TOWN_NPC.drawPortrait(ctx,id,0),cosBuy,cosWear,drawAvatar,damagePlayer,liveMon,applyHit,dodge,addBreak,addMark,teleOnMe,brkMax,basicAttack,get slowT(){return slowT},dmgRow,dmgDraw,monPortrait,openCreator,closeCreator,basicLv,basicRaise,hasBasic,stoMove,stoSlots,sitDown,createParty,helperTalk,narvisTalk,skAvail,skRaise,skLvOf,lvFor,slotLv,buildSlots,skFix,volleys,balls,GATE,gateCheck,MON,MSK,castMonSkill,updateMon,gainItem,AUD,npcBlocked,staticBox,netExpand,applyUiMode,acceptQuest,closeWin,t,tpCost,doTeleport,announce,sortInventory,invMax,stopIdle,mapDist,gFull,GBASE,itemArt,GEAR_TINT,RARN,ITEMDB,equipSlotOf,equipUid,gainBase,rollDropGear,gParse,gearMods,pd,setName,rollDrops,gReqs,setArch,cpV,inv:()=>S.inv,QD,getStill:()=>stillT,setStill:v=>{stillT=v},stopIdleManual:()=>{autoIdleBlock=true;setIdle(false)},talkTo,chooseArchetype,openWin,REOC,setLang,WIN,setArch,BF,CD,pd,useSkill,get SLOTS(){return SLOTS},LITE,S,player,goMap,MAPS,town,setIdle,get cur(){return cur},save,hitMon,useSlot,startNav,acceptQuest,offlineCalc,processAway,settleIdle,simClose,onLeave,whenReady,TA,freeGround};
 requestAnimationFrame(frame);
 };
 

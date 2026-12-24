@@ -268,6 +268,8 @@ Balance check (simulator, 3 seeds, 300 s, every skill and passive at max): Spell
 - Before v23c: one hit of 100–140% MATK (v22j); 75–100% before that.
 
 ## 3h. Freeze, Petrifaction and Burning (status debuffs, v20.18; Burning v21e)
+**v27a reactions:** Wind on Freeze (Shatter), Fire on Petrifaction (Magma Burst) and Water on Burning (Steam Burst) set off one extra 5 × 5 hit per status: `COMBAT-FORMULAS.md` §9.
+
 - A Frozen or Petrified monster **cannot move or attack** until it ends (it takes damage normally; damage does not break it). A **Burning** monster keeps moving and attacking, but **burns for 10% MATK Fire every second** (`STATUS.brn.dot`, no Overload, MDEF and soft MDEF apply as for any magic hit; one last tick when it ends). **A Freeze puts the fire out** (Burning ends, a puff of steam), so Fire Bolt → Freezer trades the burn for the Freeze (NIIQ, v21e).
 - **Freeze:** Wind hits it +50%. **Petrifaction:** Fire hits it +50%. **Burning:** Water hits it +50%. So the spells feed each other: Fire Bolt → Freezer → Lightning Spear, Petrifaction → Fire Bolt. Built as **+0.5 added to the element multiplier** (`COMBAT-FORMULAS.md` §5): for example a Water monster (weak to Wind) that is Frozen takes Wind at 1.5 + 0.5 = 2.0 (+ Attunement).
 - ⚠ **Not given yet, placeholders in the game:**
@@ -346,22 +348,22 @@ Built as (`NA_SC`, `payArrows`):
 
 Built as stat points on top of the character's DEX and AGI (they count for ATK, ASPD, FLEE, cast time) plus flat HIT.
 
-## 3l. Focusing
+## 3l. Focusing (v27a: a burst, was a 60–240 s upkeep buff)
 | | |
 |---|---|
 | MAX Lv | 10 |
 | Skill Requirement | No Arrow Lv 3 |
 | Skill Form | Self Cast · Type Buff, Support · Target Self |
-| FCT / VCT / Global Delay / Cooldown | not given = 0 |
+| Timing | No cast, no Global Delay, **Cooldown 25 s** |
 | Detail | ตั้งสมาธิให้แน่วแน่ เพ่งกระแสจิตทะลุมวลอวกาศ เพื่อเพิ่มความสามารถให้ตัวเอง |
 
 | Lv | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| DEX, AGI | +3% | +4% | +5% | +6% | +7% | +8% | +9% | +10% | +11% | +12% |
-| Time | 60 s | 80 s | 100 s | 120 s | 140 s | 160 s | 180 s | 200 s | 220 s | 240 s |
-| SP | 25 | 30 | 35 | 40 | 45 | 50 | 55 | 60 | 65 | 70 |
+| DEX, AGI | +6% | +8% | +10% | +12% | +14% | +16% | +18% | +20% | +22% | +24% |
+| Time | 5.5 s | 6 s | 6.5 s | 7 s | 7.5 s | 8 s | 8.5 s | 9 s | 9.5 s | 10 s |
+| SP | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 25 |
 
-The % multiplies DEX and AGI after Ranger Mastery (rounded down). Recasting refreshes the time and takes the new level's %. Idle keeps it up.
+While it runs **every Aim Strike splits**. The % multiplies DEX and AGI after Ranger Mastery (rounded down). Up to v26e: +3–12% for 60–240 s, SP 25–70, no cooldown. Code: `FO_P`.
 
 ## 3m. Aim Strike (v21h: an attack skill again, damage shared)
 | | |
@@ -371,7 +373,8 @@ The % multiplies DEX and AGI after Ranger Mastery (rounded down). Recasting refr
 | Skill Form | Active, Target Cast · Type Range (physical) |
 | Target | 1 enemy, Multi-hit (split arrows), Splash Damage |
 | Critical Rate | ×0.5 (built as **crit chance ×0.5**; ⚠) |
-| Gaps 0.1 s · **FCT 0.5 s · VCT 0.5 s · Global Delay 1 s · Cooldown 1 s** (every level; v22a, v21h had VCT 1 s, GD 2 s, CD 2 s) |
+| Gaps 0.1 s · **No cast · Global Delay 0.5 s · Cooldown 1.5 s** (every level, v27a; v22a had FCT 0.5, VCT 0.5, GD 1, CD 1) |
+| **Mark (v27a)** | the cast leaves 1 Mark on the target (at most 5, gone after 12 s) for Aiming Shower |
 | Detail | พลังที่จะทำให้ Ranger ง้างธนูได้อย่างอย่างสุดกำลัง และทำให้ปล่อยพลังทั้งหมดไปที่ลูกศรที่พุ่งออกไปได้ ในบางจังหวะ มีโอกาสที่ลูกธนูดอกนั้น จะแยกตัวออกมาสร้างความเสียหายให้เป้าหมายมากกว่า 1 ดอกด้วย และเมื่อยิงถูกเป้าหมาย แรงอัดอากาศทำหน้าที่อีกครั้ง Splash Damage 50% ออกไปอีก 3x3 ช่อง |
 
 | Lv | ATK in total | Split chance | Arrows when split | SP (v22a: 10 at every level; v21h 12–20) |
@@ -391,8 +394,8 @@ Built as (`aimStrike`):
 - One arrow of the "ATK in total" %. ⚠ **"in total" is read as shared**: when the arrow splits, the N arrows split that total between them (Lv 10, split into 3: 66.7% ATK each). So a split does not raise the total; it spreads it over more hits (each arrow rolls its own crit at ×0.5 and its own splash). The split is rolled once per cast.
 - **Splash:** every arrow that hits does 50% of its share to every other monster in a 3 × 3 square round the target; splash cannot crit.
 - The text says "ยิงธรรมดามีโอกาส…" but the skill form is Active, so the split is a property of the skill's own arrow, not of the basic shots (⚠).
-- The cast (0.5 s FCT + 0.5 s VCT, VCT shortened by DEX: about 0.8 s at Lv 30) stops basic attacks while it runs, like any cast.
-- Idle / simulator AI (v22a): Aim Strike comes first when 2+ monsters are close (splash); against one target it is used after Double Strafe, which gives more damage per SP (250% against 200% for the same 10 SP, and Double Strafe has no cast).
+- v27a: no cast. While Focusing runs the split chance is 100%.
+- Idle / simulator AI (v22a): Aim Strike comes first when 2+ monsters are close (splash); against one target it is used after Double Strafe, which gives more damage per SP (250% against 200% for the same 10 SP, and Double Strafe has no cast). (Double Strafe is gone since v22b.)
 - History: v21f attack skill (each arrow full %, GD 0.1 s: ~9,000 damage burst in 1 s); v21g Self Cast buff on basic shots (Lv 10 ≈ 6× a basic shot, Ruins DPS 407). v21h removes both.
 
 ## 3n. Aiming Shower
@@ -403,14 +406,16 @@ Built as (`aimStrike`):
 | Skill Form | Active, Target Cast · Type Range (physical) |
 | Target | 1 enemy |
 | Critical Rate | No |
-| **FCT 0.5 s · VCT 0.5 s · Global Delay 0.1 s · Cooldown 1 s** (v22a; v21h CD 2 s; v21f FCT 0.1, CD 0) · SP 20 (every level) |
+| **No cast · Global Delay 0.3 s · Cooldown 3 s** (v27a; v22a had FCT 0.5, VCT 0.5, GD 0.1, CD 1) · SP 20 (every level) |
 | Detail | ยิงลูกธนู 1 ดอกออกไปผลักเป้าหมายให้ถอยหลังไป 2 ช่อง (สามารถใช้กับบอสได้) |
 
 | Lv | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|---|---|
 | ATK | 160% | 170% | 180% | 190% | 200% | 210% | 220% | 230% | 240% | 250% |
 
-The push is straight away from the Ranger, 2 tiles, as a slide (12 tiles/s) that stops at a wall; bosses and Elites too. ⚠ "ATK +160%" read as 160% ATK. Idle (built-in choice) uses it when a monster is within 2.5 tiles.
+The push is straight away from the Ranger, 2 tiles, as a slide (12 tiles/s) that stops at a wall; bosses and Elites too. ⚠ "ATK +160%" read as 160% ATK. 
+
+**v27a:** it sets off every **Mark** on the target: **+35% damage per Mark** (5 Marks: ×2.75), and spends them. A target pushed into a wall takes **100% ATK more** and 4 Break. Idle (built-in choice) uses it at 4 or more Marks, or when a monster is within 2.5 tiles.
 
 ### Balance check (simulator, v22a)
 Game combat module in Node, 300 s, seeds 1–3, auto stats, no gear; the simulator counts **every** skill at max level (49 points cannot really buy all of them: the new five need 45). Kills · DPS · deaths. "Old" = v21e Ranger.
@@ -486,10 +491,10 @@ One blow on the target as heavy as a giant log falling on its head. **20% chance
 | HIT bonus | +5 | +10 | +15 | +20 | +25 | +30 | +35 | +40 | +45 | +50 |
 | SP | 8 | 8 | 8 | 8 | 8 | 15 | 15 | 15 | 15 | 15 |
 
-Every level: FCT 0, **VCT 0.5 s**, Global Delay 0.5 s, Cooldown 1.5 s. Range 1.8 tiles (the Fighter walks in first). The damage lands when the hologram log hits, 0.15 s after release (effect: `UI-UX.md` §27). Code: `TB_R`, `TB_SP`, `timber()`.
+Every level: **no cast** (v27a, was VCT 0.5 s), Global Delay 0.5 s, Cooldown 1.5 s. Each hit adds a log for Logging (§3u). Range 1.8 tiles (the Fighter walks in first). The damage lands when the hologram log hits, 0.15 s after release (effect: `UI-UX.md` §27). Code: `TB_R`, `TB_SP`, `timber()`.
 
-## 3s. Gaslighting (Active, Ground Debuff 3 × 3, Lv 1–10)
-Lead and bend the minds of every enemy in a 3 × 3 square at the target so they turn on the caster (**not bosses**: they show "Immune"). A monster under it has **less DEF from VIT (soft DEF)** but **hits harder**. Range 9 tiles (⚠ not in the spec; RO Provoke range). A purple ring shows under each monster while it lasts.
+## 3s. Gaslighting (Active, Ground Debuff 5 × 5, Lv 1–10; v27a)
+Lead and bend the minds of every enemy in a 5 × 5 square at the target (v27a, was 3 × 3) so they turn on the caster, and **drag them together** to the middle of it for the next Timber!! or Logging (**not bosses**: they show "Immune"). A monster under it has **less DEF from VIT (soft DEF)** but **hits harder**. Range 9 tiles (⚠ not in the spec; RO Provoke range). A purple ring shows under each monster while it lasts.
 
 | Lv | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -498,7 +503,7 @@ Lead and bend the minds of every enemy in a 3 × 3 square at the target so they 
 | Time | 5 s | 5 s | 5 s | 5 s | 5 s | 10 s | 10 s | 10 s | 10 s | 10 s |
 | SP | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 |
 
-Every level: no cast, Global Delay 0.3 s, Cooldown 1 s. ⚠ "Def ลดลงตามค่า Vit" is read as **soft DEF only** (the part that comes from VIT); hard DEF (armor %) is not touched. Code: `GL_D`, `GL_A`, `mo.gas` / `mprof()`.
+Every level: no cast, Global Delay 0.3 s, Cooldown 6 s (v27a, was 1 s). ⚠ "Def ลดลงตามค่า Vit" is read as **soft DEF only** (the part that comes from VIT); hard DEF (armor %) is not touched. Code: `GL_D`, `GL_A`, `mo.gas` / `mprof()`.
 
 ## 3t. Forbear (Self Cast, Buff, Lv 1–10) — needs Gaslighting Lv 3 — **removed in v22h (replaced by Logging, §3u)**
 A mind steady as a bear: **physical hits do not make the Fighter flinch**, so they can run or strike back. Forbear holds for 7 hits; the 8th physical hit ends it (and that hit flinches). Magic hits do not count. **MDEF +1% per level** (⚠ read as %, the game's MDEF is a %).
@@ -542,24 +547,23 @@ Same method. The Fighter now has only the five v22e skills; AI: Forbear while fi
 
 The Fighter loses Iron Body (+15% Max HP) and Whirlwind Cleave (the old pack skill), so CP drops 1,712 → 1,469 (still above the Ranger's 1,196; v22d Fighter was 1,576). Packs of 3 drop to 66 kills: Timber!!'s 70% splash is the only area damage left and Shield Mastery Lv 10 still slows the basic attack 20%. Single targets barely change.
 
-## 3u. Logging (Self Cast, Buff, Lv 1–10, v22h, from NIIQ) — needs Timber!! Lv 3
-Gather **Timber Logging** from Timber!! hits. Once enough is gathered the logs are bound together and all of them are hurled at the target for a very heavy blow over a **5 × 5** area. Replaces Forbear; Momentum's idea (build with hits, spend in a finisher) now lives on Timber!!.
+## 3u. Logging (Active, Target Cast, Lv 1–10; v27a, first version v22h from NIIQ) — needs Timber!! Lv 3
+The Fighter's spender. Every Timber!! that hits adds a log; **Logging binds all the logs together and hurls them** at the target: one physical hit of logs × ATK-per-log on every monster in the **5 × 5** square, no crit, 0.7 s after the throw.
 
 | Lv | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Time | 10 s | 20 s | 30 s | 40 s | 50 s | 60 s | 70 s | 80 s | 90 s | 100 s |
-| ATK per log | +20% | +40% | +60% | +90% | +120% | +150% | +200% | +240% | +280% | +350% |
-| Logs to bundle (max) | 2 | 2 | 2 | 3 | 3 | 3 | 4 | 4 | 4 | 5 |
-| Bundle hit | 40% | 80% | 120% | 270% | 360% | 450% | 800% | 960% | 1,120% | 1,750% |
-| SP | 20 | 20 | 20 | 30 | 30 | 30 | 40 | 40 | 40 | 50 |
-| Cooldown | 10 s | 20 s | 30 s | 40 s | 50 s | 60 s | 70 s | 80 s | 90 s | 100 s |
+| ATK per log | 30% | 40% | 50% | 60% | 80% | 100% | 120% | 140% | 160% | 180% |
+| Most logs | 2 | 2 | 2 | 3 | 3 | 3 | 4 | 4 | 4 | 5 |
+| Full bundle | 60% | 80% | 100% | 180% | 240% | 300% | 480% | 560% | 640% | 900% |
+| SP | 10 | 10 | 10 | 12 | 12 | 12 | 14 | 14 | 14 | 16 |
 
-Every level: FCT 0, **VCT 5 s**, Global Delay 0. v22h rev. 2 (NIIQ): at most 5 logs so a bundle does not take long, with more ATK per log to make up for it (first draft: 2–11 logs, +20–200%, SP 20). Code: `LG_P`, `LG_N`, `LG_SP`, `addLog()`, `BF.logN`.
+Every level: no cast, Global Delay 0.5 s, Cooldown 2 s, range 9 tiles.
+- A Timber!! that hits a **Broken** monster adds 2 logs; a miss adds none. Logs stay for 20 s after the last one.
+- It can be thrown early with fewer logs (to interrupt a skill: Break 3 + 1 per log); with no logs it does nothing and costs nothing. The slot glows green when the bundle is full and is dim with no logs.
+- Idle throws at a full bundle.
+- Up to v26e it was a Self Cast buff (VCT 5 s, 10–100 s) that threw the bundle by itself at 40–1,750% ATK. The damage per throw is lower because there is no 5 s cast, no buff time and no 100 s cooldown.
 
-How it is read (⚠ to confirm):
-- Each Timber!! that **hits** while Logging lasts adds 1 log (a miss adds none).
-- When the logs reach the limit they fly at once at the Timber!! target: **one physical hit of logs × ATK-per-log** (Lv 10: 5 × 350% = **1,750% ATK**) on every monster in the 5 × 5 square round it, no crit. The damage lands 0.7 s later, when the bundle hits.
-- The buff keeps running after a bundle, so another bundle can be built in the same buff (Lv 10: 5 Timber!! hits, about 8 s, per bundle). **Logs not bundled when the buff ends are lost** (NIIQ).
+Code: `LG_P`, `LG_N`, `LG_SP`, `addLog()`, `hurlLogs()`, `BF.logN`.
 
 ### Balance check (simulator, v22h: Forbear → Logging)
 | | Fighter v22g | **Fighter v22h** | Ranger | Spellcaster |
@@ -609,7 +613,7 @@ A holy cloud gathers over a 5 × 5 square at the target (fixed where the cast st
 | Gap | 0 s | 0.1 s | 0.1 s | 0.1 s | 0.1 s |
 | SP | 20 | 22 | 24 | 26 | 28 |
 
-Every level: FCT 0, VCT 1 s, Global Delay 1 s, Cooldown 0.
+Every level: FCT 0, VCT 0.4 s, Global Delay 0.5 s, Cooldown 1.5 s (v27a; was VCT 1, GD 1, CD 0). **Halos (v27a):** every basic hit of the Supporter leaves a Halo on the monster (at most 5, gone after 12 s); Cloud Flare spends the ones on its target: +20% damage and a heal of 1.5% Max HP per Halo.
 
 ### 3aa. Accelerator (Active, Self Cast, Buff, Lv 1–10) — needs Heal Lv 5
 Self + party in 7 × 7. **Walk speed +25%** at every level, plus:
