@@ -2499,7 +2499,7 @@ svg.ski{fill:none!important;stroke:#1b2030!important;stroke-width:1.6!important;
 .is-num{width:58px;padding:4px 6px;border-radius:8px;border:1px solid var(--w-line,var(--line));background:var(--w-card,var(--panel2));color:var(--w-ink,var(--ink));font:inherit;font-size:12.5px;text-align:right}
 .is-sub{margin-left:12px}
 .srow.stack{flex-direction:column;align-items:stretch;gap:6px}.srow.stack .sctl{justify-content:flex-start}.srow.stack .seg{justify-content:flex-start}
-.is-sl img{transform:scale(1.45)}.is-it img.is-mi{transform:scale(1.5)}
+.is-it img.is-mi{transform:scale(1.15)}
 .is-note{font-size:11.5px;margin:4px 2px 0}
 .is-pick .is-ph{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.is-pick .is-ph b{font-size:13.5px}
 .is-list{display:flex;flex-direction:column;gap:5px}
@@ -6129,23 +6129,23 @@ const MPAL={
 };
 const MON={
  lumite:{sprite:"lumite",map:"field1",nameK:"mon_lumite",lv:1,hp:60,atk:10,def:1,aspd:1.6,speed:1.3,exp:[20,14],drop:["mat_gel",.45],h:50,size:1.05,zone:[5,24,3,45],count:9,skills:["pounce"]},
- crawlix:{sprite:"crawlix",map:"field1",nameK:"mon_crawlix",lv:3,hp:125,atk:17,def:4,aspd:1.5,speed:1.7,exp:[42,30],drop:["mat_shell",.35],h:32,size:1.15,zone:[17,36,3,45],count:7,skills:["shellspin"]},
- oculoth:{sprite:"oculoth",map:"field1",nameK:"mon_oculoth",lv:6,hp:250,atk:32,def:7,aspd:1.8,speed:1.1,exp:[90,60],drop:["mat_lens",.3],h:66,size:1.2,zone:[30,46,3,45],count:5,skills:["gaze"]},
+ crawlix:{sprite:"crawlix",map:"field1",nameK:"mon_crawlix",lv:3,hp:125,atk:17,def:4,aspd:1.5,speed:1.7,exp:[42,30],drop:["mat_shell",.35],h:42,size:1.15,zone:[17,36,3,45],count:7,skills:["shellspin"]},
+ oculoth:{sprite:"oculoth",map:"field1",nameK:"mon_oculoth",lv:6,hp:250,atk:32,def:7,aspd:1.8,speed:1.1,exp:[90,60],drop:["mat_lens",.3],h:62,size:1.2,zone:[30,46,3,45],count:5,skills:["gaze"]},
  nebulite:{sprite:"lumite",map:"field2",nameK:"mon_nebulite",lv:7,hp:170,atk:26,def:6,aspd:1.5,speed:1.4,exp:[64,42],drop:["mat_gel2",.4],h:50,size:1.1,zone:[4,30,28,45],count:9,skills:["pounce"]},
- shardback:{sprite:"crawlix",map:"field2",nameK:"mon_shardback",lv:9,hp:280,atk:34,def:10,aspd:1.5,speed:1.8,exp:[100,68],drop:["mat_amber",.35],h:32,size:1.2,zone:[8,44,13,32],count:7,skills:["shellspin"]},
- cryoculus:{sprite:"oculoth",map:"field2",nameK:"mon_cryoculus",lv:11,hp:450,atk:46,def:13,aspd:1.7,speed:1.15,exp:[170,110],drop:["mat_frost",.3],h:66,size:1.25,zone:[20,46,3,18],count:5,skills:["gaze"]},
+ shardback:{sprite:"crawlix",map:"field2",nameK:"mon_shardback",lv:9,hp:280,atk:34,def:10,aspd:1.5,speed:1.8,exp:[100,68],drop:["mat_amber",.35],h:42,size:1.2,zone:[8,44,13,32],count:7,skills:["shellspin"]},
+ cryoculus:{sprite:"oculoth",map:"field2",nameK:"mon_cryoculus",lv:11,hp:450,atk:46,def:13,aspd:1.7,speed:1.15,exp:[170,110],drop:["mat_frost",.3],h:62,size:1.25,zone:[20,46,3,18],count:5,skills:["gaze"]},
   glacilite:{sprite:"lumite",map:"field3",nameK:"mon_glacilite",lv:13,hp:540,atk:44,def:10,aspd:1.5,speed:1.4,exp:[230,150],drop:["mat_gel3",.4],h:50,size:1.15,zone:[5,26,24,45],count:9,skills:["pounce"]},
-  rimeback:{sprite:"crawlix",map:"field3",nameK:"mon_rimeback",lv:15,hp:760,atk:54,def:13,aspd:1.5,speed:1.8,exp:[330,215],drop:["mat_rime",.35],h:32,size:1.25,zone:[24,45,24,45],count:7,skills:["shellspin"]},
-  magnoculus:{sprite:"oculoth",map:"field3",nameK:"mon_magnoculus",lv:17,hp:1000,atk:66,def:15,aspd:1.7,speed:1.15,exp:[470,300],drop:["mat_mag",.3],h:66,size:1.3,zone:[4,45,3,26],count:5,skills:["gaze"]},
-  faultcrawler:{sprite:"faultcrawler",map:"geo",nameK:"mon_faultcrawler",lv:25,hp:2000,atk:78,def:22,aspd:1.5,speed:1.5,exp:[750,480],drop:["mat_fault",.4],h:38,size:1.25,zone:[24,45,3,45],count:8,aggr:5.5,skills:["tremor"]},
+  rimeback:{sprite:"crawlix",map:"field3",nameK:"mon_rimeback",lv:15,hp:760,atk:54,def:13,aspd:1.5,speed:1.8,exp:[330,215],drop:["mat_rime",.35],h:42,size:1.25,zone:[24,45,24,45],count:7,skills:["shellspin"]},
+  magnoculus:{sprite:"oculoth",map:"field3",nameK:"mon_magnoculus",lv:17,hp:1000,atk:66,def:15,aspd:1.7,speed:1.15,exp:[470,300],drop:["mat_mag",.3],h:62,size:1.3,zone:[4,45,3,26],count:5,skills:["gaze"]},
+  faultcrawler:{sprite:"faultcrawler",map:"geo",nameK:"mon_faultcrawler",lv:25,hp:2000,atk:78,def:22,aspd:1.5,speed:1.5,exp:[750,480],drop:["mat_fault",.4],h:40,size:1.25,zone:[24,45,3,45],count:8,aggr:5.5,skills:["tremor"]},
   tidewraith:{sprite:"tidewraith",map:"geo",nameK:"mon_tidewraith",lv:27,hp:2300,atk:84,def:16,aspd:1.7,speed:1.4,exp:[880,560],drop:["mat_tide",.38],h:66,size:1.15,zone:[10,36,3,45],count:7,aggr:6,skills:["undertow"]},
   stratagolem:{sprite:"stratagolem",map:"geo",nameK:"mon_stratagolem",lv:30,hp:3200,atk:100,def:26,aspd:2.0,speed:1.0,exp:[1060,680],drop:["mat_strata",.35],h:76,size:1.25,zone:[3,24,3,45],count:5,aggr:4.5,skills:["crust","debris"]},
   cinderling:{sprite:"cinderling",map:"ruins",nameK:"mon_cinderling",lv:32,hp:3000,atk:104,def:24,aspd:1.4,speed:1.9,exp:[1250,800],drop:["mat_cinder",.4],h:56,size:1.1,zone:[3,45,5,24],count:8,aggr:6.5,skills:["emberburst"]},
-  magmaback:{sprite:"magmaback",map:"ruins",nameK:"mon_magmaback",lv:35,hp:4000,atk:122,def:34,aspd:1.6,speed:1.6,exp:[1480,940],drop:["mat_magma",.36],h:38,size:1.3,zone:[3,45,16,38],count:7,aggr:5.5,skills:["lavaspit"]},
+  magmaback:{sprite:"magmaback",map:"ruins",nameK:"mon_magmaback",lv:35,hp:4000,atk:122,def:34,aspd:1.6,speed:1.6,exp:[1480,940],drop:["mat_magma",.36],h:46,size:1.3,zone:[3,45,16,38],count:7,aggr:5.5,skills:["lavaspit"]},
   ashsentinel:{sprite:"ashsentinel",map:"ruins",nameK:"mon_ashsentinel",lv:38,hp:5200,atk:140,def:38,aspd:1.9,speed:1.1,exp:[1750,1110],drop:["mat_relic",.32],h:84,size:1.3,zone:[3,45,28,45],count:5,aggr:5,skills:["inferno","ashwave"]},
-  gadolith:{sprite:"gadolith",map:"field3",nameK:"mon_gadolith",boss:true,lv:20,hp:8000,atk:58,def:12,aspd:2.6,speed:1.0,exp:[2600,1700],drop:["mat_gheart",1],h:100,size:2.2,zone:[22,27,12,17],count:0,skills:["shardrain"]},
+  gadolith:{sprite:"gadolith",map:"field3",nameK:"mon_gadolith",boss:true,lv:20,hp:8000,atk:58,def:12,aspd:2.6,speed:1.0,exp:[2600,1700],drop:["mat_gheart",1],h:104,size:2.2,zone:[22,27,12,17],count:0,skills:["shardrain"]},
   /* v22 Ashfall Ruins: 3x Road to the Ruins, fast, see far (aggr 6.5-8, Elites +1), ranged (rng) and magic (mag) attackers, many of them */
-  scoriahound:{sprite:"scoriahound",map:"ashfall",nameK:"mon_scoriahound",lv:42,hp:9000,atk:312,def:60,aspd:1.2,speed:2.6,exp:[3750,2400],drop:["mat_scoria",.4],h:44,size:1.25,zone:[3,45,4,30],count:10,aggr:7,skills:["moltenpounce"]},
+  scoriahound:{sprite:"scoriahound",map:"ashfall",nameK:"mon_scoriahound",lv:42,hp:9000,atk:312,def:60,aspd:1.2,speed:2.6,exp:[3750,2400],drop:["mat_scoria",.4],h:58,size:1.25,zone:[3,45,4,30],count:10,aggr:7,skills:["moltenpounce"]},
   cinderbow:{sprite:"cinderbow",map:"ashfall",nameK:"mon_cinderbow",lv:45,hp:12000,atk:366,def:70,aspd:1.5,speed:2.3,exp:[4440,2820],drop:["mat_revash",.38],h:72,size:1.2,zone:[3,45,8,36],count:8,aggr:8,rng:7,skills:["cindervolley"]},
   pyromagus:{sprite:"pyromagus",map:"ashfall",nameK:"mon_pyromagus",lv:48,hp:15600,atk:420,def:76,aspd:2.0,speed:2.0,exp:[5250,3330],drop:["mat_pyroglyph",.34],h:80,size:1.25,zone:[3,45,16,44],count:6,aggr:6.5,rng:6,mag:true,skills:["meteor","eruption"]},
   magmagk:{sprite:"magmagk",map:"ashfall",nameK:"mon_magmagk",boss:true,lv:55,hp:120000,atk:560,def:90,aspd:2.4,speed:1.4,exp:[31500,20000],drop:["mat_calheart",1],h:130,size:2.3,zone:[22,27,38,42],count:0,skills:["magmagate"],
@@ -13017,6 +13017,160 @@ function eliteCircle(sx,sy,r){
   for(let i=0;i<12;i++){const a=i/12*TAU;g.fillStyle="rgba(255,230,160,.9)";g.fillRect(Math.cos(a)*r*.9-1.5,Math.sin(a)*r*.9-1.5,3,3)}
   g.restore();g.restore();
 }
+/* v27h (NIIQ): painted monsters. modular/slice-monsters.js cuts modular/monsters/*.png into parts (modular/monsters/parts/<id>.webp) and prints MON_ART; the rigs below move
+   the parts. The drawings in MDRAW only show until a sheet is loaded. Everything is in source px of the painting with the origin at the standing point, looking right.
+   MON_ART: q = sheet px per source px, h = height, p = {part: [x, y, w, h in the sheet, left, top, pivot x, pivot y]} */
+const MONRIG=(()=>{
+  const MON_ART={
+    lumite:{q:0.6,h:364,p:{bell:[6,6,184,128,-153,-365,0,-167],t2:[196,6,35,114,-68,-196,-34,-170],t3:[237,6,34,113,-6,-181,16,-164],t5:[277,6,36,99,75,-194,92,-170],t1:[319,6,38,91,-120,-183,-82,-162],t4:[363,6,34,90,34,-187,50,-162],body:[403,6,28,58,-37,-167,0,0],lid:[437,6,66,28,-9,-260,-180,-392]}},
+    nebulite:{q:0.6,h:361,p:{bell:[6,6,183,126,-151,-362,1,-167],t2:[195,6,33,113,-67,-196,-33,-170],t3:[234,6,33,103,-5,-163,17,-164],t5:[273,6,36,100,76,-194,93,-170],t4:[315,6,35,90,34,-187,51,-162],t1:[356,6,38,87,-120,-183,-81,-162],body:[400,6,29,59,-37,-167,0,0],lid:[435,6,67,28,-9,-260,-197,-391]}},
+    glacilite:{q:0.6,h:389,p:{bell:[6,6,181,132,-149,-390,0,-183],t2:[193,6,38,124,-78,-214,-40,-184],t3:[237,6,38,122,-15,-196,12,-180],t5:[281,6,46,104,67,-212,85,-190],t4:[333,6,41,101,27,-204,48,-180],t1:[380,6,45,96,-138,-205,-86,-178],body:[431,6,47,86,-76,-181,0,0],lid:[6,144,71,25,-25,-275,-172,-408]}},
+    crawlix:{q:0.6,h:378,p:{body:[6,6,219,206,-189,-379,0,0],head:[231,6,92,105,56,-200,78,-124],l1:[329,6,43,59,-178,-107,-137,-82],l2:[378,6,36,56,-56,-86,-25,-60],lid:[420,6,50,55,107,-177,-225,-394],l3:[6,218,31,39,47,-75,72,-49]}},
+    shardback:{q:0.6,h:379,p:{body:[6,6,224,206,-191,-380,0,0],head:[236,6,95,104,61,-201,84,-125],l1:[337,6,44,60,-181,-106,-139,-81],l2:[387,6,36,56,-58,-85,-27,-59],lid:[429,6,51,55,112,-177,-248,-394],l3:[6,218,31,41,45,-74,70,-48]}},
+    rimeback:{q:0.6,h:377,p:{body:[6,6,227,205,-195,-378,0,0],head:[239,6,101,113,69,-204,93,-124],lid:[346,6,55,60,119,-188,-235,-384],l2:[407,6,45,57,-50,-88,-13,-62],l1:[6,217,50,57,-181,-103,-137,-78],l3:[62,217,38,39,56,-75,90,-46]}},
+    faultcrawler:{q:0.6,h:315,p:{body:[6,6,243,170,-217,-317,0,0],head:[255,6,104,99,87,-211,110,-138],l1:[365,6,56,60,-199,-108,-147,-82],l2:[427,6,44,57,-54,-85,-18,-58],lid:[6,182,32,55,163,-194,-235,-356],l3:[44,182,46,54,69,-97,103,-71]}},
+    magmaback:{q:0.6,h:398,p:{body:[6,6,254,220,-211,-399,0,0],head:[266,6,112,116,103,-232,127,-147],l2:[384,6,49,58,-34,-85,5,-59],l1:[439,6,54,57,-163,-102,-117,-74],l3:[6,232,55,52,73,-91,115,-64],lid:[67,232,33,33,165,-195,-245,-414]}},
+    oculoth:{q:0.6,h:349,p:{body:[6,6,191,173,-160,-350,0,0],ball:[203,6,120,101,-76,-275,54,-197],iris:[329,6,61,69,3,-254,54,-197],up:[6,185,120,56,-75,-270,-200,-269],d1:[132,185,32,54,-22,-86,4,-69],s2:[170,185,48,52,-183,-197,-143,-154],s1:[224,185,36,50,122,-263,145,-219],d0:[266,185,29,44,-73,-93,-49,-76],low:[301,185,120,43,-75,-184,-200,-114],d2:[427,185,27,42,29,-93,51,-68],s0:[6,247,48,39,-115,-345,-71,-309],s3:[60,247,32,38,90,-147,116,-114]}},
+    cryoculus:{q:0.6,h:312,p:{body:[6,6,161,147,-139,-313,0,0],ball:[173,6,116,90,-92,-249,30,-180],iris:[295,6,56,59,-17,-228,30,-180],d1:[357,6,32,56,-27,-89,0,-72],s0:[395,6,53,54,-173,-207,-129,-160],s1:[454,6,42,51,90,-219,123,-177],up:[6,159,116,50,-92,-245,-175,-243],d0:[128,159,30,44,-73,-97,-48,-80],d2:[164,159,27,41,23,-97,46,-70],low:[197,159,116,39,-92,-168,-175,-105]}},
+    magnoculus:{q:0.6,h:323,p:{body:[6,6,165,151,-140,-324,0,0],ball:[177,6,116,89,-89,-258,32,-189],iris:[299,6,59,61,-17,-240,32,-189],d1:[364,6,34,59,-27,-94,1,-77],s0:[404,6,56,56,-177,-217,-130,-170],s1:[6,163,44,53,96,-228,130,-185],up:[56,163,116,49,-89,-254,-208,-252],d0:[178,163,31,47,-76,-102,-50,-85],d2:[215,163,27,42,26,-103,48,-74],low:[248,163,116,39,-89,-179,-208,-116]}},
+    gadolith:{q:0.75,h:796,p:{body:[6,6,228,351,-158,-626,0,0],s4:[240,6,75,167,159,-573,203,-461],s3:[321,6,70,166,-260,-573,-206,-459],d1:[397,6,56,154,-43,-199,-23,-184],s0:[6,363,60,151,-33,-797,6,-671],d0:[72,363,48,132,-103,-235,-72,-220],d2:[126,363,43,130,26,-233,57,-181],s2:[175,363,52,109,29,-737,60,-645],s1:[233,363,55,108,-90,-736,-50,-644],ball:[294,363,114,108,-42,-486,53,-417],s6:[414,363,48,83,195,-374,227,-324],iris:[468,363,27,83,35,-472,53,-417],s5:[6,520,45,78,-261,-365,-231,-315],up:[57,520,119,62,-45,-484,-350,-483],low:[182,520,119,48,-45,-408,-350,-345]}},
+    tidewraith:{q:0.6,h:355,p:{body:[6,6,144,216,-129,-356,0,0],o1:[156,6,39,39,-167,-240,-135,-208],o2:[201,6,36,36,100,-240,130,-210],lid:[243,6,50,25,-12,-294,-215,-380]}},
+    cinderling:{q:0.6,h:338,p:{body:[6,6,131,206,-107,-339,0,0],lid:[143,6,66,25,-22,-151,-148,-368]}},
+    stratagolem:{q:0.6,h:404,p:{body:[6,6,205,138,-162,-342,0,0],a2:[217,6,63,132,109,-283,158,-236],a1:[286,6,92,131,-211,-276,-112,-240],l1:[384,6,72,86,-108,-136,-45,-106],l2:[6,150,68,83,8,-141,65,-110],head:[80,150,95,61,-68,-405,12,-308]}},
+    ashsentinel:{q:0.6,h:451,p:{a2:[6,6,66,222,51,-387,77,-267],body:[78,6,122,114,-113,-296,0,0],a1:[206,6,63,113,-153,-293,-90,-257],halo:[275,6,125,102,-126,-452,-20,-290],l1:[406,6,54,90,-86,-143,-40,-116],l2:[6,234,47,86,0,-144,37,-118],head:[59,234,66,62,-60,-376,-5,-280]}},
+    scoriahound:{q:0.6,h:489,p:{tail:[6,6,81,174,-244,-490,-168,-232],body:[93,6,254,165,-192,-355,0,0],head:[353,6,128,156,89,-378,135,-209],l4:[6,186,69,86,-6,-129,38,-99],l1:[81,186,65,74,-209,-127,-150,-106],l3:[152,186,74,74,97,-139,140,-99],l2:[232,186,42,50,-70,-130,-35,-99],lid:[280,186,27,27,178,-234,-290,-524]}},
+    cinderbow:{q:0.6,h:517,p:{body:[6,6,267,269,-168,-518,0,0],cape:[279,6,167,150,-211,-300,-55,-250],l2:[6,281,57,112,41,-183,58,-162],l1:[69,281,74,103,-128,-166,-20,-152],arrow:[149,281,189,36,41,-306,42,-299]}},
+    pyromagus:{q:0.6,h:560,p:{body:[6,6,178,245,-153,-401,0,0],staff:[190,6,69,218,71,-550,108,-242],head:[265,6,108,120,-93,-561,10,-377],lid:[379,6,36,16,-6,-421,-185,-582]}},
+    magmagk:{q:0.75,h:788,p:{body:[6,6,468,507,-358,-785,0,0],gate:[6,519,195,341,-379,-549,-190,-500],l1:[207,519,171,262,-225,-331,-70,-288],l2:[6,866,178,248,-1,-346,100,-275],a2:[190,866,153,240,146,-521,198,-478],head:[6,1120,225,161,-180,-789,-5,-585]}}
+  };
+  /* rig; sh: shadow half width; hov: hover height; gl: pulsing lights [x, y, radius, colour]; look: how far the iris travels; st: how far the loose stones float */
+  const FIT={
+    lumite:{rig:"jelly",sh:92,hov:26,gl:[[0,-250,190,"190,140,255"]]},nebulite:{rig:"jelly",sh:92,hov:26,gl:[[0,-250,190,"110,200,255"]]},glacilite:{rig:"jelly",sh:92,hov:26,gl:[[0,-270,200,"170,230,255"]]},
+    crawlix:{rig:"crawler",sh:160,gl:[[5,-280,120,"110,240,255"]]},shardback:{rig:"crawler",sh:165,gl:[[5,-280,120,"255,170,80"]]},rimeback:{rig:"crawler",sh:165,gl:[[5,-280,120,"190,235,255"]]},
+    faultcrawler:{rig:"crawler",sh:180,front:1,gl:[[-20,-230,120,"110,235,255"]]},magmaback:{rig:"crawler",sh:185,front:1,gl:[[0,-330,140,"255,130,40"],[-10,-190,120,"255,110,30"]]},
+    oculoth:{rig:"eyeball",sh:110,hov:44,look:52,st:7},cryoculus:{rig:"eyeball",sh:100,hov:44,look:46,st:8,gl:[[-128,-160,60,"140,220,255"],[122,-178,55,"140,220,255"]]},magnoculus:{rig:"eyeball",sh:104,hov:44,look:48,st:8,gl:[[-130,-170,60,"170,190,255"],[126,-186,55,"170,190,255"]]},
+    gadolith:{rig:"eyeball",sh:170,hov:40,look:26,st:16,gl:[[40,-416,210,"120,190,255"]]},
+    tidewraith:{rig:"wraith",sh:84,hov:34,gl:[[32,-156,70,"120,235,255"]]},cinderling:{rig:"flame",sh:74,hov:26,gl:[[0,-150,190,"255,130,40"]]},
+    stratagolem:{rig:"golem",sh:180,order:"l1 l2 a1 a2 body head",gl:[[45,-221,80,"110,235,255"],[25,-346,70,"235,255,220"]]},
+    ashsentinel:{rig:"golem",sh:140,order:"halo l1 l2 a2 body a1 head",gl:[[19,-219,70,"255,190,70"],[10,-325,55,"255,190,70"],[-20,-360,150,"255,170,60"]]},
+    magmagk:{rig:"golem",sh:270,order:"l1 l2 a2 body gate head",gl:[[48,-458,130,"255,170,50"],[23,-630,70,"255,190,60"],[-198,-672,50,"255,130,40"],[150,-680,50,"255,130,40"]]},
+    scoriahound:{rig:"hound",sh:200,gl:[[60,-315,120,"255,150,40"]]},cinderbow:{rig:"archer",sh:130},pyromagus:{rig:"magus",sh:110,hov:10}
+  };
+  const pics={},small=new Map(),sin=Math.sin,cos=Math.cos,cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,ease=u=>u*u*(3-2*u);
+  function loadArt(){for(const id in MON_ART){const im=new Image();im.onload=()=>{pics[id]=im};im.src="modular/monsters/parts/"+id+".webp"}}
+  /* the sheet shrunk to about the size it is shown at (steps of 15%): shrinking the big one again every frame is slow and washes the paint out */
+  function sheet(id,need){
+    const im=pics[id],f=Math.pow(1.15,Math.ceil(Math.log(Math.max(.02,need/MON_ART[id].q))/Math.log(1.15)-1e-6));if(f>.9)return [im,1];
+    const key=id+f.toFixed(3);let c=small.get(key);if(c){small.delete(key);small.set(key,c);return [c,f]}
+    c=document.createElement("canvas");c.width=Math.ceil(im.width*f);c.height=Math.ceil(im.height*f);const x=c.getContext("2d");x.imageSmoothingQuality="high";x.drawImage(im,0,0,im.width*f,im.height*f);
+    small.set(key,c);if(small.size>36)small.delete(small.keys().next().value);return [c,f]}
+  let A,im,f,px;   // the monster being drawn: table, sheet, sheet scale, screen px per source px
+  const cell=n=>{const c=A.p[n];g.drawImage(im,c[0]*f,c[1]*f,c[2]*f,c[3]*f,c[4],c[5],c[2]/A.q,c[3]/A.q)};
+  const grp=(x,y,r,dx,dy,sx,sy,fn)=>{g.save();g.translate(x+dx,y+dy);if(r)g.rotate(r);g.scale(sx,sy);g.translate(-x,-y);fn();g.restore()};
+  const pt=(n,r=0,dx=0,dy=0,sx=1,sy=1)=>{const c=A.p[n];if(c)grp(c[6],c[7],r,dx,dy,sx,sy,()=>cell(n))};
+  /* a soft part: cut into k bands, dx(y) = how far the line at height y is pushed sideways */
+  function wave(n,k,dx){
+    const c=A.p[n];k=Math.max(3,Math.min(k,Math.ceil(c[3]/A.q*px/7)));   // small on screen: fewer bands (7 px each)
+    const sh=c[3]/k,H=sh/A.q,e=Math.min(H*.5,.8/px);let a=dx(c[5]);
+    for(let i=0;i<k;i++){const y=c[5]+H*i,b=dx(y+H),s=(b-a)/H,x=i<k-1?e:0;g.save();g.transform(1,0,s,1,a-s*y,0);
+      g.drawImage(im,c[0]*f,(c[1]+sh*i)*f,c[2]*f,(sh+x*A.q)*f,c[4],y,c[2]/A.q,H+x);g.restore();a=b}}
+  const light=(L,k)=>{if(!L)return;g.save();g.globalCompositeOperation="lighter";L.forEach((l,i)=>glow(l[0],l[1],l[2],`rgba(${l[3]},${(k*(.75+.25*sin(T*3+i*1.7))).toFixed(3)})`));g.restore()};
+  const embers=(n,w,top,s)=>{if(FXRM)return;g.save();g.globalCompositeOperation="lighter";for(let i=0;i<n;i++){const u=(T*.7+i/n+s.seed)%1;ell(sin(u*6+i*2.1)*w,-top*(.25+u*.95),9*(1-u)+2,9*(1-u)+2,`rgba(255,${150+i*18},60,${(1-u).toFixed(2)})`)}g.restore()};
+  const leg=(n,s,o,r,l)=>pt(n,sin(s.ph+o)*r*s.w,0,-Math.max(0,cos(s.ph+o))*l*s.w);
+
+  /* s: t idle clock, ph walk clock, w walking 0..1, a strike 0..1, u wind-up 0..1, c casting 0..1, lid eyes closed 0..1, look [x, y] */
+  const RIG={
+    jelly(s){
+      const w=s.t*2.7,q=sin(w),B=A.p.bell[7];
+      g.rotate(.1*s.w+.22*s.a-.12*s.u);
+      const ten=(n,p,am)=>{const c=A.p[n],y0=c[7],L=c[5]+c[3]/A.q-y0;wave(n,7,y=>{const u=Math.max(0,(y-y0)/L);return sin(w-u*2.6+p)*am*u-(s.w*34+s.a*60-s.u*20)*u*u})};
+      grp(0,B,0,0,0,1-.03*q,1+.07*sin(w-1.1)+.1*s.a-.18*s.c,()=>{cell("body");ten("t4",2.2,13);ten("t1",.6,17);ten("t5",3.4,17);ten("t2",1.4,16);ten("t3",0,18)});
+      grp(0,B,0,0,0,1+.05*q+.12*s.c-.06*s.a,1-.06*q+.05*s.c+.08*s.a,()=>{cell("bell");if(s.lid>.5)cell("lid")})},
+    crawler(s){
+      const F=s.F,b=sin(s.t*1.9),bob=-Math.abs(sin(s.ph))*9*s.w,cr=1-.1*s.c-.05*s.u+.012*b;
+      if(!F.front)leg("l3",s,4.2,.36,16);
+      grp(0,-40,-.035*s.a+.02*sin(s.ph*2)*s.w,0,bob+14*s.c,1+.05*s.c,cr,()=>cell("body"));
+      leg("l1",s,0,.36,16);leg("l2",s,2.1,.36,16);if(F.front)leg("l3",s,4.2,.36,16);
+      const h=A.p.head;grp(h[6],h[7],.04*sin(s.t*1.9-.8)+.05*sin(s.ph)*s.w+.2*s.u-.34*s.a+.12*s.c+.16*s.out,26*s.a-12*s.u-22*s.c,bob+b*2.5+14*s.c+10*s.out,1,1,()=>{cell("head");if(s.lid>.5)cell("lid")})},
+    eyeball(s){
+      const F=s.F,big=A.p.s6?1:0,c=A.p.ball;
+      g.rotate(.04*sin(s.t*1.1)+.09*s.w+.14*s.a-.1*s.u);
+      for(let i=0;i<3;i++)pt("d"+i,.07*sin(s.t*2.1+i*1.6)+.12*s.w,0,0,1,1+.09*sin(s.t*2.4+i*1.3)+.2*s.a);
+      const stone=i=>{const n="s"+i,p=A.p[n];if(!p)return;const x=p[6]-c[6]*.6,y=p[7]-c[7],d=Math.hypot(x,y)||1,o=F.st*(.5+.5*sin(s.t*1.8+i*1.9))*(big?1:.6)+(big?70:34)*(s.a*.8+s.c*.5);
+        pt(n,(big?.07:.09)*sin(s.t*1.4+i*2.3),x/d*o,y/d*o+(big&&i>2?14*sin(s.t*1.3+i*1.5):0))};
+      if(big)for(const i of [2,1,0])stone(i);
+      cell("ball");const z=1-.16*s.c+.12*s.a;pt("iris",0,(s.look[0]-1)*F.look,s.look[1]*F.look*.22,z,z);
+      const l=Math.max(s.lid,.3*s.c);if(l>.03){pt("low",0,0,0,1,l);pt("up",0,0,0,1,l)}
+      cell("body");if(!big)for(const i of [3,2,1,0])stone(i);else for(const i of [6,5,4,3])stone(i)},
+    wraith(s){
+      const w=s.t*2.2,orb=(n,o)=>{const a=s.t*1.4+o,c=A.p[n],k=1+.16*sin(a),r=160+50*s.c-60*s.a;return [sin(a),()=>pt(n,0,cos(a)*r-c[6]+8,-205+sin(a)*30-c[7],k,k)]},O=[orb("o1",0),orb("o2",Math.PI)];
+      g.rotate(.09*s.w+.16*s.a-.1*s.u);for(const [d,fn] of O)if(d<0)fn();
+      grp(0,-60,0,0,0,1+.06*s.c,1+.025*sin(w)+.06*s.c,()=>{wave("body",15,y=>{const u=cl((y+215)/215);return sin(w-u*3.4)*19*Math.pow(u,1.25)-(s.w*36+s.a*50)*u*u});if(s.lid>.5)cell("lid")});
+      for(const [d,fn] of O)if(d>=0)fn()},
+    flame(s){
+      const w=s.t*4.6;embers(6,95,420,s);g.rotate(.1*s.w+.2*s.a-.14*s.u);
+      grp(0,0,0,0,0,1-.03*sin(w)+.1*s.c,1+.05*sin(w)+.12*s.a+.08*s.c-.08*s.u,()=>{
+        wave("body",13,y=>{const u=cl((-y-195)/145),v=cl((y+85)/85);return sin(w*.9+u*2.8)*20*Math.pow(u,1.4)-(s.w*34+s.a*40)*u*u+sin(w*.8-v*2.4)*9*v-s.w*14*v*v});if(s.lid>.5)cell("lid")});
+    },
+    golem(s){
+      const F=s.F,b=sin(s.t*1.5),sw=sin(s.ph),big=A.p.gate?1:0,H=A.h,bob=-Math.abs(cos(s.ph))*H*.014*s.w+b*H*.006,dn=H*.02*(s.c+s.u)+H*.03*s.out;
+      const up=(n,r,dx=0,dy=0)=>pt(n,r+.02*sw*s.w,dx,bob+dn+dy),D={
+        l1:()=>pt("l1",.2*sw*s.w,0,-Math.max(0,cos(s.ph))*H*.035*s.w),l2:()=>pt("l2",-.2*sw*s.w,0,-Math.max(0,-cos(s.ph))*H*.035*s.w),
+        body:()=>up("body",.012*b*0),head:()=>up("head",.02*sin(s.t*1.1)+.1*s.a+.12*s.out-.05*s.c,H*.012*s.a,-b*H*.003+H*.012*s.out),
+        a1:()=>up("a1",-.2*sw*s.w+.03*b+.5*s.c+.12*s.u-.12*s.a),
+        a2:()=>A.p.halo?up("a2",.05*sw*s.w+.02*b+.1*s.u-.3*s.a,0,-H*.09*s.c):up("a2",.2*sw*s.w-.03*b+.45*s.u-1.15*s.a-(big?1:1.4)*s.c),
+        gate:()=>up("gate",.03*sw*s.w+.015*b-.08*s.a,H*.02*s.a,-H*.07*s.c),
+        halo:()=>up("halo",.03*sin(s.t*.8),0,-H*.012*sin(s.t*1.7)-H*.03*s.c)};
+      if(big)embers(s.mo.rage?12:7,330,880,s);
+      for(const n of F.order.split(" "))D[n]();
+    },
+    hound(s){
+      const b=sin(s.t*2.2),bob=-Math.abs(sin(s.ph))*14*s.w+b*2,tl=A.p.tail[7],wg=s.t*(2.4+3*s.w);
+      g.rotate(-.05*s.u+.05*s.a);
+      const all=fn=>grp(0,-150,.045*sin(s.ph)*s.w,0,bob+16*(s.u+s.c),1,1,fn);
+      all(()=>{wave("tail",9,y=>{const u=cl((tl-y)/260);return 26*u*u*sin(wg-u*1.1)-30*s.w*u*u+30*s.c*u*u});const u=26*sin(wg-1)-30*s.w;g.save();g.globalCompositeOperation="lighter";glow(-152+u,-424,95,`rgba(255,150,40,${(.4+.12*sin(s.t*7)).toFixed(2)})`);g.restore()});
+      leg("l2",s,Math.PI,.5,26);leg("l3",s,0,.5,26);all(()=>cell("body"));leg("l1",s,.5,.5,26);leg("l4",s,Math.PI+.5,.5,26);
+      all(()=>grp(A.p.head[6],A.p.head[7],.035*sin(s.t*2.2-.7)-.05*sin(s.ph)*s.w-.14*s.u+.16*s.a+.12*s.c+.16*s.out,30*s.a-16*s.u-8*s.c,b*2,1,1,()=>{cell("head");if(s.lid>.5)cell("lid")}))},
+    archer(s){
+      const b=sin(s.t*1.8),bob=-Math.abs(sin(s.ph))*8*s.w+b*2,at=s.at,top=fn=>grp(10,-165,.012*b+.03*s.w-.07*s.a-.13*s.c+.1*s.out,-6*s.a,bob+8*s.c,1,1,fn);
+      top(()=>wave("cape",9,y=>{const u=cl((y+250)/200);return sin(s.t*2.3-u*2.5)*13*u-(s.w*30-s.a*16)*u*u}));
+      leg("l1",s,0,.42,20);leg("l2",s,Math.PI,.42,20);
+      top(()=>{cell("body");
+        if(at>.3){const n=cl((at-.3)/.25);g.save();g.globalAlpha*=n;pt("arrow",0,-26*(1-n)+(s.c?sin(T*40)*1.5*s.c:0),0);g.restore();
+          g.save();g.globalCompositeOperation="lighter";glow(312,-275,60+70*s.c,`rgba(255,150,50,${(n*(.4+.35*s.c+.1*sin(s.t*6))).toFixed(2)})`);g.restore()}
+        g.save();g.globalCompositeOperation="lighter";for(const x of [27,81])glow(x,-381,20,`rgba(255,140,40,${s.lid>.5?0:(.75+.2*sin(s.t*3)).toFixed(2)})`);g.restore()})},
+    magus(s){
+      const b=sin(s.t*1.6);g.rotate(.05*s.w+.06*s.a-.04*s.u);
+      wave("body",15,y=>{const u=cl((y+230)/230);return sin(s.t*2-u*2.8)*12*Math.pow(u,1.2)-(s.w*34+s.a*20)*u*u});
+      const p=A.p.staff,r=.02*b+.32*s.a-.1*s.u-.07*s.c+(s.c?sin(T*34)*.008*s.c:0);
+      grp(p[6],p[7],r,0,-6*s.c+b*2,1,1,()=>{cell("staff");g.save();g.globalCompositeOperation="lighter";glow(128,-510,85+110*s.c+60*s.a,`rgba(255,140,40,${(.42+.4*s.c+.1*sin(s.t*4)).toFixed(2)})`);g.restore()});
+      grp(A.p.head[6],A.p.head[7],.03*sin(s.t*1.3)+.08*s.a-.05*s.c+.12*s.out,0,b*3,1,1,()=>{cell("head");if(s.lid>.5)cell("lid")});
+      if(s.c>.05)embers(6,150,560,s)}
+  };
+  function draw(mo,d){
+    const id=mo.type,F=FIT[id];if(!pics[id])return false;
+    A=MON_ART[id];const hov=F.hov||0,k=d.h/(A.h+hov),m=g.getTransform();px=Math.hypot(m.b,m.d)*k;[im,f]=sheet(id,px);
+    const dt=cl(T-(mo._rt??T),0,.1),e=r=>1-Math.exp(-dt*r),want=mo.dir<0?-1:1;mo._rt=T;
+    if(mo._sd==null){mo._sd=want;mo._w=0;mo._c=0;mo._lk=[1,0];mo._seed=mo.home?Math.random()*9:1}
+    mo._sd+=(want-mo._sd)*e(14);mo._w+=((mo.moving?1:0)-mo._w)*e(9);mo._c+=((mo.tele?.35+.65*(1-mo.tele.t/mo.tele.total):0)-mo._c)*e(mo.tele?14:22);
+    const out=(mo.brkT>0||mo.stun>0)&&!(mo.frz>0||mo.ptr>0)?1:0,at=mo.atkA==null?9:T-mo.atkA,a=at<0||at>.42?0:at<.08?at/.08:1-ease((at-.08)/.34);
+    const u=mo.aggro&&!mo.moving&&!mo.tele&&mo.atkCd>0&&mo.atkCd<.26?ease(1-mo.atkCd/.26):0,bl=(T+mo._seed*1.7)%4.4,lid=out||mo.dieT>0?1:bl>4.2?sin((bl-4.2)/.2*Math.PI):0;
+    /* eyes: on the player in a fight, else they wander */
+    let lx=1-hash(Math.floor(T/1.7+mo._seed*3),5)*1.5,ly=hash(Math.floor(T/1.7+mo._seed*3),9)*1.6-.8;if(lx<0)lx*=.6;
+    if(mo.aggro){const sx=(player.x-player.y)-(mo.x-mo.y),sy=(player.x+player.y)-(mo.x+mo.y);lx=cl(sx*want/3,-.4,1);ly=cl(sy/4,-1,1)}
+    mo._lk[0]+=(lx-mo._lk[0])*e(9);mo._lk[1]+=(ly-mo._lk[1])*e(9);
+    const s={mo,F,seed:mo._seed,t:T+mo._seed,ph:mo.phase*1.5,w:mo._w,c:mo._c,a,u:u*(1-a),at,out,lid,look:mo._lk};
+    const y=hov?hov*(1+.3*sin(s.t*(F.rig==="jelly"?2.7:1.7)-.9)):0,sd=Math.abs(mo._sd)<.16?(mo._sd<0?-.16:.16):mo._sd,p=mo.dieT>0?1-mo.dieT/.45:0;
+    g.save();g.imageSmoothingEnabled=true;g.imageSmoothingQuality="low";g.scale(k,k);   // low is enough: the sheet already has about the right size, and "high" costs a lot per part
+    ell(0,0,F.sh*(hov?1-.004*(y-hov):1),F.sh*.36,"rgba(10,14,24,.32)");
+    g.scale(sd,1);g.translate(A.h*(.13*a-.05*u-.03*s.c)-(mo.hitT>0?A.h*.04:0)+(s.c>.1?sin(T*46)*A.h*.006*s.c:0),-y*(1-out*.7)*(1-p));
+    if(mo.hitT>0)g.rotate(-.06);if(p)g.rotate(-.55*p);
+    RIG[F.rig](s);light(F.gl,(F.rig==="jelly"?.2:.3)+.35*s.c+(mo.rage?.2:0));
+    g.restore();return true}
+  loadArt();
+  return {draw,MON_ART,FIT,pics,now:()=>T}
+})();
+const drawMonBody=(mo,d,pal)=>{if(!MONRIG.draw(mo,d))MDRAW[d.sprite](mo,pal)};
 /* ---- v21e status looks (UI-UX.md §29). The monster is redrawn off-screen, recoloured (stone / ice / fire) and masked back to its own
    shape, then the shell, flames or stars go on top. Everything is drawn in the monster's own space (after drawMon's translate + scale). ---- */
 const stCv=[document.createElement("canvas"),document.createElement("canvas")],stCx=stCv.map(c=>c.getContext("2d"));
@@ -13027,7 +13181,7 @@ function stRecolor(mo,d,pal,mode){
   for(const c of stCv){if(c.width<W)c.width=W;if(c.height<Hh)c.height=Hh}
   const A=stCx[0],B=stCx[1];
   A.setTransform(1,0,0,1,0,0);A.globalAlpha=1;A.globalCompositeOperation="source-over";A.clearRect(0,0,W,Hh);A.setTransform(s,0,0,s,hw*s,top*s);
-  const g0=g,T0=T;g=A;if(mo._fT!=null)T=mo._fT;try{MDRAW[d.sprite](mo,pal)}finally{g=g0;T=T0}
+  const g0=g,T0=T;g=A;if(mo._fT!=null)T=mo._fT;try{drawMonBody(mo,d,pal)}finally{g=g0;T=T0}
   B.setTransform(1,0,0,1,0,0);B.globalCompositeOperation="source-over";B.globalAlpha=1;B.clearRect(0,0,W,Hh);B.drawImage(stCv[0],0,0,W,Hh,0,0,W,Hh);
   const fill=(op,c,a)=>{B.globalCompositeOperation=op;B.globalAlpha=a==null?1:a;B.fillStyle=c;B.fillRect(0,0,W,Hh)};
   if(mode==="ptr"){fill("saturation","#808080");fill("multiply","#c4baa8");fill("screen","#3c372f",.55);
@@ -13133,7 +13287,7 @@ function drawMon(mo,sx,sy){
   mo._ps=sm;
   if((sm==="frz"&&mo.frz<.6)||(sm==="ptr"&&mo.ptr<.6))g.translate(Math.sin(T*70)*1.2,0);   // about to break: it shakes
   if(sm==="frz")stIceBack(mo,d);
-  if(sm)stRecolor(mo,d,MPAL[mo.type],sm);else MDRAW[d.sprite](mo,MPAL[mo.type]);
+  if(sm)stRecolor(mo,d,MPAL[mo.type],sm);else drawMonBody(mo,d,MPAL[mo.type]);
   if(mo.hitT>0)glow(0,-d.h*.55,d.h*.55,`rgba(255,255,255,${Math.min(.8,mo.hitT*5)})`);
   if(sm==="frz")stIceFront(mo,d);else if(sm==="ptr")stStone(mo,d);else if(sm==="brn")stFire(mo,d);
   if((mo.brkT>0||mo.stun>0&&!(mo.frz>0||mo.ptr>0))&&mo.dieT<=0)stStars(mo,d);
@@ -13997,7 +14151,7 @@ function updateMon(mo,dt){
     else if(mo.rage&&mo.hp>=mo.maxHp*dd.enrage)mo.rage=false}
   if(mo.boss&&mo.aggro&&!player.dead){mo.slamT-=dt;if(!mo.tele&&mo.slamT<=0){const sl=MON[mo.type].slam||{},cd=sl.cd||[9,12];   // Gadolith: Crystal Slam (defaults); others bring their own slam
     mo.tele={t:sl.wind||1.4,total:sl.wind||1.4,x:mo.x,y:mo.y,r:sl.r||3.4,mult:sl.mult,deb:sl.deb||null,nameK:sl.nameK,mg:!!sl.mg};AUD.sfx("warn");mo.slamT=(cd[0]+Math.random()*(cd[1]-cd[0]))*(mo.rage?.6:1);mo.path=[]}}
-  if(mo.tele){mo.tele.t-=dt;if(mo.tele.t<=0){const tl=mo.tele;mo.tele=null;
+  if(mo.tele){mo.tele.t-=dt;if(mo.tele.t<=0){const tl=mo.tele;mo.tele=null;mo.atkA=T;
     AUD.sfx("slam");fx.push({k:"ring",x:tl.x,y:tl.y,t:0,d:.6,c:"#ff9a7a",r:tl.r*55});fx.push({k:"burst",x:tl.x,y:tl.y,t:0,d:.6,c:"#ffd0b0",n:26,z:10});
     const hit=!player.dead&&Math.hypot(player.x-tl.x,player.y-tl.y)<=tl.r;if(hit&&player.inv>0)evade();else if(hit){const raw=mprof(mo).atk*(tl.mult||1.8)*(.9+rnd()*.2);damagePlayer(tl.mg?magDmg(raw,pd()):Math.max(1,Math.round(raw*(1-pd().hardDef)-pd().softDef)),t(tl.nameK||"slam"));if(!tl.mg)physFlinch();if(tl.deb&&!player.dead)applyDeb(tl.deb,mo)}}}
   {const dd=MON[mo.type];   // aggressive monsters (v19) attack first when you come close
@@ -14008,7 +14162,7 @@ function updateMon(mo,dt){
     else if(d<=16&&monSkillTick(mo,d,dt)){}
     else if(d>16){mo.aggro=false;mo.speed=MON[mo.type].speed;walkTo(mo,Math.floor(mo.home[0]),Math.floor(mo.home[1]))}
     else if(d>(MON[mo.type].rng||1.25)){mo.repath-=dt;if(mo.repath<=0||!mo.path.length){mo.repath=.5;walkTo(mo,Math.floor(player.x),Math.floor(player.y))}}
-    else{mo.path=[];mo.moving=false;faceToward(mo,player.x,player.y);if(mo.atkCd<=0){mo.atkCd=MON[mo.type].aspd/(mo.rage?1.3:1);if(MON[mo.type].rng)monShoot(mo);else monHit(mo)}}
+    else{mo.path=[];mo.moving=false;faceToward(mo,player.x,player.y);if(mo.atkCd<=0){mo.atkCd=MON[mo.type].aspd/(mo.rage?1.3:1);mo.atkA=T;if(MON[mo.type].rng)monShoot(mo);else monHit(mo)}}
   }else{
     mo.wait-=dt;
     if(!mo.path.length&&mo.wait<=0){const wr=mo.boss?3:mo.pack?PACK_WANDER*2:8,tx=Math.floor(mo.home[0]+(Math.random()-.5)*wr),ty=Math.floor(mo.home[1]+(Math.random()-.5)*wr);if(walk(tx,ty))walkTo(mo,tx,ty);mo.wait=(mo.boss?6:2)+Math.random()*5}
@@ -16841,8 +16995,8 @@ window.addEventListener("error",e=>showErr(e.error||e.message));
 /* v22 debug / wiki helper: draw one monster sprite on a transparent canvas and return a PNG data URL */
 function monPortrait(k,W,H,sc,o){const c=document.createElement("canvas");c.width=W;c.height=H;const A=c.getContext("2d"),g0=g;
   const fake=Object.assign({type:k,phase:1.3,dir:-1,moving:false,aggro:false,tele:null,rage:false,elite:false},o||{});
-  g=A;A.translate(W/2,H-14);A.scale(sc,sc);try{MDRAW[MON[k].sprite](fake,MPAL[k])}finally{g=g0}return c.toDataURL("image/png")}
-window.__reo={DROID,toScr:(x,y)=>[x*zoom+ox,y*zoom+oy],NPC_AURA,NPC_OCC_OFFS,get fx(){return fx},get scn(){return scnList},get me(){return player},PXH,PXW,PXS,PXK,PXL,PXM,TOWN_NPC,PORTAL_THEMES,portalKind,drawPortalVfx,cosOff,cosSlot,heroShot:(cv,c,X,Y,sc,o)=>{const old=g;g=cv.getContext("2d");try{drawHero(c,X,Y,sc,o||{})}finally{g=old}},npcShot:(ctx,c,X,Y,sc,o)=>TOWN_NPC.draw(ctx,c.id,X,Y,sc,c,o),npcPortrait:(ctx,id)=>TOWN_NPC.drawPortrait(ctx,id,0),cosBuy,cosWear,drawAvatar,damagePlayer,liveMon,applyHit,dodge,addBreak,addMark,teleOnMe,brkMax,basicAttack,get slowT(){return slowT},dmgRow,dmgDraw,monPortrait,openCreator,closeCreator,basicLv,basicRaise,hasBasic,stoMove,stoSlots,sitDown,createParty,helperTalk,narvisTalk,skAvail,skRaise,skLvOf,lvFor,slotLv,buildSlots,skFix,volleys,balls,GATE,gateCheck,MON,MSK,castMonSkill,updateMon,gainItem,AUD,npcBlocked,staticBox,netExpand,applyUiMode,acceptQuest,closeWin,t,tpCost,doTeleport,announce,sortInventory,invMax,stopIdle,mapDist,gFull,GBASE,itemArt,GEAR_TINT,RARN,ITEMDB,equipSlotOf,equipUid,gainBase,rollDropGear,gParse,gearMods,pd,setName,rollDrops,gReqs,setArch,cpV,inv:()=>S.inv,QD,getStill:()=>stillT,setStill:v=>{stillT=v},stopIdleManual:()=>{autoIdleBlock=true;setIdle(false)},talkTo,chooseArchetype,openWin,REOC,setLang,WIN,setArch,BF,CD,pd,useSkill,get SLOTS(){return SLOTS},LITE,S,player,goMap,MAPS,town,setIdle,get cur(){return cur},save,hitMon,useSlot,startNav,acceptQuest,offlineCalc,processAway,settleIdle,simClose,onLeave,whenReady,TA,freeGround};
+  g=A;A.translate(W/2,H-14);A.scale(sc,sc);try{drawMonBody(fake,MON[k],MPAL[k])}finally{g=g0}return c.toDataURL("image/png")}
+window.__reo={DROID,MONRIG,toScr:(x,y)=>[x*zoom+ox,y*zoom+oy],NPC_AURA,NPC_OCC_OFFS,get fx(){return fx},get scn(){return scnList},get me(){return player},PXH,PXW,PXS,PXK,PXL,PXM,TOWN_NPC,PORTAL_THEMES,portalKind,drawPortalVfx,cosOff,cosSlot,heroShot:(cv,c,X,Y,sc,o)=>{const old=g;g=cv.getContext("2d");try{drawHero(c,X,Y,sc,o||{})}finally{g=old}},npcShot:(ctx,c,X,Y,sc,o)=>TOWN_NPC.draw(ctx,c.id,X,Y,sc,c,o),npcPortrait:(ctx,id)=>TOWN_NPC.drawPortrait(ctx,id,0),cosBuy,cosWear,drawAvatar,damagePlayer,liveMon,applyHit,dodge,addBreak,addMark,teleOnMe,brkMax,basicAttack,get slowT(){return slowT},dmgRow,dmgDraw,monPortrait,openCreator,closeCreator,basicLv,basicRaise,hasBasic,stoMove,stoSlots,sitDown,createParty,helperTalk,narvisTalk,skAvail,skRaise,skLvOf,lvFor,slotLv,buildSlots,skFix,volleys,balls,GATE,gateCheck,MON,MSK,castMonSkill,updateMon,gainItem,AUD,npcBlocked,staticBox,netExpand,applyUiMode,acceptQuest,closeWin,t,tpCost,doTeleport,announce,sortInventory,invMax,stopIdle,mapDist,gFull,GBASE,itemArt,GEAR_TINT,RARN,ITEMDB,equipSlotOf,equipUid,gainBase,rollDropGear,gParse,gearMods,pd,setName,rollDrops,gReqs,setArch,cpV,inv:()=>S.inv,QD,getStill:()=>stillT,setStill:v=>{stillT=v},stopIdleManual:()=>{autoIdleBlock=true;setIdle(false)},talkTo,chooseArchetype,openWin,REOC,setLang,WIN,setArch,BF,CD,pd,useSkill,get SLOTS(){return SLOTS},LITE,S,player,goMap,MAPS,town,setIdle,get cur(){return cur},save,hitMon,useSlot,startNav,acceptQuest,offlineCalc,processAway,settleIdle,simClose,onLeave,whenReady,TA,freeGround};
 requestAnimationFrame(frame);
 };
 

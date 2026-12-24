@@ -9,9 +9,12 @@ exports.run = async (fn, args) => {
     const port = await new Promise((r, j) => { let b = ""; ch.stderr.on("data", d => { b += d; const m = b.match(/ws:\/\/[^:]+:(\d+)/); if (m) r(m[1]); }); setTimeout(() => j(Error("Chrome did not start")), 15000).unref(); });
     const tab = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find(t => t.type === "page");
     const ws = new WebSocket(tab.webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);
-    return await new Promise((r, j) => {
-      ws.onmessage = e => { const m = JSON.parse(e.data); m.result.exceptionDetails ? j(Error(m.result.exceptionDetails.exception.description)) : r(m.result.result.value); };
-      ws.send(JSON.stringify({ id: 1, method: "Runtime.evaluate", params: { expression: `(${fn})(${JSON.stringify(args)})`, awaitPromise: true, returnByValue: true } }));
-    });
+    let id = 0; const wait = new Map(); ws.onmessage = e => { const m = JSON.parse(e.data), w = wait.get(m.id); if (w) { wait.delete(m.id); w(m); } };
+    const evaluate = expression => new Promise(r => { wait.set(++id, r); ws.send(JSON.stringify({ id, method: "Runtime.evaluate", params: { expression, awaitPromise: true, returnByValue: true } })); });
+    // the blank page must be there first: a script that starts during the navigation is cut off half way
+    for (let i = 0; i < 100; i++) { const m = await evaluate('location.protocol === "file:" && document.readyState === "complete"'); if (m.result && m.result.result.value === true) break; await new Promise(r => setTimeout(r, 50)); }
+    const m = await evaluate(`(${fn})(${JSON.stringify(args)})`);
+    if (m.error) throw Error(m.error.message); if (m.result.exceptionDetails) throw Error(m.result.exceptionDetails.exception.description);
+    return m.result.result.value;
   } finally { ch.kill(); await new Promise(r => setTimeout(r, 400)); try { fs.rmSync(dir, { recursive: true, force: true }); } catch {} }
 };

@@ -1,6 +1,6 @@
 # REO (Rare Earth Online): Docs Index
 
-> Synced with `index.html` v27g. Read `REO-INSTRUCTIONS.md` first; it is the rulebook.
+> Synced with `index.html` v27h. Read `REO-INSTRUCTIONS.md` first; it is the rulebook.
 
 ## Core
 | File | What it covers |
@@ -28,6 +28,7 @@
 ## Characters and systems
 | File | What it covers |
 |---|---|
+| MONSTER-ART.md | Painted monsters: files, part cutter, rigs, animation states, sizes |
 | JOBS.md | Job tree, Archetype Trial, job change |
 | ARCHETYPES.md | Four archetype prototypes: skills, passives, auto stat build |
 | QUESTS.md | Quest list, hunts, main chapters, quest items |
@@ -51,6 +52,12 @@
 - Gates: Geosyncline needs Base Lv 25+ and CP 2,000+; Ruins needs Base Lv 30+ and CP 3,000+; Ashfall Ruins needs Base Lv 40+ and CP 6,000+.
 - Equipment: 12 gear types (14 worn positions) × 5 rarities × tiers (Beginner Lv 1 and 10; archetypes Lv 10–50 in steps of 10) = **1,320** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
+
+## Changes in v27h
+- **New monster art (NIIQ):** all 20 monsters, both bosses included, use the paintings in `modular/monsters/` and are animated: idle, walk, wind-up and strike, skill cast, blinking, stun, hit and death (`MONSTER-ART.md`). Stats, skills and spawns are unchanged.
+- **Sizes:** `h` of 10 monsters was adjusted to fit the paintings; names, damage numbers and the click area follow.
+- **Pictures:** `images/monsters/`, the wiki and the Idle settings show the new art.
+- **Tools:** `node modular/slice-monsters.js` cuts the parts. `modular/chrome-run.js` now waits for its page to load, which fixes random "image cannot be decoded" failures in all slice scripts.
 
 ## Changes in v27g
 - **Hotkey rows (NIIQ):** the hotkey bar can show 1, 2 or 3 rows. The new **TABS** key at the end of the number row switches 1/3 → 2/3 → ALL; rows are added on top: 1–0, then Q–[, then A–' (32 slots). Slot size and colours are unchanged, only phones in landscape go from 40 to 36 px to fit the extra column. Old saves keep their 10 slots (`UI-UX.md` "v27g").
