@@ -1,6 +1,6 @@
 # REO (Rare Earth Online): Docs Index
 
-> Synced with `index.html` v27e. Read `REO-INSTRUCTIONS.md` first; it is the rulebook.
+> Synced with `index.html` v27f. Read `REO-INSTRUCTIONS.md` first; it is the rulebook.
 
 ## Core
 | File | What it covers |
@@ -51,6 +51,9 @@
 - Gates: Geosyncline needs Base Lv 25+ and CP 2,000+; Ruins needs Base Lv 30+ and CP 3,000+; Ashfall Ruins needs Base Lv 40+ and CP 6,000+.
 - Equipment: 12 gear types (14 worn positions) × 5 rarities × tiers (Beginner Lv 1 and 10; archetypes Lv 10–50 in steps of 10) = **1,320** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
+
+## Changes in v27f
+- **Digging sound:** the AI-Droid's drill now plays NIIQ's recorded loop (`sounds/REO_Roadbreaker_Drill_Loop.mp3`) instead of the generated buzz: only while it drills, softer with distance (`AUDIO.md` §3.1). `node sounds/embed.js` puts the file into `index.html`.
 
 ## Changes in v27e
 - **Smaller tent (NIIQ):** all 3 tents are now about as big as the small white dome house in town (about half of v27d) and take 3 x 3 tiles. Shadow, light, click area, door spot and blocked tiles follow (`AI-DROID.md`).
