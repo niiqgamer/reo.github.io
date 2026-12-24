@@ -1,4 +1,4 @@
-# AI-Droid (v27e)
+# AI-Droid (v27f)
 
 The player's assistant: a small REO disc with a glowing manta-shaped halo. It floats beside the player all the time. Since v27d it has two jobs, **Dig** and **Setup a tent**; it does not talk or give tips. Only the player's own droid is drawn; other players in town have none.
 
@@ -41,6 +41,7 @@ It does one job at a time. A job is not saved: after a reload or a map change th
 | Ashfall Ruins | 10% | 1.2% | 0.8% | 0.6% | 0.4% |
 
 - Ore goes straight into the bag and counts for quests. A full bag, death or a map change ends the job.
+- **Sound (v27f):** NIIQ's recorded drill loop while it drills, silent between tiles, softer from 4 tiles away and silent at 14 (`AUDIO.md` §3.1).
 - Works while the player walks, fights or uses Idle, **only with the game open**; offline Idle gives no digging ore.
 
 ## Setup a tent (v27d)
