@@ -34,6 +34,8 @@
 **Origami look (v26d, Settings > Graphic > Map art):** ash-grey ground sheets, clay path, lava pools, torn lava cracks, ore veins with coloured paper crystals. The arena is a dark pleated rosette with an ember six-point star; the caldera gate is two pleated towers with a portcullis of folded lava strips and a burning star seal. Same tiles, blocks and spawns as the normal look.
 
 ## 4. Monsters (all **aggressive**, ~3× Road to the Ruins)
+
+Art and animation: `MONSTER-ART.md`.
 Every type is fast, sees far (aggro range 6.5–8, Elites +1 = up to 9), comes in large numbers, and two of the three attack from range. Counts: 3× the base count scattered + 2 Elites per kind + 1 pack per kind (Scoria Hound ×6, Cinderbow ×6, Magus ×5). About 95 monsters in total.
 
 | ID | Name (EN / TH) | Lv | Elem | HP | ATK | Hard DEF | Soft DEF | MDEF | HIT | FLEE | Speed (chase ×1.6) | Base / Job EXP | Bytes | Count | Aggro | Attack | Skills |

@@ -18,9 +18,9 @@ Frosted blue-silver meadow, ice-blue pools, frosted and silver-white trees, pale
 ## Monsters (passive until hit)
 
 **Packs (v21c):** besides the scattered monsters, the map has 3 packs, one per kind (Glacilite ×6, Rimeback ×5, Magnoculus ×4, normal monsters, no Elites). Each pack gathers within 2.5 tiles of a centre picked at load inside that kind's zone (at least 8 tiles from portals, 14 tiles from the other packs), wanders only 3 tiles around it and respawns next to it. When one member is hit or spots you, every member within 10 tiles charges too.
-Same three sprites as Fields 01–02, recoloured icy, stronger.
+Icy, stronger relatives of the Field 01–02 monsters, each with its own painting (`MONSTER-ART.md`).
 
-| ID | Name (EN / TH) | Sprite | Lv | Element | HP | ATK | Hard DEF | MDEF | Base / Job EXP | Bytes | Drop | Count | Area |
+| ID | Name (EN / TH) | Art family | Lv | Element | HP | ATK | Hard DEF | MDEF | Base / Job EXP | Bytes | Drop | Count | Area |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | `glacilite` | Glacilite / กลาซิไลต์ | Lumite | 13 | Water | 540 | 44 | 8% | 20% | 230 / 150 | 13–26 | Glacial Gel 40% | 9 + 1 Elite | south-west |
 | `rimeback` | Rimeback / ไรม์แบ็ค | Crawlix | 15 | Earth | 760 | 54 | 28% | 8% | 330 / 215 | 15–30 | Rime Plate 35% | 7 + 1 Elite | south-east |
@@ -37,7 +37,7 @@ Elite rules are unchanged (`FIELD-02.md`): ×1.3 size, gold circle, HP ×5, ATK 
 | Level / element | **Lv 20** / Earth (weak to Fire, so Fire Bolt) |
 | Stats | HP **8,000**, ATK 58, hard DEF 25%, soft DEF 12, MDEF 20%, attack every 2.6 s, speed 1.0 |
 | Size | **×2.2** (Elites are ×1.3; the biggest Elite is about ×1.7) |
-| Look | New sprite: floating crystal warden with a glowing eye-core, crown spikes, shoulder crystals, orbiting shards and hanging spikes. Core turns orange when it fights |
+| Look | v27h painting (`MONSTER-ART.md`): floating ice crystal with one blue eye that follows the player, three crown crystals, four floating side shards and hanging spikes. The crystals fly apart when it strikes |
 | **Aura** | Large rune circle on the ground (rotating dashed ring + hexagram + shock ring every 2.4 s) with rising motes. Ice blue when calm, **ember orange when aggro**. Bigger and busier than the Elite circle |
 | Label / HP | "◆ Boss Gadolith Lv 20", wide HP bar over its head, and a **boss HP bar on the HUD** (shows within 12 tiles or while fighting) |
 | Behavior | Passive until hit. Leashes at 16 tiles and heals 2%/s when it resets (normal monsters 5%/s) |

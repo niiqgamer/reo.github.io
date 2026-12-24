@@ -28,6 +28,8 @@ Arrival follows the portal rule in `FIELD-01.md` (nearest walkable tile beside t
 
 ## 4. Monsters (**aggressive**, with skills)
 
+Art and animation: `MONSTER-ART.md`.
+
 **Packs (v21c):** besides the scattered monsters, the map has 3 packs, one per kind (Cinderling ×6, Magmaback ×5, Ashen Sentinel ×4, normal monsters, no Elites). Each pack gathers within 2.5 tiles of a centre picked at load inside that kind's zone (at least 8 tiles from portals, 14 tiles from the other packs), wanders only 3 tiles around it and respawns next to it. When one member is hit or spots you, every member within 10 tiles charges too.
 Aggressive means a monster that sees the player inside its **aggro range** (Elites +1 tile) starts chasing at ×1.6 speed and attacks first, with a red "!" above its head. It gives up beyond 16 tiles. Respawn 8–15 s (Elite 45–60 s). Every type also has 1 Elite (rules in `FIELD-02.md`).
 

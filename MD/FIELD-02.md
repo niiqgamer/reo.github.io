@@ -15,7 +15,7 @@ The lower-left portal leads to Field 01. The new **upper portal (19, 2)** leads 
 
 **Packs (v21c):** besides the scattered monsters, the map has 3 packs, one per kind (Nebulite ×6, Shardback ×5, Cryoculus ×4, normal monsters, no Elites). Each pack gathers within 2.5 tiles of a centre picked at load inside that kind's zone (at least 8 tiles from portals, 14 tiles from the other packs), wanders only 3 tiles around it and respawns next to it. When one member is hit or spots you, every member within 10 tiles charges too.
 
-| ID | Name (EN / TH) | Sprite | Lv | HP | ATK | DEF | Base / Job EXP | Bytes | Drop | Count | Zone (x · y) |
+| ID | Name (EN / TH) | Art (`MONSTER-ART.md`) | Lv | HP | ATK | DEF | Base / Job EXP | Bytes | Drop | Count | Zone (x · y) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | `nebulite` | Nebulite / เนบิไลต์ | Lumite (blue) | 7 | 170 | 26 | 6 | 64 / 42 | 7–14 | Nebula Gel 40% | 9 + 1 Elite | 4–30 · 28–45 |
 | `shardback` | Shardback / ชาร์ดแบ็ค | Crawlix (violet/amber) | 9 | 280 | 34 | 10 | 100 / 68 | 9–18 | Amber Shard 35% | 7 + 1 Elite | 8–44 · 13–32 |
@@ -29,7 +29,7 @@ One Elite per monster type per map.
 
 | Property | Value |
 |---|---|
-| Visual | Same sprite ×1.3, rotating gold/violet magic circle at the feet, warm aura, gold “★ Elite” name |
+| Visual | Same art ×1.3, rotating gold/violet magic circle at the feet, warm aura, gold “★ Elite” name |
 | Level | base +2 |
 | HP / ATK / DEF | ×5 / ×1.6 / +3 |
 | EXP / Bytes | ×5 / Level × rand(3, 5) Bytes (v24k; the Elite Level, +2) |

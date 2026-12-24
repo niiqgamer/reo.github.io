@@ -750,7 +750,7 @@ The player's own character is now drawn in code (`drawHero8`), with the look cho
 - The **Pixel hero** switch is gone: `S.pxHero` is forced to `true` on load and `drawHero` always hands the player to `drawHeroPx` (`PIXEL-HEROES.md`). The other players in town use `drawHeroPx` too, with their own look (`c.px`).
 
 ## 29. Monster status looks (v21e)
-Status effects on monsters are drawn in `drawMon` (helpers `stRecolor`, `stIceBack`, `stIceFront`, `stStone`, `stFire`, `stStars`). For Freeze, Petrifaction and Burning the monster's own drawing is redrawn off-screen, recoloured with canvas blend modes and masked back to its shape (`stRecolor`: two shared off-screen canvases, so it works with every monster sprite and needs no `ctx.filter`). Shapes use a steady random per monster (`stR`), so crystals and cracks do not jump between frames.
+Status effects on monsters are drawn in `drawMon` (helpers `stRecolor`, `stIceBack`, `stIceFront`, `stStone`, `stFire`, `stStars`). For Freeze, Petrifaction and Burning the monster's own drawing is redrawn off-screen, recoloured with canvas blend modes and masked back to its shape (`stRecolor`: two shared off-screen canvases, so it works with every monster, painted ones included (`MONSTER-ART.md`), and needs no `ctx.filter`). Shapes use a steady random per monster (`stR`), so crystals and cracks do not jump between frames.
 
 | Status | Body | Around it |
 |---|---|---|
