@@ -21,6 +21,8 @@ The lower-left portal leads to Field 01. The new **upper portal (19, 2)** leads 
 | `shardback` | Shardback / ชาร์ดแบ็ค | Crawlix (violet/amber) | 9 | 280 | 34 | 10 | 100 / 68 | 9–18 | Amber Shard 35% | 7 + 1 Elite | 8–44 · 13–32 |
 | `cryoculus` | Cryoculus / ไครโอคูลัส | Oculoth (ice) | 11 | 450 | 46 | 13 | 170 / 110 | 11–22 | Frost Lens 30% | 5 + 1 Elite | 20–46 · 3–18 |
 
+**Skill (v27a):** once it fights, each kind uses one skill with a red circle: Nebulite Pounce, Shardback Shell Spin, Cryoculus Piercing Gaze. Numbers: `COMBAT-FORMULAS.md` §9.
+
 ## Elite monsters (every field map)
 
 One Elite per monster type per map.

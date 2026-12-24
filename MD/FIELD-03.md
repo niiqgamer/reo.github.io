@@ -26,6 +26,8 @@ Same three sprites as Fields 01–02, recoloured icy, stronger.
 | `rimeback` | Rimeback / ไรม์แบ็ค | Crawlix | 15 | Earth | 760 | 54 | 28% | 8% | 330 / 215 | 15–30 | Rime Plate 35% | 7 + 1 Elite | south-east |
 | `magnoculus` | Magnoculus / แมกโนคูลัส | Oculoth | 17 | Wind | 1,000 | 66 | 12% | 32% | 470 / 300 | 17–34 | Magnet Lens 30% | 5 + 1 Elite | north |
 
+**Skill (v27a):** once it fights, each kind uses one skill with a red circle: Glacilite Pounce, Rimeback Shell Spin, Magnoculus Piercing Gaze. Numbers: `COMBAT-FORMULAS.md` §9.
+
 Elite rules are unchanged (`FIELD-02.md`): ×1.3 size, gold circle, HP ×5, ATK ×1.6, EXP ×5.
 
 ## Boss — Gadolith, the Crystal Warden (กาโดลิธ ผู้พิทักษ์คริสตัล)
@@ -40,7 +42,8 @@ Elite rules are unchanged (`FIELD-02.md`): ×1.3 size, gold circle, HP ×5, ATK 
 | Label / HP | "◆ Boss Gadolith Lv 20", wide HP bar over its head, and a **boss HP bar on the HUD** (shows within 12 tiles or while fighting) |
 | Behavior | Passive until hit. Leashes at 16 tiles and heals 2%/s when it resets (normal monsters 5%/s) |
 | **Crystal Slam** | Every 9–12 s while fighting it stops and marks a red circle (radius 3.4 tiles) for 1.4 s. If you are inside when it lands: ATK × 1.8 damage (armor applies). The HUD bar flashes "⚠ Crystal Slam!". Step out to avoid it |
-| Immunities | Stun and freeze (shows "Immune") |
+| **Shard Rain (v27a)** | Every 6–9 s a red circle (radius 2.4) on the player for 1.2 s, ATK × 2.0 |
+| Immunities | Stun and freeze (shows "Immune"). It can be **Broken** (v27a): gauge 45, held 4 s |
 | Rewards | 2,600 Base EXP, 1,700 Job EXP, 60–100 Bytes (Lv 20 × 3–5, v24k), **Crystal Heart ×1–2**, Elite Core ×3, Gadolinium Ore ×5 |
 | Respawn | 120 s (**test value**, production should be much longer) |
 | Idle | Idle **never auto-targets the boss**. It is a hands-on fight. Auto-quest will target it if a quest asks for it |

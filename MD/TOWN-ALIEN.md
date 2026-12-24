@@ -16,7 +16,7 @@
   - **Cryo/O2 Cylinders (`barrel`) & Aerospace Cargo Containers (`crate`).**
   - **Solar Panel Arrays (`solar`), 6-Wheeled Planetary Rovers (`rover`), and Comms/Radar Towers (`dish`)** around the inner colony ring and buildings.
   - **Outer alien flora:** teal/purple/pink alien trees, glowing mushrooms, Rune Monoliths, Eye Stalks, Spore Pods, Tentacle Blooms, and Floating Crystal Rocks remain in the outer wild ring (>26–30 tiles from center) surrounding the settlement.
-- **Performance (v25b):** static building geometry, space-settlement props, and the Gadolinium Crystal dais are baked once into display-scaled offscreen sprite caches (`drawCached`), radial glows reuse a cached RGB sprite table (`glow`), static prop glows are pre-baked to minimize GPU composite-mode switches, NPC plates avoid `shadowBlur`, sky/vignette redraws are culled/cached, wanderer 2.5D looks are cached, and the minimap updates at 15 fps.
+- **Performance (v25b):** static building geometry, space-settlement props, and the Gadolinium Crystal monument (pit, crystal, front curb: `cry_back`, `cry_gem`, `cry_front`) are baked once into display-scaled offscreen sprite caches (`drawCached`), radial glows reuse a cached RGB sprite table (`glow`), static prop glows are pre-baked to minimize GPU composite-mode switches, NPC plates avoid `shadowBlur`, sky/vignette redraws are culled/cached, wanderer 2.5D looks are cached, and the minimap updates at 15 fps.
 - **Air:** glowing spores drift up across the screen while you are in town.
 
 ## 2. NPC spots (nothing may cover an NPC)

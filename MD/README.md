@@ -1,6 +1,6 @@
 # REO (Rare Earth Online): Docs Index
 
-> Synced with `index.html` v26e. Read `REO-INSTRUCTIONS.md` first; it is the rulebook.
+> Synced with `index.html` v27e. Read `REO-INSTRUCTIONS.md` first; it is the rulebook.
 
 ## Core
 | File | What it covers |
@@ -31,6 +31,7 @@
 | JOBS.md | Job tree, Archetype Trial, job change |
 | ARCHETYPES.md | Four archetype prototypes: skills, passives, auto stat build |
 | QUESTS.md | Quest list, hunts, main chapters, quest items |
+| AI-DROID.md | The AI-Droid that floats beside the player: art, size, position, halo colours, digging, the tent |
 | IDLE.md | Idle rules, offline rewards, VIP split |
 | ITEMS.md | Item types, consumables, sets, rolls, abilities |
 | EQUIPMENT-SLOTS.md | The 10 equipment slots and how to add new items |
@@ -50,6 +51,30 @@
 - Gates: Geosyncline needs Base Lv 25+ and CP 2,000+; Ruins needs Base Lv 30+ and CP 3,000+; Ashfall Ruins needs Base Lv 40+ and CP 6,000+.
 - Equipment: 12 gear types (14 worn positions) × 5 rarities × tiers (Beginner Lv 1 and 10; archetypes Lv 10–50 in steps of 10) = **1,320** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
+
+## Changes in v27e
+- **Smaller tent (NIIQ):** all 3 tents are now about as big as the small white dome house in town (about half of v27d) and take 3 x 3 tiles. Shadow, light, click area, door spot and blocked tiles follow (`AI-DROID.md`).
+
+## Changes in v27d
+- **AI-Droid jobs** (`AI-DROID.md`): right-click it (phones: long-press) for **Dig** and **Setup a tent**.
+- **Dig:** the halo turns into a drill and digs for ore tile by tile in rows (never random), in the fields, while the game is open. Name tag "{player}'s AI-Droid (Digging)".
+- **Setup a tent:** the halo turns into a tent; 3 designs, 8 multi-colour sets. Go in to rest: HP / SP recover 6x faster and monsters leave you alone. Decorating is for later.
+- **Art:** `node modular/slice-droid-fx.js` cuts the drill and the tents. New sounds `drill` and `tent`.
+
+## Changes in v27c
+- **AI-Droid** (new, `AI-DROID.md`): the player's assistant floats at the right of the player's head on every map, in all four hero styles. Its wing span equals the head's size (first built at 50%, doubled at NIIQ's request). It only keeps the player company for now; it has no assistant functions yet.
+- **Halo colour:** Settings > Graphic > **AI-Droid halo**, 8 colours (white is the default), with a preview. Saved as `S.droidHalo`.
+- **Art:** `node modular/slice-droid.js` cuts `modular/ai-droid/AI-Droid-Halo.png` into `modular/ai-droid/parts/droid.webp`.
+
+## Changes in v27b
+- **Gadolinium Crystal monument redrawn** (Map art: Current only, `GADOLINIUM.md` §1): the crystal now stands half dug out of a terraced pit in the middle of the plaza, with the old lifting masts, chains and harness kept as part of the monument. Position, blocked radius, quest and touch behaviour are unchanged. The crystal turns see-through while the player stands behind it.
+
+## Changes in v27a
+- **Active combat** (rules: `COMBAT-FORMULAS.md` §9). **Dodge** (Space or the dodge button, 2 charges); a dodge in the last 0.5 s of a red circle is a **Perfect Dodge** (slow motion, charge back, SP, 3 s Counter). Every monster has a **Break gauge**: fill it to cancel its skill and hold it (bosses too) while it takes ×1.4 damage.
+- **Every class has a 3-step basic chain**; the third hit (Finisher) shortens running cooldowns by 0.6 s and returns 2% Max SP.
+- **Skills reworked** (`SKILL-SPEC.md`): Timber!! has no cast; Logging is now an attack that spends logs (top damage 1,750% → 900% ATK, no buff to keep up); Gaslighting pulls a 5 × 5 pack together; Focusing is a short burst; Aim Strike leaves Marks that Aiming Shower sets off; spells react with Freeze / Petrifaction / Burning; Supporter basic hits leave Halos that Cloud Flare spends.
+- **Field 01–03 monsters each have one skill** with a red circle, so dodging starts at Lv 1. They still never attack first.
+- Idle uses the new skills and dodges 60% of circles (never a Perfect). CP goes up by about 5–35% at the same level and gear (Lv 10–38), so the CP gates of the later fields are a little easier to reach.
 
 ## Changes in v26e
 - **Smoother background map builds (Low-poly / Origami).** The build steps now yield by the number of pixels done instead of the number of rows, so one step rarely overruns the ~4 ms budget. In a headless test, steps longer than 8 ms fell from 57 to 9 (Field 01) and from 161 to 6 (Ashfall Ruins) per map; the total build time is about the same.

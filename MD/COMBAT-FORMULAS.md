@@ -27,9 +27,9 @@
 | Sitting | HP and SP regen × 3 while sitting (v20.1, see `UI-UX.md` §23) | |
 | Potion healing | Red: `120 × (1 + VIT×0.02)` · Blue: `60 × (1 + INT×0.01)` | iRO |
 
-Ranger (v21f): **Ranger Mastery** adds DEX +Lv and AGI +Lv to the stats and HIT +Lv; **Focusing** then multiplies DEX and AGI by 1.03–1.12 (floored) while it runs (`derive`, `p.focus`).
+Ranger (v21f): **Ranger Mastery** adds DEX +Lv and AGI +Lv to the stats and HIT +Lv; **Focusing** then multiplies DEX and AGI by 1.06–1.24 (floored, v27a) while it runs (`derive`, `p.focus`).
 
-Fighter (v22e): **Weapons Mastery** adds ATK +4 per level to `mastery`; **Shield Mastery** (while a shield is worn) adds STR +Lv and VIT +Lv to the stats, multiplies soft and hard DEF by `1 + 0.02 × Lv` and the attack delay by `1 + 0.02 × Lv`; **Forbear** (removed v22h) added MDEF +Lv%; **Logging** (v22h) hurls logs × (20–350%) ATK (2–5 logs) at a 5 × 5 square (physical, no crit, same formula as §2); **Gaslighting** lowers a monster's soft DEF by 10–55% and raises its ATK by 5–32% (`mprof()`); **Timber!!** adds its HIT bonus (+5 per level) to the hit formula below (`hitBonus`).
+Fighter (v22e): **Weapons Mastery** adds ATK +4 per level to `mastery`; **Shield Mastery** (while a shield is worn) adds STR +Lv and VIT +Lv to the stats, multiplies soft and hard DEF by `1 + 0.02 × Lv` and the attack delay by `1 + 0.02 × Lv`; **Forbear** (removed v22h) added MDEF +Lv%; **Logging** (v27a: an attack skill) hurls logs × (30–180%) ATK (up to 2–5 logs) at a 5 × 5 square (physical, no crit, same formula as §2); **Gaslighting** lowers a monster's soft DEF by 10–55% and raises its ATK by 5–32% (`mprof()`); **Timber!!** adds its HIT bonus (+5 per level) to the hit formula below (`hitBonus`).
 
 **Beginner splash (v23) and Hit & Slash (v24i).** A Beginner basic attack runs Hit, Hit, Slash with ratios `combo = [1, 1, 1.5]` (100%, 100%, 150% ATK; back to Hit after 2 s without a swing). A swing that lands also hits every other monster with `max(|dx|, |dy|) ≤ 2.5` from the target (5 × 5) for `0.6 ×` that swing (`ratio × combo × splash`: 60% ATK, or 90% on a Slash; cannot crit). The Slash is delivered by a dash through the target (v24j, positions only; the damage rule is the same). The simulator (`REOC.simulate`) plays the same combo and starts it again at each new target. Compared with v23 this is about +5–17% Beginner damage (simulator, 6 seeds, Lv 3–10, single and packs of 3). **Walk speed (v26b):** the player walks at 4.968 tiles/s (`PLAYER_SPEED`, was 4.32), × 1.25 with Accelerator, × 0.65 while Soaked.
 
@@ -70,6 +70,8 @@ Every skill can have up to four timing values. A value a skill does not state is
 - Cooldown and Global Delay both start when the cast **ends**.
 - Every spell's cast time is all VCT for now (FCT 0) until NIIQ sets FCT values.
 - Examples (VCT left): DEX 50 / INT 50 → 47%; DEX 99 / INT 1 → 39%; DEX 1 / INT 99 → 56%; DEX 150 / INT 230 → 0%.
+
+- v27a: Timber!!, Logging, Aim Strike and Aiming Shower have no cast either; Cloud Flare has VCT 0.4 s. A dodge cancels a cast and refunds its SP (§9).
 
 ## 3. Magic damage
 ```
@@ -184,7 +186,7 @@ Equipped gear feeds the same derivation as the base stats: weapon ATK adds to we
 Kills per hour now come from the same simulator, using the character's real stats, skills and map monsters (deaths included). Reward rules (80% / 100% / 120%, Token upgrades) are unchanged; see `IDLE.md`.
 
 ## Aggressive monsters, monster skills and debuffs (v19)
-- **Aggressive:** monsters with an aggro range (4.5–6.5 tiles, Elites +1) start chasing the player at ×1.6 speed and attack first. There is a 3 s grace after any map change. Field 01–03 monsters stay passive.
+- **Aggressive:** monsters with an aggro range (4.5–6.5 tiles, Elites +1) start chasing the player at ×1.6 speed and attack first. There is a 3 s grace after any map change. Field 01–03 monsters stay passive (since v27a they do use one skill each once they fight: §9).
 - **Monster skill:** a red circle marks the ground (around the monster, or on the player's position at cast time). After the wind-up (0.8–1.4 s) a player still inside takes `ATK × mult × U(0.9, 1.1) × (1 − hardDEF) − softDEF`. Skill tables are in `FIELD-GEOSYNCLINE.md` and `FIELD-RUINS.md`. Skills ignore the player's element and cannot miss.
 - **Burning:** `0.10 × monster ATK` per second for 4–6 s (stacks by taking the longer time and the higher damage). **Soaked:** movement speed ×0.65 for 4 s.
 - The simulator (`simulate`) still treats monsters as plain melee, so skills and debuffs are extra danger on top of the numbers in the balance tables.
@@ -192,3 +194,80 @@ Kills per hour now come from the same simulator, using the character's real stat
 - **Ranged monsters (v22, `MON.rng`):** stop at `rng` tiles and shoot; the hit (normal `monHit`: HIT vs FLEE, armor) lands when the projectile arrives (0.30 s arrow, 0.38 s orb) if the monster is still alive.
 - **Magic monster damage (v22, `MON.mag`, skills with `mg`):** never misses, ignores hard and soft DEF: `max(1, round(ATK × r × (1 − MDEF) − soft MDEF))`, r = U(0.85, 1.15) for basic hits and `mult × U(0.9, 1.1)` for skills (`magDmg`).
 - **Boss enrage (v22, `MON.enrage`):** below that share of max HP the boss attacks 1.3× faster, its slam cooldown is ×0.6 and its skill cooldowns tick 1.5× faster (Magma Gatekeeper: 30%).
+
+## 9. Active combat (v27a)
+Constants: `FIN`, `MK`, `RX`, `BRK`, `DG` in `REOC`.
+
+### Dodge (`DG`, `dodge()`)
+| | |
+|---|---|
+| Input | Space, or the dodge button. Fields only; nothing happens in town, while dead or in a dialog |
+| Charges | 2, one back every 3.2 s |
+| Move | 2.8 tiles in 0.2 s, stops at walls; no damage for 0.38 s |
+| Direction | the way you are walking (no target) → out of the red circle → away from the nearest attacker; turns if a wall is in the way |
+| Cancels | a cast (SP refunded), sitting, flinching |
+| **Perfect Dodge** | pressed inside a circle in its last 0.5 s (its rim turns gold): 0.45 s slow motion (off with reduced motion), the charge comes back, +8% Max SP, **Counter** 3 s: ×1.5 damage and ×2 Break |
+| Idle | reacts to 60% of circles, never a Perfect |
+
+### Break gauge (`BRK`, `addBreak()`)
+| | Normal | Elite | Boss |
+|---|---|---|---|
+| Gauge | 8 | 20 | 45 |
+| Broken for | 2.5 s | 3 s | 4 s |
+
+- A Broken monster loses the skill it was winding up ("INTERRUPTED!"), cannot move or attack (bosses too, unlike Stun) and takes **×1.4 damage**.
+- Every hit adds its weight, **×3 while the monster winds up a skill**. A multi-hit skill splits its weight over its hits. The gauge drains 2 per second after 5 s without a hit.
+- Each break makes an Elite's or boss's gauge ×1.25 bigger, up to ×2.
+
+| Weight | Hit |
+|---|---|
+| 1 | basic hit, Gaslighting |
+| 2 | Finisher, Aim Strike |
+| 3 | Timber!!, Fire Bolt, Freezer, Aiming Shower (+1 per Mark), Cloud Flare (+1 per Halo), Logging (+1 per log) |
+| 4 | Heavy Strike, Lightning Spear, Petrifaction, slam into a wall |
+| 6 | elemental reaction |
+
+### Basic chain and Finisher (`FIN`)
+| | Step 1 · 2 · 3 | Third step also |
+|---|---|---|
+| Beginner | 100 · 100 · 150% | dash (every step splashes, §1) |
+| Fighter | 90 · 90 · 140% | 50% splash on 3 × 3 |
+| Ranger, Spellcaster, Supporter without an Edict | 90 · 90 · 150% | |
+| Edict of Collapse / Radiance | 90 · 90 · 140% | |
+
+The % multiplies the class's own basic attack. A Finisher that hits takes **0.6 s off every running skill cooldown** and returns **2% Max SP**.
+
+### Marks and Halos (`MK`)
+Aim Strike leaves a **Mark**, a Supporter's basic hit leaves a **Halo**: at most 5 on a monster, gone after 12 s without a new one. Aiming Shower spends Marks (+35% damage each); Cloud Flare spends Halos (+20% damage and a heal of 1.5% Max HP each).
+
+### Elemental reactions (`RX`)
+| Reaction | Spell | On |
+|---|---|---|
+| Shatter | Wind | Freeze |
+| Magma Burst | Fire | Petrifaction |
+| Steam Burst | Water | Burning |
+
+`(2 + 0.4 × skill Lv) × MATK` on a 5 × 5 square. Each application of a status reacts once.
+
+### Monster skills in Fields 01–03 (`MSK`)
+| Skill | Used by | Circle | Wind-up | Damage | Cooldown | Range |
+|---|---|---|---|---|---|---|
+| Pounce | Lumite, Nebulite, Glacilite | on you, 1.4 | 1.1 s | ATK × 2.2 | 6–9 s | 5 |
+| Shell Spin | Crawlix, Shardback, Rimeback | round itself, 2.2 | 1.2 s | ATK × 2.3 | 7–10 s | 2.4 |
+| Piercing Gaze | Oculoth, Cryoculus, Magnoculus | on you, 1.7 | 1.1 s | ATK × 2.2 | 7–10 s | 7 |
+| Shard Rain | Gadolith (besides Crystal Slam) | on you, 2.4 | 1.2 s | ATK × 2.0 | 6–9 s | 9 |
+
+The first use comes 0.8–2.4 s into the fight (`first`), so a monster shows its skill before it dies.
+
+### Balance (simulator, 4 seeds, 240 s, no gear)
+CP, v26e → v27a:
+
+| | Lv 10 | Lv 20 | Lv 30 | Lv 38 |
+|---|---|---|---|---|
+| Beginner | 206 → 233 | 411 → 439 | 623 → 808 | 969 → 1,280 |
+| Fighter | 670 → 823 | 1,039 → 1,361 | 1,475 → 1,889 | 1,757 → 2,275 |
+| Ranger | 510 → 567 | 789 → 897 | 1,196 → 1,288 | 1,481 → 1,754 |
+| Spellcaster | 274 → 316 | 524 → 619 | 945 → 1,036 | 1,674 → 1,774 |
+| Supporter | 405 → 539 | 657 → 732 | 953 → 1,043 | 1,156 → 1,242 |
+
+The simulator plays the chain, marks, logs and reactions. It does **not** model Break, dodging, Counter or monster skills, so an active player does better than these numbers. ⚠ The CP gates (2,000 / 3,000 / 6,000) were not changed.
