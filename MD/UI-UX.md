@@ -14,7 +14,7 @@
 │ Idle panel   │   coords · channel · online        │ Minimap        │
 │              │                                    │ Quest tracker  │
 │                     (game world, player centered)                 │
-│ Chat (tabs)  │            Hotbar 1–0              │ Menu 4×2       │
+│ Chat (tabs)  │ Hotbar 1–3 rows + EXP bars · Idle  │ Menu 4×2       │
 └──────────────┴────────────────────────────────────┴───────────────┘
 ```
 
@@ -26,7 +26,7 @@
 │ Map banner          │ Quest tracker    │
 │        (game world, player centered)   │
 │ Chat ticker (tap to expand)            │
-│        Hotbar 5 × 2                    │
+│   Hotbar 5 × 2 (+ rows) + EXP bars     │
 ├ Bottom nav: menu icons ────────────────┤
 ```
 
@@ -42,7 +42,7 @@
 
 | Component | Contents |
 |---|---|
-| Player card | Portrait, name, **tier + class/job name**, Base Lv badge, **Job Lv**, HP / SP bars, **Base EXP bar, Job EXP bar** |
+| Player card | Portrait (no Lv badge since v27g), name, then one line with **tier, class/job name, Level** and **Job Lv** at the right end, HP / SP bars, CP, Bytes. Portrait layout: Level and Job Lv take a line of their own. **v27g:** the EXP bars are under the hotkey slots |
 | Wallet | Bytes, Tokens, Lanthanum with icons (see `ECONOMY.md`) |
 | CP | Shown on player card or character window |
 | Idle panel | Auto-hunt switch, session time, defeated count, EXP/h, materials/h, claim offline rewards |
@@ -50,7 +50,7 @@
 | Minimap | Whole map; dots: player (white/violet), NPC (gold), players (blue); click to walk |
 | Quest tracker | Title, objective, progress (e.g. “Job Lv 7 / 10”), **Go** button |
 | Chat | Tabs All / Party / Guild / System, Enter to focus, speech bubbles. Whispers show in All in pink |
-| Hotbar | 10 free slots, keys 1–0, cooldown overlay, SP cost; drag and drop (§25) |
+| Hotbar | 32 free slots in 3 rows (keys 1–0, Q–[, A–'), 1 to 3 rows shown with **TABS**; cooldown overlay, SP cost; drag and drop (§25). Base EXP and Job EXP bars under the slots (v27g, last section) |
 | Dodge button | Space or tap (v27a, last section) |
 | Menu | Character, Status, Bag, Skills, Quests, Social, Shop, Settings (+ Dungeons later). Social holds the Friends, Party and Guild tabs |
 | Windows | Centered, draggable in horizontal, Esc closes |
@@ -328,6 +328,8 @@ Shards: normal 22, Elite 38, boss 70 (half on Low graphics). All shards live in 
 
 ## 16. HUD changes in v19.1
 
+> **v27g:** part 1 is superseded: Dodge and Idle stand beside the hotkey panel, not inside it (last section).
+
 **1. Idle button inside the hotbar panel (landscape and portrait)**
 - The hotbar and the Idle button now share **one panel** (`#botC` carries the panel background; `#hotbar` itself has no background any more). A thin divider line separates the slots from Idle.
 - Landscape: one row, slots 1–0, divider, Idle. Idle is vertically centred, level with the slots.
@@ -397,7 +399,7 @@ These three windows, and the **Item Detail** window that opens from them, now us
 | Ignore DEF | Ignore Magic DEF |
 
 - **Placeholders:** Perfect Hit, Ignore DEF and Ignore Magic DEF have **no system yet** (nothing raises them), so they show `0%`; hovering says so. **Fixed Casting** and **Global Delay** show the gear reduction (`−x%`); no item gives it yet, so they read `0%` with the same hover note (v20.9). **Overload Rate** shows the base chance (= CRIT); each magic skill multiplies it by its own Overload rate (`COMBAT-FORMULAS.md` 3b).
-- **Removed from Status:** kills / deaths record, the EXP bars (the player card has them), weapon and armor type rows.
+- **Removed from Status:** kills / deaths record, the EXP bars (they are under the hotkey slots since v27g), weapon and armor type rows.
 
 **Inventory (440 px wide)**
 - Five tabs: **Usable · Equipments · Other · Quest · Cash** (selected tab blue). Rules in `ITEMS.md` (Inventory v19.2).
@@ -571,7 +573,7 @@ Simulated players: about a quarter already have a party and a third already have
 - **Character window:** a worn piece can be picked up.
 - **Hotkey slots:** a filled slot can be dragged.
 
-**Drop zones.** A drop zone is an element with `data-drop`. Today the hotkey bar is the only one (all 10 slots). A future trade or sell window adds its own entry to `DROP_ZONES`.
+**Drop zones.** A drop zone is an element with `data-drop`. Today the hotkey bar is the only one (every slot on screen; press TABS to show more rows). A future trade or sell window adds its own entry to `DROP_ZONES`.
 
 **What the hotkey bar accepts**
 
@@ -588,6 +590,7 @@ While a drag is over the bar, the slot under the pointer shows a **gold** ring w
 **Dropped outside any zone**
 - From the bag, the Skills window or a worn slot: **nothing happens.** The item or skill is not discarded, moved or changed.
 - From a hotkey slot: **only that slot is cleared.** The item or skill stays in the bag or in the Skills window.
+- **v27g:** a drop on the hotkey panel but not on a slot (a gap, TABS, the EXP bars) changes nothing.
 
 **Clicks.** A plain click or tap works as before (use the slot, open the bag cell). The click that ends a real drag does nothing.
 
@@ -844,7 +847,7 @@ In landscape the menu pages no longer open as separate windows. They open on one
 - **Item Info column shadow (NIIQ).** In the tablet's Inventory the Item Info column (`.tb-col`) had no card shadow, so its bottom edge looked unfinished next to the character card and the page card. It now uses the same `0 4px 0` shadow, top highlight and gradient as `.tb-main`, in light and dim. Checked in light (cream screen) and dim (night screen) with the stripe and arrows.
 
 ## v27a: active combat UI
-- **Dodge button** (`#dodgeBtn`): blue, two pips = charges, a sweep for the next charge, grey in town. Its border pulses gold while a red circle is on you. Desktop and tablet: beside Idle in the hotbar panel. Portrait: above Idle. **Phone landscape: at the left thumb, above Chat** (54 px), because the menu tablet covers the right end of the bar.
+- **Dodge button** (`#dodgeBtn`): blue, two pips = charges, a sweep for the next charge, grey in town. Its border pulses gold while a red circle is on you. Desktop: beside Idle, to the right of the hotkey panel. Portrait: above Idle. **Phone landscape: at the left thumb, above Chat** (54 px), because the menu tablet covers the right end of the bar.
 - **Red circles:** the rim turns solid gold for the last 0.5 s, the Perfect Dodge window. A Perfect shows "PERFECT!", a gold ring and slow motion (none with reduced motion).
 - **First circle:** one tip per character says how to dodge (Space or the button, by input type).
 - **Break gauge:** a thin gold bar under a monster's HP bar once it has been hit; "BREAK!" (or "INTERRUPTED!") and stars when it is full. The target panel shows a Broken chip with the time left.
@@ -856,3 +859,15 @@ In landscape the menu pages no longer open as separate windows. They open on one
 
 ## v27d: tent window
 - **Setup a tent** (`WIN.tent`, 440 x 600): preview (`#tentPrev`), 3 design buttons with their own small previews in the chosen colours, 8 colour sets shown as six-colour strips (4 x 2), then **Set up here** or **Pack up the tent**. Choices apply at once, also to a tent that is standing. Drawn by `tentPrev()` from `DROID.prev()`.
+
+## v27g: hotkey rows and EXP bars (NIIQ)
+- **Rows.** The bar has 32 free slots in three rows, from the bottom up: `1`–`0` (10 slots + the TABS key), `Q`–`[` (11), `A`–`'` (11). New rows appear on top; the number row never moves.
+- **TABS** (`#hotTabs`): each press shows 1/3 → 2/3 → ALL → 1/3. The choice is saved (`S.hotRows`, default 1).
+- **Hidden rows** keep their skills and items, but their keys do nothing until the row is shown. Idle and auto-potion read every slot, hidden or not.
+- **Keys** are read by position (`KeyboardEvent.code`), so they work with a Thai or Japanese layout. Ctrl / Alt / Cmd combinations stay with the browser. `M` is still the World Map.
+- **Slot size** `--sl` (set in `layout()`): 46 px on desktop, 40 px on compact landscape, 36 px under 812 px wide, 44 px in portrait (less on phones narrower than 356 px).
+- **Portrait:** the number row stays 5 × 2 with a tall TABS key in a 6th column; each added row takes two lines of 6.
+- **EXP bars** (`#xpRow`): Base EXP (gold) and Job EXP (green, with `Job Lv / cap`) side by side under the slots, percentage with 3 decimals, `MAX` at the Job cap. Colours, the same in Light and Dim: solid indigo track `#34375f`, deep gold fill `#dd8c0c → #ad6200`, deep green fill `#22a868 → #117043`, white text with a dark outline, so the numbers read on the fill and on the empty part.
+- **Dodge and Idle** (`#actC`) stand to the right of the panel, level with the bottom row (portrait: Dodge above Idle; phone landscape: Dodge stays at the left thumb).
+- **Bar height** is published as `--hbh` on `#stage` (a `ResizeObserver` on `#hotWrap`). Anything placed above the bar must use it, never a fixed number: today the NPC dialog, the status bar, the tablet, and in portrait the chat, the monster panel and the announcement.
+- **Open chat** in wide landscape narrows (360 → 280 px) so it does not slide under the bar.

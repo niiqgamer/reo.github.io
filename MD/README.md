@@ -1,6 +1,6 @@
 # REO (Rare Earth Online): Docs Index
 
-> Synced with `index.html` v27f. Read `REO-INSTRUCTIONS.md` first; it is the rulebook.
+> Synced with `index.html` v27g. Read `REO-INSTRUCTIONS.md` first; it is the rulebook.
 
 ## Core
 | File | What it covers |
@@ -51,6 +51,12 @@
 - Gates: Geosyncline needs Base Lv 25+ and CP 2,000+; Ruins needs Base Lv 30+ and CP 3,000+; Ashfall Ruins needs Base Lv 40+ and CP 6,000+.
 - Equipment: 12 gear types (14 worn positions) × 5 rarities × tiers (Beginner Lv 1 and 10; archetypes Lv 10–50 in steps of 10) = **1,320** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
+
+## Changes in v27g
+- **Hotkey rows (NIIQ):** the hotkey bar can show 1, 2 or 3 rows. The new **TABS** key at the end of the number row switches 1/3 → 2/3 → ALL; rows are added on top: 1–0, then Q–[, then A–' (32 slots). Slot size and colours are unchanged, only phones in landscape go from 40 to 36 px to fit the extra column. Old saves keep their 10 slots (`UI-UX.md` "v27g").
+- **EXP bars moved:** Base EXP and Job EXP are now under the hotkey slots (3 decimals, Job Lv on the left) and no longer on the player card. Deeper fills, a solid dark track and outlined text keep the numbers readable in Light and Dim.
+- **Player card layout (NIIQ):** the name has its own line; under it tier, class, Level, and Job Lv at the right end. The Lv badge under the avatar is gone.
+- **Dodge and Idle** stand beside the hotkey panel instead of inside it, level with the bottom row. The tablet, NPC dialog, portrait chat, monster panel and announcement follow the height of the bar.
 
 ## Changes in v27f
 - **Digging sound:** the AI-Droid's drill now plays NIIQ's recorded loop (`sounds/REO_Roadbreaker_Drill_Loop.mp3`) instead of the generated buzz: only while it drills, softer with distance (`AUDIO.md` §3.1). `node sounds/embed.js` puts the file into `index.html`.
