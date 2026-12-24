@@ -61,10 +61,15 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent2);outlin
 #pc{display:flex;gap:11px;padding:10px 12px 10px 10px}
 .pc-av{position:relative;width:64px;height:64px;flex:none}
 .pc-av canvas{width:100%;height:100%;border-radius:50%;border:2px solid var(--gold2);background:radial-gradient(circle at 40% 30%,#e3dcff,#5a49b8);display:block}
-.lvbadge{position:absolute;bottom:-5px;left:50%;transform:translateX(-50%);background:linear-gradient(#f6dc8c,#c6912f);color:#3a2508;font-size:11px;font-weight:600;padding:0 8px;border-radius:10px;white-space:nowrap;border:1px solid rgba(80,50,10,.35)}
 .pc-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
-.pc-name{display:flex;align-items:baseline;gap:7px;font-weight:600;font-size:15px;line-height:1.2}
-.job{font-size:12px;font-weight:400;color:var(--ink2)}
+.pc-name{font-weight:600;font-size:15px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* v27g: second line = tier, class, Base Level, and Job Lv at the right end */
+.pc-meta{display:flex;align-items:center;gap:7px;font-size:12px;line-height:16px;color:var(--ink2);white-space:nowrap}
+.pc-meta .job{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.pc-meta span{flex:none}.pc-meta .job{flex:0 1 auto}
+.pc-meta .jl{margin-left:auto}
+.P .pc-meta{flex-wrap:wrap;gap:1px 6px;font-size:11px;line-height:15px}.P .pc-meta .job{flex:1 1 calc(100% - 34px);width:0}   /* the portrait card is narrow: Level and Job Lv take a line of their own */
+@media (max-width:350px){.P .pc-meta{font-size:10px;column-gap:4px}.P .sc-isl em{display:none}}
 .bar{position:relative;height:13px;border-radius:7px;background:rgba(10,10,30,.28);overflow:hidden}
 .bar i{position:absolute;left:0;top:0;bottom:0;width:100%;border-radius:7px;transition:width .35s}
 .bar.hp i{background:linear-gradient(#ff95a0,#d3304a)}
@@ -133,7 +138,6 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent2);outlin
 
 /* hotbar */
 #botC{bottom:12px;left:50%;transform:translateX(-50%)}
-#hotbar{display:flex;gap:5px;padding:7px;border-radius:14px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .slot{position:relative;width:46px;height:46px;border-radius:10px;border:1px solid var(--slotb);background:var(--slot);display:grid;place-items:center;cursor:pointer;overflow:hidden;padding:0;transition:transform .08s}
 .slot .ic{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;background:var(--c);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -3px 6px rgba(0,0,0,.22)}
 .slot svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
@@ -207,8 +211,6 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 @keyframes tout{to{opacity:0;transform:translateY(-10px)}}
 
 /* compact landscape */
-.L.cmp .slot{width:42px;height:42px}
-.L.cmp .slot .ic{width:31px;height:31px}
 .L.cmp #menu{grid-template-columns:repeat(3,42px)}
 .L.cmp .mb{width:42px;height:42px}
 .L.cmp .mb span{display:none}
@@ -244,16 +246,13 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 .P .mb{width:auto;height:52px;background:none;border:0}
 .P .mb span{font-size:9.5px;max-width:100%}
 .P #botC{bottom:70px}
-.P #hotbar{display:grid;grid-template-columns:repeat(5,44px);gap:5px;padding:6px}
-.P .slot{width:44px;height:44px}
-.P .slot .ic{width:32px;height:32px}
 .P .c-in input{font-size:16px}
 .P #dlg{bottom:186px}
 .dlg-open #botL{opacity:0;pointer-events:none}
 .dlg-open #botL *{pointer-events:none}
 @media (prefers-reduced-motion:reduce){.toast{animation:none}}
 /* ---- v2 additions ---- */
-.pc-name .tier{font-size:10px;font-weight:600;padding:0 6px;border-radius:6px;background:var(--accent);color:#fff;line-height:16px}
+.pc-meta .tier{font-size:10px;font-weight:600;padding:0 6px;border-radius:6px;background:var(--accent);color:#fff;line-height:16px}
 .bar.jexp i{background:linear-gradient(#a6f0c6,#2a9e63)}
 .bar span em{font-style:normal}
 .wallet{display:flex;align-items:center;gap:10px;font-size:11.5px;color:var(--ink2);flex-wrap:wrap;margin-top:1px}
@@ -388,7 +387,7 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 #errBox #errMsg{color:var(--ink2);word-break:break-word}
 #errBox div{display:flex;gap:6px;justify-content:flex-end}
 @media (pointer:coarse){
-  .panel,#hotbar,#menu,.chat-pill,#mobBar{-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+  .panel,#hotWrap,#menu,.chat-pill,#mobBar{-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
   :root{--panel:rgba(250,248,244,.96)}
 }
 @media (pointer:coarse) and (prefers-color-scheme:dark){:root:not([data-theme="light"]){--panel:rgba(18,20,38,.94)}}
@@ -1245,7 +1244,6 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 #claimBtn{display:none;pointer-events:auto}
 #claimBtn.has{display:block;width:100%;padding:5px 8px;font-size:11.5px}
 .cmp #botC{left:128px;transform:none}
-.cmp #hotbar .slot{width:40px;height:40px}.cmp #hotbar .slot .ic{width:30px;height:30px}
 .cmp #idleDock .idle-btn{min-width:118px}
 .P #botC{bottom:70px;left:auto;right:8px;transform:none;gap:8px}
 .P #idleDock .id-row{flex-direction:column}
@@ -1475,7 +1473,7 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 .P .pad-top,.P .pad-line,.P #pad::before,.P #pad::after,.P .pad-scr::after{display:none}
 .P #pad #menu{background:var(--panel);border:1px solid var(--line);border-bottom:0;box-shadow:var(--shadow);border-radius:16px 16px 0 0;padding:4px 4px 6px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 /* ---- tablet windows (v23i, test): in landscape the menu windows open on a big tablet held in both hands ---- */
-#wins.tablet{z-index:40;pointer-events:auto;background:rgba(16,12,44,.36);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:tabBgIn .25s ease both;padding:8px 0 76px}
+#wins.tablet{z-index:40;pointer-events:auto;background:rgba(16,12,44,.36);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:tabBgIn .25s ease both;padding:8px 0 min(calc(var(--hbh,81px) + 20px),max(101px,calc(var(--sh,100vh) - 460px)))}   /* the tablet ends above the hotkey bar, however many rows it shows, but keeps about 450 px on low screens */
 #wins.warm{pointer-events:none !important}   /* v25u: tabWarm() */
 #loader.warm{--v:linear-gradient(var(--panel2),var(--panel2));background:var(--v),var(--v),var(--v),var(--v)}   /* the veil is solid while the tablet is prepared behind it (stacked see-through layers: behind a truly opaque one the browser would skip drawing the tablet) */
 #wins.tablet.closing{animation:tabBgOut .3s ease .6s both;pointer-events:none}
@@ -2016,17 +2014,43 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 .P.dlg-open #mobC{opacity:0}
 
 /* ---- v19.1 HUD: idle inside the hotbar panel, cycle-arrow idling motion, portrait monster panel centred, portrait announcement at the bottom ---- */
-/* 1) one panel holds the hotbar and the Idle button, so Idle sits on the same plane as the slots */
-#botC{padding:7px;gap:9px;align-items:center;border-radius:14px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);pointer-events:auto}
-#botC #hotbar{padding:0;background:none;border:0;border-radius:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+/* 1) v27g: one panel (#hotWrap) holds the hotkey rows and, under them, the Base EXP and Job EXP bars. Dodge and Idle stand beside it, level with the
+   bottom row, so they stay put when rows are added on top. --sl = slot size (set in layout()), --hbh = height of the panel (hotSize) */
+#botC{padding:0;gap:9px;align-items:flex-end;pointer-events:none}
+#hotWrap{display:flex;flex-direction:column;gap:5px;padding:7px;border-radius:14px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);pointer-events:auto}
+#hotbar{display:flex;flex-direction:column;gap:5px}
+.hrow{display:grid;grid-template-columns:repeat(11,var(--sl,46px));gap:5px}
+#hotbar .slot{width:var(--sl,46px);height:var(--sl,46px)}
+#hotbar .slot .ic{width:calc(var(--sl,46px) - 12px);height:calc(var(--sl,46px) - 12px)}
+#hotTabs{padding:0;border-radius:10px;border:1px solid var(--accent);background:var(--accent);color:#fff;font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.05;cursor:pointer;transition:transform .08s;touch-action:manipulation}
+#hotTabs em{font-style:normal;font-size:9px;font-weight:600;letter-spacing:.03em}
+#hotTabs b{font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums}
+#hotTabs:hover{filter:brightness(1.1)}#hotTabs:active{transform:scale(.93)}
+#xpRow{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+/* v27g colours: a solid indigo track, deep fills and outlined white text, so the numbers read on the fill and on the empty part, in Light and in Dim */
+#xpRow .bar{height:14px;background:#34375f;box-shadow:0 0 0 1px var(--slotb)}
+#xpRow .exp i{background:linear-gradient(#dd8c0c,#ad6200)}
+#xpRow .jexp i{background:linear-gradient(#22a868,#117043)}
+#xpRow .bar span{justify-content:flex-start;font-size:10px;line-height:14px;padding:0 7px;text-shadow:0 1px 1px #1a1436,0 -1px 1px #1a1436,1px 0 1px #1a1436,-1px 0 1px #1a1436}
+#xpRow .bar b{position:absolute;left:0;right:0;text-align:center;font-weight:600;font-size:10.5px}
 #idleDock{position:static}
-#idleDock .id-row::before{content:"";position:absolute;left:-5px;top:5px;bottom:5px;width:1px;background:var(--line);pointer-events:none}
 .idle-cfg{top:-7px;right:-7px}
 #claimBtn.has{right:0;bottom:calc(100% + 8px)}
-.P #botC{left:50%;right:auto;transform:translateX(-50%);padding:6px;gap:9px;align-items:flex-end}
-@media (pointer:coarse){#botC{-webkit-backdrop-filter:none !important;backdrop-filter:none !important}}
+.L #dlg{bottom:calc(var(--hbh,81px) + 20px)}
+.L #stBar{bottom:calc(var(--hbh,81px) + 30px)}
+.L:not(.cmp) #botL.cm-norm{width:clamp(280px,calc(50% - 354px),360px)}   /* the open chat never slides under the bar */
+/* portrait: slots 1-0 as 5 x 2 with a tall TABS key beside them; an added row of 11 takes two lines of 6 */
+.P #botC{left:50%;right:auto;transform:translateX(-50%);padding:0;gap:6px;align-items:flex-end}
+.P #hotWrap{padding:6px;gap:4px}
+.P #hotbar,.P .hrow{gap:4px}
+.P .hrow{grid-template-columns:repeat(6,var(--sl,44px))}
+.P #hotTabs{grid-column:6;grid-row:1/span 2}
+.P #xpRow{gap:5px}
+.P #dlg,.P #botL.cm-norm{bottom:calc(var(--hbh,121px) + 76px)}
+.P #botL.cm-min{bottom:calc(var(--hbh,121px) + 74px)}
+@media (pointer:coarse){#hotWrap{-webkit-backdrop-filter:none !important;backdrop-filter:none !important}}
 /* v27a dodge button: beside Idle in landscape, above it in portrait; two pips = charges, the sweep = the next charge; gold pulse = a red circle is on you */
-#actC{display:flex;align-items:center;gap:9px}.P #actC{flex-direction:column}
+#actC{display:flex;align-items:center;gap:9px;height:calc(var(--sl,46px) + 35px);flex:none}.P #actC{flex-direction:column;justify-content:flex-end;height:auto;padding-bottom:7px}
 .L.cmp #dodgeBtn{position:absolute;left:-116px;bottom:52px;width:54px;height:54px}   /* phone landscape: under the left thumb, above Chat; the tablet covers the right end of the bar */
 #dodgeBtn{position:relative;width:46px;height:46px;flex:none;padding:0;border-radius:11px;border:1.5px solid #bdefff;overflow:hidden;cursor:pointer;color:#fff;font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:none;user-select:none;-webkit-user-select:none;
  background:linear-gradient(160deg,#6fd6ff,#1d78d6 60%,#124a9a);box-shadow:0 3px 10px rgba(30,120,220,.45),inset 0 1px 0 rgba(255,255,255,.5)}
@@ -2048,9 +2072,9 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 @media (prefers-reduced-motion:reduce){#idleDock .ib-cyc{animation-duration:4s}#idleDock.on .idle-btn{animation:none}}
 .cmp #idleDock .ib-cyc{width:21px;height:21px}
 /* 3) portrait monster panel: centred on the screen, same centre line as the hotbar panel */
-.P #mobC{left:50%;right:auto;transform:translateX(-50%);bottom:188px}
+.P #mobC{left:50%;right:auto;transform:translateX(-50%);bottom:calc(var(--hbh,121px) + 77px)}
 /* 4) portrait announcement: low on the screen, above the monster panel, full width so it does not squeeze into a tall oval */
-.P #announce{top:auto;bottom:250px;left:8px;right:8px;max-width:none;transform:translateY(16px);border-radius:16px;padding:8px 14px 8px 10px}
+.P #announce{top:auto;bottom:calc(var(--hbh,121px) + 139px);left:8px;right:8px;max-width:none;transform:translateY(16px);border-radius:16px;padding:8px 14px 8px 10px}
 .P #announce.on{transform:translateY(0)}
 .P #topC.down{transform:none}
 /* ==== v19.2 light windows: Character / Status / Inventory / Item detail (after the user's reference image) ====
@@ -2436,7 +2460,7 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 .si-tb td:last-child{border-radius:0 9px 9px 0}
 .si-tb tr.on td{background:color-mix(in srgb,var(--ac) 14%,var(--w-card))}
 svg.ski{fill:none!important;stroke:#1b2030!important;stroke-width:1.6!important;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
-.slot .ski{width:32px;height:32px}.L.cmp .slot .ski,.cmp #hotbar .slot .ski{width:28px;height:28px}.dnd-ghost .ic svg.ski{width:32px;height:32px}.dot svg.ski{width:28px;height:28px}
+.slot .ski{width:32px;height:32px}.cmp #hotbar .slot .ski{width:calc(var(--sl) - 12px);height:calc(var(--sl) - 12px)}.dnd-ghost .ic svg.ski{width:32px;height:32px}.dot svg.ski{width:28px;height:28px}
 .ctx-soon{font-size:10px;font-weight:600;padding:1px 7px;border-radius:8px;background:rgba(154,110,24,.16);color:var(--gold)}
 #wsp{position:absolute;z-index:11;right:16px;top:30%;width:min(300px,calc(100% - 32px));height:300px;display:flex;flex-direction:column;border-radius:14px;overflow:hidden;pointer-events:auto}
 .wsp-h{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 12px;border-bottom:1px solid var(--line);cursor:move;touch-action:none;font-weight:600;font-size:13.5px}
@@ -2497,13 +2521,12 @@ svg.ski{fill:none!important;stroke:#1b2030!important;stroke-width:1.6!important;
       <div id="topL">
         <div id="pc" class="panel">
           <div class="pc-top">
-            <div class="pc-av"><canvas id="av" width="128" height="128"></canvas><span class="lvbadge">Lv <b id="lv">1</b></span></div>
+            <div class="pc-av"><canvas id="av" width="128" height="128"></canvas></div>
             <div class="pc-main">
-              <div class="pc-name"><span id="pname">Arin</span><span class="tier" id="pcTier">C0</span><span class="job" id="pcJob"></span></div>
+              <div class="pc-name" id="pname">Arin</div>
+              <div class="pc-meta"><span class="tier" id="pcTier">C0</span><span class="job" id="pcJob"></span><span id="pcLv"></span><span class="jl" id="pcJlv"></span></div>
               <div class="bar hp"><i id="hpF"></i><span><em>HP</em><b id="hpT"></b></span></div>
               <div class="bar sp"><i id="spF"></i><span><em>SP</em><b id="spT"></b></span></div>
-              <div class="bar exp"><i id="exF"></i><span><em>Base</em><b id="exT"></b></span></div>
-              <div class="bar jexp"><i id="jxF"></i><span><em>Job <span id="jlv">1</span>/<span id="jcap">10</span></em><b id="jxT"></b></span></div>
             </div>
           </div>
           <div class="pc-foot"><span class="cp-isl">CP <b id="cpV">0</b></span><span class="sc-isl" title="Bytes"><i></i><b id="wSc">0</b><em id="scLbl">Bytes</em></span></div>
@@ -2548,7 +2571,7 @@ svg.ski{fill:none!important;stroke:#1b2030!important;stroke-width:1.6!important;
         </div>
       </div>
 
-      <div id="botC"><div id="hotbar"></div><div id="actC"><button id="dodgeBtn" class="off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5l7 7-7 7M6 5l7 7-7 7"/></svg><b></b><span><i></i><i></i></span></button><div id="idleDock"><button id="claimBtn" class="btn gold"></button><div class="id-row"><button id="idleBtn" class="idle-btn" aria-pressed="false"></button><button id="idleCfg" class="idle-cfg" aria-label="Idle settings"><svg viewBox="0 0 24 24"><g fill="currentColor"><circle cx="12" cy="12" r="6.3"/><rect x="10.4" y="1.6" width="3.2" height="5.2" rx="1" transform="rotate(0 12 12)"/><rect x="10.4" y="1.6" width="3.2" height="5.2" rx="1" transform="rotate(45 12 12)"/><rect x="10.4" y="1.6" width="3.2" height="5.2" rx="1" transform="rotate(90 12 12)"/><rect x="10.4" y="1.6" width="3.2" height="5.2" rx="1" transform="rotate(135 12 12)"/><rect x="10.4" y="1.6" width="3.2" height="5.2" rx="1" transform="rotate(180 12 12)"/><rect x="10.4" y="1.6" width="3.2" height="5.2" rx="1" transform="rotate(225 12 12)"/><rect x="10.4" y="1.6" width="3.2" height="5.2" rx="1" transform="rotate(270 12 12)"/><rect x="10.4" y="1.6" width="3.2" height="5.2" rx="1" transform="rotate(315 12 12)"/></g><circle cx="12" cy="12" r="2.7" fill="var(--gbg,#16207a)"/></svg></button></div></div></div></div>
+      <div id="botC"><div id="hotWrap"><div id="hotbar"></div><div id="xpRow"><div class="bar exp"><i id="exF"></i><span><em id="exL"></em><b id="exT"></b></span></div><div class="bar jexp"><i id="jxF"></i><span><em id="jxL"></em><b id="jxT"></b></span></div></div></div><div id="actC"><button id="dodgeBtn" class="off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5l7 7-7 7M6 5l7 7-7 7"/></svg><b></b><span><i></i><i></i></span></button><div id="idleDock"><button id="claimBtn" class="btn gold"></button><div class="id-row"><button id="idleBtn" class="idle-btn" aria-pressed="false"></button><button id="idleCfg" class="idle-cfg" aria-label="Idle settings"><svg viewBox="0 0 24 24"><g fill="currentColor"><circle cx="12" cy="12" r="6.3"/><rect x="10.4" y="1.6" width="3.2" height="5.2" rx="1" transform="rotate(0 12 12)"/><rect x="10.4" y="1.6" width="3.2" height="5.2" rx="1" transform="rotate(45 12 12)"/><rect x="10.4" y="1.6" width="3.2" height="5.2" rx="1" transform="rotate(90 12 12)"/><rect x="10.4" y="1.6" width="3.2" height="5.2" rx="1" transform="rotate(135 12 12)"/><rect x="10.4" y="1.6" width="3.2" height="5.2" rx="1" transform="rotate(180 12 12)"/><rect x="10.4" y="1.6" width="3.2" height="5.2" rx="1" transform="rotate(225 12 12)"/><rect x="10.4" y="1.6" width="3.2" height="5.2" rx="1" transform="rotate(270 12 12)"/><rect x="10.4" y="1.6" width="3.2" height="5.2" rx="1" transform="rotate(315 12 12)"/></g><circle cx="12" cy="12" r="2.7" fill="var(--gbg,#16207a)"/></svg></button></div></div></div></div>
 
       <div id="botR"><button id="menuTog" class="menu-tog" aria-label="Menu"></button><div id="pad"><div class="pad-scr"><div class="pad-top"><b id="padName"></b><span><i id="padClock"></i><em class="pad-bat"></em></span></div><div id="menu"></div><span class="pad-line"></span></div></div></div>
 
@@ -5000,6 +5023,8 @@ let lang=(window.REO_AUTH&&window.REO_AUTH.lang)||"th";
 {const L={"fx_buff": ["Buff", "บัฟ", "バフ"], "fx_debuff": ["Debuff", "ดีบัฟ", "デバフ"], "fx_left": ["{s} left", "เหลือ {s}", "残り {s}"], "fx_fb_d": ["Physical hits do not make you flinch. MDEF up.", "โดนโจมตีกายภาพแล้วไม่ชะงัก · MDEF เพิ่มขึ้น", "物理攻撃で怯まない。MDEF上昇。"], "fx_fb_hits": ["{n} hits left", "รับได้อีก {n} ครั้ง", "あと {n} 回"], "mst_stun": ["Stun", "Stun (มึนงง)", "スタン"], "mst_stun_d": ["Cannot move or attack.", "ขยับและโจมตีไม่ได้", "移動・攻撃できない。"], "mst_frz": ["Freeze", "Freeze (แช่แข็ง)", "凍結"], "mst_frz_d": ["Frozen in place; takes +50% Wind damage.", "ถูกแช่แข็งอยู่กับที่ · โดนธาตุลม +50%", "その場で凍結。風属性ダメージ+50%。"], "mst_ptr": ["Petrifaction", "Petrifaction (กลายเป็นหิน)", "石化"], "mst_ptr_d": ["Turned to stone; takes +50% Fire damage.", "กลายเป็นหินอยู่กับที่ · โดนธาตุไฟ +50%", "石になって動けない。火属性ダメージ+50%。"], "mst_brn": ["Burning", "Burning (ติดไฟ)", "炎上"], "mst_brn_d": ["Burns for 10% MATK Fire every second; takes +50% Water damage.", "ไหม้ 10% MATK ธาตุไฟทุกวินาที · โดนธาตุน้ำ +50%", "毎秒MATK10%の火属性ダメージ。水属性ダメージ+50%。"], "mst_gas": ["Gaslighting", "Gaslighting (โดนปั่นหัว)", "ガスライティング"], "mst_gas_d": ["Turned on the Fighter: soft DEF down, ATK up.", "หันมาสนใจผู้ใช้ · Def จาก VIT ลดลง · พลังโจมตีเพิ่มขึ้น", "術者に引き寄せられる：VITのDEF低下、攻撃力上昇。"]};for(const k in L){D.en[k]=L[k][0];D.th[k]=L[k][1];D.jp[k]=L[k][2]}}
 /* v22i Archetype Supporter skills (SKILL-SPEC.md §3v-3ab): text */
 {const L={"ty_SUPPORT": ["Support · 1–9 tiles", "สนับสนุน · 1–9 ช่อง", "支援 · 1–9マス"], "mech_supporter": ["Edicts and blessings: pick one Edict — Collapse (melee hits that use MATK, +50% attack speed) or Radiance (Holy light from up to 9 tiles). Heal, Accelerator and Star Bless also reach your party in a 7 × 7 area.", "ศาสตร์และพร: เลือก Edict ได้หนึ่งทาง — Collapse (โจมตีกายภาพระยะใกล้ด้วยพลัง MATK ตีเร็วขึ้น 50%) หรือ Radiance (ยิงแสงธาตุ Holy ได้ไกล 9 ช่อง) · Heal, Accelerator และ Star Bless ส่งถึงปาร์ตี้ในระยะ 7x7 ด้วย", "勅令と祝福：勅令はどちらか一つ — コラプス（魔法攻撃力で殴る近接物理、攻撃速度+50%）かレディアンス（9マス先まで届く聖属性の光）。ヒール、アクセラレーター、スターブレスは7×7内のパーティーにも届きます。"], "helper_i4": ["Supporters keep the party alive and fast: Heal, Accelerator and Star Bless reach everyone in a 7 × 7 area, Cloud Flare rains holy light, and an Edict decides whether you fight up close or from afar.", "Supporter ดูแลปาร์ตี้ให้รอดและเร็ว: Heal, Accelerator และ Star Bless ส่งถึงทุกคนในระยะ 7x7 · Cloud Flare สาดลำแสงศักดิ์สิทธิ์ลงมา และ Edict เป็นตัวเลือกว่าจะสู้ระยะใกล้หรือระยะไกล", "サポーターはパーティーを生かし、速くします。ヒール、アクセラレーター、スターブレスは7×7内の全員に届き、クラウドフレアは聖なる光を降らせ、勅令で近接か遠距離かが決まります。"], "sk_edict_collapse": ["Edict of Collapse", "Edict of Collapse", "エディクト・オブ・コラプス"], "skd_edict_collapse": ["Study this art and you fight mainly with close physical blows, their power drawn from MATK. Basic attacks turn MATK into ATK, and attack speed +50%. Cannot be learned together with Edict of Radiance.", "เมื่อศึกษาศาสตร์นี้ จะใช้การโจมตีกายภาพระยะใกล้เป็นหลัก โดยคิดความเสียหายจาก MATK เมื่อโจมตีธรรมดาจะแปลง MATK ให้เป็น ATK และเพิ่มความเร็วในการโจมตี 50% ไม่สามารถเรียน Edict of Radiance คู่กันได้", "この術を学ぶと、近接の物理攻撃が主になり、ダメージは魔法攻撃力から計算されます。通常攻撃は魔法攻撃力を攻撃力に変え、攻撃速度+50%。エディクト・オブ・レディアンスとは同時に習得できません。"], "sk_edict_radiance": ["Edict of Radiance", "Edict of Radiance", "エディクト・オブ・レディアンス"], "skd_edict_radiance": ["Study this art and you fight mainly with magic from 1–9 tiles away. Basic attacks release Radiance at the target: Holy magic, 100% MATK. Cannot be learned together with Edict of Collapse.", "เมื่อศึกษาศาสตร์นี้ จะใช้การโจมตีเวทย์ ระยะ 1-9 ช่องเป็นหลัก เมื่อโจมตีธรรมดาจะปล่อย Radiance ออกไปโจมตีเป้าหมายด้วยเวทมนตร์ธาตุ Holy, MATK 100% ไม่สามารถเรียน Edict of Collapse คู่กันได้", "この術を学ぶと、1–9マスの魔法攻撃が主になります。通常攻撃でレディアンスを放ち、対象に聖属性魔法、魔法攻撃力100%。エディクト・オブ・コラプスとは同時に習得できません。"], "skd_heal": ["Pray and restore the HP of yourself and your party members within 7 × 7 with holy light. Recovery Effect +1% per level.", "สวดภาวนา ฟื้นคืนพลังชีวิตให้ตัวเองและพวกพ้องในปาร์ตี้ในระยะ 7x7 ด้วยพลังแห่งแสงศักดิ์สิทธิ์ Recovery Effect +1% ต่อเลเวล", "祈りを捧げ、聖なる光で自分と7×7内のパーティーメンバーのHPを回復します。回復効果 +1%／レベル。"], "sk_teleport": ["Teleport", "Teleport", "テレポート"], "skd_teleport": ["Learn the art of moving your own atoms to another place. Lv 1: a random spot on this map. Lv 2: back to the safe area of the nearest town. Put Lv 1 and Lv 2 on separate hotkeys to use both.", "เรียนรู้ศาสตร์ของการเคลื่อนย้ายอะตอมของตัวเองไปสู่พื้นที่อื่น Lv 1: ไปอีกจุดหนึ่งภายในแผนที่นั้น ๆ แบบสุ่ม · Lv 2: กลับไปยังพื้นที่ปลอดภัยในเมืองที่ใกล้เคียงที่สุด (วาง Lv 1 กับ Lv 2 คนละช่องคีย์ลัดเพื่อใช้ทั้งสองแบบ)", "自分の原子を別の場所へ移す術を学びます。Lv 1：このマップのランダムな地点へ。Lv 2：最寄りの町の安全地帯へ戻ります。Lv 1とLv 2を別のホットキーに置けば両方使えます。"], "sk_cloud_flare": ["Cloud Flare", "Cloud Flare", "クラウドフレア"], "skd_cloud_flare": ["Call a holy cloud to gather light over a 5 × 5 area, then pour its beams down on the enemies. Every beam hits every enemy in the area: Holy magic, Overload Rate ×1. Lv 1: 1 beam, Lv 5: 5 beams.", "เรียกเมฆศักดิ์สิทธิ์มารวมแสงเหนือพื้นที่ 5x5 และสาดลำแสงนั้นลงมาที่ศัตรู ทุกลำแสงโดนศัตรูทุกตัวในพื้นที่ เวทธาตุ Holy · Overload Rate x1 · Lv 1: 1 ลำแสง, Lv 5: 5 ลำแสง", "聖なる雲を呼んで5×5の上に光を集め、その光線を敵に降らせます。光線はそれぞれ範囲内のすべての敵に命中。聖属性魔法、オーバーロード率×1。Lv 1：1本、Lv 5：5本。"], "sk_accelerator": ["Accelerator", "Accelerator", "アクセラレーター"], "skd_accelerator": ["Speed up every cell of yourself and your party members within 7 × 7, so they move and dodge better: walk speed +25%, AGI +3–12 and attack speed +1–10% by level.", "เร่งอนุภาคทุกเซลล์ของตัวเองและเพื่อนร่วมทีมในระยะ 7x7 ทำให้การเคลื่อนไหวและหลบหลีกดีขึ้น เพิ่มความเร็วในการเดิน 25% และ AGI +3–12, ความเร็วในการโจมตี +1–10% ตามเลเวล", "自分と7×7内のパーティーメンバーの全細胞を加速させ、動きと回避を高めます。移動速度+25%、レベルに応じてAGI +3–12、攻撃速度 +1–10%。"], "sk_star_bless": ["Star Bless", "Star Bless", "スターブレス"], "skd_star_bless": ["Draw on the power of every star in the galaxy to raise all abilities of yourself and your party members within 7 × 7: All Stats +1 and HIT +2 per level.", "ดึงพลังแห่งดวงดาวทั้ง Galaxy มาใช้เพื่อเพิ่มความสามารถรอบด้านให้กับตัวเองและเพื่อนร่วมทีมในระยะ 7x7 All Stats +1 และ Hit +2 ต่อเลเวล", "銀河のすべての星の力を引き出し、自分と7×7内のパーティーメンバーの能力を全面的に高めます。レベルごとに全ステータス+1、HIT+2。"], "si_hl": ["Recovery Effect +{a}% · self + party 7 × 7 · SP {c}", "Recovery Effect +{a}% · ตัวเอง + ปาร์ตี้ 7x7 · SP {c}", "回復効果 +{a}% · 自分＋パーティー 7×7 · SP {c}"], "si_tp1": ["Random spot on this map · SP {c}", "จุดสุ่มภายในแผนที่นี้ · SP {c}", "このマップのランダムな地点 · SP {c}"], "si_tp2": ["Safe area of the nearest town · SP {c}", "พื้นที่ปลอดภัยในเมืองที่ใกล้ที่สุด · SP {c}", "最寄りの町の安全地帯 · SP {c}"], "si_cf": ["{a} beam(s) · MATK {b}% each · 5 × 5 · SP {c}", "{a} ลำแสง · MATK {b}% ต่อลำ · 5x5 · SP {c}", "光線 {a} 本 · 各 魔法攻撃力 {b}% · 5×5 · SP {c}"], "si_ac": ["AGI +{a} · attack speed +{b}% · {d} s · SP {c}", "AGI +{a} · ความเร็วโจมตี +{b}% · {d} วินาที · SP {c}", "AGI +{a} · 攻撃速度 +{b}% · {d} 秒 · SP {c}"], "si_sb": ["All Stats +{a} · HIT +{b} · {d} s · SP {c}", "All Stats +{a} · Hit +{b} · {d} วินาที · SP {c}", "全ステータス +{a} · HIT +{b} · {d} 秒 · SP {c}"], "si_k_warp": ["Teleport", "เคลื่อนย้าย", "転移"], "fx_accel_d": ["Walk speed +25%. AGI and attack speed up.", "ความเร็วในการเดิน +25% · AGI และความเร็วโจมตีเพิ่มขึ้น", "移動速度+25%。AGIと攻撃速度上昇。"], "fx_accel_v": ["AGI +{a} · attack speed +{b}%", "AGI +{a} · ความเร็วโจมตี +{b}%", "AGI +{a} · 攻撃速度 +{b}%"], "fx_star_d": ["All stats and HIT up.", "ค่าสถานะทุกตัวและ Hit เพิ่มขึ้น", "全ステータスとHIT上昇。"], "fx_star_v": ["All Stats +{a} · HIT +{b}", "All Stats +{a} · Hit +{b}", "全ステータス +{a} · HIT +{b}"], "tele2": ["Back to town!", "กลับเมือง!", "町へ帰還！"], "skt_excl": ["Cannot be learned together with {s}.", "เรียนคู่กับ {s} ไม่ได้", "{s} とは同時に習得できません。"], "skt_exS": ["Locked", "ล็อก", "ロック"]};for(const k in L){D.en[k]=L[k][0];D.th[k]=L[k][1];D.jp[k]=L[k][2]}}
+/* v27g hotkey rows: text */
+{const L={"hot_tabs":["TABS","TABS","TABS"],"hot_all":["ALL","ALL","ALL"],"hot_tabs_t":["Show 1, 2 or 3 hotkey rows","แสดงแถว hotkey 1, 2 หรือ 3 แถว","ホットキーの段数を切り替え（1〜3段）"],"xb_base":["Base","Base","Base"],"pc_lv":["Level {n}","Level {n}","Level {n}"],"pc_jlv":["Job {n}","Job {n}","Job {n}"],"xb_job":["Job {n}/{m}","Job {n}/{m}","Job {n}/{m}"]};for(const k in L){D.en[k]=L[k][0];D.th[k]=L[k][1];D.jp[k]=L[k][2]}}
 /* v22h Logging: text */
 {const L={"set_dmgf":["Damage numbers","ตัวเลขดาเมจ","ダメージ表示"],"set_dmgf_d":["Pick the font style of the numbers that pop up in battle.","เลือกสไตล์ฟอนต์ของตัวเลขที่เด้งขึ้นตอนต่อสู้","戦闘中に出る数字のフォントを選べます。"],"set_dmgsz":["Damage number size","ขนาดตัวเลขดาเมจ","ダメージ表示の大きさ"],"dmgsz_s":["Small","เล็ก","小"],"dmgsz_m":["Medium","กลาง","中"],"dmgsz_l":["Large","ใหญ่","大"],"dmgf_classic":["Classic","คลาสสิก","クラシック"],"dmgf_combo":["Combo","คอมโบ","コンボ"]};for(const k in L){D.en[k]=L[k][0];D.th[k]=L[k][1];D.jp[k]=L[k][2]}}
 {const L={"sk_logging": ["Logging", "Logging", "ロギング"], "skd_logging": ["Gather Timber Logging from your Timber!! hits. Once enough is gathered, the logs are bound together and hurled at the target all at once for a very heavy blow over a 5 × 5 area. While Logging lasts, every Timber!! that hits adds one log; at the limit the bundle flies (logs × ATK bonus, no crit) and you can start a new one. Logs left when it ends are lost.", "สะสม Timber Logging จากการโจมตีด้วย Timber!! เมื่อสะสมได้ถึงระดับหนึ่ง Timber Logging จะถูกมัดรวมเอาไว้ และใช้ทั้งหมดโจมตีเป้าหมายอย่างรุนแรงมาก กินพื้นที่ 5x5 (ระหว่างบัฟ Timber!! ที่โดนจะได้ 1 ท่อน ครบจำนวนแล้วมัดรวมพุ่งใส่เป้าหมาย: จำนวนท่อน × ATK ที่เพิ่ม คริไม่ได้ แล้วเริ่มสะสมใหม่ได้ ท่อนที่ค้างตอนบัฟหมดจะหายไป)", "ティンバー!!の攻撃でティンバーロギングを溜める。一定数溜まるとまとめて縛られ、すべてを対象に叩きつけて5×5範囲に非常に強い一撃を与える。（効果中、命中したティンバー!!1回につき丸太1本。上限で束が飛ぶ：本数×攻撃力ボーナス、クリティカルなし。その後また溜められる。効果終了時に残った丸太は消える）"], "si_lg": ["{c} s · ATK +{a}% per log · bundle at {b} logs · SP {d}", "ระยะเวลา {c} วินาที · ATK +{a}% ต่อ 1 Timber Logging · สะสมสูงสุด {b} · SP {d}", "{c} 秒 · 丸太1本につき攻撃力 +{a}% · {b} 本で束 · SP {d}"], "fx_logging_d": ["Every Timber!! that hits adds a log; at the limit the bundle is hurled at the target (5 × 5).", "Timber!! ที่โดนจะได้ 1 ท่อน ครบแล้วมัดรวมพุ่งใส่เป้าหมาย (5x5)", "命中したティンバー!!ごとに丸太1本。上限で束を対象に叩きつける（5×5）。"], "fx_log": ["Log {n}/{m}", "Logging {n}/{m}", "丸太 {n}/{m}"], "fx_log_n": ["{n} / {m} logs", "สะสม {n} / {m} ท่อน", "{n} / {m} 本"], "fx_bundle": ["TIMBER LOGGING ×{n}!", "TIMBER LOGGING ×{n}!", "ティンバーロギング ×{n}!"]};for(const k in L){D.en[k]=L[k][0];D.th[k]=L[k][1];D.jp[k]=L[k][2]}}
@@ -7138,7 +7163,7 @@ const SAVE_KEY=AUTH.saveKey,OLD_KEY=AUTH.oldKey;
 const gameState={lv:1,exp:0,jlv:1,jexp:0,hp:420,sp:120,sc:1250,y:0,la:0,arch:"beginner",basicLv:1,stats:REOC.autoStats("beginner",1),autoStat:true,
   inv:{red:50,blue:50,wing:2,apple:8,mat_gel:0,mat_shell:0,mat_lens:0,mat_ore:0,mat_gel2:0,mat_amber:0,mat_frost:0,mat_core:0,mat_gel3:0,mat_rime:0,mat_mag:0,mat_gheart:0},
   q:{main:{s:"active",st:0,p:0,n:0}},pins:["main"],kills:0,deaths:0,idle:false,vip:false,sess:{t:0,kills:0,base:0,job:0,sc:0,mats:0,items:{},gear:0},offline:null,visited:{town:1},uiMode:"system",invPacks:0,menuHide:false,gm:false,
-  sound:true,music:true,gfx:"hi",heroStyle:"sd",droidHalo:"white",tentKind:0,tentCol:"aurora",townArt:"cur",dmgFont:"classic",dmgSize:"m",look:"custom",app:null,pxHero:true,autoIdle:true,bag:[],equip:null,cos:{on:{}},uidN:1,skLv:{},hot:null,hotArch:"",store:{inv:{},bag:[]}};
+  sound:true,music:true,gfx:"hi",heroStyle:"sd",droidHalo:"white",tentKind:0,tentCol:"aurora",townArt:"cur",dmgFont:"classic",dmgSize:"m",look:"custom",app:null,pxHero:true,autoIdle:true,bag:[],equip:null,cos:{on:{}},uidN:1,skLv:{},hot:null,hotArch:"",hotRows:1,store:{inv:{},bag:[]}};
 const S=gameState;
 /* ---- combat state: buffs, cooldowns, derived stats (REOC) ---- */
 const BF={accel:0,accelV:null,star:0,starV:0,logging:0,logN:0,logMax:0,counter:0,forbear:0,fbV:0,fbN:0,focus:0,focusV:0,overEn:0,overEnV:0,warCry:0,blessing:0,leap:0,leapShot:false,shield:0,momentum:0,momT:0,zone:null,regen:0,herbAtk:0,herbDef:0,sage:0,burn:0,burnDps:0,burnAcc:0,slow:0};
@@ -13134,6 +13159,7 @@ function layout(){
   stage.className=(mode==="h"?"L":"P")+(framed?" framed":"")+(mode==="h"&&w<1120?" cmp":"")+(mode==="h"&&(h<=540||w<760)?" ph":"")+(dlg?" dlg-open":"");   // v24c: "ph" = phone-sized landscape: old menu, no tablet
   if(typeof applyMenuState==="function")applyMenuState();
   W=Math.max(120,w);H=Math.max(120,h);dpr=S.gfx==="lo"?1:Math.min(2,window.devicePixelRatio||1);
+  stage.style.setProperty("--sl",(mode==="v"?Math.min(44,Math.floor((w-92)/12)*2):w>=1120?46:w>=812?40:36)+"px");   // hotkey slot: 11 across in landscape, 6 in portrait; even sizes only (an odd one shows a hairline from the cooldown sweep)
   cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
   baseZoom=mode==="h"?Math.max(.85,Math.min(1.35,H/760)):Math.max(.82,Math.min(1.15,W/440));
   requestAnimationFrame(sizeMM);
@@ -14127,13 +14153,17 @@ function skTile(id){
 const slotLv=sl=>sl&&sl.id&&REOC.SKLV[sl.id]?(sl.lv>0?Math.min(sl.lv,skLvOf(sl.id)):skLvOf(sl.id)):0;   // lv 0 on a slot = the highest level learned
 function lvFor(id){   // level Idle uses: the level set on the first hotbar slot that holds the skill, else the highest learned
   if(!REOC.SKLV[id])return 0;const sl=SLOTS.find(x=>x.id===id&&!x.item);return sl?slotLv(sl):skLvOf(id)}
-const HOT_N=10,HOT_ITEMS=["wing","red","blue"];   // 10 free slots, keys 1–0. Default: skills on 1–7, Fly Wing on 8, Red Potion on 9, Blue Potion on 0
-const hotDefault=()=>Array.from({length:HOT_N},(_,i)=>i<7?null:{item:HOT_ITEMS[i-7]});
+const HOT_ROWS=[["1234567890",["Digit1","Digit2","Digit3","Digit4","Digit5","Digit6","Digit7","Digit8","Digit9","Digit0"]],["QWERTYUIOP[",[..."QWERTYUIOP"].map(c=>"Key"+c).concat("BracketLeft")],["ASDFGHJKL;'",[..."ASDFGHJKL"].map(c=>"Key"+c).concat("Semicolon","Quote")]];   // v27g: rows from the bottom up: [labels, KeyboardEvent.code]; codes, so a Thai or Japanese layout works too
+const HOT_KEY=HOT_ROWS.flatMap(r=>[...r[0]]),HOT_CODE=HOT_ROWS.flatMap(r=>r[1]),HOT_FROM=HOT_ROWS.map((r,i)=>HOT_ROWS.slice(0,i).reduce((n,q)=>n+q[1].length,0));   // HOT_FROM = first slot of each row
+const hotShown=()=>S.hotRows>=HOT_ROWS.length?HOT_N:HOT_FROM[S.hotRows];   // slots on screen; a hidden row keeps its content but its keys do nothing
+const HOT_N=HOT_KEY.length,HOT_ITEMS=["wing","red","blue"];   // 32 free slots (10 + 11 + 11). Default: skills on 1–7, Fly Wing on 8, Red Potion on 9, Blue Potion on 0
+const hotDefault=()=>Array.from({length:HOT_N},(_,i)=>HOT_ITEMS[i-7]?{item:HOT_ITEMS[i-7]}:null);
 const hotUsable=id=>!!ITEMDB[id]&&itemCat(id)==="use";
 const hotItemDef=id=>ITEMS[id]||{item:id,ic:"drop",c:`linear-gradient(135deg,${ITEMDB[id].c},#2a2f5c)`,cd:1};
 function hotFix(){   // keep S.hot = HOT_N free slots; a skill {id,lv} must be in this archetype's list, an item {item} must be a usable item
   if(!Array.isArray(S.hot))S.hot=hotDefault();
   if(S.hot.length===7)S.hot=[...S.hot,...HOT_ITEMS.map(k=>({item:k}))];   // v20.4 saves: 7 skill slots, then Fly Wing, Red Potion, Blue Potion
+  S.hotRows=Math.max(1,Math.min(HOT_ROWS.length,S.hotRows|0));
   const ids=actList();
   S.hot=Array.from({length:HOT_N},(_,i)=>{const h=S.hot[i];if(!h)return null;if(h.item)return hotUsable(h.item)?{item:h.item}:null;return h.id&&ids.includes(h.id)?{id:h.id,lv:h.lv|0}:null});
   if(S.hotArch!==S.arch){   // a new archetype fills the empty skill slots with the skills not yet on the bar; items stay where they are
@@ -14154,13 +14184,17 @@ function buildSlots(){
 }
 const hotItemAt=id=>SLOTS.findIndex(s=>s.item===id);   // the first slot that holds this potion (auto-potion), -1 if none
 function renderHotbar(){
-  $("#hotbar").innerHTML=SLOTS.map((s,i)=>{
+  const one=(s,i)=>{
     const dr=` data-drop="hot" data-i="${i}"`;   // every slot is a drop zone
-    if(!s.id)return `<button class="slot empty"${dr} aria-label="--"><span class="k">${(i+1)%10}</span></button>`;
+    if(!s.id)return `<button class="slot empty"${dr} aria-label="--"><span class="k">${HOT_KEY[i]}</span></button>`;
     const lv=s.item?0:slotLv(s),name=(s.item?itemName(s.item):t("sk_"+s.id))+(lv?" Lv "+lv:""),c=s.item?s.c:skGrad(s.id);
-    return `<button class="slot" data-dnd="h:${i}"${dr} title="${name}" aria-label="${name}"><span class="k">${(i+1)%10}</span><span class="ic" style="--c:${c}">${s.item?itemArt(s.item):skSvg(s.id)}</span>${s.item?`<span class="n">${S.inv[s.item]||0}</span>`:lv?`<span class="n lvb">Lv${lv}</span>`:""}</button>`}).join("");
+    return `<button class="slot" data-dnd="h:${i}"${dr} title="${name}" aria-label="${name}"><span class="k">${HOT_KEY[i]}</span><span class="ic" style="--c:${c}">${s.item?itemArt(s.item):skSvg(s.id)}</span>${s.item?`<span class="n">${S.inv[s.item]||0}</span>`:lv?`<span class="n lvb">Lv${lv}</span>`:""}</button>`};
+  const tabs=`<button id="hotTabs" title="${t("hot_tabs_t")}" aria-label="${t("hot_tabs_t")}"><em>${t("hot_tabs")}</em><b>${S.hotRows>=HOT_ROWS.length?t("hot_all"):S.hotRows+"/"+HOT_ROWS.length}</b></button>`;
+  $("#hotbar").innerHTML=HOT_ROWS.slice(0,S.hotRows).map((r,n)=>`<div class="hrow">${SLOTS.slice(HOT_FROM[n],HOT_FROM[n]+r[1].length).map((s,j)=>one(s,HOT_FROM[n]+j)).join("")}${n?"":tabs}</div>`).reverse().join("");   // row 1 is the lowest
 }
-$("#hotbar").addEventListener("click",e=>{const b=e.target.closest(".slot");if(b)useSlot(+b.dataset.i)});
+function hotCycle(){S.hotRows=S.hotRows%HOT_ROWS.length+1;renderHotbar();updateUI();save()}
+if(window.ResizeObserver)new ResizeObserver(()=>stage.style.setProperty("--hbh",$("#hotWrap").offsetHeight+"px")).observe($("#hotWrap"));   // everything that sits above the bar follows its height
+$("#hotbar").addEventListener("click",e=>{if(e.target.closest("#hotTabs")){hotCycle();return}const b=e.target.closest(".slot");if(b)useSlot(+b.dataset.i)});
 function flashSlot(i){const b=$(`.slot[data-i="${i}"]`);if(b){b.classList.add("flash");setTimeout(()=>b.classList.remove("flash"),160)}}
 function useSlot(i,auto){
   const s=SLOTS[i];if(!s||!s.id||player.dead)return false;
@@ -15270,9 +15304,9 @@ function updateUI(){
   const pc=(a,b)=>Math.max(0,Math.min(100,a/b*100))+"%";
   $("#hpF").style.width=pc(S.hp,hpMax());$("#hpT").textContent=`${num(S.hp)} / ${num(hpMax())}`;
   $("#spF").style.width=pc(S.sp,spMax());$("#spT").textContent=`${num(S.sp)} / ${num(spMax())}`;
-  $("#exF").style.width=pc(S.exp,need(S.lv));$("#exT").textContent=(S.exp/need(S.lv)*100).toFixed(1)+"%";
-  $("#jlv").textContent=S.jlv;$("#jcap").textContent=jcap();$("#jxF").style.width=S.jlv>=jcap()?"100%":pc(S.jexp,jneed(S.jlv));$("#jxT").textContent=S.jlv>=jcap()?"MAX":(S.jexp/jneed(S.jlv)*100).toFixed(1)+"%";
-  $("#lv").textContent=S.lv;$("#wSc").textContent=num(S.sc);$("#scLbl").textContent=t("cur_sc");$("#cpV").textContent=num(cpV());
+  $("#exF").style.width=pc(S.exp,need(S.lv));$("#exT").textContent=(S.exp/need(S.lv)*100).toFixed(3)+"%";$("#exL").textContent=t("xb_base");
+  $("#jxL").textContent=fmt("xb_job",{n:S.jlv,m:jcap()});$("#jxF").style.width=S.jlv>=jcap()?"100%":pc(S.jexp,jneed(S.jlv));$("#jxT").textContent=S.jlv>=jcap()?"MAX":(S.jexp/jneed(S.jlv)*100).toFixed(3)+"%";
+  $("#pcLv").textContent=fmt("pc_lv",{n:S.lv});$("#pcJlv").textContent=fmt("pc_jlv",{n:S.jlv});$("#wSc").textContent=num(S.sc);$("#scLbl").textContent=t("cur_sc");$("#cpV").textContent=num(cpV());
   $("#coord").textContent=`${Math.floor(player.x)}, ${Math.floor(player.y)}`;
   if(Math.random()<.05)online+=Math.round((Math.random()-.5)*6);$("#online").textContent=fmt("online",{n:num(online)});
   renderNet();renderFx();renderDodge();
@@ -16382,6 +16416,7 @@ function hotClear(i){if(!S.hot[i])return;S.hot[i]=null;buildSlots();renderWin();
 function dndDrop(src,x,y){
   const z=document.elementFromPoint(x,y),el=z&&z.closest?z.closest("[data-drop]"):null,zone=el&&DROP_ZONES[el.dataset.drop];
   if(zone)return zone.drop(src,el);
+  if(z&&z.closest&&z.closest("#hotWrap"))return false;   // v27g: between the slots, on TABS or on the EXP bars: nothing changes
   if(src[0]==="h"){hotClear(+src.slice(2));return true}   // dropped outside: only the hotkey slot is cleared, the item or skill is kept
   return false;   // dropped outside: nothing happens, the item stays where it was
 }
@@ -16694,7 +16729,9 @@ document.addEventListener("keydown",e=>{if(tabWarming)return;
   if(e.key==="Escape"){if(dlg)closeDlg();else if(chatMode==="full")setChat("norm");else if(winDet)closeSlot("C");else closeWin();return}
   if(e.key==="m"||e.key==="M"){if(winId==="worldmap")closeWin();else openWin("worldmap");return}
   if(e.code==="Space"){if(dlg||(e.target.closest&&e.target.closest("#wins,#cc,#auth,#ctx")))return;e.preventDefault();if(!e.repeat)dodge();return}   // v27a
-  if(/^[0-9]$/.test(e.key))useSlot((+e.key+9)%10);
+  if(e.ctrlKey||e.metaKey||e.altKey)return;   // Ctrl+R, Ctrl+A and so on stay with the browser
+  const i=/^[0-9]$/.test(e.key)?(+e.key+9)%10:HOT_CODE.indexOf(e.code);
+  if(i>=0&&i<hotShown()){if(i>9)e.preventDefault();useSlot(i)}
 });
 
 /* ================= avatar ================= */
