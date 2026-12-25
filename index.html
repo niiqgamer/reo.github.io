@@ -6363,7 +6363,7 @@ const MPAL={
  pyromagus:{robe:"#5a1e1a",robe2:"#2a0c0c",trim:"#e8a040",hood:"#1a0a0a",skin:"#2a1a18",eye:"#ffd27a",orb:"255,120,40",rune:"255,200,110"},
  magmagk:{r1:"#3a3030",r2:"#1c1616",r3:"#4e4240",lava:"255,120,30",core:"#fff0b0",horn:"#2a2220",gate:"#5a4a44",rune:"255,180,90"}
 };
-for(const [k,b] of [["mirelite","lumite"],["bogback","shardback"],["phosphoculus","oculoth"],["galehound","scoriahound"],["lodeback","magmaback"],["stormwraith","tidewraith"],["deepling","cinderling"],["drownbow","cinderbow"],["trenchsentinel","ashsentinel"],["isocrawler","faultcrawler"],["halfmagus","pyromagus"],["promcolossus","stratagolem"]])MPAL[k]=MPAL[b];   // v28a recolours: only used until the painted sheet is loaded
+for(const [k,b] of [["mirelite","lumite"],["bogback","shardback"],["phosphoculus","oculoth"],["galehound","scoriahound"],["lodeback","magmaback"],["stormwraith","tidewraith"],["deepling","cinderling"],["drownbow","cinderbow"],["trenchsentinel","ashsentinel"],["isocrawler","faultcrawler"],["halfmagus","pyromagus"],["promcolossus","stratagolem"]])MPAL[k]=MPAL[b];   // stand-in drawings: only used until the painted sheet is loaded
 /* v23e: Base EXP to the next level: hand-set Lv 1-9, then from Lv 10 each band of ten starts at 200*3^k and adds 100*3^(k-1) per level (k = floor(lv/10)) */
 const EXP_EARLY=[0,55,90,150,220,320,380,420,455,500];
 function need(lv){if(lv>=1&&lv<=9)return EXP_EARLY[lv];const k=Math.floor(lv/10),r=lv%10;return 200*Math.pow(3,k)+r*100*Math.pow(3,k-1)}
@@ -6386,18 +6386,18 @@ const MON={
   cinderling:{sprite:"cinderling",map:"ruins",nameK:"mon_cinderling",lv:31,hp:3000,atk:104,def:24,aspd:1.4,speed:1.9,drop:["mat_cinder",.4],h:56,size:1.1,zone:[3,45,5,24],count:8,aggr:6.5,skills:["emberburst"]},
   magmaback:{sprite:"magmaback",map:"ruins",nameK:"mon_magmaback",lv:33,hp:4000,atk:122,def:34,aspd:1.6,speed:1.6,drop:["mat_magma",.36],h:46,size:1.3,zone:[3,45,16,38],count:7,aggr:5.5,skills:["lavaspit"]},
   ashsentinel:{sprite:"ashsentinel",map:"ruins",nameK:"mon_ashsentinel",lv:35,hp:5200,atk:140,def:38,aspd:1.9,speed:1.1,drop:["mat_relic",.32],h:84,size:1.3,zone:[3,45,28,45],count:5,aggr:5,skills:["inferno","ashwave"]},
-  /* v28a: maps 4, 5, 8 and 10. Their pictures are recolours (KIN in MONRIG) */
-  mirelite:{sprite:"lumite",map:"mire",nameK:"mon_mirelite",lv:16,hp:1050,atk:62,def:14,aspd:1.5,speed:1.5,drop:["mat_phosgel",.4],h:50,size:1.15,zone:[4,24,4,45],count:9,skills:["sporepop"]},
-  bogback:{sprite:"crawlix",map:"mire",nameK:"mon_bogback",lv:18,hp:1300,atk:68,def:17,aspd:1.5,speed:1.7,drop:["mat_bogshell",.36],h:42,size:1.28,zone:[8,45,18,45],count:7,skills:["bogspin"]},
+  /* v28a: maps 4, 5, 8 and 10; own paintings since v28k (MONSTER-ART.md) */
+  mirelite:{sprite:"lumite",map:"mire",nameK:"mon_mirelite",lv:16,hp:1050,atk:62,def:14,aspd:1.5,speed:1.5,drop:["mat_phosgel",.4],h:58,size:1.15,zone:[4,24,4,45],count:9,skills:["sporepop"]},
+  bogback:{sprite:"crawlix",map:"mire",nameK:"mon_bogback",lv:18,hp:1300,atk:68,def:17,aspd:1.5,speed:1.7,drop:["mat_bogshell",.36],h:54,size:1.28,zone:[8,45,18,45],count:7,skills:["bogspin"]},
   phosphoculus:{sprite:"oculoth",map:"mire",nameK:"mon_phosphoculus",lv:20,hp:1600,atk:74,def:18,aspd:1.7,speed:1.2,drop:["mat_phoslens",.32],h:62,size:1.3,zone:[20,45,4,26],count:5,aggr:4,skills:["phosflare"]},
   galehound:{sprite:"scoriahound",map:"highland",nameK:"mon_galehound",lv:21,hp:1550,atk:70,def:18,aspd:1.3,speed:2.0,drop:["mat_galefang",.4],h:58,size:1.12,zone:[4,45,24,45],count:8,aggr:5,skills:["galepounce"]},
-  lodeback:{sprite:"magmaback",map:"highland",nameK:"mon_lodeback",lv:23,hp:1850,atk:76,def:21,aspd:1.6,speed:1.5,drop:["mat_lodeplate",.36],h:46,size:1.22,zone:[4,45,14,36],count:7,aggr:4.5,skills:["magpulse"]},
-  stormwraith:{sprite:"tidewraith",map:"highland",nameK:"mon_stormwraith",lv:25,hp:1950,atk:78,def:17,aspd:1.7,speed:1.5,drop:["mat_stormveil",.34],h:66,size:1.15,zone:[4,45,4,24],count:5,aggr:5.5,skills:["stormcall"]},
+  lodeback:{sprite:"magmaback",map:"highland",nameK:"mon_lodeback",lv:23,hp:1850,atk:76,def:21,aspd:1.6,speed:1.5,drop:["mat_lodeplate",.36],h:58,size:1.22,zone:[4,45,14,36],count:7,aggr:4.5,skills:["magpulse"]},
+  stormwraith:{sprite:"tidewraith",map:"highland",nameK:"mon_stormwraith",lv:25,hp:1950,atk:78,def:17,aspd:1.7,speed:1.5,drop:["mat_stormveil",.34],h:74,size:1.15,zone:[4,45,4,24],count:5,aggr:5.5,skills:["stormcall"]},
   deepling:{sprite:"cinderling",map:"abyss",nameK:"mon_deepling",lv:36,hp:5400,atk:160,def:40,aspd:1.4,speed:2.0,drop:["mat_abyssember",.4],h:56,size:1.15,zone:[4,45,4,28],count:8,aggr:6.5,skills:["abyssburst"]},
   drownbow:{sprite:"cinderbow",map:"abyss",nameK:"mon_drownbow",lv:38,hp:6400,atk:185,def:46,aspd:1.6,speed:1.9,drop:["mat_drownstring",.38],h:72,size:1.2,zone:[4,45,12,40],count:7,aggr:7,rng:6,shot:"#5fe8d0",skills:["tidevolley"]},
-  trenchsentinel:{sprite:"ashsentinel",map:"abyss",nameK:"mon_trenchsentinel",lv:40,hp:7800,atk:215,def:52,aspd:1.9,speed:1.3,drop:["mat_trenchrune",.34],h:84,size:1.35,zone:[4,45,24,45],count:5,aggr:5.5,skills:["trenchwave","pressure"]},
-  isocrawler:{sprite:"faultcrawler",map:"hollow",nameK:"mon_isocrawler",lv:46,hp:17500,atk:440,def:80,aspd:1.5,speed:2.0,drop:["mat_isoshell",.4],h:40,size:1.45,zone:[4,45,4,30],count:10,aggr:6.5,skills:["isoburst"]},
-  halfmagus:{sprite:"pyromagus",map:"hollow",nameK:"mon_halfmagus",lv:48,hp:20500,atk:470,def:84,aspd:2.0,speed:2.0,drop:["mat_halfglyph",.36],h:80,size:1.25,zone:[4,45,10,38],count:8,aggr:6.5,rng:6,mag:true,shot:"#7dff8a",skills:["decayray","halflife"]},
+  trenchsentinel:{sprite:"ashsentinel",map:"abyss",nameK:"mon_trenchsentinel",lv:40,hp:7800,atk:215,def:52,aspd:1.9,speed:1.3,drop:["mat_trenchrune",.34],h:72,size:1.35,zone:[4,45,24,45],count:5,aggr:5.5,skills:["trenchwave","pressure"]},
+  isocrawler:{sprite:"faultcrawler",map:"hollow",nameK:"mon_isocrawler",lv:46,hp:17500,atk:440,def:80,aspd:1.5,speed:2.0,drop:["mat_isoshell",.4],h:58,size:1.45,zone:[4,45,4,30],count:10,aggr:6.5,skills:["isoburst"]},
+  halfmagus:{sprite:"pyromagus",map:"hollow",nameK:"mon_halfmagus",lv:48,hp:20500,atk:470,def:84,aspd:2.0,speed:2.0,drop:["mat_halfglyph",.36],h:86,size:1.25,zone:[4,45,10,38],count:8,aggr:6.5,rng:6,mag:true,shot:"#7dff8a",skills:["decayray","halflife"]},
   promcolossus:{sprite:"stratagolem",map:"hollow",nameK:"mon_promcolossus",lv:50,hp:26000,atk:520,def:90,aspd:2.2,speed:1.4,drop:["mat_gammacore",.34],h:76,size:1.5,zone:[4,45,20,45],count:6,aggr:5.5,skills:["gammaslam","crystalrain"]},
   gadolith:{sprite:"gadolith",map:"field3",nameK:"mon_gadolith",boss:true,lv:20,hp:8000,atk:58,def:12,aspd:2.6,speed:1.0,drop:["mat_gheart",1],h:104,size:2.2,zone:[22,27,12,17],count:0,skills:["shardrain"]},
   /* v22 Ashfall Ruins: 3x Road to the Ruins, fast, see far (aggr 6.5-8, Elites +1), ranged (rng) and magic (mag) attackers, many of them */
@@ -13544,7 +13544,19 @@ const MONRIG=(()=>{
     scoriahound:{q:0.6,h:489,p:{tail:[6,6,81,174,-244,-490,-168,-232],body:[93,6,254,165,-192,-355,0,0],head:[353,6,128,156,89,-378,135,-209],l4:[6,186,69,86,-6,-129,38,-99],l1:[81,186,65,74,-209,-127,-150,-106],l3:[152,186,74,74,97,-139,140,-99],l2:[232,186,42,50,-70,-130,-35,-99],lid:[280,186,27,27,178,-234,-290,-524]}},
     cinderbow:{q:0.6,h:517,p:{body:[6,6,267,269,-168,-518,0,0],cape:[279,6,167,150,-211,-300,-55,-250],l2:[6,281,57,112,41,-183,58,-162],l1:[69,281,74,103,-128,-166,-20,-152],arrow:[149,281,189,36,41,-306,42,-299]}},
     pyromagus:{q:0.6,h:560,p:{body:[6,6,178,245,-153,-401,0,0],staff:[190,6,69,218,71,-550,108,-242],head:[265,6,108,120,-93,-561,10,-377],lid:[379,6,36,16,-6,-421,-185,-582]}},
-    magmagk:{q:0.75,h:788,p:{body:[6,6,468,507,-358,-785,0,0],gate:[6,519,195,341,-379,-549,-190,-500],l1:[207,519,171,262,-225,-331,-70,-288],l2:[6,866,178,248,-1,-346,100,-275],a2:[190,866,153,240,146,-521,198,-478],head:[6,1120,225,161,-180,-789,-5,-585]}}
+    magmagk:{q:0.75,h:788,p:{body:[6,6,468,507,-358,-785,0,0],gate:[6,519,195,341,-379,-549,-190,-500],l1:[207,519,171,262,-225,-331,-70,-288],l2:[6,866,178,248,-1,-346,100,-275],a2:[190,866,153,240,146,-521,198,-478],head:[6,1120,225,161,-180,-789,-5,-585]}},
+    mirelite:{q:0.6,h:522,p:{cap:[6,6,262,183,-213,-489,4,-218],body:[274,6,141,132,-107,-241,0,0],sprout:[421,6,68,80,-212,-523,-146,-402],a1:[6,195,45,37,-140,-146,-80,-120],l1:[57,195,59,35,-84,-51,-33,-24],a2:[122,195,38,33,97,-151,116,-124],l2:[166,195,54,32,21,-57,67,-30],lid:[226,195,66,31,-7,-166,-218,-540]}},
+    bogback:{q:0.6,h:500,p:{shell:[6,6,214,267,-230,-501,-45,-78],body:[226,6,273,160,-233,-260,0,0],e1:[6,279,42,89,100,-374,152,-240],e2:[54,279,51,80,174,-348,202,-242],lid1:[111,279,38,36,101,-372,-250,-508],lid2:[155,279,36,35,196,-346,-250,-508]}},
+    phosphoculus:{q:0.6,h:458,p:{w1:[6,6,156,180,-280,-459,-54,-240],w2:[168,6,152,178,0,-455,44,-240],body:[326,6,96,159,-89,-263,0,0],w3:[6,192,110,116,-213,-215,-54,-172],w4:[122,192,98,112,16,-212,42,-172],head:[226,192,77,66,-71,-326,-8,-228],ant1:[309,192,75,61,-147,-416,-30,-320],ant2:[390,192,73,60,3,-414,12,-320],lid:[6,314,66,35,-57,-297,-290,-490]}},
+    galehound:{q:0.6,h:420,p:{mane:[6,6,158,155,-46,-393,150,-240],l4:[170,6,51,150,48,-226,95,-157],tail:[227,6,113,145,-232,-405,-90,-215],l1:[346,6,80,134,-143,-214,-63,-165],l3:[432,6,53,123,102,-205,135,-143],head:[6,167,103,108,107,-421,145,-275],l2:[115,167,66,98,-79,-174,-7,-127],body:[187,167,188,77,-116,-250,0,0],lid:[381,167,24,17,178,-316,-235,-455]}},
+    lodeback:{q:0.6,h:455,p:{head:[6,6,125,180,20,-412,103,-212],body:[137,6,184,150,-185,-336,0,0],l1:[327,6,60,100,-174,-169,-114,-138],l4:[393,6,63,98,-7,-147,38,-114],tail:[6,192,65,86,-261,-245,-178,-222],l3:[77,192,45,83,75,-158,104,-108],l2:[128,192,48,50,-79,-123,-37,-88],lid:[182,192,54,21,122,-233,-262,-474],s0:[242,192,21,21,22,-446,39,-429],s2:[269,192,20,18,170,-456,186,-442],s3:[295,192,17,18,208,-438,222,-423],s1:[318,192,15,14,58,-414,70,-403]}},
+    stormwraith:{q:0.6,h:530,p:{head:[6,6,153,150,-102,-531,42,-298],tail:[165,6,114,130,-74,-215,24,-181],body:[285,6,165,106,-118,-339,0,0],a1:[6,162,88,93,-185,-280,-88,-248],a2:[100,162,84,90,107,-294,154,-243],lid:[190,162,61,27,29,-367,-228,-533]}},
+    deepling:{q:0.6,h:395,p:{body:[6,6,205,182,-164,-300,0,0],tail:[217,6,86,141,-259,-281,-144,-155],dorsal:[309,6,114,80,-148,-348,-55,-280],fin:[429,6,74,76,-140,-147,-26,-108],lure:[6,194,117,72,22,-396,37,-290],lid:[129,194,36,30,41,-237,-290,-398]}},
+    drownbow:{q:0.6,h:473,p:{body:[6,6,224,190,-150,-398,0,0],head:[236,6,114,116,-80,-474,15,-298],l1:[356,6,65,111,-128,-170,-59,-112],l2:[6,202,80,105,-17,-168,31,-114],arrow:[92,202,132,33,74,-246,79,-223],lid:[230,202,40,23,27,-371,-165,-490]}},
+    trenchsentinel:{q:0.6,h:481,p:{c1:[6,6,122,170,-219,-482,-116,-246],c2:[134,6,91,152,80,-457,130,-244],body:[231,6,239,140,-212,-342,0,0],l2:[6,182,74,114,-179,-174,-68,-140],l3:[86,182,56,105,-88,-152,-12,-126],l1:[148,182,81,102,-246,-197,-124,-160],l4:[235,182,64,99,65,-158,82,-132],l5:[305,182,63,96,108,-200,126,-164],e1:[374,182,29,53,-24,-358,-2,-280],e2:[409,182,29,51,50,-356,63,-280],l6:[444,182,24,50,43,-143,63,-122],lid1:[474,182,27,27,-18,-357,-262,-500],lid2:[6,302,24,24,58,-355,-262,-500]}},
+    isocrawler:{q:0.6,h:469,p:{body:[6,6,222,144,-184,-310,0,0],tail:[234,6,141,140,-215,-470,-171,-278],l3:[381,6,66,102,-150,-172,-67,-140],c2:[6,156,89,100,96,-166,113,-128],c1:[101,156,103,93,-90,-135,-33,-118],l2:[210,156,69,93,-203,-194,-105,-168],l1:[285,156,69,83,-238,-226,-143,-202],st:[360,156,60,67,-24,-433,-5,-412],lid:[426,156,51,27,20,-164,-255,-490]}},
+    halfmagus:{q:0.6,h:531,p:{body:[6,6,207,201,-196,-333,0,0],head:[219,6,227,153,-220,-532,8,-291],cape1:[6,213,105,92,-251,-150,-142,-143],cape2:[117,213,64,85,55,-150,128,-143],g1:[187,213,56,84,-250,-314,-200,-243],g2:[249,213,65,67,109,-311,148,-253],orb:[320,213,38,37,140,-374,170,-344],lid:[364,213,21,24,19,-372,-282,-543]}},
+    promcolossus:{q:0.6,h:508,p:{a1:[6,6,149,243,-160,-374,-78,-307],a2:[161,6,94,217,112,-366,202,-307],body:[261,6,231,210,-191,-509,0,0],l1:[6,255,91,183,-280,-343,-192,-282],head:[103,255,90,132,45,-490,82,-327],l2:[199,255,51,82,27,-195,56,-154],lid:[256,255,48,16,103,-357,-290,-522]}}
   };
   /* rig; sh: shadow half width; hov: hover height; gl: pulsing lights [x, y, radius, colour]; look: how far the iris travels; st: how far the loose stones float */
   const FIT={
@@ -13557,12 +13569,15 @@ const MONRIG=(()=>{
     stratagolem:{rig:"golem",sh:180,order:"l1 l2 a1 a2 body head",gl:[[45,-221,80,"110,235,255"],[25,-346,70,"235,255,220"]]},
     ashsentinel:{rig:"golem",sh:140,order:"halo l1 l2 a2 body a1 head",gl:[[19,-219,70,"255,190,70"],[10,-325,55,"255,190,70"],[-20,-360,150,"255,170,60"]]},
     magmagk:{rig:"golem",sh:270,order:"l1 l2 a2 body gate head",gl:[[48,-458,130,"255,170,50"],[23,-630,70,"255,190,60"],[-198,-672,50,"255,130,40"],[150,-680,50,"255,130,40"]]},
-    scoriahound:{rig:"hound",sh:200,gl:[[60,-315,120,"255,150,40"]]},cinderbow:{rig:"archer",sh:130},pyromagus:{rig:"magus",sh:110,hov:10}
+    scoriahound:{rig:"hound",sh:200,gl:[[60,-315,120,"255,150,40"]]},cinderbow:{rig:"archer",sh:130},pyromagus:{rig:"magus",sh:110,hov:10},
+    /* v28k; c: colour of the embers and moving lights */
+    mirelite:{rig:"shroom",sh:120,c:"200,255,110",gl:[[-127,-222,46,"190,255,80"],[7,-214,40,"190,255,80"],[122,-216,46,"190,255,80"]]},bogback:{rig:"snail",sh:205,gl:[[-30,-210,150,"170,255,90"]]},
+    phosphoculus:{rig:"moth",sh:100,hov:44,gl:[[-145,-300,75,"190,255,70"],[125,-300,75,"190,255,70"]]},galehound:{rig:"wolf",sh:180,gl:[[-63,-165,60,"90,235,255"],[95,-157,55,"90,235,255"]]},
+    lodeback:{rig:"bull",sh:190,gl:[[-15,-150,110,"170,90,255"]]},stormwraith:{rig:"djinn",sh:88,hov:34,gl:[[78,-230,75,"255,215,80"],[-68,-455,55,"255,215,80"],[122,-470,55,"255,215,80"]]},
+    deepling:{rig:"angler",sh:130,hov:40,c:"110,255,240"},drownbow:{rig:"diver",sh:125,c:"100,255,235",gl:[[43,-350,26,"100,255,235"],[80,-354,24,"100,255,235"]]},
+    trenchsentinel:{rig:"crab",sh:205,gl:[[46,-234,80,"90,245,255"]]},isocrawler:{rig:"scorp",sh:190,c:"170,255,60",gl:[[62,-138,50,"170,255,60"]]},
+    halfmagus:{rig:"sandmage",sh:100,hov:22,c:"170,255,60",gl:[[0,-120,110,"170,255,60"],[36,-352,36,"170,255,60"]]},promcolossus:{rig:"ape",sh:235,gl:[[103,-232,85,"170,255,60"],[0,-440,120,"170,255,60"]]}
   };
-  /* v28a: a recoloured kind (modular/recolor-monsters.py) has its own sheet but shares the parts table and the rig of its base; {id: [base, colour of embers and flames, colours of the lights in the order of the base]} */
-  const KIN={mirelite:["lumite",0,"180,255,100"],bogback:["shardback",0,"255,100,140"],phosphoculus:["oculoth"],galehound:["scoriahound","90,220,255","90,220,255"],lodeback:["magmaback",0,"180,110,255","150,90,255"],stormwraith:["tidewraith",0,"255,220,120"],
-    deepling:["cinderling","90,200,255","70,160,255"],drownbow:["cinderbow","90,235,215"],trenchsentinel:["ashsentinel",0,"90,240,220","90,240,220","80,220,230"],isocrawler:["faultcrawler",0,"130,255,110"],halfmagus:["pyromagus","130,255,130"],promcolossus:["stratagolem",0,"150,255,100","220,255,200"]};
-  for(const k in KIN){const [b,e,...c]=KIN[k];MON_ART[k]=MON_ART[b];FIT[k]=Object.assign({},FIT[b],{c:e});if(FIT[b].gl)FIT[k].gl=FIT[b].gl.map((l,i)=>[l[0],l[1],l[2],c[i]||l[3]])}
   const pics={},small=new Map(),sin=Math.sin,cos=Math.cos,cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,ease=u=>u*u*(3-2*u);
   function loadArt(){for(const id in MON_ART){const im=new Image();im.onload=()=>{pics[id]=im};im.src="modular/monsters/parts/"+id+".webp"}}
   /* the sheet shrunk to about the size it is shown at (steps of 15%): shrinking the big one again every frame is slow and washes the paint out */
@@ -13652,7 +13667,85 @@ const MONRIG=(()=>{
       const p=A.p.staff,r=.02*b+.32*s.a-.1*s.u-.07*s.c+(s.c?sin(T*34)*.008*s.c:0);
       grp(p[6],p[7],r,0,-6*s.c+b*2,1,1,()=>{cell("staff");g.save();g.globalCompositeOperation="lighter";glow(128,-510,85+110*s.c+60*s.a,`rgba(${s.F.c||"255,140,40"},${(.42+.4*s.c+.1*sin(s.t*4)).toFixed(2)})`);g.restore()});
       grp(A.p.head[6],A.p.head[7],.03*sin(s.t*1.3)+.08*s.a-.05*s.c+.12*s.out,0,b*3,1,1,()=>{cell("head");if(s.lid>.5)cell("lid")});
-      if(s.c>.05)embers(6,150,560,s)}
+      if(s.c>.05)embers(6,150,560,s)},
+    /* ---- v28k: the 12 kinds of maps 4, 5, 8 and 10 ---- */
+    shroom(s){   // toadstool: hops along, the cap wobbles after the body, spores
+      const b=sin(s.t*2.2),hop=Math.abs(sin(s.ph)),sq=.03*b+.07*(.5-hop)*s.w+.1*s.c+.1*s.u-.08*s.a,wb=.025*sin(s.t*2.2-1)+.06*sin(s.ph*2-1)*s.w+.1*s.a-.08*s.u;
+      embers(s.c>.1?10:4,170,520,s);leg("l1",s,0,.3,24);leg("l2",s,Math.PI,.3,24);
+      grp(0,-24,.04*sin(s.ph)*s.w+.13*s.a-.07*s.u,0,-26*hop*s.w,1+sq*.6,1-sq,()=>{
+        pt("a2",-.14*b-.5*s.a-.9*s.c-.25*sin(s.ph)*s.w);cell("body");if(s.lid>.5)cell("lid");pt("a1",.14*b+.5*s.c+.25*sin(s.ph)*s.w);
+        const c=A.p.cap;grp(c[6],c[7],wb+.1*s.out,0,3*b+10*s.out,1+.05*s.c+.012*b,1-.06*s.c-.012*b,()=>{pt("sprout",.06*sin(s.t*2.2-2)+wb);cell("cap")})})},
+    snail(s){   // crawls by stretching; the shell rocks (and shakes in a cast), each eye sways on its stalk
+      const b=sin(s.t*1.6),st=sin(s.ph*1.3)*s.w,sx=1+.05*st+.05*s.a-.04*s.u,sy=1-.035*st+.012*b-.05*s.c;
+      const eye=(n,l,o)=>{const c=A.p[n];grp(c[6],c[7],.07*sin(s.t*1.9+o)+.1*s.a-.12*s.w*sin(s.ph*1.3-.8)+.3*s.out*(o?1:-1),0,0,1,1-.16*s.c-.12*s.out,()=>{cell(n);if(s.lid>.5)cell(l)})};
+      grp(0,0,-.03*s.u+.025*s.a,0,0,sx,sy,()=>{eye("e2","lid2",1.7);cell("body");pt("shell",.018*b-.05*st-.1*s.u+.12*s.a+(s.c?sin(T*26)*.035*s.c:0),-10*s.u+16*s.a,-10*s.c,1+.03*s.c,1+.03*s.c);eye("e1","lid1",0)})},
+    moth(s){   // flaps; the upper wings lead, the lower ones follow; the staring wings spread wide in a cast
+      const w=s.t*(7+3*s.w),f=o=>1-(.17+.17*sin(w-o))*(1-.75*s.c)*(1-s.out*.5)+.05*s.c,r=o=>.07*sin(w-o)+.1*s.c;
+      g.rotate(.07*s.w+.13*s.a-.09*s.u);const y=5*sin(w+.6);
+      pt("w3",-r(.9)*.8,0,y,f(.9));pt("w4",r(.9)*.8,0,y,f(.9));pt("w1",r(0),0,y,f(0));pt("w2",-r(0),0,y,f(0));
+      pt("body",0,0,y);grp(A.p.head[6],A.p.head[7],.04*sin(s.t*1.4)+.08*s.a+.14*s.out,0,y+6*s.out,1,1,()=>{cell("head");if(s.lid>.5)cell("lid");pt("ant1",.07*sin(s.t*2.7)-.1*s.a);pt("ant2",.07*sin(s.t*2.7+1)-.1*s.a)})},
+    wolf(s){   // the hound's gait with a mane that blows behind the head
+      const b=sin(s.t*2),bob=-Math.abs(sin(s.ph))*13*s.w+b*2+14*(s.u+s.c),wg=s.t*(2.2+3*s.w),all=fn=>grp(0,-150,.04*sin(s.ph)*s.w-.05*s.u+.04*s.a,8*s.a,bob,1,1,fn),c=A.p.mane;
+      all(()=>pt("tail",.09*sin(wg)-.14*s.w+.12*s.c-.16*s.out,0,0,1+.04*sin(wg-1),1));
+      leg("l2",s,Math.PI,.42,22);leg("l3",s,0,.42,22);all(()=>cell("body"));leg("l1",s,.5,.36,20);leg("l4",s,Math.PI+.5,.42,22);
+      all(()=>{const h=A.p.head,r=.03*sin(s.t*2-.7)-.05*sin(s.ph)*s.w-.13*s.u+.15*s.a-.16*s.c+.16*s.out,dx=22*s.a-12*s.u,dy=b*2;
+        grp(c[6],c[7],r*.5+.025*sin(s.t*2.6),dx*.5,dy,1+.03*sin(s.t*2.6)+.07*s.w+.05*s.c,1+.02*sin(s.t*2.6-1),()=>cell("mane"));
+        grp(h[6],h[7],r,dx,dy,1,1,()=>{cell("head");if(s.lid>.5)cell("lid")})})},
+    bull(s){   // heavy steps, butts with the magnet; the iron bits hang round its poles
+      const b=sin(s.t*1.7),bob=-Math.abs(sin(s.ph))*9*s.w+b*2+9*(s.u+s.c),all=fn=>grp(0,-120,.025*sin(s.ph)*s.w+.04*s.a-.03*s.u,14*s.a,bob,1,1,fn),h=A.p.head,r=.025*sin(s.t*1.7-.8)+.04*sin(s.ph)*s.w+.2*s.u-.22*s.a-.12*s.c+.14*s.out,dx=20*s.a-12*s.u;
+      all(()=>pt("tail",.12*sin(s.t*2)+.16*sin(s.ph)*s.w-.3*s.a));
+      leg("l2",s,2.2,.3,18);leg("l3",s,.4,.3,18);all(()=>cell("body"));leg("l1",s,0,.3,20);leg("l4",s,Math.PI,.3,20);
+      all(()=>grp(h[6],h[7],r,dx,b*2+10*s.out,1,1,()=>{cell("head");if(s.lid>.5)cell("lid");
+        for(let i=0;i<4;i++){const o=s.t*1.3+i*1.9,k=9+26*s.c;pt("s"+i,sin(o*.6)*.6+s.c*T*4,cos(o)*k*.8,sin(o*1.4)*k-26*s.c+60*s.out,1+.25*s.c,1+.25*s.c)}}))},
+    djinn(s){   // storm spirit: whirlwind tail, loose fists that punch, sparks between the horns in a cast
+      const w=s.t*2.4,b=sin(w),h=A.p.head,sp=s.t*(5+4*s.w+6*s.c);g.rotate(.09*s.w+.1*s.a-.08*s.u);
+      pt("a2",-.05*b-.35*s.c,22*s.a-14*s.u,7*sin(w-.7)-46*s.c+24*s.out);
+      const y0=A.p.tail[7];wave("tail",13,y=>{const u=cl((y-y0)/-y0);return sin(sp-u*5)*15*Math.pow(u,1.1)-(s.w*52+s.a*34)*u*u});
+      grp(0,-190,0,0,b*2,1+.018*b+.05*s.c,1+.015*b,()=>cell("body"));
+      grp(h[6],h[7],.03*sin(s.t*1.3)+.07*s.a-.05*s.u+.12*s.out,6*s.a,b*4+12*s.out,1+.012*sin(w-1),1+.012*sin(w-1),()=>{cell("head");if(s.lid>.5)cell("lid");
+        if(s.c>.12&&!FXRM){g.save();g.globalCompositeOperation="lighter";g.lineCap=g.lineJoin="round";for(let k=0;k<2;k++){const q=Math.floor(T*18)+k*7;g.strokeStyle=k?"rgba(255,255,230,.9)":"rgba(255,220,90,.75)";g.lineWidth=k?5:9;g.beginPath();for(let i=0;i<=8;i++){const u=i/8,x=-98+u*242,y=-518+u*-6-40*sin(u*Math.PI)+(i%8?(hash(q,i)-.5)*70:0);i?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()}g.restore()}});
+      pt("a1",.05*b+.3*s.c-.1*s.a,120*s.a-34*s.u,8*sin(w+.6)-54*s.c-12*s.a+26*s.out,1+.12*s.a,1+.12*s.a)},
+    angler(s){   // swims with its tail, lunges to bite; the lure swings and lights up in a cast
+      const w=s.t*(3+3*s.w),b=sin(w*.6),l=A.p.lure;g.rotate(.035*sin(s.t*1.5)+.05*s.w-.12*s.u+.14*s.a);
+      const all=fn=>grp(0,-190,0,30*s.a-20*s.u,0,1+.02*b+.07*s.a-.05*s.u,1-.02*b+.05*s.u+.04*s.c,fn);
+      all(()=>{pt("tail",.06*sin(w-1),0,0,.84+.16*cos(w));pt("dorsal",.02*sin(w-.5),0,0,1,1+.05*sin(w-.5)+.12*s.c);cell("body");if(s.lid>.5)cell("lid");
+        grp(l[6],l[7],.07*sin(s.t*1.8)-.16*s.a+.1*s.u+.05*s.w+.1*s.c+.25*s.out,0,0,1,1,()=>{cell("lure");g.save();g.globalCompositeOperation="lighter";glow(180,-313,70+110*s.c,`rgba(${s.F.c},${((s.out?.1:.34)+.45*s.c+.1*sin(s.t*4)).toFixed(2)})`);g.restore()});
+        pt("fin",.16*sin(w*.9)-.25*s.a+.2*s.u,0,0,1,1+.05*sin(w*.9))})},
+    diver(s){   // drowned archer: heavy boots; the harpoon leaves the bow and a new one is laid in
+      const b=sin(s.t*1.6),bob=-Math.abs(sin(s.ph))*8*s.w+b*2+7*s.c,at=s.at,h=A.p.head,all=fn=>grp(-10,-150,.01*b+.025*s.w-.06*s.a-.05*s.c+.09*s.out,-9*s.a,bob,1,1,fn);
+      if(!FXRM)for(let i=0;i<3;i++){const u=(s.t*.35+i/3)%1;g.strokeStyle=`rgba(190,255,245,${(.7*(1-u)).toFixed(2)})`;g.lineWidth=3;g.beginPath();g.arc(-70+sin(u*9+i*2)*12,-400-u*150,6+7*u,0,TAU);g.stroke()}
+      leg("l1",s,0,.34,20);leg("l2",s,Math.PI,.34,20);
+      all(()=>{cell("body");
+        if(at>.3){const n=cl((at-.3)/.25);g.save();g.globalAlpha*=n;pt("arrow",0,-26*(1-n)+(s.c?sin(T*40)*1.5*s.c:0),0);g.restore();
+          g.save();g.globalCompositeOperation="lighter";glow(262,-217,55+80*s.c,`rgba(${s.F.c},${(n*(.3+.4*s.c+.08*sin(s.t*6))).toFixed(2)})`);g.restore()}
+        grp(h[6],h[7],.025*sin(s.t*1.2)-.04*s.a+.13*s.out,0,b*1.5+6*s.out,1,1,()=>{cell("head");if(s.lid>.5)cell("lid")})})},
+    crab(s){   // side steps on six legs, both claws strike, eyes on stalks
+      const b=sin(s.t*1.8),bob=-Math.abs(sin(s.ph*1.3))*7*s.w+b*3+12*(s.u+s.out)-10*s.c,L=(n,o,k)=>{const p=s.ph*1.3+o;pt(n,sin(p)*.13*s.w*k,0,bob*.35-Math.max(0,cos(p))*13*s.w)},sh=s.c?sin(T*30)*.02*s.c:0;
+      const claw=(n,k,o)=>pt(n,.035*sin(s.t*1.8+o)+k*(.2*s.u+.16*s.c)+sh-(s.out?k*.25:0)+(k<0?.55:.42)*s.a,(k<0?0:34)*s.a,bob);
+      const eye=(n,l,o)=>{const c=A.p[n];grp(c[6],c[7],.09*sin(s.t*1.5+o)+.1*s.a,0,0,1,1-.12*s.out-.1*s.c,()=>{cell(n);if(s.lid>.5)cell(l)})};
+      L("l6",1.2,1);L("l5",2.6,1);L("l1",.8,1);claw("c1",1,0);claw("c2",-1,1.2);
+      grp(0,-140,.02*sin(s.ph*1.3)*s.w+.03*s.a,6*s.a,bob,1,1,()=>{cell("body");eye("e1","lid1",0);eye("e2","lid2",.9)});
+      L("l2",3.4,1);L("l3",0,1);L("l4",4.4,1)},
+    scorp(s){   // the tail arches over the back and stabs forward, the claws snap
+      const b=sin(s.t*2),bob=-Math.abs(sin(s.ph*1.3))*6*s.w+b*2+9*(s.u+s.c),L=(n,o)=>{const p=s.ph*1.3+o;pt(n,sin(p)*.17*s.w,0,bob*.4-Math.max(0,cos(p))*12*s.w)},t=A.p.tail,sh=s.c?sin(T*34)*.015*s.c:0;
+      const tail=()=>grp(t[6],t[7],.03*sin(s.t*1.5)+.05*sin(s.ph)*s.w-.16*s.u+.3*s.a-.1*s.c+sh-.14*s.out,0,0,1,1,()=>{cell("tail");const c=A.p.st;grp(c[6],c[7],.05*sin(s.t*1.5-.9)+.16*s.u-.22*s.a,0,0,1,1,()=>{cell("st");g.save();g.globalCompositeOperation="lighter";glow(24,-354,58+90*s.c+40*s.a,`rgba(${s.F.c},${((s.out?.1:.34)+.4*s.c+.1*sin(s.t*4)).toFixed(2)})`);g.restore()})});
+      const all=fn=>grp(0,-140,.015*sin(s.ph)*s.w,10*s.a-6*s.u,bob,1,1,fn);
+      all(tail);L("l1",0);all(()=>{pt("c2",.05*sin(s.t*1.7+1)-.14*s.u+.16*s.a-.1*s.c,14*s.a);cell("body");if(s.lid>.5)cell("lid")});L("l2",2.1);L("l3",4.2);
+      all(()=>pt("c1",.05*sin(s.t*1.7)+.12*s.u-.16*s.a+.1*s.c+.1*s.out,16*s.a-8*s.u,3*b))},
+    sandmage(s){   // hourglass sorcerer: floating gloves, the orb is thrown in a strike and grows in a cast
+      const b=sin(s.t*1.7),h=A.p.head,y0=A.p.cape1[7],cp=n=>wave(n,8,y=>{const u=cl((y-y0)/-y0);return (sin(s.t*2.1-u*2.6+(n==="cape2"?.8:0))*15-(s.w*42+s.a*22))*Math.pow(u,1.2)});
+      g.rotate(.04*s.w+.05*s.a-.04*s.u);cell("body");cp("cape1");cp("cape2");
+      grp(h[6],h[7],.03*sin(s.t*1.2)+.07*s.a-.05*s.c+.13*s.out,0,b*4+6*s.out,1,1,()=>{cell("head");if(s.lid>.5)cell("lid")});
+      pt("g1",.09*sin(s.t*1.7+1)+.25*s.c,10*s.w-20*s.a,8*sin(s.t*1.7+1)-52*s.c+22*s.out);
+      const gx=44*s.a-22*s.u,gy=8*sin(s.t*1.7+2.4)-34*s.c-26*s.a+22*s.out,th=s.at<.5?cl((s.at-.12)/.38):1,k=(.35+.65*th)*(1+.6*s.c);pt("g2",.08*sin(s.t*1.7+2.4)+.3*s.a-.1*s.c,gx,gy);
+      const ox=gx*.6,oy=gy+6*sin(s.t*2.6)-26*s.c+(s.out?50:0);pt("orb",s.t*.5,ox,oy,k,k);
+      g.save();g.globalCompositeOperation="lighter";glow(170+ox,-344+oy,60+110*s.c,`rgba(${s.F.c},${(.38+.4*s.c+.1*sin(s.t*4)).toFixed(2)})`);
+      for(let i=0;i<3;i++){const a=s.t*(1.7+1.6*s.c)+i*2.094,t=i&1?.24:-.24,x=cos(a)*150,y=sin(a)*34;ell(4+x*cos(t)-y*sin(t),-140+x*sin(t)+y*cos(t),7,7,"rgba(230,255,190,.9)")}g.restore()},
+    ape(s){   // knuckle walk; both arms go up in a cast and the near one slams in a strike
+      const b=sin(s.t*1.4),sw=sin(s.ph),bob=-Math.abs(cos(s.ph))*9*s.w+b*3+8*s.out-14*s.c,h=A.p.head,all=fn=>grp(-60,-150,-.05*s.c-.04*s.u+.06*s.a+.02*sw*s.w,10*s.a-8*s.u,bob,1,1,fn);
+      leg("l2",s,.3,.2,14);leg("l1",s,Math.PI,.2,16);
+      const arm=(n,o,k)=>pt(n,sin(s.ph+o)*.17*s.w-k*(.42*s.c+.32*s.u)-.1*s.a,8*s.a,bob*.6-Math.max(0,cos(s.ph+o))*16*s.w-46*s.c*k-30*s.u*k);
+      arm("a2",Math.PI,.55);all(()=>{cell("body");grp(h[6],h[7],.025*sin(s.t*1.1)-.1*s.c+.1*s.a-.06*s.u+.14*s.out,8*s.a,b*2+10*s.out,1,1,()=>{cell("head");if(s.lid>.5)cell("lid")})});arm("a1",0,1)}
   };
   function draw(mo,d){
     const id=mo.type,F=FIT[id];if(!pics[id])return false;
@@ -16549,7 +16642,7 @@ const mapMons=id=>Object.keys(MON).filter(k=>MON[k].map===id&&!MON[k].boss);
 const mapBoss=id=>Object.keys(MON).filter(k=>MON[k].map===id&&MON[k].boss);
 const elChip=e=>e?`<span class="el" style="--ec:${ELC[e]||"#ccc"}">● ${t("el_"+e)}</span>`:"";
 const MCOL={faultcrawler:"#c9b08a",tidewraith:"#6ab8f0",stratagolem:"#a89478",cinderling:"#ff7a2a",magmaback:"#d8401a",ashsentinel:"#ff9a4a",scoriahound:"#c86a3a",cinderbow:"#e8c8a0",pyromagus:"#ff5a2a",magmagk:"#ff8a3a",
- mirelite:"#a8f060",bogback:"#f0507a",phosphoculus:"#7dff3a",galehound:"#5ad8f0",lodeback:"#a070f0",stormwraith:"#f0cc60",deepling:"#4aa8ff",drownbow:"#5fe8d0",trenchsentinel:"#3a90c0",isocrawler:"#8a5ac8",halfmagus:"#7dff8a",promcolossus:"#b8ff6a"};
+ mirelite:"#a8f060",bogback:"#c07a3a",phosphoculus:"#a868d0",galehound:"#5ad8f0",lodeback:"#a070f0",stormwraith:"#8f84d0",deepling:"#3f7be8",drownbow:"#5fe8d0",trenchsentinel:"#4468b8",isocrawler:"#dca638",halfmagus:"#9458c0",promcolossus:"#b8ff6a"};
 function monCol(k){if(MCOL[k])return MCOL[k];const d=MON[k],P0=MPAL[k];return d.sprite==="lumite"?P0.mid:d.sprite==="crawlix"?P0.c[0]:d.sprite==="gadolith"?P0.f2:P0.i1}
 function tpArrive(id){   // arrive at the entrance that leads back toward town
   if(id==="town")return TOWN_SPAWN.slice();

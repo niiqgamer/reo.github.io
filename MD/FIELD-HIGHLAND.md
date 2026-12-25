@@ -22,7 +22,7 @@ Arrival follows the portal rule in `FIELD-01.md`. No monster spawns within 7 til
 98 × 98 tiles (49-grid design × 2). Slate-blue rock with ochre roads, blue-grey trees, violet crystals and **magnetic steles**. **Rifts** (blocked) cut the slopes and open only where a road crosses; 4 pools. Palette: `FPAL.highland`; the Origami look has its own palette (`O.FP.highland`). Music: `highland` (`AUDIO.md`).
 
 ## 4. Monsters
-The three kinds are **recolours** of existing paintings (`modular/recolor-monsters.py`, `MONSTER-ART.md`). Counts include one pack per kind (6 / 5 / 4 members); 2 Elites per kind come on top (rules in `FIELD-02.md`).
+The three kinds have their own paintings and movements since v28k: a wind wolf (Gale Hound), a magnet-horned bull (Lodeback) and a storm spirit (Stormwraith). See `MONSTER-ART.md`. Counts include one pack per kind (6 / 5 / 4 members); 2 Elites per kind come on top (rules in `FIELD-02.md`).
 
 | ID | Name (EN / TH) | Lv | Element | HP | ATK | Hard DEF | Soft DEF | MDEF | HIT | FLEE | Base / Job EXP | Bytes | Count | Area | Aggro | Attack | Skills |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -59,5 +59,4 @@ One daily hunt per kind (15 kills) and an Elite hunt (3 Elites, 1 Token): `QUEST
 
 ## Open questions
 1. Boss for this map (none yet).
-2. Own paintings instead of recolours.
-3. The CP gate is low compared with the CP players really have at this level (`CORE-LOOP.md` §3).
+2. The CP gate is low compared with the CP players really have at this level (`CORE-LOOP.md` §3).
