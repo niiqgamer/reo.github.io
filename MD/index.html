@@ -7626,8 +7626,10 @@ const TA={style:"cur",st:Object.create(null)};
 /* per-map state: sprites, the style they were built in, the compressed ground copy, and a flag after a failed build */
 TA.of=m=>TA.st[m.id]||(TA.st[m.id]={ver:0,spr:Object.create(null),built:"",gcache:null,fail:0});
 TA.on=m=>!!m&&TA.style!=="cur"&&(m.id==="town"||(TA.style==="origami"&&!!TA.ORI.FP[m.id]))&&!TA.of(m).fail;
-{
-const SXY=45.25,SZ=1/.866;TA.SXY=SXY;TA.SZ=SZ;
+/* v28e: everything inside TA.pure is self-contained (no DOM, no game globals): its source text also runs in a Web Worker,
+   which does the shadow maps and the rasterising so the game loop stays free. Never use an outside name in here. */
+TA.pure=()=>{
+const SXY=45.25,SZ=1/.866;
 const hex=h=>{const n=parseInt(h.slice(1),16);return [(n>>16)/255,(n>>8&255)/255,(n&255)/255]};
 const mixc=(a,b,t)=>{a=typeof a==="string"?hex(a):a;b=typeof b==="string"?hex(b):b;return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]};
 let RS=1;const seed=s=>{RS=(s>>>0)||1};const rnd=()=>{RS^=RS<<13;RS>>>=0;RS^=RS>>17;RS^=RS<<5;RS>>>=0;return RS/4294967296};
@@ -7639,7 +7641,7 @@ const vn3=(x,y,z)=>{const xi=Math.floor(x),yi=Math.floor(y),zi=Math.floor(z),fx=
   const a=H3(xi,yi,zi),b=H3(xi+1,yi,zi),c=H3(xi,yi+1,zi),d=H3(xi+1,yi+1,zi),e=H3(xi,yi,zi+1),f=H3(xi+1,yi,zi+1),gg=H3(xi,yi+1,zi+1),hh=H3(xi+1,yi+1,zi+1);
   const x1=a+(b-a)*u,x2=c+(d-c)*u,x3=e+(f-e)*u,x4=gg+(hh-gg)*u;const y1=x1+(x2-x1)*v,y2=x3+(x4-x3)*v;return y1+(y2-y1)*w};
 /* mesh helpers (world x,y in tiles, z in game px) */
-const L={hex,mixc,seed,rnd,norm,cross,dot,sub,toM,fromM,vn3,H3,SXY,SZ};TA.L=L;
+const L={hex,mixc,seed,rnd,norm,cross,dot,sub,toM,fromM,vn3,H3,SXY,SZ};
 L.tri=(S,a,b,c,col,o={})=>{col=typeof col==="string"?hex(col):col;S.tris.push({a,b,c,col,o})};
 L.quad=(S,a,b,c,d,col,o)=>{L.tri(S,a,b,c,col,o);L.tri(S,a,c,d,col,o)};
 L.prism=(S,fp,z0,z1,col,colTop,o={})=>{const n=fp.length;
@@ -7686,9 +7688,7 @@ L.lit=(SM,mx,my,mz,N)=>{const qx=mx+N[0]*2.5,qy=my+N[1]*2.5,qz=mz+N[2]*2.5;const
   const fx=(qx*lu[0]+qy*lu[1]+qz*lu[2]-SM.mu)*SM.ks+1,fy=(qx*lv[0]+qy*lv[1]+qz*lv[2]-SM.mv)*SM.ks+1,d=qx*Lv[0]+qy*Lv[1]+qz*Lv[2]+2.2;let lit=0,c=0;
   for(let oy=-pk;oy<=pk;oy++)for(let ox=-pk;ox<=pk;ox++){const X=Math.floor(fx+ox*soft),Y=Math.floor(fy+oy*soft);c++;if(X<0||Y<0||X>=res||Y>=res||d>=sm[Y*res+X])lit++}
   return lit/c};
-}
-{
-const L=TA.L,{norm,cross,dot,sub,toM,vn3,H3,SXY,SZ}=L;
+
 /* paper grain field for near-horizontal ground: 1024² metric texels, tiled; channels cloud, fibre (x), fibre (y), tooth */
 let GF=null;
 L.grainField=function*(){if(GF)return GF;const n=1024,A=new Uint8Array(n*n),B=new Uint8Array(n*n),C=new Uint8Array(n*n),D=new Uint8Array(n*n);
@@ -7763,12 +7763,89 @@ L.rastG=function*(tris,o){
     for(let y=0;y<h-1;y++){if(y%eF===0)yield;for(let x=0;x<w-1;x++){const i=y*w+x;edge(i,i+1,x,y,x+1,y);edge(i,i+w,x,y,x,y+1)}}
     for(let i=0;i<w*h;i++){if((i&131071)===131071)yield;const m=mark[i];if(m===1||id[i]<0)continue;if(m>1){for(let q=0;q<3;q++){const v=out[i*3+q];out[i*3+q]=v+(Math.max(v,.92)-v)*(m-1)*3.2}}else for(let q=0;q<3;q++)out[i*3+q]*=m}}
   /* resolve to RGBA */
-  const cv=document.createElement("canvas");cv.width=W;cv.height=H;const g2=cv.getContext("2d"),img=g2.createImageData(W,H),D=img.data,n=SS*SS;
+  const D=new Uint8ClampedArray(W*H*4),n=SS*SS;
   for(let y=0;y<H;y++){if(y%eR===0)yield;for(let x=0;x<W;x++){let r=0,gg=0,b=0,c=0;for(let j=0;j<SS;j++)for(let q=0;q<SS;q++){const i=(y*SS+j)*w+x*SS+q;if(id[i]<0)continue;r+=out[i*3];gg+=out[i*3+1];b+=out[i*3+2];c++}
     const p=(y*W+x)*4;if(!c){D[p+3]=0;continue}D[p]=Math.min(255,Math.max(0,r/c*255+.5));D[p+1]=Math.min(255,Math.max(0,gg/c*255+.5));D[p+2]=Math.min(255,Math.max(0,b/c*255+.5));D[p+3]=Math.round(c/n*255)}}
-  g2.putImageData(img,0,0);return cv};
-L.run=it=>{let r;while(!(r=it.next()).done);return r.value};
-L.rast=(t,o)=>L.run(L.rastG(t,o));
+  return {w:W,h:H,D}};
+/* ---- bake: the heavy half of a build as one job made of plain data ---- */
+/* triangles packed into arrays so a job is quick to post: v = 12 numbers each, o = row in the table of options */
+const OPT=["emit","gd","jit","gk","gkT"],FLAG=[["cast",false],["recv",false],["norim",1],["nograin",1],["lantern",1]];
+L.packer=()=>{const ids=new Map(),rows=[];
+  const add=o=>{let i=ids.get(o);if(i===undefined){i=ids.size;ids.set(o,i);for(const k of OPT)rows.push(o[k]??NaN);let f=0;FLAG.forEach(([k,v],q)=>{if(v===false?o[k]===false:o[k])f|=1<<q});rows.push(f)}return i};
+  return {opts:()=>Float64Array.from(rows),pack:function*(tris){const n=tris.length,v=new Float64Array(n*12),o=new Uint32Array(n);
+    for(let t=0;t<n;t++){const T=tris[t],q=t*12;v[q]=T.a[0];v[q+1]=T.a[1];v[q+2]=T.a[2];v[q+3]=T.b[0];v[q+4]=T.b[1];v[q+5]=T.b[2];v[q+6]=T.c[0];v[q+7]=T.c[1];v[q+8]=T.c[2];v[q+9]=T.col[0];v[q+10]=T.col[1];v[q+11]=T.col[2];o[t]=add(T.o);if((t&4095)===4095)yield}
+    return {n,v,o}}}};
+const unopts=a=>{const out=[],w=OPT.length+1;for(let i=0;i<a.length;i+=w){const o={};OPT.forEach((k,q)=>{if(a[i+q]===a[i+q])o[k]=a[i+q]});FLAG.forEach(([k,v],q)=>{if(a[i+w-1]>>q&1)o[k]=v});out.push(o)}return out};
+const unpack=(p,O)=>{const out=new Array(p.n),v=p.v;for(let t=0;t<p.n;t++){const q=t*12;out[t]={a:[v[q],v[q+1],v[q+2]],b:[v[q+3],v[q+4],v[q+5]],c:[v[q+6],v[q+7],v[q+8]],col:[v[q+9],v[q+10],v[q+11]],o:O[p.o[t]]}}return out};
+const box=(ts,pad)=>{let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const T of ts)for(const p of [T.a,T.b,T.c]){const sx=(p[0]-p[1])*32,sy=(p[0]+p[1])*16-p[2];if(sx<a)a=sx;if(sx>c)c=sx;if(sy<b)b=sy;if(sy>d)d=sy}return [a-pad,b-pad,c+pad,d+pad]};
+const offT=(tris,dx,dy)=>tris.map(T=>({a:[T.a[0]+dx,T.a[1]+dy,T.a[2]],b:[T.b[0]+dx,T.b[1]+dy,T.b[2]],c:[T.c[0]+dx,T.c[1]+dy,T.c[2]],col:T.col,o:T.o}));
+const cl=v=>v<0?0:v>1?1:v;
+/* final colour of a pixel; d = distance to the middle of the town (fields: their own brightness) */
+const GRADE={
+  lowpoly:(r,g,b,d)=>{const k=.97-.12*cl((d-14)/36);return [r*k,g*k,b*(k*.96+.04)]},
+  origami:(r,g,b,d)=>{const v=1.03-.17*Math.min(1,(d/44)**2*2);return [(r*.95+.03)*v,(g*.935+.026)*v,(b*.92+.03)*v]},
+  field:(r,g,b,k)=>[(r*.95+.03)*k,(g*.94+.028)*k,(b*.94+.03)*k]};
+/* runs a job. Yields undefined between slices, {p} for progress, {i,w,h,D} for a ground chunk, {q,w,h,D,x0,y0} for a sprite */
+L.bake=function*(J){
+  const O=unopts(J.opts),N=J.N,C0=J.c0,GR=GRADE[J.grade],Lv=J.Lv,st=J.st,G=unpack(J.ground,O);yield;
+  const objs=[];for(const e of J.objs){objs.push(unpack(e.p,O));yield}
+  /* global shadow map (sun) from the ground and every object */
+  const parts=[];for(let i=0;i<J.inst.length;i+=3){const t=objs[J.inst[i]],dx=J.inst[i+1],dy=J.inst[i+2];parts.push(dx||dy?offT(t,dx,dy):t);if(i%180===177)yield}
+  const SM=yield* L.shadowMap(G.concat(...parts),Lv,J.smRes,.5,1);parts.length=0;
+  /* point lights binned per tile */
+  const bins=new Array(N*N);for(const l0 of J.lights){const l=Object.assign({},l0);l.M=toM(l.p);l.r2=l.r*l.r;l.r2max=l.rmax*l.rmax;
+    for(let y=Math.max(0,Math.floor(l.p[1]-l.rmax));y<=Math.min(N-1,Math.ceil(l.p[1]+l.rmax));y++)for(let x=Math.max(0,Math.floor(l.p[0]-l.rmax));x<=Math.min(N-1,Math.ceil(l.p[0]+l.rmax));x++){const i=y*N+x;(bins[i]||(bins[i]=[])).push(l)}}
+  const NONE=[],pts=(wx,wy)=>{const x=wx|0,y=wy|0;return x<0||y<0||x>=N||y>=N?NONE:bins[y*N+x]||NONE};
+  /* contact shade field on the ground around footprints */
+  const R4=4,GW=N*R4,AF=new Float32Array(GW*GW);
+  for(const [x0,y0,x1,y1,k,fall] of J.stamps){const pad=fall*4;for(let gy=Math.max(0,Math.floor((y0-pad)*R4));gy<Math.min(GW,Math.ceil((y1+pad)*R4));gy++)for(let gx=Math.max(0,Math.floor((x0-pad)*R4));gx<Math.min(GW,Math.ceil((x1+pad)*R4));gx++){
+    const px=(gx+.5)/R4,py=(gy+.5)/R4,dx=Math.max(x0-px,0,px-x1),dy=Math.max(y0-py,0,py-y1),d=Math.hypot(dx,dy),v=k*Math.exp(-d/fall),i=gy*GW+gx;if(v>AF[i])AF[i]=v}}
+  const aoField=(wx,wy,wz)=>{if(wz>9)return 0;const fx=wx*R4-.5,fy=wy*R4-.5,x=Math.floor(fx),y=Math.floor(fy);if(x<0||y<0||x>=GW-1||y>=GW-1)return 0;const u=fx-x,v=fy-y,i=y*GW+x;
+    return ((AF[i]*(1-u)+AF[i+1]*u)*(1-v)+(AF[i+GW]*(1-u)+AF[i+GW+1]*u)*v)*(1-wz/9)};
+  const base={L:Lv,sun:st.sun,amb:st.amb,gnd:st.gnd,jit:st.jit,folds:st.folds};yield;
+  /* ground chunks */
+  const tb=G.map(T=>box([T],0)),gGrade=J.gk!=null?(r,g,b)=>GR(r,g,b,J.gk):(r,g,b,wx,wy)=>GR(r,g,b,Math.hypot(wx-C0,wy-C0)),nc=J.chunks.length;yield;
+  for(let i=0;i<nc;i++){const ch=J.chunks[i],tr=[];for(let t=0;t<G.length;t++){const B=tb[t];if(B[2]>=ch.wx0-2&&B[0]<=ch.wx1+2&&B[3]>=ch.wy0-2&&B[1]<=ch.wy1+2)tr.push(G[t])}
+    if(tr.length){yield {p:.1+.6*(i+.5)/nc};
+      const r=yield* L.rastG(tr,Object.assign({},base,{w:ch.w,h:ch.h,SS:1,X0:ch.wx0,Y0:ch.wy0,sc:J.gs,SM,pts,aoField,grade:gGrade,paper:st.paper&&Object.assign({tex2D:1},st.paper)}));yield {i,w:r.w,h:r.h,D:r.D}}
+    yield {p:.1+.6*(i+1)/nc}}
+  /* sprites */
+  for(let q=0;q<objs.length;q++){const e=J.objs[q],ts=objs[q],bb=box(ts,4),w=Math.ceil((bb[2]-bb[0])*J.S2),h=Math.ceil((bb[3]-bb[1])*J.S2);
+    let sm=SM,pp=pts,gr=gGrade;if(!e.glob){sm=yield* L.shadowMap(ts,Lv,512,.8,1);pp=null;const d=J.gk??e.gd;gr=(r,g,b)=>GR(r,g,b,d)}
+    const r=yield* L.rastG(ts,Object.assign({},base,{w,h,SS:J.SS,X0:bb[0],Y0:bb[1],sc:J.S2,SM:sm,pts:pp,grade:gr,ao:st.ao,rimBg:!!st.folds,paper:st.paper}));
+    yield {q,w,h,D:r.D,x0:bb[0],y0:bb[1]};yield {p:.7+.3*(q+1)/objs.length}}
+};
+return L};
+TA.L=TA.pure();
+/* ---- the worker: made from the source text of TA.pure, so there is one copy of the code and still one file ---- */
+{
+const boot=pure=>{const L=pure(),Q=new Map(),mc=new MessageChannel();let run=0,busy=0,beat=0,rest=0;
+  const kick=()=>{if(!busy&&Q.size){busy=1;rest?setTimeout(step,rest):mc.port2.postMessage(0)}};
+  const step=mc.port1.onmessage=()=>{busy=0;if(!Q.has(run)){if(!Q.size)return;run=Q.keys().next().value}
+    const id=run,it=Q.get(id),t0=performance.now();
+    try{for(;;){const r=it.next();if(r.done){Q.delete(id);postMessage({id,end:1});break}if(r.value)postMessage({id,r:r.value},r.value.D?[r.value.D.buffer]:[]);if(performance.now()-t0>(rest?8:25))break}}
+    catch(e){Q.delete(id);postMessage({id,err:String(e&&e.message||e)})}
+    if(t0-beat>500){beat=t0;postMessage({beat:1})}kick()};
+  onmessage=e=>{const d=e.data;if(d.job){Q.set(d.id,L.bake(d.job));run=d.id}else if(d.run)run=d.run;else if(d.rest!=null)rest=d.rest;else if(d.drop)Q.delete(d.drop);kick()}};
+/* rest = ms the worker sleeps after every 8 ms of work while the player is playing; 0 (full speed) while a loading screen waits */
+const WK=TA.wk={w:null,off:0,seq:0,want:0,on:new Map(),last:0,rest:16,now:0};
+WK.stop=()=>{WK.off=1;if(WK.w)WK.w.terminate();WK.w=null};   // no worker here: every build uses the main thread from now on
+WK.get=()=>{if(WK.off||WK.w)return WK.w;try{const w=new Worker(URL.createObjectURL(new Blob(['"use strict";('+boot+")("+TA.pure+")"],{type:"text/javascript"})));
+    w.onmessage=e=>{WK.last=performance.now();const q=WK.on.get(e.data.id);if(q)q.push(e.data)};w.onerror=e=>{e.preventDefault&&e.preventDefault();console.warn("art worker",e.message||"");WK.stop()};WK.now=0;return WK.w=w}catch(e){WK.off=1;return null}};
+/* runs a job in the worker and yields its results; "wait" = nothing to do this frame. Falls back to slices on this thread. */
+TA.bake=function*(J){const w=WK.get();
+  if(w){const id=++WK.seq,q=[];let done=0,idle=0,t0=performance.now();WK.on.set(id,q);WK.last=t0;
+    try{w.postMessage({id,job:J});WK.want=id;yield "wait";
+      while(WK.w===w){const rs=waiters.length?0:WK.rest;if(rs!==WK.now){WK.now=rs;w.postMessage({rest:rs})}
+        if(WK.want!==id){WK.want=id;w.postMessage({run:id})}
+        if(q.length){idle=0;const d=q.shift();if(d.end){done=1;return}if(d.err){console.warn("art worker",d.err);break}yield d.r;continue}
+        const n=performance.now();idle=WK.last>t0?0:idle+Math.min(100,n-t0);t0=n;if(idle>20000){console.warn("art worker is silent");WK.stop();break}   // counts only time the game was running
+        yield "wait"}
+    }finally{WK.on.delete(id);if(!done&&WK.w===w)w.postMessage({drop:id})}}
+  yield* TA.L.bake(J)};
+/* pixels -> canvas in short strips, so a big chunk never holds a frame */
+TA.blit=function*(ctx,r){const rows=Math.max(1,Math.floor(500000/r.w)),t=document.createElement("canvas");t.width=r.w;t.height=Math.min(rows,r.h);const x=t.getContext("2d");
+  for(let y=0;y<r.h;y+=rows){const h=Math.min(rows,r.h-y);x.putImageData(new ImageData(r.D.subarray(y*r.w*4,(y+h)*r.w*4),r.w,h),0,0);ctx.drawImage(t,0,0,r.w,h,0,y,r.w,h);yield}t.width=0};
 }
 {
 const L=TA.L,T=L.tri,Q=L.quad,H2=hash;
@@ -8279,20 +8356,17 @@ O.fprop={
 }
 {
 /* ---- raster styles: build meshes, bake shadows, rasterise ground chunks and sprites ---- */
-const L=TA.L,{toM,norm}=L,C0=49;
-const cl=v=>v<0?0:v>1?1:v;
+const L=TA.L,C0=49;
 TA.STY={
   lowpoly:{X:()=>TA.LPS.A,P:()=>TA.LPS.PAL,el:.42,Ld:[-.45,.89],sun:[.98,.6,.4],amb:[.26,.24,.42],gnd:[.16,.1,.2],jit:.04,
     cry:{p:[C0,C0,120],col:[.72,.52,1],k:1.85,r:6.4,rmax:24,wrap:.55},lamp:{z:66,col:[.45,.95,1],k:.55,r:1.3,rmax:3.6,wrap:.8},
     glowA:[.22,.12],side:["#3a2660","#140a2c","#2a1a50","#0b0620"],rim:"#8a7cc0",glowCry:"150,110,255",glowCore:"220,205,255",glowLamp:"150,240,255",
-    obj:(X,P,S,o)=>o.kind==="bld"?X.building(S,o.b,P):o.kind==="crystal"?X.crystal(S):X.prop[o.kind](S,o,P),
-    grade:(r,g,b,d)=>{const k=.97-.12*cl((d-14)/36);return [r*k,g*k,b*(k*.96+.04)]}},
+    obj:(X,P,S,o)=>o.kind==="bld"?X.building(S,o.b,P):o.kind==="crystal"?X.crystal(S):X.prop[o.kind](S,o,P)},
   origami:{X:()=>TA.ORI,P:()=>TA.ORI.PAL_OF,el:.62,Ld:[-.35,.94],sun:[.94,.85,.70],amb:[.41,.38,.47],gnd:[.22,.18,.24],jit:.02,
     cry:{p:[C0,C0,150],col:[.66,.62,1],k:1.2,r:7.2,rmax:22,wrap:.6},lamp:{z:58,col:[1,.8,.5],k:.4,r:1.2,rmax:3,wrap:.8},
     paper:{cloud:.07,fibre:.06,rough:.36},folds:{mtn:1.16,val:.78,rim:1.24,back:.72,gain:40,rib:.8},ao:{R:10,K:.5},
     glowA:[.11,.09],side:["#cdbfae","#8f7f74","#b9aa98","#6f6158"],rim:"#efe6d6",glowCry:"160,140,255",glowCore:"235,225,255",glowLamp:"255,205,130",
-    obj:(X,P,S,o)=>o.kind==="bld"?X.building(S,o.b,P):o.kind==="crystal"?X.crystalAll(S,P):X.prop[o.kind](S,o,P),
-    grade:(r,g,b,d)=>{const v=1.03-.17*Math.min(1,(d/44)**2*2);return [(r*.95+.03)*v,(g*.935+.026)*v,(b*.92+.03)*v]}}
+    obj:(X,P,S,o)=>o.kind==="bld"?X.building(S,o.b,P):o.kind==="crystal"?X.crystalAll(S,P):X.prop[o.kind](S,o,P)}
 };
 const SKIP={portal:1,warnsign:1};
 const lightVec=st=>[st.Ld[0]*Math.cos(st.el),st.Ld[1]*Math.cos(st.el),Math.sin(st.el)];
@@ -8308,8 +8382,6 @@ function variant(o,fld){const k=o.kind,hv=hash(o.x,o.y);
   else if(k==="stall"){f.hv=Math.floor(hv*4)/4+.01;key+="|c"+f.hv}
   else if(k==="float"){f.hv=Math.floor(hv*6)/6+.01;f.hv2=Math.floor(f.hv2*3)/3+.01;key+="|f"+f.hv+","+f.hv2}
   if(o.alt)key+="|a";return {key,f,gd:[18,25,40][gb]}}
-function bbox(tris){let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const T of tris)for(const p of [T.a,T.b,T.c]){const sx=(p[0]-p[1])*32,sy=(p[0]+p[1])*16-p[2];if(sx<a)a=sx;if(sx>c)c=sx;if(sy<b)b=sy;if(sy>d)d=sy}return [a-4,b-4,c+4,d+4]}
-const offT=(tris,dx,dy)=>tris.map(T=>({a:[T.a[0]+dx,T.a[1]+dy,T.a[2]],b:[T.b[0]+dx,T.b[1]+dy,T.b[2]],c:[T.c[0]+dx,T.c[1]+dy,T.c[2]],col:T.col,o:T.o}));
 /* additive glow stamp */
 const GL={};function glowImg(c){if(GL[c])return GL[c];const cv=document.createElement("canvas");cv.width=cv.height=128;const x=cv.getContext("2d"),gr=x.createRadialGradient(64,64,0,64,64,64);
   gr.addColorStop(0,`rgba(${c},1)`);gr.addColorStop(.4,`rgba(${c},.35)`);gr.addColorStop(1,`rgba(${c},0)`);x.fillStyle=gr;x.fillRect(0,0,128,128);return GL[c]=cv}
@@ -8321,7 +8393,7 @@ TA.sides=(m,ctx,st)=>{const N=m.N,ext=48,Lp=P(0,N),Sx=P(N,N),R=P(N,0);g=ctx;
   g.strokeStyle="rgba(0,0,0,.14)";g.lineWidth=1.2;for(const k of [12,22,32,42]){g.beginPath();g.moveTo(Lp[0],Lp[1]+k);g.lineTo(Sx[0],Sx[1]+k);g.lineTo(R[0],R[1]+k);g.stroke()}
   g.strokeStyle=st.rim;g.lineWidth=2.5;g.beginPath();g.moveTo(Lp[0],Lp[1]+1);g.lineTo(Sx[0],Sx[1]+1);g.lineTo(R[0],R[1]+1);g.stroke()};
 /* v26d fields: the origami look with the field's own light, sides and point lights */
-const FS={};function fieldSty(m){if(FS[m.id])return FS[m.id];const P0=TA.ORI.FP[m.id],k=P0.v;return FS[m.id]=Object.assign({},TA.STY.origami,{P:()=>P0,sun:P0.sun,amb:P0.amb,side:P0.side,rim:P0.rim,grade:(r,gg,b)=>[(r*.95+.03)*k,(gg*.94+.028)*k,(b*.94+.03)*k]})}
+const FS={};function fieldSty(m){if(FS[m.id])return FS[m.id];const P0=TA.ORI.FP[m.id],k=P0.v;return FS[m.id]=Object.assign({},TA.STY.origami,{P:()=>P0,sun:P0.sun,amb:P0.amb,side:P0.side,rim:P0.rim,gk:k})}
 function fieldLights(m,P0){const l=[];for(const o of m.statics){if(o.kind==="crys")l.push({p:[o.cx,o.cy,16],col:L.hex(P0.crys[o.v<.5?1:0]),k:.42,r:.9,rmax:2.6,wrap:.8});
     else if(o.kind==="brazier")l.push({p:[o.cx,o.cy,36],col:[1,.55,.2],k:.95,r:1.5,rmax:4.6,wrap:.7});
     else if(o.kind==="vein")l.push({p:[o.cx,o.cy,20],col:L.hex(P0.vein[Math.floor(o.v*2.999)]),k:.45,r:1,rmax:2.8,wrap:.8});
@@ -8349,7 +8421,7 @@ TA.gen=function*(m){
   /* fast path: ground already rendered once this session (kept as compressed images), sprites still in memory */
   if(ME.built===sty&&ME.gcache&&ME.gcache.key===ck&&ME.gcache.blobs.every(Boolean)){let done=0;
     chunks.forEach((ch,i)=>createImageBitmap(ME.gcache.blobs[i]).then(bm=>{ch.c.getContext("2d").drawImage(bm,0,0);bm.close();done++}).catch(()=>{done=-1e9}));
-    while(done>=0&&done<chunks.length){m._gp=done/chunks.length;yield}
+    while(done>=0&&done<chunks.length){m._gp=done/chunks.length;yield "wait"}
     if(done===chunks.length){m._gp=1;m.ground={gs,chunks};return}}
   const ver=++ME.ver;ME.spr=Object.create(null);ME.built="";
   const Lv=lightVec(st),t0=performance.now();
@@ -8359,50 +8431,31 @@ TA.gen=function*(m){
   const objs=[],vars=Object.create(null),inst=[];
   for(const o of m.statics){if(SKIP[o.kind])continue;if(o.kind!=="bld"&&o.kind!=="crystal"&&!PR[o.kind])continue;
     if(o.kind==="bld"||o.kind==="crystal"){const S=L.scene();L.seed(o.kind==="bld"?o.b.x*131+o.b.y*7:77);st.obj(X,PL,S,o);const key=o.kind==="bld"?"b:"+o.b.id:"cry";
-      objs.push({key,tris:S.tris,glob:1,b:o.kind==="bld"?o.b:null});o._ta={v:ver,key,ox:0,oy:0};inst.push(S.tris);continue}
+      inst.push(objs.length,0,0);objs.push({key,tris:S.tris,glob:1,b:o.kind==="bld"?o.b:null});o._ta={v:ver,key,ox:0,oy:0};yield;continue}
     const V=variant(o,fld);let e=vars[V.key];
-    if(!e){const S=L.scene();L.seed(Math.floor(hash(V.key.length*7,V.key.charCodeAt(0))*1e6)+V.key.length);fld?PR[o.kind](S,V.f,PL):st.obj(X,PL,S,V.f);e=vars[V.key]={key:V.key,tris:S.tris,gd:V.gd};objs.push(e)}
-    o._ta={v:ver,key:V.key,ox:(o.x-o.y)*HW,oy:(o.x+o.y)*HH};inst.push(offT(e.tris,o.x,o.y));if(inst.length%60===59)yield}
+    if(!e){const S=L.scene();L.seed(Math.floor(hash(V.key.length*7,V.key.charCodeAt(0))*1e6)+V.key.length);fld?PR[o.kind](S,V.f,PL):st.obj(X,PL,S,V.f);e=vars[V.key]={key:V.key,tris:S.tris,gd:V.gd,n:objs.length};objs.push(e);if(objs.length%8===0)yield}
+    o._ta={v:ver,key:V.key,ox:(o.x-o.y)*HW,oy:(o.x+o.y)*HH};inst.push(e.n,o.x,o.y)}
   yield;
-  /* 3 global shadow map (sun) from ground + every object */
-  const all=SG.tris.concat(...inst);inst.length=0;
-  const SM=yield* L.shadowMap(all,Lv,LITE?2048:4096,.5,1);
-  /* 4 point lights binned per tile */
-  const lights=fld?fieldLights(m,PL):[Object.assign({},st.cry)];for(const o of m.statics)if(o.kind==="lamp")lights.push(Object.assign({},st.lamp,{p:[o.cx,o.cy,st.lamp.z]}));
-  const bins=new Array(N*N);for(const l of lights){l.M=toM(l.p);l.r2=l.r*l.r;l.r2max=l.rmax*l.rmax;
-    for(let y=Math.max(0,Math.floor(l.p[1]-l.rmax));y<=Math.min(N-1,Math.ceil(l.p[1]+l.rmax));y++)for(let x=Math.max(0,Math.floor(l.p[0]-l.rmax));x<=Math.min(N-1,Math.ceil(l.p[0]+l.rmax));x++){const i=y*N+x;(bins[i]||(bins[i]=[])).push(l)}}
-  const NONE=[],pts=(wx,wy)=>{const x=wx|0,y=wy|0;return x<0||y<0||x>=N||y>=N?NONE:bins[y*N+x]||NONE};
-  /* 5 contact shade field on the ground around footprints */
-  const R4=4,GW=N*R4,AF=new Float32Array(GW*GW);
-  const stamp=(x0,y0,x1,y1,k,fall)=>{const pad=fall*4;for(let gy=Math.max(0,Math.floor((y0-pad)*R4));gy<Math.min(GW,Math.ceil((y1+pad)*R4));gy++)for(let gx=Math.max(0,Math.floor((x0-pad)*R4));gx<Math.min(GW,Math.ceil((x1+pad)*R4));gx++){
-    const px=(gx+.5)/R4,py=(gy+.5)/R4,dx=Math.max(x0-px,0,px-x1),dy=Math.max(y0-py,0,py-y1),d=Math.hypot(dx,dy),v=k*Math.exp(-d/fall),i=gy*GW+gx;if(v>AF[i])AF[i]=v}};
+  /* 3 lights and contact shade */
+  const lights=fld?fieldLights(m,PL):[st.cry],stamps=[],stamp=(...a)=>stamps.push(a);for(const o of m.statics)if(o.kind==="lamp")lights.push(Object.assign({},st.lamp,{p:[o.cx,o.cy,st.lamp.z]}));
   for(const o of m.statics){if(SKIP[o.kind])continue;if(o.kind==="bld"){const b=o.b;stamp(b.x+.1,b.y+.1,b.x+b.w-.1,b.y+b.h-.1,.42,.45)}
     else if(o.kind==="crystal")stamp(C0-3.3,C0-3.3,C0+3.3,C0+3.3,.25,.5);else if(o.kind==="lander")stamp(o.x+.3,o.y+.3,o.x+2.7,o.y+2.7,.35,.4);
     else{const r=o.kind==="tree"?.28*(o.s||1):o.kind==="stall"?.45:.22;stamp(o.cx-r,o.cy-r,o.cx+r,o.cy+r,.3,.28)}}
-  const aoField=(wx,wy,wz)=>{if(wz>9)return 0;const fx=wx*R4-.5,fy=wy*R4-.5,x=Math.floor(fx),y=Math.floor(fy);if(x<0||y<0||x>=GW-1||y>=GW-1)return 0;const u=fx-x,v=fy-y,i=y*GW+x;
-    return ((AF[i]*(1-u)+AF[i+1]*u)*(1-v)+(AF[i+GW]*(1-u)+AF[i+GW+1]*u)*v)*(1-wz/9)};
-  const base={L:Lv,sun:st.sun,amb:st.amb,gnd:st.gnd,jit:st.jit,folds:st.folds};
-  yield;
-  /* 6 ground chunks */
-  const tb=SG.tris.map(T=>{let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const p of [T.a,T.b,T.c]){const sx=(p[0]-p[1])*32,sy=(p[0]+p[1])*16-p[2];if(sx<a)a=sx;if(sx>c)c=sx;if(sy<b)b=sy;if(sy>d)d=sy}return [a,b,c,d]});
-  const gGrade=fld?st.grade:(r,gg,b,wx,wy)=>st.grade(r,gg,b,Math.hypot(wx-C0,wy-C0));
-  for(let i=0;i<chunks.length;i++){const ch=chunks[i],ctx=ch.c.getContext("2d");
-    ctx.setTransform(gs,0,0,gs,N*HW*gs-ch.x0,-ch.y0);TA.sides(m,ctx,st);
-    const tr=[];for(let t=0;t<SG.tris.length;t++){const B=tb[t];if(B[2]>=ch.wx0-2&&B[0]<=ch.wx1+2&&B[3]>=ch.wy0-2&&B[1]<=ch.wy1+2)tr.push(SG.tris[t])}
-    if(tr.length){const it=L.rastG(tr,Object.assign({},base,{w:ch.c.width,h:ch.c.height,SS:1,X0:ch.wx0,Y0:ch.wy0,sc:gs,SM,pts,aoField,grade:gGrade,
-      paper:st.paper&&Object.assign({tex2D:1},st.paper)}));let r;yield;while(!(r=it.next()).done){m._gp=.1+.6*(i+.5)/chunks.length;yield}yield;
-      ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(r.value,0,0);r.value.width=0}
-    m._gp=.1+.6*(i+1)/chunks.length;yield}
-  /* 7 sprites */
-  const S2=sprScale();
-  for(let q=0;q<objs.length;q++){const e=objs[q];const bb=bbox(e.tris),w=Math.ceil((bb[2]-bb[0])*S2),h=Math.ceil((bb[3]-bb[1])*S2);
-    let sm=SM,pp=pts,gr=gGrade;
-    if(!e.glob){sm=yield* L.shadowMap(e.tris,Lv,512,.8,1);pp=null;const d=e.gd;gr=(r,gg,b)=>st.grade(r,gg,b,d)}
-    const it=L.rastG(e.tris,Object.assign({},base,{w,h,SS:LITE?1:2,X0:bb[0],Y0:bb[1],sc:S2,SM:sm,pts:pp,grade:gr,ao:st.ao,rimBg:!!st.folds,paper:st.paper}));
-    let r;while(!(r=it.next()).done)yield;ME.spr[e.key]={c:r.value,x0:bb[0],y0:bb[1],sc:S2};if(e.b)TA.setTop(e.b,ME.spr[e.key],sty);
-    m._gp=.7+.3*(q+1)/objs.length;yield}
+  /* 4 pack it all as plain data */
+  const S2=sprScale(),pk=L.packer(),jo=[];let nt=SG.tris.length;const ground=yield* pk.pack(SG.tris);SG.tris=null;
+  for(const e of objs){jo.push({p:yield* pk.pack(e.tris),glob:e.glob,gd:e.gd});nt+=e.tris.length;e.tris=null;if(jo.length%16===0)yield}
+  const J={N,c0:C0,gs,S2,SS:LITE?1:2,Lv,smRes:LITE?2048:4096,opts:pk.opts(),ground,objs:jo,inst:Float64Array.from(inst),lights,stamps,grade:fld?"field":sty,gk:fld?st.gk:null,
+    chunks:chunks.map(ch=>({w:ch.c.width,h:ch.c.height,wx0:ch.wx0,wy0:ch.wy0,wx1:ch.wx1,wy1:ch.wy1})),st:{sun:st.sun,amb:st.amb,gnd:st.gnd,jit:st.jit,folds:st.folds,paper:st.paper,ao:st.ao}};
+  for(const ch of chunks){const ctx=ch.c.getContext("2d");ctx.setTransform(gs,0,0,gs,N*HW*gs-ch.x0,-ch.y0);TA.sides(m,ctx,st);ctx.setTransform(1,0,0,1,0,0);yield}
+  /* 5 shadows and pixels: in the worker when there is one */
+  for(const r of TA.bake(J)){
+    if(!r||r==="wait"){yield r;continue}
+    if(r.p!=null){m._gp=r.p;yield;continue}
+    if(r.i!=null){yield* TA.blit(chunks[r.i].c.getContext("2d"),r);continue}
+    const e=objs[r.q],c=document.createElement("canvas");c.width=r.w;c.height=r.h;c.getContext("2d").putImageData(new ImageData(r.D,r.w,r.h),0,0);
+    ME.spr[e.key]={c,x0:r.x0,y0:r.y0,sc:S2};if(e.b)TA.setTop(e.b,ME.spr[e.key],sty);yield}
   ME.built=sty;m._gp=1;m.ground={gs,chunks};
-  TA.lastGen={id:m.id,ms:Math.round(performance.now()-t0),tris:all.length,sprites:objs.length};
+  TA.lastGen={id:m.id,ms:Math.round(performance.now()-t0),tris:nt,sprites:objs.length,worker:!!TA.wk.w};
   /* keep a compressed copy of the ground so coming back to a map is quick */
   const gc=ME.gcache={key:ck,blobs:chunks.map(()=>null)};const nx=i=>{if(i<chunks.length&&ME.gcache===gc&&chunks[i].c.width)chunks[i].c.toBlob(b=>{gc.blobs[i]=b;setTimeout(nx,120,i+1)},"image/webp",.92)};setTimeout(nx,400,0);
 };
@@ -8422,7 +8475,7 @@ TA.setTop=(b,sp,s)=>{const ME=TA.of(town),v=ME.ver;b._taTop={z:(b.x+b.w/2+b.y+b.
 /* switch style from Settings: only the maps whose look changes are thrown away and rebuilt */
 TA.set=s=>{if(s===TA.style)return;const was=TA.style,all=was==="origami"||s==="origami";TA.style=s;
   if(typeof MAPS==="undefined")return;const ms=all?Object.values(MAPS):[town];
-  for(const m of ms){const ME=TA.of(m);ME.ver++;ME.spr=Object.create(null);ME.built="";ME.gcache=null;ME.fail=0;freeGround(m);const i=jobQ.findIndex(j=>j.m===m);if(i>=0)jobQ.splice(i,1)}
+  for(const m of ms){const ME=TA.of(m);ME.ver++;ME.spr=Object.create(null);ME.built="";ME.gcache=null;ME.fail=0;freeGround(m);const i=jobQ.findIndex(j=>j.m===m);if(i>=0)jobQ.splice(i,1)[0].it.return()}
   if(typeof waiters!=="undefined")for(const w of waiters)for(const m of w.maps)if(!m.ground)queueBuild(m,true);
   if(!cur.ground){cur._gp=0;queueBuild(cur,true);waiters.push({maps:[cur],cb:()=>{},label:"ld_map",art:1})}queueBuild(MAPS[AHEAD[cur.id]],false)};
 }
@@ -8691,7 +8744,6 @@ TA.drawDeco=(o,sp,r)=>{g.drawImage(sp.c,sp.x0+r.ox,sp.y0+r.oy,sp.c.width/sp.sc,s
 /* ---- end town art styles ---- */
 
 /* ================= ground ================= */
-function buildGround(m){if(m.ground)return;const it=groundGen(m);while(!it.next().done);}
 /* ---- background asset loading: builds grounds in small slices so gameplay never freezes ---- */
 const jobQ=[],waiters=[];
 function queueBuild(m,prio){
@@ -8699,7 +8751,7 @@ function queueBuild(m,prio){
   if(i>=0){if(prio&&i>0){const j=jobQ.splice(i,1)[0];jobQ.unshift(j)}return}
   jobQ[prio?"unshift":"push"]({m,it:groundGen(m)});
 }
-function pumpJobs(budget){const t0=performance.now();while(jobQ.length&&performance.now()-t0<budget){const j=jobQ[0];const r=j.it.next();if(r.done)jobQ.shift()}}
+function pumpJobs(budget){const t0=performance.now();while(jobQ.length&&performance.now()-t0<budget){const j=jobQ[0];const r=j.it.next();if(r.done)jobQ.shift();else if(r.value==="wait")break}}   // v28e: "wait" = the worker is busy with this map, give the frame back
 /* run cb once every map in `maps` has its assets; shows the loading screen only while waiting */
 function whenReady(maps,cb,label){
   const need=maps.filter(m=>m&&!m.ground);if(!need.length){cb();return}
