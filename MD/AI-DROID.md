@@ -1,4 +1,4 @@
-# AI-Droid (v28b)
+# AI-Droid (v28d)
 
 The player's assistant: a small REO disc with a glowing manta-shaped halo. It floats beside the player all the time. Since v27d it has two jobs, **Dig** and **Setup a tent**, and since v28b it also **combines ore shards**; it does not talk or give tips. Only the player's own droid is drawn; other players in town have none.
 
@@ -93,6 +93,17 @@ The 15 are the lanthanides, lanthanum to lutetium, without yttrium and scandium 
 Settings > Graphic > AI-Droid halo. Saved as `S.droidHalo`; unknown values fall back to `white`.
 
 `white` (default), `blue`, `mint`, `green`, `gold`, `red`, `pink`, `purple`. To add one: a row in `COL` (one RGB value) and `halo_<id>` in `D.en` / `D.th` / `D.jp`. The dark and pale tones are worked out from that value. The colour changes the wings, tail, gems and light; the disc keeps its own colours.
+
+## Outline (v28d, NIIQ)
+The droid has a crisp dark line around it, like the heroes, so it does not sink into the ground on any map. `outlined()` stamps the shape of a layer in a circle, fills it with one colour and puts the layer on top; it is part of the finished picture, so it costs nothing per frame.
+
+| Part | Width (sheet px) | Colour |
+|---|---|---|
+| Wings and tail | `LINE` 11 (about 1.1 world px beside the player) | `lineCol`: a very dark tone of the halo colour |
+| Disc | `LINE_DISC` 7 | dark brown `#2a1c14` |
+| Drill | `LINE_DRILL` 8 | same as the wings |
+
+The halo's light starts outside the line, which keeps the shape readable on dark maps too. The tents have no added line.
 
 ## Art
 - Source: `modular/ai-droid/AI-Droid-Halo.png` (white halo). `AI-Droid-Halo-Blue.png` is not used by the game.
