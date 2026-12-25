@@ -1,6 +1,6 @@
 # REO (Rare Earth Online): Docs Index
 
-> Synced with `index.html` v28j. Read `REO-INSTRUCTIONS.md` first; it is the rulebook.
+> Synced with `index.html` v28k. Read `REO-INSTRUCTIONS.md` first; it is the rulebook.
 
 ## Core
 | File | What it covers |
@@ -57,6 +57,9 @@
 - Levelling maps in order, EXP rule and levelling speed: `CORE-LOOP.md` §3. Digging chances: `DIG` table in `AI-DROID.md`.
 - Equipment: 12 gear types (14 worn positions) × 5 rarities × tiers (Beginner Lv 1 and 10; archetypes Lv 10–50 in steps of 10) = **1,320** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
+
+## Changes in v28k
+- **Eye Stalks watch the player in the Origami town (NIIQ).** The 13 Eye Stalks of Gadolinium were plain paper balls in Origami. They are folded eyes now: purple paper stem with a leaf cup, a faceted white paper ball, a folded teal or pink iris that follows the player, a pleated eyelid that blinks, and a slow sway. Same spots as in the Current look. Art Deco and Low-poly are unchanged. See `GADOLINIUM.md`. The town's ready-made pictures were made again; the fields did not change.
 
 ## Changes in v28j
 - **Ready-made pictures for all Origami maps (NIIQ).** The ten fields now load as pictures too, like the town in v28i: Field 01-03, Phosphor Mire, Magnetic Highlands, Geosyncline, Ruins, Abyssal Trench, Ashfall and Hollow. Art Deco, Low-poly and the Current look are still built on the device, and so is any Origami map whose pictures cannot be used. `map-bake.js` makes all 11 maps in about 2 minutes. See `LOADING.md`.
