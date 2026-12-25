@@ -12402,15 +12402,22 @@ const DROID=(()=>{
     a.fillStyle=css(pale.map((v,i)=>v-deep[i]));a.fillRect(0,0,W,H);
     a.globalCompositeOperation="lighter";a.fillStyle=css(deep);a.fillRect(0,0,W,H);
     a.globalCompositeOperation="destination-in";put();return c}
+  /* v28d (NIIQ): a crisp dark line around a layer, like the line around the heroes, so the droid stands out from any ground. r: line width in canvas px, the layer needs that much room around it.
+     The silhouette is stamped in a circle and filled with one colour; the layer goes on top */
+  const LINE=11,LINE_DISC=7,LINE_DRILL=8,lineCol=id=>css(colOf(id).map((v,i)=>v*.14+[16,14,34][i]));   // line widths in sheet px (LINE: about 1.1 world px beside the player)
+  function outlined(c,r,col){
+    const [o,x]=mk(c.width,c.height),n=Math.max(16,Math.ceil(r*5));
+    for(let i=0;i<n;i++){const a=i/n*TAU;x.drawImage(c,Math.cos(a)*r,Math.sin(a)*r)}
+    x.globalCompositeOperation="source-in";x.fillStyle=col;x.fillRect(0,0,o.width,o.height);
+    x.globalCompositeOperation="source-over";x.drawImage(c,0,0);return o}
   /* finished pictures for one colour and size: [wings with their light around them, disc with gems], q = canvas px per sheet px */
   function pic(id,q){
     const key=id+"|"+q.toFixed(4);let r=pics.get(key);if(r)return r;
     if(pics.size>5)pics.clear();
-    const p=Math.ceil(SPAN*q*.16)+2,h=tint(id,"halo",q,p),[hc,hg]=mk(h.width,h.height);
+    const p=Math.ceil(SPAN*q*.16)+2,h=outlined(tint(id,"halo",q,p),LINE*q,lineCol(id)),[hc,hg]=mk(h.width,h.height);
     hg.shadowColor=css(colOf(id),.9);hg.shadowBlur=p*.8;hg.drawImage(h,0,0);
-    hg.shadowColor=css(colOf(id).map(v=>v*.3),.95);hg.shadowBlur=Math.max(1.5,7*q);hg.drawImage(h,0,0);hg.drawImage(h,0,0);   // a thin dark rim keeps it readable on bright ground
-    const [,,w,hh]=DROID_ART.disc,D0=DROID_ART.disc,G=DROID_ART.gem,[dc,dg]=mk(Math.ceil(w*q)+p*2,Math.ceil(hh*q)+p*2);
-    dg.shadowColor="rgba(30,22,14,.9)";dg.shadowBlur=Math.max(1,5*q);dg.drawImage(im,D0[0],D0[1],w,hh,p,p,w*q,hh*q);dg.shadowColor="transparent";
+    const [,,w,hh]=DROID_ART.disc,D0=DROID_ART.disc,G=DROID_ART.gem,[d,x]=mk(Math.ceil(w*q)+p*2,Math.ceil(hh*q)+p*2);
+    x.drawImage(im,D0[0],D0[1],w,hh,p,p,w*q,hh*q);const dc=outlined(d,LINE_DISC*q,"#2a1c14"),dg=dc.getContext("2d");
     dg.drawImage(tint(id,"gem",q,0),p+(G[4]-D0[4])*q,p+(G[5]-D0[5])*q);
     r={q,p,hc,dc};pics.set(key,r);return r}
   /* the droid with its disc centred on (x, y). u = world px per sheet px; o: flip (-1..1, the side the wings look to; the letters are never mirrored), flap, tilt */
@@ -12456,8 +12463,8 @@ const DROID=(()=>{
   const ease=u=>u<=0?0:u>=1?1:u*u*(3-2*u),mix=(a,b,u)=>a+(b-a)*u,headOf=()=>HEAD[useMod25D()?S.heroStyle:"pixel"]||HEAD.sd,hover=()=>{const [hd,hy]=headOf();return hy+hd*.08};
   function drillPic(id,q,i){
     const key=id+"|"+q.toFixed(4)+"|"+i;let r=dpics.get(key);if(r)return r;if(dpics.size>38)dpics.clear();
-    const p=Math.ceil(12*q)+2,c=tint(id,0,q,p,sheet("drill"),DRILL_ART[i]),[o,x]=mk(c.width,c.height);
-    x.shadowColor=css(colOf(id).map(v=>v*.3),.95);x.shadowBlur=Math.max(1.5,7*q);x.drawImage(c,0,0);x.drawImage(c,0,0);r={c:o,p};dpics.set(key,r);return r}
+    const p=Math.ceil(12*q)+2,c=outlined(tint(id,0,q,p,sheet("drill"),DRILL_ART[i]),LINE_DRILL*q,lineCol(id));
+    r={c,p};dpics.set(key,r);return r}
   function paintDrill(ctx,x,y,u,id,i){
     if(!ready||!sheet("drill").ok)return;
     const m=ctx.getTransform(),A=DRILL_ART[i],s=Math.hypot(m.b,m.d)*u*1.5,q=Math.min(1,s*A[6]),R=drillPic(id,q,i),k=u*A[6]/q,D=pic(id,Math.min(1,s)),dk=u/D.q,D0=DROID_ART.disc;
