@@ -46,6 +46,8 @@ Portals, warning signs, NPCs and players keep their normal look in every style.
 
 **v26d:** Origami also redraws all six fields (each `FIELD-*.md` has its paper look). Art Deco and Low-poly are town only: fields keep their normal look with them.
 
+**v28i:** the Origami town is loaded as ready-made pictures (`images/maps/baked/`, made by `node map-bake.js`). After changing the town layout or its origami art, run the tool again; until then a changed layout is built on the device (`LOADING.md`).
+
 ## 2. NPCs
 
 | ID | Name (EN / TH) | Anchor tile | Role |
