@@ -7,7 +7,7 @@
      node map-bake.js --check         only say which sets are out of date (exit code 1 if any)
    Run it after any change to the TA art code, a map layout or an origami palette, then: cp index.html MD/index.html */
 const {chromium} = require("playwright"), fs = require("fs"), path = require("path"), crypto = require("crypto");
-const LIST = [["town", "origami"]];
+const LIST = ["town", "field1", "field2", "field3", "mire", "highland", "geo", "ruins", "abyss", "ashfall", "hollow"].map(id => [id, "origami"]);
 /* one set per ground scale: phones draw the ground at 1x, computers at 1.25x (groundScale in index.html) */
 const SETS = [{set: "lite", gs: 1, S2: 1.25}, {set: "full", gs: 1.25, S2: 2}];
 const QUALITY = .8, HTML = path.join(__dirname, "index.html"), DIR = path.join(__dirname, "images/maps/baked");
@@ -78,12 +78,13 @@ async function bake(browser, id, sty, set) {
       if (bad) process.exitCode = 1; return;
     }
     fs.mkdirSync(DIR, {recursive: true});
-    for (const [id, sty] of jobs) {
+    const one = async ([id, sty]) => {
       const out = await Promise.all(SETS.map(s => bake(browser, id, sty, s)));
       for (const f of fs.readdirSync(DIR)) if (f.startsWith(`${id}-${sty}-`)) fs.unlinkSync(path.join(DIR, f));
       for (const o of out) for (const [name, data] of o.files) fs.writeFileSync(path.join(DIR, name), data);
       (BAKED[id] = BAKED[id] || {})[sty] = out.map(o => o.rec);
-    }
+    };
+    const todo = jobs.slice(); await Promise.all([0, 1].map(async () => { while (todo.length) await one(todo.shift()); }));   // two maps at a time
     fs.writeFileSync(HTML, html().replace(BLOCK, (_, a, __, c) => a + JSON.stringify(BAKED) + c));
     console.log("done. Now: cp index.html MD/index.html");
   } finally { await browser.close(); }

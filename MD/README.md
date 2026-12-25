@@ -1,6 +1,6 @@
 # REO (Rare Earth Online): Docs Index
 
-> Synced with `index.html` v28i. Read `REO-INSTRUCTIONS.md` first; it is the rulebook.
+> Synced with `index.html` v28j. Read `REO-INSTRUCTIONS.md` first; it is the rulebook.
 
 ## Core
 | File | What it covers |
@@ -57,6 +57,10 @@
 - Levelling maps in order, EXP rule and levelling speed: `CORE-LOOP.md` §3. Digging chances: `DIG` table in `AI-DROID.md`.
 - Equipment: 12 gear types (14 worn positions) × 5 rarities × tiers (Beginner Lv 1 and 10; archetypes Lv 10–50 in steps of 10) = **1,320** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
+
+## Changes in v28j
+- **Ready-made pictures for all Origami maps (NIIQ).** The ten fields now load as pictures too, like the town in v28i: Field 01-03, Phosphor Mire, Magnetic Highlands, Geosyncline, Ruins, Abyssal Trench, Ashfall and Hollow. Art Deco, Low-poly and the Current look are still built on the device, and so is any Origami map whose pictures cannot be used. `map-bake.js` makes all 11 maps in about 2 minutes. See `LOADING.md`.
+- **Measured** (headless Chromium, no GPU, local server, 900 x 412; not measured on a real phone), v28i → v28j: town → Field 01 about 6.3 → 0.9 s, → Ruins 6.4 → 1.0 s. The next map is ready about 0.5 s after entering; before, it was still not ready after 8 s. FPS in the first seconds on a map was close to the 60 limit in both versions, so this test shows no clear FPS gain. Download per map: 2.0–2.8 MB on phones, 3.0–4.1 MB on computers. All pictures together: 66 MB in the repository.
 
 ## Changes in v28i
 - **Ready-made map pictures, first sample: Gadolinium in Origami (NIIQ).** The town's Origami ground and sprites are now shipped as WebP files (`images/maps/baked/`) made by the new tool `node map-bake.js`, so the device opens pictures instead of drawing the map. Same art from the same code; phones also get the smoother edges that only computers had. If the pictures are missing, broken, too slow or made from another map layout, the map is built on the device as before. The other maps and styles are unchanged. See `LOADING.md` "Ready-made maps".

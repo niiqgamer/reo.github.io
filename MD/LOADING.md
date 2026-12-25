@@ -22,7 +22,7 @@ Assets load in the background. The player only sees a loading screen when someth
 - **Ready-made maps (v28i).** A map and style listed in `BAKED` (`index.html`) is loaded as pictures from `images/maps/baked/` instead of being built: `TA.loadBaked` fetches the ground chunks and one sprite sheet, opens at most two at a time (off the main thread on the web) and pastes them. See below.
 - While someone is waiting (loading screen visible), the build budget rises to about 40 ms per frame.
 - After boot, the **neighbor maps** of the current map are prefetched. On phones (Lite mode), only the **current map and the one map ahead** stay in memory (`AHEAD`: Town→01→02→03, and 03→02); every other ground is freed. That keeps phones at about 39 MB for ground textures. Going back one map can show the loading screen for a moment. Desktops keep the neighbors.
-- **Map art (v26d):** with Origami the map grounds take ~6–7 s to build (headless test) instead of ~1 s. The map ahead is still built in the background; a neighbour that is not the map ahead shows the loading screen the first time. A finished ground is kept as compressed images, so coming back takes ~1.3 s. A style change makes its own waiter (`art:1`) that only waits for the map the player is on.
+- **Map art (v26d):** when an Origami map has to be built on the device (since v28j only as a fallback), its ground takes ~6–7 s (headless test) instead of ~1 s. The map ahead is still built in the background; a neighbour that is not the map ahead shows the loading screen the first time. A finished ground is kept as compressed images, so coming back takes ~1.3 s. A style change makes its own waiter (`art:1`) that only waits for the map the player is on.
 - The loading screen shows a title, a progress bar, and a rotating tip. Tips are in both languages.
 - **Look (v25r):** every colour is a HUD theme variable, so the screen follows Light / Dim / System: veil `--panel2` (centre) to `--panel` (edges), text `--ink` / `--ink2`, bar track `--slotb`, bar fill solid `--accent` (no gradient).
 - **Runner (v25r):** the player's own character (current look, gear and hero style) runs at the end of the bar. `drawLoader(dt)` draws it on `#ldHero` every frame while the loader is visible; the bar, the % and the runner share one eased value (`ldP`). It uses the walk frames, played faster and leaning 7° forward. With `prefers-reduced-motion` it stands still and only moves along with the bar.
@@ -31,11 +31,11 @@ Assets load in the background. The player only sees a loading screen when someth
 
 ## Ready-made maps (v28i)
 
-First sample: **Gadolinium in Origami**. Every other map and style is still built on the device.
+**Every map in Origami** (the town since v28i, the ten fields since v28j). Art Deco and Low-poly are still built on the device.
 
 - **Make them:** `node map-bake.js` (all in its `LIST`), `node map-bake.js town:origami` (one), `node map-bake.js --check` (which are out of date). Then `cp index.html MD/index.html`. It runs the normal builder in headless Chromium, so there is no second copy of the art code. Needs Playwright.
 - **When:** after any change to the `TA` art code, to a listed map's layout, or to an origami palette.
-- **Two sets per map:** `lite` for phones (ground scale 1, sprites 1.25x) and `full` for computers (1.25, sprites 2x). WebP quality 0.8. The town is 2.5 MB (`lite`) and 3.8 MB (`full`).
+- **Two sets per map:** `lite` for phones (ground scale 1, sprites 1.25x) and `full` for computers (1.25, sprites 2x). WebP quality 0.8. A map is 2.0–2.8 MB (`lite`) or 3.0–4.1 MB (`full`); all 11 maps are 66 MB in the repository.
 - **File names** hold a hash (`town-origami-lite-<hash>-0.webp` …, `-s` = sprite sheet), so an old picture in a browser cache is never mixed with a new game version.
 - **Falls back to the normal build** when: a file is missing or broken, nothing arrives for 15 s, or the layout fingerprint (`TA.sig`: tiles, buildings, props) differs from the one in `BAKED`. A change to the drawing code alone is not noticed by the game, only by `--check`.
 - To add a map: add `[id, style]` to `LIST` in `map-bake.js` and run it. `TA.noBake=true` turns the pictures off for a test.
