@@ -1,6 +1,6 @@
 # REO (Rare Earth Online): Docs Index
 
-> Synced with `index.html` v28e. Read `REO-INSTRUCTIONS.md` first; it is the rulebook.
+> Synced with `index.html` v28g. Read `REO-INSTRUCTIONS.md` first; it is the rulebook.
 
 ## Core
 | File | What it covers |
@@ -57,6 +57,12 @@
 - Levelling maps in order, EXP rule and levelling speed: `CORE-LOOP.md` §3. Digging chances: `DIG` table in `AI-DROID.md`.
 - Equipment: 12 gear types (14 worn positions) × 5 rarities × tiers (Beginner Lv 1 and 10; archetypes Lv 10–50 in steps of 10) = **1,320** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
+
+## Changes in v28g
+- **Buff icons no longer shake under the mouse (NIIQ):** the icons under the character card were all rebuilt each time any countdown changed, and the hovered tile also moved up 1 px. Each icon is now made once and kept until its effect ends; only the changed text and clock sweep are updated, and hover brightens the tile without moving it. The details popover is no longer rebuilt on every tick. The status chips under a monster's HP bar had the same fault and got the same fix, so hovering stays steady and a click is no longer lost (`UI-UX.md` §31).
+
+## Changes in v28f
+- **Painted rare earths (NIIQ):** the 15 shards and 15 full ores use the paintings in `modular/items/rare_earth_minerals/` everywhere: bag, item info, Combine shards, Map Info and the wiki. New tool `python3 modular/slice-ores.py` (`AI-DROID.md`). The code-drawn ore icons of v28b are removed.
 
 ## Changes in v28e
 - **Low-poly and Origami maps are built in a Web Worker.** The heavy half of a build (sun shadows and pixels, about 97% of the work) moved off the game loop. The game loop only builds the paper meshes and pastes the finished images. The pictures are pixel for pixel the same as v28d on all 11 maps. If the browser has no worker, or it stops, the build falls back to slices on the game loop. While you play, the worker rests between short bursts (`TA.wk.rest`); on a loading screen it runs at full speed. See `LOADING.md`.

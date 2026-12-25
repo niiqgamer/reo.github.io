@@ -448,7 +448,7 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 .fxb.low{animation:fxlow .6s ease-in-out infinite alternate}.fxb.low .fxt{color:#ffd27a}
 @keyframes fxlow{to{box-shadow:0 0 0 1.5px rgba(60,36,0,.55),0 0 14px rgba(255,210,100,.85),inset 0 -6px 10px rgba(0,0,0,.28)}}
 .fxb.on{outline:3px solid #ffc83a;outline-offset:2px}
-.fxb:hover{transform:translateY(-1px)}
+@media (hover:hover){.fxb:hover{filter:brightness(1.12)}}   /* v28g: light only, never move the tile: a moving hit box made the hover flicker at the edge */
 #fxTip{position:fixed;z-index:60;max-width:240px;padding:8px 11px;border-radius:11px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);font-size:12.5px;line-height:1.4;color:var(--ink);pointer-events:auto}
 #fxTip .fta{float:left;width:40px;height:40px;margin:0 9px 2px 0;border-radius:10px;display:grid;place-items:center;background:var(--c);box-shadow:inset 0 -4px 8px rgba(0,0,0,.25)}#fxTip .fta svg{width:32px;height:32px}#fxTip b{display:block;font-size:13.5px}#fxTip em{font-style:normal;font-size:11px;font-weight:700;padding:0 6px;border-radius:7px;margin-left:6px;background:rgba(60,170,110,.18);color:#1d7a46}#fxTip em.deb{background:rgba(211,48,74,.16);color:#c0283e}
 #fxTip .ft{color:var(--ink2);font-size:11.5px;margin-top:3px;font-variant-numeric:tabular-nums}
@@ -6664,75 +6664,13 @@ const ART={
   <path d="M14 14c2-2 4-2 6-1" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" opacity=".8"/>`)
 };
 
-/* v28b (NIIQ): pictures of the 15 rare earths, each as a full ore and as a shard. No letters: every ore has its own colour AND its own crystal shape,
-   and its shard is a broken piece of that same shape. Flat facets lit from the upper left; REC[id] = colour */
+/* v28f (NIIQ): the 15 rare earths are NIIQ's paintings (modular/items/rare_earth_minerals), each as a shard and as a full ore; modular/slice-ores.py cuts them into
+   images/items/<id>.webp and <id>_s.webp (192 px). No letters on the pictures. REC[id] = colour of the name */
 const REC={mat_lanth:"#f3e7c4",mat_ceri:"#ffae35",mat_prase:"#a2d83a",mat_neodym:"#a78bff",mat_prometh:"#3fedb4",mat_samar:"#cf8248",mat_europ:"#ff4a62",mat_ore:"#d9d3ff",mat_terb:"#27cf68",mat_dyspro:"#ffe92e",mat_holm:"#ff7f4d",mat_erbium:"#ff9ad2",mat_thul:"#4b8dff",mat_ytterb:"#7fe3f2",mat_lutet:"#cf5cf0"};
-const oreArt=(()=>{
-  const mixc=(c,w,k)=>"#"+[1,3,5].map(i=>Math.round(parseInt(c.substr(i,2),16)*(1-k)+parseInt(w.substr(i,2),16)*k).toString(16).padStart(2,"0")).join("");
-  const pal=c=>[mixc(c,"#ffffff",.72),mixc(c,"#ffffff",.36),c,mixc(c,"#2a1650",.28),mixc(c,"#2a1650",.5)];   // 0 glint .. 4 deep
-  const n1=v=>+v.toFixed(1),pts=a=>a.map((p,i)=>(i?"L":"M")+n1(p[0])+" "+n1(p[1])).join("")+"z";
-  const F=(a,c)=>`<path d="${pts(a)}" fill="${c}"/>`,O=a=>`<path d="${pts(a)}" fill="none" ${ART_OUT}/>`;
-  const at=(x,y,r,s)=>{const c=Math.cos(r*Math.PI/180)*s,q=Math.sin(r*Math.PI/180)*s;return a=>a.map(([u,v])=>[x+u*c-v*q,y+u*q+v*c])};
-  const solid=(m,out,faces)=>faces.map(([a,c])=>F(m(a),c)).join("")+O(m(out));
-  const line=(m,a,c,w=1.6,o=.85)=>`<path d="${pts(m(a)).slice(0,-1)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="${o}"/>`;
-  /* ---- crystal shapes: x, y = the foot, r = lean in degrees ---- */
-  const prism=(x,y,w,h,r,p,cut)=>{const m=at(x,y,r,1),a=w/2,b=w*.16,t=Math.min(h*.42,w*.85),f=cut?[[a,-1],[b,2.4],[-b,-1.4],[-a,1.2]]:[[a,0],[-a,0]];   // six-sided column with a pointed end; cut: a broken foot
-    return solid(m,[[-a,-h+t],[-b*.4,-h],[a,-h+t*1.12],...f],[[[[-a,-h+t],[-b,-h+t*1.15],[-b,cut?-1.4:0],[-a,cut?1.2:0]],p[1]],[[[-b,-h+t*1.15],[b*1.4,-h+t*1.2],[b*1.4,cut?1.6:0],[-b,cut?-1.4:0]],p[2]],[[[b*1.4,-h+t*1.2],[a,-h+t*1.12],[a,cut?-1:0],[b*1.4,cut?1.6:0]],p[4]],
-      [[[-a,-h+t],[-b*.4,-h],[-b,-h+t*1.15]],p[0]],[[[-b,-h+t*1.15],[-b*.4,-h],[b*1.4,-h+t*1.2]],p[1]],[[[b*1.4,-h+t*1.2],[-b*.4,-h],[a,-h+t*1.12]],p[3]]])};
-  const cube=(x,y,s,p)=>{const m=at(x,y,0,s),A=[0,-1.15],B=[1,-.62],C=[1,.45],D=[0,1],E=[-1,.45],G=[-1,-.62],M=[0,-.08];
-    return solid(m,[A,B,C,D,E,G],[[[A,B,M,G],p[0]],[[G,M,D,E],p[2]],[[M,B,C,D],p[4]]])+line(m,[[-.72,-.2],[-.72,.28]],p[0],1.4)};
-  const blade=(x,y,w,h,r,p)=>{const m=at(x,y,r,1);return solid(m,[[0,0],[-w*.62,-h*.6],[0,-h],[w*.5,-h*.62]],[[[[0,0],[-w*.62,-h*.6],[0,-h]],p[1]],[[[0,0],[0,-h],[w*.5,-h*.62]],p[3]]])};
-  const plate=(x,y,w,h,p,k=3.4)=>{const m=at(x,y,0,1),T=[[-w,0],[-w*.45,-h],[w*.55,-h*.92],[w,-h*.05],[w*.42,h],[-w*.6,h*.85]],lo=[[-w,0],[-w*.6,h*.85],[w*.42,h],[w,-h*.05],[w,-h*.05+k],[w*.42,h+k],[-w*.6,h*.85+k],[-w,k]];   // a flat slab seen from above
-    return F(m([[-w,0],[-w*.6,h*.85],[-w*.6,h*.85+k],[-w,k]]),p[2])+F(m([[-w*.6,h*.85],[w*.42,h],[w*.42,h+k],[-w*.6,h*.85+k]]),p[3])+F(m([[w*.42,h],[w,-h*.05],[w,-h*.05+k],[w*.42,h+k]]),p[4])+solid(m,T,[[T,p[1]],[[T[0],T[1],T[2],[w*.1,0]],p[0]]])+O(m(lo))};
-  const octa=(x,y,w,h,r,p)=>{const m=at(x,y,r,1),a=[0,-h],b=[w,h*.02],c=[0,h],d=[-w,h*.02],e=[-w*.18,h*.16];return solid(m,[a,b,c,d],[[[a,e,d],p[1]],[[a,b,e],p[2]],[[d,e,c],p[3]],[[e,b,c],p[4]]])+line(m,[[-w*.62,-h*.1],[-w*.2,-h*.62]],p[0],1.5)};
-  const ball=(x,y,r,p)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${p[3]}" ${ART_OUT}/><circle cx="${n1(x-r*.14)}" cy="${n1(y-r*.14)}" r="${n1(r*.72)}" fill="${p[2]}"/><circle cx="${n1(x-r*.3)}" cy="${n1(y-r*.32)}" r="${n1(r*.34)}" fill="${p[1]}"/><circle cx="${n1(x-r*.38)}" cy="${n1(y-r*.42)}" r="${n1(r*.14)}" fill="#fff"/>`;
-  const hexa=(x,y,s,p,r=0)=>{const m=at(x,y,r,s),H=k=>[0,1,2,3,4,5].map(i=>[Math.sin(i*Math.PI/3)*k,-Math.cos(i*Math.PI/3)*k]),a=H(1),b=H(.62),c=[p[0],p[2],p[4],p[4],p[3],p[1]];   // a six-sided plate with growth rings: faces run 1 o'clock .. 11 o'clock
-    return solid(m,a,a.map((v,i)=>[[v,a[(i+1)%6],b[(i+1)%6],b[i]],c[(i+0)%6]]))+F(m(b),p[1])+F(m([b[5],b[0],b[1],[0,0]]),p[0])+`<path d="${pts(m(H(.3)))}" fill="${p[2]}" stroke="${p[4]}" stroke-width="1"/>`};
-  const rough=(x,y,s,p)=>{const m=at(x,y,0,s),a=[-1,.2],b=[-.62,-.62],c=[.12,-1],d=[.86,-.5],e=[1,.34],f=[.4,.86],g=[-.55,.8],k=[-.1,-.22],l=[.42,.12];
-    return solid(m,[a,b,c,d,e,f,g],[[[a,b,k],p[1]],[[b,c,k],p[0]],[[c,d,l,k],p[1]],[[d,e,l],p[3]],[[e,f,l],p[4]],[[k,l,f,g],p[3]],[[a,k,g],p[2]]])};
-  const cut=(x,y,w,p)=>{const m=at(x,y,0,w),a=[-1,-.22],b=[-.56,-.72],c=[.56,-.72],d=[1,-.22],e=[0,1],f=[-.42,-.22],g=[.42,-.22];
-    return solid(m,[a,b,c,d,e],[[[a,b,f],p[1]],[[b,c,g,f],p[0]],[[c,d,g],p[2]],[[a,f,e],p[2]],[[f,g,e],p[1]],[[g,d,e],p[4]]])};
-  const penta=(x,y,s,p,r=0)=>{const m=at(x,y,r,s),R=(k,o)=>[0,1,2,3,4].map(i=>[Math.sin((i+o)*Math.PI*.4)*k,-Math.cos((i+o)*Math.PI*.4)*k]),i5=R(.56,0),v=R(.95,0),w=R(1,.5),c=[p[2],p[4],p[4],p[3],p[1]],out=[];for(let i=0;i<5;i++)out.push(v[i],w[i]);
-    return solid(m,out,i5.map((q,i)=>[[q,v[i],w[i],v[(i+1)%5],i5[(i+1)%5]],c[i]]))+F(m(i5),p[1])+F(m([i5[4],i5[0],[0,0]]),p[0])+`<path d="${pts(m(i5))}" fill="none" stroke="${p[4]}" stroke-width="1"/>`};
-  /* ---- broken pieces for the shards ---- */
-  const cubeB=(x,y,s,p)=>{const m=at(x,y,0,s),A=[0,-1.15],C=[1,.45],D=[0,1],E=[-1,.45],G=[-1,-.62],M=[0,-.08],q=[.4,-.93],r=[.3,-.5],u=[.72,-.42],v=[.66,-.02],w=[1,.02];return solid(m,[A,q,r,u,v,w,C,D,E,G],[[[A,q,r,M,G],p[0]],[[G,M,D,E],p[2]],[[M,r,u,v,w,C,D],p[4]],[[r,u,v,M],p[3]]])+line(m,[[-.72,-.2],[-.72,.28]],p[0],1.4)};
-  const plateB=(x,y,w,h,p,k)=>{const m=at(x,y,-8,1),T=[[-w,0],[-w*.45,-h],[w*.3,-h*.95],[w*.16,-h*.3],[w*.52,-h*.05],[w*.3,h*.5],[w*.5,h],[-w*.6,h*.85]],z=T.map(q=>[q[0],q[1]+k]);
-    return F(m([T[0],T[7],z[7],z[0]]),p[2])+F(m([T[7],T[6],z[6],z[7]]),p[3])+F(m([T[6],T[5],T[4],z[4],z[5],z[6]]),p[4])+solid(m,T,[[T,p[1]],[[T[0],T[1],T[2],T[3],[0,0]],p[0]]])+O(m([T[0],T[7],T[6],T[5],T[4],z[4],z[5],z[6],z[7],z[0]]))};
-  const cutB=(x,y,w,r,p)=>{const m=at(x,y,r,w),a=[-1,-.22],b=[-.56,-.72],f=[-.42,-.22],e=[0,1],j=[.2,-.72],k=[.02,-.42],l=[.28,-.16],n=[.04,.2],o=[.2,.5];return solid(m,[a,b,j,k,l,n,o,e],[[[a,b,f],p[1]],[[b,j,k,l,f],p[0]],[[a,f,e],p[2]],[[f,l,n,o,e],p[1]],[[k,l,n,[-.08,-.1]],p[3]]])};
-  const hexaB=(x,y,s,p,r)=>{const m=at(x,y,r,s),h=(i,k)=>[Math.sin(i*Math.PI/3)*k,-Math.cos(i*Math.PI/3)*k],j=[[.1,-.1],[.42,.06],[.12,.3]];return solid(m,[h(3,1),h(4,1),h(5,1),h(0,1),h(.6,.72),j[0],j[1],j[2]],[[[h(3,1),h(4,1),h(4,.62),h(3,.62)],p[4]],[[h(4,1),h(5,1),h(5,.62),h(4,.62)],p[3]],[[h(5,1),h(0,1),h(.6,.72),h(0,.62),h(5,.62)],p[1]],[[h(5,.62),h(0,.62),h(.6,.72),j[0],j[1],j[2],h(3,.62),h(4,.62)],p[0]],[[h(4,.3),h(5,.3),j[0],j[2]],p[2]]])};
-  const pentaB=(x,y,s,p,r)=>{const m=at(x,y,r,s),h=(i,k)=>[Math.sin(i*Math.PI*.4)*k,-Math.cos(i*Math.PI*.4)*k],a=h(0,.95),b=h(4.5,1),c=h(4,.95),d=h(3.5,1),e=h(3,.95),g=h(2.5,1),j=[[.3,.42],[.02,.2],[.4,-.12],[.12,-.42],[.34,-.7]];return solid(m,[a,b,c,d,e,g,...j],[[[a,b,c,h(4,.56),h(0,.56)],p[1]],[[c,d,e,h(3,.56),h(4,.56)],p[3]],[[e,g,j[0],j[1],h(3,.56)],p[4]],[[h(4,.56),h(0,.56),j[3],j[2],j[1],h(3,.56)],p[0]],[[a,h(0,.56),j[3],j[4]],p[2]]])};
-  /* ---- the host stone; k: which of three outlines ---- */
-  const rock=(c,k=0)=>{const p=pal(mixc("#77718c",c,.2)),t=[[[4,42],[7,33],[15,29],[26,31],[36,28],[43,35],[45,42]],[[3,42],[5,35],[13,31],[22,28],[35,31],[42,33],[45,42]],[[4,42],[9,31],[19,32],[29,29],[39,32],[45,42]]][k];
-    return F(t,p[3])+F([t[0],t[1],t[2],[19,37],[13,42]],p[1])+F([t[2],t[3],[30,36],[19,37]],p[2])+F([t[t.length-1],t[t.length-2],[34,37],[31,42]],p[4])+O(t)};
-  const chip=(x,y,s,r,p)=>{const m=at(x,y,r,s);return solid(m,[[-1,.5],[-.3,-.9],[.9,-.2],[.5,.8]],[[[[-1,.5],[-.3,-.9],[0,.1]],p[1]],[[[-.3,-.9],[.9,-.2],[0,.1]],p[0]],[[[-1,.5],[0,.1],[.9,-.2],[.5,.8]],p[3]]])};
-  const glow=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" opacity=".2"/><circle cx="${x}" cy="${y}" r="${n1(r*.72)}" fill="${c}" opacity=".28"/>`;
-  /* id: [full ore, shard] */
-  const D={
-    mat_lanth:(p,c)=>[rock(c,1)+plate(24,31,17,6,p)+plate(22,23.5,14.5,5.5,p)+plate(25,15.5,12,5,p),plateB(22,23,17,8.6,p,5)+chip(36,34,5.6,24,p)+chip(13,40,4.2,-30,p)],
-    mat_ceri:(p,c)=>[rock(c,0)+rough(24,24,16,p)+SPARK(40,10,5.4,"#fff3c0")+SPARK(8,13,3.8,"#fff3c0")+SPARK(33,5,2.6,"#fff3c0"),rough(20,26,12.5,p)+chip(37,37,5.4,0,p)+SPARK(37,14,5.4,"#fff3c0")+SPARK(8,9,3.4,"#fff3c0")],
-    mat_prase:(p,c)=>[rock(c,2)+blade(20,37,10,20.5,-58,p)+blade(28,37,10,20.5,58,p)+blade(21,37,11,31,-30,p)+blade(27,37,11,31,30,p)+blade(24,39,13,35,0,p),blade(16,42,15,35,24,p)+blade(28,42,10,19,60,p)+chip(9,28,4.4,0,p)],
-    mat_neodym:(p,c)=>[rock(c,0)+cube(14.5,26,9,p)+cube(33.5,27,9,p)+cube(24,16,10.5,p)+cube(24.5,34,6.6,p),cubeB(20,23,13,p)+cube(37,36,5.6,p)+chip(9,41,4,10,p)],
-    mat_prometh:(p,c)=>[glow(24,21,20,c)+rock(c,1)+prism(24,38,16,34,0,p)+`<circle cx="23" cy="25" r="4.4" fill="#fff" opacity=".45"/><circle cx="23" cy="25" r="2.4" fill="#fff"/>`+SPARK(39,11,3.6,p[0])+SPARK(8,18,3,p[0]),glow(23,23,20,c)+prism(16,39,14.5,32,24,p,1)+chip(36,38,4.8,0,p)+`<circle cx="21" cy="26" r="2.4" fill="#fff"/>`],
-    mat_samar:(p,c)=>[rock(c,2)+octa(35,29,7,12,18,p)+octa(13,30,6.4,10,-20,p)+octa(24,21,11,18,0,p)+line(a=>a,[[16.5,16.5],[22,19],[31,15.5]],p[4],1.5,.8)+line(a=>a,[[15,26],[22,29.5],[33,25]],p[4],1.5,.8),octa(21,22,11.5,17.5,22,p)+octa(37,35,5,7.4,-20,p)+chip(9,38,4.2,0,p)],
-    mat_europ:(p,c)=>[rock(c,0)+[-74,74,-50,50].map(r=>prism(24,36,6.6,21.5,r,p)).join("")+[-25,25].map(r=>prism(24,37,7.6,30,r,p)).join("")+prism(24,39,9,35,0,p),prism(18,41,10.5,35,-12,p,1)+prism(28,42,9.4,26,32,p,1)+chip(41,41,3.8,0,p)],
-    mat_ore:(p,c)=>[rock(c,1)+prism(12,38,8.5,20,-20,p)+prism(37,38,8.5,18,20,p)+prism(19,39,11,33,-5,p)+prism(30,40,10.5,25,9,p),prism(28,39,16,34,-26,p,1)+chip(39,35,5.4,10,p)+chip(9,39,4.4,-20,p)],
-    mat_terb:(p,c)=>{const g=pal("#7a7488"),o=[[4,26],[8,14],[19,6],[32,6],[42,14],[45,27],[39,39],[26,44],[11,40]],i=[[10,26],[13,17],[21,11],[31,11],[38,17],[40,27],[35,35],[25,38.500],[14,35]];   // a split geode
-      return [F(o,g[3])+F([o[0],o[1],o[2],o[3],i[3],i[2],i[1],i[0]],g[1])+O(o)+F(i,"#0f3a26")+`<path d="${pts(i)}" fill="none" stroke="${p[4]}" stroke-width="1.6"/>`+[[15,32,-48,8.5],[34,32,48,8.5],[17,35,-24,17],[32,35,24,16]].map(q=>prism(q[0],q[1],7,q[3],q[2],p)).join("")+prism(24.5,37.5,9.5,24,0,p),
-        F([[8,34],[12,26],[24,29],[37,26],[41,35],[34,42],[16,42]],g[3])+F([[8,34],[12,26],[24,29],[18,35],[16,42]],g[1])+O([[8,34],[12,26],[24,29],[37,26],[41,35],[34,42],[16,42]])+prism(15,33,8,19,-24,p)+prism(33,33,8,17,22,p)+prism(24,34,10,29,0,p)]},
-    mat_dyspro:(p,c)=>{const nd=(x,y,h,r,w=3.8)=>solid(at(x,y,r,1),[[-w/2,0],[-w/2,-h+4],[0,-h],[w/2,-h+4],[w/2,0]],[[[[-w/2,0],[-w/2,-h+4],[0,-h],[w*.12,0]],p[1]],[[[w*.12,0],[0,-h],[w/2,-h+4],[w/2,0]],p[2]]]);   // a spray of needles
-      return [rock(c,2)+[-64,62,-34,33].map((r,i)=>nd(24+r*.05,37,[19.5,18.5,30,29][i],r,6.4)).join("")+nd(24,38,36,0,7),nd(12,40,34,10,7)+nd(22,41,34,38,6.6)+nd(30,43,17,72,5.6)]},
-    mat_holm:(p,c)=>[rock(c,0)+ball(35,28,7.5,p)+ball(12,29,7,p)+ball(31,16,7.4,p)+ball(17,16.5,8.4,p)+ball(24,28,10,p)+ball(37,37,4.4,p),ball(30,17,7.8,p)+ball(17,25,10.4,p)+ball(33,32,6.4,p)+chip(12,41,4,0,p)],
-    mat_erbium:(p,c)=>[rock(c,1)+cut(24,22,17.5,p)+SPARK(39,8,4.4,"#fff")+SPARK(8,28,2.8,"#fff"),cutB(25,22,20,-8,p)+chip(37,32,5.8,20,p)+SPARK(37,12,4,"#fff")],
-    mat_thul:(p,c)=>{const bar=(x,y,w,h,r)=>{const m=at(x,y,r,1),a=w/2;return solid(m,[[-a,-h+a],[0,-h],[a,-h+a],[a,h-a],[0,h],[-a,h-a]],[[[[-a,-h+a],[0,-h],[0,h],[-a,h-a]],p[1]],[[[0,-h],[a,-h+a],[a,h-a],[0,h]],p[4]],[[[-a,-h+a],[0,-h],[a,-h+a],[0,-h+a*1.7]],p[0]]])};   // two crystals grown through each other
-      return [rock(c,2)+bar(24,21,10.5,19,52)+bar(24,21,11.5,20,-32),bar(20,22,12,19,34)+bar(36,35,7,9,-50)+chip(9,39,4,0,p)]},
-    mat_ytterb:(p,c)=>[rock(c,0)+hexa(35,29,8,p,14)+hexa(22,20,16.5,p,-6),hexaB(24,24,19,p,-4)+chip(38,33,5.4,30,p)+chip(37,14,3.4,0,p)],
-    mat_lutet:(p,c)=>[rock(c,1)+penta(37,31,7,p,20)+penta(22,21,17,p,-4),pentaB(25,23,19.5,p,-4)+chip(38,35,5.4,0,p)+chip(40,18,3.6,40,p)]
-  };
-  const R={};for(const k in D){const c=REC[k],[a,b]=D[k](pal(c),c);R[k]=artWrap(a);R[k+"_s"]=artWrap(b)}
-  return R})();
-Object.assign(ART,oreArt);
 /* the 15 rare earths in the order of the periodic table. Ten shards (id + "_s") make one full ore in the AI-Droid (DROID.fuse) */
 const RE15=Object.keys(REC),FUSE_N=10;
+for(const id of RE15)for(const k of [id+"_s",id]){const u=`images/items/${k}.webp`;new Image().src=u;   // loaded early, so the first bag shows its ores at once
+  ART[k]=`<svg viewBox="0 0 192 192" aria-hidden="true"><image href="${u}" width="192" height="192"/></svg>`}
 /* ---- gear: the type tells WHICH part (head, body, weapon ...), the class palette tells WHOSE it is ---- */
 const GEAR_TINT={beginner:"#b89a6a",fighter:"#c8553d",ranger:"#5fa35a",spellcaster:"#7a5ad8",supporter:"#e0b04a"};
 const GEAR_PAL={
@@ -15651,34 +15589,50 @@ function fxList(){
 const fxName=x=>typeof x.nk==="object"?x.nk.raw:t(x.nk);
 const fxLeft=x=>x.left!=null?fmtSec(x.left):(x.val||"");
 let fxSel=null;
+/* v28g: keeps one element per id in a row, for as long as the id is listed. els: Map id -> what make(id) returned ({b: element, v: values last written}). A rebuilt element loses hover, focus and clicks, so a tick must only write what changed (rowPut) */
+function rowSync(box,els,ids,make){
+  for(const [id,o] of els)if(!ids.includes(id)){o.b.remove();els.delete(id)}
+  ids.forEach((id,i)=>{let o=els.get(id);if(!o){o=make(id,i);o.v={};els.set(id,o)}if(box.children[i]!==o.b)box.insertBefore(o.b,box.children[i]||null)})}
+const rowPut=(o,k,val,f)=>{if(o.v[k]!==val){o.v[k]=val;f(val)}};
 function renderFx(){
   const list=fxList();
   for(const x of list)if(x.left!=null)fxMax[x.id]=Math.max(fxMax[x.id]||0,x.max||0,x.left);   // the longest time seen = the full ring
   for(const k in fxMax)if(!list.some(x=>x.id===k))delete fxMax[k];
-  const key=lang+list.map(x=>x.id+fxLeft(x)+(x.n!=null?"n"+x.n:"")+(x.id===fxSel?"*":"")).join("|");
-  if(key!==renderFx.key){renderFx.key=key;
-    $("#fxRow").innerHTML=list.map(x=>`<button type="button" class="fxb${x.deb?" debuff":""}${x.left!=null&&x.left<=3?" low":""}${x.id===fxSel?" on":""}" data-fx="${x.id}" style="--c:${x.c}" aria-label="${fxName(x)}"><span class="fxa">${x.item?itemArt(x.item):fxArt(x.art)}</span><span class="fxs"></span>${x.n!=null?`<span class="fxn">${x.n}</span>`:""}<span class="fxt">${fxLeft(x)}</span></button>`).join("")}
-  for(const x of list){if(x.left==null)continue;const b=document.querySelector(`.fxb[data-fx="${x.id}"]`);if(b)b.style.setProperty("--p",Math.round(360*(1-Math.min(1,x.left/(fxMax[x.id]||x.left||1))))+"deg")}   // the dark sweep = time used
+  rowSync($("#fxRow"),renderFx.els,list.map(x=>x.id),(id,i)=>{const x=list[i],b=document.createElement("button");b.type="button";b.dataset.fx=id;b.style.setProperty("--c",x.c);
+    b.innerHTML=`<span class="fxa">${x.item?itemArt(x.item):fxArt(x.art)}</span><span class="fxs"></span><span class="fxn"></span><span class="fxt"></span>`;
+    return {b,n:b.querySelector(".fxn"),t:b.querySelector(".fxt")}});
+  for(const x of list){const o=renderFx.els.get(x.id);
+    rowPut(o,"cls","fxb"+(x.deb?" debuff":"")+(x.left!=null&&x.left<=3?" low":"")+(x.id===fxSel?" on":""),c=>o.b.className=c);
+    rowPut(o,"name",fxName(x),n=>o.b.setAttribute("aria-label",n));
+    rowPut(o,"n",x.n!=null?String(x.n):"",n=>{o.n.textContent=n;o.n.hidden=!n});
+    rowPut(o,"left",fxLeft(x),l=>o.t.textContent=l);
+    if(x.left!=null)rowPut(o,"p",Math.round(360*(1-Math.min(1,x.left/(fxMax[x.id]||x.left||1))))+"deg",p=>o.b.style.setProperty("--p",p))}   // the dark sweep = time used
   fxTipUpdate(list)}
+renderFx.els=new Map();
 const fxMax={};
 function fxTipUpdate(list){
   const tip=$("#fxTip");if(!fxSel){if(tip)tip.remove();return}
   const x=(list||fxList()).find(v=>v.id===fxSel),btn=document.querySelector(`.fxb[data-fx="${fxSel}"]`);
   if(!x||!btn){fxSel=null;if(tip)tip.remove();return}
   let el=tip;if(!el){el=document.createElement("div");el.id="fxTip";el.setAttribute("role","tooltip");document.body.appendChild(el)}
-  const h=`<span class="fta" style="--c:${x.c}">${x.item?itemArt(x.item):fxArt(x.art)}</span><b>${fxName(x)}<em class="${x.deb?"deb":""}">${t(x.deb?"fx_debuff":"fx_buff")}</em></b><div>${t(x.dk)}</div>${x.left!=null?`<div class="ft">${fmt("fx_left",{s:fmtSec(x.left)})}</div>`:""}${x.n!=null&&x.id==="fb"?`<div class="ft">${fmt("fx_fb_hits",{n:x.n})}</div>`:""}${x.id==="lg"?`<div class="ft">${fmt("fx_log_n",{n:BF.logN,m:BF.logMax})}</div>`:""}${x.id==="ac"&&BF.accelV?`<div class="ft">${fmt("fx_accel_v",{a:BF.accelV.agi,b:Math.round(BF.accelV.aspd*100)})}</div>`:""}${x.id==="sb"?`<div class="ft">${fmt("fx_star_v",{a:BF.starV,b:BF.starV*2})}</div>`:""}`;
-  if(el.innerHTML!==h)el.innerHTML=h;
+  const h=`<span class="fta" style="--c:${x.c}">${x.item?itemArt(x.item):fxArt(x.art)}</span><b>${fxName(x)}<em class="${x.deb?"deb":""}">${t(x.deb?"fx_debuff":"fx_buff")}</em></b><div>${t(x.dk)}</div>${x.left!=null?`<div class="ft" data-left></div>`:""}${x.n!=null&&x.id==="fb"?`<div class="ft">${fmt("fx_fb_hits",{n:x.n})}</div>`:""}${x.id==="lg"?`<div class="ft">${fmt("fx_log_n",{n:BF.logN,m:BF.logMax})}</div>`:""}${x.id==="ac"&&BF.accelV?`<div class="ft">${fmt("fx_accel_v",{a:BF.accelV.agi,b:Math.round(BF.accelV.aspd*100)})}</div>`:""}${x.id==="sb"?`<div class="ft">${fmt("fx_star_v",{a:BF.starV,b:BF.starV*2})}</div>`:""}`;
+  if(el._h!==h){el._h=h;el._l=null;el.innerHTML=h}   // v28g: compare with the text we wrote; innerHTML reads back in another form, so it was rebuilt on every tick
+  if(x.left!=null){const l=fmt("fx_left",{s:fmtSec(x.left)});if(el._l!==l){el._l=l;el.querySelector("[data-left]").textContent=l}}
   const r=btn.getBoundingClientRect();el.style.left=Math.min(innerWidth-el.offsetWidth-8,r.right+10)+"px";el.style.top=Math.max(8,r.top-4)+"px"}
-$("#fxRow").addEventListener("click",e=>{const c=e.target.closest(".fxb");if(!c)return;e.stopPropagation();AUD.sfx("click");fxSel=fxSel===c.dataset.fx?null:c.dataset.fx;renderFx.key="";renderFx()});
-document.addEventListener("pointerdown",e=>{if(fxSel&&!e.target.closest(".fxb")&&!e.target.closest("#fxTip")){fxSel=null;renderFx.key="";renderFx()}},true);
+$("#fxRow").addEventListener("click",e=>{const c=e.target.closest(".fxb");if(!c)return;e.stopPropagation();AUD.sfx("click");fxSel=fxSel===c.dataset.fx?null:c.dataset.fx;renderFx()});
+document.addEventListener("pointerdown",e=>{if(fxSel&&!e.target.closest(".fxb")&&!e.target.closest("#fxTip")){fxSel=null;renderFx()}},true);
 /* v22f status chips under the monster's HP bar (monster panel): Stun, Freeze, Petrifaction, Burning, Gaslighting, with seconds left */
 const MST=[["brkT","stun","linear-gradient(135deg,#fff6c8,#ff9a2e)"],["stun","stun","linear-gradient(135deg,#fff3a0,#e0a10c)"],["frz","freezer","linear-gradient(135deg,#d6f6ff,#3a9ae0)"],["ptr","petrifaction","linear-gradient(135deg,#d8c8a8,#7a6440)"],["brn","burn","linear-gradient(135deg,#ffb060,#d8340a)"],["gas","gaslighting","linear-gradient(135deg,#e2b8ff,#7a35e0)"]];
 function mobStatus(m){
   const box=$("#moSt"),L=m&&m.dieT<=0?MST.filter(([k])=>m[k]>0&&!(k==="stun"&&(m.frz>0||m.ptr>0))):[];
   const mx=m._stMax||(m._stMax={});for(const k in mx)if(!(m[k]>0))delete mx[k];
-  const key=L.map(([k])=>k+fmtSec(m[k])).join("|")+(m===mobStatus.m?"":"#");mobStatus.m=m;
-  if(key!==mobStatus.key){mobStatus.key=key;box.innerHTML=L.map(([k,art,c])=>`<span data-mst="${k}" title="${t("mst_"+k)} — ${t("mst_"+k+"_d")}"><i style="--c:${c}">${fxArt(art)}<u></u></i>${fmtSec(m[k])}</span>`).join("")}
-  for(const [k] of L){mx[k]=Math.max(mx[k]||0,m[k]);const u=box.querySelector(`[data-mst="${k}"] u`);if(u)u.style.setProperty("--p",Math.round(360*(1-m[k]/mx[k]))+"deg")}}
+  rowSync(box,mobStatus.els,L.map(([k])=>k),(id,i)=>{const [k,art,c]=L[i],b=document.createElement("span"),tx=document.createTextNode("");b.dataset.mst=k;
+    b.innerHTML=`<i style="--c:${c}">${fxArt(art)}<u></u></i>`;b.append(tx);return {b,tx,u:b.querySelector("u")}});
+  for(const [k] of L){const o=mobStatus.els.get(k);mx[k]=Math.max(mx[k]||0,m[k]);
+    rowPut(o,"title",`${t("mst_"+k)} — ${t("mst_"+k+"_d")}`,v=>o.b.title=v);
+    rowPut(o,"left",fmtSec(m[k]),v=>o.tx.data=v);
+    rowPut(o,"p",Math.round(360*(1-m[k]/mx[k]))+"deg",p=>o.u.style.setProperty("--p",p))}}
+mobStatus.els=new Map();
 $("#moSt").addEventListener("click",e=>{const c=e.target.closest("[data-mst]");if(c)toast(c.title)});
 function measurePing(){
   if(REO_SERVER){const t0=performance.now();fetch(REO_SERVER,{method:"HEAD",cache:"no-store"}).then(()=>{NET.ping=Math.round(performance.now()-t0);NET.pingSim=false}).catch(()=>{NET.ping=null;NET.pingSim=false});return}
