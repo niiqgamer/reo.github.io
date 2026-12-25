@@ -1,6 +1,6 @@
 # REO (Rare Earth Online): Docs Index
 
-> Synced with `index.html` v27h. Read `REO-INSTRUCTIONS.md` first; it is the rulebook.
+> Synced with `index.html` v28a. Read `REO-INSTRUCTIONS.md` first; it is the rulebook.
 
 ## Core
 | File | What it covers |
@@ -19,9 +19,13 @@
 | FIELD-01.md | Field 01 (CP 150): monsters, portals, save |
 | FIELD-02.md | Field 02 (CP 450): monsters, Elites for every field |
 | FIELD-03.md | Field 03 (CP 900): monsters and the Gadolith boss |
+| FIELD-MIRE.md | Phosphor Mire (Field 03 east portal, Lv 15+ / CP 1,200+): Lv 16–20 |
+| FIELD-HIGHLAND.md | Magnetic Highlands (mire north portal, Lv 20+ / CP 1,600+): Lv 21–25, first map where everything attacks first |
 | FIELD-GEOSYNCLINE.md | Path to the Geosyncline (town west gate, Lv 25+ / CP 2,000+): aggressive Earth and Water monsters, skills, drops |
 | FIELD-RUINS.md | Road to the Ruins (town south gate, Lv 30+ / CP 3,000+): aggressive Fire monsters, skills, drops |
+| FIELD-ABYSS.md | Abyssal Trench (Geosyncline west portal, Lv 35+ / CP 4,500+): Lv 36–40, Water |
 | FIELD-ASHFALL.md | Ashfall Ruins (Ruins south portal, Lv 40+ / CP 6,000+, rec. 9,000): fast, far-seeing, ranged and magic Fire monsters, boss Magma Gatekeeper |
+| FIELD-HOLLOW.md | Promethium Hollow (Ashfall east portal, Lv 45+ / CP 8,000+): Lv 46–50, best digging map |
 | WORLD-MAP.md | World Map, teleport, Map Info, announcements |
 | LOADING.md | Loading screens and background asset builds |
 
@@ -48,10 +52,18 @@
 | `../costume-wings.html`, `../costume-staff.html`, `../costume-warden.html` | Costume preview sheets (wings: pixel vs SVG; crystal staff; Death Warden set). Re-sync with `python3 costume-sync.py` after any `PXH` / `PXW` / `PXS` / `PXK` / `PXL` / `PXM` change |
 
 ## Key numbers (single source)
-- Recommended CP: Field 01 **150**, Field 02 **450**, Field 03 **900**, Path to the Geosyncline **2,000**, Road to the Ruins **3,000**, Ashfall Ruins **9,000**.
-- Gates: Geosyncline needs Base Lv 25+ and CP 2,000+; Ruins needs Base Lv 30+ and CP 3,000+; Ashfall Ruins needs Base Lv 40+ and CP 6,000+.
+- Recommended CP: Field 01 **150**, Field 02 **450**, Field 03 **900**, Phosphor Mire **1,300**, Magnetic Highlands **1,600**, Path to the Geosyncline **2,000**, Road to the Ruins **3,000**, Abyssal Trench **5,000**, Ashfall Ruins **9,000**, Promethium Hollow **12,000**.
+- Gates (Base Lv / CP): Mire 15 / 1,200; Highlands 20 / 1,600; Geosyncline 25 / 2,000; Ruins 30 / 3,000; Abyssal Trench 35 / 4,500; Ashfall Ruins 40 / 6,000; Hollow 45 / 8,000.
+- Levelling maps in order, EXP rule and levelling speed: `CORE-LOOP.md` §3. Digging chances: `DIG` table in `AI-DROID.md`.
 - Equipment: 12 gear types (14 worn positions) × 5 rarities × tiers (Beginner Lv 1 and 10; archetypes Lv 10–50 in steps of 10) = **1,320** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
+
+## Changes in v28a
+- **Ten levelling maps for Lv 1–50 (NIIQ):** four new maps, **Phosphor Mire** (16–20), **Magnetic Highlands** (21–25), **Abyssal Trench** (36–40) and **Promethium Hollow** (46–50), join the six old ones. Each map now covers five levels; the old monsters were re-levelled to fit (HP and ATK unchanged, bosses still Lv 20 and 55).
+- **EXP from one formula:** `EXP_CFG` replaces the hand-set numbers, so every map gives more than the one before and Lv 1 → 50 takes about 2.5–3 h of nonstop fighting instead of about 25 minutes. The last main-quest reward went from 3,000 / 1,800 to 1,200 / 760 EXP (`CORE-LOOP.md` §3).
+- **12 new monsters** with 15 new skills, 12 new materials and daily hunts. They are recolours of the existing paintings (`MONSTER-ART.md` §6).
+- **All 15 rare earths can be dug up:** 11 new ores, element symbols on the icons, one table (`DIG`) for all chances, and the list in Map Info > Item Drop. Gadolinium Ore while digging went from 10–15% to 8%. The chances are provisional (`AI-DROID.md`).
+- **World Map:** 11 nodes; links, neighbours and routes come from the portals. Four new music tracks. New wiki pages and pictures.
 
 ## Changes in v27h
 - **New monster art (NIIQ):** all 20 monsters, both bosses included, use the paintings in `modular/monsters/` and are animated: idle, walk, wind-up and strike, skill cast, blinking, stun, hit and death (`MONSTER-ART.md`). Stats, skills and spawns are unchanged.

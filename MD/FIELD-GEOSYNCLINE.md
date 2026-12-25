@@ -17,6 +17,7 @@
 |---|---|---|---|
 | Town west gate | (2, 24) | Path to the Geosyncline | beside the east portal below |
 | Geosyncline east portal | (46, 22) | Gadolinium | beside the town west gate |
+| Geosyncline west portal (v28a) | (2, 27) | Abyssal Trench (Lv 35+ and CP 4,500+, "Monster Lv.35+" sign) | beside the trench's east portal (`FIELD-ABYSS.md`) |
 
 Arrival follows the portal rule in `FIELD-01.md` (nearest walkable tile beside the matching portal). No monster spawns within 7 tiles of the portal, and monsters ignore the player for 3 s after any map change.
 
@@ -34,9 +35,9 @@ Aggressive means a monster that sees the player inside its **aggro range** (Elit
 
 | ID | Name (EN / TH) | Lv | Element | HP | ATK | Hard DEF | Soft DEF | MDEF | HIT | FLEE | Base / Job EXP | Bytes | Count | Aggro | Skills |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `faultcrawler` | Faultcrawler / ฟอลต์ครอว์เลอร์ | 25 | Earth | 2,000 | 78 | 22% | 22 | 8% | 90 | 36 | 750 / 480 | 25–50 | 8 + 1 Elite (east part, x 24–45) | 5.5 | tremor |
-| `tidewraith` | Tidewraith / ไทด์เรธ | 27 | Water | 2,300 | 84 | 8% | 16 | 25% | 96 | 44 | 880 / 560 | 27–54 | 7 + 1 Elite (middle, x 10–36) | 6 | undertow |
-| `stratagolem` | Strata Golem / สตราตาโกเลม | 30 | Earth | 3,200 | 100 | 26% | 26 | 12% | 104 | 24 | 1,060 / 680 | 30–60 | 5 + 1 Elite (west, x 3–24) | 4.5 | crust, debris |
+| `faultcrawler` | Faultcrawler / ฟอลต์ครอว์เลอร์ | 26 | Earth | 2,000 | 78 | 22% | 22 | 8% | 90 | 36 | 94 / 60 | 26–52 | 8 + 1 Elite (east part, x 24–45) | 5.5 | tremor |
+| `tidewraith` | Tidewraith / ไทด์เรธ | 28 | Water | 2,300 | 84 | 8% | 16 | 25% | 96 | 44 | 121 / 77 | 28–56 | 7 + 1 Elite (middle, x 10–36) | 6 | undertow |
+| `stratagolem` | Strata Golem / สตราตาโกเลม | 30 | Earth | 3,200 | 100 | 26% | 26 | 12% | 104 | 24 | 175 / 112 | 30–60 | 5 + 1 Elite (west, x 3–24) | 4.5 | crust, debris |
 
 ### Monster skills
 A skill puts a **red circle on the ground**; it lands after the wind-up and hits the player for `ATK × multiplier` (armor applies) only if the player is still inside. Move out of the circle to avoid it. A cast stops the monster while it winds up. First cast comes 35–85% of one cooldown after the fight starts.

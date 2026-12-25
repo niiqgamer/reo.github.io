@@ -4,12 +4,12 @@
 
 ## 1. World Map & Warp Portals
 - Open with the globe button in the minimap header, or press **M**.
-- The chart shows the connected maps: Town → Field 01 → Field 02 → Field 03, plus Town → Path to the Geosyncline (west) and Town → Road to the Ruins (south) → Ashfall Ruins (v22, node to the right of Ruins). Each map is a card with its name, recommended CP, and the teleport cost. "You are here" marks the current map.
+- The chart shows the connected maps: (v28a, 11 nodes) Town → Field 01 → Field 02 → Field 03 → Phosphor Mire → Magnetic Highlands; Town → Path to the Geosyncline (west) → Abyssal Trench; Town → Road to the Ruins (south) → Ashfall Ruins → Promethium Hollow. The lines (`WM_LINKS`), neighbours and routes are worked out from the portals. Each map is a card with its name, recommended CP, and the teleport cost. "You are here" marks the current map.
 - Tap a map to open **Map Info** beside the chart.
 - **Swirling Vortex Warp Portals (`PORTAL_THEMES` / `drawPortalVfx`, v25b):** Each warp portal renders as an animated swirling energy vortex with a live miniature scenic window of the destination map's atmosphere inside its open center (`getPortalScene`), matching color-coded nameplate and minimap marker:
   1. **Town (`town`):** Blue swirling vortex (`Gadolinium` town crystal & colony preview).
   2. **Field (`field`):** Green swirling vortex (`Field 01`–`03`, `Geosyncline`, `Road to the Ruins` destination previews).
-  3. **Dungeon (`dungeon`):** Red swirling vortex with crackling jagged electric sparks (`Ashfall Ruins` molten caldera preview).
+  3. **Dungeon (`dungeon`):** Red swirling vortex with crackling jagged electric sparks (`Ashfall Ruins`, `Promethium Hollow`).
   4. **Special Area (`special`):** Purple swirling vortex (cosmic nebula & floating crystal preview).
 - **Auto-hunt portal safety:** While Idle Auto-Hunt is active (`S.idle`), players cannot accidentally enter or exit warp portals; only Quest Auto-Navigation (`player.nav` routed via `routeTo`) walks through portals automatically.
 
@@ -17,7 +17,7 @@
 | Rule | Value |
 |---|---|
 | Price | **150 Bytes per map passed** (Town → Field 02 = 300; Field 03 → Geosyncline = 600 via Field 02, Field 01, Town). Same map: not allowed |
-| Gate | Geosyncline needs Base Lv 25+ and CP 2,000+; Ruins needs Lv 30+ and CP 3,000+; Ashfall Ruins needs Lv 40+ and CP 6,000+. The teleport button is disabled and says what is missing |
+| Gate | `GATE`: Phosphor Mire Lv 15+ / CP 1,200+; Magnetic Highlands 20 / 1,600; Geosyncline 25 / 2,000; Ruins 30 / 3,000; Abyssal Trench 35 / 4,500; Ashfall Ruins 40 / 6,000; Promethium Hollow 45 / 8,000. The teleport button is disabled and says what is missing |
 | Where | **Only maps the character has already visited.** Others show `???`, a lock and "Not visited yet" |
 | Arrival | at the entrance that leads back toward town (Town: the plaza) |
 | Minimap Return to town (v21) | costs the same as teleporting to Town (150 Bytes per map passed); the button's tooltip shows the price; blocked if Bytes are short |
@@ -31,7 +31,7 @@
 | Map Info | description, recommended CP, monster levels, monster count (+ Elites), boss, connected maps |
 | Monster | name, level, element, HP, EXP (Base / Job), Byte range; aggressive monsters also show Fast (speed ≥ 2), Ranged / Magic with range, and their skills; Elite note |
 | Boss | level, HP, element, EXP, Bytes, respawn, mechanics text, reward list (per boss: its heart item, its fixed drops, gear of its tier) |
-| Item Drop | per monster: each drop with its chance, Refine Ore chance; equipment tier and chance |
+| Item Drop | per monster: each drop with its chance, Refine Ore chance; equipment tier and chance; **digging (v28a):** every ore of the map with its symbol, atomic number and % per tile (`DIG`) |
 | Quests | quests for that map (hunts, Elite hunt, boss hunt; in Town the main quest), with status or an Accept button |
 
 An unvisited map shows only a lock message. No info and no teleport.
@@ -45,5 +45,5 @@ An unvisited map shows only a lock message. No info and no teleport.
 1. Teleport price curve (per map vs. distance, free first teleport, cooldown, daily limit).
 2. Should teleport be allowed from inside a boss fight or a party?
 3. Real GM roles and who can announce, plus per-channel or per-map announcements.
-4. The chart is hand-placed for 6 maps (v19: landscape 340 px high, portrait 440 px); more maps need a new layout.
+4. The chart is hand-placed (`WM`) for 11 maps (v28a: 4 columns in landscape, 400 px high; 2 columns in portrait, 500 px); more maps need a new layout.
 5. Map Info of a gated map shows an extra row **Entry needs** (Lv + CP). The Monster tab shows an Aggressive line with the skill names.

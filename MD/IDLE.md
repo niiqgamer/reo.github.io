@@ -132,7 +132,7 @@ avgHP, avgDEF        = average over the map's normal monsters
 DPS                  = max(1, ATK × 1.05 − avgDEF) × 1.05 / ASPD     // 1.05 ≈ crit factor
 TTK (s)              = avgHP / DPS + 4                                // +4 s search & walk
 KPH_base             = 3600 / TTK
-power                = CP / recommendedCP(map)                        // Field 01: 150, Field 02: 450, Field 03: 900
+power                = CP / recommendedCP(map)                        // all ten maps: CORE-LOOP.md §3
 efficiency           = power ≥ 1 ? min(1.25, 1 + (power − 1) × 0.25)
                                  : max(0.10, power²)
 kills                = floor(hours × KPH_base × efficiency)           // 100% = normal idle rate

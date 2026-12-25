@@ -1,4 +1,4 @@
-# AI-Droid (v27f)
+# AI-Droid (v28a)
 
 The player's assistant: a small REO disc with a glowing manta-shaped halo. It floats beside the player all the time. Since v27d it has two jobs, **Dig** and **Setup a tent**; it does not talk or give tips. Only the player's own droid is drawn; other players in town have none.
 
@@ -33,12 +33,40 @@ It does one job at a time. A job is not saved: after a reload or a map change th
 - **Never random:** it digs tile by tile along a row of `ROW` (8) tiles, steps to the next row and digs back. A block is 13 rows (`ROWS` 6 on each side of the first one). Blocked tiles and tiles within 2 of a portal are skipped. When the block is done, or the player is more than `FAR` (14) tiles from where it began, a new block starts next to the player.
 - One tile takes `DIG_T` (4 s) plus about 0.5 s to move, so about 800 tiles per hour. At most one ore per tile:
 
-| Map | Gadolinium Ore | Refine Ore | Neodymium | Samarium | Promethium |
+**All 15 rare earths can be dug up (v28a).** % per tile, `DIG` in `index.html` (just before `REFINE_CH`) is the only table: change a number there and the droid, the Map Info window (Item Drop tab) follow. ⚠ **Provisional:** NIIQ will tune these numbers in a later round. The wiki keeps its own copy of `DIG`.
+
+| Map | Rare earths | Refine Ore | Gadolinium Ore | Any find |
+|---|---|---|---|---|
+| Field 01 | Ce 1% · La 0.5% | 0.8% | 8% | 10.3% |
+| Field 02 | Ce 1.2% · La 0.8% · Pr 0.3% | 0.8% | 8% | 11.1% |
+| Field 03 | Ce 1% · La 1% · Pr 0.5% · Nd 0.15% | 0.8% | 8% | 11.4% |
+| Phosphor Mire | Ce 1% · Pr 0.6% · Eu 0.3% · Tb 0.15% | 0.9% | 8% | 10.9% |
+| Magnetic Highlands | Pr 0.6% · Nd 0.5% · Dy 0.3% · Tb 0.15% | 0.9% | 8% | 10.4% |
+| Geosyncline | Nd 0.5% · Er 0.5% · Yb 0.4% · Ho 0.15% | 1% | 8% | 10.6% |
+| Ruins | Sm 0.6% · Er 0.5% · Nd 0.5% · Dy 0.3% | 1.1% | 8% | 11.0% |
+| Abyssal Trench | Dy 0.5% · Er 0.5% · Yb 0.5% · Ho 0.3% · Tm 0.2% · Lu 0.1% | 1.2% | 8% | 11.3% |
+| Ashfall | Nd 0.8% · Sm 0.6% · Pm 0.4% · Eu 0.3% | 1.3% | 8% | 11.4% |
+| Promethium Hollow | Pm 0.8% · Eu 0.5% · Sm 0.5% · Tb 0.5% · Ho 0.5% · Tm 0.5% · Lu 0.5% | 1.4% | 8% | 13.2% |
+
+| Symbol | No. | Item | ID | Sell | Dug in |
 |---|---|---|---|---|---|
-| Field 01-03 | 15% | 0.8% | | | |
-| Path to the Geosyncline | 12% | 1% | 0.5% | | |
-| Road to the Ruins | 12% | 1% | | 0.5% | |
-| Ashfall Ruins | 10% | 1.2% | 0.8% | 0.6% | 0.4% |
+| **La** | 57 | Lanthanum Ore / แร่แลนทานัม | `mat_lanth` | 60 | Field 01, Field 02, Field 03 |
+| **Ce** | 58 | Cerium Ore / แร่ซีเรียม | `mat_ceri` | 45 | Field 01, Field 02, Field 03, Phosphor Mire |
+| **Pr** | 59 | Praseodymium Ore / แร่เพรซีโอดิเมียม | `mat_prase` | 110 | Field 02, Field 03, Phosphor Mire, Magnetic Highlands |
+| **Nd** | 60 | Neodymium Ore / แร่นีโอดิเมียม | `mat_neodym` | 280 | Field 03, Magnetic Highlands, Geosyncline, Ruins, Ashfall |
+| **Pm** | 61 | Promethium Ore / แร่โพรมีเทียม | `mat_prometh` | 400 | Ashfall, Promethium Hollow |
+| **Sm** | 62 | Samarium Ore / แร่ซาแมเรียม | `mat_samar` | 320 | Ruins, Ashfall, Promethium Hollow |
+| **Eu** | 63 | Europium Ore / แร่ยูโรเพียม | `mat_europ` | 360 | Phosphor Mire, Ashfall, Promethium Hollow |
+| **Gd** | 64 | Gadolinium Ore / แร่แกโดลิเนียม | `mat_ore` | quest item | every field |
+| **Tb** | 65 | Terbium Ore / แร่เทอร์เบียม | `mat_terb` | 370 | Phosphor Mire, Magnetic Highlands, Promethium Hollow |
+| **Dy** | 66 | Dysprosium Ore / แร่ดิสโพรเซียม | `mat_dyspro` | 330 | Magnetic Highlands, Ruins, Abyssal Trench |
+| **Ho** | 67 | Holmium Ore / แร่โฮลเมียม | `mat_holm` | 340 | Geosyncline, Abyssal Trench, Promethium Hollow |
+| **Er** | 68 | Erbium Ore / แร่เออร์เบียม | `mat_erbium` | 220 | Geosyncline, Ruins, Abyssal Trench |
+| **Tm** | 69 | Thulium Ore / แร่ทูเลียม | `mat_thul` | 380 | Abyssal Trench, Promethium Hollow |
+| **Yb** | 70 | Ytterbium Ore / แร่อิตเทอร์เบียม | `mat_ytterb` | 240 | Geosyncline, Abyssal Trench |
+| **Lu** | 71 | Lutetium Ore / แร่ลูทีเทียม | `mat_lutet` | 390 | Abyssal Trench, Promethium Hollow |
+
+The 15 are the lanthanides La to Lu without yttrium and scandium (scandium is the quest crystal of Field 03). Ore icons carry the element symbol (`RE15`).
 
 - Ore goes straight into the bag and counts for quests. A full bag, death or a map change ends the job.
 - **Sound (v27f):** NIIQ's recorded drill loop while it drills, silent between tiles, softer from 4 tiles away and silent at 14 (`AUDIO.md` §3.1).

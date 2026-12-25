@@ -225,6 +225,7 @@ Points are spent in the **Skills Tree** window (`UI-UX.md` §26): one tab for th
 4. **Party and guild** with real networking
 5. ✅ **Path to the Geosyncline and Road to the Ruins** (v19): gated by Lv and CP, aggressive monsters with skills
 5b. ✅ **Ashfall Ruins** (v22): past the Ruins (Lv 40+ / CP 6,000+), ranged and magic monsters, boss Magma Gatekeeper (`FIELD-ASHFALL.md`)
+5c. ✅ **Ten levelling maps for Lv 1–50** (v28a): Phosphor Mire, Magnetic Highlands, Abyssal Trench and Promethium Hollow added; EXP from one formula, 15 rare earths to dig (`CORE-LOOP.md` §3, `AI-DROID.md`)
 6. **Next regions** named after rare-earth elements (e.g. Neodymium, Europium, Cerium)
 7. ◐ **Sound and music:** generated 8-bit audio done (v18); volume sliders still open (`AUDIO.md`)
 8. ◐ **Save system:** local accounts done; server accounts still open (`ACCOUNTS.md`)

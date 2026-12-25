@@ -17,9 +17,9 @@ The lower-left portal leads to Field 01. The new **upper portal (19, 2)** leads 
 
 | ID | Name (EN / TH) | Art (`MONSTER-ART.md`) | Lv | HP | ATK | DEF | Base / Job EXP | Bytes | Drop | Count | Zone (x · y) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `nebulite` | Nebulite / เนบิไลต์ | Lumite (blue) | 7 | 170 | 26 | 6 | 64 / 42 | 7–14 | Nebula Gel 40% | 9 + 1 Elite | 4–30 · 28–45 |
-| `shardback` | Shardback / ชาร์ดแบ็ค | Crawlix (violet/amber) | 9 | 280 | 34 | 10 | 100 / 68 | 9–18 | Amber Shard 35% | 7 + 1 Elite | 8–44 · 13–32 |
-| `cryoculus` | Cryoculus / ไครโอคูลัส | Oculoth (ice) | 11 | 450 | 46 | 13 | 170 / 110 | 11–22 | Frost Lens 30% | 5 + 1 Elite | 20–46 · 3–18 |
+| `nebulite` | Nebulite / เนบิไลต์ | Lumite (blue) | 6 | 170 | 26 | 6 | 30 / 20 | 6–12 | Nebula Gel 40% | 9 + 1 Elite | 4–30 · 28–45 |
+| `shardback` | Shardback / ชาร์ดแบ็ค | Crawlix (violet/amber) | 8 | 280 | 34 | 10 | 36 / 23 | 8–16 | Amber Shard 35% | 7 + 1 Elite | 8–44 · 13–32 |
+| `cryoculus` | Cryoculus / ไครโอคูลัส | Oculoth (ice) | 10 | 450 | 46 | 13 | 48 / 31 | 10–20 | Frost Lens 30% | 5 + 1 Elite | 20–46 · 3–18 |
 
 **Skill (v27a):** once it fights, each kind uses one skill with a red circle: Nebulite Pounce, Shardback Shell Spin, Cryoculus Piercing Gaze. Numbers: `COMBAT-FORMULAS.md` §9.
 

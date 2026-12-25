@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 40l8-22 8-6 10 2 10 10 2 16z" fill="#4a4060" stroke="#241a2e" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 48 48" aria-hidden="true"><g stroke="none"><path d="M6 40l8-22 8-6 10 2 10 10 2 16z" fill="#4a4060" stroke="#241a2e" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
   <path d="M18 18l2 8 6 2M28 20l-2 8" stroke="#2a2440" stroke-width="1.4" fill="none"/>
   <path d="M21 34l3-8 3 8z" fill="#b8a8ff" stroke="#241a2e" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M31 36l2-6 3 6z" fill="#d8c8ff" stroke="#241a2e" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M12 18.6Q12 22 15.4 22Q12 22 12 25.4Q12 22 8.6 22Q12 22 12 18.6Z" fill="#e8e0ff"/></svg>
+  <path d="M12 18.6Q12 22 15.4 22Q12 22 12 25.4Q12 22 8.6 22Q12 22 12 18.6Z" fill="#e8e0ff"/></g><rect x="1" y="1" width="22" height="16" rx="4.5" fill="#1d1836" stroke="#fff" stroke-width="1"/><text x="12" y="13.3" text-anchor="middle" font-family="Arial,sans-serif" font-size="12.5" font-weight="700" fill="#fff" stroke="none">Nd</text></svg>

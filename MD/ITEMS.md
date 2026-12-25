@@ -57,7 +57,7 @@ Set bonuses are not part of the comparison (they depend on the whole set).
 | **Quest item** | yes | Lumite Gel, Gadolinium Ore, Crystal Heart | **no** | **no** |
 | **Equipment** | no (each piece is its own item, with its own refine level) | gear by class, tier and rarity | yes | yes |
 
-Stackable items total **56** (14 consumables, 42 materials/ores/quest items; v24 added 2 potions). Equipment has **1,320** distinct pieces (see §3).
+Stackable items total **79** (14 consumables, 65 materials/ores/quest items; v28a added 11 rare earth ores and 12 monster materials). Equipment has **1,320** distinct pieces (see §3).
 
 ## 2. Consumables
 
@@ -155,9 +155,24 @@ Every monster has a loot table (`LOOT`). Elites roll their table at ×1.6 chance
 | Cinderling | Cinder Ash, Ember Core, Ember Root |
 | Magmaback | Magma Plate, Lava Glass, Greater Red Potion |
 | Ashen Sentinel | Scorched Relic, Inferno Shard, Aether Dew, Super Red Potion (3%) |
+| Mirelite | Phosphor Gel, Cerium Ore, Glowmoss Herb |
+| Bogback | Bog Plate, Praseodymium Ore, Sage Leaf |
+| Phosphoculus | Phosphor Lens, Europium Ore, Greater Red Potion |
+| Gale Hound | Gale Fang, Lanthanum Ore, Greater Red Potion |
+| Lodeback | Lodestone Plate, Neodymium Ore, Ember Root |
+| Stormwraith | Storm Veil, Dysprosium Ore, Greater Blue Potion |
+| Deepling | Abyssal Ember, Ytterbium Ore, Greater Blue Potion |
+| Drowned Archer | Drowned Bowstring, Dysprosium Ore, Frost Bloom |
+| Trench Sentinel | Trench Rune, Holmium Ore, Aether Dew, Super Red Potion |
+| Scoria Hound | Scoria Fang, Neodymium Ore, Greater Red Potion |
+| Cinderbow Revenant | Revenant Ash, Samarium Ore, Ember Root |
+| Pyroclast Magus | Pyroclast Glyph, Promethium Ore, Greater Blue Potion, Super Blue Potion |
+| Isocrawler | Isotope Shell, Erbium Ore, Greater Red Potion |
+| Half-Life Magus | Half-Life Glyph, Terbium Ore, Super Blue Potion |
+| Promethium Colossus | Gamma Core, Promethium Ore, Lutetium Ore, Super Red Potion |
 | Gadolith (boss) | Crystal Heart (quest), Elite Core ×3, Gadolinium Ore ×5, Refine Ore ×2–4, **2 gear pieces** |
 
-**Refine Ore** drops from every monster (chance 2%–6%, ×3 for Elites). The AI-Droid also digs up Gadolinium Ore, Refine Ore and, in the later fields, rare ores (v27d, chances in `AI-DROID.md`). **Gear** drops: normal 3%, Elite 12%, boss 2 pieces.
+**Refine Ore** drops from every monster (chance 2%–12%, ×3 for Elites). The AI-Droid also digs up Gadolinium Ore, Refine Ore and all 15 rare earths (v28a, chances in `AI-DROID.md`). **Gear** drops: normal 3%, Elite 12%, boss 2 pieces.
 
 Gear rarity odds (normal / Elite / boss): ✪ 70 / 45 / 10, ✪✪ 22 / 30 / 30, ✪✪✪ 6 / 15 / 35, ✪✪✪✪ 1.8 / 8 / 20, ✪✪✪✪✪ 0.2 / 2 / 5.
 A drop's tier = the monster's level rounded down to a multiple of 10 (v24). Archetype gear is at least Lv 10 (monsters Lv 1–9 drop Lv 10) and at most Lv 50. Beginner gear is Lv 1 (monsters Lv 1–9) or Lv 10 (monsters Lv 10–20).
@@ -221,9 +236,38 @@ A drop's tier = the monster's level rounded down to a multiple of 10 (v24). Arch
 | `mat_prometh` | Promethium Ore / แร่โพรมีเทียม | 400 |
 | `mat_calheart` | Caldera Heart / หัวใจปล่องภูเขาไฟ (quest item, boss) | 1,500 |
 
-Ashfall drops are in `FIELD-ASHFALL.md` (Lv 42–48 monsters drop tier 40 gear; the Lv 55 boss drops tier 50). A boss's heart item comes from `MON.<boss>.heart` (default Crystal Heart).
+Ashfall drops are in `FIELD-ASHFALL.md` (Lv 41–45 monsters drop tier 40 gear; the Lv 55 boss drops tier 50). A boss's heart item comes from `MON.<boss>.heart` (default Crystal Heart).
 
-Drop chances, Refine Ore chances (6–10%) and sources are in `FIELD-GEOSYNCLINE.md` and `FIELD-RUINS.md`. Gear tier: Lv 25–29 monsters drop tier 20, Lv 30+ drop tier 30. These materials are not quest items and have no use yet (crafting is still open).
+Drop chances, Refine Ore chances (6–10%) and sources are in `FIELD-GEOSYNCLINE.md` and `FIELD-RUINS.md`. Gear tier: Lv 26–28 monsters drop tier 20, Lv 30+ drop tier 30. These materials are not quest items and have no use yet (crafting is still open).
+
+## v28a materials (rare earths and the 4 new maps)
+The 15 rare earths (`RE15`) show their element symbol on the icon. Where to dig them: `AI-DROID.md`; Gadolinium Ore stays a quest item.
+
+| ID | EN / TH | Sell | Dropped by |
+|---|---|---|---|
+| `mat_lanth` | Lanthanum Ore / แร่แลนทานัม | 60 | Gale Hound |
+| `mat_ceri` | Cerium Ore / แร่ซีเรียม | 45 | Mirelite |
+| `mat_prase` | Praseodymium Ore / แร่เพรซีโอดิเมียม | 110 | Bogback |
+| `mat_europ` | Europium Ore / แร่ยูโรเพียม | 360 | Phosphoculus |
+| `mat_terb` | Terbium Ore / แร่เทอร์เบียม | 370 | Half-Life Magus |
+| `mat_dyspro` | Dysprosium Ore / แร่ดิสโพรเซียม | 330 | Stormwraith, Drowned Archer |
+| `mat_holm` | Holmium Ore / แร่โฮลเมียม | 340 | Trench Sentinel |
+| `mat_erbium` | Erbium Ore / แร่เออร์เบียม | 220 | Isocrawler |
+| `mat_thul` | Thulium Ore / แร่ทูเลียม | 380 | digging only |
+| `mat_ytterb` | Ytterbium Ore / แร่อิตเทอร์เบียม | 240 | Deepling |
+| `mat_lutet` | Lutetium Ore / แร่ลูทีเทียม | 390 | Promethium Colossus |
+| `mat_phosgel` | Phosphor Gel / เจลฟอสเฟอร์ | 14 | Mirelite |
+| `mat_bogshell` | Bog Plate / แผ่นเกราะบึง | 16 | Bogback |
+| `mat_phoslens` | Phosphor Lens / เลนส์ฟอสเฟอร์ | 18 | Phosphoculus |
+| `mat_galefang` | Gale Fang / เขี้ยวพายุ | 17 | Gale Hound |
+| `mat_lodeplate` | Lodestone Plate / แผ่นหินแม่เหล็ก | 19 | Lodeback |
+| `mat_stormveil` | Storm Veil / ผ้าคลุมพายุ | 21 | Stormwraith |
+| `mat_abyssember` | Abyssal Ember / ถ่านไฟก้นเหว | 42 | Deepling |
+| `mat_drownstring` | Drowned Bowstring / สายธนูจมน้ำ | 48 | Drowned Archer |
+| `mat_trenchrune` | Trench Rune / รูนร่องลึก | 55 | Trench Sentinel |
+| `mat_isoshell` | Isotope Shell / เปลือกไอโซโทป | 100 | Isocrawler |
+| `mat_halfglyph` | Half-Life Glyph / อักขระครึ่งชีวิต | 115 | Half-Life Magus |
+| `mat_gammacore` | Gamma Core / แกนแกมมา | 130 | Promethium Colossus |
 
 ## Inventory v19.2 (light window; replaces the page size and tabs of v17)
 - **Tabs:** Usable · Equipments · Other · Quest · **Cash** (Thai: ใช้ได้ · อุปกรณ์ · อื่น ๆ · เควสต์ · แคช). Opens on Usable. "Other" is the old Material tab.
