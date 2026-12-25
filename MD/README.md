@@ -1,6 +1,6 @@
 # REO (Rare Earth Online): Docs Index
 
-> Synced with `index.html` v28k. Read `REO-INSTRUCTIONS.md` first; it is the rulebook.
+> Synced with `index.html` v28l. Read `REO-INSTRUCTIONS.md` first; it is the rulebook.
 
 ## Core
 | File | What it covers |
@@ -57,6 +57,9 @@
 - Levelling maps in order, EXP rule and levelling speed: `CORE-LOOP.md` §3. Digging chances: `DIG` table in `AI-DROID.md`.
 - Equipment: 12 gear types (14 worn positions) × 5 rarities × tiers (Beginner Lv 1 and 10; archetypes Lv 10–50 in steps of 10) = **1,320** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
+
+## Changes in v28l
+- **Eye Stalks watch the player in the Origami town (NIIQ).** The 13 Eye Stalks of Gadolinium were plain paper balls in Origami. They are folded eyes now: purple paper stem with a leaf cup, a faceted white paper ball, a folded teal or pink iris that follows the player, a pleated eyelid that blinks, and a slow sway. Same spots as in the Current look. Art Deco and Low-poly are unchanged. See `GADOLINIUM.md`. The town's ready-made pictures were made again; the fields did not change.
 
 ## Changes in v28k
 - **12 new creatures instead of recolours (NIIQ).** The kinds of Phosphor Mire, Magnetic Highlands, Abyssal Trench and Promethium Hollow have their own paintings by NIIQ and their own way of moving (12 new rigs in `MONRIG`): toadstool, snail, moth; wind wolf, magnet bull, storm spirit; anglerfish, harpoon diver, crab; scorpion, hourglass sorcerer, crystal ape. Names, stats, skills and drops are the same; the height on screen and the dot colour of some kinds changed to fit. `MONSTER-ART.md`.
