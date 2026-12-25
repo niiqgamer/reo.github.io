@@ -22,7 +22,7 @@ Arrival follows the portal rule in `FIELD-01.md`. No monster spawns within 7 til
 98 × 98 tiles (49-grid design × 2). Deep-blue sea floor with pale old roads, blue and violet mushrooms, broken columns that glow cyan, steles and torches. **Rifts** (blocked) open only at the roads; 6 pools. Palette: `FPAL.abyss`; the Origami look has its own palette (`O.FP.abyss`). Music: `abyss` (`AUDIO.md`).
 
 ## 4. Monsters
-The three kinds are **recolours** of existing paintings (`modular/recolor-monsters.py`, `MONSTER-ART.md`). Counts include one pack per kind (6 / 5 / 4 members); 2 Elites per kind come on top (rules in `FIELD-02.md`).
+The three kinds have their own paintings and movements since v28k: an anglerfish (Deepling), a diver with a harpoon bow (Drowned Archer) and a giant crab (Trench Sentinel). See `MONSTER-ART.md`. Counts include one pack per kind (6 / 5 / 4 members); 2 Elites per kind come on top (rules in `FIELD-02.md`).
 
 | ID | Name (EN / TH) | Lv | Element | HP | ATK | Hard DEF | Soft DEF | MDEF | HIT | FLEE | Base / Job EXP | Bytes | Count | Area | Aggro | Attack | Skills |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -60,5 +60,4 @@ One daily hunt per kind (15 kills) and an Elite hunt (3 Elites, 1 Token): `QUEST
 
 ## Open questions
 1. Boss for this map (none yet).
-2. Own paintings instead of recolours.
-3. The CP gate is low compared with the CP players really have at this level (`CORE-LOOP.md` §3).
+2. The CP gate is low compared with the CP players really have at this level (`CORE-LOOP.md` §3).

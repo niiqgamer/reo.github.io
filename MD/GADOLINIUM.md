@@ -46,7 +46,7 @@ Portals, warning signs, NPCs and players keep their normal look in every style.
 
 **v26d:** Origami also redraws all six fields (each `FIELD-*.md` has its paper look). Art Deco and Low-poly are town only: fields keep their normal look with them.
 
-**v28k, Origami Eye Stalks:** the 13 `eye` props are the paper version of the eyes in the Current look (`drawEye`). Stem, leaf cup and ball are part of the ready-made sprite (`O.prop.eye`; ball centre 47 px up, radius 15.5 px, `O.EYE`, times the prop's size). `TA.eye` sways that sprite (±3 px) and draws the live parts on it: the iris turns to the player's face, up to about 45° (full turn from 110 px away, looking ahead when the player is right on top), teal or pink per stalk; the lid closes for 0.3 s every 5.2 s. In Art Deco and Low-poly the eyes do not move.
+**v28l, Origami Eye Stalks:** the 13 `eye` props are the paper version of the eyes in the Current look (`drawEye`). Stem, leaf cup and ball are part of the ready-made sprite (`O.prop.eye`; ball centre 47 px up, radius 15.5 px, `O.EYE`, times the prop's size). `TA.eye` sways that sprite (±3 px) and draws the live parts on it: the iris turns to the player's face, up to about 45° (full turn from 110 px away, looking ahead when the player is right on top), teal or pink per stalk; the lid closes for 0.3 s every 5.2 s. In Art Deco and Low-poly the eyes do not move.
 
 **v28i:** the Origami town (v28j: every Origami map) is loaded as ready-made pictures (`images/maps/baked/`, made by `node map-bake.js`). After changing a map layout or the origami art, run the tool again; until then a changed layout is built on the device (`LOADING.md`).
 
