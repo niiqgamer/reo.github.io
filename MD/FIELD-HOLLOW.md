@@ -22,7 +22,7 @@ Arrival follows the portal rule in `FIELD-01.md`. No monster spawns within 7 til
 98 × 98 tiles (49-grid design × 2). Black-violet cavern with violet roads, green and violet crystals, glowing mushrooms and many **rare earth veins** (blocked). **Rifts** open only at the roads; 5 green pools. World map kind: dungeon (red portal). Palette: `FPAL.hollow`; the Origami look has its own palette (`O.FP.hollow`). Music: `hollow` (`AUDIO.md`).
 
 ## 4. Monsters
-The three kinds are **recolours** of existing paintings (`modular/recolor-monsters.py`, `MONSTER-ART.md`). Counts include one pack per kind (6 / 6 / 5 members); 2 Elites per kind come on top (rules in `FIELD-02.md`).
+The three kinds have their own paintings and movements since v28k: a scorpion (Isocrawler), an hourglass sorcerer (Half-Life Magus) and a crystal ape (Promethium Colossus). See `MONSTER-ART.md`. Counts include one pack per kind (6 / 6 / 5 members); 2 Elites per kind come on top (rules in `FIELD-02.md`).
 
 | ID | Name (EN / TH) | Lv | Element | HP | ATK | Hard DEF | Soft DEF | MDEF | HIT | FLEE | Base / Job EXP | Bytes | Count | Area | Aggro | Attack | Skills |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -61,5 +61,4 @@ One daily hunt per kind (15 kills) and an Elite hunt (3 Elites, 1 Token): `QUEST
 
 ## Open questions
 1. Boss for this map (none yet).
-2. Own paintings instead of recolours.
-3. The CP gate is low compared with the CP players really have at this level (`CORE-LOOP.md` §3).
+2. The CP gate is low compared with the CP players really have at this level (`CORE-LOOP.md` §3).
