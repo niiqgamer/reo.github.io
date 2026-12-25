@@ -58,6 +58,9 @@
 - Equipment: 12 gear types (14 worn positions) × 5 rarities × tiers (Beginner Lv 1 and 10; archetypes Lv 10–50 in steps of 10) = **1,320** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
 
+## Work in progress (not in the game)
+- **New creatures for the 12 recoloured monsters (NIIQ):** a code painter (`modular/paint-monsters.py`, `modular/paintkit.py`) draws six of them so far. The game still shows the recolours. `MONSTER-ART.md` §6.
+
 ## Changes in v28j
 - **Ready-made pictures for all Origami maps (NIIQ).** The ten fields now load as pictures too, like the town in v28i: Field 01-03, Phosphor Mire, Magnetic Highlands, Geosyncline, Ruins, Abyssal Trench, Ashfall and Hollow. Art Deco, Low-poly and the Current look are still built on the device, and so is any Origami map whose pictures cannot be used. `map-bake.js` makes all 11 maps in about 2 minutes. See `LOADING.md`.
 - **Measured** (headless Chromium, no GPU, local server, 900 x 412; not measured on a real phone), v28i → v28j: town → Field 01 about 6.3 → 0.9 s, → Ruins 6.4 → 1.0 s. The next map is ready about 0.5 s after entering; before, it was still not ready after 8 s. FPS in the first seconds on a map was close to the 60 limit in both versions, so this test shows no clear FPS gain. Download per map: 2.0–2.8 MB on phones, 3.0–4.1 MB on computers. All pictures together: 66 MB in the repository.

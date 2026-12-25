@@ -59,6 +59,8 @@ Shown height = `MON[id].h` × `size` (Elite ×1.3), hovering included. v27h chan
 | Promethium Hollow | Half-Life Magus | Pyroclast Magus |
 | Promethium Hollow | Promethium Colossus | Strata Golem |
 
+**Work in progress, not in the game:** `modular/paint-monsters.py` (with `paintkit.py`; needs Pillow, numpy, scipy) draws new creatures by code to replace these recolours. Six are drawn: Mirelite (toadstool), Bogback (snail), Phosphoculus (moth), Gale Hound (wind wolf), Lodeback (magnet bull), Stormwraith (storm spirit). Running it overwrites the part sheets and wiki pictures, whose parts no longer match the base's `MON_ART` table, so do not commit its output before the new tables and rigs are in `MONRIG`.
+
 `__reo.monPortrait(id, w, h, scale, state)` draws one pose. On `file://` it needs Chrome's `--allow-file-access-from-files`.
 
 Performance: each sheet is kept shrunk to about its size on screen, and soft parts use one band per 7 px, so the frame rate stays the same as with the old drawings.
