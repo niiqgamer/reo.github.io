@@ -18,8 +18,9 @@
 |---|---|---|---|
 | Ruins south portal | (28, 46) | Ashfall Ruins | beside the Ashfall north portal |
 | Ashfall north portal | (26, 2) | Road to the Ruins | beside the Ruins south portal |
+| Ashfall east portal (v28a) | (46, 16) | Promethium Hollow (Lv 45+ and CP 8,000+, "Monster Lv.45+" sign) | beside the hollow's west portal (`FIELD-HOLLOW.md`) |
 
-`NEIGH.ashfall = ["ruins"]`, `AHEAD.ashfall = "ruins"`, `ROUTE.ruins.ashfall = 1` (portal index 1 on the Ruins map). Auto-quest / auto-walk from Town goes Town south gate → Ruins → Ashfall. Monsters ignore the player for 3 s after the map change and never spawn within 8 tiles of the portal.
+`NEIGH` and `ROUTE` are worked out from the portals (v28a); `AHEAD.ashfall = "hollow"`. Auto-quest / auto-walk from Town goes Town south gate → Ruins → Ashfall. Monsters ignore the player for 3 s after the map change and never spawn within 8 tiles of the portal.
 
 ## 3. Look
 98 × 98 tiles (49-grid design × 2). Grey ash over black rock (`FPAL.ashfall`), charred trees, scattered rocks and ember crystals.
@@ -40,9 +41,9 @@ Every type is fast, sees far (aggro range 6.5–8, Elites +1 = up to 9), comes i
 
 | ID | Name (EN / TH) | Lv | Elem | HP | ATK | Hard DEF | Soft DEF | MDEF | HIT | FLEE | Speed (chase ×1.6) | Base / Job EXP | Bytes | Count | Aggro | Attack | Skills |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `scoriahound` | Scoria Hound / สกอเรียฮาวนด์ | 42 | Fire | 9,000 | 312 | 14% | 60 | 14% | 150 | 72 | 2.6 (4.16) | 3,750 / 2,400 | 42–84 | 10 (north and middle, y 4–30) | 7 | melee, every 1.2 s | moltenpounce |
-| `cinderbow` | Cinderbow Revenant / ซินเดอร์โบว์ เรเวแนนต์ | 45 | Fire | 12,000 | 366 | 18% | 70 | 20% | 168 | 60 | 2.3 (3.68) | 4,440 / 2,820 | 45–90 | 8 (y 8–36) | 8 | **ranged 7 tiles** (fire arrow), every 1.5 s | cindervolley |
-| `pyromagus` | Pyroclast Magus / ไพโรคลาสต์ เมกัส | 48 | Fire | 15,600 | 420 | 20% | 76 | 36% | 176 | 46 | 2.0 (3.2) | 5,250 / 3,330 | 48–96 | 6 (south, y 16–44) | 6.5 | **magic, ranged 6 tiles** (magma orb), every 2.0 s | meteor, eruption |
+| `scoriahound` | Scoria Hound / สกอเรียฮาวนด์ | 41 | Fire | 9,000 | 312 | 14% | 60 | 14% | 150 | 72 | 2.6 (4.16) | 327 / 209 | 41–82 | 10 (north and middle, y 4–30) | 7 | melee, every 1.2 s | moltenpounce |
+| `cinderbow` | Cinderbow Revenant / ซินเดอร์โบว์ เรเวแนนต์ | 43 | Fire | 12,000 | 366 | 18% | 70 | 20% | 168 | 60 | 2.3 (3.68) | 474 / 303 | 43–86 | 8 (y 8–36) | 8 | **ranged 7 tiles** (fire arrow), every 1.5 s | cindervolley |
+| `pyromagus` | Pyroclast Magus / ไพโรคลาสต์ เมกัส | 45 | Fire | 15,600 | 420 | 20% | 76 | 36% | 176 | 46 | 2.0 (3.2) | 666 / 426 | 45–90 | 6 (south, y 16–44) | 6.5 | **magic, ranged 6 tiles** (magma orb), every 2.0 s | meteor, eruption |
 
 The player walks at 4.968 tiles/s (v26b, was 4.32): a chasing Scoria Hound (4.16) and Cinderbow (3.68) are slower than you.
 
@@ -63,7 +64,7 @@ Red circle rules as in `FIELD-RUINS.md`. `mg` = magic damage (formula above).
 
 | Lv | Elem | HP | ATK | Hard DEF | Soft DEF | MDEF | HIT | FLEE | Attack | EXP | Bytes | Respawn |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 55 | Fire | 120,000 | 560 | 32% | 90 | 30% | 195 | 40 | melee every 2.4 s, speed 1.4 | 31,500 / 20,000 | 165–275 | 120 s |
+| 55 | Fire | 120,000 | 560 | 32% | 90 | 30% | 195 | 40 | melee every 2.4 s, speed 1.4 | 27,628 / 17,682 | 165–275 | 120 s |
 
 | Mechanic | Rule |
 |---|---|
@@ -80,9 +81,9 @@ Boss code is now generic: per-boss `slam`, `warnK`, `enrage`, `heart`, `downK`, 
 ## 6. Drops
 | Monster | Drops (chance, amount) | Refine Ore |
 |---|---|---|
-| Scoria Hound | Scoria Fang 40% ×1–2 · Neodymium Ore 12% · Greater Red Potion 8% | 9% |
-| Cinderbow Revenant | Revenant Ash 38% ×1–2 · Samarium Ore 10% · Ember Root 9% | 10% |
-| Pyroclast Magus | Pyroclast Glyph 34% ×1–2 · Promethium Ore 8% · Greater Blue Potion 8% | 11% |
+| Scoria Hound | Scoria Fang 40% ×1–2 · Neodymium Shard 35% (Elite: Neodymium Ore 19.2%) · Greater Red Potion 8% | 9% |
+| Cinderbow Revenant | Revenant Ash 38% ×1–2 · Samarium Shard 30% (Elite: Samarium Ore 16%) · Ember Root 9% | 10% |
+| Pyroclast Magus | Pyroclast Glyph 34% ×1–2 · Promethium Shard 25% (Elite: Promethium Ore 12.8%) · Greater Blue Potion 8% | 11% |
 
 Gear drops: standard rules, tier 40 (normal 3%, Elite 12%).
 
@@ -98,7 +99,7 @@ Gear drops: standard rules, tier 40 (normal 3%, Elite 12%).
 | `mat_calheart` | Caldera Heart / หัวใจปล่องภูเขาไฟ (quest item) | 1,500 Bytes | Magma Gatekeeper |
 
 ## 7. Quests
-Hunts (15 kills, daily): Scoria Hound 50,625 / 32,400 EXP + 1,512 Bytes; Cinderbow 59,940 / 38,070 + 1,620 Bytes; Magus 70,875 / 44,955 + 1,728 Bytes. Elite Hunt: Ashfall (3 Elites, 1 Token). **Boss Hunt: Magma Gatekeeper** (`qb_magmagk`): 30,000 / 19,000 EXP, 25,000 Bytes, 40 Tokens.
+Hunts (15 kills, daily): Scoria Hound 4,415 / 2,822 EXP + 1,476 Bytes; Cinderbow 6,399 / 4,091 EXP + 1,548 Bytes; Magus 8,991 / 5,751 EXP + 1,620 Bytes. Elite Hunt: Ashfall (3 Elites, 1 Token). **Boss Hunt: Magma Gatekeeper** (`qb_magmagk`): 30,000 / 19,000 EXP, 25,000 Bytes, 40 Tokens.
 
 ## 8. Balance (simulator, `COMBAT-FORMULAS.md`)
 Lv 40 characters with tier-40 gear of their own class, picked to be closest to CP 6,000 (the gate). 300 s, one monster at a time, no potions. Kills / deaths.

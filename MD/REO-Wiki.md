@@ -1,7 +1,7 @@
 # REO Wiki — Rare Earth Online
 
 > เกม MMORPG ผสม Idle บนเบราว์เซอร์ สไตล์ 2.5D อนิเมะ · เริ่มต้นที่เมือง **Gadolinium (แกโดลิเนียม)**  
-> ข้อมูลตามเกมเวอร์ชัน v19.0 · สิ่งที่ยังไม่นิ่งแสดงเป็น *Coming Soon* · เวอร์ชัน HTML มีช่องค้นหาและหน้าต่างรายละเอียดแบบโต้ตอบ
+> ข้อมูลตามเกมเวอร์ชัน v28c · สิ่งที่ยังไม่นิ่งแสดงเป็น *Coming Soon* · เวอร์ชัน HTML มีช่องค้นหาและหน้าต่างรายละเอียดแบบโต้ตอบ
 
 ## สารบัญ
 1. [แนะนำเกมเบื้องต้น](#1-แนะนำเกมเบื้องต้น)
@@ -39,7 +39,7 @@ REO คือเกม MMORPG ผสมระบบ Idle บนเบราว�
 - แก้ไขภายหลังได้ที่ ตั้งค่า → กราฟิก → **รูปลักษณ์ → แก้ไข**
 - **ตัวละคร Pixel** (ค่าเริ่มต้น): ภาพพิกเซล ชุดและทรงผมเปลี่ยนตามอาชีพ (Beginner ฟ้า · Fighter แดง · Ranger เขียว · Spellcaster ม่วง · Supporter เหลือง) ใช้สีผมและสีตาที่เลือกไว้ หันได้ 8 ทิศ มีท่าเดิน โจมตี นั่ง โดนตี และล้มลงนอน · ผู้เล่นคนอื่นในเมืองก็เป็นตัวละครพิกเซล และเห็นคอสตูมของกันและกัน
 - **AI-Droid:** หุ่นผู้ช่วยตัวเล็กที่ลอยอยู่ด้านขวาของตัวคุณทุกแมพ เปลี่ยนสี Halo ได้ 8 สี ที่ ตั้งค่า → กราฟิก → สี Halo ของ AI-Droid
-  - **ขุดแร่:** คลิกขวา (มือถือกดค้าง) ที่ AI-Droid แล้วเลือก "ขุดแร่" จะขุดไล่ไปทีละช่องเป็นแถว ใช้ได้ในทุ่งขณะเปิดเกมอยู่ ได้ Gadolinium Ore (10–15% ต่อช่อง), Refine Ore (0.8–1.2%) และแร่หายากในแมพระดับสูง
+  - **ขุดแร่:** คลิกขวา (มือถือกดค้าง) ที่ AI-Droid แล้วเลือก "ขุดแร่" จะขุดไล่ไปทีละช่องเป็นแถว ใช้ได้ในทุ่งขณะเปิดเกมอยู่ ได้ Gadolinium Ore (8% ต่อช่อง), Refine Ore (0.8–1.4%) และแร่หายากจริงครบ 15 ชนิดตามแมพ (ตารางในหัวข้อ Map)
   - **ตั้งเต็นท์:** เลือกได้ 3 แบบ 8 ชุดสี คลิกที่เต็นท์เพื่อเข้าไปพัก HP / SP ฟื้นเร็วขึ้น 6 เท่า และมอนสเตอร์จะไม่เข้ามาโจมตี เข้าไม่ได้ระหว่างต่อสู้
 - **ตัวเลขดาเมจ:** เปลี่ยนฟอนต์ได้ที่ ตั้งค่า → กราฟิก → ตัวเลขดาเมจ มี 2 แบบ: คอมโบ (ตัวเลขอ้วนเอียง ตีรัว ๆ แล้วเรียงซ้อนขึ้นเป็นแถว คำว่า คริติคอล! / เกินพิกัด! ซ้อนอยู่บนตัวเลข) และ คลาสสิก (ค่าเริ่มต้น) และขนาด เล็ก / กลาง / ใหญ่
 - **สไตล์ภาพแมพ:** ตั้งค่า → กราฟิก → สไตล์ภาพแมพ เลือกได้ 4 แบบ: แบบเดิม / อาร์ตเดโค / โลว์โพลี / โอริกามิ (โอริกามิเปลี่ยนทั้งเมืองและฟิลด์ทุกแมพ ส่วนอาร์ตเดโคและโลว์โพลีเปลี่ยนเฉพาะเมือง Gadolinium) แบบโลว์โพลีและโอริกามิจะวาดตอนโหลดแมพครั้งแรก รอไม่กี่วินาที
@@ -64,8 +64,7 @@ REO คือเกม MMORPG ผสมระบบ Idle บนเบราว�
 | สกุล | ประเภท | ซื้อขายได้ | ใช้ทำอะไร |
 |---|---|---|---|
 | Byte (B) | เงินทั่วไป มอนสเตอร์ทุกตัวดรอป (ตัวปกติ เลเวล × 1–2 · Elite และบอส เลเวล × 3–5) | ได้ | ร้านค้า ค่าตีบวก ค่าวาร์ป |
-| Token (T) | แคชที่หาได้จากการเล่น | ไม่ได้ | ร้านค้าเฉพาะ เช่น ขยายช่องเก็บของ |
-| Lanthanum (La) | แคชพรีเมียม | ได้ | ร้านพรีเมียม · วิธีได้มา *Coming Soon* |
+| Token (T) | เงินพรีเมียม (ได้จากการเล่นด้วย) | ไม่ได้ | Cash Shop เช่น คอสตูม แพ็กขยายช่องเก็บของ |
 
 ### ระบบ Idle
 - ทุกคนเริ่ม/หยุด Idle ได้ทุกเมื่อ เปิดเกมอยู่ได้ 100%
@@ -271,7 +270,7 @@ Beginner มีสกิลเดียวคือ **Basic Skill** 10 เลเ
 ![overview](images/maps/field1_overview.png)
 
 - **CP แนะนำ:** 150
-- **ระดับมอนสเตอร์:** Lv 1–6
+- **ระดับมอนสเตอร์:** Lv 1–5
 - **รายละเอียด:** สนามล่าแห่งแรก เป็นทุ่งหญ้าสีเขียวอมฟ้า มีดอกไม้เรืองแสง เห็ดยักษ์ และบ่อน้ำสองแห่ง ผู้เล่นเข้าได้จากประตูทางตะวันออกของเมือง
 - **หมายเหตุ:** รอบพอร์ทัลทางตะวันตกเป็นเขตปลอดภัย ไม่มีมอนสเตอร์เกิดภายในรัศมี 7 ช่อง
 - **พอร์ทัล:** พอร์ทัลตะวันตก (2, 24) → Gadolinium · พอร์ทัลมุมขวาบน (30, 2) → Field 02
@@ -285,7 +284,7 @@ Beginner มีสกิลเดียวคือ **Basic Skill** 10 เลเ
 ![overview](images/maps/field2_overview.png)
 
 - **CP แนะนำ:** 450
-- **ระดับมอนสเตอร์:** Lv 7–11
+- **ระดับมอนสเตอร์:** Lv 6–10
 - **รายละเอียด:** ทุ่งยามสนธยาที่เต็มไปด้วยหญ้าสีม่วง เห็ดและคริสตัลสีอำพันกับชมพู บ่อน้ำน้ำหวานสีอำพัน และต้นไม้โทนม่วง-ส้ม
 - **หมายเหตุ:** มอนสเตอร์สามชนิดอยู่คนละโซน: Nebulite ทางใต้ Shardback ตรงกลาง และ Cryoculus ทางเหนือ
 - **พอร์ทัล:** พอร์ทัลล่างซ้าย (≈19, 46) → Field 01 · พอร์ทัลด้านบน (19, 2) → Field 03
@@ -299,11 +298,39 @@ Beginner มีสกิลเดียวคือ **Basic Skill** 10 เลเ
 ![overview](images/maps/field3_overview.png)
 
 - **CP แนะนำ:** 900
-- **ระดับมอนสเตอร์:** Lv 13–17 · บอส Lv 20
+- **ระดับมอนสเตอร์:** Lv 11–15 · บอส Lv 20
 - **รายละเอียด:** แอ่งน้ำแข็งสีฟ้าเงิน มีบ่อน้ำแข็ง ต้นไม้เคลือบน้ำค้างแข็ง และคริสตัลซีด ด้านบนสุดคือลานบอสวงหินกว้าง 5.6 ช่อง พร้อมวงรูนเรืองแสง
 - **หมายเหตุ:** ไม่มีมอนสเตอร์ทั่วไปเกิดในลานบอส บอส Gadolith ไม่ถูก Idle เลือกเป็นเป้าหมายอัตโนมัติ ต้องสู้ด้วยตัวเอง
-- **พอร์ทัล:** พอร์ทัลล่าง (26, 46) → Field 02
+- **พอร์ทัล:** พอร์ทัลล่าง (26, 46) → Field 02 · พอร์ทัลตะวันออก (46, 33) → Phosphor Mire (ต้อง Lv 15+ และ CP 1,200+)
 - **มอนสเตอร์:** Glacilite, Rimeback, Magnoculus, บอส Gadolith
+
+### Phosphor Mire — บึงเรืองแสง
+*Glowing Wetland*
+
+![Phosphor Mire](images/maps/mire.jpg)
+
+![overview](images/maps/mire_overview.png)
+
+- **เงื่อนไขเข้า:** Base Lv 15+ **และ** CP 1,200+
+- **CP แนะนำ:** 1,300
+- **ระดับมอนสเตอร์:** Lv 16–20
+- **รายละเอียด:** บึงที่ไม่เคยมืด ยูโรเพียมกับเทอร์เบียมซึมขึ้นมาจากโคลนจนทุกแอ่งน้ำเรืองแสงแดงและเขียว สัตว์ที่นี่ดื่มแสงนั้นมานานแสนนาน มีเพียงดวงตายักษ์ทางเหนือที่โจมตีก่อน
+- **พอร์ทัล:** พอร์ทัลตะวันตก (2, 28) → Field 03 · พอร์ทัลเหนือ (29, 2) → Magnetic Highlands (ต้อง Lv 20+ และ CP 1,600+)
+- **มอนสเตอร์:** Mirelite, Bogback, Phosphoculus
+
+### Magnetic Highlands — สันเขาหินแม่เหล็ก
+*Lodestone Ridge*
+
+![Magnetic Highlands](images/maps/highland.jpg)
+
+![overview](images/maps/highland_overview.png)
+
+- **เงื่อนไขเข้า:** Base Lv 20+ **และ** CP 1,600+
+- **CP แนะนำ:** 1,600
+- **ระดับมอนสเตอร์:** Lv 21–25
+- **รายละเอียด:** สันเขาหินแม่เหล็กที่เข็มทิศหมุนคว้างและเศษเหล็กลอยได้ นีโอดิเมียมกับดิสโพรเซียมในดินดูดอาวุธทุกเล่ม ตั้งแต่แมพนี้ไปมอนสเตอร์ทุกตัวโจมตีทันทีที่เห็น
+- **พอร์ทัล:** พอร์ทัลใต้ (25, 46) → Phosphor Mire
+- **มอนสเตอร์:** Gale Hound, Lodeback, Stormwraith
 
 ### Path to the Geosyncline — รอยเลื่อนบรรพกาล
 *Ancient Fault Line* · ประตูตะวันตกของเมือง (2, 24) มีป้ายเตือน "Monster Lv.25+"
@@ -314,9 +341,9 @@ Beginner มีสกิลเดียวคือ **Basic Skill** 10 เลเ
 
 - **เงื่อนไขเข้า:** Base Lv 25+ **และ** CP 2,000+ (ไม่ถึง = ประตูไม่เปิด และวาร์ปเข้าไม่ได้)
 - **CP แนะนำ:** 2,000
-- **ระดับมอนสเตอร์:** Lv 25–30 · ธาตุหินและน้ำ · โจมตีก่อน + สกิล · ไม่มีบอส
+- **ระดับมอนสเตอร์:** Lv 26–30 · ธาตุหินและน้ำ · โจมตีก่อน + สกิล · ไม่มีบอส
 - **รายละเอียด:** เส้นทางแห่งรอยเลื่อนบรรพกาล พื้นพิภพปริแตกคุกรุ่นด้วยมหาภัยธรณี ขณะที่สายน้ำลึกลับหลั่งไหลอาบซากอารยธรรมที่สูญหาย ที่นี่คือเขตแดนอันเดือดพล่าน ซึ่งแรงกดดันมหาศาลใต้เปลือกโลกพร้อมบดขยี้ทุกสรรพสิ่งให้จมดิ่งสู่ก้นเหวแห่งกาลเวลา
-- **พอร์ทัล:** พอร์ทัลตะวันออก (46, 22) → Gadolinium
+- **พอร์ทัล:** พอร์ทัลตะวันออก (46, 22) → Gadolinium · พอร์ทัลตะวันตก (2, 27) → Abyssal Trench (ต้อง Lv 35+ และ CP 4,500+)
 - **มอนสเตอร์:** Faultcrawler, Tidewraith, Strata Golem
 
 ### Road to the Ruins — ถนนสายเพลิงผลาญ
@@ -328,10 +355,24 @@ Beginner มีสกิลเดียวคือ **Basic Skill** 10 เลเ
 
 - **เงื่อนไขเข้า:** Base Lv 30+ **และ** CP 3,000+
 - **CP แนะนำ:** 3,000
-- **ระดับมอนสเตอร์:** Lv 32–38 · ธาตุไฟ · โจมตีก่อน + สกิล · ไม่มีบอส
+- **ระดับมอนสเตอร์:** Lv 31–35 · ธาตุไฟ · โจมตีก่อน + สกิล · ไม่มีบอส
 - **รายละเอียด:** ถนนสายเพลิงผลาญมุ่งสู่ซากปรักหักพังอันไร้ซึ่งความปรานี ทุกย่างก้าวแผดเผาด้วยเปลวเพลิงทมิฬจากขุมนรก แผ่นดินนี้ถูกหล่อหลอมด้วยอัคคีเดือดระอุ พร้อมมอดไหม้ผู้บุกรุกให้กลายเป็นเถ้าธุลีไปตลอดกาล
 - **พอร์ทัล:** พอร์ทัลเหนือ (28, 2) → Gadolinium · พอร์ทัลใต้ (28, 46) → Ashfall Ruins (ต้อง Lv 40+ และ CP 6,000+)
 - **มอนสเตอร์:** Cinderling, Magmaback, Ashen Sentinel
+
+### Abyssal Trench — นครใต้ก้นทะเล
+*The Drowned City*
+
+![Abyssal Trench](images/maps/abyss.jpg)
+
+![overview](images/maps/abyss_overview.png)
+
+- **เงื่อนไขเข้า:** Base Lv 35+ **และ** CP 4,500+
+- **CP แนะนำ:** 5,000
+- **ระดับมอนสเตอร์:** Lv 36–40
+- **รายละเอียด:** เลยรอยเลื่อนโบราณไป พื้นทะเลเปิดออก เผยนครที่จมน้ำซึ่งยังตั้งอยู่ในความมืด โคลนบนถนนของเมืองเต็มไปด้วยแร่หายากกลุ่มหนัก และเหล่าผู้เฝ้ายามไม่เคยทิ้งหน้าที่
+- **พอร์ทัล:** พอร์ทัลตะวันออก (46, 27) → Path to the Geosyncline
+- **มอนสเตอร์:** Deepling, Drowned Archer, Trench Sentinel
 
 ### Ashfall Ruins — ซากอารยธรรมพรอมีเธีย
 *Remnants of Promethea* · พอร์ทัลใต้ของ Road to the Ruins มีป้ายเตือน "Monster Lv.40+"
@@ -342,10 +383,42 @@ Beginner มีสกิลเดียวคือ **Basic Skill** 10 เลเ
 
 - **เงื่อนไขเข้า:** Base Lv 40+ **และ** CP 6,000+
 - **CP แนะนำ:** 9,000
-- **ระดับมอนสเตอร์:** Lv 42–48 · ธาตุไฟ · โจมตีก่อน (มองเห็น 6.5–9 ช่อง) · เคลื่อนที่เร็ว · มีนักธนูยิงไกลและนักเวท · บอส Magma Gatekeeper Lv 55
+- **ระดับมอนสเตอร์:** Lv 41–45 · ธาตุไฟ · โจมตีก่อน (มองเห็น 6.5–9 ช่อง) · เคลื่อนที่เร็ว · มีนักธนูยิงไกลและนักเวท · บอส Magma Gatekeeper Lv 55
 - **รายละเอียด:** ซากของพรอมีเธีย อารยธรรมที่ถูกฝังกลบในชั่วข้ามคืนเมื่อภูเขาไฟยักษ์ปะทุอย่างรุนแรง ทว่าการระเบิดครั้งนั้นก็พ่นสายแร่หายากขึ้นมาจากใต้พิภพ ทุกสิ่งที่รอดจากเปลวเพลิงเฝ้าปกป้องมันอย่างไร้ความปรานี
-- **พอร์ทัล:** พอร์ทัลเหนือ (26, 2) → Road to the Ruins
+- **พอร์ทัล:** พอร์ทัลเหนือ (26, 2) → Road to the Ruins · พอร์ทัลตะวันออก (46, 16) → Promethium Hollow (ต้อง Lv 45+ และ CP 8,000+)
 - **มอนสเตอร์:** Scoria Hound, Cinderbow Revenant, Pyroclast Magus · บอส Magma Gatekeeper (รายละเอียดใน `FIELD-ASHFALL.md`)
+
+### Promethium Hollow — ใจกลางแร่แรร์เอิร์ธ
+*Heart of the Rare Earths*
+
+![Promethium Hollow](images/maps/hollow.jpg)
+
+![overview](images/maps/hollow_overview.png)
+
+- **เงื่อนไขเข้า:** Base Lv 45+ **และ** CP 8,000+
+- **CP แนะนำ:** 12,000
+- **ระดับมอนสเตอร์:** Lv 46–50
+- **รายละเอียด:** จุดที่สายแร่ทุกเส้นมาบรรจบกัน โพรมีเทียม ธาตุที่แทบไม่มีอยู่ที่ไหนอีก ส่องแสงโถงนี้จากข้างใน ทุกชีวิตที่นี่เป็นคริสตัลครึ่งหนึ่งและสลายตัวอีกครึ่งหนึ่ง นี่คือลานล่าสุดท้ายก่อน Lv 50
+- **พอร์ทัล:** พอร์ทัลตะวันตก (2, 28) → Ashfall Ruins
+- **มอนสเตอร์:** Isocrawler, Half-Life Magus, Promethium Colossus
+
+### ขุดแร่ด้วย AI-Droid: แร่หายาก 15 ชนิด
+โอกาสต่อการขุด 1 ช่อง (ไม่เกิน 1 ชิ้นต่อช่อง) เขียนเป็น **เศษแร่ / แร่เต็ม** ตัวเลขยังเป็นค่าเบื้องต้น
+
+| แมพ | แร่หายาก (เศษแร่ / แร่เต็ม) | แกโดลิเนียม | Refine Ore |
+|---|---|---|---|
+| Field 01 | ซีเรียม 5% / 0.5% · แลนทานัม 2.5% / 0.25% | 10% / 7% | 0.8% |
+| Field 02 | ซีเรียม 6% / 0.6% · แลนทานัม 4% / 0.4% · เพรซีโอดิเมียม 1.5% / 0.15% | 10% / 7% | 0.8% |
+| Field 03 | ซีเรียม 5% / 0.5% · แลนทานัม 5% / 0.5% · เพรซีโอดิเมียม 2.5% / 0.25% · นีโอดิเมียม 0.8% / 0.1% | 10% / 7% | 0.8% |
+| Phosphor Mire | ซีเรียม 5% / 0.5% · เพรซีโอดิเมียม 3% / 0.3% · ยูโรเพียม 1.5% / 0.15% · เทอร์เบียม 0.8% / 0.1% | 10% / 7% | 0.9% |
+| Magnetic Highlands | เพรซีโอดิเมียม 3% / 0.3% · นีโอดิเมียม 2.5% / 0.25% · ดิสโพรเซียม 1.5% / 0.15% · เทอร์เบียม 0.8% / 0.1% | 10% / 7% | 0.9% |
+| Geosyncline | นีโอดิเมียม 2.5% / 0.25% · เออร์เบียม 2.5% / 0.25% · อิตเทอร์เบียม 2% / 0.2% · โฮลเมียม 0.8% / 0.1% | 10% / 7% | 1% |
+| Ruins | ซาแมเรียม 3% / 0.3% · เออร์เบียม 2.5% / 0.25% · นีโอดิเมียม 2.5% / 0.25% · ดิสโพรเซียม 1.5% / 0.15% | 10% / 7% | 1.1% |
+| Abyssal Trench | ดิสโพรเซียม 2.5% / 0.25% · เออร์เบียม 2.5% / 0.25% · อิตเทอร์เบียม 2.5% / 0.25% · โฮลเมียม 1.5% / 0.15% · ทูเลียม 1% / 0.1% · ลูทีเทียม 0.5% / 0.05% | 10% / 7% | 1.2% |
+| Ashfall | นีโอดิเมียม 4% / 0.4% · ซาแมเรียม 3% / 0.3% · โพรมีเทียม 2% / 0.2% · ยูโรเพียม 1.5% / 0.15% | 10% / 7% | 1.3% |
+| Promethium Hollow | โพรมีเทียม 4% / 0.4% · ยูโรเพียม 2.5% / 0.25% · ซาแมเรียม 2.5% / 0.25% · เทอร์เบียม 2.5% / 0.25% · โฮลเมียม 2.5% / 0.25% · ทูเลียม 2.5% / 0.25% · ลูทีเทียม 2.5% / 0.25% | 10% / 7% | 1.4% |
+
+**รวมเศษแร่:** คลิกขวา (มือถือกดค้าง) ที่ AI-Droid → *รวมเศษแร่* เศษแร่ชนิดเดียวกัน 10 ชิ้น = แร่เต็ม 1 ก้อน ทำได้ทุกที่ ไม่เสียค่าใช้จ่ายและไม่มีพลาด
 
 **สกิลมอนสเตอร์:** วงแดงบนพื้นแล้วค่อยตกกระทบ ก้าวออกจากวงเพื่อหลบ บางสกิลทำให้ติดสถานะ *ไฟลวก* (โดนไฟเผาทุกวินาที) หรือ *เปียกชุ่ม* (เดินช้าลง 35%) รายละเอียดใน `FIELD-GEOSYNCLINE.md` และ `FIELD-RUINS.md`
 
@@ -374,28 +447,40 @@ NPC ตีบวก/การ์ด และผู้ดูแลดันเ�
 
 | | มอนสเตอร์ | แมพ | Lv | ธาตุ | HP | ATK | Hard DEF | MDEF | EXP (Base/Job) | Byte | ดรอปหลัก |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| ![lumite](images/monsters/lumite.png) | **Lumite** ลูไมต์ | Field 01 | 1 | Water | 60 | 10 | 2% | 5% | 20/14 | 1–2 | Lumite Gel (45%) |
-| ![crawlix](images/monsters/crawlix.png) | **Crawlix** ครอลลิกซ์ | Field 01 | 3 | Earth | 125 | 17 | 10% | 0% | 42/30 | 3–6 | Crawlix Shard (35%) |
-| ![oculoth](images/monsters/oculoth.png) | **Oculoth** โอคูลอธ | Field 01 | 6 | Fire | 250 | 32 | 5% | 20% | 90/60 | 6–12 | Oculoth Lens (30%) |
-| ![nebulite](images/monsters/nebulite.png) | **Nebulite** เนบิไลต์ | Field 02 | 7 | Wind | 170 | 26 | 5% | 15% | 64/42 | 7–14 | Nebula Gel (40%) |
-| ![shardback](images/monsters/shardback.png) | **Shardback** ชาร์ดแบ็ค | Field 02 | 9 | Earth | 280 | 34 | 25% | 5% | 100/68 | 9–18 | Amber Shard (35%) |
-| ![cryoculus](images/monsters/cryoculus.png) | **Cryoculus** ไครโอคูลัส | Field 02 | 11 | Water | 450 | 46 | 10% | 30% | 170/110 | 11–22 | Frost Lens (30%) |
-| ![glacilite](images/monsters/glacilite.png) | **Glacilite** กลาซิไลต์ | Field 03 | 13 | Water | 540 | 44 | 8% | 20% | 230/150 | 13–26 | Glacial Gel (40%) |
-| ![rimeback](images/monsters/rimeback.png) | **Rimeback** ไรม์แบ็ค | Field 03 | 15 | Earth | 760 | 54 | 28% | 8% | 330/215 | 15–30 | Rime Plate (35%) |
-| ![magnoculus](images/monsters/magnoculus.png) | **Magnoculus** แมกโนคูลัส | Field 03 | 17 | Wind | 1,000 | 66 | 12% | 32% | 470/300 | 17–34 | Magnet Lens (30%) |
-| ![gadolith](images/monsters/gadolith.png) | **Gadolith** กาโดลิธ ผู้พิทักษ์คริสตัล | Field 03 | 20 | Earth | 8,000 | 58 | 25% | 20% | 2,600/1,700 | 60–100 | Crystal Heart (100%) |
-| ![faultcrawler](images/monsters/faultcrawler.png) | **Faultcrawler** ฟอลต์ครอว์เลอร์ | Geosyncline | 25 | Earth | 2,000 | 78 | 22% | 8% | 750/480 | 25–50 | Fault Shard (40%) |
-| ![tidewraith](images/monsters/tidewraith.png) | **Tidewraith** ไทด์เรธ | Geosyncline | 27 | Water | 2,300 | 84 | 8% | 25% | 880/560 | 27–54 | Abyssal Tear (38%) |
-| ![stratagolem](images/monsters/stratagolem.png) | **Strata Golem** สตราตาโกเลม | Geosyncline | 30 | Earth | 3,200 | 100 | 26% | 12% | 1,060/680 | 30–60 | Strata Slab (35%) |
-| ![cinderling](images/monsters/cinderling.png) | **Cinderling** ซินเดอร์ลิง | Ruins | 32 | Fire | 3,000 | 104 | 10% | 22% | 1,250/800 | 32–64 | Cinder Ash (40%) |
-| ![magmaback](images/monsters/magmaback.png) | **Magmaback** แมกมาแบ็ค | Ruins | 35 | Fire | 4,000 | 122 | 26% | 12% | 1,480/940 | 35–70 | Magma Plate (36%) |
-| ![ashsentinel](images/monsters/ashsentinel.png) | **Ashen Sentinel** แอชเชนเซนทิเนล | Ruins | 38 | Fire | 5,200 | 140 | 24% | 26% | 1,750/1,110 | 38–76 | Scorched Relic (32%) |
-| ![scoriahound](images/monsters/scoriahound.png) | **Scoria Hound** สกอเรียฮาวนด์ | Ashfall | 42 | Fire | 9,000 | 312 | 14% | 14% | 3,750/2,400 | 42–84 | Scoria Fang (40%) |
-| ![cinderbow](images/monsters/cinderbow.png) | **Cinderbow Revenant** ซินเดอร์โบว์ เรเวแนนต์ | Ashfall | 45 | Fire | 12,000 | 366 | 18% | 20% | 4,440/2,820 | 45–90 | Revenant Ash (38%) |
-| ![pyromagus](images/monsters/pyromagus.png) | **Pyroclast Magus** ไพโรคลาสต์ เมกัส | Ashfall | 48 | Fire | 15,600 | 420 | 20% | 36% | 5,250/3,330 | 48–96 | Pyroclast Glyph (34%) |
-| ![magmagk](images/monsters/magmagk.png) | **Magma Gatekeeper** แมกมา เกทคีปเปอร์ (บอส) | Ashfall | 55 | Fire | 120,000 | 560 | 32% | 30% | 31,500/20,000 | 165–275 | Caldera Heart (100%) |
+| ![lumite](images/monsters/lumite.png) | **Lumite** ลูไมต์ | Field 01 | 1 | Water | 60 | 10 | 2% | 5% | 9/6 | 1–2 | Lumite Gel (45%) |
+| ![crawlix](images/monsters/crawlix.png) | **Crawlix** ครอลลิกซ์ | Field 01 | 3 | Earth | 125 | 17 | 10% | 0% | 21/13 | 3–6 | Crawlix Shard (35%) |
+| ![oculoth](images/monsters/oculoth.png) | **Oculoth** โอคูลอธ | Field 01 | 5 | Fire | 250 | 32 | 5% | 20% | 40/26 | 5–10 | Oculoth Lens (30%) |
+| ![nebulite](images/monsters/nebulite.png) | **Nebulite** เนบิไลต์ | Field 02 | 6 | Wind | 170 | 26 | 5% | 15% | 30/20 | 6–12 | Nebula Gel (40%) |
+| ![shardback](images/monsters/shardback.png) | **Shardback** ชาร์ดแบ็ค | Field 02 | 8 | Earth | 280 | 34 | 25% | 5% | 36/23 | 8–16 | Amber Shard (35%) |
+| ![cryoculus](images/monsters/cryoculus.png) | **Cryoculus** ไครโอคูลัส | Field 02 | 10 | Water | 450 | 46 | 10% | 30% | 48/31 | 10–20 | Frost Lens (30%) |
+| ![glacilite](images/monsters/glacilite.png) | **Glacilite** กลาซิไลต์ | Field 03 | 11 | Water | 540 | 44 | 8% | 20% | 37/24 | 11–22 | Glacial Gel (40%) |
+| ![rimeback](images/monsters/rimeback.png) | **Rimeback** ไรม์แบ็ค | Field 03 | 13 | Earth | 760 | 54 | 28% | 8% | 49/31 | 13–26 | Rime Plate (35%) |
+| ![magnoculus](images/monsters/magnoculus.png) | **Magnoculus** แมกโนคูลัส | Field 03 | 15 | Wind | 1,000 | 66 | 12% | 32% | 64/41 | 15–30 | Magnet Lens (30%) |
+| ![gadolith](images/monsters/gadolith.png) | **Gadolith** กาโดลิธ ผู้พิทักษ์คริสตัล | Field 03 | 20 | Earth | 8,000 | 58 | 25% | 20% | 1,385/886 | 60–100 | Crystal Heart (100%) |
+| ![mirelite](images/monsters/mirelite.png) | **Mirelite** ไมร์ไลต์ | Phosphor Mire | 16 | Water | 1,050 | 62 | 8% | 20% | 47/30 | 16–32 | Phosphor Gel (40%) |
+| ![bogback](images/monsters/bogback.png) | **Bogback** บ็อกแบ็ค | Phosphor Mire | 18 | Earth | 1,300 | 68 | 26% | 8% | 59/38 | 18–36 | Bog Plate (36%) |
+| ![phosphoculus](images/monsters/phosphoculus.png) | **Phosphoculus** ฟอสฟอคูลัส | Phosphor Mire | 20 | Wind | 1,600 | 74 | 12% | 34% | 83/53 | 20–40 | Phosphor Lens (32%) |
+| ![galehound](images/monsters/galehound.png) | **Gale Hound** เกลฮาวนด์ | Magnetic Highlands | 21 | Wind | 1,550 | 70 | 10% | 10% | 66/42 | 21–42 | Gale Fang (40%) |
+| ![lodeback](images/monsters/lodeback.png) | **Lodeback** โหลดแบ็ค | Magnetic Highlands | 23 | Earth | 1,850 | 76 | 28% | 8% | 92/59 | 23–46 | Lodestone Plate (36%) |
+| ![stormwraith](images/monsters/stormwraith.png) | **Stormwraith** สตอร์มเรธ | Magnetic Highlands | 25 | Wind | 1,950 | 78 | 8% | 26% | 126/80 | 25–50 | Storm Veil (34%) |
+| ![faultcrawler](images/monsters/faultcrawler.png) | **Faultcrawler** ฟอลต์ครอว์เลอร์ | Geosyncline | 26 | Earth | 2,000 | 78 | 22% | 8% | 94/60 | 26–52 | Fault Shard (40%) |
+| ![tidewraith](images/monsters/tidewraith.png) | **Tidewraith** ไทด์เรธ | Geosyncline | 28 | Water | 2,300 | 84 | 8% | 25% | 121/77 | 28–56 | Abyssal Tear (38%) |
+| ![stratagolem](images/monsters/stratagolem.png) | **Strata Golem** สตราตาโกเลม | Geosyncline | 30 | Earth | 3,200 | 100 | 26% | 12% | 175/112 | 30–60 | Strata Slab (35%) |
+| ![cinderling](images/monsters/cinderling.png) | **Cinderling** ซินเดอร์ลิง | Ruins | 31 | Fire | 3,000 | 104 | 10% | 22% | 141/90 | 31–62 | Cinder Ash (40%) |
+| ![magmaback](images/monsters/magmaback.png) | **Magmaback** แมกมาแบ็ค | Ruins | 33 | Fire | 4,000 | 122 | 26% | 12% | 201/129 | 33–66 | Magma Plate (36%) |
+| ![ashsentinel](images/monsters/ashsentinel.png) | **Ashen Sentinel** แอชเชนเซนทิเนล | Ruins | 35 | Fire | 5,200 | 140 | 24% | 26% | 280/179 | 35–70 | Scorched Relic (32%) |
+| ![deepling](images/monsters/deepling.png) | **Deepling** ดีปลิง | Abyssal Trench | 36 | Water | 5,400 | 160 | 10% | 22% | 211/135 | 36–72 | Abyssal Ember (40%) |
+| ![drownbow](images/monsters/drownbow.png) | **Drowned Archer** ดราวน์ อาร์เชอร์ | Abyssal Trench | 38 | Water | 6,400 | 185 | 16% | 20% | 275/176 | 38–76 | Drowned Bowstring (38%) |
+| ![trenchsentinel](images/monsters/trenchsentinel.png) | **Trench Sentinel** เทรนช์ เซนทิเนล | Abyssal Trench | 40 | Water | 7,800 | 215 | 26% | 28% | 405/259 | 40–80 | Trench Rune (34%) |
+| ![scoriahound](images/monsters/scoriahound.png) | **Scoria Hound** สกอเรียฮาวนด์ | Ashfall | 41 | Fire | 9,000 | 312 | 14% | 14% | 327/209 | 41–82 | Scoria Fang (40%) |
+| ![cinderbow](images/monsters/cinderbow.png) | **Cinderbow Revenant** ซินเดอร์โบว์ เรเวแนนต์ | Ashfall | 43 | Fire | 12,000 | 366 | 18% | 20% | 474/303 | 43–86 | Revenant Ash (38%) |
+| ![pyromagus](images/monsters/pyromagus.png) | **Pyroclast Magus** ไพโรคลาสต์ เมกัส | Ashfall | 45 | Fire | 15,600 | 420 | 20% | 36% | 666/426 | 45–90 | Pyroclast Glyph (34%) |
+| ![isocrawler](images/monsters/isocrawler.png) | **Isocrawler** ไอโซครอว์เลอร์ | Promethium Hollow | 46 | Earth | 17,500 | 440 | 24% | 16% | 504/323 | 46–92 | Isotope Shell (40%) |
+| ![halfmagus](images/monsters/halfmagus.png) | **Half-Life Magus** ฮาล์ฟไลฟ์ เมกัส | Promethium Hollow | 48 | Wind | 20,500 | 470 | 20% | 36% | 665/426 | 48–96 | Half-Life Glyph (36%) |
+| ![promcolossus](images/monsters/promcolossus.png) | **Promethium Colossus** โพรมีเทียม โคลอสซัส | Promethium Hollow | 50 | Earth | 26,000 | 520 | 30% | 22% | 988/633 | 50–100 | Gamma Core (34%) |
+| ![magmagk](images/monsters/magmagk.png) | **Magma Gatekeeper** แมกมา เกทคีปเปอร์ (บอส) | Ashfall | 55 | Fire | 120,000 | 560 | 32% | 30% | 27,628/17,682 | 165–275 | Caldera Heart (100%) |
 
-> มอนสเตอร์ใน Geosyncline และ Ruins เป็นแบบ **aggressive** (วิ่งเข้าใส่เมื่อเข้าใกล้ 4.5–6.5 ช่อง) และมีสกิลวงแดง · มอนสเตอร์ใน Ashfall Ruins มองเห็นไกล 6.5–9 ช่อง วิ่งเร็วกว่าผู้เล่น Cinderbow ยิงไกล 7 ช่อง และ Pyroclast Magus ใช้เวท 6 ช่องที่ไม่มีพลาดและเกราะกันไม่ได้ (ใช้ MDEF)
+> Phosphor Mire มีเพียง Phosphoculus ที่โจมตีก่อน ตั้งแต่ Magnetic Highlands ขึ้นไปเป็นแบบ **aggressive** ทุกตัว (วิ่งเข้าใส่เมื่อเข้าใกล้ 4.5–7 ช่อง) และมีสกิลวงแดง · มอนสเตอร์ใน Ashfall Ruins มองเห็นไกล 6.5–9 ช่อง วิ่งเร็วกว่าผู้เล่น Cinderbow ยิงไกล 7 ช่อง และ Pyroclast Magus ใช้เวท 6 ช่องที่ไม่มีพลาดและเกราะกันไม่ได้ (ใช้ MDEF)
 
 - **Lumite:** เจลลี่ลอยได้สามตา เป็นมอนสเตอร์ตัวแรกที่ผู้เล่นจะได้เจอ นุ่มและอ่อนที่สุดในเกม
 - **Crawlix:** สัตว์เลื้อยคลานที่มีคริสตัลบนหลัง เคลื่อนที่ไวกว่า Lumite และมีเกราะหนากว่า
@@ -406,6 +491,18 @@ NPC ตีบวก/การ์ด และผู้ดูแลดันเ�
 - **Glacilite:** เจลลี่น้ำแข็งที่ร่างกายเย็นจัด อยู่ทางตะวันตกเฉียงใต้ของแอ่ง
 - **Rimeback:** สัตว์คริสตัลหลังน้ำแข็ง เกราะแข็งที่สุดในสนาม (Hard DEF 28%)
 - **Magnoculus:** ดวงตาหินแม่เหล็ก HP สูงสุดในสนามทั่วไป ต้านเวทสูง (MDEF 32%)
+- **Mirelite:** เจลลี่เรืองแสงสีเขียวที่ดื่มแสงของบึงมานาน อ่อนที่สุดในแมพ สกิล: สปอร์ระเบิด (Spore Burst) วงแดงใต้เท้าผู้เล่น
+- **Bogback:** สัตว์หลังคริสตัลสีชมพู เกราะหนา (Hard DEF 26%) สกิล: หมุนโคลน (Mud Spin) วงรอบตัว โดนแล้วเดินช้าลง 3 วินาที
+- **Phosphoculus:** โจมตีก่อน (ระยะ 4 ช่อง) ดวงตายักษ์ทางเหนือของบึง ต้านเวทสูง (MDEF 34%) สกิล: แสงฟอสเฟอร์ (Phosphor Flare)
+- **Gale Hound:** โจมตีก่อน (ระยะ 5 ช่อง) สุนัขสายลมที่เร็วที่สุดในแมพ สกิล: กระโจนพายุ (Gale Pounce) วงแดงเตือนแค่ 0.8 วินาที
+- **Lodeback:** โจมตีก่อน (ระยะ 4.5 ช่อง) สัตว์เกราะแม่เหล็ก แข็งที่สุดในแมพ (Hard DEF 28%) สกิล: คลื่นแม่เหล็ก (Magnet Pulse) วงรอบตัว
+- **Stormwraith:** โจมตีก่อน (ระยะ 5.5 ช่อง) วิญญาณพายุสีทองทางเหนือของเขา สกิล: เรียกสายฟ้า (Storm Call)
+- **Deepling:** โจมตีก่อน (ระยะ 6.5 ช่อง) ภูตไฟเย็นจากก้นทะเล ตัวเล็กและเร็ว สกิล: ระเบิดก้นเหว (Abyss Burst) เดินช้าลง 3 วินาที
+- **Drowned Archer:** โจมตีก่อน (ระยะ 7 ช่อง) นักธนูแห่งนครที่จม ยิงไกล 6 ช่อง สกิล: ห่าธนูสายน้ำ (Tide Volley)
+- **Trench Sentinel:** โจมตีก่อน (ระยะ 5.5 ช่อง) ผู้พิทักษ์ร่องลึก แกร่งที่สุดในแมพ สกิล: คลื่นร่องลึก (Trench Wave) เดินช้าลง 4 วินาที และแรงดันบดขยี้ (Crushing Pressure) วงใหญ่รอบตัว
+- **Isocrawler:** โจมตีก่อน (ระยะ 6.5 ช่อง) สัตว์หลังเปลือกกัมมันตรังสี สกิล: ไอโซโทประเบิด (Isotope Burst)
+- **Half-Life Magus:** โจมตีก่อน (ระยะ 6.5 ช่อง) นักเวทครึ่งชีวิต ยิงเวทไกล 6 ช่อง: ไม่มีพลาด เกราะกันไม่ได้ ใช้ MDEF สกิล: ลำแสงสลายตัว (Decay Ray) ติดไฟลวก 5 วินาที และโนวาครึ่งชีวิต (Half-Life Nova) วงใหญ่รอบตัว
+- **Promethium Colossus:** โจมตีก่อน (ระยะ 5.5 ช่อง) ยักษ์หินโพรมีเทียม แกร่งที่สุดในบรรดามอนสเตอร์ทั่วไป (HP 26,000) สกิล: ทุบแกมมา (Gamma Slam) และฝนคริสตัล (Crystal Rain)
 - **Gadolith:** คริสตัลยักษ์ลอยได้ มีแกนตาเรืองแสงตรงกลาง ใหญ่กว่ามอนสเตอร์ทั่วไป 2.2 เท่า
 
 ### บอส: Gadolith
@@ -413,14 +510,14 @@ Lv 20 · Earth · HP 8,000 · ATK 58 · Hard DEF 25% · MDEF 20% · โจมต
 
 **Crystal Slam:** ทุก 9–12 วินาที ขีดวงแดงรัศมี 3.4 ช่อง นาน 1.4 วินาที ถ้าอยู่ในวง โดน ATK × 1.8 · **Shard Rain:** ทุก 6–9 วินาที วงแดงรัศมี 2.4 ช่องใต้ตัวผู้เล่น ATK × 2.0 · ติด Stun/Freeze ไม่ได้ แต่ Break ได้ (4 วิ) · เกิดใหม่ 120 วินาที (ค่าทดสอบ)
 
-รางวัล: 2,600 Base EXP, 1,700 Job EXP, 60–100 Byte, Crystal Heart ×1–2, Elite Core ×3, Gadolinium Ore ×5, Refine Ore ×2–4, อุปกรณ์ 2 ชิ้น
+รางวัล: 1,385 Base EXP, 886 Job EXP, 60–100 Byte, Crystal Heart ×1–2, Elite Core ×3, Gadolinium Ore ×5, Refine Ore ×2–4, อุปกรณ์ 2 ชิ้น
 
 ### Elite
 วงเวทสีทองที่เท้า ×1.3 ตัวใหญ่ · Lv +2 · HP ×5 · ATK ×1.6 · DEF +3 · EXP ×5 · Byte เลเวล × 3–5 · ดรอปวัตถุดิบ ×3 แน่นอน + Elite Core 35% · มี 1 ตัวต่อชนิดในทุกแมพ เกิดใหม่ 45–60 วินาที
 
 
 ### ฝูงมอนสเตอร์
-นอกจากมอนสเตอร์ที่เกิดกระจายทั่วแมพ ทุกแมพล่ามอน (Field 01–03, Geosyncline, Ruins) มี **3 ฝูง** ฝูงละชนิด: ชนิดที่อ่อนสุด 6 ตัว ชนิดกลาง 5 ตัว ชนิดที่แกร่งสุด 4 ตัว · ฝูงจับกลุ่มกันในรัศมี 2.5 ช่อง เดินวนไม่เกิน 3 ช่องและเกิดใหม่ที่เดิม · **ตีตัวเดียว (หรือมันเห็นเรา) ทั้งฝูงในระยะ 10 ช่องจะวิ่งเข้ามารุม** ระวังเวลาเข้าไปใกล้
+นอกจากมอนสเตอร์ที่เกิดกระจายทั่วแมพ ทุกแมพล่ามอนทั้ง 10 แมพ มี **3 ฝูง** ฝูงละชนิด: ชนิดที่อ่อนสุด 6 ตัว ชนิดกลาง 5 ตัว ชนิดที่แกร่งสุด 4 ตัว · ฝูงจับกลุ่มกันในรัศมี 2.5 ช่อง เดินวนไม่เกิน 3 ช่องและเกิดใหม่ที่เดิม · **ตีตัวเดียว (หรือมันเห็นเรา) ทั้งฝูงในระยะ 10 ช่องจะวิ่งเข้ามารุม** ระวังเวลาเข้าไปใกล้
 ---
 
 ## 6. Items
@@ -477,14 +574,59 @@ Lv 20 · Earth · HP 8,000 · ATK 58 · Hard DEF 25% · MDEF 20% · โจมต
 | ![mat_lavaglass](images/items/mat_lavaglass.svg) | **Lava Glass** แก้วลาวา | แก้วที่เกิดจากลาวาเย็นตัว | 125 Byte | Magmaback |
 | ![mat_relic](images/items/mat_relic.svg) | **Scorched Relic** ซากโบราณไหม้เกรียม | ชิ้นส่วนซากปรักหักพังที่ถูกไฟไหม้ | 45 Byte | Ashen Sentinel |
 | ![mat_infernoshard](images/items/mat_infernoshard.svg) | **Inferno Shard** เศษหัวใจนรก | เศษไฟนรกที่แข็งตัวเป็นผลึก | 160 Byte | Ashen Sentinel |
-| ![refine_ore](images/items/refine_ore.svg) | **Refine Ore** แร่ตีบวก | ใช้ตีบวกอุปกรณ์ สำเร็จแล้ว +1 | 120 Byte | Gadolith, มอนสเตอร์ทุกตัว (2–6%, Elite ×3) |
+| ![mat_scoria](images/items/mat_scoria.svg) | **Scoria Fang** เขี้ยวหินภูเขาไฟ | เขี้ยวหินภูเขาไฟพรุน ยังอุ่นอยู่ | 85 Byte | Scoria Hound |
+| ![mat_neodym](images/items/mat_neodym.svg) | **Neodymium Ore** แร่นีโอดิเมียม | แร่หายากที่ดูดเหล็กได้แรงมาก | 280 Byte | Elite Lodeback 4%, Elite Scoria Hound 19.2%, Magma Gatekeeper · ขุดแร่: Field 03 0.1% · Magnetic Highlands 0.25% · Geosyncline 0.25% · Ruins 0.25% · Ashfall 0.4% · รวมเศษแร่ 10 ชิ้น |
+| ![mat_neodym_s](images/items/mat_neodym_s.svg) | **Neodymium Shard** เศษแร่นีโอดิเมียม | เศษที่แตกจากแร่นีโอดิเมียม ใช้ 10 ชิ้นรวมเป็นแร่เต็ม 1 ก้อนได้ที่ AI-Droid | 22 Byte | Lodeback 8%, Scoria Hound 35% · ขุดแร่: Field 03 0.8% · Magnetic Highlands 2.5% · Geosyncline 2.5% · Ruins 2.5% · Ashfall 4% |
+| ![mat_revash](images/items/mat_revash.svg) | **Revenant Ash** เถ้าวิญญาณ | เถ้าที่ครั้งหนึ่งเคยเป็นนักธนูแห่งพรอมีเธีย | 100 Byte | Cinderbow Revenant |
+| ![mat_samar](images/items/mat_samar.svg) | **Samarium Ore** แร่ซาแมเรียม | แร่หายากที่ไม่สูญเสียแรงดูดแม้อยู่ในไฟ | 320 Byte | Elite Cinderbow Revenant 16%, Magma Gatekeeper · ขุดแร่: Ruins 0.3% · Ashfall 0.3% · Promethium Hollow 0.25% · รวมเศษแร่ 10 ชิ้น |
+| ![mat_samar_s](images/items/mat_samar_s.svg) | **Samarium Shard** เศษแร่ซาแมเรียม | เศษที่แตกจากแร่ซาแมเรียม ใช้ 10 ชิ้นรวมเป็นแร่เต็ม 1 ก้อนได้ที่ AI-Droid | 26 Byte | Cinderbow Revenant 30% · ขุดแร่: Ruins 3% · Ashfall 3% · Promethium Hollow 2.5% |
+| ![mat_pyroglyph](images/items/mat_pyroglyph.svg) | **Pyroclast Glyph** อักขระไพโรคลาสต์ | อักขระลุกไหม้จากตำราเวทพรอมีเธีย | 120 Byte | Pyroclast Magus |
+| ![mat_prometh](images/items/mat_prometh.svg) | **Promethium Ore** แร่โพรมีเทียม | แร่หายากที่สุด เรืองแสงได้ในตัวเอง | 400 Byte | Elite Promethium Colossus 19.2%, Elite Pyroclast Magus 12.8%, Magma Gatekeeper · ขุดแร่: Ashfall 0.2% · Promethium Hollow 0.4% · รวมเศษแร่ 10 ชิ้น |
+| ![mat_prometh_s](images/items/mat_prometh_s.svg) | **Promethium Shard** เศษแร่โพรมีเทียม | เศษที่แตกจากแร่โพรมีเทียม ใช้ 10 ชิ้นรวมเป็นแร่เต็ม 1 ก้อนได้ที่ AI-Droid | 32 Byte | Pyroclast Magus 25%, Promethium Colossus 35% · ขุดแร่: Ashfall 2% · Promethium Hollow 4% |
+| ![mat_lanth](images/items/mat_lanth.svg) | **Lanthanum Ore** แร่แลนทานัม | แร่หายากตัวแรกของกลุ่ม ใช้ทำเลนส์กล้องและแก้วใส | 60 Byte | Elite Gale Hound 12.8% · ขุดแร่: Field 01 0.25% · Field 02 0.4% · Field 03 0.5% · รวมเศษแร่ 10 ชิ้น |
+| ![mat_lanth_s](images/items/mat_lanth_s.svg) | **Lanthanum Shard** เศษแร่แลนทานัม | เศษที่แตกจากแร่แลนทานัม ใช้ 10 ชิ้นรวมเป็นแร่เต็ม 1 ก้อนได้ที่ AI-Droid | 5 Byte | Gale Hound 25% · ขุดแร่: Field 01 2.5% · Field 02 4% · Field 03 5% |
+| ![mat_ceri](images/items/mat_ceri.svg) | **Cerium Ore** แร่ซีเรียม | แร่หายากที่พบบ่อยที่สุด ตีแล้วเกิดประกายไฟ ใช้ขัดกระจก | 45 Byte | Elite Mirelite 12.8% · ขุดแร่: Field 01 0.5% · Field 02 0.6% · Field 03 0.5% · Phosphor Mire 0.5% · รวมเศษแร่ 10 ชิ้น |
+| ![mat_ceri_s](images/items/mat_ceri_s.svg) | **Cerium Shard** เศษแร่ซีเรียม | เศษที่แตกจากแร่ซีเรียม ใช้ 10 ชิ้นรวมเป็นแร่เต็ม 1 ก้อนได้ที่ AI-Droid | 4 Byte | Mirelite 25% · ขุดแร่: Field 01 5% · Field 02 6% · Field 03 5% · Phosphor Mire 5% |
+| ![mat_prase](images/items/mat_prase.svg) | **Praseodymium Ore** แร่เพรซีโอดิเมียม | เกลือสีเขียวต้นหอม ใช้ย้อมสีแก้วและเคลือบเซรามิก | 110 Byte | Elite Bogback 8% · ขุดแร่: Field 02 0.15% · Field 03 0.25% · Phosphor Mire 0.3% · Magnetic Highlands 0.3% · รวมเศษแร่ 10 ชิ้น |
+| ![mat_prase_s](images/items/mat_prase_s.svg) | **Praseodymium Shard** เศษแร่เพรซีโอดิเมียม | เศษที่แตกจากแร่เพรซีโอดิเมียม ใช้ 10 ชิ้นรวมเป็นแร่เต็ม 1 ก้อนได้ที่ AI-Droid | 9 Byte | Bogback 15% · ขุดแร่: Field 02 1.5% · Field 03 2.5% · Phosphor Mire 3% · Magnetic Highlands 3% |
+| ![mat_europ](images/items/mat_europ.svg) | **Europium Ore** แร่ยูโรเพียม | เรืองแสงสีแดงใต้แสงมืด บึงฟอสเฟอร์เต็มไปด้วยแสงของมัน | 360 Byte | Elite Phosphoculus 3.2% · ขุดแร่: Phosphor Mire 0.15% · Ashfall 0.15% · Promethium Hollow 0.25% · รวมเศษแร่ 10 ชิ้น |
+| ![mat_europ_s](images/items/mat_europ_s.svg) | **Europium Shard** เศษแร่ยูโรเพียม | เศษที่แตกจากแร่ยูโรเพียม ใช้ 10 ชิ้นรวมเป็นแร่เต็ม 1 ก้อนได้ที่ AI-Droid | 29 Byte | Phosphoculus 6% · ขุดแร่: Phosphor Mire 1.5% · Ashfall 1.5% · Promethium Hollow 2.5% |
+| ![mat_terb](images/items/mat_terb.svg) | **Terbium Ore** แร่เทอร์เบียม | เรืองแสงสีเขียวสด ใช้ในจอภาพและหลอดไฟ | 370 Byte | Elite Half-Life Magus 20.8% · ขุดแร่: Phosphor Mire 0.1% · Magnetic Highlands 0.1% · Promethium Hollow 0.25% · รวมเศษแร่ 10 ชิ้น |
+| ![mat_terb_s](images/items/mat_terb_s.svg) | **Terbium Shard** เศษแร่เทอร์เบียม | เศษที่แตกจากแร่เทอร์เบียม ใช้ 10 ชิ้นรวมเป็นแร่เต็ม 1 ก้อนได้ที่ AI-Droid | 30 Byte | Half-Life Magus 35% · ขุดแร่: Phosphor Mire 0.8% · Magnetic Highlands 0.8% · Promethium Hollow 2.5% |
+| ![mat_dyspro](images/items/mat_dyspro.svg) | **Dysprosium Ore** แร่ดิสโพรเซียม | ชื่อแปลว่า “ได้มายาก” ช่วยให้แม่เหล็กแรงแม้ร้อนจัด | 330 Byte | Elite Stormwraith 4%, Elite Drowned Archer 12.8% · ขุดแร่: Magnetic Highlands 0.15% · Ruins 0.15% · Abyssal Trench 0.25% · รวมเศษแร่ 10 ชิ้น |
+| ![mat_dyspro_s](images/items/mat_dyspro_s.svg) | **Dysprosium Shard** เศษแร่ดิสโพรเซียม | เศษที่แตกจากแร่ดิสโพรเซียม ใช้ 10 ชิ้นรวมเป็นแร่เต็ม 1 ก้อนได้ที่ AI-Droid | 26 Byte | Stormwraith 8%, Drowned Archer 25% · ขุดแร่: Magnetic Highlands 1.5% · Ruins 1.5% · Abyssal Trench 2.5% |
+| ![mat_holm](images/items/mat_holm.svg) | **Holmium Ore** แร่โฮลเมียม | มีแรงแม่เหล็กในตัวแรงที่สุดในบรรดาธาตุทั้งหมด | 340 Byte | Elite Trench Sentinel 14.4% · ขุดแร่: Geosyncline 0.1% · Abyssal Trench 0.15% · Promethium Hollow 0.25% · รวมเศษแร่ 10 ชิ้น |
+| ![mat_holm_s](images/items/mat_holm_s.svg) | **Holmium Shard** เศษแร่โฮลเมียม | เศษที่แตกจากแร่โฮลเมียม ใช้ 10 ชิ้นรวมเป็นแร่เต็ม 1 ก้อนได้ที่ AI-Droid | 27 Byte | Trench Sentinel 25% · ขุดแร่: Geosyncline 0.8% · Abyssal Trench 1.5% · Promethium Hollow 2.5% |
+| ![mat_erbium](images/items/mat_erbium.svg) | **Erbium Ore** แร่เออร์เบียม | สีชมพูกุหลาบ ช่วยส่งแสงผ่านใยแก้วนำแสงระยะไกล | 220 Byte | Elite Isocrawler 25.6% · ขุดแร่: Geosyncline 0.25% · Ruins 0.25% · Abyssal Trench 0.25% · รวมเศษแร่ 10 ชิ้น |
+| ![mat_erbium_s](images/items/mat_erbium_s.svg) | **Erbium Shard** เศษแร่เออร์เบียม | เศษที่แตกจากแร่เออร์เบียม ใช้ 10 ชิ้นรวมเป็นแร่เต็ม 1 ก้อนได้ที่ AI-Droid | 18 Byte | Isocrawler 40% · ขุดแร่: Geosyncline 2.5% · Ruins 2.5% · Abyssal Trench 2.5% |
+| ![mat_thul](images/items/mat_thul.svg) | **Thulium Ore** แร่ทูเลียม | หนึ่งในแร่หายากที่มีน้อยที่สุด เรืองแสงสีน้ำเงินเข้ม | 380 Byte | ขุดแร่: Abyssal Trench 0.1% · Promethium Hollow 0.25% · รวมเศษแร่ 10 ชิ้น |
+| ![mat_thul_s](images/items/mat_thul_s.svg) | **Thulium Shard** เศษแร่ทูเลียม | เศษที่แตกจากแร่ทูเลียม ใช้ 10 ชิ้นรวมเป็นแร่เต็ม 1 ก้อนได้ที่ AI-Droid | 30 Byte | ขุดแร่: Abyssal Trench 1% · Promethium Hollow 2.5% |
+| ![mat_ytterb](images/items/mat_ytterb.svg) | **Ytterbium Ore** แร่อิตเทอร์เบียม | นุ่มและเป็นสีเงิน นาฬิกาที่เที่ยงที่สุดในโลกใช้ธาตุนี้ | 240 Byte | Elite Deepling 16% · ขุดแร่: Geosyncline 0.2% · Abyssal Trench 0.25% · รวมเศษแร่ 10 ชิ้น |
+| ![mat_ytterb_s](images/items/mat_ytterb_s.svg) | **Ytterbium Shard** เศษแร่อิตเทอร์เบียม | เศษที่แตกจากแร่อิตเทอร์เบียม ใช้ 10 ชิ้นรวมเป็นแร่เต็ม 1 ก้อนได้ที่ AI-Droid | 19 Byte | Deepling 30% · ขุดแร่: Geosyncline 2% · Abyssal Trench 2.5% |
+| ![mat_lutet](images/items/mat_lutet.svg) | **Lutetium Ore** แร่ลูทีเทียม | แร่หายากตัวสุดท้าย แข็งและหนักที่สุดในกลุ่ม | 390 Byte | Elite Promethium Colossus 8% · ขุดแร่: Abyssal Trench 0.05% · Promethium Hollow 0.25% · รวมเศษแร่ 10 ชิ้น |
+| ![mat_lutet_s](images/items/mat_lutet_s.svg) | **Lutetium Shard** เศษแร่ลูทีเทียม | เศษที่แตกจากแร่ลูทีเทียม ใช้ 10 ชิ้นรวมเป็นแร่เต็ม 1 ก้อนได้ที่ AI-Droid | 31 Byte | Promethium Colossus 15% · ขุดแร่: Abyssal Trench 0.5% · Promethium Hollow 2.5% |
+| ![mat_phosgel](images/items/mat_phosgel.svg) | **Phosphor Gel** เจลฟอสเฟอร์ | เจลที่เรืองแสงต่อได้หลายวัน | 14 Byte | Mirelite |
+| ![mat_bogshell](images/items/mat_bogshell.svg) | **Bog Plate** แผ่นเกราะบึง | แผ่นเกราะมีตะไคร่จากบ็อกแบ็ค | 16 Byte | Bogback |
+| ![mat_phoslens](images/items/mat_phoslens.svg) | **Phosphor Lens** เลนส์ฟอสเฟอร์ | เลนส์ที่มองเห็นในความมืด | 18 Byte | Phosphoculus |
+| ![mat_galefang](images/items/mat_galefang.svg) | **Gale Fang** เขี้ยวพายุ | เขี้ยวที่ลมลับจนคม | 17 Byte | Gale Hound |
+| ![mat_lodeplate](images/items/mat_lodeplate.svg) | **Lodestone Plate** แผ่นหินแม่เหล็ก | แผ่นหินที่ผงเหล็กเกาะติดเต็ม | 19 Byte | Lodeback |
+| ![mat_stormveil](images/items/mat_stormveil.svg) | **Storm Veil** ผ้าคลุมพายุ | ผ้าคลุมที่มีไฟฟ้าแลบเมื่อแตะ | 21 Byte | Stormwraith |
+| ![mat_abyssember](images/items/mat_abyssember.svg) | **Abyssal Ember** ถ่านไฟก้นเหว | เปลวไฟเย็นที่ลุกอยู่ใต้น้ำ | 42 Byte | Deepling |
+| ![mat_drownstring](images/items/mat_drownstring.svg) | **Drowned Bowstring** สายธนูจมน้ำ | สายธนูที่ไม่เคยแห้งและไม่เคยหย่อน | 48 Byte | Drowned Archer |
+| ![mat_trenchrune](images/items/mat_trenchrune.svg) | **Trench Rune** รูนร่องลึก | รูนจากประตูเมืองที่จมอยู่ก้นทะเล | 55 Byte | Trench Sentinel |
+| ![mat_isoshell](images/items/mat_isoshell.svg) | **Isotope Shell** เปลือกไอโซโทป | เปลือกที่รอยเรืองแสงสีเขียวยังอุ่นอยู่ | 100 Byte | Isocrawler |
+| ![mat_halfglyph](images/items/mat_halfglyph.svg) | **Half-Life Glyph** อักขระครึ่งชีวิต | อักขระที่จางหายไปครึ่งหนึ่งทุกคืน | 115 Byte | Half-Life Magus |
+| ![mat_gammacore](images/items/mat_gammacore.svg) | **Gamma Core** แกนแกมมา | หัวใจของโคลอสซัส อย่าถือไว้นาน | 130 Byte | Promethium Colossus |
+| ![mat_calheart](images/items/mat_calheart.svg) | **Caldera Heart** หัวใจปล่องภูเขาไฟ | หัวใจของแมกมา เกทคีปเปอร์ เก็บไว้ทำเควสต์ | 1,500 Byte | Magma Gatekeeper |
+| ![refine_ore](images/items/refine_ore.svg) | **Refine Ore** แร่ตีบวก | ใช้ตีบวกอุปกรณ์ สำเร็จแล้ว +1 | 120 Byte | Gadolith, มอนสเตอร์ทุกตัว (2–12%, Elite ×3) |
 | ![mat_core](images/items/mat_core.svg) | **Elite Core** แกนอีลิท | ได้จากมอนสเตอร์ Elite | 80 Byte | Gadolith, Elite 35%, Gadolith ×3 |
 
 ### Quest item
 | | ไอเท็ม | ผล / รายละเอียด | ราคาขาย | แหล่งที่มา |
 |---|---|---|---|---|
 | ![mat_gel](images/items/mat_gel.svg) | **Lumite Gel** เจลลูไมต์ | เจลเหนียวจากลูไมต์ ใช้กับเควสต์ | 4 Byte | Lumite |
-| ![mat_ore](images/items/mat_ore.svg) | **Gadolinium Ore** แร่แกโดลิเนียม | แร่ดิบจากทุ่งคริสตัล ใช้กับเควสต์ | 15 Byte | Gadolith, มอนสเตอร์ใน Field 01 (8%), Gadolith ×5 |
+| ![mat_ore](images/items/mat_ore.svg) | **Gadolinium Ore** แร่แกโดลิเนียม | แร่ดิบจากทุ่งคริสตัล ใช้กับเควสต์ | 15 Byte | Gadolith, มอนสเตอร์ใน Field 01 (8%), Gadolith ×5 · ขุดแร่: ทุกแมพ 7% · รวมเศษแร่ 10 ชิ้น |
+| ![mat_ore_s](images/items/mat_ore_s.svg) | **Gadolinium Shard** เศษแร่แกโดลิเนียม | เศษที่แตกจากแร่แกโดลิเนียม ใช้ 10 ชิ้นรวมเป็นแร่เต็ม 1 ก้อนได้ที่ AI-Droid | ไอเท็มเควสต์ | ขุดแร่: ทุกแมพ 10% |
 | ![mat_gheart](images/items/mat_gheart.svg) | **Crystal Heart** หัวใจคริสตัล | หัวใจของกาโดลิธ เก็บไว้ทำเควสต์ | 300 Byte | Gadolith, Gadolith ×1–2 |
 
 ### Equipment
@@ -553,7 +695,7 @@ Lv 20 · Earth · HP 8,000 · ATK 58 · Hard DEF 25% · MDEF 20% · โจมต
 | 6 | ปราบมอนสเตอร์ใน Field 02 ครบ 3 ตัว | 400 / 200 | 50 Token |
 | 7 | ไปให้ถึง Field 03 | 500 / 260 | — |
 | 8 | เก็บแร่สแกนเดียม 2 ชิ้นใน Field 03 | 800 / 450 | — |
-| 9 | นำแร่ไปส่ง Guide Lumi | 3,000 / 1,800 | 100 Token |
+| 9 | นำแร่ไปส่ง Guide Lumi | 1,200 / 760 | 100 Token |
 
 **แร่สแกนเดียม:** ระหว่างบทที่ 8 จะมีคริสตัลสีฟ้าเรืองแสง (มีวงแหวนทองกะพริบ) 20 ก้อนกระจายทั่ว Field 03 เดินไปยืนบนคริสตัลแล้วรอหลอด "กำลังเก็บแร่…" 2 วินาที (ขยับเดินจะยกเลิก) เก็บแล้วก้อนนั้นหายไปและงอกใหม่ที่อื่นแบบสุ่ม พกได้สูงสุด 2 ชิ้น
 
@@ -570,23 +712,52 @@ Lv 20 · Earth · HP 8,000 · ATK 58 · Hard DEF 25% · MDEF 20% · โจมต
 ### Normal: ล่ามอนสเตอร์ (รายวัน ทำได้วันละครั้ง)
 | เควสต์ | แมพ | เป้าหมาย | Base EXP | Job EXP | Byte |
 |---|---|---|---|---|---|
-| Hunt: Lumite | Field 01 | 15 ตัว | 270 | 189 | 36 |
-| Hunt: Crawlix | Field 01 | 15 ตัว | 567 | 405 | 108 |
-| Hunt: Oculoth | Field 01 | 15 ตัว | 1,215 | 810 | 216 |
-| Hunt: Nebulite | Field 02 | 12 ตัว | 691 | 454 | 202 |
-| Hunt: Shardback | Field 02 | 10 ตัว | 900 | 612 | 216 |
-| Hunt: Cryoculus | Field 02 | 15 ตัว | 2,295 | 1,485 | 396 |
-| Hunt: Glacilite | Field 03 | 15 ตัว | 3,105 | 2,025 | 468 |
-| Hunt: Rimeback | Field 03 | 15 ตัว | 4,455 | 2,903 | 540 |
-| Hunt: Magnoculus | Field 03 | 15 ตัว | 6,345 | 4,050 | 612 |
+| Hunt: Lumite | Field 01 | 15 ตัว | 122 | 81 | 36 |
+| Hunt: Crawlix | Field 01 | 15 ตัว | 284 | 176 | 108 |
+| Hunt: Oculoth | Field 01 | 15 ตัว | 540 | 351 | 180 |
+| Hunt: Nebulite | Field 02 | 12 ตัว | 324 | 216 | 173 |
+| Hunt: Shardback | Field 02 | 10 ตัว | 324 | 207 | 192 |
+| Hunt: Cryoculus | Field 02 | 15 ตัว | 648 | 419 | 360 |
+| Hunt: Glacilite | Field 03 | 15 ตัว | 500 | 324 | 396 |
+| Hunt: Rimeback | Field 03 | 15 ตัว | 662 | 419 | 468 |
+| Hunt: Magnoculus | Field 03 | 15 ตัว | 864 | 554 | 540 |
 | Elite Hunt | Field 01 | Elite 3 ตัว | — | — | 1 Token |
 | Elite Hunt | Field 02 | Elite 3 ตัว | — | — | 1 Token |
 | Elite Hunt | Field 03 | Elite 3 ตัว | — | — | 1 Token |
 | Boss Hunt: Gadolith | Field 03 | บอส 1 ตัว | 2,500 | 1,500 | 2,500 (+20 Token) |
+| Hunt: Mirelite | Phosphor Mire | 15 ตัว | 635 | 405 | 576 |
+| Hunt: Bogback | Phosphor Mire | 15 ตัว | 797 | 513 | 648 |
+| Hunt: Phosphoculus | Phosphor Mire | 15 ตัว | 1,121 | 716 | 720 |
+| Elite Hunt | Phosphor Mire | Elite 3 ตัว | — | — | 1 Token |
+| Hunt: Gale Hound | Magnetic Highlands | 15 ตัว | 891 | 567 | 756 |
+| Hunt: Lodeback | Magnetic Highlands | 15 ตัว | 1,242 | 797 | 828 |
+| Hunt: Stormwraith | Magnetic Highlands | 15 ตัว | 1,701 | 1,080 | 900 |
+| Elite Hunt | Magnetic Highlands | Elite 3 ตัว | — | — | 1 Token |
+| Hunt: Faultcrawler | Geosyncline | 15 ตัว | 1,269 | 810 | 936 |
+| Hunt: Tidewraith | Geosyncline | 15 ตัว | 1,634 | 1,040 | 1,008 |
+| Hunt: Strata Golem | Geosyncline | 15 ตัว | 2,363 | 1,512 | 1,080 |
+| Elite Hunt | Geosyncline | Elite 3 ตัว | — | — | 1 Token |
+| Hunt: Cinderling | Ruins | 15 ตัว | 1,904 | 1,215 | 1,116 |
+| Hunt: Magmaback | Ruins | 15 ตัว | 2,714 | 1,742 | 1,188 |
+| Hunt: Ashen Sentinel | Ruins | 15 ตัว | 3,780 | 2,417 | 1,260 |
+| Elite Hunt | Ruins | Elite 3 ตัว | — | — | 1 Token |
+| Hunt: Deepling | Abyssal Trench | 15 ตัว | 2,849 | 1,823 | 1,296 |
+| Hunt: Drowned Archer | Abyssal Trench | 15 ตัว | 3,713 | 2,376 | 1,368 |
+| Hunt: Trench Sentinel | Abyssal Trench | 15 ตัว | 5,468 | 3,497 | 1,440 |
+| Elite Hunt | Abyssal Trench | Elite 3 ตัว | — | — | 1 Token |
+| Hunt: Scoria Hound | Ashfall | 15 ตัว | 4,415 | 2,822 | 1,476 |
+| Hunt: Cinderbow Revenant | Ashfall | 15 ตัว | 6,399 | 4,091 | 1,548 |
+| Hunt: Pyroclast Magus | Ashfall | 15 ตัว | 8,991 | 5,751 | 1,620 |
+| Elite Hunt | Ashfall | Elite 3 ตัว | — | — | 1 Token |
+| Hunt: Isocrawler | Promethium Hollow | 15 ตัว | 6,804 | 4,361 | 1,656 |
+| Hunt: Half-Life Magus | Promethium Hollow | 15 ตัว | 8,978 | 5,751 | 1,728 |
+| Hunt: Promethium Colossus | Promethium Hollow | 15 ตัว | 13,338 | 8,546 | 1,800 |
+| Elite Hunt | Promethium Hollow | Elite 3 ตัว | — | — | 1 Token |
+| Boss Hunt: Magma Gatekeeper | Ashfall | บอส 1 ตัว | 30,000 | 19,000 | 25,000 (+40 Token) |
 | Ore Delivery | ทั่วไป | Gadolinium Ore 3 ชิ้น | 200 | 100 | 500 |
 
 เควสต์ Normal ทุกอันทำได้วันละครั้ง (นับตามวันที่ในเครื่องผู้เล่น) · Elite Hunt ทุกแมพให้ 1 Token อย่างเดียว · เควสต์ C2: *Coming Soon*
 
 ---
 
-*REO Wiki — สร้างจากเอกสารออกแบบและโค้ดของเกม v19.0*
+*REO Wiki — สร้างจากเอกสารออกแบบและโค้ดของเกม v28c*

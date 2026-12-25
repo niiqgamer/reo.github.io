@@ -75,6 +75,25 @@ Each kill grants:
 - **Base:** Lv 1–9 are hand-set: 55, 90, 150, 220, 320, 380, 420, 455, 500. From Lv 10, with `k = floor(lv / 10)` and `r = lv % 10`: `200 × 3^k + r × 100 × 3^(k−1)`. Examples: Lv 10 = 600, 11 = 700, 19 = 1,500, 20 = 1,800, 30 = 5,400, 50 = 48,600, 99 = 9,841,500.
 - **Job:** `0.6 × jl³ + 6 × jl² + 125 × jl − 70`, rounded to the nearest 10; 0 at Job Lv 50 (the cap). Examples: Job Lv 1 = 60, 2 = 210, 5 = 780, 9 = 1,980, 10 = 2,380, 20 = 9,630, 30 = 25,280, 49 = 91,050.
 
+**Levelling maps, Lv 1–50 (v28a):** ten maps, five levels each. The gate is the first level of the band minus one.
+
+| # | Map | Monsters | Gate (Lv / CP) | Rec. CP | Way in |
+|---|---|---|---|---|---|
+| 1 | Field 01 | Lv 1–5 | — | 150 | Town, east |
+| 2 | Field 02 | Lv 6–10 | — | 450 | Field 01 |
+| 3 | Field 03 | Lv 11–15 · boss Lv 20 | — | 900 | Field 02 |
+| 4 | Phosphor Mire | Lv 16–20 | 15 / 1,200 | 1,300 | Field 03, east |
+| 5 | Magnetic Highlands | Lv 21–25 | 20 / 1,600 | 1,600 | Phosphor Mire, north |
+| 6 | Path to the Geosyncline | Lv 26–30 | 25 / 2,000 | 2,000 | Town, west |
+| 7 | Road to the Ruins | Lv 31–35 | 30 / 3,000 | 3,000 | Town, south |
+| 8 | Abyssal Trench | Lv 36–40 | 35 / 4,500 | 5,000 | Geosyncline, west |
+| 9 | Ashfall Ruins | Lv 41–45 · boss Lv 55 | 40 / 6,000 | 9,000 | Ruins, south |
+| 10 | Promethium Hollow | Lv 46–50 | 45 / 8,000 | 12,000 | Ashfall, east |
+
+**EXP per kill (v28a):** no monster has a hand-set EXP any more. `EXP = need(lv) ÷ killsPerLv(lv) × w`, with `killsPerLv = 4 + 1.1 × lv` (kills of its own level needed for one level-up) and `w` = 0.85 / 1 / 1.2 for the weakest / middle / strongest kind of a map, 20 for a boss; Job EXP = 0.64 × Base EXP. All in `EXP_CFG`: **`killsPerLv` is the one knob for levelling speed.** Changing `need` moves the monsters with it.
+
+Simulator (auto stats, own-class Uncommon +3 gear, 600 s, monster skills and packs not modelled): about 0.2 min per level at Lv 1, 2 at Lv 15, 3 at Lv 25, 5 at Lv 40 and 5–8 at Lv 50, 0 deaths. Lv 1 → 50 takes roughly 2.5–3 h of nonstop fighting (about 25 min before v28a). ⚠ The Combat Power players reach (about 6,000 at Lv 20, 20,000 at Lv 40) is far above the gates, so in practice the level is what holds a player back. Job Level reaches about 33 by Base Lv 50.
+
 ---
 
 ## 4. Equipment & CP (step 4)

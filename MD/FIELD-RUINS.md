@@ -35,9 +35,9 @@ Aggressive means a monster that sees the player inside its **aggro range** (Elit
 
 | ID | Name (EN / TH) | Lv | Element | HP | ATK | Hard DEF | Soft DEF | MDEF | HIT | FLEE | Base / Job EXP | Bytes | Count | Aggro | Skills |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `cinderling` | Cinderling / ซินเดอร์ลิง | 32 | Fire | 3,000 | 104 | 10% | 24 | 22% | 112 | 54 | 1,250 / 800 | 32–64 | 8 + 1 Elite (north, y 5–24) | 6.5 | emberburst |
-| `magmaback` | Magmaback / แมกมาแบ็ค | 35 | Fire | 4,000 | 122 | 26% | 34 | 12% | 120 | 40 | 1,480 / 940 | 35–70 | 7 + 1 Elite (middle, y 16–38) | 5.5 | lavaspit |
-| `ashsentinel` | Ashen Sentinel / แอชเชนเซนทิเนล | 38 | Fire | 5,200 | 140 | 24% | 38 | 26% | 128 | 30 | 1,750 / 1,110 | 38–76 | 5 + 1 Elite (south, y 28–45) | 5 | inferno, ashwave |
+| `cinderling` | Cinderling / ซินเดอร์ลิง | 31 | Fire | 3,000 | 104 | 10% | 24 | 22% | 112 | 54 | 141 / 90 | 31–62 | 8 + 1 Elite (north, y 5–24) | 6.5 | emberburst |
+| `magmaback` | Magmaback / แมกมาแบ็ค | 33 | Fire | 4,000 | 122 | 26% | 34 | 12% | 120 | 40 | 201 / 129 | 33–66 | 7 + 1 Elite (middle, y 16–38) | 5.5 | lavaspit |
+| `ashsentinel` | Ashen Sentinel / แอชเชนเซนทิเนล | 35 | Fire | 5,200 | 140 | 24% | 38 | 26% | 128 | 30 | 280 / 179 | 35–70 | 5 + 1 Elite (south, y 28–45) | 5 | inferno, ashwave |
 
 ### Monster skills
 A skill puts a **red circle on the ground**; it lands after the wind-up and hits the player for `ATK × multiplier` (armor applies) only if the player is still inside. Move out of the circle to avoid it. A cast stops the monster while it winds up. First cast comes 35–85% of one cooldown after the fight starts.

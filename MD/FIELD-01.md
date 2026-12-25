@@ -30,11 +30,11 @@ Art and animation: `MONSTER-ART.md`.
 
 | ID | Name (EN / TH) | Lv | HP | ATK | DEF | Atk speed | Base / Job EXP | Bytes | Drop | Count | Zone (x) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `lumite` | Lumite / ลูไมต์ — floating purple jellyfish with a small white face | 1 | 60 | 10 | 1 | 1.6 s | 20 / 14 | 1–2 | Lumite Gel 45% | 9 | 5–24 |
-| `crawlix` | Crawlix / ครอลลิกซ์ — crystal-backed crawler | 3 | 125 | 17 | 4 | 1.5 s | 42 / 30 | 3–6 | Crawlix Shard 35% | 7 | 17–36 |
-| `oculoth` | Oculoth / โอคูลอธ — floating rock eye | 6 | 250 | 32 | 7 | 1.8 s | 90 / 60 | 6–12 | Oculoth Lens 30% | 5 | 30–46 |
+| `lumite` | Lumite / ลูไมต์ — floating purple jellyfish with a small white face | 1 | 60 | 10 | 1 | 1.6 s | 9 / 6 | 1–2 | Lumite Gel 45% | 9 | 5–24 |
+| `crawlix` | Crawlix / ครอลลิกซ์ — crystal-backed crawler | 3 | 125 | 17 | 4 | 1.5 s | 21 / 13 | 3–6 | Crawlix Shard 35% | 7 | 17–36 |
+| `oculoth` | Oculoth / โอคูลอธ — floating rock eye | 5 | 250 | 32 | 7 | 1.8 s | 40 / 26 | 5–10 | Oculoth Lens 30% | 5 | 30–46 |
 
-All monsters: 8% chance of **Gadolinium Ore**. Respawn 8–15 s after death at a random point in their zone.
+All monsters: 8% chance of **Gadolinium Ore**. Digging finds shards and full ore of cerium, lanthanum and gadolinium (`AI-DROID.md`). Respawn 8–15 s after death at a random point in their zone.
 
 **Skill (v27a):** once it fights, each kind uses one skill with a red circle: Lumite Pounce, Crawlix Shell Spin, Oculoth Piercing Gaze. Numbers: `COMBAT-FORMULAS.md` §9.
 

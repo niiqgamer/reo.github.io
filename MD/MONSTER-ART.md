@@ -1,6 +1,6 @@
-# Monster art and animation (v27h)
+# Monster art and animation (v28a)
 
-All 20 monsters use the paintings in `modular/monsters/` (NIIQ). Each painting is cut into parts, and the game moves the parts live. Stats, skills, spawns and AI are not affected.
+All 32 monsters use the paintings in `modular/monsters/` (NIIQ): 20 have their own painting, **12 are recolours of those paintings** (v28a, §6). Each painting is cut into parts, and the game moves the parts live. Stats, skills, spawns and AI are not affected.
 
 ## 1. Files
 | File | What it is |
@@ -40,6 +40,24 @@ Shown height = `MON[id].h` × `size` (Elite ×1.3), hovering included. v27h chan
 1. Put the painting (looking right) in `modular/monsters/`.
 2. Describe its parts in `MONS` in the script (outlines in source pixels, cut front to back) and run it.
 3. Paste the printed table into `MON_ART` and add a `FIT` line. A new body type needs a new rig.
+
+## 6. Recoloured kinds (v28a)
+`python3 modular/recolor-monsters.py [id ...]` recolours the part sheet and the wiki picture of a base monster (rules per kind in `KINDS`). The parts keep their place, so the new kind shares the base's `MON_ART` table and rig; `KIN` in `MONRIG` names the base and the glow colours. To give a kind its own painting: add it to `slice-monsters.js`, then take it out of `KINDS` and `KIN`.
+
+| Map | Kind | Base |
+|---|---|---|
+| Phosphor Mire | Mirelite | Lumite |
+| Phosphor Mire | Bogback | Shardback |
+| Phosphor Mire | Phosphoculus | Oculoth |
+| Magnetic Highlands | Gale Hound | Scoria Hound |
+| Magnetic Highlands | Lodeback | Magmaback |
+| Magnetic Highlands | Stormwraith | Tidewraith |
+| Abyssal Trench | Deepling | Cinderling |
+| Abyssal Trench | Drowned Archer | Cinderbow Revenant |
+| Abyssal Trench | Trench Sentinel | Ashen Sentinel |
+| Promethium Hollow | Isocrawler | Faultcrawler |
+| Promethium Hollow | Half-Life Magus | Pyroclast Magus |
+| Promethium Hollow | Promethium Colossus | Strata Golem |
 
 `__reo.monPortrait(id, w, h, scale, state)` draws one pose. On `file://` it needs Chrome's `--allow-file-access-from-files`.
 

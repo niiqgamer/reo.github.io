@@ -146,19 +146,34 @@ Neutral and Holy deal 1.0 to these elements. Elemental Attunement adds +0.05 per
 |---|---|---|---|---|---|---|---|---|---|
 | Lumite | 1 | Water | 60 | 10 | 2% | 1 | 5% | 20 | 10 |
 | Crawlix | 3 | Earth | 125 | 17 | 10% | 3 | 0% | 28 | 15 |
-| Oculoth | 6 | Fire | 250 | 32 | 5% | 5 | 20% | 35 | 12 |
-| Nebulite | 7 | Wind | 170 | 26 | 5% | 5 | 15% | 40 | 30 |
-| Shardback | 9 | Earth | 280 | 34 | 25% | 8 | 5% | 45 | 25 |
-| Cryoculus | 11 | Water | 450 | 46 | 10% | 10 | 30% | 55 | 22 |
-| Glacilite | 13 | Water | 540 | 44 | 8% | 10 | 20% | 62 | 34 |
-| Rimeback | 15 | Earth | 760 | 54 | 28% | 13 | 8% | 68 | 30 |
-| Magnoculus | 17 | Wind | 1,000 | 66 | 12% | 15 | 32% | 74 | 28 |
-| Faultcrawler | 25 | Earth | 2,000 | 78 | 22% | 22 | 8% | 90 | 36 |
-| Tidewraith | 27 | Water | 2,300 | 84 | 8% | 16 | 25% | 96 | 44 |
+| Oculoth | 5 | Fire | 250 | 32 | 5% | 5 | 20% | 35 | 12 |
+| Nebulite | 6 | Wind | 170 | 26 | 5% | 5 | 15% | 40 | 30 |
+| Shardback | 8 | Earth | 280 | 34 | 25% | 8 | 5% | 45 | 25 |
+| Cryoculus | 10 | Water | 450 | 46 | 10% | 10 | 30% | 55 | 22 |
+| Glacilite | 11 | Water | 540 | 44 | 8% | 10 | 20% | 62 | 34 |
+| Rimeback | 13 | Earth | 760 | 54 | 28% | 13 | 8% | 68 | 30 |
+| Magnoculus | 15 | Wind | 1,000 | 66 | 12% | 15 | 32% | 74 | 28 |
+| Mirelite | 16 | Water | 1,050 | 62 | 8% | 14 | 20% | 72 | 36 |
+| Bogback | 18 | Earth | 1,300 | 68 | 26% | 17 | 8% | 77 | 30 |
+| Phosphoculus | 20 | Wind | 1,600 | 74 | 12% | 18 | 34% | 82 | 30 |
+| Gale Hound | 21 | Wind | 1,550 | 70 | 10% | 18 | 10% | 84 | 42 |
+| Lodeback | 23 | Earth | 1,850 | 76 | 28% | 21 | 8% | 87 | 30 |
+| Stormwraith | 25 | Wind | 1,950 | 78 | 8% | 17 | 26% | 90 | 44 |
+| Faultcrawler | 26 | Earth | 2,000 | 78 | 22% | 22 | 8% | 90 | 36 |
+| Tidewraith | 28 | Water | 2,300 | 84 | 8% | 16 | 25% | 96 | 44 |
 | Strata Golem | 30 | Earth | 3,200 | 100 | 26% | 26 | 12% | 104 | 24 |
-| Cinderling | 32 | Fire | 3,000 | 104 | 10% | 24 | 22% | 112 | 54 |
-| Magmaback | 35 | Fire | 4,000 | 122 | 26% | 34 | 12% | 120 | 40 |
-| Ashen Sentinel | 38 | Fire | 5,200 | 140 | 24% | 38 | 26% | 128 | 30 |
+| Cinderling | 31 | Fire | 3,000 | 104 | 10% | 24 | 22% | 112 | 54 |
+| Magmaback | 33 | Fire | 4,000 | 122 | 26% | 34 | 12% | 120 | 40 |
+| Ashen Sentinel | 35 | Fire | 5,200 | 140 | 24% | 38 | 26% | 128 | 30 |
+| Deepling | 36 | Water | 5,400 | 160 | 10% | 40 | 22% | 132 | 58 |
+| Drowned Archer | 38 | Water | 6,400 | 185 | 16% | 46 | 20% | 138 | 56 |
+| Trench Sentinel | 40 | Water | 7,800 | 215 | 26% | 52 | 28% | 144 | 36 |
+| Scoria Hound | 41 | Fire | 9,000 | 312 | 14% | 60 | 14% | 150 | 72 |
+| Cinderbow Revenant | 43 | Fire | 12,000 | 366 | 18% | 70 | 20% | 168 | 60 |
+| Pyroclast Magus | 45 | Fire | 15,600 | 420 | 20% | 76 | 36% | 176 | 46 |
+| Isocrawler | 46 | Earth | 17,500 | 440 | 24% | 80 | 16% | 180 | 60 |
+| Half-Life Magus | 48 | Wind | 20,500 | 470 | 20% | 84 | 36% | 186 | 50 |
+| Promethium Colossus | 50 | Earth | 26,000 | 520 | 30% | 90 | 22% | 192 | 34 |
 | **Gadolith (boss)** | 20 | Earth | 8,000 | 58 (attack every 2.6 s) | 25% | 12 | 20% | 80 | 20 |
 
 Elite: Lv +2, HP ×5, ATK ×1.6, soft DEF +3. Bosses are not Elites: they have their own stats, are immune to stun and freeze, and Crystal Slam deals ATK × 1.8 in an area (see `FIELD-03.md`).
@@ -186,7 +201,7 @@ Equipped gear feeds the same derivation as the base stats: weapon ATK adds to we
 Kills per hour now come from the same simulator, using the character's real stats, skills and map monsters (deaths included). Reward rules (80% / 100% / 120%, Token upgrades) are unchanged; see `IDLE.md`.
 
 ## Aggressive monsters, monster skills and debuffs (v19)
-- **Aggressive:** monsters with an aggro range (4.5–6.5 tiles, Elites +1) start chasing the player at ×1.6 speed and attack first. There is a 3 s grace after any map change. Field 01–03 monsters stay passive (since v27a they do use one skill each once they fight: §9).
+- **Aggressive:** monsters with an aggro range (4–8 tiles by kind, Elites +1) start chasing the player at ×1.6 speed and attack first. There is a 3 s grace after any map change. Field 01–03 monsters and two of the three kinds in Phosphor Mire stay passive (since v27a they do use one skill each once they fight: §9).
 - **Monster skill:** a red circle marks the ground (around the monster, or on the player's position at cast time). After the wind-up (0.8–1.4 s) a player still inside takes `ATK × mult × U(0.9, 1.1) × (1 − hardDEF) − softDEF`. Skill tables are in `FIELD-GEOSYNCLINE.md` and `FIELD-RUINS.md`. Skills ignore the player's element and cannot miss.
 - **Burning:** `0.10 × monster ATK` per second for 4–6 s (stacks by taking the longer time and the higher damage). **Soaked:** movement speed ×0.65 for 4 s.
 - The simulator (`simulate`) still treats monsters as plain melee, so skills and debuffs are extra danger on top of the numbers in the balance tables.

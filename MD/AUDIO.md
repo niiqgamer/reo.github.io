@@ -19,6 +19,10 @@ Each track is built from a scale, a chord progression (4 bars) and a seed, so it
 | geo | Path to the Geosyncline | 76 | ancient, heavy (harmonic minor), soft drums, long bass |
 | ruins | Road to the Ruins | 104 | scorched, driving (double harmonic), driving drums, pulsing bass |
 | ashfall | Ashfall Ruins | 118 | ashen, ominous (Phrygian dominant), driving drums, pulsing bass |
+| mire | Phosphor Mire | 84 | murky, glowing (diminished), soft drums |
+| highland | Magnetic Highlands | 100 | open, windy (Mixolydian), light drums |
+| abyss | Abyssal Trench | 66 | deep, slow (hirajoshi), soft drums, long bass |
+| hollow | Promethium Hollow | 126 | radiant, uneasy (Locrian), driving drums, pulsing bass |
 | boss | any map while its boss is fighting (Gadolith, Magma Gatekeeper) | 152 | tense (harmonic minor), driving drums, pulsing bass |
 Changing map fades the new track in. The boss track plays while the boss is aggressive and the normal track returns when the fight ends.
 
