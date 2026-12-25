@@ -448,7 +448,7 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 .fxb.low{animation:fxlow .6s ease-in-out infinite alternate}.fxb.low .fxt{color:#ffd27a}
 @keyframes fxlow{to{box-shadow:0 0 0 1.5px rgba(60,36,0,.55),0 0 14px rgba(255,210,100,.85),inset 0 -6px 10px rgba(0,0,0,.28)}}
 .fxb.on{outline:3px solid #ffc83a;outline-offset:2px}
-.fxb:hover{transform:translateY(-1px)}
+@media (hover:hover){.fxb:hover{filter:brightness(1.12)}}   /* v28g: light only, never move the tile: a moving hit box made the hover flicker at the edge */
 #fxTip{position:fixed;z-index:60;max-width:240px;padding:8px 11px;border-radius:11px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);font-size:12.5px;line-height:1.4;color:var(--ink);pointer-events:auto}
 #fxTip .fta{float:left;width:40px;height:40px;margin:0 9px 2px 0;border-radius:10px;display:grid;place-items:center;background:var(--c);box-shadow:inset 0 -4px 8px rgba(0,0,0,.25)}#fxTip .fta svg{width:32px;height:32px}#fxTip b{display:block;font-size:13.5px}#fxTip em{font-style:normal;font-size:11px;font-weight:700;padding:0 6px;border-radius:7px;margin-left:6px;background:rgba(60,170,110,.18);color:#1d7a46}#fxTip em.deb{background:rgba(211,48,74,.16);color:#c0283e}
 #fxTip .ft{color:var(--ink2);font-size:11.5px;margin-top:3px;font-variant-numeric:tabular-nums}
@@ -15537,34 +15537,50 @@ function fxList(){
 const fxName=x=>typeof x.nk==="object"?x.nk.raw:t(x.nk);
 const fxLeft=x=>x.left!=null?fmtSec(x.left):(x.val||"");
 let fxSel=null;
+/* v28g: keeps one element per id in a row, for as long as the id is listed. els: Map id -> what make(id) returned ({b: element, v: values last written}). A rebuilt element loses hover, focus and clicks, so a tick must only write what changed (rowPut) */
+function rowSync(box,els,ids,make){
+  for(const [id,o] of els)if(!ids.includes(id)){o.b.remove();els.delete(id)}
+  ids.forEach((id,i)=>{let o=els.get(id);if(!o){o=make(id,i);o.v={};els.set(id,o)}if(box.children[i]!==o.b)box.insertBefore(o.b,box.children[i]||null)})}
+const rowPut=(o,k,val,f)=>{if(o.v[k]!==val){o.v[k]=val;f(val)}};
 function renderFx(){
   const list=fxList();
   for(const x of list)if(x.left!=null)fxMax[x.id]=Math.max(fxMax[x.id]||0,x.max||0,x.left);   // the longest time seen = the full ring
   for(const k in fxMax)if(!list.some(x=>x.id===k))delete fxMax[k];
-  const key=lang+list.map(x=>x.id+fxLeft(x)+(x.n!=null?"n"+x.n:"")+(x.id===fxSel?"*":"")).join("|");
-  if(key!==renderFx.key){renderFx.key=key;
-    $("#fxRow").innerHTML=list.map(x=>`<button type="button" class="fxb${x.deb?" debuff":""}${x.left!=null&&x.left<=3?" low":""}${x.id===fxSel?" on":""}" data-fx="${x.id}" style="--c:${x.c}" aria-label="${fxName(x)}"><span class="fxa">${x.item?itemArt(x.item):fxArt(x.art)}</span><span class="fxs"></span>${x.n!=null?`<span class="fxn">${x.n}</span>`:""}<span class="fxt">${fxLeft(x)}</span></button>`).join("")}
-  for(const x of list){if(x.left==null)continue;const b=document.querySelector(`.fxb[data-fx="${x.id}"]`);if(b)b.style.setProperty("--p",Math.round(360*(1-Math.min(1,x.left/(fxMax[x.id]||x.left||1))))+"deg")}   // the dark sweep = time used
+  rowSync($("#fxRow"),renderFx.els,list.map(x=>x.id),(id,i)=>{const x=list[i],b=document.createElement("button");b.type="button";b.dataset.fx=id;b.style.setProperty("--c",x.c);
+    b.innerHTML=`<span class="fxa">${x.item?itemArt(x.item):fxArt(x.art)}</span><span class="fxs"></span><span class="fxn"></span><span class="fxt"></span>`;
+    return {b,n:b.querySelector(".fxn"),t:b.querySelector(".fxt")}});
+  for(const x of list){const o=renderFx.els.get(x.id);
+    rowPut(o,"cls","fxb"+(x.deb?" debuff":"")+(x.left!=null&&x.left<=3?" low":"")+(x.id===fxSel?" on":""),c=>o.b.className=c);
+    rowPut(o,"name",fxName(x),n=>o.b.setAttribute("aria-label",n));
+    rowPut(o,"n",x.n!=null?String(x.n):"",n=>{o.n.textContent=n;o.n.hidden=!n});
+    rowPut(o,"left",fxLeft(x),l=>o.t.textContent=l);
+    if(x.left!=null)rowPut(o,"p",Math.round(360*(1-Math.min(1,x.left/(fxMax[x.id]||x.left||1))))+"deg",p=>o.b.style.setProperty("--p",p))}   // the dark sweep = time used
   fxTipUpdate(list)}
+renderFx.els=new Map();
 const fxMax={};
 function fxTipUpdate(list){
   const tip=$("#fxTip");if(!fxSel){if(tip)tip.remove();return}
   const x=(list||fxList()).find(v=>v.id===fxSel),btn=document.querySelector(`.fxb[data-fx="${fxSel}"]`);
   if(!x||!btn){fxSel=null;if(tip)tip.remove();return}
   let el=tip;if(!el){el=document.createElement("div");el.id="fxTip";el.setAttribute("role","tooltip");document.body.appendChild(el)}
-  const h=`<span class="fta" style="--c:${x.c}">${x.item?itemArt(x.item):fxArt(x.art)}</span><b>${fxName(x)}<em class="${x.deb?"deb":""}">${t(x.deb?"fx_debuff":"fx_buff")}</em></b><div>${t(x.dk)}</div>${x.left!=null?`<div class="ft">${fmt("fx_left",{s:fmtSec(x.left)})}</div>`:""}${x.n!=null&&x.id==="fb"?`<div class="ft">${fmt("fx_fb_hits",{n:x.n})}</div>`:""}${x.id==="lg"?`<div class="ft">${fmt("fx_log_n",{n:BF.logN,m:BF.logMax})}</div>`:""}${x.id==="ac"&&BF.accelV?`<div class="ft">${fmt("fx_accel_v",{a:BF.accelV.agi,b:Math.round(BF.accelV.aspd*100)})}</div>`:""}${x.id==="sb"?`<div class="ft">${fmt("fx_star_v",{a:BF.starV,b:BF.starV*2})}</div>`:""}`;
-  if(el.innerHTML!==h)el.innerHTML=h;
+  const h=`<span class="fta" style="--c:${x.c}">${x.item?itemArt(x.item):fxArt(x.art)}</span><b>${fxName(x)}<em class="${x.deb?"deb":""}">${t(x.deb?"fx_debuff":"fx_buff")}</em></b><div>${t(x.dk)}</div>${x.left!=null?`<div class="ft" data-left></div>`:""}${x.n!=null&&x.id==="fb"?`<div class="ft">${fmt("fx_fb_hits",{n:x.n})}</div>`:""}${x.id==="lg"?`<div class="ft">${fmt("fx_log_n",{n:BF.logN,m:BF.logMax})}</div>`:""}${x.id==="ac"&&BF.accelV?`<div class="ft">${fmt("fx_accel_v",{a:BF.accelV.agi,b:Math.round(BF.accelV.aspd*100)})}</div>`:""}${x.id==="sb"?`<div class="ft">${fmt("fx_star_v",{a:BF.starV,b:BF.starV*2})}</div>`:""}`;
+  if(el._h!==h){el._h=h;el._l=null;el.innerHTML=h}   // v28g: compare with the text we wrote; innerHTML reads back in another form, so it was rebuilt on every tick
+  if(x.left!=null){const l=fmt("fx_left",{s:fmtSec(x.left)});if(el._l!==l){el._l=l;el.querySelector("[data-left]").textContent=l}}
   const r=btn.getBoundingClientRect();el.style.left=Math.min(innerWidth-el.offsetWidth-8,r.right+10)+"px";el.style.top=Math.max(8,r.top-4)+"px"}
-$("#fxRow").addEventListener("click",e=>{const c=e.target.closest(".fxb");if(!c)return;e.stopPropagation();AUD.sfx("click");fxSel=fxSel===c.dataset.fx?null:c.dataset.fx;renderFx.key="";renderFx()});
-document.addEventListener("pointerdown",e=>{if(fxSel&&!e.target.closest(".fxb")&&!e.target.closest("#fxTip")){fxSel=null;renderFx.key="";renderFx()}},true);
+$("#fxRow").addEventListener("click",e=>{const c=e.target.closest(".fxb");if(!c)return;e.stopPropagation();AUD.sfx("click");fxSel=fxSel===c.dataset.fx?null:c.dataset.fx;renderFx()});
+document.addEventListener("pointerdown",e=>{if(fxSel&&!e.target.closest(".fxb")&&!e.target.closest("#fxTip")){fxSel=null;renderFx()}},true);
 /* v22f status chips under the monster's HP bar (monster panel): Stun, Freeze, Petrifaction, Burning, Gaslighting, with seconds left */
 const MST=[["brkT","stun","linear-gradient(135deg,#fff6c8,#ff9a2e)"],["stun","stun","linear-gradient(135deg,#fff3a0,#e0a10c)"],["frz","freezer","linear-gradient(135deg,#d6f6ff,#3a9ae0)"],["ptr","petrifaction","linear-gradient(135deg,#d8c8a8,#7a6440)"],["brn","burn","linear-gradient(135deg,#ffb060,#d8340a)"],["gas","gaslighting","linear-gradient(135deg,#e2b8ff,#7a35e0)"]];
 function mobStatus(m){
   const box=$("#moSt"),L=m&&m.dieT<=0?MST.filter(([k])=>m[k]>0&&!(k==="stun"&&(m.frz>0||m.ptr>0))):[];
   const mx=m._stMax||(m._stMax={});for(const k in mx)if(!(m[k]>0))delete mx[k];
-  const key=L.map(([k])=>k+fmtSec(m[k])).join("|")+(m===mobStatus.m?"":"#");mobStatus.m=m;
-  if(key!==mobStatus.key){mobStatus.key=key;box.innerHTML=L.map(([k,art,c])=>`<span data-mst="${k}" title="${t("mst_"+k)} — ${t("mst_"+k+"_d")}"><i style="--c:${c}">${fxArt(art)}<u></u></i>${fmtSec(m[k])}</span>`).join("")}
-  for(const [k] of L){mx[k]=Math.max(mx[k]||0,m[k]);const u=box.querySelector(`[data-mst="${k}"] u`);if(u)u.style.setProperty("--p",Math.round(360*(1-m[k]/mx[k]))+"deg")}}
+  rowSync(box,mobStatus.els,L.map(([k])=>k),(id,i)=>{const [k,art,c]=L[i],b=document.createElement("span"),tx=document.createTextNode("");b.dataset.mst=k;
+    b.innerHTML=`<i style="--c:${c}">${fxArt(art)}<u></u></i>`;b.append(tx);return {b,tx,u:b.querySelector("u")}});
+  for(const [k] of L){const o=mobStatus.els.get(k);mx[k]=Math.max(mx[k]||0,m[k]);
+    rowPut(o,"title",`${t("mst_"+k)} — ${t("mst_"+k+"_d")}`,v=>o.b.title=v);
+    rowPut(o,"left",fmtSec(m[k]),v=>o.tx.data=v);
+    rowPut(o,"p",Math.round(360*(1-m[k]/mx[k]))+"deg",p=>o.u.style.setProperty("--p",p))}}
+mobStatus.els=new Map();
 $("#moSt").addEventListener("click",e=>{const c=e.target.closest("[data-mst]");if(c)toast(c.title)});
 function measurePing(){
   if(REO_SERVER){const t0=performance.now();fetch(REO_SERVER,{method:"HEAD",cache:"no-store"}).then(()=>{NET.ping=Math.round(performance.now()-t0);NET.pingSim=false}).catch(()=>{NET.ping=null;NET.pingSim=false});return}
