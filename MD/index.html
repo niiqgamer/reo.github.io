@@ -17305,13 +17305,26 @@ $("#menuTog").addEventListener("click",()=>{if(stage.classList.contains("ph")){S
 /* ---- closing the game: save state, and remember when idle was left running ---- */
 function onLeave(){
   if(resetDone)return;
-  S.away=(S.idle&&isField())?{t:Date.now(),map:cur.id,vip:!!S.vip}:null;
+  S.away=(S.idle&&isField())?(S.away||{t:Date.now(),map:cur.id,vip:!!S.vip}):null;   // v28e: closing a tab that is already hidden keeps the time it was hidden
+  save();
+}
+/* v28e (NIIQ): back from another tab. A hidden tab gets no frames, so the game stood still: Idle earns the same reward as with the game closed, and keeps running */
+function onBack(){
+  const a=S.away;if(!a)return;S.away=null;
+  if(MAPS[a.map]&&processAway(a.map,a.vip,(Date.now()-a.t)/1000)){renderClaim();
+    if(!winId||winId==="idlerew")openWin("idlerew");else toast(fmt("rw_btn",{t:dur(S.pending.secs)}),true)}   // another window is open: the button in the idle panel stays lit
   save();
 }
 /* ---- coming back: work out what the idle earned while away ---- */
 function processAway(map,vip,secs){
   secs=Math.min(12*3600,secs);if(secs<60)return false;
   const full=offlineCalc(map,secs);if(!full)return false;
+  const p=S.pending;   // v28e: a reward that is still unanswered is added up, never overwritten
+  if(p&&p.full){const o=p.full;secs+=p.secs;vip=vip||p.vip;
+    for(const k of ["kills","base","job","sc","arrowSc"])full[k]=(full[k]||0)+(o[k]||0);
+    for(const k in o.items)full.items[k]=(full.items[k]||0)+o.items[k];
+    if((o.gearN||0)>(full.gearN||0)){full.tier=o.tier;full.mlv=o.mlv}
+    full.gearN=(full.gearN||0)+(o.gearN||0);full.secs=secs}
   S.pending={secs,map,vip:!!vip,full};return true;
 }
 function grantIdle(f,mult){
@@ -17464,7 +17477,7 @@ queueBuild(MAPS[AHEAD[cur.id]],false);
 if(S.pending)setTimeout(function rew(){if(tabWarming){setTimeout(rew,200);return}if(!winId&&S.pending)openWin("idlerew")},1600);
 if(document.fonts)document.fonts.ready.then(drawAvatar);
 new ResizeObserver(()=>layout()).observe(app);
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")onLeave();else if(S.away){S.away=null;save()}});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")onLeave();else onBack()});
 window.addEventListener("pagehide",onLeave);
 let last=performance.now(),ldT=0,errCount=0,dollT=0,_mmT=0;
 function showErr(e){errCount++;if(errCount>3)return;const el=$("#errBox");el.classList.remove("hidden");$("#errMsg").textContent=String(e&&e.message||e).slice(0,160)}

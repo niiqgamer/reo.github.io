@@ -1,6 +1,6 @@
 # REO (Rare Earth Online): Docs Index
 
-> Synced with `index.html` v28d. Read `REO-INSTRUCTIONS.md` first; it is the rulebook.
+> Synced with `index.html` v28e. Read `REO-INSTRUCTIONS.md` first; it is the rulebook.
 
 ## Core
 | File | What it covers |
@@ -57,6 +57,10 @@
 - Levelling maps in order, EXP rule and levelling speed: `CORE-LOOP.md` §3. Digging chances: `DIG` table in `AI-DROID.md`.
 - Equipment: 12 gear types (14 worn positions) × 5 rarities × tiers (Beginner Lv 1 and 10; archetypes Lv 10–50 in steps of 10) = **1,320** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
+
+## Changes in v28e
+- **Idle reward after switching tabs (NIIQ):** browsers stop a hidden tab, so Idle earned nothing while the player was on another tab. Coming back after 60 s or more now opens the Idle reward window (80% / VIP 100%, up to 12 hours, same upgrade), and Idle keeps running (`IDLE.md`).
+- **Fixes:** closing a tab that was already hidden no longer loses the hidden time, and a new Idle reward is added to an unanswered one instead of replacing it.
 
 ## Changes in v28d
 - **AI-Droid outline (NIIQ):** the droid blended into the ground, so its wings, tail, disc and drill now have a crisp dark line, like the heroes. It replaces the old soft dark rim, works with all 8 halo colours and also shows in the Settings preview (`AI-DROID.md`).
