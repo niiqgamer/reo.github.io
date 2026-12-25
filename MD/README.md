@@ -1,6 +1,6 @@
 # REO (Rare Earth Online): Docs Index
 
-> Synced with `index.html` v28e. Read `REO-INSTRUCTIONS.md` first; it is the rulebook.
+> Synced with `index.html` v28h. Read `REO-INSTRUCTIONS.md` first; it is the rulebook.
 
 ## Core
 | File | What it covers |
@@ -58,9 +58,19 @@
 - Equipment: 12 gear types (14 worn positions) × 5 rarities × tiers (Beginner Lv 1 and 10; archetypes Lv 10–50 in steps of 10) = **1,320** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
 
-## Changes in v28e
+## Changes in v28h
 - **Idle reward after switching tabs (NIIQ):** browsers stop a hidden tab, so Idle earned nothing while the player was on another tab. Coming back after 60 s or more now opens the Idle reward window (80% / VIP 100%, up to 12 hours, same upgrade), and Idle keeps running (`IDLE.md`).
 - **Fixes:** closing a tab that was already hidden no longer loses the hidden time, and a new Idle reward is added to an unanswered one instead of replacing it.
+
+## Changes in v28g
+- **Buff icons no longer shake under the mouse (NIIQ):** the icons under the character card were all rebuilt each time any countdown changed, and the hovered tile also moved up 1 px. Each icon is now made once and kept until its effect ends; only the changed text and clock sweep are updated, and hover brightens the tile without moving it. The details popover is no longer rebuilt on every tick. The status chips under a monster's HP bar had the same fault and got the same fix, so hovering stays steady and a click is no longer lost (`UI-UX.md` §31).
+
+## Changes in v28f
+- **Painted rare earths (NIIQ):** the 15 shards and 15 full ores use the paintings in `modular/items/rare_earth_minerals/` everywhere: bag, item info, Combine shards, Map Info and the wiki. New tool `python3 modular/slice-ores.py` (`AI-DROID.md`). The code-drawn ore icons of v28b are removed.
+
+## Changes in v28e
+- **Low-poly and Origami maps are built in a Web Worker.** The heavy half of a build (sun shadows and pixels, about 97% of the work) moved off the game loop. The game loop only builds the paper meshes and pastes the finished images. The pictures are pixel for pixel the same as v28d on all 11 maps. If the browser has no worker, or it stops, the build falls back to slices on the game loop. While you play, the worker rests between short bursts (`TA.wk.rest`); on a loading screen it runs at full speed. See `LOADING.md`.
+- **Measured** (headless Chromium, 4 CPU cores, no GPU, so compare the numbers with each other only; not measured on a real phone). FPS in Origami while the next map builds: Field 01 35 → 37 (40 with nothing building), Road to the Ruins 34 → 39 (43 with nothing building). Game-loop time per frame while building: Field 01 8.9 → 4.9 ms, Ruins 11.8 → 7.0 ms, the same as with nothing building. Loading screen when switching the town to Origami: about 13 → 9 s. The next map is ready in about 40 s instead of more than 60 s (Field 01).
 
 ## Changes in v28d
 - **AI-Droid outline (NIIQ):** the droid blended into the ground, so its wings, tail, disc and drill now have a crisp dark line, like the heroes. It replaces the old soft dark rim, works with all 8 halo colours and also shows in the Settings preview (`AI-DROID.md`).

@@ -6,7 +6,7 @@
 
 1. **Everyone can start or stop idle at any time** (VIP or not). In town, pressing Start walks the hero to Gadolinium Field 01 and starts idle on arrival. Stop ends idle immediately and the character stays where it is.
 2. **Idle, game open:** normal rewards (100%) — Base EXP, Job EXP, Bytes, materials. Other players can see the character.
-3. **Idle, game closed or the tab hidden (v28e):**
+3. **Idle, game closed or the tab hidden (v28h):**
    - **Non-VIP:** 80% of normal rewards (−20%). The character stays visible to other players and monsters are first come, first served. On the next login, the player may pay **1 Tokens per hour (rounded up)** to upgrade to 100%.
      - Example: 2 h 32 m → 3 Tokens.
    - **VIP:** 100% of normal rewards. The character is **hidden** from other players and farms the map's live monster data directly, so there is no contest for monsters. On the next login, the player may pay **1 Tokens per hour (rounded up)** for a **+20%** bonus (120%).
@@ -14,7 +14,7 @@
 4. Idle ends when the player **changes maps** (portal or return to town) or **dies**. Stopping idle, changing maps and dying all count as a normal exit.
    - **Auto-hunt portal lock (v25b):** While Idle auto-hunt is active (`S.idle`), walking over a warp portal **never triggers an accidental map change** (`if (S.idle && !(player.nav && player.navPortal === p)) continue`). Only **Quest Auto-Navigation** (`player.nav`) explicitly routed to that portal (`routeTo`) may enter a warp while auto-walking (and Idle town errands already stop Idle via `tripStart` before walking).
    - **Exception (v21):** the automatic town errands from Idle Settings (VIP Auto-buy Fly Wing, VIP Auto Pocket Dimension) leave the map and come back without ending Idle; the session (time, kills, loot) carries on. "Return to town when full" goes to town and ends Idle there.
-5. Closing the game while idle counts as "game closed". **Switching to another tab counts the same (v28e, NIIQ):** browsers give a hidden tab no frames, so the game stands still, and the time is paid as an Idle reward on return. Idle time is measured from the moment the page is hidden or closed.
+5. Closing the game while idle counts as "game closed". **Switching to another tab counts the same (v28h, NIIQ):** browsers give a hidden tab no frames, so the game stands still, and the time is paid as an Idle reward on return. Idle time is measured from the moment the page is hidden or closed.
 
 **AI-Droid (v27d):** it keeps digging while Idle runs with the game open; offline Idle gives no digging ore. Going into the tent stops Idle, and Auto-idle does not start while resting.
 
@@ -104,7 +104,7 @@ A Ranger with No Arrow pays Bytes per arrow while idling too. The idle summary s
 
 - On `pagehide` or when the tab becomes hidden, the game saves immediately and records `away = { t, map, vip }` if idle was running in a field.
 - The periodic autosave (every 5 s) and every other save leave `away` alone.
-- **Returning to the tab (v28e, `onBack`):** 60 s or more → the reward window opens at once, with the same rates, cap and upgrade as after closing the game; if another window is open, a toast tells about it and the button in the idle panel stays lit. Under 60 s there is no reward. Idle itself keeps running either way (after a full reload it stays stopped, as before).
+- **Returning to the tab (v28h, `onBack`):** 60 s or more → the reward window opens at once, with the same rates, cap and upgrade as after closing the game; if another window is open, a toast tells about it and the button in the idle panel stays lit. Under 60 s there is no reward. Idle itself keeps running either way (after a full reload it stays stopped, as before).
 - Closing a tab that is already hidden keeps the time it was hidden, so no time is lost.
 - A reward that is still unanswered is **added** to the next one (`processAway`), never overwritten. The 12-hour cap is per absence; the upgrade price follows the total time.
 - If the browser was killed without a close event, the last autosave is used as the close time.

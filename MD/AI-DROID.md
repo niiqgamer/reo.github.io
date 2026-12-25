@@ -1,4 +1,4 @@
-# AI-Droid (v28d)
+# AI-Droid (v28f)
 
 The player's assistant: a small REO disc with a glowing manta-shaped halo. It floats beside the player all the time. Since v27d it has two jobs, **Dig** and **Setup a tent**, and since v28b it also **combines ore shards**; it does not talk or give tips. Only the player's own droid is drawn; other players in town have none.
 
@@ -51,7 +51,7 @@ It does one job at a time. A job is not saved: after a reload or a map change th
 | Rare earth | Full ore / shard ID | Sell, ore / shard | Picture | Dug in |
 |---|---|---|---|---|
 | Lanthanum / แลนทานัม | `mat_lanth` / `mat_lanth_s` | 60 / 5 | cream stacked plates | Field 01, Field 02, Field 03 |
-| Cerium / ซีเรียม | `mat_ceri` / `mat_ceri_s` | 45 / 4 | amber nugget with sparks | Field 01, Field 02, Field 03, Phosphor Mire |
+| Cerium / ซีเรียม | `mat_ceri` / `mat_ceri_s` | 45 / 4 | amber nugget | Field 01, Field 02, Field 03, Phosphor Mire |
 | Praseodymium / เพรซีโอดิเมียม | `mat_prase` / `mat_prase_s` | 110 / 9 | leaf-green blades | Field 02, Field 03, Phosphor Mire, Magnetic Highlands |
 | Neodymium / นีโอดิเมียม | `mat_neodym` / `mat_neodym_s` | 280 / 22 | violet cubes | Field 03, Magnetic Highlands, Geosyncline, Ruins, Ashfall |
 | Promethium / โพรมีเทียม | `mat_prometh` / `mat_prometh_s` | 400 / 32 | glowing mint column | Ashfall, Promethium Hollow |
@@ -66,7 +66,9 @@ It does one job at a time. A job is not saved: after a reload or a map change th
 | Ytterbium / อิตเทอร์เบียม | `mat_ytterb` / `mat_ytterb_s` | 240 / 19 | icy six-sided plate with rings | Geosyncline, Abyssal Trench |
 | Lutetium / ลูทีเทียม | `mat_lutet` / `mat_lutet_s` | 390 / 31 | purple twelve-sided ball | Abyssal Trench, Promethium Hollow |
 
-**Full names, no symbols (v28b, NIIQ):** items, lists and icons never show the element symbol or number. So every ore has its own colour (`REC`) and its own crystal shape, and its shard is a broken piece of that shape. All 30 pictures are drawn by `oreArt` in `index.html`; the wiki copies are `images/items/<id>.svg`.
+**Full names, no symbols (v28b, NIIQ):** items, lists and icons never show the element symbol or number. So every ore has its own colour (`REC`) and its own crystal shape, and its shard is a broken piece of that shape.
+
+**Pictures (v28f, NIIQ):** all 30 are NIIQ's paintings, one file per element in `modular/items/rare_earth_minerals/` (left = shard, right = full ore). `python3 modular/slice-ores.py` cuts them into `images/items/<id>.webp` and `<id>_s.webp` (192 px, used by the game and `REO-Wiki.md`) and replaces the copies inside `wiki.html`. To change one, replace its painting and run the script again. The drawings of v28b (`oreArt`) are gone.
 
 The 15 are the lanthanides, lanthanum to lutetium, without yttrium and scandium (scandium is the quest crystal of Field 03).
 
