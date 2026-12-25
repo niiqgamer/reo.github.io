@@ -60,6 +60,7 @@
 
 ## Changes in v28e
 - **Low-poly and Origami maps are built in a Web Worker.** The heavy half of a build (sun shadows and pixels, about 97% of the work) moved off the game loop. The game loop only builds the paper meshes and pastes the finished images. The pictures are pixel for pixel the same as v28d on all 11 maps. If the browser has no worker, or it stops, the build falls back to slices on the game loop. While you play, the worker rests between short bursts (`TA.wk.rest`); on a loading screen it runs at full speed. See `LOADING.md`.
+- **Measured** (headless Chromium, 4 CPU cores, no GPU, so compare the numbers with each other only; not measured on a real phone). FPS in Origami while the next map builds: Field 01 35 → 37 (40 with nothing building), Road to the Ruins 34 → 39 (43 with nothing building). Game-loop time per frame while building: Field 01 8.9 → 4.9 ms, Ruins 11.8 → 7.0 ms, the same as with nothing building. Loading screen when switching the town to Origami: about 13 → 9 s. The next map is ready in about 40 s instead of more than 60 s (Field 01).
 
 ## Changes in v28d
 - **AI-Droid outline (NIIQ):** the droid blended into the ground, so its wings, tail, disc and drill now have a crisp dark line, like the heroes. It replaces the old soft dark rim, works with all 8 halo colours and also shows in the Settings preview (`AI-DROID.md`).
