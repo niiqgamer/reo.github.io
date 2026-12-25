@@ -59,7 +59,7 @@ Shown height = `MON[id].h` × `size` (Elite ×1.3), hovering included. v27h chan
 | Promethium Hollow | Half-Life Magus | Pyroclast Magus |
 | Promethium Hollow | Promethium Colossus | Strata Golem |
 
-**Work in progress, not in the game:** `modular/paint-monsters.py` (with `paintkit.py`; needs Pillow, numpy, scipy) draws new creatures by code to replace these recolours. Six are drawn: Mirelite (toadstool), Bogback (snail), Phosphoculus (moth), Gale Hound (wind wolf), Lodeback (magnet bull), Stormwraith (storm spirit). Running it overwrites the part sheets and wiki pictures, whose parts no longer match the base's `MON_ART` table, so do not commit its output before the new tables and rigs are in `MONRIG`.
+**New designs, not in the game yet:** `concepts/monsters/<id>.svg` (overview: `preview.png`) holds a simple vector design of a different creature for each of the 12, for NIIQ to paint from: Mirelite toadstool, Bogback snail, Phosphoculus moth, Gale Hound wind wolf, Lodeback magnet bull, Stormwraith storm spirit, Deepling anglerfish, Drowned Archer diver with a harpoon crossbow, Trench Sentinel crab, Isocrawler scorpion, Half-Life Magus hourglass sorcerer, Promethium Colossus crystal ape. They look right, have no background, and each body part is a named group (`<g id>`). Finished paintings go in as in §5; every one needs its own parts, `FIT` line and rig.
 
 `__reo.monPortrait(id, w, h, scale, state)` draws one pose. On `file://` it needs Chrome's `--allow-file-access-from-files`.
 

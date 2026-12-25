@@ -59,7 +59,7 @@
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
 
 ## Work in progress (not in the game)
-- **New creatures for the 12 recoloured monsters (NIIQ):** a code painter (`modular/paint-monsters.py`, `modular/paintkit.py`) draws six of them so far. The game still shows the recolours. `MONSTER-ART.md` §6.
+- **New creatures for the 12 recoloured monsters (NIIQ):** simple SVG designs in `concepts/monsters/`, to be painted by NIIQ. The game still shows the recolours. `MONSTER-ART.md` §6.
 
 ## Changes in v28j
 - **Ready-made pictures for all Origami maps (NIIQ).** The ten fields now load as pictures too, like the town in v28i: Field 01-03, Phosphor Mire, Magnetic Highlands, Geosyncline, Ruins, Abyssal Trench, Ashfall and Hollow. Art Deco, Low-poly and the Current look are still built on the device, and so is any Origami map whose pictures cannot be used. `map-bake.js` makes all 11 maps in about 2 minutes. See `LOADING.md`.
