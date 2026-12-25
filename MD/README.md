@@ -1,6 +1,6 @@
 # REO (Rare Earth Online): Docs Index
 
-> Synced with `index.html` v28h. Read `REO-INSTRUCTIONS.md` first; it is the rulebook.
+> Synced with `index.html` v28i. Read `REO-INSTRUCTIONS.md` first; it is the rulebook.
 
 ## Core
 | File | What it covers |
@@ -57,6 +57,10 @@
 - Levelling maps in order, EXP rule and levelling speed: `CORE-LOOP.md` §3. Digging chances: `DIG` table in `AI-DROID.md`.
 - Equipment: 12 gear types (14 worn positions) × 5 rarities × tiers (Beginner Lv 1 and 10; archetypes Lv 10–50 in steps of 10) = **1,320** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
+
+## Changes in v28i
+- **Ready-made map pictures, first sample: Gadolinium in Origami (NIIQ).** The town's Origami ground and sprites are now shipped as WebP files (`images/maps/baked/`) made by the new tool `node map-bake.js`, so the device opens pictures instead of drawing the map. Same art from the same code; phones also get the smoother edges that only computers had. If the pictures are missing, broken, too slow or made from another map layout, the map is built on the device as before. The other maps and styles are unchanged. See `LOADING.md` "Ready-made maps".
+- **Measured** (headless Chromium, no GPU, local server; not measured on a real phone): time to prepare the town, phone size 7 s → 1.1–1.4 s, computer size 12–15 s → 1.3–2.5 s; 3.0 s on a simulated 10 Mbps line. Download: 2.5 MB on phones, 3.8 MB on computers.
 
 ## Changes in v28h
 - **Idle reward after switching tabs (NIIQ):** browsers stop a hidden tab, so Idle earned nothing while the player was on another tab. Coming back after 60 s or more now opens the Idle reward window (80% / VIP 100%, up to 12 hours, same upgrade), and Idle keeps running (`IDLE.md`).
