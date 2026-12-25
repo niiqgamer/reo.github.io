@@ -7145,6 +7145,8 @@ function itemCat(id){if(isGear(id))return "gear";const d=ITEMDB[id];if(!d)return
 function itemPrice(id,ref){return isGear(id)?gPrice(id,ref):(ITEMDB[id]?ITEMDB[id].p:0)}
 
 /* ---- drops ---- */
+/* [item, chance, min, max]. v28c (NIIQ): a rare earth row has a fifth value, the chance of ONE SHARD from a normal monster;
+   the full ore (chance ×1.6, as every Elite roll) then comes from the Elite only. Read the table through lootOf(). */
 const LOOT={
  lumite:[["mat_gel",.45,1,1],["mat_spore",.2,1,2],["red_s",.08,1,1]],
  crawlix:[["mat_shell",.35,1,2],["mat_claw",.2,1,1],["herb_glow",.06,1,1]],
@@ -7161,22 +7163,22 @@ const LOOT={
  cinderling:[["mat_cinder",.4,1,2],["mat_embercore",.13,1,1],["herb_ember",.09,1,1]],
  magmaback:[["mat_magma",.36,1,2],["mat_lavaglass",.12,1,1],["red_l",.07,1,1]],
  ashsentinel:[["mat_relic",.32,1,2],["mat_infernoshard",.1,1,1],["herb_dew",.07,1,1],["red_x",.03,1,1]],
- mirelite:[["mat_phosgel",.4,1,2],["mat_ceri",.08,1,1],["herb_glow",.08,1,1]],
- bogback:[["mat_bogshell",.36,1,2],["mat_prase",.05,1,1],["herb_sage",.07,1,1]],
- phosphoculus:[["mat_phoslens",.32,1,2],["mat_europ",.02,1,1],["red_l",.05,1,1]],
- galehound:[["mat_galefang",.4,1,2],["mat_lanth",.08,1,1],["red_l",.05,1,1]],
- lodeback:[["mat_lodeplate",.36,1,2],["mat_neodym",.025,1,1],["herb_ember",.08,1,1]],
- stormwraith:[["mat_stormveil",.34,1,2],["mat_dyspro",.025,1,1],["blue_l",.06,1,1]],
- deepling:[["mat_abyssember",.4,1,2],["mat_ytterb",.1,1,1],["blue_l",.08,1,1]],
- drownbow:[["mat_drownstring",.38,1,2],["mat_dyspro",.08,1,1],["herb_frost",.09,1,1]],
- trenchsentinel:[["mat_trenchrune",.34,1,2],["mat_holm",.09,1,1],["herb_dew",.07,1,1],["red_x",.03,1,1]],
- isocrawler:[["mat_isoshell",.4,1,2],["mat_erbium",.16,1,1],["red_l",.08,1,1]],
- halfmagus:[["mat_halfglyph",.36,1,2],["mat_terb",.13,1,1],["blue_x",.05,1,1]],
- promcolossus:[["mat_gammacore",.34,1,2],["mat_prometh",.12,1,1],["mat_lutet",.05,1,1],["red_x",.05,1,1]],
+ mirelite:[["mat_phosgel",.4,1,2],["mat_ceri",.08,1,1,.25],["herb_glow",.08,1,1]],
+ bogback:[["mat_bogshell",.36,1,2],["mat_prase",.05,1,1,.15],["herb_sage",.07,1,1]],
+ phosphoculus:[["mat_phoslens",.32,1,2],["mat_europ",.02,1,1,.06],["red_l",.05,1,1]],
+ galehound:[["mat_galefang",.4,1,2],["mat_lanth",.08,1,1,.25],["red_l",.05,1,1]],
+ lodeback:[["mat_lodeplate",.36,1,2],["mat_neodym",.025,1,1,.08],["herb_ember",.08,1,1]],
+ stormwraith:[["mat_stormveil",.34,1,2],["mat_dyspro",.025,1,1,.08],["blue_l",.06,1,1]],
+ deepling:[["mat_abyssember",.4,1,2],["mat_ytterb",.1,1,1,.3],["blue_l",.08,1,1]],
+ drownbow:[["mat_drownstring",.38,1,2],["mat_dyspro",.08,1,1,.25],["herb_frost",.09,1,1]],
+ trenchsentinel:[["mat_trenchrune",.34,1,2],["mat_holm",.09,1,1,.25],["herb_dew",.07,1,1],["red_x",.03,1,1]],
+ isocrawler:[["mat_isoshell",.4,1,2],["mat_erbium",.16,1,1,.4],["red_l",.08,1,1]],
+ halfmagus:[["mat_halfglyph",.36,1,2],["mat_terb",.13,1,1,.35],["blue_x",.05,1,1]],
+ promcolossus:[["mat_gammacore",.34,1,2],["mat_prometh",.12,1,1,.35],["mat_lutet",.05,1,1,.15],["red_x",.05,1,1]],
  gadolith:[],
- scoriahound:[["mat_scoria",.4,1,2],["mat_neodym",.12,1,1],["red_l",.08,1,1]],
- cinderbow:[["mat_revash",.38,1,2],["mat_samar",.1,1,1],["herb_ember",.09,1,1]],
- pyromagus:[["mat_pyroglyph",.34,1,2],["mat_prometh",.08,1,1],["blue_l",.08,1,1],["blue_x",.04,1,1]],
+ scoriahound:[["mat_scoria",.4,1,2],["mat_neodym",.12,1,1,.35],["red_l",.08,1,1]],
+ cinderbow:[["mat_revash",.38,1,2],["mat_samar",.1,1,1,.3],["herb_ember",.09,1,1]],
+ pyromagus:[["mat_pyroglyph",.34,1,2],["mat_prometh",.08,1,1,.25],["blue_l",.08,1,1],["blue_x",.04,1,1]],
  magmagk:[["mat_prometh",1,2,3],["mat_neodym",1,2,3],["mat_samar",1,2,3]]
 };
 /* AI-Droid digging: % chance per dug tile (one roll per tile: at most one find; the rest of the 100% is an empty hole). Every number to tune is here.
@@ -7207,9 +7209,19 @@ function rollDropGear(L,kind,lv){
   const arch=(lv==null?L:lv)<=BEG_DROP_LV&&Math.random()<BEG_DROP_CH?"beginner":GEAR_ARCH[(Math.random()*4)|0],slot=ITEM_SLOTS[(Math.random()*ITEM_SLOTS.length)|0],r=rollRarity(kind),k=(Math.random()*3)|0;
   return newGearItem(arch,slot,gearTierOf(arch,lv==null?L:lv),r,k);
 }
+/* what one kill can give: rows of [item, chance 0-1, min, max]; kind = normal / elite / boss */
+function lootOf(mk,kind){
+  const n=kind==="normal",k=n?1:1.6;
+  return (LOOT[mk]||[]).map(([id,ch,mn,mx,sh])=>n&&sh!=null?[id+"_s",sh,1,1]:[id,Math.min(1,ch*k),mn,mx]);
+}
+/* rows for the Item Drop tab: the normal table, and under each shard the full ore of the Elite (last value = Elite only) */
+function lootInfo(mk){
+  const E=lootOf(mk,"elite");
+  return lootOf(mk,"normal").flatMap((r,i)=>LOOT[mk][i][4]!=null?[r,[...E[i],1]]:[r]);
+}
 function rollDrops(mk,kind,lv){
   const items=[],gear=[],E=kind!=="normal",B=kind==="boss";
-  for(const [id,ch,mn,mx] of LOOT[mk]||[])if(Math.random()<Math.min(1,ch*(E?1.6:1)))items.push([id,mn+Math.floor(Math.random()*(mx-mn+1))]);
+  for(const [id,ch,mn,mx] of lootOf(mk,kind))if(Math.random()<ch)items.push([id,mn+Math.floor(Math.random()*(mx-mn+1))]);
   if(B)items.push(["refine_ore",2+Math.floor(Math.random()*3)]);
   else if(Math.random()<Math.min(1,(REFINE_CH[mk]||.02)*(E?3:1)))items.push(["refine_ore",1]);
   const n=B?2:(Math.random()<(E?.12:.03)?1:0);
@@ -7604,7 +7616,7 @@ function offlineCalc(mapId,secs){
   const kills=Math.floor(secs/3600*sim.kph);
   const eff=Math.round(Math.min(1.25,cpV()/(m.rec||1))*100);
   const items={},share=kills/types.length;
-  for(const k of types)for(const [id,ch,mn,mx] of LOOT[k]||[])items[id]=(items[id]||0)+share*Math.min(1,ch)*(mn+mx)/2;
+  for(const k of types)for(const [id,ch,mn,mx] of lootOf(k,"normal"))items[id]=(items[id]||0)+share*ch*(mn+mx)/2;
   let refine=0;for(const k of types)refine+=share*(REFINE_CH[k]||.02);items.refine_ore=refine;
   for(const k in items)items[k]=lootOk(k)?Math.round(items[k]):0;   // v21: the loot filter applies offline too
   const gearN=Math.round(kills*.03);
@@ -16533,7 +16545,7 @@ WIN.mapinfo=()=>{
       <div class="w-sec">${t("mi_boss_rew")}</div><div class="dropl">${[[d.heart||"mat_gheart","1"],...(LOOT[k]||[]).map(([id,ch,mn,mx])=>[id,mn===mx?"×"+mn:`×${mn}–${mx}`]),["mat_core","×3"],["mat_ore","×5"],["refine_ore","×2–4"]].map(([id,q])=>`<div class="drop"><span class="ii-ic">${itemArt(id)}</span><b>${itemName(id)}</b><em>${q}</em></div>`).join("")}<div class="drop"><span class="ii-ic">${itemArt(gearId("fighter","weapon",tierOf(d.lv),5,0))}</span><b>${t("mi_gear2")}</b><em>×2</em></div></div></div>`}).join(""):`<p class="muted">${t("mi_none_boss")}</p>`;
   }else if(mapTab==="drop"){
     const maxLv=mons.length?Math.max(...mons.map(k=>MON[k].lv)):0;
-    body=mons.length?mons.map(k=>`<div class="w-sec sub2">${t(MON[k].nameK)} <span class="muted">Lv ${MON[k].lv}</span></div><div class="dropl">${(LOOT[k]||[]).map(([id,ch,mn,mx])=>`<div class="drop"><span class="ii-ic">${itemArt(id)}</span><b>${itemName(id)}</b><em>${Math.round(ch*100)}%${mx>1?` · ×${mn}–${mx}`:""}</em></div>`).join("")}<div class="drop"><span class="ii-ic">${itemArt("refine_ore")}</span><b>${itemName("refine_ore")}</b><em>${Math.round((REFINE_CH[k]||.02)*100)}%</em></div></div>`).join("")
+    body=mons.length?mons.map(k=>`<div class="w-sec sub2">${t(MON[k].nameK)} <span class="muted">Lv ${MON[k].lv}</span></div><div class="dropl">${lootInfo(k).map(([id,ch,mn,mx,el])=>`<div class="drop"><span class="ii-ic">${itemArt(id)}</span><b>${itemName(id)}</b><em>${el?t("elite")+" ":""}${+(ch*100).toFixed(1)}%${mx>1?` · ×${mn}–${mx}`:""}</em></div>`).join("")}<div class="drop"><span class="ii-ic">${itemArt("refine_ore")}</span><b>${itemName("refine_ore")}</b><em>${Math.round((REFINE_CH[k]||.02)*100)}%</em></div></div>`).join("")
       +`<div class="w-sec sub2">${t("mi_dig_h")}</div><div class="dropl">${digList(id).map(([k,p])=>`<div class="drop"><span class="ii-ic">${itemArt(k)}</span><b>${itemName(k)}</b><em>${p}%</em></div>`).join("")}</div><p class="muted">${t("mi_dig")}</p>`
       +`<div class="w-sec sub2">${t("mi_gear_h")}</div><p class="muted">${fmt("mi_gear",{l:gearTierOf("fighter",maxLv),a:3,b:12})}</p>`:`<p class="muted">${t("mi_none_mon")}</p>`;
   }else{

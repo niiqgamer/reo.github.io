@@ -42,9 +42,9 @@ Red circle rules as in `FIELD-GEOSYNCLINE.md`. "Magic" ignores armor and uses MD
 ## 5. Drops
 | Monster | Drops (chance, amount) | Refine Ore |
 |---|---|---|
-| Deepling | Abyssal Ember 40% ×1–2 · Ytterbium Ore 10% · Greater Blue Potion 8% | 9% |
-| Drowned Archer | Drowned Bowstring 38% ×1–2 · Dysprosium Ore 8% · Frost Bloom 9% | 9% |
-| Trench Sentinel | Trench Rune 34% ×1–2 · Holmium Ore 9% · Aether Dew 7% · Super Red Potion 3% | 10% |
+| Deepling | Abyssal Ember 40% ×1–2 · Ytterbium Shard 30% (Elite: Ytterbium Ore 16%) · Greater Blue Potion 8% | 9% |
+| Drowned Archer | Drowned Bowstring 38% ×1–2 · Dysprosium Shard 25% (Elite: Dysprosium Ore 12.8%) · Frost Bloom 9% | 9% |
+| Trench Sentinel | Trench Rune 34% ×1–2 · Holmium Shard 25% (Elite: Holmium Ore 14.4%) · Aether Dew 7% · Super Red Potion 3% | 10% |
 
 Gear drops use the standard rules (`ITEMS.md` §4). **Digging (provisional, `AI-DROID.md`):** shard / full ore: Dysprosium 2.5% / 0.25% · Erbium 2.5% / 0.25% · Ytterbium 2.5% / 0.25% · Holmium 1.5% / 0.15% · Thulium 1% / 0.1% · Lutetium 0.5% / 0.05% · Gadolinium 10% / 7% · Refine Ore 1.2%.
 

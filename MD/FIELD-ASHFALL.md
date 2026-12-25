@@ -81,9 +81,9 @@ Boss code is now generic: per-boss `slam`, `warnK`, `enrage`, `heart`, `downK`, 
 ## 6. Drops
 | Monster | Drops (chance, amount) | Refine Ore |
 |---|---|---|
-| Scoria Hound | Scoria Fang 40% ×1–2 · Neodymium Ore 12% · Greater Red Potion 8% | 9% |
-| Cinderbow Revenant | Revenant Ash 38% ×1–2 · Samarium Ore 10% · Ember Root 9% | 10% |
-| Pyroclast Magus | Pyroclast Glyph 34% ×1–2 · Promethium Ore 8% · Greater Blue Potion 8% | 11% |
+| Scoria Hound | Scoria Fang 40% ×1–2 · Neodymium Shard 35% (Elite: Neodymium Ore 19.2%) · Greater Red Potion 8% | 9% |
+| Cinderbow Revenant | Revenant Ash 38% ×1–2 · Samarium Shard 30% (Elite: Samarium Ore 16%) · Ember Root 9% | 10% |
+| Pyroclast Magus | Pyroclast Glyph 34% ×1–2 · Promethium Shard 25% (Elite: Promethium Ore 12.8%) · Greater Blue Potion 8% | 11% |
 
 Gear drops: standard rules, tier 40 (normal 3%, Elite 12%).
 

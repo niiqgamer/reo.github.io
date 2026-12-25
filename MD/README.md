@@ -1,6 +1,6 @@
 # REO (Rare Earth Online): Docs Index
 
-> Synced with `index.html` v28b. Read `REO-INSTRUCTIONS.md` first; it is the rulebook.
+> Synced with `index.html` v28c. Read `REO-INSTRUCTIONS.md` first; it is the rulebook.
 
 ## Core
 | File | What it covers |
@@ -57,6 +57,10 @@
 - Levelling maps in order, EXP rule and levelling speed: `CORE-LOOP.md` §3. Digging chances: `DIG` table in `AI-DROID.md`.
 - Equipment: 12 gear types (14 worn positions) × 5 rarities × tiers (Beginner Lv 1 and 10; archetypes Lv 10–50 in steps of 10) = **1,320** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
+
+## Changes in v28c
+- **Normal monsters drop rare earth shards (NIIQ):** on the five maps whose monsters carry rare earths, a normal monster now drops one shard (chance about 2.5–3 times the old ore chance) and only its Elite drops the full ore, at the old Elite chance. Bosses are unchanged. Full ore from normal kills is 3–4 times as rare (`ITEMS.md`).
+- Map Info (Item Drop) lists the shard and, marked "Elite", the full ore; small chances now show one decimal (2.5% instead of 3%). Offline idle gives shards.
 
 ## Changes in v28b
 - **Rare earth shards (NIIQ):** each of the 15 rare earths is now a **shard** and a **full ore**. Digging finds both; ten shards make one full ore in the AI-Droid (**Combine shards**, new window, no fee, never fails). `DIG` holds `[shard %, full ore %]`; the value per tile is the same as in v28a, finds are 2.5–3 times as frequent (`AI-DROID.md`).

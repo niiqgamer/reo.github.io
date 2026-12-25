@@ -42,9 +42,9 @@ Red circle rules as in `FIELD-GEOSYNCLINE.md`. "Magic" ignores armor and uses MD
 ## 5. Drops
 | Monster | Drops (chance, amount) | Refine Ore |
 |---|---|---|
-| Mirelite | Phosphor Gel 40% ×1–2 · Cerium Ore 8% · Glowmoss Herb 8% | 5% |
-| Bogback | Bog Plate 36% ×1–2 · Praseodymium Ore 5% · Sage Leaf 7% | 6% |
-| Phosphoculus | Phosphor Lens 32% ×1–2 · Europium Ore 2% · Greater Red Potion 5% | 7% |
+| Mirelite | Phosphor Gel 40% ×1–2 · Cerium Shard 25% (Elite: Cerium Ore 12.8%) · Glowmoss Herb 8% | 5% |
+| Bogback | Bog Plate 36% ×1–2 · Praseodymium Shard 15% (Elite: Praseodymium Ore 8%) · Sage Leaf 7% | 6% |
+| Phosphoculus | Phosphor Lens 32% ×1–2 · Europium Shard 6% (Elite: Europium Ore 3.2%) · Greater Red Potion 5% | 7% |
 
 Gear drops use the standard rules (`ITEMS.md` §4). **Digging (provisional, `AI-DROID.md`):** shard / full ore: Cerium 5% / 0.5% · Praseodymium 3% / 0.3% · Europium 1.5% / 0.15% · Terbium 0.8% / 0.1% · Gadolinium 10% / 7% · Refine Ore 0.9%.
 

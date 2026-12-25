@@ -41,9 +41,9 @@ Red circle rules as in `FIELD-GEOSYNCLINE.md`. "Magic" ignores armor and uses MD
 ## 5. Drops
 | Monster | Drops (chance, amount) | Refine Ore |
 |---|---|---|
-| Gale Hound | Gale Fang 40% ×1–2 · Lanthanum Ore 8% · Greater Red Potion 5% | 6% |
-| Lodeback | Lodestone Plate 36% ×1–2 · Neodymium Ore 2.5% · Ember Root 8% | 6% |
-| Stormwraith | Storm Veil 34% ×1–2 · Dysprosium Ore 2.5% · Greater Blue Potion 6% | 7% |
+| Gale Hound | Gale Fang 40% ×1–2 · Lanthanum Shard 25% (Elite: Lanthanum Ore 12.8%) · Greater Red Potion 5% | 6% |
+| Lodeback | Lodestone Plate 36% ×1–2 · Neodymium Shard 8% (Elite: Neodymium Ore 4%) · Ember Root 8% | 6% |
+| Stormwraith | Storm Veil 34% ×1–2 · Dysprosium Shard 8% (Elite: Dysprosium Ore 4%) · Greater Blue Potion 6% | 7% |
 
 Gear drops use the standard rules (`ITEMS.md` §4). **Digging (provisional, `AI-DROID.md`):** shard / full ore: Praseodymium 3% / 0.3% · Neodymium 2.5% / 0.25% · Dysprosium 1.5% / 0.15% · Terbium 0.8% / 0.1% · Gadolinium 10% / 7% · Refine Ore 0.9%.
 

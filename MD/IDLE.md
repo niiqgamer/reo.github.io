@@ -95,7 +95,7 @@ Equipment is kept only if it passes every condition that is set. Filtered drops 
 **Town errand money rules:** each warp costs what the World Map charges (150 Bytes per map passed). Short on the way **to** town: the character walks to town. Short on the way **back**: it stays in town and Idle ends (summary opens). If the errand cannot be done (nothing could be stored, no money for wings) Idle also ends in town. Pressing the Idle button during an errand cancels it.
 
 ### Offline idle (v21)
-Offline rewards use the same settings: Chosen targets limit the monster kinds of that map (empty = all), and the loot filter removes items and gear that would not be picked up. Bosses never count. Potions, skills and errands are not simulated offline.
+Offline rewards use the same settings: Chosen targets limit the monster kinds of that map (empty = all), and the loot filter removes items and gear that would not be picked up. Bosses and Elites never count, so monsters give rare earth shards but no full ore offline (v28c). Potions, skills and errands are not simulated offline.
 
 ### No Arrow arrows (v21f)
 A Ranger with No Arrow pays Bytes per arrow while idling too. The idle summary shows Bytes net of arrows (and the arrow cost in brackets); the Bytes/h rate is net. Offline: the simulator also counts arrows (`killsPerHour` returns `aph`), the reward is income − arrows × cost (shown on its own line in the reward window), and the wallet never drops below 0.

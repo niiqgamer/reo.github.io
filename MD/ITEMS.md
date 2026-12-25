@@ -136,7 +136,7 @@ Failing requirements show ✗ in the details; the Equip button stays disabled. *
 
 ## 4. Drops
 
-Every monster has a loot table (`LOOT`). Elites roll their table at ×1.6 chance and also have a bigger chance for gear. Bosses have fixed extra rewards.
+Every monster has a loot table (`LOOT`). Elites roll their table at ×1.6 chance and also have a bigger chance for gear. **Rare earths (v28c, NIIQ):** a normal monster drops one **shard**, only its Elite drops the full ore; the shard chance is the fifth value of the `LOOT` row and `lootOf(monster, kind)` gives the table that applies. Bosses have fixed extra rewards.
 
 | Source | Typical drops |
 |---|---|
@@ -155,21 +155,21 @@ Every monster has a loot table (`LOOT`). Elites roll their table at ×1.6 chance
 | Cinderling | Cinder Ash, Ember Core, Ember Root |
 | Magmaback | Magma Plate, Lava Glass, Greater Red Potion |
 | Ashen Sentinel | Scorched Relic, Inferno Shard, Aether Dew, Super Red Potion (3%) |
-| Mirelite | Phosphor Gel, Cerium Ore, Glowmoss Herb |
-| Bogback | Bog Plate, Praseodymium Ore, Sage Leaf |
-| Phosphoculus | Phosphor Lens, Europium Ore, Greater Red Potion |
-| Gale Hound | Gale Fang, Lanthanum Ore, Greater Red Potion |
-| Lodeback | Lodestone Plate, Neodymium Ore, Ember Root |
-| Stormwraith | Storm Veil, Dysprosium Ore, Greater Blue Potion |
-| Deepling | Abyssal Ember, Ytterbium Ore, Greater Blue Potion |
-| Drowned Archer | Drowned Bowstring, Dysprosium Ore, Frost Bloom |
-| Trench Sentinel | Trench Rune, Holmium Ore, Aether Dew, Super Red Potion |
-| Scoria Hound | Scoria Fang, Neodymium Ore, Greater Red Potion |
-| Cinderbow Revenant | Revenant Ash, Samarium Ore, Ember Root |
-| Pyroclast Magus | Pyroclast Glyph, Promethium Ore, Greater Blue Potion, Super Blue Potion |
-| Isocrawler | Isotope Shell, Erbium Ore, Greater Red Potion |
-| Half-Life Magus | Half-Life Glyph, Terbium Ore, Super Blue Potion |
-| Promethium Colossus | Gamma Core, Promethium Ore, Lutetium Ore, Super Red Potion |
+| Mirelite | Phosphor Gel, Cerium Shard (Elite: Ore), Glowmoss Herb |
+| Bogback | Bog Plate, Praseodymium Shard (Elite: Ore), Sage Leaf |
+| Phosphoculus | Phosphor Lens, Europium Shard (Elite: Ore), Greater Red Potion |
+| Gale Hound | Gale Fang, Lanthanum Shard (Elite: Ore), Greater Red Potion |
+| Lodeback | Lodestone Plate, Neodymium Shard (Elite: Ore), Ember Root |
+| Stormwraith | Storm Veil, Dysprosium Shard (Elite: Ore), Greater Blue Potion |
+| Deepling | Abyssal Ember, Ytterbium Shard (Elite: Ore), Greater Blue Potion |
+| Drowned Archer | Drowned Bowstring, Dysprosium Shard (Elite: Ore), Frost Bloom |
+| Trench Sentinel | Trench Rune, Holmium Shard (Elite: Ore), Aether Dew, Super Red Potion |
+| Scoria Hound | Scoria Fang, Neodymium Shard (Elite: Ore), Greater Red Potion |
+| Cinderbow Revenant | Revenant Ash, Samarium Shard (Elite: Ore), Ember Root |
+| Pyroclast Magus | Pyroclast Glyph, Promethium Shard (Elite: Ore), Greater Blue Potion, Super Blue Potion |
+| Isocrawler | Isotope Shell, Erbium Shard (Elite: Ore), Greater Red Potion |
+| Half-Life Magus | Half-Life Glyph, Terbium Shard (Elite: Ore), Super Blue Potion |
+| Promethium Colossus | Gamma Core, Promethium Shard (Elite: Ore), Lutetium Shard (Elite: Ore), Super Red Potion |
 | Gadolith (boss) | Crystal Heart (quest), Elite Core ×3, Gadolinium Ore ×5, Refine Ore ×2–4, **2 gear pieces** |
 
 **Refine Ore** drops from every monster (chance 2%–12%, ×3 for Elites). The AI-Droid also digs up Gadolinium Ore, Refine Ore and all 15 rare earths (v28a, chances in `AI-DROID.md`). **Gear** drops: normal 3%, Elite 12%, boss 2 pieces.
@@ -241,7 +241,28 @@ Ashfall drops are in `FIELD-ASHFALL.md` (Lv 41–45 monsters drop tier 40 gear; 
 Drop chances, Refine Ore chances (6–10%) and sources are in `FIELD-GEOSYNCLINE.md` and `FIELD-RUINS.md`. Gear tier: Lv 26–28 monsters drop tier 20, Lv 30+ drop tier 30. These materials are not quest items and have no use yet (crafting is still open).
 
 ## v28a materials (rare earths and the 4 new maps)
-The 15 rare earths (`RE15`) each have a full ore and, since v28b, a **shard** (`<id>_s`, sells for 8% of the ore). Ten shards make one full ore in the AI-Droid. Where to dig them, all prices and pictures: `AI-DROID.md`. Gadolinium Ore and its shard are quest items. Monsters and bosses drop full ore only.
+The 15 rare earths (`RE15`) each have a full ore and, since v28b, a **shard** (`<id>_s`, sells for 8% of the ore). Ten shards make one full ore in the AI-Droid. Where to dig them, all prices and pictures: `AI-DROID.md`. Gadolinium Ore and its shard are quest items. Normal monsters drop shards; Elites and bosses drop full ore (v28c, table below).
+
+| Map | Monster | Rare earth | Normal: shard | Elite: full ore |
+|---|---|---|---|---|
+| Phosphor Mire | Mirelite | Cerium | 25% | 12.8% |
+| Phosphor Mire | Bogback | Praseodymium | 15% | 8% |
+| Phosphor Mire | Phosphoculus | Europium | 6% | 3.2% |
+| Magnetic Highlands | Gale Hound | Lanthanum | 25% | 12.8% |
+| Magnetic Highlands | Lodeback | Neodymium | 8% | 4% |
+| Magnetic Highlands | Stormwraith | Dysprosium | 8% | 4% |
+| Abyssal Trench | Deepling | Ytterbium | 30% | 16% |
+| Abyssal Trench | Drowned Archer | Dysprosium | 25% | 12.8% |
+| Abyssal Trench | Trench Sentinel | Holmium | 25% | 14.4% |
+| Ashfall | Scoria Hound | Neodymium | 35% | 19.2% |
+| Ashfall | Cinderbow Revenant | Samarium | 30% | 16% |
+| Ashfall | Pyroclast Magus | Promethium | 25% | 12.8% |
+| Promethium Hollow | Isocrawler | Erbium | 40% | 25.6% |
+| Promethium Hollow | Half-Life Magus | Terbium | 35% | 20.8% |
+| Promethium Hollow | Promethium Colossus | Promethium | 35% | 19.2% |
+| Promethium Hollow | Promethium Colossus | Lutetium | 15% | 8% |
+
+The Magma Gatekeeper always gives 2–3 each of Promethium, Neodymium and Samarium Ore. Thulium comes from digging only. In the next table, "Dropped by" for a rare earth means the shard from the monster and the ore from its Elite.
 
 | ID | EN / TH | Sell | Dropped by |
 |---|---|---|---|

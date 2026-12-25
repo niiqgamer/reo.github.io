@@ -288,7 +288,7 @@ footer.ft{margin-top:44px;color:var(--muted);font-size:13px;text-align:center}
     <a class="logo" href="#home"><span class="gem"></span><span><b>REO Wiki</b><small>Rare Earth Online</small></span></a>
     <nav class="nav" id="nav"></nav>
     <div class="side-foot">
-      ข้อมูลตามเวอร์ชันเกมล่าสุด (v28b) · รายการที่ยังไม่นิ่งแสดงเป็น <span class="soon">Coming Soon</span>
+      ข้อมูลตามเวอร์ชันเกมล่าสุด (v28c) · รายการที่ยังไม่นิ่งแสดงเป็น <span class="soon">Coming Soon</span>
       <button id="themeBtn" type="button">สลับโหมดสว่าง / มืด</button>
     </div>
   </aside>
@@ -413,37 +413,37 @@ const MONS=[
   note:"โจมตีก่อน (ระยะ 5.5 ช่อง) สัตว์เกราะหินดำมีเส้นลาวา สกิล: พ่นลาวา (Lava Spit) ติดสถานะไฟลวก 4 วินาที"},
  {id:"ashsentinel",n:"Ashen Sentinel",th:"แอชเชนเซนทิเนล",map:"ruins",lv:35,hp:5200,atk:140,hd:24,md:26,as:1.9,exp:[280,179],sc:[35,70],el:"Fire",cnt:19,main:["mat_relic",32],drops:["mat_infernoshard","herb_dew","red_x"],
    note:"โจมตีก่อน (ระยะ 5 ช่อง) ผู้พิทักษ์ซากปรักหักพังที่ไหม้เกรียม สกิล: เสาเพลิงนรก (Inferno Pillar) ติดไฟลวก 6 วินาที และคลื่นเถ้าถ่าน (Ashen Wave) วงใหญ่รอบตัว"},
- {id:"scoriahound",n:"Scoria Hound",th:"สกอเรียฮาวนด์",map:"ashfall",lv:41,hp:9000,atk:312,hd:14,md:14,as:1.2,exp:[327,209],sc:[41,82],el:"Fire",cnt:36,main:["mat_scoria",40],drops:["mat_neodym","red_l"],
+ {id:"scoriahound",n:"Scoria Hound",th:"สกอเรียฮาวนด์",map:"ashfall",lv:41,hp:9000,atk:312,hd:14,md:14,as:1.2,exp:[327,209],sc:[41,82],el:"Fire",cnt:36,main:["mat_scoria",40],drops:["mat_neodym_s","mat_neodym","red_l"],
   note:"โจมตีก่อน (มองเห็น 7 ช่อง) สุนัขหินภูเขาไฟแผงคอลุกเป็นไฟ เร็วที่สุดในแมพ (วิ่งไล่เร็วกว่าผู้เล่น) มาเป็นฝูงใหญ่ สกิล: กระโจนหินหลอม (Molten Pounce) ATK ×1.4 ติดไฟลวก 4 วินาที"},
- {id:"cinderbow",n:"Cinderbow Revenant",th:"ซินเดอร์โบว์ เรเวแนนต์",map:"ashfall",lv:43,hp:12000,atk:366,hd:18,md:20,as:1.5,exp:[474,303],sc:[43,86],el:"Fire",cnt:30,main:["mat_revash",38],drops:["mat_samar","herb_ember"],
+ {id:"cinderbow",n:"Cinderbow Revenant",th:"ซินเดอร์โบว์ เรเวแนนต์",map:"ashfall",lv:43,hp:12000,atk:366,hd:18,md:20,as:1.5,exp:[474,303],sc:[43,86],el:"Fire",cnt:30,main:["mat_revash",38],drops:["mat_samar_s","mat_samar","herb_ember"],
   note:"โจมตีก่อน (มองเห็น 8 ช่อง) โครงกระดูกนักธนูแห่งพรอมีเธีย <b>ยิงไกล 7 ช่อง</b> ด้วยลูกธนูไฟ ไม่ต้องเดินเข้ามาประชิด สกิล: ห่าธนูเถ้าถ่าน (Cinder Volley) วง 2.4 ช่อง ระยะ 9 ช่อง ATK ×1.6 ติดไฟลวก"},
- {id:"pyromagus",n:"Pyroclast Magus",th:"ไพโรคลาสต์ เมกัส",map:"ashfall",lv:45,hp:15600,atk:420,hd:20,md:36,as:2,exp:[666,426],sc:[45,90],el:"Fire",cnt:23,main:["mat_pyroglyph",34],drops:["mat_prometh","blue_l","blue_x"],
+ {id:"pyromagus",n:"Pyroclast Magus",th:"ไพโรคลาสต์ เมกัส",map:"ashfall",lv:45,hp:15600,atk:420,hd:20,md:36,as:2,exp:[666,426],sc:[45,90],el:"Fire",cnt:23,main:["mat_pyroglyph",34],drops:["mat_prometh_s","mat_prometh","blue_l","blue_x"],
   note:"โจมตีก่อน (มองเห็น 6.5 ช่อง) นักเวทแห่งพรอมีเธีย <b>ยิงลูกแก้วลาวาเป็นเวท 6 ช่อง: ไม่มีพลาด เกราะกันไม่ได้ ใช้ MDEF</b> สกิล: อุกกาบาตเพลิง (Meteor Fall) วง 3 ช่อง ATK ×2.4 + ไฟลวก 6 วิ และระเบิดปะทุ (Eruption Nova) วง 4.6 ช่องรอบตัว ATK ×2.0 ทั้งสองเป็นเวท"},
  {id:"magmagk",n:"Magma Gatekeeper",th:"แมกมา เกทคีปเปอร์ ผู้เฝ้าประตูปล่องภูเขาไฟ",map:"ashfall",lv:55,hp:120000,atk:560,hd:32,md:30,as:2.4,exp:[27628,17682],sc:[165,275],el:"Fire",cnt:0,boss:true,main:["mat_calheart",100],drops:["mat_prometh","mat_neodym","mat_samar","mat_core","refine_ore"],
   note:"ยักษ์หินออบซิเดียนที่มีแกนลาวาเรืองแสงกลางอก ถือโล่ประตูลูกกรงที่สลักตราผนึก เฝ้าประตูปล่องภูเขาไฟปลายถนนทางใต้ ใหญ่กว่ามอนสเตอร์ทั่วไป 2.3 เท่า"},
- {id:"mirelite",n:"Mirelite",th:"ไมร์ไลต์",map:"mire",lv:16,hp:1050,atk:62,hd:8,md:20,as:1.5,exp:[47,30],sc:[16,32],el:"Water",cnt:33,main:["mat_phosgel",40],drops:["mat_ceri","herb_glow"],
+ {id:"mirelite",n:"Mirelite",th:"ไมร์ไลต์",map:"mire",lv:16,hp:1050,atk:62,hd:8,md:20,as:1.5,exp:[47,30],sc:[16,32],el:"Water",cnt:33,main:["mat_phosgel",40],drops:["mat_ceri_s","mat_ceri","herb_glow"],
   note:"เจลลี่เรืองแสงสีเขียวที่ดื่มแสงของบึงมานาน อ่อนที่สุดในแมพ สกิล: สปอร์ระเบิด (Spore Burst) วงแดงใต้เท้าผู้เล่น"},
- {id:"bogback",n:"Bogback",th:"บ็อกแบ็ค",map:"mire",lv:18,hp:1300,atk:68,hd:26,md:8,as:1.5,exp:[59,38],sc:[18,36],el:"Earth",cnt:26,main:["mat_bogshell",36],drops:["mat_prase","herb_sage"],
+ {id:"bogback",n:"Bogback",th:"บ็อกแบ็ค",map:"mire",lv:18,hp:1300,atk:68,hd:26,md:8,as:1.5,exp:[59,38],sc:[18,36],el:"Earth",cnt:26,main:["mat_bogshell",36],drops:["mat_prase_s","mat_prase","herb_sage"],
   note:"สัตว์หลังคริสตัลสีชมพู เกราะหนา (Hard DEF 26%) สกิล: หมุนโคลน (Mud Spin) วงรอบตัว โดนแล้วเดินช้าลง 3 วินาที"},
- {id:"phosphoculus",n:"Phosphoculus",th:"ฟอสฟอคูลัส",map:"mire",lv:20,hp:1600,atk:74,hd:12,md:34,as:1.7,exp:[83,53],sc:[20,40],el:"Wind",cnt:19,main:["mat_phoslens",32],drops:["mat_europ","red_l"],
+ {id:"phosphoculus",n:"Phosphoculus",th:"ฟอสฟอคูลัส",map:"mire",lv:20,hp:1600,atk:74,hd:12,md:34,as:1.7,exp:[83,53],sc:[20,40],el:"Wind",cnt:19,main:["mat_phoslens",32],drops:["mat_europ_s","mat_europ","red_l"],
   note:"โจมตีก่อน (ระยะ 4 ช่อง) ดวงตายักษ์ทางเหนือของบึง ต้านเวทสูง (MDEF 34%) สกิล: แสงฟอสเฟอร์ (Phosphor Flare)"},
- {id:"galehound",n:"Gale Hound",th:"เกลฮาวนด์",map:"highland",lv:21,hp:1550,atk:70,hd:10,md:10,as:1.3,exp:[66,42],sc:[21,42],el:"Wind",cnt:30,main:["mat_galefang",40],drops:["mat_lanth","red_l"],
+ {id:"galehound",n:"Gale Hound",th:"เกลฮาวนด์",map:"highland",lv:21,hp:1550,atk:70,hd:10,md:10,as:1.3,exp:[66,42],sc:[21,42],el:"Wind",cnt:30,main:["mat_galefang",40],drops:["mat_lanth_s","mat_lanth","red_l"],
   note:"โจมตีก่อน (ระยะ 5 ช่อง) สุนัขสายลมที่เร็วที่สุดในแมพ สกิล: กระโจนพายุ (Gale Pounce) วงแดงเตือนแค่ 0.8 วินาที"},
- {id:"lodeback",n:"Lodeback",th:"โหลดแบ็ค",map:"highland",lv:23,hp:1850,atk:76,hd:28,md:8,as:1.6,exp:[92,59],sc:[23,46],el:"Earth",cnt:26,main:["mat_lodeplate",36],drops:["mat_neodym","herb_ember"],
+ {id:"lodeback",n:"Lodeback",th:"โหลดแบ็ค",map:"highland",lv:23,hp:1850,atk:76,hd:28,md:8,as:1.6,exp:[92,59],sc:[23,46],el:"Earth",cnt:26,main:["mat_lodeplate",36],drops:["mat_neodym_s","mat_neodym","herb_ember"],
   note:"โจมตีก่อน (ระยะ 4.5 ช่อง) สัตว์เกราะแม่เหล็ก แข็งที่สุดในแมพ (Hard DEF 28%) สกิล: คลื่นแม่เหล็ก (Magnet Pulse) วงรอบตัว"},
- {id:"stormwraith",n:"Stormwraith",th:"สตอร์มเรธ",map:"highland",lv:25,hp:1950,atk:78,hd:8,md:26,as:1.7,exp:[126,80],sc:[25,50],el:"Wind",cnt:19,main:["mat_stormveil",34],drops:["mat_dyspro","blue_l"],
+ {id:"stormwraith",n:"Stormwraith",th:"สตอร์มเรธ",map:"highland",lv:25,hp:1950,atk:78,hd:8,md:26,as:1.7,exp:[126,80],sc:[25,50],el:"Wind",cnt:19,main:["mat_stormveil",34],drops:["mat_dyspro_s","mat_dyspro","blue_l"],
   note:"โจมตีก่อน (ระยะ 5.5 ช่อง) วิญญาณพายุสีทองทางเหนือของเขา สกิล: เรียกสายฟ้า (Storm Call)"},
- {id:"deepling",n:"Deepling",th:"ดีปลิง",map:"abyss",lv:36,hp:5400,atk:160,hd:10,md:22,as:1.4,exp:[211,135],sc:[36,72],el:"Water",cnt:30,main:["mat_abyssember",40],drops:["mat_ytterb","blue_l"],
+ {id:"deepling",n:"Deepling",th:"ดีปลิง",map:"abyss",lv:36,hp:5400,atk:160,hd:10,md:22,as:1.4,exp:[211,135],sc:[36,72],el:"Water",cnt:30,main:["mat_abyssember",40],drops:["mat_ytterb_s","mat_ytterb","blue_l"],
   note:"โจมตีก่อน (ระยะ 6.5 ช่อง) ภูตไฟเย็นจากก้นทะเล ตัวเล็กและเร็ว สกิล: ระเบิดก้นเหว (Abyss Burst) เดินช้าลง 3 วินาที"},
- {id:"drownbow",n:"Drowned Archer",th:"ดราวน์ อาร์เชอร์",map:"abyss",lv:38,hp:6400,atk:185,hd:16,md:20,as:1.6,exp:[275,176],sc:[38,76],el:"Water",cnt:26,main:["mat_drownstring",38],drops:["mat_dyspro","herb_frost"],
+ {id:"drownbow",n:"Drowned Archer",th:"ดราวน์ อาร์เชอร์",map:"abyss",lv:38,hp:6400,atk:185,hd:16,md:20,as:1.6,exp:[275,176],sc:[38,76],el:"Water",cnt:26,main:["mat_drownstring",38],drops:["mat_dyspro_s","mat_dyspro","herb_frost"],
   note:"โจมตีก่อน (ระยะ 7 ช่อง) นักธนูแห่งนครที่จม <b>ยิงไกล 6 ช่อง</b> สกิล: ห่าธนูสายน้ำ (Tide Volley)"},
- {id:"trenchsentinel",n:"Trench Sentinel",th:"เทรนช์ เซนทิเนล",map:"abyss",lv:40,hp:7800,atk:215,hd:26,md:28,as:1.9,exp:[405,259],sc:[40,80],el:"Water",cnt:19,main:["mat_trenchrune",34],drops:["mat_holm","herb_dew","red_x"],
+ {id:"trenchsentinel",n:"Trench Sentinel",th:"เทรนช์ เซนทิเนล",map:"abyss",lv:40,hp:7800,atk:215,hd:26,md:28,as:1.9,exp:[405,259],sc:[40,80],el:"Water",cnt:19,main:["mat_trenchrune",34],drops:["mat_holm_s","mat_holm","herb_dew","red_x"],
   note:"โจมตีก่อน (ระยะ 5.5 ช่อง) ผู้พิทักษ์ร่องลึก แกร่งที่สุดในแมพ สกิล: คลื่นร่องลึก (Trench Wave) เดินช้าลง 4 วินาที และแรงดันบดขยี้ (Crushing Pressure) วงใหญ่รอบตัว"},
- {id:"isocrawler",n:"Isocrawler",th:"ไอโซครอว์เลอร์",map:"hollow",lv:46,hp:17500,atk:440,hd:24,md:16,as:1.5,exp:[504,323],sc:[46,92],el:"Earth",cnt:36,main:["mat_isoshell",40],drops:["mat_erbium","red_l"],
+ {id:"isocrawler",n:"Isocrawler",th:"ไอโซครอว์เลอร์",map:"hollow",lv:46,hp:17500,atk:440,hd:24,md:16,as:1.5,exp:[504,323],sc:[46,92],el:"Earth",cnt:36,main:["mat_isoshell",40],drops:["mat_erbium_s","mat_erbium","red_l"],
   note:"โจมตีก่อน (ระยะ 6.5 ช่อง) สัตว์หลังเปลือกกัมมันตรังสี สกิล: ไอโซโทประเบิด (Isotope Burst)"},
- {id:"halfmagus",n:"Half-Life Magus",th:"ฮาล์ฟไลฟ์ เมกัส",map:"hollow",lv:48,hp:20500,atk:470,hd:20,md:36,as:2,exp:[665,426],sc:[48,96],el:"Wind",cnt:30,main:["mat_halfglyph",36],drops:["mat_terb","blue_x"],
+ {id:"halfmagus",n:"Half-Life Magus",th:"ฮาล์ฟไลฟ์ เมกัส",map:"hollow",lv:48,hp:20500,atk:470,hd:20,md:36,as:2,exp:[665,426],sc:[48,96],el:"Wind",cnt:30,main:["mat_halfglyph",36],drops:["mat_terb_s","mat_terb","blue_x"],
   note:"โจมตีก่อน (ระยะ 6.5 ช่อง) นักเวทครึ่งชีวิต <b>ยิงเวทไกล 6 ช่อง: ไม่มีพลาด เกราะกันไม่ได้ ใช้ MDEF</b> สกิล: ลำแสงสลายตัว (Decay Ray) ติดไฟลวก 5 วินาที และโนวาครึ่งชีวิต (Half-Life Nova) วงใหญ่รอบตัว"},
- {id:"promcolossus",n:"Promethium Colossus",th:"โพรมีเทียม โคลอสซัส",map:"hollow",lv:50,hp:26000,atk:520,hd:30,md:22,as:2.2,exp:[988,633],sc:[50,100],el:"Earth",cnt:23,main:["mat_gammacore",34],drops:["mat_prometh","mat_lutet","red_x"],
+ {id:"promcolossus",n:"Promethium Colossus",th:"โพรมีเทียม โคลอสซัส",map:"hollow",lv:50,hp:26000,atk:520,hd:30,md:22,as:2.2,exp:[988,633],sc:[50,100],el:"Earth",cnt:23,main:["mat_gammacore",34],drops:["mat_prometh_s","mat_prometh","mat_lutet_s","mat_lutet","red_x"],
   note:"โจมตีก่อน (ระยะ 5.5 ช่อง) ยักษ์หินโพรมีเทียม แกร่งที่สุดในบรรดามอนสเตอร์ทั่วไป (HP 26,000) สกิล: ทุบแกมมา (Gamma Slam) และฝนคริสตัล (Crystal Rain)"},
 ];
 MONS.sort((a,b)=>a.lv-b.lv);
@@ -460,6 +460,9 @@ for(const k of RE15){const ms=Object.keys(DIG).filter(m=>DIG[m][k]),add=(id,l)=>
   add(k,[at(1),"AI-Droid รวมเศษแร่ 10 ชิ้น"]);add(k+"_s",[at(0)])}
 const itemKind=id=>ITEMS[id].q?"quest":ITEMS[id].t==="use"?"consumable":"material";
 const KIND_TH={consumable:"Consumable",material:"Material",quest:"Quest item"};
+/* v28c: % of the rare earth drops. A normal monster drops the shard, its Elite the full ore */
+const RARE_DROP={mirelite:{mat_ceri_s:"25%",mat_ceri:"Elite 12.8%"},bogback:{mat_prase_s:"15%",mat_prase:"Elite 8%"},phosphoculus:{mat_europ_s:"6%",mat_europ:"Elite 3.2%"},galehound:{mat_lanth_s:"25%",mat_lanth:"Elite 12.8%"},lodeback:{mat_neodym_s:"8%",mat_neodym:"Elite 4%"},stormwraith:{mat_dyspro_s:"8%",mat_dyspro:"Elite 4%"},deepling:{mat_ytterb_s:"30%",mat_ytterb:"Elite 16%"},drownbow:{mat_dyspro_s:"25%",mat_dyspro:"Elite 12.8%"},trenchsentinel:{mat_holm_s:"25%",mat_holm:"Elite 14.4%"},scoriahound:{mat_neodym_s:"35%",mat_neodym:"Elite 19.2%"},cinderbow:{mat_samar_s:"30%",mat_samar:"Elite 16%"},pyromagus:{mat_prometh_s:"25%",mat_prometh:"Elite 12.8%"},isocrawler:{mat_erbium_s:"40%",mat_erbium:"Elite 25.6%"},halfmagus:{mat_terb_s:"35%",mat_terb:"Elite 20.8%"},promcolossus:{mat_prometh_s:"35%",mat_prometh:"Elite 19.2%",mat_lutet_s:"15%",mat_lutet:"Elite 8%"}};
+const rareTag=(m,id)=>RARE_DROP[m]&&RARE_DROP[m][id]||"";
 const dropMons=id=>MONS.filter(m=>m.main[0]===id||m.drops.includes(id)).map(m=>m.id);
 
 /* archetypes */
@@ -549,7 +552,7 @@ function monModal(id){
     <dt>EXP (Base / Job)</dt><dd>${fmt(m.exp[0]*5)} / ${fmt(m.exp[1]*5)}</dd><dt>Byte</dt><dd>${fmt((m.lv+2)*3)}–${fmt((m.lv+2)*5)}</dd>
     <dt>ดรอป</dt><dd>วัตถุดิบประจำชนิด ×3 แน่นอน · Elite Core 35%</dd></dl>`;
   const wk=WEAK[m.el];
-  const drops=[m.main[0],...m.drops].map((d,i)=>`<button class="mchip" data-item="${d}" type="button"><span class="cell" style="width:36px;height:36px;border-radius:9px;border-width:1.5px">${ITEMS[d].svg.replace("<svg ",'<svg style="width:28px;height:28px" ')}</span><span>${esc(ITEMS[d].n[0])}${i===0?` <b style="color:var(--goldtext)">${m.main[1]}%</b>`:""}</span></button>`).join("");
+  const drops=[m.main[0],...m.drops].map((d,i)=>`<button class="mchip" data-item="${d}" type="button"><span class="cell" style="width:36px;height:36px;border-radius:9px;border-width:1.5px">${ITEMS[d].svg.replace("<svg ",'<svg style="width:28px;height:28px" ')}</span><span>${esc(ITEMS[d].n[0])}${i===0?` <b style="color:var(--goldtext)">${m.main[1]}%</b>`:rareTag(id,d)?` <b style="color:var(--goldtext)">${rareTag(id,d)}</b>`:""}</span></button>`).join("");
   openModal(`<div class="mhead" style="--glow:${el.c}"><div class="art"><img src="${monImg(id)}" alt="${esc(m.n)}"></div>
     <div><div class="chip" style="background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.3)">${m.boss?"BOSS":"Lv "+m.lv}</div><h3 style="margin-top:6px">${esc(m.n)}</h3><div class="th">${esc(m.th)}</div></div>
     <button class="mclose" data-close type="button" aria-label="ปิด">✕</button></div>
@@ -566,8 +569,8 @@ function monModal(id){
 function itemModal(id){
   const it=ITEMS[id],k=itemKind(id);
   const src=[...dropMons(id).map(x=>x),...[]];
-  const monChips=src.map(x=>`<button class="mchip" data-mon="${x}" type="button"><img src="${monImg(x)}" alt=""><span>${monById(x).n}</span></button>`).join("");
-  const extra=(EXTRA_SRC[id]||[]).map(s=>`<span class="chip">${esc(s)}</span>`).join(" ");
+  const monChips=src.map(x=>`<button class="mchip" data-mon="${x}" type="button"><img src="${monImg(x)}" alt=""><span>${monById(x).n}${rareTag(x,id)?` <b style="color:var(--goldtext)">${rareTag(x,id)}</b>`:""}</span></button>`).join("");
+  const extra=(EXTRA_SRC[id]||[]).map(s=>`<span class="chip" style="white-space:normal;line-height:1.5;max-width:100%">${esc(s)}</span>`).join(" ");
   openModal(`<div class="mhead"><div class="cell lg ${k==="quest"?"q":""}">${it.svg}</div><div><div class="chip" style="background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.3)">${KIND_TH[k]}</div>
     <h3 style="margin-top:6px">${esc(it.n[0])}</h3><div class="th">${esc(it.n[1])}</div></div><button class="mclose" data-close type="button" aria-label="ปิด">✕</button></div>
     <div class="mbody"><p style="margin-top:0">${esc(it.d[1])}</p><p class="muted" style="margin-top:-6px">${esc(it.d[0])}</p>
