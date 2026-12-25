@@ -31,7 +31,7 @@
 | Map Info | description, recommended CP, monster levels, monster count (+ Elites), boss, connected maps |
 | Monster | name, level, element, HP, EXP (Base / Job), Byte range; aggressive monsters also show Fast (speed ≥ 2), Ranged / Magic with range, and their skills; Elite note |
 | Boss | level, HP, element, EXP, Bytes, respawn, mechanics text, reward list (per boss: its heart item, its fixed drops, gear of its tier) |
-| Item Drop | per monster: each drop with its chance, Refine Ore chance; equipment tier and chance; **digging (v28a):** every ore of the map with its symbol, atomic number and % per tile (`DIG`) |
+| Item Drop | per monster: each drop with its chance, Refine Ore chance; equipment tier and chance; **digging (v28b):** every shard and full ore of the map with its picture, full name and % per tile (`DIG`) |
 | Quests | quests for that map (hunts, Elite hunt, boss hunt; in Town the main quest), with status or an Accept button |
 
 An unvisited map shows only a lock message. No info and no teleport.

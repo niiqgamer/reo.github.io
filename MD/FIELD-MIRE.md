@@ -46,7 +46,7 @@ Red circle rules as in `FIELD-GEOSYNCLINE.md`. "Magic" ignores armor and uses MD
 | Bogback | Bog Plate 36% ×1–2 · Praseodymium Ore 5% · Sage Leaf 7% | 6% |
 | Phosphoculus | Phosphor Lens 32% ×1–2 · Europium Ore 2% · Greater Red Potion 5% | 7% |
 
-Gear drops use the standard rules (`ITEMS.md` §4). **Digging (provisional, `AI-DROID.md`):** Ce 1% · Pr 0.6% · Eu 0.3% · Tb 0.15% · Refine Ore 0.9% · Gadolinium Ore 8%.
+Gear drops use the standard rules (`ITEMS.md` §4). **Digging (provisional, `AI-DROID.md`):** shard / full ore: Cerium 5% / 0.5% · Praseodymium 3% / 0.3% · Europium 1.5% / 0.15% · Terbium 0.8% / 0.1% · Gadolinium 10% / 7% · Refine Ore 0.9%.
 
 ### New items
 | ID | EN / TH | Sell | Source |

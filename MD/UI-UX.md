@@ -43,7 +43,7 @@
 | Component | Contents |
 |---|---|
 | Player card | Portrait (no Lv badge since v27g), name, then one line with **tier, class/job name, Level** and **Job Lv** at the right end, HP / SP bars, CP, Bytes. Portrait layout: Level and Job Lv take a line of their own. **v27g:** the EXP bars are under the hotkey slots |
-| Wallet | Bytes, Tokens, Lanthanum with icons (see `ECONOMY.md`) |
+| Wallet | Bytes and Tokens with icons (see `ECONOMY.md`) |
 | CP | Shown on player card or character window |
 | Idle panel | Auto-hunt switch, session time, defeated count, EXP/h, materials/h, claim offline rewards |
 | Map banner | Subtitle, map name, coordinates, channel, online count |
@@ -210,7 +210,7 @@ Every earlier feature is still there; Status is where the old right-hand panel w
 
 - **Navigation bar removed** from every window (it was repeated and used too much space). Windows are a little shorter.
 - **Character opens alone** (Equipment). **Status** has its own button in the menu, right after Character. The menu is a **3 × 3** grid on desktop; phones keep one bar with 9 buttons.
-- **Player card:** a bottom row with the **CP island on the left** and **Bytes on the right** (for example `CP 18,894` and `578,568 Bytes`). The full wallet (Bytes, Tokens, Lanthanum) moved to the **Equipment window, under the Title row**. **(v19.2: the wallet row is removed from the Character window, see §17.)**
+- **Player card:** a bottom row with the **CP island on the left** and **Bytes on the right** (for example `CP 18,894` and `578,568 Bytes`). The full wallet moved to the **Equipment window, under the Title row**. **(v19.2: the wallet row is removed from the Character window, see §17.)**
 - **Idle button:** the same size as a hotbar slot (46 px; 44 on phones), **gold** with a glint sweeping across it. It shows `IDLE` or `IDLING` and a spinning ring while on (**v19.1:** the ring is replaced by four circling arrows, and the button now sits inside the hotbar panel, see §16). The **settings gear is a small badge** on its top-right corner. Idle Summary and Idle Settings are unchanged.
 - ~~**Status bar:** one row, top right~~ **Replaced in v18.3** by four status islands beside the minimap (see §13). The 30 second expand and collapse is gone.
 - **Minimap:** zoom buttons have no text (tooltip only). The **World Map button** is in the **top-right corner** of the map frame (the Return to town button stays at the bottom left).
@@ -377,7 +377,7 @@ These three windows, and the **Item Detail** window that opens from them, now us
 - The character stands on a soft blue platform (no navy disc). The round Style button is gone (the Costume tab does the same).
 - **Combat Point box** under the character: blue header `COMBAT POINT (CP)`, big dark number on white.
 - Two grey rows at the bottom: **NO TITLE** and **NO GUILD**, each with a blue **SOON** pill (tapping shows a "coming soon" toast).
-- **Removed:** the face portrait in the name bar and the wallet row (Bytes, Tokens, Lanthanum). Bytes is still on the player card; Tokens and Lanthanum are in the Shop.
+- **Removed:** the face portrait in the name bar and the wallet row. Bytes is still on the player card; Tokens are in the Shop.
 
 **Status (440 px wide)**
 - **ID card:** the character's head and shoulders (drawn live) on the left; on the right blue pills for **Name**, **Level | Job** (`99 | 50`), **Archetype** (icon + name), **Class** (`No Class`), **Job** (`No Job`). At C0 the Archetype pill is grey `No Archetype`; once Job Lv 10 is reached it becomes a gold **Archetype Trial** button (same action as the old trial button).
@@ -871,3 +871,7 @@ In landscape the menu pages no longer open as separate windows. They open on one
 - **Dodge and Idle** (`#actC`) stand to the right of the panel, level with the bottom row (portrait: Dodge above Idle; phone landscape: Dodge stays at the left thumb).
 - **Bar height** is published as `--hbh` on `#stage` (a `ResizeObserver` on `#hotWrap`). Anything placed above the bar must use it, never a fixed number: today the NPC dialog, the status bar, the tablet, and in portrait the chat, the monster panel and the announcement.
 - **Open chat** in wide landscape narrows (360 → 280 px) so it does not slide under the bar.
+
+## v28b: combine shards window
+- `WIN.fuse` (460 × 600, opened from the AI-Droid menu): a note and **Combine all** on top, then 15 rows: shard picture, arrow, full ore picture, name, a bar with the count out of 10, full ores owned, and a **Combine ×n** button (44 px high). Kinds the player has none of are dimmed. The list is swiped like every other list.
+- **Windows stay above the status islands** (FPS, ping, online, time) on every landscape screen, not only on phones: the islands used to cover window buttons and swallow the clicks (`.L #wins`).

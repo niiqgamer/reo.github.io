@@ -45,7 +45,7 @@ Red circle rules as in `FIELD-GEOSYNCLINE.md`. "Magic" ignores armor and uses MD
 | Lodeback | Lodestone Plate 36% ×1–2 · Neodymium Ore 2.5% · Ember Root 8% | 6% |
 | Stormwraith | Storm Veil 34% ×1–2 · Dysprosium Ore 2.5% · Greater Blue Potion 6% | 7% |
 
-Gear drops use the standard rules (`ITEMS.md` §4). **Digging (provisional, `AI-DROID.md`):** Pr 0.6% · Nd 0.5% · Dy 0.3% · Tb 0.15% · Refine Ore 0.9% · Gadolinium Ore 8%.
+Gear drops use the standard rules (`ITEMS.md` §4). **Digging (provisional, `AI-DROID.md`):** shard / full ore: Praseodymium 3% / 0.3% · Neodymium 2.5% / 0.25% · Dysprosium 1.5% / 0.15% · Terbium 0.8% / 0.1% · Gadolinium 10% / 7% · Refine Ore 0.9%.
 
 ### New items
 | ID | EN / TH | Sell | Source |

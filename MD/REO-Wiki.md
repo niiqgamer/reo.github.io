@@ -1,7 +1,7 @@
 # REO Wiki — Rare Earth Online
 
 > เกม MMORPG ผสม Idle บนเบราว์เซอร์ สไตล์ 2.5D อนิเมะ · เริ่มต้นที่เมือง **Gadolinium (แกโดลิเนียม)**  
-> ข้อมูลตามเกมเวอร์ชัน v28a · สิ่งที่ยังไม่นิ่งแสดงเป็น *Coming Soon* · เวอร์ชัน HTML มีช่องค้นหาและหน้าต่างรายละเอียดแบบโต้ตอบ
+> ข้อมูลตามเกมเวอร์ชัน v28b · สิ่งที่ยังไม่นิ่งแสดงเป็น *Coming Soon* · เวอร์ชัน HTML มีช่องค้นหาและหน้าต่างรายละเอียดแบบโต้ตอบ
 
 ## สารบัญ
 1. [แนะนำเกมเบื้องต้น](#1-แนะนำเกมเบื้องต้น)
@@ -64,8 +64,7 @@ REO คือเกม MMORPG ผสมระบบ Idle บนเบราว�
 | สกุล | ประเภท | ซื้อขายได้ | ใช้ทำอะไร |
 |---|---|---|---|
 | Byte (B) | เงินทั่วไป มอนสเตอร์ทุกตัวดรอป (ตัวปกติ เลเวล × 1–2 · Elite และบอส เลเวล × 3–5) | ได้ | ร้านค้า ค่าตีบวก ค่าวาร์ป |
-| Token (T) | แคชที่หาได้จากการเล่น | ไม่ได้ | ร้านค้าเฉพาะ เช่น ขยายช่องเก็บของ |
-| Lanthanum (La) | แคชพรีเมียม | ได้ | ร้านพรีเมียม · วิธีได้มา *Coming Soon* |
+| Token (T) | เงินพรีเมียม (ได้จากการเล่นด้วย) | ไม่ได้ | Cash Shop เช่น คอสตูม แพ็กขยายช่องเก็บของ |
 
 ### ระบบ Idle
 - ทุกคนเริ่ม/หยุด Idle ได้ทุกเมื่อ เปิดเกมอยู่ได้ 100%
@@ -404,22 +403,22 @@ Beginner มีสกิลเดียวคือ **Basic Skill** 10 เลเ
 - **มอนสเตอร์:** Isocrawler, Half-Life Magus, Promethium Colossus
 
 ### ขุดแร่ด้วย AI-Droid: แร่หายาก 15 ชนิด
-โอกาสต่อการขุด 1 ช่อง (ไม่เกิน 1 ชิ้นต่อช่อง) ตัวเลขยังเป็นค่าเบื้องต้น
+โอกาสต่อการขุด 1 ช่อง (ไม่เกิน 1 ชิ้นต่อช่อง) เขียนเป็น **เศษแร่ / แร่เต็ม** ตัวเลขยังเป็นค่าเบื้องต้น
 
-| แมพ | แร่หายาก | Refine Ore | Gadolinium Ore |
+| แมพ | แร่หายาก (เศษแร่ / แร่เต็ม) | แกโดลิเนียม | Refine Ore |
 |---|---|---|---|
-| Field 01 | Ce 1% · La 0.5% | 0.8% | 8% |
-| Field 02 | Ce 1.2% · La 0.8% · Pr 0.3% | 0.8% | 8% |
-| Field 03 | Ce 1% · La 1% · Pr 0.5% · Nd 0.15% | 0.8% | 8% |
-| Phosphor Mire | Ce 1% · Pr 0.6% · Eu 0.3% · Tb 0.15% | 0.9% | 8% |
-| Magnetic Highlands | Pr 0.6% · Nd 0.5% · Dy 0.3% · Tb 0.15% | 0.9% | 8% |
-| Geosyncline | Nd 0.5% · Er 0.5% · Yb 0.4% · Ho 0.15% | 1% | 8% |
-| Ruins | Sm 0.6% · Er 0.5% · Nd 0.5% · Dy 0.3% | 1.1% | 8% |
-| Abyssal Trench | Dy 0.5% · Er 0.5% · Yb 0.5% · Ho 0.3% · Tm 0.2% · Lu 0.1% | 1.2% | 8% |
-| Ashfall | Nd 0.8% · Sm 0.6% · Pm 0.4% · Eu 0.3% | 1.3% | 8% |
-| Promethium Hollow | Pm 0.8% · Eu 0.5% · Sm 0.5% · Tb 0.5% · Ho 0.5% · Tm 0.5% · Lu 0.5% | 1.4% | 8% |
+| Field 01 | ซีเรียม 5% / 0.5% · แลนทานัม 2.5% / 0.25% | 10% / 7% | 0.8% |
+| Field 02 | ซีเรียม 6% / 0.6% · แลนทานัม 4% / 0.4% · เพรซีโอดิเมียม 1.5% / 0.15% | 10% / 7% | 0.8% |
+| Field 03 | ซีเรียม 5% / 0.5% · แลนทานัม 5% / 0.5% · เพรซีโอดิเมียม 2.5% / 0.25% · นีโอดิเมียม 0.8% / 0.1% | 10% / 7% | 0.8% |
+| Phosphor Mire | ซีเรียม 5% / 0.5% · เพรซีโอดิเมียม 3% / 0.3% · ยูโรเพียม 1.5% / 0.15% · เทอร์เบียม 0.8% / 0.1% | 10% / 7% | 0.9% |
+| Magnetic Highlands | เพรซีโอดิเมียม 3% / 0.3% · นีโอดิเมียม 2.5% / 0.25% · ดิสโพรเซียม 1.5% / 0.15% · เทอร์เบียม 0.8% / 0.1% | 10% / 7% | 0.9% |
+| Geosyncline | นีโอดิเมียม 2.5% / 0.25% · เออร์เบียม 2.5% / 0.25% · อิตเทอร์เบียม 2% / 0.2% · โฮลเมียม 0.8% / 0.1% | 10% / 7% | 1% |
+| Ruins | ซาแมเรียม 3% / 0.3% · เออร์เบียม 2.5% / 0.25% · นีโอดิเมียม 2.5% / 0.25% · ดิสโพรเซียม 1.5% / 0.15% | 10% / 7% | 1.1% |
+| Abyssal Trench | ดิสโพรเซียม 2.5% / 0.25% · เออร์เบียม 2.5% / 0.25% · อิตเทอร์เบียม 2.5% / 0.25% · โฮลเมียม 1.5% / 0.15% · ทูเลียม 1% / 0.1% · ลูทีเทียม 0.5% / 0.05% | 10% / 7% | 1.2% |
+| Ashfall | นีโอดิเมียม 4% / 0.4% · ซาแมเรียม 3% / 0.3% · โพรมีเทียม 2% / 0.2% · ยูโรเพียม 1.5% / 0.15% | 10% / 7% | 1.3% |
+| Promethium Hollow | โพรมีเทียม 4% / 0.4% · ยูโรเพียม 2.5% / 0.25% · ซาแมเรียม 2.5% / 0.25% · เทอร์เบียม 2.5% / 0.25% · โฮลเมียม 2.5% / 0.25% · ทูเลียม 2.5% / 0.25% · ลูทีเทียม 2.5% / 0.25% | 10% / 7% | 1.4% |
 
-La = แร่แลนทานัม · Ce = แร่ซีเรียม · Pr = แร่เพรซีโอดิเมียม · Nd = แร่นีโอดิเมียม · Pm = แร่โพรมีเทียม · Sm = แร่ซาแมเรียม · Eu = แร่ยูโรเพียม · Gd = แร่แกโดลิเนียม · Tb = แร่เทอร์เบียม · Dy = แร่ดิสโพรเซียม · Ho = แร่โฮลเมียม · Er = แร่เออร์เบียม · Tm = แร่ทูเลียม · Yb = แร่อิตเทอร์เบียม · Lu = แร่ลูทีเทียม
+**รวมเศษแร่:** คลิกขวา (มือถือกดค้าง) ที่ AI-Droid → *รวมเศษแร่* เศษแร่ชนิดเดียวกัน 10 ชิ้น = แร่เต็ม 1 ก้อน ทำได้ทุกที่ ไม่เสียค่าใช้จ่ายและไม่มีพลาด
 
 **สกิลมอนสเตอร์:** วงแดงบนพื้นแล้วค่อยตกกระทบ ก้าวออกจากวงเพื่อหลบ บางสกิลทำให้ติดสถานะ *ไฟลวก* (โดนไฟเผาทุกวินาที) หรือ *เปียกชุ่ม* (เดินช้าลง 35%) รายละเอียดใน `FIELD-GEOSYNCLINE.md` และ `FIELD-RUINS.md`
 
@@ -576,22 +575,36 @@ Lv 20 · Earth · HP 8,000 · ATK 58 · Hard DEF 25% · MDEF 20% · โจมต
 | ![mat_relic](images/items/mat_relic.svg) | **Scorched Relic** ซากโบราณไหม้เกรียม | ชิ้นส่วนซากปรักหักพังที่ถูกไฟไหม้ | 45 Byte | Ashen Sentinel |
 | ![mat_infernoshard](images/items/mat_infernoshard.svg) | **Inferno Shard** เศษหัวใจนรก | เศษไฟนรกที่แข็งตัวเป็นผลึก | 160 Byte | Ashen Sentinel |
 | ![mat_scoria](images/items/mat_scoria.svg) | **Scoria Fang** เขี้ยวหินภูเขาไฟ | เขี้ยวหินภูเขาไฟพรุน ยังอุ่นอยู่ | 85 Byte | Scoria Hound |
-| ![mat_neodym](images/items/mat_neodym.svg) | **Neodymium Ore** แร่นีโอดิเมียม | แร่หายากที่ดูดเหล็กได้แรงมาก | 280 Byte | Lodeback, Scoria Hound, Magma Gatekeeper · ขุดแร่: Field 03 0.15%, Magnetic Highlands 0.5%, Geosyncline 0.5%, Ruins 0.5%, Ashfall 0.8% |
+| ![mat_neodym](images/items/mat_neodym.svg) | **Neodymium Ore** แร่นีโอดิเมียม | แร่หายากที่ดูดเหล็กได้แรงมาก | 280 Byte | Lodeback, Scoria Hound, Magma Gatekeeper · ขุดแร่: Field 03 0.1% · Magnetic Highlands 0.25% · Geosyncline 0.25% · Ruins 0.25% · Ashfall 0.4% · รวมเศษแร่ 10 ชิ้น |
+| ![mat_neodym_s](images/items/mat_neodym_s.svg) | **Neodymium Shard** เศษแร่นีโอดิเมียม | เศษที่แตกจากแร่นีโอดิเมียม ใช้ 10 ชิ้นรวมเป็นแร่เต็ม 1 ก้อนได้ที่ AI-Droid | 22 Byte | ขุดแร่: Field 03 0.8% · Magnetic Highlands 2.5% · Geosyncline 2.5% · Ruins 2.5% · Ashfall 4% |
 | ![mat_revash](images/items/mat_revash.svg) | **Revenant Ash** เถ้าวิญญาณ | เถ้าที่ครั้งหนึ่งเคยเป็นนักธนูแห่งพรอมีเธีย | 100 Byte | Cinderbow Revenant |
-| ![mat_samar](images/items/mat_samar.svg) | **Samarium Ore** แร่ซาแมเรียม | แร่หายากที่ไม่สูญเสียแรงดูดแม้อยู่ในไฟ | 320 Byte | Cinderbow Revenant, Magma Gatekeeper · ขุดแร่: Ruins 0.6%, Ashfall 0.6%, Promethium Hollow 0.5% |
+| ![mat_samar](images/items/mat_samar.svg) | **Samarium Ore** แร่ซาแมเรียม | แร่หายากที่ไม่สูญเสียแรงดูดแม้อยู่ในไฟ | 320 Byte | Cinderbow Revenant, Magma Gatekeeper · ขุดแร่: Ruins 0.3% · Ashfall 0.3% · Promethium Hollow 0.25% · รวมเศษแร่ 10 ชิ้น |
+| ![mat_samar_s](images/items/mat_samar_s.svg) | **Samarium Shard** เศษแร่ซาแมเรียม | เศษที่แตกจากแร่ซาแมเรียม ใช้ 10 ชิ้นรวมเป็นแร่เต็ม 1 ก้อนได้ที่ AI-Droid | 26 Byte | ขุดแร่: Ruins 3% · Ashfall 3% · Promethium Hollow 2.5% |
 | ![mat_pyroglyph](images/items/mat_pyroglyph.svg) | **Pyroclast Glyph** อักขระไพโรคลาสต์ | อักขระลุกไหม้จากตำราเวทพรอมีเธีย | 120 Byte | Pyroclast Magus |
-| ![mat_prometh](images/items/mat_prometh.svg) | **Promethium Ore** แร่โพรมีเทียม | แร่หายากที่สุด เรืองแสงได้ในตัวเอง | 400 Byte | Promethium Colossus, Pyroclast Magus, Magma Gatekeeper · ขุดแร่: Ashfall 0.4%, Promethium Hollow 0.8% |
-| ![mat_lanth](images/items/mat_lanth.svg) | **Lanthanum Ore** แร่แลนทานัม | แร่หายากตัวแรกของกลุ่ม ใช้ทำเลนส์กล้องและแก้วใส | 60 Byte | Gale Hound · ขุดแร่: Field 01 0.5%, Field 02 0.8%, Field 03 1% |
-| ![mat_ceri](images/items/mat_ceri.svg) | **Cerium Ore** แร่ซีเรียม | แร่หายากที่พบบ่อยที่สุด ตีแล้วเกิดประกายไฟ ใช้ขัดกระจก | 45 Byte | Mirelite · ขุดแร่: Field 01 1%, Field 02 1.2%, Field 03 1%, Phosphor Mire 1% |
-| ![mat_prase](images/items/mat_prase.svg) | **Praseodymium Ore** แร่เพรซีโอดิเมียม | เกลือสีเขียวต้นหอม ใช้ย้อมสีแก้วและเคลือบเซรามิก | 110 Byte | Bogback · ขุดแร่: Field 02 0.3%, Field 03 0.5%, Phosphor Mire 0.6%, Magnetic Highlands 0.6% |
-| ![mat_europ](images/items/mat_europ.svg) | **Europium Ore** แร่ยูโรเพียม | เรืองแสงสีแดงใต้แสงมืด บึงฟอสเฟอร์เต็มไปด้วยแสงของมัน | 360 Byte | Phosphoculus · ขุดแร่: Phosphor Mire 0.3%, Ashfall 0.3%, Promethium Hollow 0.5% |
-| ![mat_terb](images/items/mat_terb.svg) | **Terbium Ore** แร่เทอร์เบียม | เรืองแสงสีเขียวสด ใช้ในจอภาพและหลอดไฟ | 370 Byte | Half-Life Magus · ขุดแร่: Phosphor Mire 0.15%, Magnetic Highlands 0.15%, Promethium Hollow 0.5% |
-| ![mat_dyspro](images/items/mat_dyspro.svg) | **Dysprosium Ore** แร่ดิสโพรเซียม | ชื่อแปลว่า “ได้มายาก” ช่วยให้แม่เหล็กแรงแม้ร้อนจัด | 330 Byte | Stormwraith, Drowned Archer · ขุดแร่: Magnetic Highlands 0.3%, Ruins 0.3%, Abyssal Trench 0.5% |
-| ![mat_holm](images/items/mat_holm.svg) | **Holmium Ore** แร่โฮลเมียม | มีแรงแม่เหล็กในตัวแรงที่สุดในบรรดาธาตุทั้งหมด | 340 Byte | Trench Sentinel · ขุดแร่: Geosyncline 0.15%, Abyssal Trench 0.3%, Promethium Hollow 0.5% |
-| ![mat_erbium](images/items/mat_erbium.svg) | **Erbium Ore** แร่เออร์เบียม | สีชมพูกุหลาบ ช่วยส่งแสงผ่านใยแก้วนำแสงระยะไกล | 220 Byte | Isocrawler · ขุดแร่: Geosyncline 0.5%, Ruins 0.5%, Abyssal Trench 0.5% |
-| ![mat_thul](images/items/mat_thul.svg) | **Thulium Ore** แร่ทูเลียม | หนึ่งในแร่หายากที่มีน้อยที่สุด เรืองแสงสีน้ำเงินเข้ม | 380 Byte | ขุดแร่: Abyssal Trench 0.2%, Promethium Hollow 0.5% |
-| ![mat_ytterb](images/items/mat_ytterb.svg) | **Ytterbium Ore** แร่อิตเทอร์เบียม | นุ่มและเป็นสีเงิน นาฬิกาที่เที่ยงที่สุดในโลกใช้ธาตุนี้ | 240 Byte | Deepling · ขุดแร่: Geosyncline 0.4%, Abyssal Trench 0.5% |
-| ![mat_lutet](images/items/mat_lutet.svg) | **Lutetium Ore** แร่ลูทีเทียม | แร่หายากตัวสุดท้าย แข็งและหนักที่สุดในกลุ่ม | 390 Byte | Promethium Colossus · ขุดแร่: Abyssal Trench 0.1%, Promethium Hollow 0.5% |
+| ![mat_prometh](images/items/mat_prometh.svg) | **Promethium Ore** แร่โพรมีเทียม | แร่หายากที่สุด เรืองแสงได้ในตัวเอง | 400 Byte | Promethium Colossus, Pyroclast Magus, Magma Gatekeeper · ขุดแร่: Ashfall 0.2% · Promethium Hollow 0.4% · รวมเศษแร่ 10 ชิ้น |
+| ![mat_prometh_s](images/items/mat_prometh_s.svg) | **Promethium Shard** เศษแร่โพรมีเทียม | เศษที่แตกจากแร่โพรมีเทียม ใช้ 10 ชิ้นรวมเป็นแร่เต็ม 1 ก้อนได้ที่ AI-Droid | 32 Byte | ขุดแร่: Ashfall 2% · Promethium Hollow 4% |
+| ![mat_lanth](images/items/mat_lanth.svg) | **Lanthanum Ore** แร่แลนทานัม | แร่หายากตัวแรกของกลุ่ม ใช้ทำเลนส์กล้องและแก้วใส | 60 Byte | Gale Hound · ขุดแร่: Field 01 0.25% · Field 02 0.4% · Field 03 0.5% · รวมเศษแร่ 10 ชิ้น |
+| ![mat_lanth_s](images/items/mat_lanth_s.svg) | **Lanthanum Shard** เศษแร่แลนทานัม | เศษที่แตกจากแร่แลนทานัม ใช้ 10 ชิ้นรวมเป็นแร่เต็ม 1 ก้อนได้ที่ AI-Droid | 5 Byte | ขุดแร่: Field 01 2.5% · Field 02 4% · Field 03 5% |
+| ![mat_ceri](images/items/mat_ceri.svg) | **Cerium Ore** แร่ซีเรียม | แร่หายากที่พบบ่อยที่สุด ตีแล้วเกิดประกายไฟ ใช้ขัดกระจก | 45 Byte | Mirelite · ขุดแร่: Field 01 0.5% · Field 02 0.6% · Field 03 0.5% · Phosphor Mire 0.5% · รวมเศษแร่ 10 ชิ้น |
+| ![mat_ceri_s](images/items/mat_ceri_s.svg) | **Cerium Shard** เศษแร่ซีเรียม | เศษที่แตกจากแร่ซีเรียม ใช้ 10 ชิ้นรวมเป็นแร่เต็ม 1 ก้อนได้ที่ AI-Droid | 4 Byte | ขุดแร่: Field 01 5% · Field 02 6% · Field 03 5% · Phosphor Mire 5% |
+| ![mat_prase](images/items/mat_prase.svg) | **Praseodymium Ore** แร่เพรซีโอดิเมียม | เกลือสีเขียวต้นหอม ใช้ย้อมสีแก้วและเคลือบเซรามิก | 110 Byte | Bogback · ขุดแร่: Field 02 0.15% · Field 03 0.25% · Phosphor Mire 0.3% · Magnetic Highlands 0.3% · รวมเศษแร่ 10 ชิ้น |
+| ![mat_prase_s](images/items/mat_prase_s.svg) | **Praseodymium Shard** เศษแร่เพรซีโอดิเมียม | เศษที่แตกจากแร่เพรซีโอดิเมียม ใช้ 10 ชิ้นรวมเป็นแร่เต็ม 1 ก้อนได้ที่ AI-Droid | 9 Byte | ขุดแร่: Field 02 1.5% · Field 03 2.5% · Phosphor Mire 3% · Magnetic Highlands 3% |
+| ![mat_europ](images/items/mat_europ.svg) | **Europium Ore** แร่ยูโรเพียม | เรืองแสงสีแดงใต้แสงมืด บึงฟอสเฟอร์เต็มไปด้วยแสงของมัน | 360 Byte | Phosphoculus · ขุดแร่: Phosphor Mire 0.15% · Ashfall 0.15% · Promethium Hollow 0.25% · รวมเศษแร่ 10 ชิ้น |
+| ![mat_europ_s](images/items/mat_europ_s.svg) | **Europium Shard** เศษแร่ยูโรเพียม | เศษที่แตกจากแร่ยูโรเพียม ใช้ 10 ชิ้นรวมเป็นแร่เต็ม 1 ก้อนได้ที่ AI-Droid | 29 Byte | ขุดแร่: Phosphor Mire 1.5% · Ashfall 1.5% · Promethium Hollow 2.5% |
+| ![mat_terb](images/items/mat_terb.svg) | **Terbium Ore** แร่เทอร์เบียม | เรืองแสงสีเขียวสด ใช้ในจอภาพและหลอดไฟ | 370 Byte | Half-Life Magus · ขุดแร่: Phosphor Mire 0.1% · Magnetic Highlands 0.1% · Promethium Hollow 0.25% · รวมเศษแร่ 10 ชิ้น |
+| ![mat_terb_s](images/items/mat_terb_s.svg) | **Terbium Shard** เศษแร่เทอร์เบียม | เศษที่แตกจากแร่เทอร์เบียม ใช้ 10 ชิ้นรวมเป็นแร่เต็ม 1 ก้อนได้ที่ AI-Droid | 30 Byte | ขุดแร่: Phosphor Mire 0.8% · Magnetic Highlands 0.8% · Promethium Hollow 2.5% |
+| ![mat_dyspro](images/items/mat_dyspro.svg) | **Dysprosium Ore** แร่ดิสโพรเซียม | ชื่อแปลว่า “ได้มายาก” ช่วยให้แม่เหล็กแรงแม้ร้อนจัด | 330 Byte | Stormwraith, Drowned Archer · ขุดแร่: Magnetic Highlands 0.15% · Ruins 0.15% · Abyssal Trench 0.25% · รวมเศษแร่ 10 ชิ้น |
+| ![mat_dyspro_s](images/items/mat_dyspro_s.svg) | **Dysprosium Shard** เศษแร่ดิสโพรเซียม | เศษที่แตกจากแร่ดิสโพรเซียม ใช้ 10 ชิ้นรวมเป็นแร่เต็ม 1 ก้อนได้ที่ AI-Droid | 26 Byte | ขุดแร่: Magnetic Highlands 1.5% · Ruins 1.5% · Abyssal Trench 2.5% |
+| ![mat_holm](images/items/mat_holm.svg) | **Holmium Ore** แร่โฮลเมียม | มีแรงแม่เหล็กในตัวแรงที่สุดในบรรดาธาตุทั้งหมด | 340 Byte | Trench Sentinel · ขุดแร่: Geosyncline 0.1% · Abyssal Trench 0.15% · Promethium Hollow 0.25% · รวมเศษแร่ 10 ชิ้น |
+| ![mat_holm_s](images/items/mat_holm_s.svg) | **Holmium Shard** เศษแร่โฮลเมียม | เศษที่แตกจากแร่โฮลเมียม ใช้ 10 ชิ้นรวมเป็นแร่เต็ม 1 ก้อนได้ที่ AI-Droid | 27 Byte | ขุดแร่: Geosyncline 0.8% · Abyssal Trench 1.5% · Promethium Hollow 2.5% |
+| ![mat_erbium](images/items/mat_erbium.svg) | **Erbium Ore** แร่เออร์เบียม | สีชมพูกุหลาบ ช่วยส่งแสงผ่านใยแก้วนำแสงระยะไกล | 220 Byte | Isocrawler · ขุดแร่: Geosyncline 0.25% · Ruins 0.25% · Abyssal Trench 0.25% · รวมเศษแร่ 10 ชิ้น |
+| ![mat_erbium_s](images/items/mat_erbium_s.svg) | **Erbium Shard** เศษแร่เออร์เบียม | เศษที่แตกจากแร่เออร์เบียม ใช้ 10 ชิ้นรวมเป็นแร่เต็ม 1 ก้อนได้ที่ AI-Droid | 18 Byte | ขุดแร่: Geosyncline 2.5% · Ruins 2.5% · Abyssal Trench 2.5% |
+| ![mat_thul](images/items/mat_thul.svg) | **Thulium Ore** แร่ทูเลียม | หนึ่งในแร่หายากที่มีน้อยที่สุด เรืองแสงสีน้ำเงินเข้ม | 380 Byte | ขุดแร่: Abyssal Trench 0.1% · Promethium Hollow 0.25% · รวมเศษแร่ 10 ชิ้น |
+| ![mat_thul_s](images/items/mat_thul_s.svg) | **Thulium Shard** เศษแร่ทูเลียม | เศษที่แตกจากแร่ทูเลียม ใช้ 10 ชิ้นรวมเป็นแร่เต็ม 1 ก้อนได้ที่ AI-Droid | 30 Byte | ขุดแร่: Abyssal Trench 1% · Promethium Hollow 2.5% |
+| ![mat_ytterb](images/items/mat_ytterb.svg) | **Ytterbium Ore** แร่อิตเทอร์เบียม | นุ่มและเป็นสีเงิน นาฬิกาที่เที่ยงที่สุดในโลกใช้ธาตุนี้ | 240 Byte | Deepling · ขุดแร่: Geosyncline 0.2% · Abyssal Trench 0.25% · รวมเศษแร่ 10 ชิ้น |
+| ![mat_ytterb_s](images/items/mat_ytterb_s.svg) | **Ytterbium Shard** เศษแร่อิตเทอร์เบียม | เศษที่แตกจากแร่อิตเทอร์เบียม ใช้ 10 ชิ้นรวมเป็นแร่เต็ม 1 ก้อนได้ที่ AI-Droid | 19 Byte | ขุดแร่: Geosyncline 2% · Abyssal Trench 2.5% |
+| ![mat_lutet](images/items/mat_lutet.svg) | **Lutetium Ore** แร่ลูทีเทียม | แร่หายากตัวสุดท้าย แข็งและหนักที่สุดในกลุ่ม | 390 Byte | Promethium Colossus · ขุดแร่: Abyssal Trench 0.05% · Promethium Hollow 0.25% · รวมเศษแร่ 10 ชิ้น |
+| ![mat_lutet_s](images/items/mat_lutet_s.svg) | **Lutetium Shard** เศษแร่ลูทีเทียม | เศษที่แตกจากแร่ลูทีเทียม ใช้ 10 ชิ้นรวมเป็นแร่เต็ม 1 ก้อนได้ที่ AI-Droid | 31 Byte | ขุดแร่: Abyssal Trench 0.5% · Promethium Hollow 2.5% |
 | ![mat_phosgel](images/items/mat_phosgel.svg) | **Phosphor Gel** เจลฟอสเฟอร์ | เจลที่เรืองแสงต่อได้หลายวัน | 14 Byte | Mirelite |
 | ![mat_bogshell](images/items/mat_bogshell.svg) | **Bog Plate** แผ่นเกราะบึง | แผ่นเกราะมีตะไคร่จากบ็อกแบ็ค | 16 Byte | Bogback |
 | ![mat_phoslens](images/items/mat_phoslens.svg) | **Phosphor Lens** เลนส์ฟอสเฟอร์ | เลนส์ที่มองเห็นในความมืด | 18 Byte | Phosphoculus |
@@ -612,7 +625,8 @@ Lv 20 · Earth · HP 8,000 · ATK 58 · Hard DEF 25% · MDEF 20% · โจมต
 | | ไอเท็ม | ผล / รายละเอียด | ราคาขาย | แหล่งที่มา |
 |---|---|---|---|---|
 | ![mat_gel](images/items/mat_gel.svg) | **Lumite Gel** เจลลูไมต์ | เจลเหนียวจากลูไมต์ ใช้กับเควสต์ | 4 Byte | Lumite |
-| ![mat_ore](images/items/mat_ore.svg) | **Gadolinium Ore** แร่แกโดลิเนียม | แร่ดิบจากทุ่งคริสตัล ใช้กับเควสต์ | 15 Byte | Gadolith, มอนสเตอร์ใน Field 01 (8%), Gadolith ×5 |
+| ![mat_ore](images/items/mat_ore.svg) | **Gadolinium Ore** แร่แกโดลิเนียม | แร่ดิบจากทุ่งคริสตัล ใช้กับเควสต์ | 15 Byte | Gadolith, มอนสเตอร์ใน Field 01 (8%), Gadolith ×5 · ขุดแร่: ทุกแมพ 7% · รวมเศษแร่ 10 ชิ้น |
+| ![mat_ore_s](images/items/mat_ore_s.svg) | **Gadolinium Shard** เศษแร่แกโดลิเนียม | เศษที่แตกจากแร่แกโดลิเนียม ใช้ 10 ชิ้นรวมเป็นแร่เต็ม 1 ก้อนได้ที่ AI-Droid | ไอเท็มเควสต์ | ขุดแร่: ทุกแมพ 10% |
 | ![mat_gheart](images/items/mat_gheart.svg) | **Crystal Heart** หัวใจคริสตัล | หัวใจของกาโดลิธ เก็บไว้ทำเควสต์ | 300 Byte | Gadolith, Gadolith ×1–2 |
 
 ### Equipment
@@ -746,4 +760,4 @@ Lv 20 · Earth · HP 8,000 · ATK 58 · Hard DEF 25% · MDEF 20% · โจมต
 
 ---
 
-*REO Wiki — สร้างจากเอกสารออกแบบและโค้ดของเกม v28a*
+*REO Wiki — สร้างจากเอกสารออกแบบและโค้ดของเกม v28b*

@@ -46,7 +46,7 @@ Red circle rules as in `FIELD-GEOSYNCLINE.md`. "Magic" ignores armor and uses MD
 | Drowned Archer | Drowned Bowstring 38% ×1–2 · Dysprosium Ore 8% · Frost Bloom 9% | 9% |
 | Trench Sentinel | Trench Rune 34% ×1–2 · Holmium Ore 9% · Aether Dew 7% · Super Red Potion 3% | 10% |
 
-Gear drops use the standard rules (`ITEMS.md` §4). **Digging (provisional, `AI-DROID.md`):** Dy 0.5% · Er 0.5% · Yb 0.5% · Ho 0.3% · Tm 0.2% · Lu 0.1% · Refine Ore 1.2% · Gadolinium Ore 8%.
+Gear drops use the standard rules (`ITEMS.md` §4). **Digging (provisional, `AI-DROID.md`):** shard / full ore: Dysprosium 2.5% / 0.25% · Erbium 2.5% / 0.25% · Ytterbium 2.5% / 0.25% · Holmium 1.5% / 0.15% · Thulium 1% / 0.1% · Lutetium 0.5% / 0.05% · Gadolinium 10% / 7% · Refine Ore 1.2%.
 
 ### New items
 | ID | EN / TH | Sell | Source |

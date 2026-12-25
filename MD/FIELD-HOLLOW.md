@@ -47,7 +47,7 @@ Red circle rules as in `FIELD-GEOSYNCLINE.md`. "Magic" ignores armor and uses MD
 | Half-Life Magus | Half-Life Glyph 36% ×1–2 · Terbium Ore 13% · Super Blue Potion 5% | 11% |
 | Promethium Colossus | Gamma Core 34% ×1–2 · Promethium Ore 12% · Lutetium Ore 5% · Super Red Potion 5% | 12% |
 
-Gear drops use the standard rules (`ITEMS.md` §4). **Digging (provisional, `AI-DROID.md`):** Pm 0.8% · Eu 0.5% · Sm 0.5% · Tb 0.5% · Ho 0.5% · Tm 0.5% · Lu 0.5% · Refine Ore 1.4% · Gadolinium Ore 8%.
+Gear drops use the standard rules (`ITEMS.md` §4). **Digging (provisional, `AI-DROID.md`):** shard / full ore: Promethium 4% / 0.4% · Europium 2.5% / 0.25% · Samarium 2.5% / 0.25% · Terbium 2.5% / 0.25% · Holmium 2.5% / 0.25% · Thulium 2.5% / 0.25% · Lutetium 2.5% / 0.25% · Gadolinium 10% / 7% · Refine Ore 1.4%.
 
 ### New items
 | ID | EN / TH | Sell | Source |

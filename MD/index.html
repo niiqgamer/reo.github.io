@@ -261,7 +261,6 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 .cur b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
 .cur.sc i{background:radial-gradient(circle at 35% 35%,#fff6d0,#d9c27a 60%,#8a7330)}
 .cur.y i{background:radial-gradient(circle at 35% 35%,#d9fff4,#3fc6a8 60%,#1d6e5c)}
-.cur.la i{background:radial-gradient(circle at 35% 35%,#efe9ff,#8a78ff 60%,#4a36b0)}
 .cp{margin-left:auto;font-weight:500}
 .cp b{color:var(--gold);font-weight:600;font-variant-numeric:tabular-nums}
 .idle-status{display:flex;align-items:center;gap:7px;margin-top:7px;padding:5px 9px;border-radius:9px;background:var(--panel2);font-size:12px;line-height:1.35}
@@ -1284,6 +1283,11 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 .tn-k.on,.tn-s.on{border-color:var(--gold,#ffd76a);box-shadow:0 0 0 2px rgba(255,215,106,.45) inset}
 .tn-foot{display:flex;align-items:center;gap:10px;margin-top:10px}.tn-foot .btn{flex:none;min-height:44px}.tn-foot .muted{font-size:12px}
 .win[data-w=tent]{--wiw:440px;--wih:600px}
+.win[data-w=fuse]{--wiw:460px;--wih:600px}
+.fu-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}.fu-top .muted{flex:1;font-size:12px}.fu-top .btn,.fu-r .btn{flex:none;min-height:44px}
+.fu-r{gap:6px}.fu-r .btn{min-width:78px}.fu-r.none .fu-ic{opacity:.45}
+.fu-ic{flex:none;width:42px;height:42px}.fu-ic svg{display:block;width:100%;height:100%}.fu-ar{flex:none;width:14px;opacity:.6}.fu-ar svg{display:block;width:14px;height:14px;transform:rotate(-90deg)}
+.fu-bar{position:relative;height:15px;margin:3px 0 2px;border-radius:8px;background:rgba(120,130,160,.28);overflow:hidden}.fu-bar i{position:absolute;inset:0 auto 0 0;background:#3fb5c9}.fu-bar span{position:relative;display:block;text-align:center;font-size:11px;line-height:15px;font-weight:700;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.65)}
 .halo-set{display:flex;gap:10px;align-items:center;margin-bottom:8px}
 .halo-set canvas{width:120px;height:100px;flex:none;border-radius:12px;background:linear-gradient(180deg,#2c3b66,#1c2440)}
 .halo-grid{flex:1;min-width:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
@@ -1450,7 +1454,7 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 .pad-line::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:#cfe0ff;box-shadow:0 0 12px 3px #8fb0ff;transform:scaleX(0);opacity:0}
 #botR.menu-off #pad{display:none}
 .L:not(.ph) #pad .mb[data-w=status]{display:none}
-.L.ph #wins{z-index:9}   /* v24c: phones use the old windows in landscape; keep them above the status islands (#netBar) */
+.L #wins{z-index:9}   /* v24c phones, v28b every landscape screen: windows stay above the status islands (#netBar), which covered their buttons */
 #pad.lift{animation:padUp .62s cubic-bezier(.22,.9,.3,1.12) both}
 #pad.lift .pad-line{animation:scrOff .5s ease-out .2s both reverse}
 #pad.lift .pad-line::after{animation:scrLine .5s ease-out .2s both reverse}
@@ -3576,7 +3580,7 @@ D2.en.msk_halflife="Half-Life Nova";D2.th.msk_halflife="โนวาครึ่
 D2.en.msk_gammaslam="Gamma Slam";D2.th.msk_gammaslam="ทุบแกมมา";
 D2.en.msk_crystalrain="Crystal Rain";D2.th.msk_crystalrain="ฝนคริสตัล";
 D2.en.mi_dig_h="AI-Droid digging";D2.th.mi_dig_h="ขุดแร่ด้วย AI-Droid";
-D2.en.mi_dig="Chance per dug tile. One tile gives at most one ore.";D2.th.mi_dig="โอกาสต่อการขุด 1 ช่อง แต่ละช่องได้แร่ไม่เกิน 1 ก้อน";
+D2.en.mi_dig="Chance per dug tile. One tile gives at most one find. 10 shards make 1 full ore in the AI-Droid.";D2.th.mi_dig="โอกาสต่อการขุด 1 ช่อง แต่ละช่องเจอของไม่เกิน 1 ชิ้น เศษแร่ 10 ชิ้นรวมเป็นแร่เต็ม 1 ก้อนได้ที่ AI-Droid";
 D2.en.mon_mirelite="Mirelite";D2.th.mon_mirelite="ไมร์ไลต์";
 D2.en.qn_mirelite="Hunt: Mirelite";D2.th.qn_mirelite="ล่า: ไมร์ไลต์";
 D2.en.mon_bogback="Bogback";D2.th.mon_bogback="บ็อกแบ็ค";
@@ -3854,12 +3858,10 @@ D2.en.shop_cash="Cash Shop";D2.th.shop_cash="Cash Shop";
 D2.en.pack_name="Inventory Expansion Pack";D2.th.pack_name="แพ็กขยายช่องเก็บของ";
 D2.en.pack_desc="+{n} slots per pack. Up to {m} slots per character.";D2.th.pack_desc="+{n} ช่องต่อแพ็ก สูงสุด {m} ช่องต่อตัวละคร";
 D2.en.pack_buy_y="Buy · {n} Tokens";D2.th.pack_buy_y="ซื้อ · {n} Token";
-D2.en.pack_buy_la="Buy · {n} Lanthanum";D2.th.pack_buy_la="ซื้อ · {n} Lanthanum";
 D2.en.pack_mock="Prices are placeholders and will be reviewed.";D2.th.pack_mock="ราคาเป็นค่าชั่วคราว จะกลับมาปรับอีกครั้ง";
 D2.en.pack_max="Inventory is already at the maximum (500 slots).";D2.th.pack_max="ช่องเก็บของเต็มสูงสุดแล้ว (500 ช่อง)";
 D2.en.pack_bought="+{n} slots! Capacity: {c}";D2.th.pack_bought="ขยาย +{n} ช่อง! ความจุ: {c}";
 D2.en.noY="Not enough Tokens.";D2.th.noY="Token ไม่พอ";
-D2.en.noLa="Not enough Lanthanum.";D2.th.noLa="Lanthanum ไม่พอ";
 D2.en.cap_now="{c} / {m} slots";D2.th.cap_now="{c} / {m} ช่อง";
 D2.en.set_t_gfx="Graphic";D2.th.set_t_gfx="กราฟิก";
 D2.en.set_t_snd="Sound";D2.th.set_t_snd="เสียง";
@@ -4759,12 +4761,10 @@ D.jp={
   "pack_name":"持ち物拡張パック",
   "pack_desc":"パックごとに +{n} スロット。キャラクターあたり最大 {m} スロット。",
   "pack_buy_y":"購入 · {n} トークン",
-  "pack_buy_la":"購入 · {n} ランタン",
   "pack_mock":"価格は仮のもので、今後見直します。",
   "pack_max":"持ち物はすでに最大（500スロット）です。",
   "pack_bought":"+{n} スロット！容量：{c}",
   "noY":"トークンが足りません。",
-  "noLa":"ランタンが足りません。",
   "cap_now":"{c} / {m} スロット",
   "set_t_gfx":"画面",
   "set_t_snd":"音",
@@ -5423,7 +5423,7 @@ Object.assign(D.jp,{
  msk_gammaslam:"ガンマスラム",
  msk_crystalrain:"結晶の雨",
  mi_dig_h:"AI-Droidの採掘",
- mi_dig:"1マス掘るごとの確率です。1マスで出る鉱石は1つまでです。",
+ mi_dig:"1マス掘るごとの確率です。1マスで出るのは1個までです。かけら10個はAIドロイドで鉱石1個になります。",
  mon_mirelite:"マイアライト",
  qn_mirelite:"討伐：マイアライト",
  mon_bogback:"ボッグバック",
@@ -6590,9 +6590,6 @@ const ART={
  qi_scan:artWrap(`<path d="M14 42L10 16l8 6 4-14 4 14 8-6-4 26z" fill="#8ff0ff" ${ART_OUT}/>
   <path d="M24 16v26M18 22l-4 20M30 22l4 20" stroke="#3a9ac8" stroke-width="1.2" fill="none"/>
   <path d="M19 26l2 8" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"/>`),
- mat_ore:artWrap(`<path d="M6 40l6-24 10-8 12 4 8 10 2 18z" fill="#8a8aa8" ${ART_OUT}/>
-  <path d="M16 16l4 8-6 8M28 12l-2 10 6 4" stroke="#5a5a78" stroke-width="1.4" fill="none"/>
-  <path d="M20 26l4-3 4 3-4 4z" fill="#b98cff" ${ART_OUT}/><path d="M32 30l3-2 3 2-3 3z" fill="#d8c8ff" ${ART_OUT}/>`),
  refine_ore:artWrap(`<path d="M6 40l6-24 10-8 12 4 8 10 2 18z" fill="#8a7a58" ${ART_OUT}/>
   <path d="M16 16l4 8-6 8M28 12l-2 10 6 4" stroke="#5a4a2a" stroke-width="1.4" fill="none"/>
   <path d="M20 27l3-4 3 4-3 3z" fill="#ffe28a" ${ART_OUT}/><path d="M31 31l2-3 2 3-2 2z" fill="#fff3c0" ${ART_OUT}/>
@@ -6642,37 +6639,14 @@ const ART={
  mat_scoria:artWrap(`<path d="M12 6c10 4 16 12 18 22 1 6-1 11-4 14-2-7-8-12-14-16C9 22 9 12 12 6z" fill="#8a7a72" ${ART_OUT}/>
   <g fill="#4a3e3a"><circle cx="18" cy="16" r="1.2"/><circle cx="21" cy="24" r="1.4"/><circle cx="16" cy="28" r="1"/><circle cx="24" cy="32" r="1.2"/></g>
   <path d="M14 10c3 2 6 6 7 10" stroke="#c8b8a8" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".7"/>`),
- mat_neodym:artWrap(`<path d="M6 40l8-22 8-6 10 2 10 10 2 16z" fill="#4a4060" ${ART_OUT}/>
-  <path d="M18 18l2 8 6 2M28 20l-2 8" stroke="#2a2440" stroke-width="1.4" fill="none"/>
-  <path d="M21 34l3-8 3 8z" fill="#b8a8ff" ${ART_OUT}/><path d="M31 36l2-6 3 6z" fill="#d8c8ff" ${ART_OUT}/>
-  ${SPARK(12,22,3.4,"#e8e0ff")}`),
  mat_revash:artWrap(`<path d="M6 40c2-10 10-14 18-14s16 4 18 14z" fill="#b0a090" ${ART_OUT}/>
   <path d="M24 26c-4-8 2-12 4-18-6 2-10 8-8 14" fill="#e8f0ff" opacity=".85"/>
   <path d="M24 26c-4-8 2-12 4-18" stroke="#8a9ab8" stroke-width="2" fill="none" stroke-linecap="round"/>
   <circle cx="30" cy="10" r="2" fill="#e8f0ff"/><circle cx="18" cy="12" r="1.4" fill="#e8f0ff"/>`),
- mat_samar:artWrap(`<path d="M6 40l8-22 8-6 10 2 10 10 2 16z" fill="#6a5a48" ${ART_OUT}/>
-  <path d="M19 33l3-10 3 10zM28 33l3-8 3 8z" fill="#ffd08a" ${ART_OUT}/>
-  <path d="M16 18l2 6" stroke="#4a3a2a" stroke-width="1.4" stroke-linecap="round"/>
-  ${SPARK(35,14,5,"#fff0c8")}`),
  mat_pyroglyph:artWrap(`<rect x="8" y="8" width="32" height="32" rx="6" fill="#ff8a4a" ${ART_OUT}/>
   <path d="M24 13c4 4 6 7 6 11a6 6 0 0 1-12 0c0-3 2-5 3-7 0 2 1 3 2 3 0-3-1-5 1-7z" fill="#fff0c8" ${ART_OUT}/>
   <path d="M12 36h24" stroke="#a03a10" stroke-width="1.6" stroke-linecap="round"/>`),
- mat_prometh:artWrap(`<path d="M24 4l13 14-3 22-10 6-10-6-3-22z" fill="#7ff0c8" ${ART_OUT}/>
-  <path d="M24 4v36M11 18l13 5 13-5" stroke="#3ab88a" stroke-width="1.2" fill="none"/>
-  <path d="M20 14l-2 8" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/>
-  <circle cx="24" cy="26" r="3" fill="#fff"/>`),
  /* v28a: rare earth ores and the materials of the new monsters */
- mat_lanth:artWrap(`<path d="M6 41l5-19 9-9 13 1 9 12 2 15z" fill="#6a6658" ${ART_OUT}/><path d="M17 38l5-22 6 22z" fill="#e8e4d0" ${ART_OUT}/><path d="M28 39l5-14 5 14z" fill="#e8e4d0" ${ART_OUT}/><path d="M22 20l1 13" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".7"/>${SPARK(38,12,3.6,"#ffffff")}`),
- mat_ceri:artWrap(`<path d="M5 41l3-14 10-13 14-1 9 11 3 17z" fill="#6e5a3e" ${ART_OUT}/><path d="M12 39l3-13 5 13z" fill="#f0c878" ${ART_OUT}/><path d="M22 39l6-24 7 24z" fill="#f0c878" ${ART_OUT}/><path d="M28 21l1 12" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".7"/>${SPARK(38,12,3.6,"#ffffff")}`),
- mat_prase:artWrap(`<path d="M6 41l4-21 12-9 14 3 7 13 1 14z" fill="#56603a" ${ART_OUT}/><path d="M24 17l8 9-8 13-8-13z" fill="#b8d84a" ${ART_OUT}/><path d="M16 26h16M24 17v22" stroke="#fff" stroke-width="1.1" opacity=".55"/><path d="M34 40l3-8 3 8z" fill="#b8d84a" ${ART_OUT}/>${SPARK(38,12,3.6,"#ffffff")}`),
- mat_europ:artWrap(`<path d="M6 41l5-19 9-9 13 1 9 12 2 15z" fill="#5e3a48" ${ART_OUT}/><path d="M17 38l5-22 6 22z" fill="#ff6a80" ${ART_OUT}/><path d="M28 39l5-14 5 14z" fill="#ff6a80" ${ART_OUT}/><path d="M22 20l1 13" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".7"/>${SPARK(38,12,3.6,"#ffffff")}`),
- mat_terb:artWrap(`<path d="M5 41l3-14 10-13 14-1 9 11 3 17z" fill="#3a5a46" ${ART_OUT}/><path d="M12 39l3-13 5 13z" fill="#6aff8a" ${ART_OUT}/><path d="M22 39l6-24 7 24z" fill="#6aff8a" ${ART_OUT}/><path d="M28 21l1 12" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".7"/>${SPARK(38,12,3.6,"#ffffff")}`),
- mat_dyspro:artWrap(`<path d="M6 41l4-21 12-9 14 3 7 13 1 14z" fill="#5a5c46" ${ART_OUT}/><path d="M24 17l8 9-8 13-8-13z" fill="#c8d86a" ${ART_OUT}/><path d="M16 26h16M24 17v22" stroke="#fff" stroke-width="1.1" opacity=".55"/><path d="M34 40l3-8 3 8z" fill="#c8d86a" ${ART_OUT}/>${SPARK(38,12,3.6,"#ffffff")}`),
- mat_holm:artWrap(`<path d="M6 41l5-19 9-9 13 1 9 12 2 15z" fill="#64502e" ${ART_OUT}/><path d="M17 38l5-22 6 22z" fill="#ffb84a" ${ART_OUT}/><path d="M28 39l5-14 5 14z" fill="#ffb84a" ${ART_OUT}/><path d="M22 20l1 13" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".7"/>${SPARK(38,12,3.6,"#ffffff")}`),
- mat_erbium:artWrap(`<path d="M5 41l3-14 10-13 14-1 9 11 3 17z" fill="#64465a" ${ART_OUT}/><path d="M12 39l3-13 5 13z" fill="#ff9ac8" ${ART_OUT}/><path d="M22 39l6-24 7 24z" fill="#ff9ac8" ${ART_OUT}/><path d="M28 21l1 12" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".7"/>${SPARK(38,12,3.6,"#ffffff")}`),
- mat_thul:artWrap(`<path d="M6 41l4-21 12-9 14 3 7 13 1 14z" fill="#3e4e6e" ${ART_OUT}/><path d="M24 17l8 9-8 13-8-13z" fill="#7ab8ff" ${ART_OUT}/><path d="M16 26h16M24 17v22" stroke="#fff" stroke-width="1.1" opacity=".55"/><path d="M34 40l3-8 3 8z" fill="#7ab8ff" ${ART_OUT}/>${SPARK(38,12,3.6,"#ffffff")}`),
- mat_ytterb:artWrap(`<path d="M6 41l5-19 9-9 13 1 9 12 2 15z" fill="#3e5e5e" ${ART_OUT}/><path d="M17 38l5-22 6 22z" fill="#8af0e0" ${ART_OUT}/><path d="M28 39l5-14 5 14z" fill="#8af0e0" ${ART_OUT}/><path d="M22 20l1 13" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".7"/>${SPARK(38,12,3.6,"#ffffff")}`),
- mat_lutet:artWrap(`<path d="M5 41l3-14 10-13 14-1 9 11 3 17z" fill="#4a3a66" ${ART_OUT}/><path d="M12 39l3-13 5 13z" fill="#d0a0ff" ${ART_OUT}/><path d="M22 39l6-24 7 24z" fill="#d0a0ff" ${ART_OUT}/><path d="M28 21l1 12" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".7"/>${SPARK(38,12,3.6,"#ffffff")}`),
  mat_phosgel:artWrap(`<path d="M24 5c9 12 14 18 14 26a14 12 0 0 1-28 0c0-8 5-14 14-26z" fill="#a8f060" ${ART_OUT}/><path d="M17 30a7 7 0 0 0 7 7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".8"/><circle cx="29" cy="25" r="2" fill="#f4ffd8"/><circle cx="25" cy="18" r="1.4" fill="#f4ffd8"/>`),
  mat_bogshell:artWrap(`<path d="M7 34C8 18 17 9 24 9s16 9 17 25c-8 6-26 6-34 0z" fill="#7a8a4a" ${ART_OUT}/><path d="M24 9v29M15 13l4 24M33 13l-4 24" stroke="#4a5a28" stroke-width="1.5" fill="none"/><path d="M10 24c4-3 7 1 10-2s8 1 11-2 4 0 6 1" stroke="#b8d86a" stroke-width="2.6" fill="none" stroke-linecap="round"/>`),
  mat_phoslens:artWrap(`<circle cx="24" cy="24" r="17" fill="#3a6a4a" ${ART_OUT}/><circle cx="24" cy="24" r="12" fill="#7dff3a" ${ART_OUT}/><ellipse cx="24" cy="24" rx="3" ry="9" fill="#12300a"/><path d="M16 18c2-3 4-4 7-4" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".85"/>`),
@@ -6690,9 +6664,75 @@ const ART={
   <path d="M14 14c2-2 4-2 6-1" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" opacity=".8"/>`)
 };
 
-/* v28a: the 15 lanthanides as they stand in the periodic table: item id -> [symbol, atomic number]. Their picture carries the symbol */
-const RE15={mat_lanth:["La",57],mat_ceri:["Ce",58],mat_prase:["Pr",59],mat_neodym:["Nd",60],mat_prometh:["Pm",61],mat_samar:["Sm",62],mat_europ:["Eu",63],mat_ore:["Gd",64],mat_terb:["Tb",65],mat_dyspro:["Dy",66],mat_holm:["Ho",67],mat_erbium:["Er",68],mat_thul:["Tm",69],mat_ytterb:["Yb",70],mat_lutet:["Lu",71]};
-for(const k in RE15)ART[k]=ART[k].replace("</svg>",`<rect x="1" y="1" width="22" height="16" rx="4.5" fill="#1d1836" stroke="#fff" stroke-width="1"/><text x="12" y="13.3" text-anchor="middle" font-family="Arial,sans-serif" font-size="12.5" font-weight="700" fill="#fff" stroke="none">${RE15[k][0]}</text></svg>`);
+/* v28b (NIIQ): pictures of the 15 rare earths, each as a full ore and as a shard. No letters: every ore has its own colour AND its own crystal shape,
+   and its shard is a broken piece of that same shape. Flat facets lit from the upper left; REC[id] = colour */
+const REC={mat_lanth:"#f3e7c4",mat_ceri:"#ffae35",mat_prase:"#a2d83a",mat_neodym:"#a78bff",mat_prometh:"#3fedb4",mat_samar:"#cf8248",mat_europ:"#ff4a62",mat_ore:"#d9d3ff",mat_terb:"#27cf68",mat_dyspro:"#ffe92e",mat_holm:"#ff7f4d",mat_erbium:"#ff9ad2",mat_thul:"#4b8dff",mat_ytterb:"#7fe3f2",mat_lutet:"#cf5cf0"};
+const oreArt=(()=>{
+  const mixc=(c,w,k)=>"#"+[1,3,5].map(i=>Math.round(parseInt(c.substr(i,2),16)*(1-k)+parseInt(w.substr(i,2),16)*k).toString(16).padStart(2,"0")).join("");
+  const pal=c=>[mixc(c,"#ffffff",.72),mixc(c,"#ffffff",.36),c,mixc(c,"#2a1650",.28),mixc(c,"#2a1650",.5)];   // 0 glint .. 4 deep
+  const n1=v=>+v.toFixed(1),pts=a=>a.map((p,i)=>(i?"L":"M")+n1(p[0])+" "+n1(p[1])).join("")+"z";
+  const F=(a,c)=>`<path d="${pts(a)}" fill="${c}"/>`,O=a=>`<path d="${pts(a)}" fill="none" ${ART_OUT}/>`;
+  const at=(x,y,r,s)=>{const c=Math.cos(r*Math.PI/180)*s,q=Math.sin(r*Math.PI/180)*s;return a=>a.map(([u,v])=>[x+u*c-v*q,y+u*q+v*c])};
+  const solid=(m,out,faces)=>faces.map(([a,c])=>F(m(a),c)).join("")+O(m(out));
+  const line=(m,a,c,w=1.6,o=.85)=>`<path d="${pts(m(a)).slice(0,-1)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="${o}"/>`;
+  /* ---- crystal shapes: x, y = the foot, r = lean in degrees ---- */
+  const prism=(x,y,w,h,r,p,cut)=>{const m=at(x,y,r,1),a=w/2,b=w*.16,t=Math.min(h*.42,w*.85),f=cut?[[a,-1],[b,2.4],[-b,-1.4],[-a,1.2]]:[[a,0],[-a,0]];   // six-sided column with a pointed end; cut: a broken foot
+    return solid(m,[[-a,-h+t],[-b*.4,-h],[a,-h+t*1.12],...f],[[[[-a,-h+t],[-b,-h+t*1.15],[-b,cut?-1.4:0],[-a,cut?1.2:0]],p[1]],[[[-b,-h+t*1.15],[b*1.4,-h+t*1.2],[b*1.4,cut?1.6:0],[-b,cut?-1.4:0]],p[2]],[[[b*1.4,-h+t*1.2],[a,-h+t*1.12],[a,cut?-1:0],[b*1.4,cut?1.6:0]],p[4]],
+      [[[-a,-h+t],[-b*.4,-h],[-b,-h+t*1.15]],p[0]],[[[-b,-h+t*1.15],[-b*.4,-h],[b*1.4,-h+t*1.2]],p[1]],[[[b*1.4,-h+t*1.2],[-b*.4,-h],[a,-h+t*1.12]],p[3]]])};
+  const cube=(x,y,s,p)=>{const m=at(x,y,0,s),A=[0,-1.15],B=[1,-.62],C=[1,.45],D=[0,1],E=[-1,.45],G=[-1,-.62],M=[0,-.08];
+    return solid(m,[A,B,C,D,E,G],[[[A,B,M,G],p[0]],[[G,M,D,E],p[2]],[[M,B,C,D],p[4]]])+line(m,[[-.72,-.2],[-.72,.28]],p[0],1.4)};
+  const blade=(x,y,w,h,r,p)=>{const m=at(x,y,r,1);return solid(m,[[0,0],[-w*.62,-h*.6],[0,-h],[w*.5,-h*.62]],[[[[0,0],[-w*.62,-h*.6],[0,-h]],p[1]],[[[0,0],[0,-h],[w*.5,-h*.62]],p[3]]])};
+  const plate=(x,y,w,h,p,k=3.4)=>{const m=at(x,y,0,1),T=[[-w,0],[-w*.45,-h],[w*.55,-h*.92],[w,-h*.05],[w*.42,h],[-w*.6,h*.85]],lo=[[-w,0],[-w*.6,h*.85],[w*.42,h],[w,-h*.05],[w,-h*.05+k],[w*.42,h+k],[-w*.6,h*.85+k],[-w,k]];   // a flat slab seen from above
+    return F(m([[-w,0],[-w*.6,h*.85],[-w*.6,h*.85+k],[-w,k]]),p[2])+F(m([[-w*.6,h*.85],[w*.42,h],[w*.42,h+k],[-w*.6,h*.85+k]]),p[3])+F(m([[w*.42,h],[w,-h*.05],[w,-h*.05+k],[w*.42,h+k]]),p[4])+solid(m,T,[[T,p[1]],[[T[0],T[1],T[2],[w*.1,0]],p[0]]])+O(m(lo))};
+  const octa=(x,y,w,h,r,p)=>{const m=at(x,y,r,1),a=[0,-h],b=[w,h*.02],c=[0,h],d=[-w,h*.02],e=[-w*.18,h*.16];return solid(m,[a,b,c,d],[[[a,e,d],p[1]],[[a,b,e],p[2]],[[d,e,c],p[3]],[[e,b,c],p[4]]])+line(m,[[-w*.62,-h*.1],[-w*.2,-h*.62]],p[0],1.5)};
+  const ball=(x,y,r,p)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${p[3]}" ${ART_OUT}/><circle cx="${n1(x-r*.14)}" cy="${n1(y-r*.14)}" r="${n1(r*.72)}" fill="${p[2]}"/><circle cx="${n1(x-r*.3)}" cy="${n1(y-r*.32)}" r="${n1(r*.34)}" fill="${p[1]}"/><circle cx="${n1(x-r*.38)}" cy="${n1(y-r*.42)}" r="${n1(r*.14)}" fill="#fff"/>`;
+  const hexa=(x,y,s,p,r=0)=>{const m=at(x,y,r,s),H=k=>[0,1,2,3,4,5].map(i=>[Math.sin(i*Math.PI/3)*k,-Math.cos(i*Math.PI/3)*k]),a=H(1),b=H(.62),c=[p[0],p[2],p[4],p[4],p[3],p[1]];   // a six-sided plate with growth rings: faces run 1 o'clock .. 11 o'clock
+    return solid(m,a,a.map((v,i)=>[[v,a[(i+1)%6],b[(i+1)%6],b[i]],c[(i+0)%6]]))+F(m(b),p[1])+F(m([b[5],b[0],b[1],[0,0]]),p[0])+`<path d="${pts(m(H(.3)))}" fill="${p[2]}" stroke="${p[4]}" stroke-width="1"/>`};
+  const rough=(x,y,s,p)=>{const m=at(x,y,0,s),a=[-1,.2],b=[-.62,-.62],c=[.12,-1],d=[.86,-.5],e=[1,.34],f=[.4,.86],g=[-.55,.8],k=[-.1,-.22],l=[.42,.12];
+    return solid(m,[a,b,c,d,e,f,g],[[[a,b,k],p[1]],[[b,c,k],p[0]],[[c,d,l,k],p[1]],[[d,e,l],p[3]],[[e,f,l],p[4]],[[k,l,f,g],p[3]],[[a,k,g],p[2]]])};
+  const cut=(x,y,w,p)=>{const m=at(x,y,0,w),a=[-1,-.22],b=[-.56,-.72],c=[.56,-.72],d=[1,-.22],e=[0,1],f=[-.42,-.22],g=[.42,-.22];
+    return solid(m,[a,b,c,d,e],[[[a,b,f],p[1]],[[b,c,g,f],p[0]],[[c,d,g],p[2]],[[a,f,e],p[2]],[[f,g,e],p[1]],[[g,d,e],p[4]]])};
+  const penta=(x,y,s,p,r=0)=>{const m=at(x,y,r,s),R=(k,o)=>[0,1,2,3,4].map(i=>[Math.sin((i+o)*Math.PI*.4)*k,-Math.cos((i+o)*Math.PI*.4)*k]),i5=R(.56,0),v=R(.95,0),w=R(1,.5),c=[p[2],p[4],p[4],p[3],p[1]],out=[];for(let i=0;i<5;i++)out.push(v[i],w[i]);
+    return solid(m,out,i5.map((q,i)=>[[q,v[i],w[i],v[(i+1)%5],i5[(i+1)%5]],c[i]]))+F(m(i5),p[1])+F(m([i5[4],i5[0],[0,0]]),p[0])+`<path d="${pts(m(i5))}" fill="none" stroke="${p[4]}" stroke-width="1"/>`};
+  /* ---- broken pieces for the shards ---- */
+  const cubeB=(x,y,s,p)=>{const m=at(x,y,0,s),A=[0,-1.15],C=[1,.45],D=[0,1],E=[-1,.45],G=[-1,-.62],M=[0,-.08],q=[.4,-.93],r=[.3,-.5],u=[.72,-.42],v=[.66,-.02],w=[1,.02];return solid(m,[A,q,r,u,v,w,C,D,E,G],[[[A,q,r,M,G],p[0]],[[G,M,D,E],p[2]],[[M,r,u,v,w,C,D],p[4]],[[r,u,v,M],p[3]]])+line(m,[[-.72,-.2],[-.72,.28]],p[0],1.4)};
+  const plateB=(x,y,w,h,p,k)=>{const m=at(x,y,-8,1),T=[[-w,0],[-w*.45,-h],[w*.3,-h*.95],[w*.16,-h*.3],[w*.52,-h*.05],[w*.3,h*.5],[w*.5,h],[-w*.6,h*.85]],z=T.map(q=>[q[0],q[1]+k]);
+    return F(m([T[0],T[7],z[7],z[0]]),p[2])+F(m([T[7],T[6],z[6],z[7]]),p[3])+F(m([T[6],T[5],T[4],z[4],z[5],z[6]]),p[4])+solid(m,T,[[T,p[1]],[[T[0],T[1],T[2],T[3],[0,0]],p[0]]])+O(m([T[0],T[7],T[6],T[5],T[4],z[4],z[5],z[6],z[7],z[0]]))};
+  const cutB=(x,y,w,r,p)=>{const m=at(x,y,r,w),a=[-1,-.22],b=[-.56,-.72],f=[-.42,-.22],e=[0,1],j=[.2,-.72],k=[.02,-.42],l=[.28,-.16],n=[.04,.2],o=[.2,.5];return solid(m,[a,b,j,k,l,n,o,e],[[[a,b,f],p[1]],[[b,j,k,l,f],p[0]],[[a,f,e],p[2]],[[f,l,n,o,e],p[1]],[[k,l,n,[-.08,-.1]],p[3]]])};
+  const hexaB=(x,y,s,p,r)=>{const m=at(x,y,r,s),h=(i,k)=>[Math.sin(i*Math.PI/3)*k,-Math.cos(i*Math.PI/3)*k],j=[[.1,-.1],[.42,.06],[.12,.3]];return solid(m,[h(3,1),h(4,1),h(5,1),h(0,1),h(.6,.72),j[0],j[1],j[2]],[[[h(3,1),h(4,1),h(4,.62),h(3,.62)],p[4]],[[h(4,1),h(5,1),h(5,.62),h(4,.62)],p[3]],[[h(5,1),h(0,1),h(.6,.72),h(0,.62),h(5,.62)],p[1]],[[h(5,.62),h(0,.62),h(.6,.72),j[0],j[1],j[2],h(3,.62),h(4,.62)],p[0]],[[h(4,.3),h(5,.3),j[0],j[2]],p[2]]])};
+  const pentaB=(x,y,s,p,r)=>{const m=at(x,y,r,s),h=(i,k)=>[Math.sin(i*Math.PI*.4)*k,-Math.cos(i*Math.PI*.4)*k],a=h(0,.95),b=h(4.5,1),c=h(4,.95),d=h(3.5,1),e=h(3,.95),g=h(2.5,1),j=[[.3,.42],[.02,.2],[.4,-.12],[.12,-.42],[.34,-.7]];return solid(m,[a,b,c,d,e,g,...j],[[[a,b,c,h(4,.56),h(0,.56)],p[1]],[[c,d,e,h(3,.56),h(4,.56)],p[3]],[[e,g,j[0],j[1],h(3,.56)],p[4]],[[h(4,.56),h(0,.56),j[3],j[2],j[1],h(3,.56)],p[0]],[[a,h(0,.56),j[3],j[4]],p[2]]])};
+  /* ---- the host stone; k: which of three outlines ---- */
+  const rock=(c,k=0)=>{const p=pal(mixc("#77718c",c,.2)),t=[[[4,42],[7,33],[15,29],[26,31],[36,28],[43,35],[45,42]],[[3,42],[5,35],[13,31],[22,28],[35,31],[42,33],[45,42]],[[4,42],[9,31],[19,32],[29,29],[39,32],[45,42]]][k];
+    return F(t,p[3])+F([t[0],t[1],t[2],[19,37],[13,42]],p[1])+F([t[2],t[3],[30,36],[19,37]],p[2])+F([t[t.length-1],t[t.length-2],[34,37],[31,42]],p[4])+O(t)};
+  const chip=(x,y,s,r,p)=>{const m=at(x,y,r,s);return solid(m,[[-1,.5],[-.3,-.9],[.9,-.2],[.5,.8]],[[[[-1,.5],[-.3,-.9],[0,.1]],p[1]],[[[-.3,-.9],[.9,-.2],[0,.1]],p[0]],[[[-1,.5],[0,.1],[.9,-.2],[.5,.8]],p[3]]])};
+  const glow=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" opacity=".2"/><circle cx="${x}" cy="${y}" r="${n1(r*.72)}" fill="${c}" opacity=".28"/>`;
+  /* id: [full ore, shard] */
+  const D={
+    mat_lanth:(p,c)=>[rock(c,1)+plate(24,31,17,6,p)+plate(22,23.5,14.5,5.5,p)+plate(25,15.5,12,5,p),plateB(22,23,17,8.6,p,5)+chip(36,34,5.6,24,p)+chip(13,40,4.2,-30,p)],
+    mat_ceri:(p,c)=>[rock(c,0)+rough(24,24,16,p)+SPARK(40,10,5.4,"#fff3c0")+SPARK(8,13,3.8,"#fff3c0")+SPARK(33,5,2.6,"#fff3c0"),rough(20,26,12.5,p)+chip(37,37,5.4,0,p)+SPARK(37,14,5.4,"#fff3c0")+SPARK(8,9,3.4,"#fff3c0")],
+    mat_prase:(p,c)=>[rock(c,2)+blade(20,37,10,20.5,-58,p)+blade(28,37,10,20.5,58,p)+blade(21,37,11,31,-30,p)+blade(27,37,11,31,30,p)+blade(24,39,13,35,0,p),blade(16,42,15,35,24,p)+blade(28,42,10,19,60,p)+chip(9,28,4.4,0,p)],
+    mat_neodym:(p,c)=>[rock(c,0)+cube(14.5,26,9,p)+cube(33.5,27,9,p)+cube(24,16,10.5,p)+cube(24.5,34,6.6,p),cubeB(20,23,13,p)+cube(37,36,5.6,p)+chip(9,41,4,10,p)],
+    mat_prometh:(p,c)=>[glow(24,21,20,c)+rock(c,1)+prism(24,38,16,34,0,p)+`<circle cx="23" cy="25" r="4.4" fill="#fff" opacity=".45"/><circle cx="23" cy="25" r="2.4" fill="#fff"/>`+SPARK(39,11,3.6,p[0])+SPARK(8,18,3,p[0]),glow(23,23,20,c)+prism(16,39,14.5,32,24,p,1)+chip(36,38,4.8,0,p)+`<circle cx="21" cy="26" r="2.4" fill="#fff"/>`],
+    mat_samar:(p,c)=>[rock(c,2)+octa(35,29,7,12,18,p)+octa(13,30,6.4,10,-20,p)+octa(24,21,11,18,0,p)+line(a=>a,[[16.5,16.5],[22,19],[31,15.5]],p[4],1.5,.8)+line(a=>a,[[15,26],[22,29.5],[33,25]],p[4],1.5,.8),octa(21,22,11.5,17.5,22,p)+octa(37,35,5,7.4,-20,p)+chip(9,38,4.2,0,p)],
+    mat_europ:(p,c)=>[rock(c,0)+[-74,74,-50,50].map(r=>prism(24,36,6.6,21.5,r,p)).join("")+[-25,25].map(r=>prism(24,37,7.6,30,r,p)).join("")+prism(24,39,9,35,0,p),prism(18,41,10.5,35,-12,p,1)+prism(28,42,9.4,26,32,p,1)+chip(41,41,3.8,0,p)],
+    mat_ore:(p,c)=>[rock(c,1)+prism(12,38,8.5,20,-20,p)+prism(37,38,8.5,18,20,p)+prism(19,39,11,33,-5,p)+prism(30,40,10.5,25,9,p),prism(28,39,16,34,-26,p,1)+chip(39,35,5.4,10,p)+chip(9,39,4.4,-20,p)],
+    mat_terb:(p,c)=>{const g=pal("#7a7488"),o=[[4,26],[8,14],[19,6],[32,6],[42,14],[45,27],[39,39],[26,44],[11,40]],i=[[10,26],[13,17],[21,11],[31,11],[38,17],[40,27],[35,35],[25,38.500],[14,35]];   // a split geode
+      return [F(o,g[3])+F([o[0],o[1],o[2],o[3],i[3],i[2],i[1],i[0]],g[1])+O(o)+F(i,"#0f3a26")+`<path d="${pts(i)}" fill="none" stroke="${p[4]}" stroke-width="1.6"/>`+[[15,32,-48,8.5],[34,32,48,8.5],[17,35,-24,17],[32,35,24,16]].map(q=>prism(q[0],q[1],7,q[3],q[2],p)).join("")+prism(24.5,37.5,9.5,24,0,p),
+        F([[8,34],[12,26],[24,29],[37,26],[41,35],[34,42],[16,42]],g[3])+F([[8,34],[12,26],[24,29],[18,35],[16,42]],g[1])+O([[8,34],[12,26],[24,29],[37,26],[41,35],[34,42],[16,42]])+prism(15,33,8,19,-24,p)+prism(33,33,8,17,22,p)+prism(24,34,10,29,0,p)]},
+    mat_dyspro:(p,c)=>{const nd=(x,y,h,r,w=3.8)=>solid(at(x,y,r,1),[[-w/2,0],[-w/2,-h+4],[0,-h],[w/2,-h+4],[w/2,0]],[[[[-w/2,0],[-w/2,-h+4],[0,-h],[w*.12,0]],p[1]],[[[w*.12,0],[0,-h],[w/2,-h+4],[w/2,0]],p[2]]]);   // a spray of needles
+      return [rock(c,2)+[-64,62,-34,33].map((r,i)=>nd(24+r*.05,37,[19.5,18.5,30,29][i],r,6.4)).join("")+nd(24,38,36,0,7),nd(12,40,34,10,7)+nd(22,41,34,38,6.6)+nd(30,43,17,72,5.6)]},
+    mat_holm:(p,c)=>[rock(c,0)+ball(35,28,7.5,p)+ball(12,29,7,p)+ball(31,16,7.4,p)+ball(17,16.5,8.4,p)+ball(24,28,10,p)+ball(37,37,4.4,p),ball(30,17,7.8,p)+ball(17,25,10.4,p)+ball(33,32,6.4,p)+chip(12,41,4,0,p)],
+    mat_erbium:(p,c)=>[rock(c,1)+cut(24,22,17.5,p)+SPARK(39,8,4.4,"#fff")+SPARK(8,28,2.8,"#fff"),cutB(25,22,20,-8,p)+chip(37,32,5.8,20,p)+SPARK(37,12,4,"#fff")],
+    mat_thul:(p,c)=>{const bar=(x,y,w,h,r)=>{const m=at(x,y,r,1),a=w/2;return solid(m,[[-a,-h+a],[0,-h],[a,-h+a],[a,h-a],[0,h],[-a,h-a]],[[[[-a,-h+a],[0,-h],[0,h],[-a,h-a]],p[1]],[[[0,-h],[a,-h+a],[a,h-a],[0,h]],p[4]],[[[-a,-h+a],[0,-h],[a,-h+a],[0,-h+a*1.7]],p[0]]])};   // two crystals grown through each other
+      return [rock(c,2)+bar(24,21,10.5,19,52)+bar(24,21,11.5,20,-32),bar(20,22,12,19,34)+bar(36,35,7,9,-50)+chip(9,39,4,0,p)]},
+    mat_ytterb:(p,c)=>[rock(c,0)+hexa(35,29,8,p,14)+hexa(22,20,16.5,p,-6),hexaB(24,24,19,p,-4)+chip(38,33,5.4,30,p)+chip(37,14,3.4,0,p)],
+    mat_lutet:(p,c)=>[rock(c,1)+penta(37,31,7,p,20)+penta(22,21,17,p,-4),pentaB(25,23,19.5,p,-4)+chip(38,35,5.4,0,p)+chip(40,18,3.6,40,p)]
+  };
+  const R={};for(const k in D){const c=REC[k],[a,b]=D[k](pal(c),c);R[k]=artWrap(a);R[k+"_s"]=artWrap(b)}
+  return R})();
+Object.assign(ART,oreArt);
+/* the 15 rare earths in the order of the periodic table. Ten shards (id + "_s") make one full ore in the AI-Droid (DROID.fuse) */
+const RE15=Object.keys(REC),FUSE_N=10;
 /* ---- gear: the type tells WHICH part (head, body, weapon ...), the class palette tells WHOSE it is ---- */
 const GEAR_TINT={beginner:"#b89a6a",fighter:"#c8553d",ranger:"#5fa35a",spellcaster:"#7a5ad8",supporter:"#e0b04a"};
 const GEAR_PAL={
@@ -6859,7 +6899,7 @@ const ITEMDB={
  mat_mag:{t:"mat",p:16,c:"#9aa8ff",ic:"eye",n:["Magnet Lens","เลนส์แม่เหล็ก"],d:["Lens that pulls on metal.","เลนส์ที่ดูดโลหะได้"]},
  mat_magcoil:{t:"mat",p:60,c:"#b0bcff",ic:"coil",n:["Magnetic Coil","ขดลวดแม่เหล็ก"],d:["Coil that hums with power.","ขดลวดที่ส่งเสียงพลังงาน"]},
  qi_scan:{t:"mat",q:1,p:0,c:"#8ff0ff",ic:"gem",n:["Scandium Crystal","แร่สแกนเดียม"],d:["A cold, glowing crystal that grows in Field 03. Lumi asked for two.","คริสตัลเย็นเรืองแสงที่งอกในทุ่ง 03 ลูมิขอไว้สองชิ้น"]},
- mat_ore:{t:"mat",q:1,p:15,c:"#d8d2ff",ic:"gem",n:["Gadolinium Ore","แร่แกโดลิเนียม"],d:["Raw ore from the crystal fields. Used by quests.","แร่ดิบจากทุ่งคริสตัล ใช้กับเควสต์"]},
+ mat_ore:{t:"mat",q:1,p:15,c:REC.mat_ore,ic:"gem",n:["Gadolinium Ore","แร่แกโดลิเนียม"],d:["Raw ore from the crystal fields. Used by quests.","แร่ดิบจากทุ่งคริสตัล ใช้กับเควสต์"]},
  refine_ore:{t:"mat",p:120,c:"#ffe28a",ic:"rock",n:["Refine Ore","แร่ตีบวก"],d:["Refines equipment: +1 on success.","ใช้ตีบวกอุปกรณ์ สำเร็จแล้ว +1"]},
  mat_core:{t:"mat",p:80,c:"#ffd76a",ic:"star",n:["Elite Core","แกนอีลิท"],d:["Pulled from an Elite monster.","ได้จากมอนสเตอร์ Elite"]},
  mat_gheart:{t:"mat",q:1,p:300,c:"#bff4ff",ic:"gem",n:["Crystal Heart","หัวใจคริสตัล"],d:["Heart of Gadolith. Keep it for quests.","หัวใจของกาโดลิธ เก็บไว้ทำเควสต์"]},
@@ -6879,23 +6919,23 @@ const ITEMDB={
  mat_infernoshard:{t:"mat",p:160,c:"#ff5a1a",ic:"flame",n:["Inferno Shard","เศษหัวใจนรก"],d:["A shard of hellfire made solid.","เศษไฟนรกที่แข็งตัวเป็นผลึก"]},
  /* v22: Ashfall Ruins (the rare drops are the rare earth veins the eruption spewed up) */
  mat_scoria:{t:"mat",p:85,c:"#8a7a72",ic:"gem",n:["Scoria Fang","เขี้ยวหินภูเขาไฟ"],d:["A fang of porous volcanic stone, still warm.","เขี้ยวหินภูเขาไฟพรุน ยังอุ่นอยู่"]},
- mat_neodym:{t:"mat",p:280,c:"#b8a8ff",ic:"gem",n:["Neodymium Ore","แร่นีโอดิเมียม"],d:["A rare earth ore that pulls hard on iron.","แร่หายากที่ดูดเหล็กได้แรงมาก"]},
+ mat_neodym:{t:"mat",p:280,c:REC.mat_neodym,ic:"gem",n:["Neodymium Ore","แร่นีโอดิเมียม"],d:["A rare earth ore that pulls hard on iron.","แร่หายากที่ดูดเหล็กได้แรงมาก"]},
  mat_revash:{t:"mat",p:100,c:"#b0a090",ic:"flame",n:["Revenant Ash","เถ้าวิญญาณ"],d:["Ash that once was an archer of Promethea.","เถ้าที่ครั้งหนึ่งเคยเป็นนักธนูแห่งพรอมีเธีย"]},
- mat_samar:{t:"mat",p:320,c:"#ffd08a",ic:"gem",n:["Samarium Ore","แร่ซาแมเรียม"],d:["A rare earth ore that never loses its pull, even in fire.","แร่หายากที่ไม่สูญเสียแรงดูดแม้อยู่ในไฟ"]},
+ mat_samar:{t:"mat",p:320,c:REC.mat_samar,ic:"gem",n:["Samarium Ore","แร่ซาแมเรียม"],d:["A rare earth ore that never loses its pull, even in fire.","แร่หายากที่ไม่สูญเสียแรงดูดแม้อยู่ในไฟ"]},
  mat_pyroglyph:{t:"mat",p:120,c:"#ff8a4a",ic:"star",n:["Pyroclast Glyph","อักขระไพโรคลาสต์"],d:["A burning glyph from a Promethean spellbook.","อักขระลุกไหม้จากตำราเวทพรอมีเธีย"]},
- mat_prometh:{t:"mat",p:400,c:"#7ff0c8",ic:"gem",n:["Promethium Ore","แร่โพรมีเทียม"],d:["The rarest earth of all. It glows on its own.","แร่หายากที่สุด เรืองแสงได้ในตัวเอง"]},
+ mat_prometh:{t:"mat",p:400,c:REC.mat_prometh,ic:"gem",n:["Promethium Ore","แร่โพรมีเทียม"],d:["The rarest earth of all. It glows on its own.","แร่หายากที่สุด เรืองแสงได้ในตัวเอง"]},
  /* v28a: the rest of the 15 rare earths (RE15), dug up by the AI-Droid and dropped by some monsters */
- mat_lanth:{t:"mat",p:60,c:"#e8e4d0",ic:"gem",n:["Lanthanum Ore", "แร่แลนทานัม"],d:["The first of the rare earths. It gives clear lenses and camera glass.", "แร่หายากตัวแรกของกลุ่ม ใช้ทำเลนส์กล้องและแก้วใส"]},
- mat_ceri:{t:"mat",p:45,c:"#f0c878",ic:"gem",n:["Cerium Ore", "แร่ซีเรียม"],d:["The most common rare earth. It throws sparks and polishes glass.", "แร่หายากที่พบบ่อยที่สุด ตีแล้วเกิดประกายไฟ ใช้ขัดกระจก"]},
- mat_prase:{t:"mat",p:110,c:"#b8d84a",ic:"gem",n:["Praseodymium Ore", "แร่เพรซีโอดิเมียม"],d:["Leek-green salts colour glass and glazes.", "เกลือสีเขียวต้นหอม ใช้ย้อมสีแก้วและเคลือบเซรามิก"]},
- mat_europ:{t:"mat",p:360,c:"#ff6a80",ic:"gem",n:["Europium Ore", "แร่ยูโรเพียม"],d:["Glows red under dark light. The mire is full of its phosphor.", "เรืองแสงสีแดงใต้แสงมืด บึงฟอสเฟอร์เต็มไปด้วยแสงของมัน"]},
- mat_terb:{t:"mat",p:370,c:"#6aff8a",ic:"gem",n:["Terbium Ore", "แร่เทอร์เบียม"],d:["Glows a bright green. It lights screens and lamps.", "เรืองแสงสีเขียวสด ใช้ในจอภาพและหลอดไฟ"]},
- mat_dyspro:{t:"mat",p:330,c:"#c8d86a",ic:"gem",n:["Dysprosium Ore", "แร่ดิสโพรเซียม"],d:["Its name means hard to get. It keeps magnets strong in the heat.", "ชื่อแปลว่า “ได้มายาก” ช่วยให้แม่เหล็กแรงแม้ร้อนจัด"]},
- mat_holm:{t:"mat",p:340,c:"#ffb84a",ic:"gem",n:["Holmium Ore", "แร่โฮลเมียม"],d:["The strongest magnetic pull of any element.", "มีแรงแม่เหล็กในตัวแรงที่สุดในบรรดาธาตุทั้งหมด"]},
- mat_erbium:{t:"mat",p:220,c:"#ff9ac8",ic:"gem",n:["Erbium Ore", "แร่เออร์เบียม"],d:["Rose-pink. It carries light through long glass fibres.", "สีชมพูกุหลาบ ช่วยส่งแสงผ่านใยแก้วนำแสงระยะไกล"]},
- mat_thul:{t:"mat",p:380,c:"#7ab8ff",ic:"gem",n:["Thulium Ore", "แร่ทูเลียม"],d:["One of the scarcest rare earths. It glows a deep blue.", "หนึ่งในแร่หายากที่มีน้อยที่สุด เรืองแสงสีน้ำเงินเข้ม"]},
- mat_ytterb:{t:"mat",p:240,c:"#8af0e0",ic:"gem",n:["Ytterbium Ore", "แร่อิตเทอร์เบียม"],d:["Soft and silvery. The best clocks in the world count by it.", "นุ่มและเป็นสีเงิน นาฬิกาที่เที่ยงที่สุดในโลกใช้ธาตุนี้"]},
- mat_lutet:{t:"mat",p:390,c:"#d0a0ff",ic:"gem",n:["Lutetium Ore", "แร่ลูทีเทียม"],d:["The last, hardest and heaviest of the rare earths.", "แร่หายากตัวสุดท้าย แข็งและหนักที่สุดในกลุ่ม"]},
+ mat_lanth:{t:"mat",p:60,c:REC.mat_lanth,ic:"gem",n:["Lanthanum Ore", "แร่แลนทานัม"],d:["The first of the rare earths. It gives clear lenses and camera glass.", "แร่หายากตัวแรกของกลุ่ม ใช้ทำเลนส์กล้องและแก้วใส"]},
+ mat_ceri:{t:"mat",p:45,c:REC.mat_ceri,ic:"gem",n:["Cerium Ore", "แร่ซีเรียม"],d:["The most common rare earth. It throws sparks and polishes glass.", "แร่หายากที่พบบ่อยที่สุด ตีแล้วเกิดประกายไฟ ใช้ขัดกระจก"]},
+ mat_prase:{t:"mat",p:110,c:REC.mat_prase,ic:"gem",n:["Praseodymium Ore", "แร่เพรซีโอดิเมียม"],d:["Leek-green salts colour glass and glazes.", "เกลือสีเขียวต้นหอม ใช้ย้อมสีแก้วและเคลือบเซรามิก"]},
+ mat_europ:{t:"mat",p:360,c:REC.mat_europ,ic:"gem",n:["Europium Ore", "แร่ยูโรเพียม"],d:["Glows red under dark light. The mire is full of its phosphor.", "เรืองแสงสีแดงใต้แสงมืด บึงฟอสเฟอร์เต็มไปด้วยแสงของมัน"]},
+ mat_terb:{t:"mat",p:370,c:REC.mat_terb,ic:"gem",n:["Terbium Ore", "แร่เทอร์เบียม"],d:["Glows a bright green. It lights screens and lamps.", "เรืองแสงสีเขียวสด ใช้ในจอภาพและหลอดไฟ"]},
+ mat_dyspro:{t:"mat",p:330,c:REC.mat_dyspro,ic:"gem",n:["Dysprosium Ore", "แร่ดิสโพรเซียม"],d:["Its name means hard to get. It keeps magnets strong in the heat.", "ชื่อแปลว่า “ได้มายาก” ช่วยให้แม่เหล็กแรงแม้ร้อนจัด"]},
+ mat_holm:{t:"mat",p:340,c:REC.mat_holm,ic:"gem",n:["Holmium Ore", "แร่โฮลเมียม"],d:["The strongest magnetic pull of any element.", "มีแรงแม่เหล็กในตัวแรงที่สุดในบรรดาธาตุทั้งหมด"]},
+ mat_erbium:{t:"mat",p:220,c:REC.mat_erbium,ic:"gem",n:["Erbium Ore", "แร่เออร์เบียม"],d:["Rose-pink. It carries light through long glass fibres.", "สีชมพูกุหลาบ ช่วยส่งแสงผ่านใยแก้วนำแสงระยะไกล"]},
+ mat_thul:{t:"mat",p:380,c:REC.mat_thul,ic:"gem",n:["Thulium Ore", "แร่ทูเลียม"],d:["One of the scarcest rare earths. It glows a deep blue.", "หนึ่งในแร่หายากที่มีน้อยที่สุด เรืองแสงสีน้ำเงินเข้ม"]},
+ mat_ytterb:{t:"mat",p:240,c:REC.mat_ytterb,ic:"gem",n:["Ytterbium Ore", "แร่อิตเทอร์เบียม"],d:["Soft and silvery. The best clocks in the world count by it.", "นุ่มและเป็นสีเงิน นาฬิกาที่เที่ยงที่สุดในโลกใช้ธาตุนี้"]},
+ mat_lutet:{t:"mat",p:390,c:REC.mat_lutet,ic:"gem",n:["Lutetium Ore", "แร่ลูทีเทียม"],d:["The last, hardest and heaviest of the rare earths.", "แร่หายากตัวสุดท้าย แข็งและหนักที่สุดในกลุ่ม"]},
  /* v28a: own material of each new monster */
  mat_phosgel:{t:"mat",p:14,c:"#a8f060",ic:"drop",n:["Phosphor Gel", "เจลฟอสเฟอร์"],d:["Gel that keeps glowing for days.", "เจลที่เรืองแสงต่อได้หลายวัน"]},
  mat_bogshell:{t:"mat",p:16,c:"#7a8a4a",ic:"shield",n:["Bog Plate", "แผ่นเกราะบึง"],d:["Mossy plate from a Bogback.", "แผ่นเกราะมีตะไคร่จากบ็อกแบ็ค"]},
@@ -6919,6 +6959,10 @@ const ITEMDB={
  cos_wardenChains:{t:"cos",cash:1,p:0,c:"#9884c8",ic:"wing",n:["Death Warden's Chain Wings","ปีกโซ่ตรวนผู้คุมความตาย"],d:["Costume for the Wings slot, every job. Black-purple chains fan out from your back like wings and sway, with purple sparks. Part of the Death Warden set. Looks only.","คอสตูมช่องปีก ใส่ได้ทุกอาชีพ โซ่ตรวนสีดำม่วงแผ่ออกจากหลังเหมือนปีก แกว่งไหว มีประกายสีม่วง ชุดผู้คุมความตาย เปลี่ยนแค่หน้าตา"]},
  mat_calheart:{t:"mat",q:1,p:1500,c:"#ffb060",ic:"gem",n:["Caldera Heart","หัวใจปล่องภูเขาไฟ"],d:["Heart of the Magma Gatekeeper. Keep it for quests.","หัวใจของแมกมา เกทคีปเปอร์ เก็บไว้ทำเควสต์"]}
 };
+/* v28b: a shard of every rare earth. Names and texts follow the full ore; ten shards sell for less than the ore they make */
+for(const k of RE15){const d=ITEMDB[k],[e,th]=d.n,en=e.replace(/ Ore$/," Shard"),x=`A broken piece of ${e}. ${FUSE_N} of them make one ore in the AI-Droid.`;
+  ITEMDB[k+"_s"]={t:"mat",...(d.q?{q:1}:{}),p:Math.max(1,Math.round(d.p*.8/FUSE_N)),c:d.c,ic:"gem",n:[en,"เศษ"+th],d:[x,`เศษที่แตกจาก${th} ใช้ ${FUSE_N} ชิ้นรวมเป็นแร่เต็ม 1 ก้อนได้ที่ AI-Droid`]};
+  JPX[en]=(JPX[e]||e)+"のかけら";JPX[x]=`${JPX[e]||e}のかけら。AIドロイドで${FUSE_N}個を1個の鉱石にまとめられる。`}
 /* equipment */
 /* v23k: 12 gear types in 14 positions (NIIQ). Wrist and finger pieces fit a right or a left position.
    Item ids keep the type in their 3rd field; ids saved before v23k carry the old slot name and are read through GEAR_OLD. */
@@ -7135,20 +7179,23 @@ const LOOT={
  pyromagus:[["mat_pyroglyph",.34,1,2],["mat_prometh",.08,1,1],["blue_l",.08,1,1],["blue_x",.04,1,1]],
  magmagk:[["mat_prometh",1,2,3],["mat_neodym",1,2,3],["mat_samar",1,2,3]]
 };
-/* v28a AI-Droid digging: % chance per dug tile (one roll per tile: at most one ore; the rest of the 100% is an empty hole). Every number to tune is here.
-   All 15 rare earths can be dug: the common light ones on the early maps, the scarce heavy ones on the late maps. Shown in Map Info > Item Drop */
+/* AI-Droid digging: % chance per dug tile (one roll per tile: at most one find; the rest of the 100% is an empty hole). Every number to tune is here.
+   v28b: every rare earth is [shard %, full ore %]; ten shards make one full ore, so [5,.5] is worth 1% of full ore. refine_ore is one number.
+   The common light ones are on the early maps, the scarce heavy ones on the late maps. Shown in Map Info > Item Drop */
 const DIG={
- field1:  {mat_ceri:1,mat_lanth:.5,                                        refine_ore:.8, mat_ore:8},
- field2:  {mat_ceri:1.2,mat_lanth:.8,mat_prase:.3,                          refine_ore:.8, mat_ore:8},
- field3:  {mat_ceri:1,mat_lanth:1,mat_prase:.5,mat_neodym:.15,              refine_ore:.8, mat_ore:8},
- mire:    {mat_ceri:1,mat_prase:.6,mat_europ:.3,mat_terb:.15,               refine_ore:.9, mat_ore:8},
- highland:{mat_prase:.6,mat_neodym:.5,mat_dyspro:.3,mat_terb:.15,           refine_ore:.9, mat_ore:8},
- geo:     {mat_neodym:.5,mat_erbium:.5,mat_ytterb:.4,mat_holm:.15,          refine_ore:1,  mat_ore:8},
- ruins:   {mat_samar:.6,mat_erbium:.5,mat_neodym:.5,mat_dyspro:.3,          refine_ore:1.1,mat_ore:8},
- abyss:   {mat_dyspro:.5,mat_erbium:.5,mat_ytterb:.5,mat_holm:.3,mat_thul:.2,mat_lutet:.1,refine_ore:1.2,mat_ore:8},
- ashfall: {mat_neodym:.8,mat_samar:.6,mat_prometh:.4,mat_europ:.3,          refine_ore:1.3,mat_ore:8},
- hollow:  {mat_prometh:.8,mat_europ:.5,mat_samar:.5,mat_terb:.5,mat_holm:.5,mat_thul:.5,mat_lutet:.5,refine_ore:1.4,mat_ore:8}
+ field1:   {mat_ceri:[5,.5],mat_lanth:[2.5,.25],mat_ore:[10,7],refine_ore:.8},
+ field2:   {mat_ceri:[6,.6],mat_lanth:[4,.4],mat_prase:[1.5,.15],mat_ore:[10,7],refine_ore:.8},
+ field3:   {mat_ceri:[5,.5],mat_lanth:[5,.5],mat_prase:[2.5,.25],mat_neodym:[.8,.1],mat_ore:[10,7],refine_ore:.8},
+ mire:     {mat_ceri:[5,.5],mat_prase:[3,.3],mat_europ:[1.5,.15],mat_terb:[.8,.1],mat_ore:[10,7],refine_ore:.9},
+ highland: {mat_prase:[3,.3],mat_neodym:[2.5,.25],mat_dyspro:[1.5,.15],mat_terb:[.8,.1],mat_ore:[10,7],refine_ore:.9},
+ geo:      {mat_neodym:[2.5,.25],mat_erbium:[2.5,.25],mat_ytterb:[2,.2],mat_holm:[.8,.1],mat_ore:[10,7],refine_ore:1},
+ ruins:    {mat_samar:[3,.3],mat_erbium:[2.5,.25],mat_neodym:[2.5,.25],mat_dyspro:[1.5,.15],mat_ore:[10,7],refine_ore:1.1},
+ abyss:    {mat_dyspro:[2.5,.25],mat_erbium:[2.5,.25],mat_ytterb:[2.5,.25],mat_holm:[1.5,.15],mat_thul:[1,.1],mat_lutet:[.5,.05],mat_ore:[10,7],refine_ore:1.2},
+ ashfall:  {mat_neodym:[4,.4],mat_samar:[3,.3],mat_prometh:[2,.2],mat_europ:[1.5,.15],mat_ore:[10,7],refine_ore:1.3},
+ hollow:   {mat_prometh:[4,.4],mat_europ:[2.5,.25],mat_samar:[2.5,.25],mat_terb:[2.5,.25],mat_holm:[2.5,.25],mat_thul:[2.5,.25],mat_lutet:[2.5,.25],mat_ore:[10,7],refine_ore:1.4}
 };
+/* the same table as one flat list of [item id, %] */
+const digList=m=>Object.entries(DIG[m]||{}).flatMap(([k,p])=>Array.isArray(p)?[[k+"_s",p[0]],[k,p[1]]]:[[k,p]]);
 const REFINE_CH={lumite:.02,crawlix:.03,oculoth:.04,nebulite:.03,shardback:.04,cryoculus:.05,glacilite:.04,rimeback:.05,magnoculus:.06,faultcrawler:.06,tidewraith:.07,stratagolem:.08,cinderling:.08,magmaback:.09,ashsentinel:.10,scoriahound:.09,cinderbow:.10,pyromagus:.11,magmagk:0,
  mirelite:.05,bogback:.06,phosphoculus:.07,galehound:.06,lodeback:.06,stormwraith:.07,deepling:.09,drownbow:.09,trenchsentinel:.10,isocrawler:.10,halfmagus:.11,promcolossus:.12};
 function rollRarity(kind){const w=kind==="boss"?[10,30,35,20,5]:kind==="elite"?[45,30,15,8,2]:[70,22,6,1.8,.2];let x=Math.random()*100;for(let i=0;i<5;i++){x-=w[i];if(x<0)return i+1}return 1}
@@ -7496,7 +7543,7 @@ function invStep(d){const e=invFind(invSel);const mx=!e||e.cat==="gear"?1:e.qty;
 
 /* ================= state + save ================= */
 const SAVE_KEY=AUTH.saveKey,OLD_KEY=AUTH.oldKey;
-const gameState={lv:1,exp:0,jlv:1,jexp:0,hp:420,sp:120,sc:1250,y:0,la:0,arch:"beginner",basicLv:1,stats:REOC.autoStats("beginner",1),autoStat:true,
+const gameState={lv:1,exp:0,jlv:1,jexp:0,hp:420,sp:120,sc:1250,y:0,arch:"beginner",basicLv:1,stats:REOC.autoStats("beginner",1),autoStat:true,
   inv:{red:50,blue:50,wing:2,apple:8,mat_gel:0,mat_shell:0,mat_lens:0,mat_ore:0,mat_gel2:0,mat_amber:0,mat_frost:0,mat_core:0,mat_gel3:0,mat_rime:0,mat_mag:0,mat_gheart:0},
   q:{main:{s:"active",st:0,p:0,n:0}},pins:["main"],kills:0,deaths:0,idle:false,vip:false,sess:{t:0,kills:0,base:0,job:0,sc:0,mats:0,items:{},gear:0},offline:null,visited:{town:1},uiMode:"system",invPacks:0,menuHide:false,gm:false,
   sound:true,music:true,gfx:"hi",heroStyle:"sd",droidHalo:"white",tentKind:0,tentCol:"aurora",townArt:"cur",dmgFont:"classic",dmgSize:"m",look:"custom",app:null,pxHero:true,autoIdle:true,bag:[],equip:null,cos:{on:{}},uidN:1,skLv:{},hot:null,hotArch:"",hotRows:1,store:{inv:{},bag:[]}};
@@ -7546,7 +7593,7 @@ function loadSave(){try{
   const o=JSON.parse(SLS.getItem(OLD_KEY)||"null");if(o&&o.v===1&&o.gameState){const g0=o.gameState;
     const st=Math.min(g0.quest||0,4);
     return {v:2,savedAt:o.savedAt,map:o.map==="field"?"field1":"town",x:o.x,y:o.y,lang:o.lang,layoutMode:o.layoutMode,zIdx:2,chatMode:o.chatMode,mmOpen:true,qOpen:true,
-      gameState:{lv:g0.lv,exp:g0.exp,jlv:g0.jlv,jexp:g0.jexp,hp:g0.hp,sp:g0.sp,sc:g0.sc,y:g0.y,la:g0.la,inv:g0.inv,kills:g0.kills,deaths:g0.deaths,q:{main:{s:"active",st,p:0,n:0}},pins:["main"]}}}
+      gameState:{lv:g0.lv,exp:g0.exp,jlv:g0.jlv,jexp:g0.jexp,hp:g0.hp,sp:g0.sp,sc:g0.sc,y:g0.y,inv:g0.inv,kills:g0.kills,deaths:g0.deaths,q:{main:{s:"active",st,p:0,n:0}},pins:["main"]}}}
   return null}catch(e){return null}}
 /* Offline idle (VIP): based on ATK (time-to-kill) and CP vs the map's recommended CP */
 function offlineCalc(mapId,secs){
@@ -12323,9 +12370,9 @@ Object.assign(D.en,{set_halo:"AI-Droid halo",set_halo_d:"Colour of the wings and
 Object.assign(D.th,{set_halo:"สี Halo ของ AI-Droid",set_halo_d:"เลือกสีปีกและอัญมณีของ AI-Droid ที่ลอยอยู่ข้างตัวคุณ",halo_white:"ขาว",halo_blue:"ฟ้า",halo_mint:"มินต์",halo_green:"เขียว",halo_gold:"ทอง",halo_red:"แดง",halo_pink:"ชมพู",halo_purple:"ม่วง"});
 Object.assign(D.jp,{set_halo:"AIドロイドのハロー",set_halo_d:"そばに浮かぶAIドロイドの翼と宝石の色を選びます。",halo_white:"ホワイト",halo_blue:"ブルー",halo_mint:"ミント",halo_green:"グリーン",halo_gold:"ゴールド",halo_red:"レッド",halo_pink:"ピンク",halo_purple:"パープル"});
 /* v27d: AI-Droid work (dig, tent) */
-Object.assign(D.en,{m_tent:"Setup a tent",dr_name:"{n}'s AI-Droid",dr_name_dig:"{n}'s AI-Droid (Digging)",dr_name_tent:"{n}'s Tent",dr_name_rest:"{n}'s Tent (Resting)",dr_ready:"Ready to help",dr_found:"Digging · {n} ore from {m} tiles",dr_resting:"You are resting inside",dr_tentup:"The tent is up",dr_dig:"Dig",dr_dig_h:"Digs for ore tile by tile",dr_stop:"Stop digging",dr_tent:"Setup a tent",dr_tent_h:"Pick a design and colours",dr_enter:"Go in and rest",dr_leave:"Leave the tent",dr_change:"Change design and colours",dr_deco:"Decorate the tent",dr_pack:"Pack up the tent",dr_call:"Call the AI-Droid back",dr_digon:"The AI-Droid starts digging.",dr_fieldonly:"Only in the fields",dr_noground:"There is no ground to dig here.",dr_noroom:"Not enough room for a tent here.",dr_fight:"You can't rest while fighting.",dr_reston:"Resting in the tent: HP and SP recover {n}× faster. Move to leave.",dr_far:"You walked away, so the AI-Droid packed up the tent.",tn_kind:"Design",tn_col:"Colours",tn_k0:"Hex Dome",tn_k1:"Twin Arch",tn_k2:"Petal",tn_set:"Set up here",tn_note:"Click the tent to go in and rest.",tn_c_aurora:"Aurora",tn_c_sakura:"Sakura",tn_c_forest:"Forest",tn_c_sunset:"Sunset",tn_c_ocean:"Ocean",tn_c_desert:"Desert",tn_c_candy:"Candy",tn_c_midnight:"Midnight"});
-Object.assign(D.th,{m_tent:"ตั้งเต็นท์",dr_name:"{n}'s AI-Droid",dr_name_dig:"{n}'s AI-Droid (Digging)",dr_name_tent:"เต็นท์ของ {n}",dr_name_rest:"เต็นท์ของ {n} (กำลังพัก)",dr_ready:"พร้อมช่วยงาน",dr_found:"กำลังขุด · ได้แร่ {n} ก้อน จาก {m} ช่อง",dr_resting:"คุณกำลังพักอยู่ข้างใน",dr_tentup:"ตั้งเต็นท์อยู่",dr_dig:"ขุดแร่",dr_dig_h:"ขุดหาแร่ไล่ไปทีละช่อง",dr_stop:"หยุดขุด",dr_tent:"ตั้งเต็นท์",dr_tent_h:"เลือกแบบและสีเต็นท์",dr_enter:"เข้าไปพัก",dr_leave:"ออกจากเต็นท์",dr_change:"เปลี่ยนแบบและสี",dr_deco:"ตกแต่งเต็นท์",dr_pack:"เก็บเต็นท์",dr_call:"เรียก AI-Droid กลับ",dr_digon:"AI-Droid เริ่มขุดแร่แล้ว",dr_fieldonly:"ขุดได้เฉพาะในทุ่ง",dr_noground:"แถวนี้ไม่มีพื้นให้ขุด",dr_noroom:"ตรงนี้พื้นที่ไม่พอตั้งเต็นท์",dr_fight:"เข้าไปพักระหว่างต่อสู้ไม่ได้",dr_reston:"พักในเต็นท์: HP / SP ฟื้นเร็วขึ้น {n} เท่า เดินเพื่อออกจากเต็นท์",dr_far:"คุณเดินไปไกล AI-Droid เก็บเต็นท์ให้แล้ว",tn_kind:"แบบเต็นท์",tn_col:"ชุดสี",tn_k0:"โดมหกเหลี่ยม",tn_k1:"โค้งคู่",tn_k2:"กลีบดอกไม้",tn_set:"ตั้งเต็นท์ตรงนี้",tn_note:"คลิกที่เต็นท์เพื่อเข้าไปพัก",tn_c_aurora:"ออโรรา",tn_c_sakura:"ซากุระ",tn_c_forest:"ป่าไม้",tn_c_sunset:"อาทิตย์ตก",tn_c_ocean:"ทะเล",tn_c_desert:"ทะเลทราย",tn_c_candy:"ลูกกวาด",tn_c_midnight:"เที่ยงคืน"});
-Object.assign(D.jp,{m_tent:"テント設営",dr_name:"{n}のAIドロイド",dr_name_dig:"{n}のAIドロイド（採掘中）",dr_name_tent:"{n}のテント",dr_name_rest:"{n}のテント（休憩中）",dr_ready:"待機中",dr_found:"採掘中 · {m}マスで鉱石{n}個",dr_resting:"中で休憩中",dr_tentup:"テント設営中",dr_dig:"採掘",dr_dig_h:"1マスずつ鉱石を掘ります",dr_stop:"採掘をやめる",dr_tent:"テントを張る",dr_tent_h:"形と色を選べます",dr_enter:"中で休む",dr_leave:"テントを出る",dr_change:"形と色を変える",dr_deco:"テントを飾る",dr_pack:"テントをたたむ",dr_call:"AIドロイドを呼び戻す",dr_digon:"AIドロイドが採掘を始めました。",dr_fieldonly:"フィールドのみ",dr_noground:"ここには掘れる地面がありません。",dr_noroom:"ここにはテントを張る場所がありません。",dr_fight:"戦闘中は休めません。",dr_reston:"テントで休憩中：HP・SPの回復が{n}倍。移動すると外に出ます。",dr_far:"離れたため、AIドロイドがテントを片付けました。",tn_kind:"デザイン",tn_col:"カラー",tn_k0:"ヘックスドーム",tn_k1:"ツインアーチ",tn_k2:"ペタル",tn_set:"ここに張る",tn_note:"テントをクリックすると中で休めます。",tn_c_aurora:"オーロラ",tn_c_sakura:"サクラ",tn_c_forest:"フォレスト",tn_c_sunset:"サンセット",tn_c_ocean:"オーシャン",tn_c_desert:"デザート",tn_c_candy:"キャンディ",tn_c_midnight:"ミッドナイト"});
+Object.assign(D.en,{m_tent:"Setup a tent",dr_name:"{n}'s AI-Droid",dr_name_dig:"{n}'s AI-Droid (Digging)",dr_name_tent:"{n}'s Tent",dr_name_rest:"{n}'s Tent (Resting)",dr_ready:"Ready to help",dr_found:"Digging · {n} finds from {m} tiles",m_fuse:"Combine shards",dr_fuse:"Combine shards",dr_fuse_h:"{n} shards make 1 full ore",dr_fuse_ok:"{n} full ore ready to combine",fu_note:"{n} shards of one kind make 1 full ore. No fee, never fails.",fu_own:"Full ore: {n}",fu_do:"Combine ×{n}",fu_all:"Combine all",fu_done:"Combined: {l}",fu_done_n:"Combined into {n} full ores",dr_resting:"You are resting inside",dr_tentup:"The tent is up",dr_dig:"Dig",dr_dig_h:"Digs for ore tile by tile",dr_stop:"Stop digging",dr_tent:"Setup a tent",dr_tent_h:"Pick a design and colours",dr_enter:"Go in and rest",dr_leave:"Leave the tent",dr_change:"Change design and colours",dr_deco:"Decorate the tent",dr_pack:"Pack up the tent",dr_call:"Call the AI-Droid back",dr_digon:"The AI-Droid starts digging.",dr_fieldonly:"Only in the fields",dr_noground:"There is no ground to dig here.",dr_noroom:"Not enough room for a tent here.",dr_fight:"You can't rest while fighting.",dr_reston:"Resting in the tent: HP and SP recover {n}× faster. Move to leave.",dr_far:"You walked away, so the AI-Droid packed up the tent.",tn_kind:"Design",tn_col:"Colours",tn_k0:"Hex Dome",tn_k1:"Twin Arch",tn_k2:"Petal",tn_set:"Set up here",tn_note:"Click the tent to go in and rest.",tn_c_aurora:"Aurora",tn_c_sakura:"Sakura",tn_c_forest:"Forest",tn_c_sunset:"Sunset",tn_c_ocean:"Ocean",tn_c_desert:"Desert",tn_c_candy:"Candy",tn_c_midnight:"Midnight"});
+Object.assign(D.th,{m_tent:"ตั้งเต็นท์",dr_name:"{n}'s AI-Droid",dr_name_dig:"{n}'s AI-Droid (Digging)",dr_name_tent:"เต็นท์ของ {n}",dr_name_rest:"เต็นท์ของ {n} (กำลังพัก)",dr_ready:"พร้อมช่วยงาน",dr_found:"กำลังขุด · เจอของ {n} ชิ้น จาก {m} ช่อง",m_fuse:"รวมเศษแร่",dr_fuse:"รวมเศษแร่",dr_fuse_h:"เศษแร่ {n} ชิ้น = แร่เต็ม 1 ก้อน",dr_fuse_ok:"รวมเป็นแร่เต็มได้ {n} ก้อน",fu_note:"เศษแร่ชนิดเดียวกัน {n} ชิ้น รวมเป็นแร่เต็ม 1 ก้อน ไม่เสียค่าใช้จ่าย ไม่มีพลาด",fu_own:"แร่เต็มที่มี {n}",fu_do:"รวม ×{n}",fu_all:"รวมทั้งหมด",fu_done:"รวมแร่แล้ว: {l}",fu_done_n:"รวมเป็นแร่เต็มได้ {n} ก้อน",dr_resting:"คุณกำลังพักอยู่ข้างใน",dr_tentup:"ตั้งเต็นท์อยู่",dr_dig:"ขุดแร่",dr_dig_h:"ขุดหาแร่ไล่ไปทีละช่อง",dr_stop:"หยุดขุด",dr_tent:"ตั้งเต็นท์",dr_tent_h:"เลือกแบบและสีเต็นท์",dr_enter:"เข้าไปพัก",dr_leave:"ออกจากเต็นท์",dr_change:"เปลี่ยนแบบและสี",dr_deco:"ตกแต่งเต็นท์",dr_pack:"เก็บเต็นท์",dr_call:"เรียก AI-Droid กลับ",dr_digon:"AI-Droid เริ่มขุดแร่แล้ว",dr_fieldonly:"ขุดได้เฉพาะในทุ่ง",dr_noground:"แถวนี้ไม่มีพื้นให้ขุด",dr_noroom:"ตรงนี้พื้นที่ไม่พอตั้งเต็นท์",dr_fight:"เข้าไปพักระหว่างต่อสู้ไม่ได้",dr_reston:"พักในเต็นท์: HP / SP ฟื้นเร็วขึ้น {n} เท่า เดินเพื่อออกจากเต็นท์",dr_far:"คุณเดินไปไกล AI-Droid เก็บเต็นท์ให้แล้ว",tn_kind:"แบบเต็นท์",tn_col:"ชุดสี",tn_k0:"โดมหกเหลี่ยม",tn_k1:"โค้งคู่",tn_k2:"กลีบดอกไม้",tn_set:"ตั้งเต็นท์ตรงนี้",tn_note:"คลิกที่เต็นท์เพื่อเข้าไปพัก",tn_c_aurora:"ออโรรา",tn_c_sakura:"ซากุระ",tn_c_forest:"ป่าไม้",tn_c_sunset:"อาทิตย์ตก",tn_c_ocean:"ทะเล",tn_c_desert:"ทะเลทราย",tn_c_candy:"ลูกกวาด",tn_c_midnight:"เที่ยงคืน"});
+Object.assign(D.jp,{m_tent:"テント設営",dr_name:"{n}のAIドロイド",dr_name_dig:"{n}のAIドロイド（採掘中）",dr_name_tent:"{n}のテント",dr_name_rest:"{n}のテント（休憩中）",dr_ready:"待機中",dr_found:"採掘中 · {m}マスで{n}個発見",m_fuse:"かけらをまとめる",dr_fuse:"かけらをまとめる",dr_fuse_h:"かけら{n}個で鉱石1個",dr_fuse_ok:"鉱石{n}個分をまとめられます",fu_note:"同じ種類のかけら{n}個で鉱石1個になります。費用なし、失敗なし。",fu_own:"鉱石の所持数：{n}",fu_do:"まとめる ×{n}",fu_all:"すべてまとめる",fu_done:"まとめました：{l}",fu_done_n:"鉱石{n}個にまとめました",dr_resting:"中で休憩中",dr_tentup:"テント設営中",dr_dig:"採掘",dr_dig_h:"1マスずつ鉱石を掘ります",dr_stop:"採掘をやめる",dr_tent:"テントを張る",dr_tent_h:"形と色を選べます",dr_enter:"中で休む",dr_leave:"テントを出る",dr_change:"形と色を変える",dr_deco:"テントを飾る",dr_pack:"テントをたたむ",dr_call:"AIドロイドを呼び戻す",dr_digon:"AIドロイドが採掘を始めました。",dr_fieldonly:"フィールドのみ",dr_noground:"ここには掘れる地面がありません。",dr_noroom:"ここにはテントを張る場所がありません。",dr_fight:"戦闘中は休めません。",dr_reston:"テントで休憩中：HP・SPの回復が{n}倍。移動すると外に出ます。",dr_far:"離れたため、AIドロイドがテントを片付けました。",tn_kind:"デザイン",tn_col:"カラー",tn_k0:"ヘックスドーム",tn_k1:"ツインアーチ",tn_k2:"ペタル",tn_set:"ここに張る",tn_note:"テントをクリックすると中で休めます。",tn_c_aurora:"オーロラ",tn_c_sakura:"サクラ",tn_c_forest:"フォレスト",tn_c_sunset:"サンセット",tn_c_ocean:"オーシャン",tn_c_desert:"デザート",tn_c_candy:"キャンディ",tn_c_midnight:"ミッドナイト"});
 const DROID=(()=>{
   const DROID_ART={halo:[0,0,384,326,-220,-106.2],disc:[386,0,125,76,-62.3,-37.4],gem:[513,0,106,65,-47.2,-33.1]};   // x, y, w, h in the sheet, then the offset from the middle of the disc
   const SPAN=384,SIZE=1;                                                    // wing span in the sheet; wing span in the game as a part of the head's size (NIIQ: as wide as the head)
@@ -12437,11 +12484,24 @@ const DROID=(()=>{
     if(job)return;begin("dig",{n:-1,ox:0,oy:0,found:0,tiles:0});job.ox=Math.floor(player.x);job.oy=Math.floor(player.y);moveOn("go");if(job.ph==="go"){AUD.sfx("skill");toast(t("dr_digon"))}}
   function dug(){
     job.tiles++;holes.push({x:job.gx,y:job.gy,t:T});if(holes.length>12)holes.shift();
-    let r=Math.random(),id=null;for(const [k,p] of Object.entries(DIG[cur.id]||DIG.field1)){if(r<p/100){id=k;break}r-=p/100}
+    let r=Math.random(),id=null;for(const [k,p] of digList(DIG[cur.id]?cur.id:"field1")){if(r<p/100){id=k;break}r-=p/100}
     if(id){if(!gainItem(id,1)){back();return}
       job.found++;const [x,y]=[job.tile[0]+.5,job.tile[1]+.5],c=itemColor(id);fx.push({k:"burst",x,y,t:0,d:.6,c,n:12,z:12});fx.push({k:"dmg",x,y,t:0,d:1.5,txt:"+1 "+itemName(id),c,ox:0,h:46});
       checkInstant();refreshQuestUI();renderHotbar()}
     moveOn("hop")}
+  /* ---- v28b (NIIQ): ten shards of one rare earth make one full ore. No fee, no failure; works everywhere, also while the droid digs ---- */
+  const fuseN=k=>Math.floor((S.inv[k+"_s"]||0)/FUSE_N),fuseSum=()=>RE15.reduce((a,k)=>a+fuseN(k),0);
+  function fuse(ids){
+    const L=[];let sum=0;
+    for(const k of ids){const n=fuseN(k);if(!RE15.includes(k)||!n)continue;
+      const s=k+"_s",left=S.inv[s]-n*FUSE_N;S.inv[s]=left;   // the shards go first: a stack that is used up frees its slot
+      if(!(S.inv[k]>0)&&invSlots()>=invMax()){S.inv[s]=left+n*FUSE_N;AUD.sfx("err");toast(t("inv_full"));break}
+      S.inv[k]=(S.inv[k]||0)+n;L.push(itemName(k)+" ×"+n);sum+=n}
+    if(!L.length)return;
+    AUD.sfx("refineok");toast(L.length>1?fmt("fu_done_n",{n:sum}):fmt("fu_done",{l:L[0]}),true);fx.push({k:"pillar",x:player.x,y:player.y,t:0,d:.9,c:"#8ff0ff"});
+    checkInstant();refreshQuestUI();renderHotbar();renderWin();save()}
+  const fuseWin=()=>`<div class="fu-top"><span class="muted">${fmt("fu_note",{n:FUSE_N})}</span><button class="btn pri" data-act="fuseall" ${fuseSum()?"":"disabled"}>${t("fu_all")}</button></div><div class="rows">${RE15.map(k=>{const h=S.inv[k+"_s"]||0,n=fuseN(k);
+    return `<div class="row fu-r${h||S.inv[k]?"":" none"}"><span class="fu-ic">${itemArt(k+"_s")}</span><span class="fu-ar">${svg("chevD")}</span><span class="fu-ic">${itemArt(k)}</span><div class="grow"><b>${itemName(k)}</b><div class="fu-bar"><i style="width:${Math.min(100,h/FUSE_N*100)}%"></i><span>${num(h)} / ${FUSE_N}</span></div><small>${fmt("fu_own",{n:num(S.inv[k]||0)})}</small></div><button class="btn${n?" pri":""}" data-act="fuseone" data-v="${k}" ${n?"":"disabled"}>${fmt("fu_do",{n:n||1})}</button></div>`}).join("")}</div>`;
   /* the free spot whose door is nearest to the player */
   function spot(){
     let best=null,bd=1e9;const bx=Math.floor(player.x),by=Math.floor(player.y),k=Math.ceil(TR);
@@ -12525,8 +12585,9 @@ const DROID=(()=>{
     const sub=!j?t("dr_ready"):j.k==="dig"?fmt("dr_found",{n:j.found,m:j.tiles}):t(player.rest?"dr_resting":"dr_tentup");let s="";
     if(j&&j.k==="tent")s=ctxItem(player.rest?"drleave":"drenter",player.rest?"stand":"moon",t(player.rest?"dr_leave":"dr_enter"),{dis:j.ph!=="up",hint:player.rest?"":fmt("ctx_sitHint",{n:REST_REGEN})})+ctxItem("drtent","palette",t("dr_change"))+ctxItem("drdeco","star",t("dr_deco"),{dis:true,soon:true})+ctxItem("drback","halo",t("dr_pack"));
     else s=(j?ctxItem("drback","halo",t("dr_stop")):ctxItem("drdig","drill",t("dr_dig"),{dis:!F||!!job,hint:t(F?"dr_dig_h":"dr_fieldonly")}))+ctxItem("drtent","tent",t("dr_tent"),{hint:t("dr_tent_h")});
+    s+=ctxItem("drfuse","gem",t("dr_fuse"),{hint:fuseSum()?fmt("dr_fuse_ok",{n:fuseSum()}):fmt("dr_fuse_h",{n:FUSE_N})});
     return {head:`<b>${esc(fmt("dr_name",{n:player.name}))}</b><small>${sub}</small>`,items:s}}
-  function act(k){if(k==="drdig")dig();else if(k==="drback")back();else if(k==="drenter")enter();else if(k==="drleave")leave();else if(k==="drtent"){need();openWin("tent")}}
+  function act(k){if(k==="drdig")dig();else if(k==="drback")back();else if(k==="drenter")enter();else if(k==="drleave")leave();else if(k==="drtent"){need();openWin("tent")}else if(k==="drfuse")openWin("fuse")}
   const working=()=>!!job&&job.ph!=="back"&&job.ph!=="close";
   const win=()=>{const up=job&&job.k==="tent"&&working();
     return `<canvas id="tentPrev" class="tn-prev" width="720" height="440"></canvas>
@@ -12540,7 +12601,7 @@ const DROID=(()=>{
   function tentPrev(){const c=document.getElementById("tentPrev");if(!c)return;need();
     const x=c.getContext("2d");x.clearRect(0,0,c.width,c.height);x.fillStyle="rgba(0,0,0,.25)";x.beginPath();x.ellipse(c.width/2,c.height*.79,c.width*.36,c.height*.17,0,0,TAU);x.fill();paintTent(x,c.width/2,c.height*.76,.98,S.tentKind,S.tentCol);
     for(const e of document.querySelectorAll("canvas.tn-c")){const y=e.getContext("2d");y.clearRect(0,0,e.width,e.height);paintTent(y,e.width/2,e.height*.75,.4,+e.dataset.k,S.tentCol)}}
-  return {COL,TENT_COL,ORE:DIG,draw,paint,prev,row,items,ground,tag,tick,reset,hit,menu,act,working,win,click,dig,setup,enter,leave,back,isUp,need,REST_REGEN,get job(){return job},get pos(){return st},get at(){return at},get ready(){return ready},SIZE,HEAD}
+  return {COL,TENT_COL,ORE:DIG,fuse,fuseSum,fuseWin,draw,paint,prev,row,items,ground,tag,tick,reset,hit,menu,act,working,win,click,dig,setup,enter,leave,back,isUp,need,REST_REGEN,get job(){return job},get pos(){return st},get at(){return at},get ready(){return ready},SIZE,HEAD}
 })();
 function drawChibi(c,X,Y,sc=1){
   if(c.px){drawHeroPx(c,X,Y,sc,{});return}   // v24e: other players are pixel heroes with their own look and costumes
@@ -15906,7 +15967,7 @@ $("#cin").addEventListener("keydown",e=>{e.stopPropagation();if(e.key==="Enter")
 const MENU=[["char","user"],["status","bars"],["inv","bag"],["skill","star"],["quest","scroll"],["social","users"],["shop","store"],["set","gear"]];
 function renderMenu(){$("#padName").textContent=t("pad_name");$("#menu").innerHTML=MENU.map(([k,ic],i)=>`<button class="mb" data-w="${k}" style="--i:${i+1}" title="${t("m_"+k)}">${svg(ic)}<span>${t("m_"+k)}</span></button>`).join("")}
 $("#menu").addEventListener("click",e=>{const b=e.target.closest(".mb");if(!b)return;const k=b.dataset.w;if(winId===k)closeWin();else openWin(k)});
-const ITEMC={qi_scan:"#8ff0ff",red:"#e8475f",blue:"#3d7fe0",wing:"#e8f2ff",apple:"#e63b3b",mat_gel:"#b98cff",mat_shell:"#5fd8e8",mat_lens:"#ff8a3a",mat_ore:"#d8d2ff",mat_gel2:"#6cc8ff",mat_amber:"#ffb84a",mat_frost:"#bff0ff",mat_core:"#ffd76a",mat_gel3:"#9fe0ff",mat_rime:"#c8dcf0",mat_mag:"#9aa8ff",mat_gheart:"#bff4ff",mat_fault:"#c9b08a",mat_seismic:"#e8a85a",mat_tide:"#6ab8f0",mat_glyph:"#9fe8ff",mat_strata:"#a89478",mat_press:"#7fb8ff",mat_cinder:"#d8683a",mat_embercore:"#ff8a2a",mat_magma:"#c8401a",mat_lavaglass:"#ffb040",mat_relic:"#8a7060",mat_infernoshard:"#ff5a1a"};
+const ITEMC={qi_scan:"#8ff0ff",red:"#e8475f",blue:"#3d7fe0",wing:"#e8f2ff",apple:"#e63b3b",mat_gel:"#b98cff",mat_shell:"#5fd8e8",mat_lens:"#ff8a3a",mat_gel2:"#6cc8ff",mat_amber:"#ffb84a",mat_frost:"#bff0ff",mat_core:"#ffd76a",mat_gel3:"#9fe0ff",mat_rime:"#c8dcf0",mat_mag:"#9aa8ff",mat_gheart:"#bff4ff",mat_fault:"#c9b08a",mat_seismic:"#e8a85a",mat_tide:"#6ab8f0",mat_glyph:"#9fe8ff",mat_strata:"#a89478",mat_press:"#7fb8ff",mat_cinder:"#d8683a",mat_embercore:"#ff8a2a",mat_magma:"#c8401a",mat_lavaglass:"#ffb040",mat_relic:"#8a7060",mat_infernoshard:"#ff5a1a"};
 const SHOP=[["red",50],["blue",120],["wing",60],["apple",15]];
 let resetArm=false,pickArm=null,accArm=false;
 /* ---- mock equipment: display only, it does not change stats yet ---- */
@@ -16070,15 +16131,16 @@ function morphKids(a,b){
 function setHTML(el,html){const tp=document.createElement("template");tp.innerHTML=html;morphKids(el,tp.content)}
 function winSig(id){
   try{switch(id){
-    case "char":return eqKey()+"|"+S.lv+"|"+S.arch+"|"+cpV()+"|"+player.name+"|"+S.sc+"|"+S.y+"|"+S.la+"|"+JSON.stringify(S.cos||0)+Object.keys(COS).map(cosBag).join();
+    case "char":return eqKey()+"|"+S.lv+"|"+S.arch+"|"+cpV()+"|"+player.name+"|"+S.sc+"|"+S.y+"|"+JSON.stringify(S.cos||0)+Object.keys(COS).map(cosBag).join();
     case "status":pd();return [S.lv,Math.floor(S.exp),S.jlv,Math.floor(S.jexp),S.kills,S.deaths,_pdKey,statFree(),S.autoStat?1:0,S.arch].join("|");
     case "inv":return invSig();
     case "storage":return invSig()+"|"+stoTab+"|"+stoPage.bag+"|"+stoPage.store+"|"+JSON.stringify(S.store)+"|"+lang;
     case "skill":return S.arch+"|"+S.lv+"|"+S.jlv+"|"+basicLv()+"|"+JSON.stringify(S.skLv)+"|"+JSON.stringify(S.hot)+"|"+lang+"|"+skTabNow()+"|"+skSel+"|"+JSON.stringify(skCur);
     case "quest":return JSON.stringify(S.q)+"|"+S.pins.join();
     case "social":return socTab+"|"+(S.friends||[]).join()+"|"+frArm+"|"+ptArm+"|"+ptRen+"|"+S.lv+"|"+JSON.stringify(S.party)+"|"+JSON.stringify(S.guild);
-    case "shop":return [S.sc,S.y,S.la,shopTab,S.invPacks,SHOP.map(([k])=>S.inv[k]).join(),JSON.stringify(S.cos||0),Object.keys(COS).map(cosBag).join()].join("|");
+    case "shop":return [S.sc,S.y,shopTab,S.invPacks,SHOP.map(([k])=>S.inv[k]).join(),JSON.stringify(S.cos||0),Object.keys(COS).map(cosBag).join()].join("|");
     case "set":return [S.sound,S.music,S.vip,S.autoIdle,S.gfx,S.heroStyle,S.droidHalo,S.townArt,S.look,lang,layoutMode,zIdx,S.gm,S.pxHero,setTab,Math.floor(lastSave/30000)].join("|");
+    case "fuse":return RE15.map(k=>(S.inv[k+"_s"]|0)+":"+(S.inv[k]|0)).join()+lang;
     case "tent":return [S.tentKind,S.tentCol,lang,DROID.working()&&DROID.job.k].join("|");
     case "idleset":return [S.vip,S.arch,lang,cur.id,basicLv(),isTab,JSON.stringify(isPick)].join("|");
     case "skinfo":return skSel+"|"+(skSel?skLearned(skSel):0)+"|"+S.arch+"|"+lang+"|"+_pdKey;
@@ -16087,7 +16149,7 @@ function winSig(id){
     default:return "";
   }}catch(e){return ""}
 }
-const LIGHT_W={has:()=>true},W_IC={char:"person",status:"pillars",inv:"backpack",itemdet:"note",storage:"vault",tent:"tent",skill:"sparkle",skinfo:"note"};   // v19.6: every window uses the new frame
+const LIGHT_W={has:()=>true},W_IC={char:"person",status:"pillars",inv:"backpack",itemdet:"note",storage:"vault",tent:"tent",fuse:"gem",skill:"sparkle",skinfo:"note"};   // v19.6: every window uses the new frame
 function drawSlot(sl,id,portrait){
   const el=$("#"+sl.el),B=$("#"+sl.b);el.classList.remove("hidden");el.dataset.w=id;
   const key=id+"|"+(id==="char"?charView:id==="itemdet"?(cosSel?"c:"+cosSel:eqSel||invSel||""):id==="skinfo"?skSel:id==="mapinfo"?mapSel+"|"+mapTab:id==="idleset"?isTab+"|"+(isPick?isPick.g+isPick.i:""):""),top=B.scrollTop;
@@ -16472,7 +16534,7 @@ WIN.mapinfo=()=>{
   }else if(mapTab==="drop"){
     const maxLv=mons.length?Math.max(...mons.map(k=>MON[k].lv)):0;
     body=mons.length?mons.map(k=>`<div class="w-sec sub2">${t(MON[k].nameK)} <span class="muted">Lv ${MON[k].lv}</span></div><div class="dropl">${(LOOT[k]||[]).map(([id,ch,mn,mx])=>`<div class="drop"><span class="ii-ic">${itemArt(id)}</span><b>${itemName(id)}</b><em>${Math.round(ch*100)}%${mx>1?` · ×${mn}–${mx}`:""}</em></div>`).join("")}<div class="drop"><span class="ii-ic">${itemArt("refine_ore")}</span><b>${itemName("refine_ore")}</b><em>${Math.round((REFINE_CH[k]||.02)*100)}%</em></div></div>`).join("")
-      +`<div class="w-sec sub2">${t("mi_dig_h")}</div><div class="dropl">${Object.entries(DIG[id]||{}).map(([k,p])=>`<div class="drop"><span class="ii-ic">${itemArt(k)}</span><b>${itemName(k)}</b>${RE15[k]?`<small class="muted">${RE15[k][0]} · ${RE15[k][1]}</small>`:""}<em>${p}%</em></div>`).join("")}</div><p class="muted">${t("mi_dig")}</p>`
+      +`<div class="w-sec sub2">${t("mi_dig_h")}</div><div class="dropl">${digList(id).map(([k,p])=>`<div class="drop"><span class="ii-ic">${itemArt(k)}</span><b>${itemName(k)}</b><em>${p}%</em></div>`).join("")}</div><p class="muted">${t("mi_dig")}</p>`
       +`<div class="w-sec sub2">${t("mi_gear_h")}</div><p class="muted">${fmt("mi_gear",{l:gearTierOf("fighter",maxLv),a:3,b:12})}</p>`:`<p class="muted">${t("mi_none_mon")}</p>`;
   }else{
     const ids=Object.keys(QD).filter(q=>QD[q].qmap===id||(id==="town"&&QD[q].type==="main"));
@@ -16760,23 +16822,22 @@ document.addEventListener("input",e=>{const r=e.target;if(!r||!r.dataset||!r.dat
 document.addEventListener("change",e=>{const r=e.target;if(!r||!r.dataset)return;if(r.dataset.isr)save();if(r.dataset.isn){const v=Math.max(1,Math.min(999,Math.floor(+r.value)||1));S.iset[r.dataset.isn]=v;r.value=v;save()}});
 
 /* ---------- Shop: Byte shop + Cash Shop (inventory expansion) ---------- */
-const PACK={slots:20,y:40,la:8};   // placeholder prices: to be reviewed
+const PACK={slots:20,y:40};   // placeholder prices: to be reviewed
 const PACK_ART='<svg viewBox="0 0 48 48"><path d="M10 18h28l3 25H7z" fill="#9a7ad8" stroke="#241a2e" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 18c0-7 3-11 8-11s8 4 8 11" fill="none" stroke="#241a2e" stroke-width="2.2" stroke-linecap="round"/><path d="M24 25v13M17.500 31.500h13" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg>';
-function buyPack(c){
+function buyPack(){
   if((S.invPacks|0)>=20){toast(t("pack_max"));return}
-  const p=c==="y"?PACK.y:PACK.la,have=c==="y"?S.y:S.la;
-  if(have<p){toast(t(c==="y"?"noY":"noLa"));return}
-  if(c==="y")S.y-=p;else S.la-=p;S.invPacks=(S.invPacks|0)+1;
+  if(S.y<PACK.y){toast(t("noY"));return}
+  S.y-=PACK.y;S.invPacks=(S.invPacks|0)+1;
   toast(fmt("pack_bought",{n:PACK.slots,c:invMax()}),true);renderWin();save();
 }
 WIN.shop=()=>{
   const tabs=`<div class="seg shop-tabs">${[["sc","shop_sc"],["cash","shop_cash"]].map(([k,n])=>`<button class="${shopTab===k?"on":""}" data-act="shoptab" data-v="${k}">${t(n)}</button>`).join("")}</div>`;
   if(shopTab==="cash"){
     const maxed=(S.invPacks|0)>=20,mx=invMax();
-    return tabs+`<div class="cash-wal"><span class="cur y"><i></i><b>${num(S.y)}</b></span><span class="cur la"><i></i><b>${num(S.la)}</b></span></div>
+    return tabs+`<div class="cash-wal"><span class="cur y"><i></i><b>${num(S.y)}</b></span></div>
      <div class="cash-card"><span class="cash-ic">${PACK_ART}</span><div class="grow"><b>${t("pack_name")}</b><small>${fmt("pack_desc",{n:PACK.slots,m:INV_CAP})}</small></div></div>
      <div class="cap-bar"><i style="width:${mx/INV_CAP*100}%"></i><span>${fmt("cap_now",{c:mx,m:INV_CAP})}</span></div>
-     <div class="w-dev"><button class="btn pri" data-act="buyPack" data-c="y" ${maxed||S.y<PACK.y?"disabled":""}>${fmt("pack_buy_y",{n:PACK.y})}</button><button class="btn pri" data-act="buyPack" data-c="la" ${maxed||S.la<PACK.la?"disabled":""}>${fmt("pack_buy_la",{n:PACK.la})}</button></div>
+     <div class="w-dev"><button class="btn pri" data-act="buyPack" ${maxed||S.y<PACK.y?"disabled":""}>${fmt("pack_buy_y",{n:PACK.y})}</button></div>
      <p class="muted" style="margin-top:8px">${maxed?t("pack_max"):t("pack_mock")}</p>
      <div class="shop-h">${t("shop_cos")}</div><div class="rows">${Object.keys(COS).map(k=>cosRow(k,"shop")).join("")}</div><p class="muted shop-note">${t("cos_note")}</p>`;
   }
@@ -16785,6 +16846,7 @@ WIN.shop=()=>{
 
 /* ---------- Settings: Graphic | Sound | Other | Account ---------- */
 WIN.tent=()=>DROID.win();   // v27d
+WIN.fuse=()=>DROID.fuseWin();   // v28b
 WIN.set=()=>{
   const tabs=`<div class="seg set-tabs">${[["gfx","set_t_gfx"],["snd","set_t_snd"],["oth","set_t_oth"],["acc","set_t_acc"]].map(([k,n])=>`<button class="${setTab===k?"on":""}" data-act="settab" data-v="${k}">${t(n)}</button>`).join("")}</div>`;
   let body="";
@@ -16823,6 +16885,7 @@ function winClick(e){if(_lpEat){_lpEat=false;return}const b=e.target.closest("[d
   if(/^is(tab|v|arch|slot|pick|pickx|picklv|pickclr)?$/.test(a)){isClick(a,b);return}
   if(a==="uimode"){S.uiMode=b.dataset.v;applyUiMode();renderWin();save()}
   else if(/^tn(kind|col|set|pack)$/.test(a))DROID.click(a,b.dataset.v);
+  else if(a==="fuseone")DROID.fuse([b.dataset.v]);else if(a==="fuseall")DROID.fuse(RE15);
   else if(a==="halo"){if(DROID.COL[b.dataset.v]){S.droidHalo=b.dataset.v;renderWin();save()}}
   else if(a==="townart"){S.townArt=b.dataset.v;TA.set(S.townArt);renderWin();save()}
   else if(a==="herostyle"){S.heroStyle=b.dataset.v;if(S.heroStyle==="v2"&&window.MODRIG)window.MODRIG.loadBeginnerV2();drawAvatar();drawDoll();renderWin();save()}
@@ -16840,7 +16903,7 @@ function winClick(e){if(_lpEat){_lpEat=false;return}const b=e.target.closest("[d
   else if(a==="pleave"){if(ptArm!=="leave"){ptArm="leave";renderWin();return}leaveParty()}
   else if(a==="pkick"){const n=b.dataset.n;if(ptArm!=="k:"+n){ptArm="k:"+n;renderWin();return}kickMember(n)}
   else if(a==="frdel"){const n=b.dataset.n;if(frArm!==n){frArm=n;renderWin();return}frArm=null;S.friends=(S.friends||[]).filter(x=>x!==n);toast(fmt("fr_removed",{n}));renderWin();save()}
-  else if(a==="buyPack")buyPack(b.dataset.c)
+  else if(a==="buyPack")buyPack()
   else if(a==="settab"){setTab=b.dataset.v;renderWin()}
   else if(a==="idleAgain"){closeWin();$("#idleBtn").click()}
   else if(a==="idleClose")closeWin()
@@ -17333,7 +17396,7 @@ try{if(saved){
   if(S.skLv)for(const o in RN)if(S.skLv[o]!=null){S.skLv[RN[o]]=Math.max(S.skLv[RN[o]]|0,S.skLv[o]|0);delete S.skLv[o]}
   if(Array.isArray(S.hot))for(const h of S.hot)if(h&&RN[h.id])h.id=RN[h.id]}
 skFix();
-  for(const k of ["exp","jexp","sc","y","la","kills","deaths","hp","sp"])S[k]=Math.max(0,+S[k]||0);
+  for(const k of ["exp","jexp","sc","y","kills","deaths","hp","sp"])S[k]=Math.max(0,+S[k]||0);
   for(const k in S.inv)S.inv[k]=Math.max(0,Math.floor(+S.inv[k]||0));
   if(!S.sess||typeof S.sess!=="object")S.sess={t:0,kills:0,base:0,job:0,sc:0,mats:0,items:{},gear:0};
   if(!S.sess.items||typeof S.sess.items!=="object")S.sess.items={};if(!S.sess.gear)S.sess.gear=0;

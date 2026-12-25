@@ -1,6 +1,6 @@
 # REO (Rare Earth Online): Docs Index
 
-> Synced with `index.html` v28a. Read `REO-INSTRUCTIONS.md` first; it is the rulebook.
+> Synced with `index.html` v28b. Read `REO-INSTRUCTIONS.md` first; it is the rulebook.
 
 ## Core
 | File | What it covers |
@@ -9,7 +9,7 @@
 | STATUS.md | Effect icons and the status islands (FPS, ping, online, clock) |
 | CORE-LOOP.md | Progression loop, level caps, equipment and CP |
 | COMBAT-FORMULAS.md | Stats, damage, elements, monster → player, CP |
-| ECONOMY.md | Bytes, Tokens, Lanthanum |
+| ECONOMY.md | Bytes and Tokens |
 
 ## World
 | File | What it covers |
@@ -57,6 +57,13 @@
 - Levelling maps in order, EXP rule and levelling speed: `CORE-LOOP.md` §3. Digging chances: `DIG` table in `AI-DROID.md`.
 - Equipment: 12 gear types (14 worn positions) × 5 rarities × tiers (Beginner Lv 1 and 10; archetypes Lv 10–50 in steps of 10) = **1,320** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
+
+## Changes in v28b
+- **Rare earth shards (NIIQ):** each of the 15 rare earths is now a **shard** and a **full ore**. Digging finds both; ten shards make one full ore in the AI-Droid (**Combine shards**, new window, no fee, never fails). `DIG` holds `[shard %, full ore %]`; the value per tile is the same as in v28a, finds are 2.5–3 times as frequent (`AI-DROID.md`).
+- **Full names only:** no element symbols or numbers on icons or in lists.
+- **30 new ore pictures:** every rare earth has its own crystal shape and colour, and its shard is a broken piece of it.
+- **Byte and Token only:** the Cash Shop still showed a Lanthanum balance and a "Buy · 8 Lanthanum" button. Both are gone, with the texts, the save field and the wiki entry.
+- **Fix:** on computers the FPS / ping / online / time islands no longer cover window buttons.
 
 ## Changes in v28a
 - **Ten levelling maps for Lv 1–50 (NIIQ):** four new maps, **Phosphor Mire** (16–20), **Magnetic Highlands** (21–25), **Abyssal Trench** (36–40) and **Promethium Hollow** (46–50), join the six old ones. Each map now covers five levels; the old monsters were re-levelled to fit (HP and ATK unchanged, bosses still Lv 20 and 55).
@@ -561,4 +568,4 @@
 ## Still open
 - UI-UX.md and COMBAT-TEST-REPORT.md were not re-checked line by line against the code.
 - ITEMS.md §3 stat table still lists the legacy Legs / Off-hand / Necklace rows (they remain as aliases).
-- Lanthanum acquisition, teleport price curve, pack price and Gadolith respawn are placeholders (see each file's Open questions).
+- Token purchase, teleport price curve, pack price and Gadolith respawn are placeholders (see each file's Open questions).

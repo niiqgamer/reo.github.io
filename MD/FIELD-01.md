@@ -34,7 +34,7 @@ Art and animation: `MONSTER-ART.md`.
 | `crawlix` | Crawlix / ครอลลิกซ์ — crystal-backed crawler | 3 | 125 | 17 | 4 | 1.5 s | 21 / 13 | 3–6 | Crawlix Shard 35% | 7 | 17–36 |
 | `oculoth` | Oculoth / โอคูลอธ — floating rock eye | 5 | 250 | 32 | 7 | 1.8 s | 40 / 26 | 5–10 | Oculoth Lens 30% | 5 | 30–46 |
 
-All monsters: 8% chance of **Gadolinium Ore**. Digging finds Cerium and Lanthanum (`AI-DROID.md`). Respawn 8–15 s after death at a random point in their zone.
+All monsters: 8% chance of **Gadolinium Ore**. Digging finds shards and full ore of cerium, lanthanum and gadolinium (`AI-DROID.md`). Respawn 8–15 s after death at a random point in their zone.
 
 **Skill (v27a):** once it fights, each kind uses one skill with a red circle: Lumite Pounce, Crawlix Shell Spin, Oculoth Piercing Gaze. Numbers: `COMBAT-FORMULAS.md` §9.
 

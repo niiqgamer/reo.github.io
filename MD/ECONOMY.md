@@ -6,13 +6,12 @@
 
 ## 1. Major currencies
 
-Byte and Token were renamed in v24k (NIIQ): Scandium → **Byte**, Yttrium → **Token**. Lanthanum keeps its rare-earth name. The save keys stay `S.sc` (Byte) and `S.y` (Token).
+Byte and Token were renamed in v24k (NIIQ): Scandium → **Byte**, Yttrium → **Token**. **There are only these two (NIIQ):** Byte is the in-game money, Token the premium money. The old third currency, Lanthanum, is gone; v28b removed its last traces from the Cash Shop, and lanthanum is now only an ore. The save keys stay `S.sc` (Byte) and `S.y` (Token).
 
 | Currency | Symbol | Type | Tradable | Used for |
 |---|---|---|---|---|
 | **Byte** | `B` | Common in-game gold | Yes | General trading, NPC fees |
-| **Token** | `T` | In-game cash, **earnable** | **No** (bound to account/character) | Bound cash purchases |
-| **Lanthanum** | `La` | Premium cash | Yes | Player trading, premium shop |
+| **Token** | `T` | **Premium money**, also earnable in play | **No** (bound to account/character) | Cash Shop |
 
 ### Byte (B)
 - Main currency from monster kills, quests and selling to NPCs.
@@ -23,18 +22,13 @@ Byte and Token were renamed in v24k (NIIQ): Scandium → **Byte**, Yttrium → *
 ### Token (T)
 - Earned through play (e.g. dailies, achievements, events).
 - **Cannot be traded** — bound to the owner.
-- Spent in a dedicated shop.
-
-### Lanthanum (La)
-- Premium currency.
-- **Can be traded** between players.
-- Spent in the premium shop.
+- Spent in the Cash Shop.
 
 ---
 
 ## 2. Display rules
 
-- Wallet shows all three, in order: **Byte · Token · Lanthanum**.
+- Wallet shows both, in order: **Byte · Token**.
 - In-game unit words come from `t("cur_sc")` (Bytes / Byte / バイト) and `t("cur_y")` (Tokens / Token / トークン). English uses the plural in amounts ("150 Bytes"); Thai uses Byte / Token.
 - Each has its own icon and color; never show a bare number without the icon or symbol.
 - Numbers use locale formatting (`th-TH` / `en-US`).
@@ -44,7 +38,6 @@ Byte and Token were renamed in v24k (NIIQ): Scandium → **Byte**, Yttrium → *
 |---|---|
 | Bytes | Silver-gold `#D9C27A` |
 | Tokens | Teal `#3FC6A8` |
-| Lanthanum | Violet `#8A78FF` |
 
 ---
 
@@ -52,7 +45,7 @@ Byte and Token were renamed in v24k (NIIQ): Scandium → **Byte**, Yttrium → *
 
 - All balance changes happen **server-side** with a transaction log (source, amount, before, after, timestamp).
 - Bound currency (Tokens) must never move between accounts through any path: trade, mail, market, guild storage.
-- Prototype rename: `S.gold` → `S.sc`; add `S.y` and `S.la`. Labels “Gold / ทอง” → “Scandium” → “Byte” (v24k).
+- Prototype rename: `S.gold` → `S.sc`; add `S.y` (`S.la` was removed in v28b). Labels “Gold / ทอง” → “Scandium” → “Byte” (v24k).
 
 ---
 
@@ -74,7 +67,7 @@ Applies to monster kills (`killMon`). Idle and offline rewards are not changed y
 
 ## Open questions
 
-1. How is Lanthanum obtained — real-money purchase only, or also from play?
+1. How are Tokens bought with real money, and what do they cost?
 2. Is Tokens bound per account or per character?
 3. Trading channels: direct trade, player shops/vending, auction house/market — which exist and which currencies does each accept?
 4. Fees/taxes on player trades (Byte sink).
@@ -86,4 +79,4 @@ Applies to monster kills (`killMon`). Idle and offline rewards are not changed y
 A Ranger who learned **No Arrow** pays Bytes for every arrow shot: 20 / 16 / 12 / 8 / 4 Bytes by skill level (v22d; was 20 / 18 / 15 / 13 / 10) (`SKILL-SPEC.md` §3j). With too few Bytes the bow does not shoot. Offline idle subtracts the arrows too (the net can be negative; the wallet stops at 0). Simulated net per hour at Lv 5 (v22d, 4 Bytes an arrow): Field 01 +1.5k, Field 02 +4.2k, Field 03 +18.6k, Geosyncline +14.9k, Ruins +11.8k; at Lv 1 every map is negative (table in `SKILL-SPEC.md` §3n). ⚠ Open: this is the first big Byte sink tied to fighting, and it hits one archetype only.
 
 ## 6. Item source: AI-Droid digging (v27d)
-About 800 tiles per hour with the game open, chances per map in `AI-DROID.md`. Gadolinium Ore is a quest item that cannot be sold. Expected value of the ore that can be sold, at list price, per hour (v28a, provisional): Field 01 1,400, Field 02 1,800, Field 03 2,400, Phosphor Mire 3,100, Magnetic Highlands 3,700, Geosyncline 4,100, Ruins 5,400, Abyssal Trench 6,000, Ashfall 6,700, Promethium Hollow 12,500 Bytes.
+About 800 tiles per hour with the game open, chances per map in `AI-DROID.md`. Gadolinium Ore is a quest item that cannot be sold. Expected value of the ore that can be sold, at list price, per hour, shards counted as a tenth of an ore (v28b, provisional): Field 01 1,400, Field 02 1,800, Field 03 2,400, Phosphor Mire 3,100, Magnetic Highlands 3,700, Geosyncline 4,100, Ruins 5,400, Abyssal Trench 6,000, Ashfall 6,700, Promethium Hollow 12,500 Bytes.

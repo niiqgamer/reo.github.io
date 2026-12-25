@@ -57,7 +57,7 @@ Set bonuses are not part of the comparison (they depend on the whole set).
 | **Quest item** | yes | Lumite Gel, Gadolinium Ore, Crystal Heart | **no** | **no** |
 | **Equipment** | no (each piece is its own item, with its own refine level) | gear by class, tier and rarity | yes | yes |
 
-Stackable items total **79** (14 consumables, 65 materials/ores/quest items; v28a added 11 rare earth ores and 12 monster materials). Equipment has **1,320** distinct pieces (see §3).
+Stackable items total **94** (14 consumables, 80 materials/ores/quest items; v28a added 11 rare earth ores and 12 monster materials, v28b 15 ore shards). Equipment has **1,320** distinct pieces (see §3).
 
 ## 2. Consumables
 
@@ -198,14 +198,14 @@ A drop's tier = the monster's level rounded down to a multiple of 10 (v24). Arch
 1. Shop stock for the new potions and herbs (only the basics are in the shop now).
 2. Stack limit per item and whether consumables should stack past 99.
 3. Belt and Bracelet: which stats, and when they unlock.
-4. Gear trade and market (see `ECONOMY.md`, Lanthanum rules).
+4. Gear trade and market (see `ECONOMY.md`).
 5. Card slots: how cards are found and inserted.
 6. **(v19.2; costumes since v24g)** Which other items go in the **Cash** tab. Since v24g the costumes are cash items; the Inventory Expansion Pack is applied at once, so it never enters the bag.
 7. **(v24)** Tiers above Lv 50 (Lv 60–90) come later; drops above Lv 50 give Lv 50 for now.
 
 
 ## Inventory v17 (capacity and sorting)
-- **Capacity:** 100 slots base. **Inventory Expansion Pack** (Cash Shop tab of the Shop): +20 slots per pack, up to 500 per character. Placeholder price per pack: 40 Tokens or 8 Lanthanum (to be reviewed).
+- **Capacity:** 100 slots base. **Inventory Expansion Pack** (Cash Shop tab of the Shop): +20 slots per pack, up to 500 per character. Placeholder price per pack: 40 Tokens (to be reviewed).
 - **Pages:** ~~50 cells per page~~ **v19.2: 30 cells per page** (5 × 6), per type tab. The grid always has the same number of cells, so the window never changes size.
 - **Auto sort:** type (equipment, consumable, material, quest) > name > stars (high first) > price (high first). Equipment sorts by slot first. New items are added at the end until the next sort.
 
@@ -241,7 +241,7 @@ Ashfall drops are in `FIELD-ASHFALL.md` (Lv 41–45 monsters drop tier 40 gear; 
 Drop chances, Refine Ore chances (6–10%) and sources are in `FIELD-GEOSYNCLINE.md` and `FIELD-RUINS.md`. Gear tier: Lv 26–28 monsters drop tier 20, Lv 30+ drop tier 30. These materials are not quest items and have no use yet (crafting is still open).
 
 ## v28a materials (rare earths and the 4 new maps)
-The 15 rare earths (`RE15`) show their element symbol on the icon. Where to dig them: `AI-DROID.md`; Gadolinium Ore stays a quest item.
+The 15 rare earths (`RE15`) each have a full ore and, since v28b, a **shard** (`<id>_s`, sells for 8% of the ore). Ten shards make one full ore in the AI-Droid. Where to dig them, all prices and pictures: `AI-DROID.md`. Gadolinium Ore and its shard are quest items. Monsters and bosses drop full ore only.
 
 | ID | EN / TH | Sell | Dropped by |
 |---|---|---|---|
