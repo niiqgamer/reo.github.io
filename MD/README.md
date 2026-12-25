@@ -1,6 +1,6 @@
 # REO (Rare Earth Online): Docs Index
 
-> Synced with `index.html` v28d. Read `REO-INSTRUCTIONS.md` first; it is the rulebook.
+> Synced with `index.html` v28e. Read `REO-INSTRUCTIONS.md` first; it is the rulebook.
 
 ## Core
 | File | What it covers |
@@ -57,6 +57,9 @@
 - Levelling maps in order, EXP rule and levelling speed: `CORE-LOOP.md` §3. Digging chances: `DIG` table in `AI-DROID.md`.
 - Equipment: 12 gear types (14 worn positions) × 5 rarities × tiers (Beginner Lv 1 and 10; archetypes Lv 10–50 in steps of 10) = **1,320** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
+
+## Changes in v28e
+- **Low-poly and Origami maps are built in a Web Worker.** The heavy half of a build (sun shadows and pixels, about 97% of the work) moved off the game loop. The game loop only builds the paper meshes and pastes the finished images. The pictures are pixel for pixel the same as v28d on all 11 maps. If the browser has no worker, or it stops, the build falls back to slices on the game loop. While you play, the worker rests between short bursts (`TA.wk.rest`); on a loading screen it runs at full speed. See `LOADING.md`.
 
 ## Changes in v28d
 - **AI-Droid outline (NIIQ):** the droid blended into the ground, so its wings, tail, disc and drill now have a crisp dark line, like the heroes. It replaces the old soft dark rim, works with all 8 halo colours and also shows in the Settings preview (`AI-DROID.md`).
