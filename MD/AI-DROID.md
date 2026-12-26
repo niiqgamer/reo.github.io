@@ -1,4 +1,4 @@
-# AI-Droid (v28r)
+# AI-Droid (v28s)
 
 The player's assistant: a small REO disc with a glowing manta-shaped halo. It floats beside the player all the time. Since v27d it has two jobs, **Dig** and **Setup a tent**, and since v28b it also **combines ore shards**. Since v28r it has a card on the screen, its own page in the tablet, a **model version**, and VIP players can send **AI-Agents** to other maps. It does not talk or give tips. Only the player's own droid is drawn; other players in town have none.
 
@@ -18,7 +18,7 @@ Code: the `DROID` module in `index.html` (just before `drawChibi`), also at `__r
 Bobs 3 px, drifts, beats its wings (faster while walking) and leans into the walk. The halo turns to the side the player faces; **the disc never mirrors**, so "REO" stays readable. A small shadow follows on the ground. With reduced motion on, only following, turning and leaning remain.
 
 ## Menu (v27d)
-Right-click the AI-Droid (phones: long-press about 0.55 s), or **click its card** beside the character card (v28r). The same works on the drill and on the tent. While it is working, the player's own right-click menu also has **Call the AI-Droid back**, in case it is off screen.
+Right-click the AI-Droid (phones: long-press about 0.55 s). A right-click or long-press on its card opens the same menu; a plain click on the card opens the AI-Droid page (v28s). The same works on the drill and on the tent. While it is working, the player's own right-click menu also has **Call the AI-Droid back**, in case it is off screen.
 
 | State | Items |
 |---|---|
@@ -29,8 +29,8 @@ Right-click the AI-Droid (phones: long-press about 0.55 s), or **click its card*
 It does one job at a time. A job is not saved: after a reload or a map change the droid is back at the player's side.
 
 ## Card and page (v28r, NIIQ)
-- **Card** (`#drc`, `DROID.card()`): right of the character card, smaller than it: round picture, name, Model Ver., a bar with the progress to the next version in %, and what it is doing (Following / Digging · finds / Tent is up). A click opens the same menu as the AI-Droid itself. In portrait, and in landscape under 840 px wide (`.nar`), it sits under the character card.
-- **Page** (`WIN.droid`, `DROID.pageWin()`): the tablet tab between Idle Settings and Settings; a window from the menu on phones. Version and progress, the same actions as the menu (`acts()` feeds both), and the AI-Agents.
+- **Card** (`#drc`, `DROID.card()`): right of the character card, smaller than it: round picture, name, Model Ver., a bar with the progress to the next version in %, and what it is doing (Following / Digging · finds / Tent is up). **A click opens the AI-Droid page (v28s, NIIQ)**, which has every action of the menu; a second click closes it. In portrait, and in landscape under 840 px wide (`.nar`), it sits under the character card.
+- **Page** (`WIN.droid`, `DROID.pageWin()`): the tablet tab between Idle Settings and Settings; a window from the menu on phones. Two tabs (`DROID.tab`): **Work & Agents** (version and progress, the menu's actions from `acts()`, the AI-Agents) and **Combine shards**.
 
 ## Model version (v28r)
 `S.droid = {v, xp, lic, ag}`. Every tile dug by the AI-Droid or an agent gives 1 point. Version `v` needs `20 + 6 × v` tiles (`verNeed`), up to version 100 (`VMAX`). With the droid alone at about 800 tiles an hour: version 50 after about 8,300 tiles (10 hours), version 100 after about 31,700 (40 hours). ⚠ **Provisional:** NIIQ set only what versions 50 and 100 unlock; how the version rises and these numbers are a first proposal. Test button: Settings > Other > AI-Droid +10 Ver.
@@ -97,7 +97,7 @@ The 15 are the lanthanides, lanthanum to lutetium, without yttrium and scandium 
 - Works while the player walks, fights or uses Idle, at any distance on the same map, **only with the game open**; offline Idle gives no digging ore.
 
 ## Combine shards (v28b)
-- Menu item **Combine shards** opens the window `WIN.fuse`: one row per rare earth with its shard, its full ore, the count out of 10 (`FUSE_N`) and a button that combines as many as possible; **Combine all** does every kind at once.
+- **Part of the AI-Droid page (v28s, NIIQ):** the second tab of the page, no window of its own. The menu item **Combine shards** opens the page on that tab. The tab shows how many full ores are ready. One row per rare earth with its shard, its full ore, the count out of 10 (`FUSE_N`) and a button that combines as many as possible; **Combine all** does every kind at once.
 - Ten shards of one kind make one full ore. No fee, no failure. It works everywhere, also while the droid digs or a tent is up.
 - The shards are taken first, so a stack that is used up frees its slot. With a full bag and no slot freed, nothing is taken and the usual "bag is full" message shows.
 - Shards are made from `RE15` right after `ITEMDB`: id + `_s`, name and text in three languages, price = 8% of the full ore, so ten shards sell for less than the ore they make. The Gadolinium shard is a quest item like its ore; only the **full** ore counts for Ore Delivery.

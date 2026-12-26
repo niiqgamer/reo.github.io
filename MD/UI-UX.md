@@ -874,8 +874,8 @@ In landscape the menu pages no longer open as separate windows. They open on one
 - **Bar height** is published as `--hbh` on `#stage` (a `ResizeObserver` on `#hotWrap`). Anything placed above the bar must use it, never a fixed number: today the NPC dialog, the status bar, the tablet, and in portrait the chat, the monster panel and the announcement.
 - **Open chat** in wide landscape narrows (360 → 280 px) so it does not slide under the bar.
 
-## v28b: combine shards window
-- `WIN.fuse` (460 × 600, opened from the AI-Droid menu): a note and **Combine all** on top, then 15 rows: shard picture, arrow, full ore picture, name, a bar with the count out of 10, full ores owned, and a **Combine ×n** button (44 px high). Kinds the player has none of are dimmed. The list is swiped like every other list.
+## v28b: combine shards
+- Since v28s a tab of the AI-Droid page (§36), not a window; two columns on the tablet, one where it is narrow. A note and **Combine all** on top, then 15 rows: shard picture, arrow, full ore picture, name, a bar with the count out of 10, full ores owned, and a **Combine ×n** button (44 px high). Kinds the player has none of are dimmed. The list is swiped like every other list.
 - **Windows stay above the status islands** (FPS, ping, online, time) on every landscape screen, not only on phones: the islands used to cover window buttons and swallow the clicks (`.L #wins`).
 
 ## 34. World Map tablet (v28m, NIIQ)
@@ -902,7 +902,7 @@ In landscape the menu pages no longer open as separate windows. They open on one
 - **Layout:** `.rf-w` is a container: one column, two from 560 px, three from 940 px. In one and two columns the gear is a strip that is swiped sideways. No scroll bars (§33). Light and Dim.
 
 ## 36. AI-Droid card and page (v28r, NIIQ)
-- **Card** (`#drc`, 146 px wide): 8 px right of the character card, same panel colours, rounder corners. Round picture 44 px, name, teal Model Ver. pill, green bar with %, one status line (green while it works). Click, right click or long press opens the AI-Droid menu under it. Under the character card in portrait and in landscape under 840 px (`.nar`).
+- **Card** (`#drc`, 146 px wide): 8 px right of the character card, same panel colours, rounder corners. Round picture 44 px, name, teal Model Ver. pill, green bar with %, one status line (green while it works). A click opens the AI-Droid page on the tablet, or as a window in portrait and on phones (v28s, NIIQ); right click or long press opens the small AI-Droid menu under the card. Under the character card in portrait and in landscape under 840 px (`.nar`).
 - **Landscape under 1,120 px (`.cmp`):** the map name and the target panel start at 88 px, and the map name hides while a target panel is shown.
-- **Page** (`WIN.droid`, tablet tab or 480 × 620 window): picture, version, progress; action buttons; AI-Agents rows with Send / Change map / Call back. Send opens the visited fields as buttons under the row. A locked agent shows the version it needs and its price. Fits without swiping at 1280 × 720 while no map list is open.
+- **Page** (`WIN.droid`, tablet tab or 480 × 620 window): two tabs on top, **Work & Agents** and **Combine shards · n** (n = full ores ready, v28s). The card opens the first one. Work & Agents: picture, version, progress; action buttons; AI-Agents rows with Send / Change map / Call back. Send opens the visited fields as buttons under the row. A locked agent shows the version it needs and its price. On lower screens it is swiped.
 - **Menu:** nine buttons, 3 × 3 on the REO Pad and one row of nine in portrait.

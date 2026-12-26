@@ -1,6 +1,6 @@
 # REO (Rare Earth Online): Docs Index
 
-> Synced with `index.html` v28r. Read `REO-INSTRUCTIONS.md` first; it is the rulebook.
+> Synced with `index.html` v28s. Read `REO-INSTRUCTIONS.md` first; it is the rulebook.
 
 ## Core
 | File | What it covers |
@@ -57,6 +57,10 @@
 - Levelling maps in order, EXP rule and levelling speed: `CORE-LOOP.md` §3. Digging chances: `DIG` table in `AI-DROID.md`.
 - Equipment: 12 gear types (14 worn positions) × 5 rarities × tiers (Beginner Lv 1 and 10; archetypes Lv 10–50 in steps of 10) = **1,320** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
+
+## Changes in v28s
+- **The AI-Droid card opens the tablet (NIIQ).** A click on the card goes straight to the AI-Droid tab (a window in portrait and on phones) instead of the small menu, since the page has the same actions and the agents. The small menu is still on right-click / long-press.
+- **Combining shards is inside the AI-Droid page (NIIQ),** as its second tab; the separate window is gone. `AI-DROID.md`, `UI-UX.md` §36.
 
 ## Changes in v28r
 - **AI-Droid card and tablet tab (NIIQ).** A small card beside the character card shows the AI-Droid, its Model Ver., progress and what it is doing; a click opens the same menu as the AI-Droid itself. My Tablet has an AI-Droid tab, the last one before Settings; the phone and portrait menus have a ninth button. `AI-DROID.md`, `UI-UX.md` §36.
