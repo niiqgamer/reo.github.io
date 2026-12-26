@@ -136,18 +136,19 @@ Failing requirements show ✗ in the details; the Equip button stays disabled. *
 | +1 +2 +3 | 100% | 1 | – | – | – |
 | +4 +5 +6 | 70% | 2 | Gadolinium | Gadolinium | Gadolinium |
 | +7 +8 +9 | 40% | 3 | Cerium | Cerium | Cerium |
-| +10 +11 | 25% | 3 | Praseodymium | Lanthanum | Cerium |
-| +12 +13 | 17% | 4 | Neodymium | Samarium | Erbium |
-| +14 +15 | 10% | 4 | Dysprosium | Holmium | Europium |
-| +16 +17 | 6% | 5 | Terbium | Ytterbium | Thulium |
-| +18 +19 | 3% | 5 | Lutetium | Lutetium | Lutetium |
-| +20 | 1% | 7 | Promethium | Promethium | Promethium |
+| +10 +11 | 24% | 4 | Praseodymium | Lanthanum | Cerium |
+| +12 +13 | 13% | 5 | Neodymium | Samarium | Erbium |
+| +14 +15 | 7% | 6 | Dysprosium | Holmium | Europium |
+| +16 +17 | 4% | 7 | Terbium | Ytterbium | Thulium |
+| +18 +19 | 2% | 8 | Lutetium | Lutetium | Lutetium |
+| +20 | 1% | 10 | Promethium | Promethium | Promethium |
 
 - Everything in the table is **per attempt**, and only full ores count, not shards.
 - **Groups** (`REFINE_GRP`): weapon = mainhand, offhand, arm; armour = head, face, body, leg, foot; accessory = overhead, aura, wrist, finger.
 - **Fee:** 50% of the piece's sell price (Bytes), so it rises with every +.
 - **A failed attempt** costs the materials and the fee. The piece never breaks and its + never drops. There is no guarantee after many misses.
-- **Average from +0:** +9 15 attempts / 34 Refine Ore, +15 55 / 185, +19 155 / 685, +20 255 / 1,385 (100 Promethium for the last step alone; 37% of players still miss after 100 tries). Fees for a Legendary Lv 50 piece: about 63,000 Bytes to +9 and 2.32 million to +20.
+- **Average from +0:** +9 15 attempts / 34 Refine Ore, +15 67 / 316, +19 217 / 1,466, +20 317 / 2,466 (100 Promethium for the last step alone; 37% of players still miss after 100 tries). Fees for a Legendary Lv 50 piece: about 63,000 Bytes to +9 and 2.88 million to +20.
+- **Server announcement (v28q, NIIQ):** every success from **+15** to +20 (`REFINE_ANN`) is announced as a system message: "[Player] ได้ทำการตี +15 [Item] สำเร็จแล้ว ยินดีด้วย!" (`ann_refine`, `WORLD-MAP.md` §4). Failures are not.
 - Gadolinium Ore is also a quest item (`qn_ore`): refining to +4 to +6 uses the same stock.
 - Code: `REFINE_STEPS` is the only table (chance, ores, step sizes; the window and the rate list are drawn from it), `refineNeed(piece)`, `rfHit()`.
 - Each refine level adds **+4%** to the piece's stats.

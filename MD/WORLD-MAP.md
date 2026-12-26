@@ -41,6 +41,7 @@ This table is the old window (portrait, phones). The tablet has Monsters (with t
 ## 4. Announcements (mock-up)
 - Shown as a bold bar at the very top centre for 9 seconds, one at a time (queued). **System** = amber bar, **GM** = blue bar. Also written to the System chat tab.
 - The system sends one **every 5 minutes**, rotating 4 sample messages.
+- **Refining (v28q, NIIQ):** a success from +15 to +20 is announced by the system with the player, the + and the item (`rfHit`, text `ann_refine`). Until there is a server only the player who did it sees it; with a server, `announce()` is the place to send it to everyone. While a tablet is up the bar shows above it.
 - **Only the system or a GM can post.** Until there is a server this is a test switch: Settings > Other > "GM mode (test)" shows a text box plus "Announce" and "Preview system announcement". The switch is never saved. A real GM check needs a server.
 
 ## 5. Open questions

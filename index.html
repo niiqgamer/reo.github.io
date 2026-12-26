@@ -2199,6 +2199,8 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 /* 4) portrait announcement: low on the screen, above the monster panel, full width so it does not squeeze into a tall oval */
 .P #announce{top:auto;bottom:calc(var(--hbh,121px) + 139px);left:8px;right:8px;max-width:none;transform:translateY(16px);border-radius:16px;padding:8px 14px 8px 10px}
 .P #announce.on{transform:translateY(0)}
+#ui.tab-up #announce{z-index:45}   /* v28q: above the tablet, so whoever lands a +15 at the forge sees it */
+.P #ui:has(#wins [data-w=refine]:not(.hidden)) #announce{top:4px;bottom:auto;transform:translateY(-16px)}.P #ui:has(#wins [data-w=refine]:not(.hidden)) #announce.on{transform:none}   /* portrait forge: at the top, off the chance and the button */
 .P #topC.down{transform:none}
 /* ==== v19.2 light windows: Character / Status / Inventory / Item detail (after the user's reference image) ====
    Frame light grey, blue title bar with icon, white close button; blue = active, white = idle, grey = info. */
@@ -4030,6 +4032,7 @@ D2.en.set_autoIdle_d="Starts Idle after 5 min standing still in a field.";D2.th.
 D2.en.set_vip_d="Test switch for the VIP idle rules.";D2.th.set_vip_d="สวิตช์ทดสอบกติกา Idle ของ VIP";
 D2.en.set_gm="GM mode (test)";D2.th.set_gm="โหมด GM (ทดสอบ)";
 D2.en.set_gm_d="Only the system and GMs can announce. This switch is for testing until there is a server.";D2.th.set_gm_d="ประกาศได้เฉพาะระบบและ GM สวิตช์นี้ไว้ทดสอบจนกว่าจะมีเซิร์ฟเวอร์";
+D2.en.ann_refine="{p} has refined {i} to +{n}. Congratulations!";D2.th.ann_refine="{p} ได้ทำการตี +{n} {i} สำเร็จแล้ว ยินดีด้วย!";
 D2.en.ann_ph="Announcement text";D2.th.ann_ph="ข้อความประกาศ";
 D2.en.ann_send="Announce";D2.th.ann_send="ประกาศ";
 D2.en.ann_prev="Preview system announcement";D2.th.ann_prev="ดูตัวอย่างประกาศระบบ";
@@ -4975,6 +4978,7 @@ D.jp={
   "set_vip_d":"VIPの放置ルールをテストするスイッチです。",
   "set_gm":"GMモード（テスト）",
   "set_gm_d":"お知らせを出せるのはシステムとGMだけです。サーバーができるまでのテスト用スイッチです。",
+  "ann_refine":"{p}さんが{i}を+{n}に精錬しました。おめでとうございます！",
   "ann_ph":"お知らせの文面",
   "ann_send":"お知らせを送る",
   "ann_prev":"システムのお知らせをプレビュー",
@@ -7137,10 +7141,10 @@ const PRIMARY={beginner:"str",fighter:"str",ranger:"dex",spellcaster:"int",suppo
 const RARN=[["Common","ธรรมดา","#f2f4fa"],["Uncommon","ดี","#55d37a"],["Rare","หายาก","#4a8af0"],["Epic","เอปิก","#a874f4"],["Legendary","ตำนาน","#f0505f"]];
 /* v28p (NIIQ): refining to +20, only at Captain Veyra. Per attempt: to = last + of the step, ch = success %, n = Refine Ore, re = the rare earth
    (1 piece; one id for every piece, or [weapon, armour, accessory]). A failed attempt costs the materials and the fee; the piece never breaks or drops. */
-const REFINE_STEPS=[{to:3,ch:100,n:1},{to:6,ch:70,n:2,re:"mat_ore"},{to:9,ch:40,n:3,re:"mat_ceri"},{to:11,ch:25,n:3,re:["mat_prase","mat_lanth","mat_ceri"]},
- {to:13,ch:17,n:4,re:["mat_neodym","mat_samar","mat_erbium"]},{to:15,ch:10,n:4,re:["mat_dyspro","mat_holm","mat_europ"]},{to:17,ch:6,n:5,re:["mat_terb","mat_ytterb","mat_thul"]},
- {to:19,ch:3,n:5,re:"mat_lutet"},{to:20,ch:1,n:7,re:"mat_prometh"}];
-const REFINE_MAX=REFINE_STEPS[REFINE_STEPS.length-1].to;
+const REFINE_STEPS=[{to:3,ch:100,n:1},{to:6,ch:70,n:2,re:"mat_ore"},{to:9,ch:40,n:3,re:"mat_ceri"},{to:11,ch:24,n:4,re:["mat_prase","mat_lanth","mat_ceri"]},
+ {to:13,ch:13,n:5,re:["mat_neodym","mat_samar","mat_erbium"]},{to:15,ch:7,n:6,re:["mat_dyspro","mat_holm","mat_europ"]},{to:17,ch:4,n:7,re:["mat_terb","mat_ytterb","mat_thul"]},
+ {to:19,ch:2,n:8,re:"mat_lutet"},{to:20,ch:1,n:10,re:"mat_prometh"}];
+const REFINE_MAX=REFINE_STEPS[REFINE_STEPS.length-1].to,REFINE_ANN=15;   // from +15 a success is announced to the whole server (v28q)
 const REFINE_GRP={mainhand:0,offhand:0,arm:0,head:1,face:1,body:1,leg:1,foot:1,overhead:2,aura:2,wrist:2,finger:2};   // 0 weapon, 1 armour, 2 accessory
 const refineStep=n=>REFINE_STEPS.findIndex(x=>n<=x.to);   // the step that leads to +n
 /* what the next attempt on a piece needs; null at the highest + */
@@ -16882,7 +16886,7 @@ const RF_ORDER=["mainhand","offhand",...SLOTS_G.filter(k=>k!=="mainhand"&&k!=="o
 const rfNear=()=>cur===town&&Math.hypot(player.x-VEYRA_AT[0],player.y-VEYRA_AT[1])<=5;
 function rfOpen(){rfTab="worn";rfUid=null;rfBusy=0;rfRes=null;rfSheet=false}
 const rfList=()=>rfTab==="worn"?RF_ORDER.map(k=>S.equip[k]).filter(Boolean):[...S.bag].sort((a,b)=>{const p=gParse(a.id),q=gParse(b.id);return q.r-p.r||q.L-p.L});
-const rfCol=ch=>ch>=70?"var(--ok)":ch>=17?"var(--mid)":"var(--bad)";
+const rfCol=ch=>ch>=70?"var(--ok)":ch>=13?"var(--mid)":"var(--bad)";
 const rfSndIc=()=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500h3.500L12 6v12l-4.500-3.500H4z" fill="currentColor"/>${S.sound===false?'<path d="M16 9.500l5 5M21 9.500l-5 5"/>':'<path d="M15.500 9.500a4 4 0 0 1 0 5M18 7a8 8 0 0 1 0 10"/>'}</svg>`;
 /* where a material comes from: for a rare earth, the one or two maps with the best digging chance (DIG) */
 function rfWhere(k){
@@ -16929,6 +16933,7 @@ function rfHit(){
     for(const [k,q] of nd.mats)S.inv[k]-=q;S.sc-=nd.fee;
     const it=f.it,ok=Math.random()*100<nd.ch;if(ok){it.ref=(it.ref||0)+1;fx.push({k:"pillar",x:player.x,y:player.y,t:0,d:.9,c:"#ffe28a",follow:true})}
     const n=it.ref||0;rfRes={ok,n,k:me};AUD.sfx(!ok?"refinefail":n>=REFINE_MAX?"refinemax":n>=10?"refineok2":"refineok");
+    if(ok&&n>=REFINE_ANN){const raw=fmt("ann_refine",{p:player.name,n,i:itemName(it.id)});setTimeout(()=>announce({from:"sys",raw}),1500)}   // after the result and its fanfare
     refreshQuestUI();afterGearChange();
   },640);
 }

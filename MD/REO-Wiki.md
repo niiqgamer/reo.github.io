@@ -667,16 +667,17 @@ Lv 20 · Earth · HP 8,000 · ATK 58 · Hard DEF 25% · MDEF 20% · โจมต
 | +1 +2 +3 | 100% | 1 | – | – | – |
 | +4 +5 +6 | 70% | 2 | Gadolinium | Gadolinium | Gadolinium |
 | +7 +8 +9 | 40% | 3 | Cerium | Cerium | Cerium |
-| +10 +11 | 25% | 3 | Praseodymium | Lanthanum | Cerium |
-| +12 +13 | 17% | 4 | Neodymium | Samarium | Erbium |
-| +14 +15 | 10% | 4 | Dysprosium | Holmium | Europium |
-| +16 +17 | 6% | 5 | Terbium | Ytterbium | Thulium |
-| +18 +19 | 3% | 5 | Lutetium | Lutetium | Lutetium |
-| +20 | 1% | 7 | Promethium | Promethium | Promethium |
+| +10 +11 | 24% | 4 | Praseodymium | Lanthanum | Cerium |
+| +12 +13 | 13% | 5 | Neodymium | Samarium | Erbium |
+| +14 +15 | 7% | 6 | Dysprosium | Holmium | Europium |
+| +16 +17 | 4% | 7 | Terbium | Ytterbium | Thulium |
+| +18 +19 | 2% | 8 | Lutetium | Lutetium | Lutetium |
+| +20 | 1% | 10 | Promethium | Promethium | Promethium |
 
 - วัตถุดิบในตารางคือจำนวนต่อการตี 1 ครั้ง ใช้แร่เต็มก้อน (เศษแร่ใช้ไม่ได้ ต้องรวมที่ AI-Droid ก่อน) บวกค่าธรรมเนียม 50% ของราคาขาย
 - อาวุธ = มือหลัก มือรอง แขน · เกราะ = ศีรษะ ใบหน้า ลำตัว ขา เท้า · เครื่องประดับ = เหนือศีรษะ ออร่า ข้อมือ นิ้ว
 - ถ้าพลาด เสียวัตถุดิบและค่าธรรมเนียม แต่ของไม่แตกและค่า + ไม่ลด
+- ตั้งแต่ +15 ขึ้นไป ถ้าตีสำเร็จ จะมีประกาศแสดงความยินดีทั้งเซิร์ฟเวอร์
 
 **ช่องเก็บของ:** เริ่ม 100 ช่อง ขยาย +20 ต่อแพ็ก สูงสุด 500 · ร้านค้า การ์ด ตลาด: *Coming Soon*
 

@@ -1,6 +1,6 @@
 # REO (Rare Earth Online): Docs Index
 
-> Synced with `index.html` v28p. Read `REO-INSTRUCTIONS.md` first; it is the rulebook.
+> Synced with `index.html` v28q. Read `REO-INSTRUCTIONS.md` first; it is the rulebook.
 
 ## Core
 | File | What it covers |
@@ -57,6 +57,11 @@
 - Levelling maps in order, EXP rule and levelling speed: `CORE-LOOP.md` §3. Digging chances: `DIG` table in `AI-DROID.md`.
 - Equipment: 12 gear types (14 worn positions) × 5 rarities × tiers (Beginner Lv 1 and 10; archetypes Lv 10–50 in steps of 10) = **1,320** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
+
+## Changes in v28q
+- **Refine rates (NIIQ).** From +10 the chances go down and more Refine Ore is needed: +10/+11 25% → **24%** (3 → 4 ore), +12/+13 17% → **13%** (4 → 5), +14/+15 10% → **7%** (4 → 6), +16/+17 6% → **4%** (5 → 7), +18/+19 3% → **2%** (5 → 8), +20 1% (7 → **10**). +1 to +9 and the rare earths did not change. `ITEMS.md` §3.
+- **A success from +15 to +20 is announced to the server (NIIQ),** in the bar at the top and in the System chat. There is no server yet, so only the player sees it. `WORLD-MAP.md` §4.
+- Announcements show above an open tablet; they were hidden behind it.
 
 ## Changes in v28p
 - **Refining only at Captain Veyra, up to +20 (NIIQ).** The Refine button is gone from Item Info. Talking to Veyra opens the new **Refine Forge**: pick a worn or bagged piece, see the chance, the stats before and after, the materials needed and owned and where to get them, and the fee. `UI-UX.md` §35.
