@@ -16,7 +16,7 @@
    - **Exception (v21):** the automatic town errands from Idle Settings (VIP Auto-buy Fly Wing, VIP Auto Pocket Dimension) leave the map and come back without ending Idle; the session (time, kills, loot) carries on. "Return to town when full" goes to town and ends Idle there.
 5. Closing the game while idle counts as "game closed". **Switching to another tab counts the same (v28h, NIIQ):** browsers give a hidden tab no frames, so the game stands still, and the time is paid as an Idle reward on return. Idle time is measured from the moment the page is hidden or closed.
 
-**AI-Droid (v27d):** it keeps digging while Idle runs with the game open; offline Idle gives no digging ore. Going into the tent stops Idle, and Auto-idle does not start while resting.
+**AI-Droid (v27d):** it keeps digging while Idle runs with the game open, on its own and at any distance on the same map (v28r); offline Idle gives no digging ore, and VIP AI-Agents also dig only with the game open. Going into the tent stops Idle, and Auto-idle does not start while resting.
 
 ## Bosses and idle (v6, v21)
 Idle **never auto-targets bosses** (and still skips Elites that are too strong, Base Lv < Elite Lv + 3). Bosses are hands-on. Since v21 there is no boss or Elite switch in Idle Settings: bosses are never in the monster list, and an Elite counts as its normal kind. Offline idle never counts bosses (EXP or drops). A player who starts auto-quest for a boss quest does fight it: auto-quest targets it on purpose and the skill rotation then runs.

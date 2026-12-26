@@ -794,14 +794,14 @@ In landscape the 3 × 3 menu sits on a handheld tablet, **REO Pad** (`#pad` → 
 - **Lower** (`#pad.drop`, about 0.6 s): the screen collapses to a line and goes dark, then the tablet swings back down (`padDown`). Only then does `#botR` get `menu-off`; the toggle is hidden while it drops. Sound `padDown`.
 - The toggle above the tablet is a chevron; when the tablet is down it becomes a tablet icon with "Menu".
 - Loading a save shows the saved state with no animation. `prefers-reduced-motion` skips the animation.
-- Portrait is unchanged: `#pad` and `.pad-scr` are `display: contents`, so the menu is still the 8-button bottom bar.
+- Portrait is unchanged: `#pad` and `.pad-scr` are `display: contents`, so the menu is still the bottom bar (9 buttons since v28r).
 
 ### 32b. Tablet windows (v23i, test, after the user's reference images)
 
 In landscape the menu pages no longer open as separate windows. They open on one big tablet, **My Tablet** (`#tabDev`), centred above the hotbar (no hands: removed after review). Portrait still uses the old windows.
 
-- **Frame:** lilac bezel, navy dotted screen, home bar. Header: planet logo, title (`t("tab_title")`), a palette button (customise), eight tabs (Character Stats, Inventory (Thai "ไอเท็ม"), Skills, Quests, Social, Shop, **Idle Settings** (v24b, the old Idle Settings window; the gear badge on the Idle button opens this tab), Settings) and a round close button.
-- **Icon-only tabs (v24c, NIIQ).** The tabs overflowed the header, so they are now icon-only buttons (50 × 44 px; 44 × 40 on compact screens; 41 × 38 under 900 px wide, where the title drops to 21 px) with colourful, animated SVG icons (`TB_IC`, built by `tbIcon`, 32 × 32 viewBox, CSS classes `.tbi-*`). The page name is the button's tooltip (`title`) and `aria-label`. Each icon has an accent colour (`--ac`) used for the open tab's inner ring and glow.
+- **Frame:** lilac bezel, navy dotted screen, home bar. Header: planet logo, title (`t("tab_title")`), a palette button (customise), nine tabs (Character Stats, Inventory (Thai "ไอเท็ม"), Skills, Quests, Social, Shop, **Idle Settings** (v24b, the old Idle Settings window; the gear badge on the Idle button opens this tab), **AI-Droid** (v28r), Settings) and a round close button.
+- **Icon-only tabs (v24c, NIIQ).** The tabs overflowed the header, so they are now icon-only buttons (50 × 44 px; 44 × 40 on compact screens; 35 × 38 since v28r under 900 px wide, where the title drops to 21 px) with colourful, animated SVG icons (`TB_IC`, built by `tbIcon`, 32 × 32 viewBox, CSS classes `.tbi-*`). The page name is the button's tooltip (`title`) and `aria-label`. Each icon has an accent colour (`--ac`) used for the open tab's inner ring and glow.
   | Tab | Icon | Motion |
   |---|---|---|
   | Character Stats | purple profile card, face + three stat bars (pink, gold, mint) | the bars pump in turn, the head nods |
@@ -811,9 +811,10 @@ In landscape the menu pages no longer open as separate windows. They open on one
   | Social | two friends (pink, teal), red heart | the friends bob in turn, the heart floats up |
   | Shop | stall with red / white awning, gold coin | the coin spins, the awning sways |
   | Idle Settings | purple-capped hourglass, gold sand, "z" | the sand runs down, then the hourglass flips; a "z" drifts up |
+  | AI-Droid (v28r) | cyan manta wings around a small gold disc | it floats and beats its wings |
   | Settings | blue gear meshed with an orange gear | the gears turn against each other |
 
-  Only the **open** tab loops its motion; the others stand still (no hover motion), and all eight are there as soon as the tablet is up (no pop-in). The tab row is rebuilt only when its HTML changes (`_tabTH`), so live updates (HP, SP, EXP) do not restart the motion. `prefers-reduced-motion` stops all of it. The icons are full colour on every screen colour (light and dark).
+  Only the **open** tab loops its motion; the others stand still (no hover motion), and all nine are there as soon as the tablet is up (no pop-in). The tab row is rebuilt only when its HTML changes (`_tabTH`), so live updates (HP, SP, EXP) do not restart the motion. `prefers-reduced-motion` stops all of it. The icons are full colour on every screen colour (light and dark).
 - **Character Stats** (`m_charstat`) is the old Character and Status pages in one tab (`winId` "char"; opening "status" in landscape opens it). The small REO Pad hides its Status button in landscape.
 - **Customise** (palette button next to the title): a panel with four rows of swatches, frame plain colour (lilac, mint, peach, sky, rose, lemon, graphite), frame pattern (none, stripes, dots, check, rainbow), screen plain colour (dark: navy, plum, berry, forest, ocean, cocoa, night; light: cream, blush, mint, sky, lilac) and screen pattern (none, dots, grid, stars, stripes, waves). Saved in `S.tabSkin` `{fc, fp, sc, sp}`; default lilac / none / navy / dots. The frame is the tablet's own background behind a transparent 8 px border; the screen is `.tab-bg`. The header follows the set: the title and tab text are white on dark screens and dark ink on light ones (`#tabDev.lite`), tabs and the close / palette buttons are a lighter (dark screen) or darker (light screen) shade of the screen colour, and the open tab is a pale shade of the frame colour. Screen patterns are white on dark screens and dark on light ones (`--pc`).
 - **Screen:** character card on the left, page card on the right (`#tabScr`, built by `tabRender`).
@@ -890,3 +891,9 @@ In landscape the menu pages no longer open as separate windows. They open on one
 - **Fit:** every page of every map fits without swiping at 1280 × 720 and 1400 × 800. On lower screens (about 600 px) the card is swiped and fades out at the edge where there is more (`wmFade`); never a scroll bar (§33).
 - **Portrait and phones** (`.P`, `.ph`) keep the window with the same picture and Map Info beside it. In portrait the picture is swiped sideways and starts at the character.
 - **A new map** needs an entry in `WM` (plate and outline) and room in the picture.
+
+## 35. AI-Droid card and page (v28r, NIIQ)
+- **Card** (`#drc`, 146 px wide): 8 px right of the character card, same panel colours, rounder corners. Round picture 44 px, name, teal Model Ver. pill, green bar with %, one status line (green while it works). Click, right click or long press opens the AI-Droid menu under it. Under the character card in portrait and in landscape under 840 px (`.nar`).
+- **Landscape under 1,120 px (`.cmp`):** the map name and the target panel start at 88 px, and the map name hides while a target panel is shown.
+- **Page** (`WIN.droid`, tablet tab or 480 × 620 window): picture, version, progress; action buttons; AI-Agents rows with Send / Change map / Call back. Send opens the visited fields as buttons under the row. A locked agent shows the version it needs and its price. Fits without swiping at 1280 × 720 while no map list is open.
+- **Menu:** nine buttons, 3 × 3 on the REO Pad and one row of nine in portrait.

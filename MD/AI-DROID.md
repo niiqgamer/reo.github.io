@@ -1,6 +1,6 @@
-# AI-Droid (v28f)
+# AI-Droid (v28r)
 
-The player's assistant: a small REO disc with a glowing manta-shaped halo. It floats beside the player all the time. Since v27d it has two jobs, **Dig** and **Setup a tent**, and since v28b it also **combines ore shards**; it does not talk or give tips. Only the player's own droid is drawn; other players in town have none.
+The player's assistant: a small REO disc with a glowing manta-shaped halo. It floats beside the player all the time. Since v27d it has two jobs, **Dig** and **Setup a tent**, and since v28b it also **combines ore shards**. Since v28r it has a card on the screen, its own page in the tablet, a **model version**, and VIP players can send **AI-Agents** to other maps. It does not talk or give tips. Only the player's own droid is drawn; other players in town have none.
 
 Code: the `DROID` module in `index.html` (just before `drawChibi`), also at `__reo.DROID`.
 
@@ -18,7 +18,7 @@ Code: the `DROID` module in `index.html` (just before `drawChibi`), also at `__r
 Bobs 3 px, drifts, beats its wings (faster while walking) and leans into the walk. The halo turns to the side the player faces; **the disc never mirrors**, so "REO" stays readable. A small shadow follows on the ground. With reduced motion on, only following, turning and leaning remain.
 
 ## Menu (v27d)
-Right-click the AI-Droid (phones: long-press about 0.55 s). The same works on the drill and on the tent. While it is working, the player's own right-click menu also has **Call the AI-Droid back**, in case it is off screen.
+Right-click the AI-Droid (phones: long-press about 0.55 s), or **click its card** beside the character card (v28r). The same works on the drill and on the tent. While it is working, the player's own right-click menu also has **Call the AI-Droid back**, in case it is off screen.
 
 | State | Items |
 |---|---|
@@ -28,9 +28,29 @@ Right-click the AI-Droid (phones: long-press about 0.55 s). The same works on th
 
 It does one job at a time. A job is not saved: after a reload or a map change the droid is back at the player's side.
 
+## Card and page (v28r, NIIQ)
+- **Card** (`#drc`, `DROID.card()`): right of the character card, smaller than it: round picture, name, Model Ver., a bar with the progress to the next version in %, and what it is doing (Following / Digging · finds / Tent is up). A click opens the same menu as the AI-Droid itself. In portrait, and in landscape under 840 px wide (`.nar`), it sits under the character card.
+- **Page** (`WIN.droid`, `DROID.pageWin()`): the tablet tab between Idle Settings and Settings; a window from the menu on phones. Version and progress, the same actions as the menu (`acts()` feeds both), and the AI-Agents.
+
+## Model version (v28r)
+`S.droid = {v, xp, lic, ag}`. Every tile dug by the AI-Droid or an agent gives 1 point. Version `v` needs `20 + 6 × v` tiles (`verNeed`), up to version 100 (`VMAX`). With the droid alone at about 800 tiles an hour: version 50 after about 8,300 tiles (10 hours), version 100 after about 31,700 (40 hours). ⚠ **Provisional:** NIIQ set only what versions 50 and 100 unlock; how the version rises and these numbers are a first proposal. Test button: Settings > Other > AI-Droid +10 Ver.
+
+## AI-Agents (v28r, NIIQ, VIP only)
+| Agent | How to get it |
+|---|---|
+| 1 | Comes with the AI-Droid (version 1) |
+| 2 | License from version 50: 300 Tokens |
+| 3 | License from version 100: 600 Tokens |
+
+- So a version 100 AI-Droid works with 3 agents. **Only the one AI-Droid floats beside the player**; agents are never drawn. ⚠ The Token prices (`AG_LIC`) are provisional.
+- A VIP player sends each agent to **any field already visited** (not the town), wherever the player is. Several agents may work on the same map.
+- An agent digs 1 tile every 4.5 s (`AG_T`), the same speed as the AI-Droid, with the `DIG` table of its map. Finds go straight into the bag.
+- Agents keep working through map changes and death, and their job is saved. They work **only with the game open**. Without VIP they pause and go on when VIP is back. A full bag ends the job of the agent that found something.
+
 ## Dig (v27d)
 - **Fields only.** The wings wrap into a drill (tinted by the halo colour, 1.6 x the droid's size), and the droid pecks up and down, shivers and throws up soil. Name tag: **"{player}'s AI-Droid (Digging)"**.
-- **Never random:** it digs tile by tile along a row of `ROW` (8) tiles, steps to the next row and digs back. A block is 13 rows (`ROWS` 6 on each side of the first one). Blocked tiles and tiles within 2 of a portal are skipped. When the block is done, or the player is more than `FAR` (14) tiles from where it began, a new block starts next to the player.
+- **Never random:** it digs tile by tile along a row of `ROW` (8) tiles, steps to the next row and digs back. A block is 13 rows (`ROWS` 6 on each side of the first one). Blocked tiles and tiles within 2 of a portal are skipped.
+- **It does not follow while it digs (v28r, NIIQ).** The player can fight anywhere on the same map. When a block is done the next one follows in a square spiral around the tile where it was sent (`blocks()`), until the whole map is dug; then it starts again. **Changing maps stops everything** and brings it back to the player, with a message.
 - One tile takes `DIG_T` (4 s) plus about 0.5 s to move, so about 800 tiles per hour. At most one find per tile:
 
 **All 15 rare earths can be dug up (v28a), as shards and as full ore (v28b, NIIQ).** `DIG` in `index.html` (just before `REFINE_CH`) is the only table: every rare earth is `[shard %, full ore %]` per tile, Refine Ore is one number. The droid and the Map Info window (Item Drop tab) read it through `digList(map)`. Ten shards make one full ore, so `[5, .5]` is worth 1% of full ore; that keeps the value of v28a, only the finds are more frequent. ⚠ **Provisional:** NIIQ will tune these numbers in a later round. The wiki keeps its own copy of `DIG`.
@@ -74,7 +94,7 @@ The 15 are the lanthanides, lanthanum to lutetium, without yttrium and scandium 
 
 - Ore goes straight into the bag and counts for quests. A full bag, death or a map change ends the job.
 - **Sound (v27f):** NIIQ's recorded drill loop while it drills, silent between tiles, softer from 4 tiles away and silent at 14 (`AUDIO.md` §3.1).
-- Works while the player walks, fights or uses Idle, **only with the game open**; offline Idle gives no digging ore.
+- Works while the player walks, fights or uses Idle, at any distance on the same map, **only with the game open**; offline Idle gives no digging ore.
 
 ## Combine shards (v28b)
 - Menu item **Combine shards** opens the window `WIN.fuse`: one row per rare earth with its shard, its full ore, the count out of 10 (`FUSE_N`) and a button that combines as many as possible; **Combine all** does every kind at once.
@@ -88,7 +108,7 @@ The 15 are the lanthanides, lanthanum to lutetium, without yttrium and scandium 
 - **Size (v27e, NIIQ):** about the small white dome house in town: 135-147 px wide and about 100 px high at zoom 1, on 3 x 3 tiles. `TU` (0.26) is the one scale for the picture, shadow, light and click area; `TR` (blocked radius) and `DOOR` (where the player stands to go in) go with it. It was 0.5 in v27d, twice the dome.
 - The halo spins and grows into the tent on the nearest free spot (radius `TR` 1.45 tiles, away from NPCs, portals, monsters and the town arrival point); the disc stays on the peak. Works in town and in the fields. The tent's tiles are blocked while it stands and freed when it is packed up.
 - **Rest:** click the tent. The player goes in (hidden), the windows light up, HP and SP recover **6x** faster (`REST_REGEN`; sitting is 3x) and monsters do not notice the player. Not possible within 4 s of fighting; going in stops Idle. Walking, attacking, casting, dodging or clicking the tent again leads out.
-- More than 18 tiles away, the droid packs the tent up and comes back.
+- More than 18 tiles (`FAR` + 4) away, the droid packs the tent up and comes back.
 - **Later:** an inside to decorate.
 
 ## Halo colour

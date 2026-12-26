@@ -1288,6 +1288,23 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 .fu-r{gap:6px}.fu-r .btn{min-width:78px}.fu-r.none .fu-ic{opacity:.45}
 .fu-ic{flex:none;width:42px;height:42px}.fu-ic svg{display:block;width:100%;height:100%}.fu-ar{flex:none;width:14px;opacity:.6}.fu-ar svg{display:block;width:14px;height:14px;transform:rotate(-90deg)}
 .fu-bar{position:relative;height:15px;margin:3px 0 2px;border-radius:8px;background:rgba(120,130,160,.28);overflow:hidden}.fu-bar i{position:absolute;inset:0 auto 0 0;background:#3fb5c9}.fu-bar span{position:relative;display:block;text-align:center;font-size:11px;line-height:15px;font-weight:700;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.65)}
+/* v28r: the AI-Droid page (tablet tab / window) */
+.win[data-w=droid]{--wiw:480px;--wih:620px}
+.dw-top{display:flex;align-items:center;gap:14px}
+.dw-top canvas{flex:none;width:96px;height:78.9px;border-radius:16px;background:radial-gradient(circle at 45% 35%,#3f6ea6,#173556)}
+.dw-top .grow{flex:1;min-width:0}.dw-top b{font-size:16px}
+.dw-l{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0;font-size:12.5px}
+.dw-ver{font-weight:700;font-size:12px;padding:1px 10px;border-radius:9px;background:#23728a;color:#fff}
+.dw-top small{display:block;margin-top:3px;font-size:11.5px;opacity:.85}
+.dw-top .fu-bar{height:17px;background:#56607c}.dw-top .fu-bar i{background:linear-gradient(#35b98a,#14805a)}.dw-top .fu-bar span{line-height:17px;color:#fff}
+.dw-acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.win .dw-acts .btn{display:flex;align-items:center;gap:9px;min-height:44px;padding:4px 12px;text-align:left}
+.dw-acts svg,.dw-ic svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.dw-acts small{display:block;font-weight:400;font-size:11px;opacity:.75}
+.dw-ic{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 40% 30%,#3f6ea6,#173556);color:#bfe9ff}
+.dw-ag .btn{flex:none;min-height:40px}.dw-ag.lock .dw-ic{background:#8a8799;color:#fff}
+.dw-maps{display:flex;flex-wrap:wrap;gap:6px;padding:2px 4px 6px 46px}.win .dw-maps .btn{min-height:40px}
+@media (max-width:430px){.dw-ag{flex-wrap:wrap}.dw-maps{padding-left:4px}}
 .halo-set{display:flex;gap:10px;align-items:center;margin-bottom:8px}
 .halo-set canvas{width:120px;height:100px;flex:none;border-radius:12px;background:linear-gradient(180deg,#2c3b66,#1c2440)}
 .halo-grid{flex:1;min-width:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
@@ -1469,6 +1486,23 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 .sc-isl b{font-variant-numeric:tabular-nums}.sc-isl em{font-style:normal;font-weight:500;color:var(--ink2);font-size:11px}
 .P .cp-isl{padding:1px 9px;font-size:10.5px}.P .sc-isl{font-size:11px}.P .sc-isl em{font-size:9.5px}
 
+/* v28r (NIIQ): the AI-Droid card, a small copy of the character card at its right side. A click opens the AI-Droid menu */
+#drc{position:absolute;left:calc(100% + 8px);top:0;display:flex;align-items:center;gap:8px;width:146px;padding:6px 10px 6px 6px;border-radius:18px;font:inherit;color:var(--ink);text-align:left;cursor:pointer;transition:transform .12s,filter .12s}
+#drc:hover{filter:brightness(1.05)}#drc:active{transform:scale(.97)}
+.dc-av{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid #cfe0f5;box-shadow:0 0 0 1.5px #4f86bd;background:radial-gradient(circle at 40% 30%,#3f6ea6,#173556);overflow:hidden}
+.dc-av canvas{display:block;width:100%;height:100%}
+.dc-m{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.dc-m b{font-size:12.5px;font-weight:700;line-height:1.15;white-space:nowrap}
+.dc-m em{font-style:normal;font-size:9.5px;font-weight:700;line-height:13px;padding:0 7px;border-radius:7px;background:#23728a;color:#fff;white-space:nowrap}
+.dc-bar{position:relative;display:block;width:100%;height:10px;border-radius:5px;background:#56607c;overflow:hidden}
+.dc-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:linear-gradient(#5fdcae,#1d9a6c);transition:width .35s}
+.dc-bar u{position:relative;display:block;text-align:center;text-decoration:none;font-size:8.5px;font-weight:700;line-height:10px;color:#fff;text-shadow:0 0 2px rgba(0,40,25,.95),0 1px 1px rgba(0,0,0,.7);font-variant-numeric:tabular-nums}
+.dc-m small{max-width:100%;font-size:10px;font-weight:600;line-height:1.2;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#drc.work .dc-m small{color:var(--good)}
+.P #drc,.L.nar #drc{position:relative;left:auto;top:auto;align-self:flex-start}
+.L.cmp:not(.nar) #topC,.L.cmp:not(.nar) #mobC{top:88px}   /* the map name and the target panel stay clear of the card */
+.L.cmp:not(.nar) #ui:has(#mobBar:not(.hidden)) #banner{opacity:0}
+
 /* status islands (v18.3): four separate islands to the left of the minimap; they replace the old status bar */
 #netBar{top:12px;right:272px;z-index:8;transition:transform .35s ease;display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none}
 #netBar .ni{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 14px 0 11px;border-radius:12px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);-webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2);color:var(--ink);font-size:13px;font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums;pointer-events:auto}
@@ -1483,7 +1517,7 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 
 /* menu: 3 x 3 */
 #menu{grid-template-columns:repeat(3,48px)}
-.P #menu{grid-template-columns:repeat(8,1fr)}
+.P #menu{grid-template-columns:repeat(9,1fr)}   /* v28r: nine buttons, the AI-Droid is new */
 .P .mb span{font-size:8.6px}
 
 /* ---- menu tablet (v23i, test): the menu sits on a handheld tablet that is lifted up and lowered ---- */
@@ -1890,7 +1924,8 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 .tab-t.on svg.tbi{filter:drop-shadow(0 1.5px 0 rgba(10,8,40,.2)) drop-shadow(0 0 5px color-mix(in srgb,var(--ac),transparent 40%))}
 .tbi *{transform-box:fill-box;transform-origin:center}
 .L.cmp #tabDev .tab-t{width:44px;height:40px}.L.cmp #tabDev .tab-t svg.tbi{width:28px;height:28px}
-@media (max-width:900px){#tabTabs{gap:4px}#tabDev .tab-t{width:41px;height:38px}#tabDev .tab-t svg.tbi{width:26px;height:26px}#tabTitle{font-size:21px}}   /* phone landscape: the eight tabs still fit beside the title */
+@media (max-width:900px){#tabTabs{gap:4px}#tabDev .tab-t{width:41px;height:38px}#tabDev .tab-t svg.tbi{width:26px;height:26px}#tabTitle{font-size:21px}}
+@media (max-width:900px){#tabTabs{gap:3px}.L.cmp #tabDev .tab-t{width:35px;height:38px}.L.cmp #tabDev .tab-t svg.tbi{width:25px;height:25px}}   /* v28r: nine tabs still fit beside the title */
 /* Character Stats: stat bars pump, the head nods */
 .tbi-char .b1,.tbi-char .b2,.tbi-char .b3{transform-origin:50% 100%}
 .tab-t.on .tbi-char .b1{animation:tbiBar 1.4s ease-in-out infinite}
@@ -1917,6 +1952,11 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 .tab-t.on .tbi-quest .sc{animation:tbiWob 2.2s ease-in-out infinite}
 @keyframes tbiBounce{0%,100%{transform:none}35%{transform:translateY(-3.5px) scale(1.08)}55%{transform:translateY(0) scale(1.12,.88)}70%{transform:none}}
 @keyframes tbiWob{0%,100%{transform:none}25%{transform:rotate(-5deg)}75%{transform:rotate(4deg)}}
+/* v28r AI-Droid: it floats and beats its wings */
+.tbi-droid .wg{transform-origin:50% 45%}
+.tab-t.on .tbi-droid .dr{animation:tbiBob 1.6s ease-in-out infinite}
+.tab-t.on .tbi-droid .wg{animation:tbiFlap .8s ease-in-out infinite}
+@keyframes tbiFlap{0%,100%{transform:none}50%{transform:scaleY(.82)}}
 /* Social: two friends bob in turn, a heart floats up */
 .tab-t.on .tbi-social .p1{animation:tbiBob 1.6s ease-in-out infinite}
 .tab-t.on .tbi-social .p2{animation:tbiBob 1.6s ease-in-out .4s infinite}
@@ -2581,6 +2621,7 @@ svg.ski{fill:none!important;stroke:#1b2030!important;stroke-width:1.6!important;
           </div>
           <div class="pc-foot"><span class="cp-isl">CP <b id="cpV">0</b></span><span class="sc-isl" title="Bytes"><i></i><b id="wSc">0</b><em id="scLbl">Bytes</em></span></div>
         </div>
+        <button id="drc" class="panel" aria-haspopup="menu"><span class="dc-av"><canvas id="drcCv" width="112" height="112"></canvas></span><span class="dc-m"><b>AI-Droid</b><em id="dcV"></em><span class="dc-bar"><i id="dcF"></i><u id="dcP"></u></span><small id="dcS"></small></span></button>
         <div id="fxRow" class="fx-row col"></div>
       </div>
 
@@ -7553,7 +7594,7 @@ const SAVE_KEY=AUTH.saveKey,OLD_KEY=AUTH.oldKey;
 const gameState={lv:1,exp:0,jlv:1,jexp:0,hp:420,sp:120,sc:1250,y:0,arch:"beginner",basicLv:1,stats:REOC.autoStats("beginner",1),autoStat:true,
   inv:{red:50,blue:50,wing:2,apple:8,mat_gel:0,mat_shell:0,mat_lens:0,mat_ore:0,mat_gel2:0,mat_amber:0,mat_frost:0,mat_core:0,mat_gel3:0,mat_rime:0,mat_mag:0,mat_gheart:0},
   q:{main:{s:"active",st:0,p:0,n:0}},pins:["main"],kills:0,deaths:0,idle:false,vip:false,sess:{t:0,kills:0,base:0,job:0,sc:0,mats:0,items:{},gear:0},offline:null,visited:{town:1},uiMode:"system",invPacks:0,menuHide:false,gm:false,
-  sound:true,music:true,gfx:"hi",heroStyle:"sd",droidHalo:"white",tentKind:0,tentCol:"aurora",townArt:"cur",dmgFont:"classic",dmgSize:"m",look:"custom",app:null,pxHero:true,autoIdle:true,bag:[],equip:null,cos:{on:{}},uidN:1,skLv:{},hot:null,hotArch:"",hotRows:1,store:{inv:{},bag:[]}};
+  sound:true,music:true,gfx:"hi",heroStyle:"sd",droidHalo:"white",droid:null,tentKind:0,tentCol:"aurora",townArt:"cur",dmgFont:"classic",dmgSize:"m",look:"custom",app:null,pxHero:true,autoIdle:true,bag:[],equip:null,cos:{on:{}},uidN:1,skLv:{},hot:null,hotArch:"",hotRows:1,store:{inv:{},bag:[]}};
 const S=gameState;
 /* ---- combat state: buffs, cooldowns, derived stats (REOC) ---- */
 const BF={accel:0,accelV:null,star:0,starV:0,logging:0,logN:0,logMax:0,counter:0,forbear:0,fbV:0,fbN:0,focus:0,focusV:0,overEn:0,overEnV:0,warCry:0,blessing:0,leap:0,leapShot:false,shield:0,momentum:0,momT:0,zone:null,regen:0,herbAtk:0,herbDef:0,sage:0,burn:0,burnDps:0,burnAcc:0,slow:0};
@@ -12508,9 +12549,23 @@ Object.assign(D.en,{set_halo:"AI-Droid halo",set_halo_d:"Colour of the wings and
 Object.assign(D.th,{set_halo:"สี Halo ของ AI-Droid",set_halo_d:"เลือกสีปีกและอัญมณีของ AI-Droid ที่ลอยอยู่ข้างตัวคุณ",halo_white:"ขาว",halo_blue:"ฟ้า",halo_mint:"มินต์",halo_green:"เขียว",halo_gold:"ทอง",halo_red:"แดง",halo_pink:"ชมพู",halo_purple:"ม่วง"});
 Object.assign(D.jp,{set_halo:"AIドロイドのハロー",set_halo_d:"そばに浮かぶAIドロイドの翼と宝石の色を選びます。",halo_white:"ホワイト",halo_blue:"ブルー",halo_mint:"ミント",halo_green:"グリーン",halo_gold:"ゴールド",halo_red:"レッド",halo_pink:"ピンク",halo_purple:"パープル"});
 /* v27d: AI-Droid work (dig, tent) */
-Object.assign(D.en,{m_tent:"Setup a tent",dr_name:"{n}'s AI-Droid",dr_name_dig:"{n}'s AI-Droid (Digging)",dr_name_tent:"{n}'s Tent",dr_name_rest:"{n}'s Tent (Resting)",dr_ready:"Ready to help",dr_found:"Digging · {n} finds from {m} tiles",m_fuse:"Combine shards",dr_fuse:"Combine shards",dr_fuse_h:"{n} shards make 1 full ore",dr_fuse_ok:"{n} full ore ready to combine",fu_note:"{n} shards of one kind make 1 full ore. No fee, never fails.",fu_own:"Full ore: {n}",fu_do:"Combine ×{n}",fu_all:"Combine all",fu_done:"Combined: {l}",fu_done_n:"Combined into {n} full ores",dr_resting:"You are resting inside",dr_tentup:"The tent is up",dr_dig:"Dig",dr_dig_h:"Digs for ore tile by tile",dr_stop:"Stop digging",dr_tent:"Setup a tent",dr_tent_h:"Pick a design and colours",dr_enter:"Go in and rest",dr_leave:"Leave the tent",dr_change:"Change design and colours",dr_deco:"Decorate the tent",dr_pack:"Pack up the tent",dr_call:"Call the AI-Droid back",dr_digon:"The AI-Droid starts digging.",dr_fieldonly:"Only in the fields",dr_noground:"There is no ground to dig here.",dr_noroom:"Not enough room for a tent here.",dr_fight:"You can't rest while fighting.",dr_reston:"Resting in the tent: HP and SP recover {n}× faster. Move to leave.",dr_far:"You walked away, so the AI-Droid packed up the tent.",tn_kind:"Design",tn_col:"Colours",tn_k0:"Hex Dome",tn_k1:"Twin Arch",tn_k2:"Petal",tn_set:"Set up here",tn_note:"Click the tent to go in and rest.",tn_c_aurora:"Aurora",tn_c_sakura:"Sakura",tn_c_forest:"Forest",tn_c_sunset:"Sunset",tn_c_ocean:"Ocean",tn_c_desert:"Desert",tn_c_candy:"Candy",tn_c_midnight:"Midnight"});
-Object.assign(D.th,{m_tent:"ตั้งเต็นท์",dr_name:"{n}'s AI-Droid",dr_name_dig:"{n}'s AI-Droid (Digging)",dr_name_tent:"เต็นท์ของ {n}",dr_name_rest:"เต็นท์ของ {n} (กำลังพัก)",dr_ready:"พร้อมช่วยงาน",dr_found:"กำลังขุด · เจอของ {n} ชิ้น จาก {m} ช่อง",m_fuse:"รวมเศษแร่",dr_fuse:"รวมเศษแร่",dr_fuse_h:"เศษแร่ {n} ชิ้น = แร่เต็ม 1 ก้อน",dr_fuse_ok:"รวมเป็นแร่เต็มได้ {n} ก้อน",fu_note:"เศษแร่ชนิดเดียวกัน {n} ชิ้น รวมเป็นแร่เต็ม 1 ก้อน ไม่เสียค่าใช้จ่าย ไม่มีพลาด",fu_own:"แร่เต็มที่มี {n}",fu_do:"รวม ×{n}",fu_all:"รวมทั้งหมด",fu_done:"รวมแร่แล้ว: {l}",fu_done_n:"รวมเป็นแร่เต็มได้ {n} ก้อน",dr_resting:"คุณกำลังพักอยู่ข้างใน",dr_tentup:"ตั้งเต็นท์อยู่",dr_dig:"ขุดแร่",dr_dig_h:"ขุดหาแร่ไล่ไปทีละช่อง",dr_stop:"หยุดขุด",dr_tent:"ตั้งเต็นท์",dr_tent_h:"เลือกแบบและสีเต็นท์",dr_enter:"เข้าไปพัก",dr_leave:"ออกจากเต็นท์",dr_change:"เปลี่ยนแบบและสี",dr_deco:"ตกแต่งเต็นท์",dr_pack:"เก็บเต็นท์",dr_call:"เรียก AI-Droid กลับ",dr_digon:"AI-Droid เริ่มขุดแร่แล้ว",dr_fieldonly:"ขุดได้เฉพาะในทุ่ง",dr_noground:"แถวนี้ไม่มีพื้นให้ขุด",dr_noroom:"ตรงนี้พื้นที่ไม่พอตั้งเต็นท์",dr_fight:"เข้าไปพักระหว่างต่อสู้ไม่ได้",dr_reston:"พักในเต็นท์: HP / SP ฟื้นเร็วขึ้น {n} เท่า เดินเพื่อออกจากเต็นท์",dr_far:"คุณเดินไปไกล AI-Droid เก็บเต็นท์ให้แล้ว",tn_kind:"แบบเต็นท์",tn_col:"ชุดสี",tn_k0:"โดมหกเหลี่ยม",tn_k1:"โค้งคู่",tn_k2:"กลีบดอกไม้",tn_set:"ตั้งเต็นท์ตรงนี้",tn_note:"คลิกที่เต็นท์เพื่อเข้าไปพัก",tn_c_aurora:"ออโรรา",tn_c_sakura:"ซากุระ",tn_c_forest:"ป่าไม้",tn_c_sunset:"อาทิตย์ตก",tn_c_ocean:"ทะเล",tn_c_desert:"ทะเลทราย",tn_c_candy:"ลูกกวาด",tn_c_midnight:"เที่ยงคืน"});
-Object.assign(D.jp,{m_tent:"テント設営",dr_name:"{n}のAIドロイド",dr_name_dig:"{n}のAIドロイド（採掘中）",dr_name_tent:"{n}のテント",dr_name_rest:"{n}のテント（休憩中）",dr_ready:"待機中",dr_found:"採掘中 · {m}マスで{n}個発見",m_fuse:"かけらをまとめる",dr_fuse:"かけらをまとめる",dr_fuse_h:"かけら{n}個で鉱石1個",dr_fuse_ok:"鉱石{n}個分をまとめられます",fu_note:"同じ種類のかけら{n}個で鉱石1個になります。費用なし、失敗なし。",fu_own:"鉱石の所持数：{n}",fu_do:"まとめる ×{n}",fu_all:"すべてまとめる",fu_done:"まとめました：{l}",fu_done_n:"鉱石{n}個にまとめました",dr_resting:"中で休憩中",dr_tentup:"テント設営中",dr_dig:"採掘",dr_dig_h:"1マスずつ鉱石を掘ります",dr_stop:"採掘をやめる",dr_tent:"テントを張る",dr_tent_h:"形と色を選べます",dr_enter:"中で休む",dr_leave:"テントを出る",dr_change:"形と色を変える",dr_deco:"テントを飾る",dr_pack:"テントをたたむ",dr_call:"AIドロイドを呼び戻す",dr_digon:"AIドロイドが採掘を始めました。",dr_fieldonly:"フィールドのみ",dr_noground:"ここには掘れる地面がありません。",dr_noroom:"ここにはテントを張る場所がありません。",dr_fight:"戦闘中は休めません。",dr_reston:"テントで休憩中：HP・SPの回復が{n}倍。移動すると外に出ます。",dr_far:"離れたため、AIドロイドがテントを片付けました。",tn_kind:"デザイン",tn_col:"カラー",tn_k0:"ヘックスドーム",tn_k1:"ツインアーチ",tn_k2:"ペタル",tn_set:"ここに張る",tn_note:"テントをクリックすると中で休めます。",tn_c_aurora:"オーロラ",tn_c_sakura:"サクラ",tn_c_forest:"フォレスト",tn_c_sunset:"サンセット",tn_c_ocean:"オーシャン",tn_c_desert:"デザート",tn_c_candy:"キャンディ",tn_c_midnight:"ミッドナイト"});
+Object.assign(D.en,{m_tent:"Setup a tent",dr_name:"{n}'s AI-Droid",dr_name_dig:"{n}'s AI-Droid (Digging)",dr_name_tent:"{n}'s Tent",dr_name_rest:"{n}'s Tent (Resting)",dr_ready:"Ready to help",dr_found:"Digging · {n} finds from {m} tiles",m_fuse:"Combine shards",dr_fuse:"Combine shards",dr_fuse_h:"{n} shards make 1 full ore",dr_fuse_ok:"{n} full ore ready to combine",fu_note:"{n} shards of one kind make 1 full ore. No fee, never fails.",fu_own:"Full ore: {n}",fu_do:"Combine ×{n}",fu_all:"Combine all",fu_done:"Combined: {l}",fu_done_n:"Combined into {n} full ores",dr_resting:"You are resting inside",dr_tentup:"The tent is up",dr_dig:"Dig",dr_dig_h:"Digs on its own until you change maps",dr_stop:"Stop digging",dr_tent:"Setup a tent",dr_tent_h:"Pick a design and colours",dr_enter:"Go in and rest",dr_leave:"Leave the tent",dr_change:"Change design and colours",dr_deco:"Decorate the tent",dr_pack:"Pack up the tent",dr_call:"Call the AI-Droid back",dr_digon:"The AI-Droid starts digging.",dr_fieldonly:"Only in the fields",dr_noground:"There is no ground to dig here.",dr_noroom:"Not enough room for a tent here.",dr_fight:"You can't rest while fighting.",dr_reston:"Resting in the tent: HP and SP recover {n}× faster. Move to leave.",dr_far:"You walked away, so the AI-Droid packed up the tent.",tn_kind:"Design",tn_col:"Colours",tn_k0:"Hex Dome",tn_k1:"Twin Arch",tn_k2:"Petal",tn_set:"Set up here",tn_note:"Click the tent to go in and rest.",tn_c_aurora:"Aurora",tn_c_sakura:"Sakura",tn_c_forest:"Forest",tn_c_sunset:"Sunset",tn_c_ocean:"Ocean",tn_c_desert:"Desert",tn_c_candy:"Candy",tn_c_midnight:"Midnight"});
+Object.assign(D.th,{m_tent:"ตั้งเต็นท์",dr_name:"{n}'s AI-Droid",dr_name_dig:"{n}'s AI-Droid (Digging)",dr_name_tent:"เต็นท์ของ {n}",dr_name_rest:"เต็นท์ของ {n} (กำลังพัก)",dr_ready:"พร้อมช่วยงาน",dr_found:"กำลังขุด · เจอของ {n} ชิ้น จาก {m} ช่อง",m_fuse:"รวมเศษแร่",dr_fuse:"รวมเศษแร่",dr_fuse_h:"เศษแร่ {n} ชิ้น = แร่เต็ม 1 ก้อน",dr_fuse_ok:"รวมเป็นแร่เต็มได้ {n} ก้อน",fu_note:"เศษแร่ชนิดเดียวกัน {n} ชิ้น รวมเป็นแร่เต็ม 1 ก้อน ไม่เสียค่าใช้จ่าย ไม่มีพลาด",fu_own:"แร่เต็มที่มี {n}",fu_do:"รวม ×{n}",fu_all:"รวมทั้งหมด",fu_done:"รวมแร่แล้ว: {l}",fu_done_n:"รวมเป็นแร่เต็มได้ {n} ก้อน",dr_resting:"คุณกำลังพักอยู่ข้างใน",dr_tentup:"ตั้งเต็นท์อยู่",dr_dig:"ขุดแร่",dr_dig_h:"ขุดเองเรื่อย ๆ จนกว่าคุณจะเปลี่ยนแมพ",dr_stop:"หยุดขุด",dr_tent:"ตั้งเต็นท์",dr_tent_h:"เลือกแบบและสีเต็นท์",dr_enter:"เข้าไปพัก",dr_leave:"ออกจากเต็นท์",dr_change:"เปลี่ยนแบบและสี",dr_deco:"ตกแต่งเต็นท์",dr_pack:"เก็บเต็นท์",dr_call:"เรียก AI-Droid กลับ",dr_digon:"AI-Droid เริ่มขุดแร่แล้ว",dr_fieldonly:"ขุดได้เฉพาะในทุ่ง",dr_noground:"แถวนี้ไม่มีพื้นให้ขุด",dr_noroom:"ตรงนี้พื้นที่ไม่พอตั้งเต็นท์",dr_fight:"เข้าไปพักระหว่างต่อสู้ไม่ได้",dr_reston:"พักในเต็นท์: HP / SP ฟื้นเร็วขึ้น {n} เท่า เดินเพื่อออกจากเต็นท์",dr_far:"คุณเดินไปไกล AI-Droid เก็บเต็นท์ให้แล้ว",tn_kind:"แบบเต็นท์",tn_col:"ชุดสี",tn_k0:"โดมหกเหลี่ยม",tn_k1:"โค้งคู่",tn_k2:"กลีบดอกไม้",tn_set:"ตั้งเต็นท์ตรงนี้",tn_note:"คลิกที่เต็นท์เพื่อเข้าไปพัก",tn_c_aurora:"ออโรรา",tn_c_sakura:"ซากุระ",tn_c_forest:"ป่าไม้",tn_c_sunset:"อาทิตย์ตก",tn_c_ocean:"ทะเล",tn_c_desert:"ทะเลทราย",tn_c_candy:"ลูกกวาด",tn_c_midnight:"เที่ยงคืน"});
+Object.assign(D.jp,{m_tent:"テント設営",dr_name:"{n}のAIドロイド",dr_name_dig:"{n}のAIドロイド（採掘中）",dr_name_tent:"{n}のテント",dr_name_rest:"{n}のテント（休憩中）",dr_ready:"待機中",dr_found:"採掘中 · {m}マスで{n}個発見",m_fuse:"かけらをまとめる",dr_fuse:"かけらをまとめる",dr_fuse_h:"かけら{n}個で鉱石1個",dr_fuse_ok:"鉱石{n}個分をまとめられます",fu_note:"同じ種類のかけら{n}個で鉱石1個になります。費用なし、失敗なし。",fu_own:"鉱石の所持数：{n}",fu_do:"まとめる ×{n}",fu_all:"すべてまとめる",fu_done:"まとめました：{l}",fu_done_n:"鉱石{n}個にまとめました",dr_resting:"中で休憩中",dr_tentup:"テント設営中",dr_dig:"採掘",dr_dig_h:"マップを移動するまで自分で掘ります",dr_stop:"採掘をやめる",dr_tent:"テントを張る",dr_tent_h:"形と色を選べます",dr_enter:"中で休む",dr_leave:"テントを出る",dr_change:"形と色を変える",dr_deco:"テントを飾る",dr_pack:"テントをたたむ",dr_call:"AIドロイドを呼び戻す",dr_digon:"AIドロイドが採掘を始めました。",dr_fieldonly:"フィールドのみ",dr_noground:"ここには掘れる地面がありません。",dr_noroom:"ここにはテントを張る場所がありません。",dr_fight:"戦闘中は休めません。",dr_reston:"テントで休憩中：HP・SPの回復が{n}倍。移動すると外に出ます。",dr_far:"離れたため、AIドロイドがテントを片付けました。",tn_kind:"デザイン",tn_col:"カラー",tn_k0:"ヘックスドーム",tn_k1:"ツインアーチ",tn_k2:"ペタル",tn_set:"ここに張る",tn_note:"テントをクリックすると中で休めます。",tn_c_aurora:"オーロラ",tn_c_sakura:"サクラ",tn_c_forest:"フォレスト",tn_c_sunset:"サンセット",tn_c_ocean:"オーシャン",tn_c_desert:"デザート",tn_c_candy:"キャンディ",tn_c_midnight:"ミッドナイト"});
+/* v28r: the AI-Droid card and page, model version, AI-Agents */
+{const L={m_droid:["AI-Droid","AI-Droid","AIドロイド"],dr_ver:["Model Ver. {n}","Model Ver. {n}","Model Ver. {n}"],
+ dc_follow:["Following","ติดตาม","追従中"],dc_dig:["Digging · {n}","กำลังขุด · {n}","採掘中 · {n}"],dc_tent:["Tent is up","ตั้งเต็นท์อยู่","テント設営中"],dc_card:["Open the AI-Droid menu","เปิดเมนู AI-Droid","AIドロイドのメニューを開く"],
+ dr_mapstop:["New map: the AI-Droid stopped digging and is back with you.","เปลี่ยนแมพแล้ว AI-Droid หยุดขุดและกลับมาตามคุณ","マップが変わったため、AIドロイドは採掘をやめて戻りました。"],
+ dr_verup:["AI-Droid upgraded to Model Ver. {n}!","AI-Droid อัปเกรดเป็น Model Ver. {n} แล้ว!","AIドロイドがModel Ver. {n}になりました！"],dr_verlic:["A new AI-Agent license can be bought.","ซื้อ license AI-Agent เพิ่มได้แล้ว","新しいAIエージェントのライセンスを購入できます。"],
+ dr_xp:["{a} / {b} tiles to the next version","{a} / {b} ช่อง ถึงเวอร์ชันถัดไป","次のバージョンまで {a} / {b} マス"],dr_xpmax:["Highest version","เวอร์ชันสูงสุดแล้ว","最高バージョン"],dr_xpnote:["Every tile dug by the AI-Droid or an agent counts.","ทุกช่องที่ AI-Droid หรือ Agent ขุดจะนับเพิ่มให้","ドロイドやエージェントが掘ったマスがすべて加算されます。"],
+ dr_work:["AI-Droid work","งานของ AI-Droid","AIドロイドの仕事"],
+ ag_title:["AI-Agents · VIP ({a}/{b})","AI-Agents · VIP ({a}/{b})","AIエージェント · VIP（{a}/{b}）"],ag_note:["Send agents to dig on any field you have visited. They keep digging there while you play, wherever you are.","ส่ง Agent ไปขุดในทุ่งไหนก็ได้ที่คุณเคยไป จะขุดต่อเรื่อย ๆ ระหว่างที่เปิดเกม ไม่ว่าคุณจะอยู่แมพไหน","訪れたことのあるフィールドにエージェントを派遣できます。ゲーム中はどこにいても掘り続けます。"],
+ ag_vip:["Only VIP players can send agents.","ส่ง Agent ได้เฉพาะผู้เล่น VIP","エージェントの派遣はVIP限定です。"],ag_name:["Agent {n}","Agent {n}","エージェント{n}"],ag_free:["Free, ready to work","ว่าง พร้อมรับงาน","待機中"],ag_on:["{m} · {n} finds from {k} tiles","{m} · เจอของ {n} ชิ้น จาก {k} ช่อง","{m} · {k}マスで{n}個発見"],ag_pause:["Paused at {m}: VIP is off","พักงานที่ {m}: ไม่ได้เป็น VIP","{m}で休止中：VIPが無効です"],
+ ag_send:["Send","ส่งไปขุด","派遣"],ag_move:["Change map","เปลี่ยนแมพ","マップ変更"],ag_back:["Call back","เรียกกลับ","呼び戻す"],ag_nomap:["Visit a field first.","ต้องเคยไปทุ่งสักแมพก่อน","先にフィールドを訪れてください。"],ag_sent:["Agent {n} starts digging at {m}.","Agent {n} เริ่มขุดที่ {m} แล้ว","エージェント{n}が{m}で採掘を始めました。"],
+ ag_full:["Bag full: Agent {n} stopped digging.","กระเป๋าเต็ม Agent {n} หยุดขุดแล้ว","バッグがいっぱいのため、エージェント{n}は採掘をやめました。"],
+ ag_need:["License: needs Model Ver. {v}","License: ต้องถึง Model Ver. {v}","ライセンス：Model Ver. {v}が必要"],ag_can:["License available","ซื้อ license ได้แล้ว","ライセンス購入可能"],ag_buy:["{n} Tokens","{n} Token","{n} トークン"],ag_bought:["License bought: Agent {n} is ready.","ซื้อ license แล้ว Agent {n} พร้อมทำงาน","ライセンスを購入しました。エージェント{n}が使えます。"],
+ t_drv:["AI-Droid +10 Ver. (test)","AI-Droid +10 Ver. (ทดสอบ)","AIドロイド +10 Ver.（テスト）"]};
+for(const k in L){D.en[k]=L[k][0];D.th[k]=L[k][1];D.jp[k]=L[k][2]}}
 const DROID=(()=>{
   const DROID_ART={halo:[0,0,384,326,-220,-106.2],disc:[386,0,125,76,-62.3,-37.4],gem:[513,0,106,65,-47.2,-33.1]};   // x, y, w, h in the sheet, then the offset from the middle of the disc
   const SPAN=384,SIZE=1;                                                    // wing span in the sheet; wing span in the game as a part of the head's size (NIIQ: as wide as the head)
@@ -12568,7 +12623,8 @@ const DROID=(()=>{
     at={x,y,w:hd*SIZE*.55,h0:hd*SIZE*.4,h1:hd*SIZE*.5};
     paint(g,x,y,hd*SIZE/SPAN,S.droidHalo,{flip:f,flap:Math.sin(T*(player.moving?7:3.4))*.08*mv,tilt:st.tilt+Math.sin(T*1.3)*.04*mv})}
   /* Settings > Graphic: the preview next to the colours */
-  function prev(){tentPrev();const c=document.getElementById("droidPrev");if(!c)return;const x=c.getContext("2d");x.clearRect(0,0,c.width,c.height);paint(x,c.width*.55,c.height*.38,c.width*.78/SPAN,S.droidHalo)}
+  function prev(){tentPrev();pics2();const c=document.getElementById("droidPrev");if(!c)return;const x=c.getContext("2d");x.clearRect(0,0,c.width,c.height);paint(x,c.width*.55,c.height*.38,c.width*.78/SPAN,S.droidHalo)}
+  function pics2(){for(const [id,k] of [["drcCv",.84],["droidPage",.72]]){const c=document.getElementById(id);if(!c)continue;const x=c.getContext("2d"),u=c.height*k/SPAN*(id==="droidPage"?1.15:1);x.clearRect(0,0,c.width,c.height);paint(x,c.width/2+28*u,c.height/2-57*u,u,S.droidHalo)}}   // v28r: the card and the AI-Droid page
   const row=()=>`<div class="w-sec">${t("set_halo")}</div><p class="muted" style="margin:0 0 8px">${t("set_halo_d")}</p>
       <div class="halo-set"><canvas id="droidPrev" width="300" height="250"></canvas><div class="halo-grid">${Object.keys(COL).map(k=>`<button class="halo-b${S.droidHalo===k?" on":""}" data-act="halo" data-v="${k}" aria-pressed="${S.droidHalo===k}"><i style="--c:${css(COL[k])}"></i><span>${t("halo_"+k)}</span></button>`).join("")}</div></div>`;
   /* ---- v27d work (NIIQ): right click (or long press) the droid. Dig = the halo turns into a drill and digs tile after tile in rows; Setup a tent = the halo turns into a tent to rest in.
@@ -12577,7 +12633,7 @@ const DROID=(()=>{
   const TENT_ART=[{top:-294,tx:0,z:{a:[0,404,486,368,-240.8,-295.2],b:[488,404,407,340,-240,-268.8],c:[897,404,365,332,-215.2,-260],f:[520,0,501,394,-250.4,-298.4],d:[520,774,164,188,51.2,-119.2],t:[0,0,518,402,-260,-298.4],m:[0,774,518,256,-260,-152.8],g:[686,774,76,24,-130.4,-164.8]}},
  {top:-299,tx:-8,z:{a:[0,415,526,374,-255.2,-276],b:[719,415,429,215,-251.2,-215.2],c:[473,791,280,156,-255.2,-76.8],f:[566,0,546,400,-275.2,-300.8],d:[528,415,189,224,27.2,-138.4],t:[0,0,564,413,-280.8,-300.8],m:[0,791,471,191,-207.2,-78.4],g:[755,791,404,99,-222.4,-110.4]}},
  {top:-310,tx:-12,z:{a:[0,417,477,360,-240.8,-277.6],b:[930,0,510,379,-252.8,-310.4],c:[529,0,399,392,-240.8,-310.4],f:[479,417,272,265,-36,-173.6],d:[1282,417,163,194,56.8,-112],t:[0,0,527,415,-260,-310.4],m:[753,417,527,238,-260,-133.6],g:[0,779,58,39,-156.8,-175.2]}}];   // z: zones (a, b, c fabric, f frame, d door, t trim, m metal, g glass), offset from the middle of the floor; top, tx: the peak
-  const DRILL_LEN=232.8,DRILL_K=1.6,DIG_T=4,ROW=8,ROWS=6,FAR=14,TU=.26,TR=1.45,DOOR=[1.75,.4],REST_REGEN=6;   // FAR: tiles from the player before the droid follows; TU: tent scale (v27e: as big as the small white dome house; every tent size below follows it); TR: tent radius in tiles (3 x 3); DOOR: tiles from the middle of the tent
+  const DRILL_LEN=232.8,DRILL_K=1.6,DIG_T=4,ROW=8,ROWS=6,FAR=14,VMAX=100,AG_T=4.5,TU=.26,TR=1.45,DOOR=[1.75,.4],REST_REGEN=6;   // FAR: a tent more than FAR + 4 tiles away is packed up; VMAX: highest model version; AG_T: seconds per tile of an agent; TU: tent scale (v27e: as big as the small white dome house; every tent size below follows it); TR: tent radius in tiles (3 x 3); DOOR: tiles from the middle of the tent
   const SOIL={field3:["#a9bccd","#7f95ab","#e6f0f8"],ashfall:["#6a5a56","#3f3433","#94807a"],mire:["#55603a","#333c22","#8a9a5c"],highland:["#7c8496","#4c5366","#b4bccc"],abyss:["#5f7890","#33475e","#9ab4c8"],hollow:["#4a3a62","#2a1f3c","#7a6696"]};
   const TENT_COL={aurora:{a:"#f3efe6",b:"#5fc9c0",c:"#2f7f94",f:"#f4b860",d:"#ef7f5e",t:"#2b4a5e"},sakura:{a:"#fff1f3",b:"#f7a8bd",c:"#c97aa6",f:"#fdf6e8",d:"#8a5fa8",t:"#6a4a78"},
     forest:{a:"#e9e2c8",b:"#8fb36a",c:"#567d4a",f:"#a8764a",d:"#d98a4a",t:"#4d4436"},sunset:{a:"#ffe3b0",b:"#ff9a62",c:"#d9566a",f:"#6b4a8a",d:"#ffc94f",t:"#4a3266"},
@@ -12613,23 +12669,30 @@ const DROID=(()=>{
   const phase=(p,o)=>Object.assign(job,{ph:p,t:0,x0:job.gx,y0:job.gy,h0:job.h},o);
   function begin(k,o){const [X,Y]=P(player.x,player.y);need();holes=[];job=Object.assign({k,map:cur,gx:st?st.x:X,gy:st?st.y:Y,h:hover(),m:0},o)}
   function back(msg){if(!job||job.ph==="back")return;if(player.rest)leave();if(job.k==="tent"&&(job.ph==="open"||job.ph==="up")){unblock();phase("close")}else phase("back",{m0:job.m});if(msg)toast(msg)}
-  function reset(){if(!job)return;if(player.rest)leave();unblock();job=null;st=null;holes=[]}
+  function reset(){if(!job)return;if(job.k==="dig"&&job.ph!=="back")toast(t("dr_mapstop"));if(player.rest)leave();unblock();job=null;st=null;holes=[]}
   const free=(x,y)=>inb(x,y)&&walk(x,y)&&!cur.portals.some(p=>Math.hypot(p.x-x,p.y-y)<2);
-  /* dig in rows: ROW tiles along the row, one step to the next row, back again. Never at random; when the block is done or the player is far away a new block starts next to the player */
+  /* dig in rows: ROW tiles along the row, one step to the next row, back again. Never at random.
+     v28r (NIIQ): the droid does not follow while it digs. Block after block in a square spiral around the tile where it was sent, over the whole map; only a map change (or the player) ends it */
+  const BLK=ROW*(ROWS*2+1);
+  function blocks(ox,oy){
+    const L=[],N=cur.N,H=ROWS*2+1,far=2*Math.ceil(N/ROW)+2;let x=0,y=0,dx=1,dy=0;
+    const put=()=>{const a=ox+1+x*ROW,b=oy+y*H;if(a<N&&a+ROW>0&&b-ROWS<N&&b+ROWS>=0)L.push([a,b])};put();
+    for(let len=1;len<=far;len++)for(let s=0;s<2;s++){for(let i=0;i<len;i++){x+=dx;y+=dy;put()}[dx,dy]=[-dy,dx]}
+    return L}
   function nextTile(){
-    if(Math.hypot(player.x-job.ox,player.y-job.oy)>FAR)job.n=-1;
-    for(let k=0;k<2*ROW*(ROWS*2+1);k++){
-      if(job.n<0||job.n>=ROW*(ROWS*2+1)){job.n=0;job.ox=Math.floor(player.x);job.oy=Math.floor(player.y)}
-      const r=Math.floor(job.n/ROW),c=job.n++%ROW,x=job.ox+1+(r%2?ROW-1-c:c),y=job.oy+(r<=ROWS?r:ROWS-r);
+    for(let k=job.blks.length*BLK;k>0;k--){
+      if(job.n>=BLK){job.n=0;job.b=(job.b+1)%job.blks.length}
+      const [ox,oy]=job.blks[job.b],r=Math.floor(job.n/ROW),c=job.n++%ROW,x=ox+(r%2?ROW-1-c:c),y=oy+(r<=ROWS?r:ROWS-r);
       if(free(x,y))return [x,y]}
     return null}
   function moveOn(p){const q=nextTile();if(!q){back(t("dr_noground"));return}job.tile=q;const [x,y]=P(q[0]+.5,q[1]+.5);phase(p,{x1:x,y1:y});job.d=p==="go"?Math.max(.8,Math.min(1.8,Math.hypot(x-job.gx,y-job.gy)/220)):Math.max(.4,Math.min(2,Math.hypot(x-job.gx,y-job.gy)/110))}
   function dig(){
     if(player.dead||warping)return;if(!isField()){AUD.sfx("err");toast(t("dr_fieldonly"));return}
-    if(job)return;begin("dig",{n:-1,ox:0,oy:0,found:0,tiles:0});job.ox=Math.floor(player.x);job.oy=Math.floor(player.y);moveOn("go");if(job.ph==="go"){AUD.sfx("skill");toast(t("dr_digon"))}}
+    if(job)return;begin("dig",{n:0,b:0,blks:blocks(Math.floor(player.x),Math.floor(player.y)),found:0,tiles:0});moveOn("go");if(job.ph==="go"){AUD.sfx("skill");toast(t("dr_digon"))}}
+  const roll=m=>{let r=Math.random();for(const [k,p] of digList(DIG[m]?m:"field1")){if(r<p/100)return k;r-=p/100}return null};   // one tile: an item id, or null for an empty hole
   function dug(){
     job.tiles++;holes.push({x:job.gx,y:job.gy,t:T});if(holes.length>12)holes.shift();
-    let r=Math.random(),id=null;for(const [k,p] of digList(DIG[cur.id]?cur.id:"field1")){if(r<p/100){id=k;break}r-=p/100}
+    gainVer(1);const id=roll(cur.id);
     if(id){if(!gainItem(id,1)){back();return}
       job.found++;const [x,y]=[job.tile[0]+.5,job.tile[1]+.5],c=itemColor(id);fx.push({k:"burst",x,y,t:0,d:.6,c,n:12,z:12});fx.push({k:"dmg",x,y,t:0,d:1.5,txt:"+1 "+itemName(id),c,ox:0,h:46});
       checkInstant();refreshQuestUI();renderHotbar()}
@@ -12675,6 +12738,7 @@ const DROID=(()=>{
     player.target=null;player.nav=null;if(walkTo(player,Math.floor(x),Math.floor(y),go))setMarker(Math.floor(x)+.5,Math.floor(y)+.5)}
   function leave(){if(!player.rest)return;player.rest=false;player.dir=1;aggroGrace=Math.max(aggroGrace,2);AUD.sfx("close")}
   function tick(dt){
+    agTick(dt);
     if(player.rest){if(!isUp()||player.path.length||player.target||player.casting||player.nav||S.idle||player.dead||warping)leave();else aggroGrace=Math.max(aggroGrace,.5)}
     if(!job)return;if(job.map!==cur){reset();return}
     if(player.dead&&job.k==="dig")back();
@@ -12693,6 +12757,59 @@ const DROID=(()=>{
     else if(j.ph==="close"){if(j.t>.8){j.h=-TENT_ART[kind()].top*TU*.55;j.m=0;phase("back",{m0:0})}}
     else if(j.ph==="back"){const s=side(),e=ease(j.t/.9);j.m=Math.max(0,j.m0*(1-j.t/.45));j.gx=mix(j.x0,s.x,e);j.gy=mix(j.y0,s.y,e);j.h=mix(j.h0,hover(),e);if(j.t>=.9){st=null;job=null;if(winId==="tent")renderWin()}}}
   const side=()=>{const [X,Y]=P(player.x,player.y);return {x:X+headOf()[0]*(.55+.55*SIZE)+5,y:Y}};
+
+  /* ---- v28r (NIIQ): model version and AI-Agents. S.droid = {v: model version, xp: tiles towards the next one, lic: licenses bought, ag: [{m: map id or null, t: seconds, n: tiles, f: finds}]}.
+     Agent 1 comes with the droid; each license adds one. Agents work for VIP players only, on any visited field, with the game open; they are not drawn: one AI-Droid floats beside the player.
+     Provisional numbers: verNeed (tiles per version) and the prices in AG_LIC (y: Tokens) ---- */
+  const AG_LIC=[{v:50,y:300},{v:100,y:600}],AG_MAX=1+AG_LIC.length,verNeed=v=>20+6*v,agMax=()=>1+S.droid.lic;let agSel=-1,cardSig="";
+  function fix(o){
+    o=o&&typeof o==="object"?o:{};const int=(v,a,b)=>Math.max(a,Math.min(b,Math.floor(+v||0))),A=Array.isArray(o.ag)?o.ag:[],v=int(o.v,1,VMAX),lic=int(o.lic,0,AG_LIC.length);
+    return {v,xp:v>=VMAX?0:int(o.xp,0,verNeed(v)-1),lic,ag:Array.from({length:AG_MAX},(_,i)=>{const a=A[i]||{};return {m:i<=lic&&Object.hasOwn(DIG,a.m)?a.m:null,t:0,n:int(a.n,0,1e9),f:int(a.f,0,1e9)}})}}
+  function gainVer(n){
+    const D=S.droid,v0=D.v;if(D.v>=VMAX)return;D.xp+=n;
+    while(D.v<VMAX&&D.xp>=verNeed(D.v)){D.xp-=verNeed(D.v);D.v++}
+    if(D.v>=VMAX)D.xp=0;if(D.v===v0)return;
+    AUD.sfx("levelup");toast(fmt("dr_verup",{n:D.v}),true);if(AG_LIC.some(l=>v0<l.v&&D.v>=l.v))toast(t("dr_verlic"),true);save()}
+  const agMaps=()=>FIELDS.filter(m=>S.visited[m.id]&&DIG[m.id]);
+  function agTick(dt){
+    if(!S.vip)return;
+    for(let i=0;i<agMax();i++){const a=S.droid.ag[i];if(!a.m)continue;a.t+=dt;if(a.t<AG_T)continue;a.t-=AG_T;
+      const id=roll(a.m);
+      if(id){if(!(S.inv[id]>0)&&invSlots()>=invMax()){a.m=null;AUD.sfx("err");toast(fmt("ag_full",{n:i+1}));save();continue}
+        S.inv[id]=(S.inv[id]||0)+1;a.f++;checkInstant();refreshQuestUI();renderHotbar()}
+      a.n++;gainVer(1)}}
+  function agClick(a,b){
+    const i=+b.dataset.i,D=S.droid;
+    if(a==="drun"){const k=b.dataset.v;act(k);if(k==="drenter"&&winId==="droid"){closeWin();return}}
+    else if(a==="agsel")agSel=agSel===i?-1:i;
+    else if(a==="agback"){if(D.ag[i])D.ag[i].m=null;agSel=-1;save()}
+    else if(a==="aggo"){const m=b.dataset.m;if(!S.vip){AUD.sfx("err");toast(t("ag_vip"));return}
+      if(i>=agMax()||!agMaps().some(x=>x.id===m))return;
+      if(D.ag[i].m!==m)D.ag[i]={m,t:0,n:0,f:0};agSel=-1;AUD.sfx("skill");toast(fmt("ag_sent",{n:i+1,m:t(MAPS[m].nameK)}));save()}
+    else if(a==="aglic"){const L=AG_LIC[D.lic];if(!L||D.v<L.v)return;
+      if(S.y<L.y){AUD.sfx("err");toast(t("noY"));return}
+      S.y-=L.y;D.lic++;AUD.sfx("coin");toast(fmt("ag_bought",{n:1+D.lic}),true);save()}
+    renderWin()}
+  const stateText=()=>!working()?t("dc_follow"):job.k==="dig"?fmt("dc_dig",{n:job.found}):t("dc_tent");
+  const verPct=()=>S.droid.v>=VMAX?100:Math.floor(S.droid.xp/verNeed(S.droid.v)*100);
+  /* the card beside the character card */
+  function card(){
+    const p=verPct(),x=stateText(),k=[S.droid.v,p,x,lang].join("|");if(k===cardSig)return;cardSig=k;
+    $("#dcV").textContent=fmt("dr_ver",{n:S.droid.v});$("#dcF").style.width=p+"%";$("#dcP").textContent=p+"%";$("#dcS").textContent=x;
+    const c=$("#drc");c.title=t("dc_card");c.setAttribute("aria-label",`AI-Droid · ${fmt("dr_ver",{n:S.droid.v})} · ${x}`);c.classList.toggle("work",working())}
+  function pageWin(){need();
+    const D=S.droid,max=D.v>=VMAX,q=verNeed(D.v),busy=D.ag.filter(a=>a.m).length;
+    const agent=(a,i)=>{const nm=fmt("ag_name",{n:i+1});
+      if(i>=agMax()){const L=AG_LIC[i-1],can=i===agMax()&&D.v>=L.v;
+        return `<div class="row dw-ag lock"><span class="dw-ic">${svg("lock")}</span><div class="grow"><b>${nm}</b><small>${can?t("ag_can"):fmt("ag_need",{v:L.v})}</small></div><button class="btn${can?" pri":""}" data-act="aglic"${can?"":" disabled"}>${fmt("ag_buy",{n:num(L.y)})}</button></div>`}
+      const mp=a.m&&t(MAPS[a.m].nameK),sub=!a.m?t("ag_free"):S.vip?fmt("ag_on",{m:mp,n:num(a.f),k:num(a.n)}):fmt("ag_pause",{m:mp});
+      return `<div class="row dw-ag"><span class="dw-ic">${svg(a.m?"drill":"halo")}</span><div class="grow"><b>${nm}</b><small>${sub}</small></div>${a.m?`<button class="btn" data-act="agback" data-i="${i}">${t("ag_back")}</button>`:""}<button class="btn${a.m?"":" pri"}" data-act="agsel" data-i="${i}" aria-expanded="${agSel===i}"${S.vip?"":" disabled"}>${t(a.m?"ag_move":"ag_send")}</button></div>`
+        +(agSel===i&&S.vip?`<div class="dw-maps">${agMaps().map(m=>`<button class="btn sm${a.m===m.id?" pri":""}" data-act="aggo" data-i="${i}" data-m="${m.id}">${t(m.nameK)}</button>`).join("")||`<span class="muted">${t("ag_nomap")}</span>`}</div>`:"")};
+    return `<div class="dw-top"><canvas id="droidPage" width="280" height="230"></canvas><div class="grow"><b>${esc(fmt("dr_name",{n:player.name}))}</b><div class="dw-l"><span class="dw-ver">${fmt("dr_ver",{n:D.v})}</span><span>${stateText()}</span></div>
+      <div class="fu-bar"><i style="width:${verPct()}%"></i><span>${max?t("dr_xpmax"):fmt("dr_xp",{a:num(D.xp),b:num(q)})}</span></div><small>${t("dr_xpnote")}</small></div></div>
+      <div class="w-sec">${t("dr_work")}</div><div class="dw-acts">${acts().filter(a=>!a.soon).map(a=>`<button class="btn" data-act="drun" data-v="${a.k}"${a.dis?" disabled":""}>${svg(a.ic)}<span>${a.label}${a.hint?`<small>${a.hint}</small>`:""}</span></button>`).join("")}</div>
+      <div class="w-sec">${fmt("ag_title",{a:busy,b:agMax()})}</div><p class="muted" style="margin:0 0 5px">${t("ag_note")}${S.vip?"":` <b>${t("ag_vip")}</b>`}</p><div class="rows">${D.ag.map(agent).join("")}</div>`}
+  const pageSig=()=>[lang,S.vip,S.y,cur.id,agSel,JSON.stringify([S.droid.v,S.droid.xp,S.droid.lic,S.droid.ag.map(a=>[a.m,a.n,a.f])]),job?job.k+job.ph+job.found:"",player.rest,fuseSum(),S.droidHalo,Object.keys(S.visited).length].join("|");
 
   /* ---- drawing the jobs ---- */
   function items(list,X,Y){if(!job)list.push({kind:"droid",k:player.x+player.y+.01,sx:X,sy:Y});else list.push({kind:"droid",k:job.gy/HH+.3,sx:job.gx,sy:job.gy})}
@@ -12725,13 +12842,15 @@ const DROID=(()=>{
   /* ---- menu and window ---- */
   function hit(sx,sy,pad=4){const [x,y]=toWorld(sx,sy);if(isUp())return Math.abs(x-job.gx)<250*TU&&y>job.gy-300*TU&&y<job.gy+100*TU?"tent":null;
     return at&&!(job&&job.k==="tent"&&job.ph!=="go"&&job.ph!=="back")&&Math.abs(x-at.x)<at.w+pad&&y>at.y-at.h0-pad&&y<at.y+at.h1+pad?"droid":null}
+  /* what the AI-Droid can do now: the menu and the page show the same list */
+  function acts(){
+    const j=working()?job:null,F=isField(),L=[];
+    if(j&&j.k==="tent")L.push({k:player.rest?"drleave":"drenter",ic:player.rest?"stand":"moon",label:t(player.rest?"dr_leave":"dr_enter"),dis:j.ph!=="up",hint:player.rest?"":fmt("ctx_sitHint",{n:REST_REGEN})},{k:"drtent",ic:"palette",label:t("dr_change")},{k:"drdeco",ic:"star",label:t("dr_deco"),dis:true,soon:true},{k:"drback",ic:"halo",label:t("dr_pack")});
+    else L.push(j?{k:"drback",ic:"halo",label:t("dr_stop")}:{k:"drdig",ic:"drill",label:t("dr_dig"),dis:!F||!!job,hint:t(F?"dr_dig_h":"dr_fieldonly")},{k:"drtent",ic:"tent",label:t("dr_tent"),hint:t("dr_tent_h")});
+    L.push({k:"drfuse",ic:"gem",label:t("dr_fuse"),hint:fuseSum()?fmt("dr_fuse_ok",{n:fuseSum()}):fmt("dr_fuse_h",{n:FUSE_N})});return L}
   function menu(){need();
-    const j=job&&job.ph!=="back"&&job.ph!=="close"?job:null,F=isField();
-    const sub=!j?t("dr_ready"):j.k==="dig"?fmt("dr_found",{n:j.found,m:j.tiles}):t(player.rest?"dr_resting":"dr_tentup");let s="";
-    if(j&&j.k==="tent")s=ctxItem(player.rest?"drleave":"drenter",player.rest?"stand":"moon",t(player.rest?"dr_leave":"dr_enter"),{dis:j.ph!=="up",hint:player.rest?"":fmt("ctx_sitHint",{n:REST_REGEN})})+ctxItem("drtent","palette",t("dr_change"))+ctxItem("drdeco","star",t("dr_deco"),{dis:true,soon:true})+ctxItem("drback","halo",t("dr_pack"));
-    else s=(j?ctxItem("drback","halo",t("dr_stop")):ctxItem("drdig","drill",t("dr_dig"),{dis:!F||!!job,hint:t(F?"dr_dig_h":"dr_fieldonly")}))+ctxItem("drtent","tent",t("dr_tent"),{hint:t("dr_tent_h")});
-    s+=ctxItem("drfuse","gem",t("dr_fuse"),{hint:fuseSum()?fmt("dr_fuse_ok",{n:fuseSum()}):fmt("dr_fuse_h",{n:FUSE_N})});
-    return {head:`<b>${esc(fmt("dr_name",{n:player.name}))}</b><small>${sub}</small>`,items:s}}
+    const j=working()?job:null,sub=!j?t("dr_ready"):j.k==="dig"?fmt("dr_found",{n:j.found,m:j.tiles}):t(player.rest?"dr_resting":"dr_tentup");
+    return {head:`<b>${esc(fmt("dr_name",{n:player.name}))}</b><small>${sub}</small>`,items:acts().map(a=>ctxItem(a.k,a.ic,a.label,a)).join("")}}
   function act(k){if(k==="drdig")dig();else if(k==="drback")back();else if(k==="drenter")enter();else if(k==="drleave")leave();else if(k==="drtent"){need();openWin("tent")}else if(k==="drfuse")openWin("fuse")}
   const working=()=>!!job&&job.ph!=="back"&&job.ph!=="close";
   const win=()=>{const up=job&&job.k==="tent"&&working();
@@ -12746,7 +12865,7 @@ const DROID=(()=>{
   function tentPrev(){const c=document.getElementById("tentPrev");if(!c)return;need();
     const x=c.getContext("2d");x.clearRect(0,0,c.width,c.height);x.fillStyle="rgba(0,0,0,.25)";x.beginPath();x.ellipse(c.width/2,c.height*.79,c.width*.36,c.height*.17,0,0,TAU);x.fill();paintTent(x,c.width/2,c.height*.76,.98,S.tentKind,S.tentCol);
     for(const e of document.querySelectorAll("canvas.tn-c")){const y=e.getContext("2d");y.clearRect(0,0,e.width,e.height);paintTent(y,e.width/2,e.height*.75,.4,+e.dataset.k,S.tentCol)}}
-  return {COL,TENT_COL,ORE:DIG,fuse,fuseSum,fuseWin,draw,paint,prev,row,items,ground,tag,tick,reset,hit,menu,act,working,win,click,dig,setup,enter,leave,back,isUp,need,REST_REGEN,get job(){return job},get pos(){return st},get at(){return at},get ready(){return ready},SIZE,HEAD}
+  return {COL,TENT_COL,ORE:DIG,fuse,fuseSum,fuseWin,fix,gainVer,agMax,agClick,card,pageWin,pageSig,verNeed,AG_LIC,draw,paint,prev,row,items,ground,tag,tick,reset,hit,menu,act,working,win,click,dig,setup,enter,leave,back,isUp,need,REST_REGEN,get job(){return job},get pos(){return st},get at(){return at},get ready(){return ready},SIZE,HEAD}
 })();
 function drawChibi(c,X,Y,sc=1){
   if(c.px){drawHeroPx(c,X,Y,sc,{});return}   // v24e: other players are pixel heroes with their own look and costumes
@@ -13998,7 +14117,7 @@ function layout(){
   if(mode==="v"&&aw/ah>.72){framed=true;h=Math.max(480,ah-36);w=Math.round(h*9/19.5);if(w>aw-36)w=aw-36}
   else if(mode==="h"&&ah>aw*1.1){rotated=true;w=ah;h=aw}
   stage.style.width=w+"px";stage.style.height=h+"px";stage.style.transform=rotated?"rotate(90deg)":"";
-  stage.className=(mode==="h"?"L":"P")+(framed?" framed":"")+(mode==="h"&&w<1120?" cmp":"")+(mode==="h"&&(h<=540||w<760)?" ph":"")+(dlg?" dlg-open":"");   // v24c: "ph" = phone-sized landscape: old menu, no tablet
+  stage.className=(mode==="h"?"L":"P")+(framed?" framed":"")+(mode==="h"&&w<1120?" cmp":"")+(mode==="h"&&(h<=540||w<760)?" ph":"")+(dlg?" dlg-open":"")+(mode==="h"&&w<840?" nar":"");   // v28r: "nar" = no room beside the character card, the AI-Droid card goes under it; v24c: "ph" = phone-sized landscape: old menu, no tablet
   if(typeof applyMenuState==="function")applyMenuState();
   W=Math.max(120,w);H=Math.max(120,h);dpr=S.gfx==="lo"?1:Math.min(2,window.devicePixelRatio||1);
   stage.style.setProperty("--sl",(mode==="v"?Math.min(44,Math.floor((w-92)/12)*2):w>=1120?46:w>=812?40:36)+"px");   // hotkey slot: 11 across in landscape, 6 in portrait; even sizes only (an odd one shows a hairline from the cooldown sweep)
@@ -14122,6 +14241,9 @@ function openCtx(c,sx,sy){
   el.style.left=Math.max(8,Math.min(W0-w-8,sx+4))+"px";el.style.top=Math.max(8,Math.min(H0-h-8,sy+4))+"px";
   AUD.sfx("open");
 }
+/* v28r: the AI-Droid card opens the same menu as the AI-Droid itself (click, right click or long press) */
+{const open=()=>{if(player.dead||warping)return;const c=$("#drc"),b=$("#topL");openCtx({droid:true},b.offsetLeft+c.offsetLeft,b.offsetTop+c.offsetTop+c.offsetHeight)};
+$("#drc").addEventListener("click",open);$("#drc").addEventListener("contextmenu",e=>{e.preventDefault();open()})}
 function closeCtx(){ctxT=null;const el=$("#ctx");if(el&&!el.classList.contains("hidden")){el.classList.add("hidden");el.innerHTML=""}}
 $("#ctx").addEventListener("click",e=>{const b=e.target.closest("[data-ctx]");if(!b||b.disabled)return;const k=b.dataset.ctx,c=ctxT;closeCtx();if(!c)return;
   if(k.startsWith("dr"))DROID.act(k);
@@ -16185,7 +16307,7 @@ function updateUI(){
   $("#pcLv").textContent=fmt("pc_lv",{n:S.lv});$("#pcJlv").textContent=fmt("pc_jlv",{n:S.jlv});$("#wSc").textContent=num(S.sc);$("#scLbl").textContent=t("cur_sc");$("#cpV").textContent=num(cpV());
   $("#coord").textContent=`${Math.floor(player.x)}, ${Math.floor(player.y)}`;
   if(Math.random()<.05)online+=Math.round((Math.random()-.5)*6);$("#online").textContent=fmt("online",{n:num(online)});
-  renderNet();renderFx();renderDodge();
+  renderNet();renderFx();renderDodge();DROID.card();
   if(S.idle)$("#idleBtn").title=t("idle_lb_on")+" "+fmtClock(S.sess.t)+" · "+idleStatus();
   SLOTS.forEach((sl,i)=>{const b=document.querySelector(`.slot[data-i="${i}"]`);if(!b)return;let v=0;
     if(sl.item)v=sl.left>0?sl.left/sl.cd:0;else if(sl.id){const kc=REOC.SK[sl.id].cd;if(CD[sl.id]>0&&kc>0)v=CD[sl.id]/kc;if((player.gd||0)>0&&player.gdMax>0)v=Math.max(v,player.gd/player.gdMax)}b.style.setProperty("--cd",v.toFixed(3));
@@ -16218,7 +16340,7 @@ $("#csend").addEventListener("click",sendChat);
 $("#cin").addEventListener("keydown",e=>{e.stopPropagation();if(e.key==="Enter")sendChat();if(e.key==="Escape")$("#cin").blur()});
 
 /* ================= menu + windows ================= */
-const MENU=[["char","user"],["status","bars"],["inv","bag"],["skill","star"],["quest","scroll"],["social","users"],["shop","store"],["set","gear"]];
+const MENU=[["char","user"],["status","bars"],["inv","bag"],["skill","star"],["quest","scroll"],["social","users"],["shop","store"],["droid","halo"],["set","gear"]];
 function renderMenu(){$("#padName").textContent=t("pad_name");$("#menu").innerHTML=MENU.map(([k,ic],i)=>`<button class="mb" data-w="${k}" style="--i:${i+1}" title="${t("m_"+k)}">${svg(ic)}<span>${t("m_"+k)}</span></button>`).join("")}
 $("#menu").addEventListener("click",e=>{const b=e.target.closest(".mb");if(!b)return;const k=b.dataset.w;if(winId===k)closeWin();else openWin(k)});
 const ITEMC={qi_scan:"#8ff0ff",red:"#e8475f",blue:"#3d7fe0",wing:"#e8f2ff",apple:"#e63b3b",mat_gel:"#b98cff",mat_shell:"#5fd8e8",mat_lens:"#ff8a3a",mat_gel2:"#6cc8ff",mat_amber:"#ffb84a",mat_frost:"#bff0ff",mat_core:"#ffd76a",mat_gel3:"#9fe0ff",mat_rime:"#c8dcf0",mat_mag:"#9aa8ff",mat_gheart:"#bff4ff",mat_fault:"#c9b08a",mat_seismic:"#e8a85a",mat_tide:"#6ab8f0",mat_glyph:"#9fe8ff",mat_strata:"#a89478",mat_press:"#7fb8ff",mat_cinder:"#d8683a",mat_embercore:"#ff8a2a",mat_magma:"#c8401a",mat_lavaglass:"#ffb040",mat_relic:"#8a7060",mat_infernoshard:"#ff5a1a"};
@@ -16395,6 +16517,7 @@ function winSig(id){
     case "shop":return [S.sc,S.y,shopTab,S.invPacks,SHOP.map(([k])=>S.inv[k]).join(),JSON.stringify(S.cos||0),Object.keys(COS).map(cosBag).join()].join("|");
     case "set":return [S.sound,S.music,S.vip,S.autoIdle,S.gfx,S.heroStyle,S.droidHalo,S.townArt,S.look,lang,layoutMode,zIdx,S.gm,S.pxHero,setTab,Math.floor(lastSave/30000)].join("|");
     case "fuse":return RE15.map(k=>(S.inv[k+"_s"]|0)+":"+(S.inv[k]|0)).join()+lang;
+    case "droid":return DROID.pageSig();
     case "tent":return [S.tentKind,S.tentCol,lang,DROID.working()&&DROID.job.k].join("|");
     case "idleset":return [S.vip,S.arch,lang,cur.id,basicLv(),isTab,JSON.stringify(isPick)].join("|");
     case "skinfo":return skSel+"|"+(skSel?skLearned(skSel):0)+"|"+S.arch+"|"+lang+"|"+_pdKey;
@@ -16403,7 +16526,7 @@ function winSig(id){
     default:return "";
   }}catch(e){return ""}
 }
-const LIGHT_W={has:()=>true},W_IC={char:"person",status:"pillars",inv:"backpack",itemdet:"note",storage:"vault",tent:"tent",fuse:"gem",skill:"sparkle",skinfo:"note"};   // v19.6: every window uses the new frame
+const LIGHT_W={has:()=>true},W_IC={char:"person",status:"pillars",inv:"backpack",itemdet:"note",storage:"vault",tent:"tent",fuse:"gem",droid:"halo",skill:"sparkle",skinfo:"note"};   // v19.6: every window uses the new frame
 function drawSlot(sl,id,portrait){
   const el=$("#"+sl.el),B=$("#"+sl.b);el.classList.remove("hidden");el.dataset.w=id;
   const key=id+"|"+(id==="char"?charView:id==="itemdet"?(cosSel?"c:"+cosSel:eqSel||invSel||""):id==="skinfo"?skSel:id==="mapinfo"?mapSel+"|"+mapTab:id==="idleset"?isTab+"|"+(isPick?isPick.g+isPick.i:""):""),top=B.scrollTop;
@@ -16417,7 +16540,7 @@ function drawSlot(sl,id,portrait){
 /* v23i (test): in landscape the menu windows open on a tablet that swings up, with their own layout (UI-UX.md §32):
    the character card on the left, the open page on the right. The old window sections stay hidden while it is up.
    Closing lowers it first, then hides. */
-const TAB_LIST=()=>{const L=MENU.filter(m=>m[0]!=="status"),i=L.findIndex(m=>m[0]==="set");L.splice(i<0?L.length:i,0,["idleset","auto"]);return L};   // v24b: Idle Settings is a tablet tab, just before Settings
+const TAB_LIST=()=>{const L=MENU.filter(m=>m[0]!=="status"),i=L.findIndex(m=>m[0]==="droid");L.splice(i<0?L.length:i,0,["idleset","auto"]);return L};   // v24b: Idle Settings is a tablet tab; v28r: then the AI-Droid, the last one before Settings
 /* v24c (NIIQ): colourful animated tab icons, 32 × 32 (CSS: .tbi-*); [accent colour, svg body]. Gradient ids are tbg-* (one copy of each on the page). */
 const TB_IC={
  char:["#a98bff",`<defs><linearGradient id="tbg-c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c3aaff"/><stop offset="1" stop-color="#7656ec"/></linearGradient></defs><rect x="2.5" y="5" width="27" height="22.5" rx="6" fill="url(#tbg-c)"/><rect x="2.5" y="5" width="27" height="5" rx="3" fill="#fff" opacity=".18"/><path d="M5.5 25.5c0-3.8 2.6-6.4 6-6.4s6 2.6 6 6.4z" fill="#fff6ec"/><path d="M9.6 19.4l1.9 2.4 1.9-2.4" fill="#ffd25a"/><g class="hd"><circle cx="11.5" cy="14" r="3.9" fill="#ffd9b8"/><path d="M7.5 13.6c0-2.8 1.8-4.3 4-4.3s4.1 1.5 4.1 4.1c-1.2-.9-2.6-1.6-4.6-1.3-1.4.2-2.4.8-3.5 1.5z" fill="#4a2c7d"/><circle cx="10.2" cy="14.6" r=".55" fill="#3a2350"/><circle cx="12.9" cy="14.6" r=".55" fill="#3a2350"/></g><rect class="b1" x="19" y="17.5" width="2.6" height="7" rx="1.3" fill="#ff7a93"/><rect class="b2" x="22.4" y="14" width="2.6" height="10.5" rx="1.3" fill="#ffd25a"/><rect class="b3" x="25.8" y="10.5" width="2.6" height="14" rx="1.3" fill="#5fe3b4"/>`],
@@ -16427,6 +16550,7 @@ const TB_IC={
  social:["#3fd0b5",`<g class="p2"><circle cx="21.5" cy="12.5" r="3.7" fill="#7ee6d2"/><path d="M15.5 25.5c0-3.8 2.6-6.6 6-6.6s6 2.8 6 6.6z" fill="#27a892"/></g><g class="p1"><circle cx="11.5" cy="14.5" r="4.3" fill="#ffadc2"/><path d="M4 28c0-4.3 3.3-7.6 7.5-7.6S19 23.7 19 28z" fill="#f0628a"/><path d="M7.3 14c.4-2.6 2-4 4.2-4 2.3 0 3.8 1.5 4.1 3.8-1.8-.4-3.5-1.4-4.4-2.5-.8 1.4-2.2 2.3-3.9 2.7z" fill="#a8355f"/></g><path class="ht" d="M16.5 8.5c-2.6-1.7-4-3-4-4.6 0-1.2.9-2 2-2 .8 0 1.5.4 2 1.1.5-.7 1.2-1.1 2-1.1 1.1 0 2 .8 2 2 0 1.6-1.4 2.9-4 4.6z" fill="#ff4f6d"/>`],
  shop:["#ff6a6a",`<rect x="6" y="13" width="20" height="15" rx="2" fill="#c98550"/><rect x="9" y="16.3" width="14" height="9" rx="1.8" fill="#6a3c22"/><path d="M7 5.5h18l2.5 3.5h-23z" fill="#ff8a5a"/><g class="aw"><path d="M4.5 9h23v3.2a2.3 2.3 0 0 1-4.6 0 2.3 2.3 0 0 1-4.6 0 2.3 2.3 0 0 1-4.6 0 2.3 2.3 0 0 1-4.6 0 2.3 2.3 0 0 1-4.6 0z" fill="#fff"/><path d="M4.5 9h4.6v3.2a2.3 2.3 0 0 1-4.6 0zM13.7 9h4.6v3.2a2.3 2.3 0 0 1-4.6 0zM22.9 9h4.6v3.2a2.3 2.3 0 0 1-4.6 0z" fill="#ff4f5e"/></g><g class="cn"><circle cx="16" cy="21" r="4" fill="#ffc93a" stroke="#d98b12" stroke-width="1.1"/><path d="M16 18.6v4.8M14.6 19.8h2.2a.9.9 0 0 1 0 1.6h-1.6a.9.9 0 0 0 0 1.6h2.2" stroke="#a65e08" stroke-width="1" fill="none" stroke-linecap="round"/></g>`],
  idleset:["#6fc3ff",`<defs><linearGradient id="tbg-h" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8f66f0"/><stop offset="1" stop-color="#6a45d6"/></linearGradient></defs><g class="hg"><path d="M10 6h12c0 5.2-4.4 7.2-4.4 10.5S22 21.8 22 27H10c0-5.2 4.4-7.2 4.4-10.5S10 11.2 10 6z" fill="#dff6ff" stroke="#8fd6f5" stroke-width="1.1"/><path class="st" d="M11.6 8.2h8.8c-.5 3-3 4.6-4.4 6.6-1.4-2-3.9-3.6-4.4-6.6z" fill="#ffc94a"/><path class="sm" d="M16 14.6v10" stroke="#ffc94a" stroke-width="1.1" stroke-dasharray="1.6 .9"/><path class="sb" d="M11.2 25.4c.5-3.1 3-4.9 4.8-5.6 1.8.7 4.3 2.5 4.8 5.6z" fill="#ffad2a"/><rect x="7.5" y="3" width="17" height="3.4" rx="1.7" fill="url(#tbg-h)"/><rect x="7.5" y="26.6" width="17" height="3.4" rx="1.7" fill="url(#tbg-h)"/></g><path class="zz" d="M25.5 3.5h3.2l-3.2 3.6h3.2" stroke="#7fd4ff" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`],
+ droid:["#4fd6e8",`<defs><linearGradient id="tbg-d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset="1" stop-color="#35a9d8"/></linearGradient></defs><g class="dr"><path class="wg" d="M16 6.5c3.4 0 5 2 7.4 2.2 2.6.2 4.6-1.2 7.1-2.7-.6 6-3.4 11-8.3 13.2-1.9.9-3 2-3.6 4.2L16 29.5l-2.6-6.1c-.6-2.2-1.7-3.3-3.6-4.2C4.9 17 2.1 12 1.5 6c2.5 1.5 4.5 2.9 7.1 2.7C11 8.5 12.6 6.5 16 6.5z" fill="url(#tbg-d)" stroke="#1f6f9c" stroke-width="1.1" stroke-linejoin="round"/><ellipse cx="16" cy="14" rx="7.2" ry="5" fill="#8a5a34" stroke="#4a2c18" stroke-width="1.1"/><ellipse cx="16" cy="13.4" rx="5.2" ry="3.3" fill="#ffe2a0"/><circle cx="16" cy="13.4" r="1.9" fill="#36d6c0" stroke="#17806f" stroke-width=".8"/></g>`],
  set:["#7f8cff",`<defs><linearGradient id="tbg-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a3adff"/><stop offset="1" stop-color="#5560d8"/></linearGradient><linearGradient id="tbg-g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc06a"/><stop offset="1" stop-color="#f07a2a"/></linearGradient></defs><g class="g1"><path d="M19.68 11.72L21.87 11.94L21.87 15.06L19.68 15.28L18.84 17.32L20.23 19.02L18.02 21.23L16.32 19.84L14.28 20.68L14.06 22.87L10.94 22.87L10.72 20.68L8.68 19.84L6.98 21.23L4.77 19.02L6.16 17.32L5.32 15.28L3.13 15.06L3.13 11.94L5.32 11.72L6.16 9.68L4.77 7.98L6.98 5.77L8.68 7.16L10.72 6.32L10.94 4.13L14.06 4.13L14.28 6.32L16.32 7.16L18.02 5.77L20.23 7.98L18.84 9.68Z" fill="url(#tbg-g)" stroke="#4048b8" stroke-width=".9" stroke-linejoin="round"/><circle cx="12.5" cy="13.5" r="3" fill="#ffe27a" stroke="#4048b8" stroke-width=".9"/></g><g class="g2"><path d="M27.52 21.21L29.07 21.26L29.07 23.74L27.52 23.79L26.83 25.23L27.76 26.47L25.81 28.02L24.81 26.84L23.25 27.19L22.86 28.70L20.44 28.14L20.74 26.62L19.49 25.62L18.07 26.26L16.99 24.01L18.37 23.30L18.37 21.70L16.99 20.99L18.07 18.74L19.49 19.38L20.74 18.38L20.44 16.86L22.86 16.30L23.25 17.81L24.81 18.16L25.81 16.98L27.76 18.53L26.83 19.77Z" fill="url(#tbg-g2)" stroke="#c0581a" stroke-width=".9" stroke-linejoin="round"/><circle cx="23" cy="22.5" r="1.9" fill="#fff5e0" stroke="#c0581a" stroke-width=".9"/></g>`]};
 const tbIcon=k=>{const e=TB_IC[k];return e?`<svg class="tbi tbi-${k==="idleset"?"idle":k}" viewBox="0 0 32 32" aria-hidden="true">${e[1]}</svg>`:""};
 const TAB_KEYS=new Set([...MENU.map(m=>m[0]),"idleset"]);
@@ -17166,6 +17290,7 @@ WIN.shop=()=>{
 /* ---------- Settings: Graphic | Sound | Other | Account ---------- */
 WIN.tent=()=>DROID.win();   // v27d
 WIN.fuse=()=>DROID.fuseWin();   // v28b
+WIN.droid=()=>DROID.pageWin();   // v28r
 WIN.set=()=>{
   const tabs=`<div class="seg set-tabs">${[["gfx","set_t_gfx"],["snd","set_t_snd"],["oth","set_t_oth"],["acc","set_t_acc"]].map(([k,n])=>`<button class="${setTab===k?"on":""}" data-act="settab" data-v="${k}">${t(n)}</button>`).join("")}</div>`;
   let body="";
@@ -17191,7 +17316,7 @@ WIN.set=()=>{
     if(S.gm)body+=`<div class="gm-box"><input id="annIn" maxlength="90" placeholder="${t("ann_ph")}" autocomplete="off"><div class="w-dev"><button class="btn pri sm" data-act="annSend">${t("ann_send")}</button><button class="btn sm" data-act="annPrev">${t("ann_prev")}</button></div></div>`;
     body+=`<div class="w-sec">${t("save_sec")}</div><p class="muted" style="margin:0 0 8px">${lastSave?fmt("save_last",{t:new Date(lastSave).toLocaleTimeString(LOCALE[lang])}):t("save_never")}</p>
       <div class="w-dev"><button class="btn sm" data-act="save">${t("save_now")}</button><button class="btn sm danger" data-act="reset">${t(resetArm?"reset_confirm":"reset")}</button></div>
-      <div class="w-sec">${t("set_test")}</div><div class="w-dev"><button class="btn sm" data-act="tJob">${t("tJob")}</button><button class="btn sm" data-act="tY100">${t("t_y100")}</button><button class="btn sm" data-act="sim">${t("sim_off")}</button></div>`;
+      <div class="w-sec">${t("set_test")}</div><div class="w-dev"><button class="btn sm" data-act="tJob">${t("tJob")}</button><button class="btn sm" data-act="tY100">${t("t_y100")}</button><button class="btn sm" data-act="tDrv">${t("t_drv")}</button><button class="btn sm" data-act="sim">${t("sim_off")}</button></div>`;
   }else body=`<p class="muted" style="margin:0 0 8px">${AUTH.isGuest?fmt("acc_guest",{n:esc(AUTH.session.name)}):fmt("acc_user",{u:esc(AUTH.session.name),n:esc(AUTH.session.charName)})}</p>
       <div class="w-dev"><button class="btn" data-act="logout">${t("acc_logout")}</button>${AUTH.isGuest?`<button class="btn pri" data-act="accUpgrade">${t("acc_create")}</button>`:`<button class="btn danger" data-act="accDelete">${t(accArm?"acc_del_confirm":"acc_delete")}</button>`}</div>`;
   return tabs+`<div class="set-body">${body}</div>`;
@@ -17204,6 +17329,7 @@ function winClick(e){if(_lpEat){_lpEat=false;return}const b=e.target.closest("[d
   if(/^is(tab|v|arch|slot|pick|pickx|picklv|pickclr)?$/.test(a)){isClick(a,b);return}
   if(a==="uimode"){S.uiMode=b.dataset.v;applyUiMode();renderWin();save()}
   else if(/^tn(kind|col|set|pack)$/.test(a))DROID.click(a,b.dataset.v);
+  else if(/^(drun|ag(sel|back|go|lic))$/.test(a))DROID.agClick(a,b);
   else if(a==="fuseone")DROID.fuse([b.dataset.v]);else if(a==="fuseall")DROID.fuse(RE15);
   else if(a==="halo"){if(DROID.COL[b.dataset.v]){S.droidHalo=b.dataset.v;renderWin();save()}}
   else if(a==="townart"){S.townArt=b.dataset.v;TA.set(S.townArt);renderWin();save()}
@@ -17279,6 +17405,7 @@ function winClick(e){if(_lpEat){_lpEat=false;return}const b=e.target.closest("[d
       else{cosSel=sl;eqSel=null;invSel=null;winDet="itemdet";if(winId!=="inv")toast(`${t("cos_"+w)} · ${t(touch?"cos_dtap_off":"cos_dbl_off")}`)}
       renderWin();
     }else{_dblK=null;_dblT=0;cosSel=null;cosSlot(sl)}}
+  else if(a==="tDrv"){let n=0;for(let v=S.droid.v;v<Math.min(100,S.droid.v+10);v++)n+=DROID.verNeed(v);DROID.gainVer(n);renderWin()}
   else if(a==="tY100"){S.y+=100;toast(fmt("t_y100_t",{n:num(S.y)}));renderWin();save()}
   else if(a==="cosShop"){shopTab="cash";openWin("shop")}
   else if(a==="eqsel"){const sl=b.dataset.s,now=performance.now();
@@ -17756,6 +17883,7 @@ skFix();
     if(secs>=60)processAway(away.map,away.vip,secs);else if(wasIdle&&isField())S.idle=true}
   lastSave=saved.savedAt;
 }}catch(e){saved=null;setCur(town);player.x=TOWN_SPAWN[0];player.y=TOWN_SPAWN[1];S.idle=false;S.pending=null;S.away=null;S.q={main:{s:"active",st:0,p:0,n:0}};S.pins=["main"]}
+S.droid=DROID.fix(S.droid);   // v28r AI-Droid model version, licenses and agents (new characters too)
 S.iset=isetFix(S.iset);   // v21 Idle Settings (new characters too)
 if(!S.equip)S.equip=starterEquip();
 if(!Array.isArray(S.friends))S.friends=[];

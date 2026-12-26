@@ -1,6 +1,6 @@
 # REO (Rare Earth Online): Docs Index
 
-> Synced with `index.html` v28m. Read `REO-INSTRUCTIONS.md` first; it is the rulebook.
+> Synced with `index.html` v28r. Read `REO-INSTRUCTIONS.md` first; it is the rulebook.
 
 ## Core
 | File | What it covers |
@@ -36,7 +36,7 @@
 | JOBS.md | Job tree, Archetype Trial, job change |
 | ARCHETYPES.md | Four archetype prototypes: skills, passives, auto stat build |
 | QUESTS.md | Quest list, hunts, main chapters, quest items |
-| AI-DROID.md | The AI-Droid that floats beside the player: art, size, position, halo colours, digging, the tent |
+| AI-DROID.md | The AI-Droid that floats beside the player: art, size, position, halo colours, card and page, digging, model version, AI-Agents (VIP), the tent |
 | IDLE.md | Idle rules, offline rewards, VIP split |
 | ITEMS.md | Item types, consumables, sets, rolls, abilities |
 | EQUIPMENT-SLOTS.md | The 10 equipment slots and how to add new items |
@@ -57,6 +57,13 @@
 - Levelling maps in order, EXP rule and levelling speed: `CORE-LOOP.md` §3. Digging chances: `DIG` table in `AI-DROID.md`.
 - Equipment: 12 gear types (14 worn positions) × 5 rarities × tiers (Beginner Lv 1 and 10; archetypes Lv 10–50 in steps of 10) = **1,320** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
+
+## Changes in v28r
+- **AI-Droid card and tablet tab (NIIQ).** A small card beside the character card shows the AI-Droid, its Model Ver., progress and what it is doing; a click opens the same menu as the AI-Droid itself. My Tablet has an AI-Droid tab, the last one before Settings; the phone and portrait menus have a ninth button. `AI-DROID.md`, `UI-UX.md` §35.
+- **It digs on its own (NIIQ).** While digging it no longer follows the player; being on the same map is enough. Changing maps stops it and brings it back.
+- **AI-Agents for VIP (NIIQ).** Agents dig on any visited field while the player is elsewhere: 1 from the start, one more license at Model Ver. 50 and one at 100. Only the AI-Droid itself is drawn.
+- **Provisional:** how the model version rises (1 point per dug tile, `20 + 6 × version` tiles each) and the license prices (300 and 600 Tokens) wait for NIIQ's numbers.
+- On landscape screens under 1,120 px wide the map name and the target panel sit 88 px from the top, clear of the card.
 
 ## Changes in v28m
 - **World Map on its own tablet (NIIQ).** The globe button or **M** lifts a separate World Map tablet, the same size as My Tablet and without the menu tabs. On it: NIIQ's painted world (`images/maps/worldmap.webp`, made from `WORLDMAP-no-name.png`) with every map as a tap area, and a card for the chosen map with its **monsters, drops and ores**, info and quests. No scroll bars. `UI-UX.md` §34, `WORLD-MAP.md` §1 and §3.

@@ -79,4 +79,6 @@ Applies to monster kills (`killMon`). Idle and offline rewards are not changed y
 A Ranger who learned **No Arrow** pays Bytes for every arrow shot: 20 / 16 / 12 / 8 / 4 Bytes by skill level (v22d; was 20 / 18 / 15 / 13 / 10) (`SKILL-SPEC.md` §3j). With too few Bytes the bow does not shoot. Offline idle subtracts the arrows too (the net can be negative; the wallet stops at 0). Simulated net per hour at Lv 5 (v22d, 4 Bytes an arrow): Field 01 +1.5k, Field 02 +4.2k, Field 03 +18.6k, Geosyncline +14.9k, Ruins +11.8k; at Lv 1 every map is negative (table in `SKILL-SPEC.md` §3n). ⚠ Open: this is the first big Byte sink tied to fighting, and it hits one archetype only.
 
 ## 6. Item source: AI-Droid digging (v27d)
+**AI-Agents (v28r, VIP):** up to 3 agents dig at the same speed as the AI-Droid, so ore income can be up to 4 × the numbers below. Token sink: agent licenses, 300 and 600 Tokens (provisional, `AG_LIC`).
+
 About 800 tiles per hour with the game open, chances per map in `AI-DROID.md`. Gadolinium Ore is a quest item that cannot be sold. Expected value of the ore that can be sold, at list price, per hour, shards counted as a tenth of an ore (v28b, provisional): Field 01 1,400, Field 02 1,800, Field 03 2,400, Phosphor Mire 3,100, Magnetic Highlands 3,700, Geosyncline 4,100, Ruins 5,400, Abyssal Trench 6,000, Ashfall 6,700, Promethium Hollow 12,500 Bytes.
