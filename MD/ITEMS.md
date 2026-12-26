@@ -133,6 +133,7 @@ Failing requirements show ✗ in the details; the Equip button stays disabled. *
 - Success chance: +1 → +3 **100%**, +3 → +6 **70%**, +6 → +9 **40%**, +9 → +10 **20%**. Maximum **+10**.
 - Failure loses the ore and the fee, but the piece stays.
 - Each refine level adds **+4%** to the piece's stats.
+- **Refine Ore picture (v28n, NIIQ):** a painting, `images/items/refine_ore.png`. `python3 modular/slice-ores.py` cuts it into `refine_ore.webp` (192 px, used by the game and `REO-Wiki.md`) and replaces the copy inside `wiki.html`. To change it, replace the PNG and run the script again.
 
 ## 4. Drops
 

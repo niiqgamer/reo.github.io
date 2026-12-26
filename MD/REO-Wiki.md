@@ -619,7 +619,7 @@ Lv 20 · Earth · HP 8,000 · ATK 58 · Hard DEF 25% · MDEF 20% · โจมต
 | ![mat_halfglyph](images/items/mat_halfglyph.svg) | **Half-Life Glyph** อักขระครึ่งชีวิต | อักขระที่จางหายไปครึ่งหนึ่งทุกคืน | 115 Byte | Half-Life Magus |
 | ![mat_gammacore](images/items/mat_gammacore.svg) | **Gamma Core** แกนแกมมา | หัวใจของโคลอสซัส อย่าถือไว้นาน | 130 Byte | Promethium Colossus |
 | ![mat_calheart](images/items/mat_calheart.svg) | **Caldera Heart** หัวใจปล่องภูเขาไฟ | หัวใจของแมกมา เกทคีปเปอร์ เก็บไว้ทำเควสต์ | 1,500 Byte | Magma Gatekeeper |
-| ![refine_ore](images/items/refine_ore.svg) | **Refine Ore** แร่ตีบวก | ใช้ตีบวกอุปกรณ์ สำเร็จแล้ว +1 | 120 Byte | Gadolith, มอนสเตอร์ทุกตัว (2–12%, Elite ×3) |
+| ![refine_ore](images/items/refine_ore.webp) | **Refine Ore** แร่ตีบวก | ใช้ตีบวกอุปกรณ์ สำเร็จแล้ว +1 | 120 Byte | Gadolith, มอนสเตอร์ทุกตัว (2–12%, Elite ×3) |
 | ![mat_core](images/items/mat_core.svg) | **Elite Core** แกนอีลิท | ได้จากมอนสเตอร์ Elite | 80 Byte | Gadolith, Elite 35%, Gadolith ×3 |
 
 ### Quest item

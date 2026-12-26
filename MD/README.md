@@ -1,6 +1,6 @@
 # REO (Rare Earth Online): Docs Index
 
-> Synced with `index.html` v28m. Read `REO-INSTRUCTIONS.md` first; it is the rulebook.
+> Synced with `index.html` v28n. Read `REO-INSTRUCTIONS.md` first; it is the rulebook.
 
 ## Core
 | File | What it covers |
@@ -57,6 +57,9 @@
 - Levelling maps in order, EXP rule and levelling speed: `CORE-LOOP.md` §3. Digging chances: `DIG` table in `AI-DROID.md`.
 - Equipment: 12 gear types (14 worn positions) × 5 rarities × tiers (Beginner Lv 1 and 10; archetypes Lv 10–50 in steps of 10) = **1,320** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
+
+## Changes in v28n
+- **Refine Ore has a painted icon (NIIQ).** The code-drawn brown rock is replaced by NIIQ's painting (`images/items/refine_ore.png`), cut to `refine_ore.webp` (192 px) by `modular/slice-ores.py`; the bag, drop lists, Map Info, Monster Info and the wiki all use it. The refine rates did not change. `ITEMS.md` §3.
 
 ## Changes in v28m
 - **World Map on its own tablet (NIIQ).** The globe button or **M** lifts a separate World Map tablet, the same size as My Tablet and without the menu tabs. On it: NIIQ's painted world (`images/maps/worldmap.webp`, made from `WORLDMAP-no-name.png`) with every map as a tap area, and a card for the chosen map with its **monsters, drops and ores**, info and quests. No scroll bars. `UI-UX.md` §34, `WORLD-MAP.md` §1 and §3.

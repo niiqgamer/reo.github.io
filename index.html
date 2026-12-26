@@ -6647,10 +6647,6 @@ const ART={
  qi_scan:artWrap(`<path d="M14 42L10 16l8 6 4-14 4 14 8-6-4 26z" fill="#8ff0ff" ${ART_OUT}/>
   <path d="M24 16v26M18 22l-4 20M30 22l4 20" stroke="#3a9ac8" stroke-width="1.2" fill="none"/>
   <path d="M19 26l2 8" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"/>`),
- refine_ore:artWrap(`<path d="M6 40l6-24 10-8 12 4 8 10 2 18z" fill="#8a7a58" ${ART_OUT}/>
-  <path d="M16 16l4 8-6 8M28 12l-2 10 6 4" stroke="#5a4a2a" stroke-width="1.4" fill="none"/>
-  <path d="M20 27l3-4 3 4-3 3z" fill="#ffe28a" ${ART_OUT}/><path d="M31 31l2-3 2 3-2 2z" fill="#fff3c0" ${ART_OUT}/>
-  ${SPARK(38,10,6,"#ffe28a")}`),
  mat_core:artWrap(`<g stroke="#ffb040" stroke-width="3" stroke-linecap="round">${[0,45,90,135,180,225,270,315].map(a=>`<path d="M24 24L${(24+Math.cos(a*Math.PI/180)*21).toFixed(1)} ${(24+Math.sin(a*Math.PI/180)*21).toFixed(1)}"/>`).join("")}</g>
   <circle cx="24" cy="24" r="13" fill="#ffd76a" ${ART_OUT}/><circle cx="20" cy="20" r="4" fill="#fff6c0" opacity=".9"/>`),
  mat_gheart:artWrap(`<path d="M24 42L8 26C4 22 4 14 9 10c5-4 11-2 15 3 4-5 10-7 15-3 5 4 5 12 1 16z" fill="#bff4ff" ${ART_OUT}/>
@@ -6722,11 +6718,12 @@ const ART={
 };
 
 /* v28f (NIIQ): the 15 rare earths are NIIQ's paintings (modular/items/rare_earth_minerals), each as a shard and as a full ore; modular/slice-ores.py cuts them into
-   images/items/<id>.webp and <id>_s.webp (192 px). No letters on the pictures. REC[id] = colour of the name */
+   images/items/<id>.webp and <id>_s.webp (192 px). No letters on the pictures. REC[id] = colour of the name.
+   v28n: the Refine Ore is a painting too (images/items/refine_ore.png -> refine_ore.webp, same script) */
 const REC={mat_lanth:"#f3e7c4",mat_ceri:"#ffae35",mat_prase:"#a2d83a",mat_neodym:"#a78bff",mat_prometh:"#3fedb4",mat_samar:"#cf8248",mat_europ:"#ff4a62",mat_ore:"#d9d3ff",mat_terb:"#27cf68",mat_dyspro:"#ffe92e",mat_holm:"#ff7f4d",mat_erbium:"#ff9ad2",mat_thul:"#4b8dff",mat_ytterb:"#7fe3f2",mat_lutet:"#cf5cf0"};
 /* the 15 rare earths in the order of the periodic table. Ten shards (id + "_s") make one full ore in the AI-Droid (DROID.fuse) */
 const RE15=Object.keys(REC),FUSE_N=10;
-for(const id of RE15)for(const k of [id+"_s",id]){const u=`images/items/${k}.webp`;new Image().src=u;   // loaded early, so the first bag shows its ores at once
+for(const k of [...RE15.flatMap(id=>[id+"_s",id]),"refine_ore"]){const u=`images/items/${k}.webp`;new Image().src=u;   // loaded early, so the first bag shows its ores at once
   ART[k]=`<svg viewBox="0 0 192 192" aria-hidden="true"><image href="${u}" width="192" height="192"/></svg>`}
 /* ---- gear: the type tells WHICH part (head, body, weapon ...), the class palette tells WHOSE it is ---- */
 const GEAR_TINT={beginner:"#b89a6a",fighter:"#c8553d",ranger:"#5fa35a",spellcaster:"#7a5ad8",supporter:"#e0b04a"};
