@@ -257,13 +257,13 @@ The 15 rare earths (`RE15`) each have a full ore and, since v28b, a **shard** (`
 | Abyssal Trench | Trench Sentinel | Holmium | 25% | 14.4% |
 | Ashfall | Scoria Hound | Neodymium | 35% | 19.2% |
 | Ashfall | Cinderbow Revenant | Samarium | 30% | 16% |
-| Ashfall | Pyroclast Magus | Promethium | 25% | 12.8% |
+| Ashfall | Pyroclast Magus | Promethium | 3% | 1.6% |
 | Promethium Hollow | Isocrawler | Erbium | 40% | 25.6% |
 | Promethium Hollow | Half-Life Magus | Terbium | 35% | 20.8% |
-| Promethium Hollow | Promethium Colossus | Promethium | 35% | 19.2% |
+| Promethium Hollow | Promethium Colossus | Promethium | 5% | 3.2% |
 | Promethium Hollow | Promethium Colossus | Lutetium | 15% | 8% |
 
-The Magma Gatekeeper always gives 2–3 each of Promethium, Neodymium and Samarium Ore. Thulium comes from digging only. In the next table, "Dropped by" for a rare earth means the shard from the monster and the ore from its Elite.
+The Magma Gatekeeper always gives 2–3 each of Neodymium and Samarium Ore, and 1 Promethium Ore with a chance of 10% (v28o; the drop lists show the chance). Thulium comes from digging only. In the next table, "Dropped by" for a rare earth means the shard from the monster and the ore from its Elite.
 
 | ID | EN / TH | Sell | Dropped by |
 |---|---|---|---|

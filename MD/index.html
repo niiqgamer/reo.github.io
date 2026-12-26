@@ -7166,12 +7166,12 @@ const LOOT={
  trenchsentinel:[["mat_trenchrune",.34,1,2],["mat_holm",.09,1,1,.25],["herb_dew",.07,1,1],["red_x",.03,1,1]],
  isocrawler:[["mat_isoshell",.4,1,2],["mat_erbium",.16,1,1,.4],["red_l",.08,1,1]],
  halfmagus:[["mat_halfglyph",.36,1,2],["mat_terb",.13,1,1,.35],["blue_x",.05,1,1]],
- promcolossus:[["mat_gammacore",.34,1,2],["mat_prometh",.12,1,1,.35],["mat_lutet",.05,1,1,.15],["red_x",.05,1,1]],
+ promcolossus:[["mat_gammacore",.34,1,2],["mat_prometh",.02,1,1,.05],["mat_lutet",.05,1,1,.15],["red_x",.05,1,1]],
  gadolith:[],
  scoriahound:[["mat_scoria",.4,1,2],["mat_neodym",.12,1,1,.35],["red_l",.08,1,1]],
  cinderbow:[["mat_revash",.38,1,2],["mat_samar",.1,1,1,.3],["herb_ember",.09,1,1]],
- pyromagus:[["mat_pyroglyph",.34,1,2],["mat_prometh",.08,1,1,.25],["blue_l",.08,1,1],["blue_x",.04,1,1]],
- magmagk:[["mat_prometh",1,2,3],["mat_neodym",1,2,3],["mat_samar",1,2,3]]
+ pyromagus:[["mat_pyroglyph",.34,1,2],["mat_prometh",.01,1,1,.03],["blue_l",.08,1,1],["blue_x",.04,1,1]],
+ magmagk:[["mat_prometh",.0625,1,1],["mat_neodym",1,2,3],["mat_samar",1,2,3]]
 };
 /* AI-Droid digging: % chance per dug tile (one roll per tile: at most one find; the rest of the 100% is an empty hole). Every number to tune is here.
    v28b: every rare earth is [shard %, full ore %]; ten shards make one full ore, so [5,.5] is worth 1% of full ore. refine_ore is one number.
@@ -7185,8 +7185,8 @@ const DIG={
  geo:      {mat_neodym:[2.5,.25],mat_erbium:[2.5,.25],mat_ytterb:[2,.2],mat_holm:[.8,.1],mat_ore:[10,7],refine_ore:1},
  ruins:    {mat_samar:[3,.3],mat_erbium:[2.5,.25],mat_neodym:[2.5,.25],mat_dyspro:[1.5,.15],mat_ore:[10,7],refine_ore:1.1},
  abyss:    {mat_dyspro:[2.5,.25],mat_erbium:[2.5,.25],mat_ytterb:[2.5,.25],mat_holm:[1.5,.15],mat_thul:[1,.1],mat_lutet:[.5,.05],mat_ore:[10,7],refine_ore:1.2},
- ashfall:  {mat_neodym:[4,.4],mat_samar:[3,.3],mat_prometh:[2,.2],mat_europ:[1.5,.15],mat_ore:[10,7],refine_ore:1.3},
- hollow:   {mat_prometh:[4,.4],mat_europ:[2.5,.25],mat_samar:[2.5,.25],mat_terb:[2.5,.25],mat_holm:[2.5,.25],mat_thul:[2.5,.25],mat_lutet:[2.5,.25],mat_ore:[10,7],refine_ore:1.4}
+ ashfall:  {mat_neodym:[4,.4],mat_samar:[3,.3],mat_prometh:[.5,.05],mat_europ:[1.5,.15],mat_ore:[10,7],refine_ore:1.3},
+ hollow:   {mat_prometh:[1.5,.15],mat_europ:[2.5,.25],mat_samar:[2.5,.25],mat_terb:[2.5,.25],mat_holm:[2.5,.25],mat_thul:[2.5,.25],mat_lutet:[2.5,.25],mat_ore:[10,7],refine_ore:1.4}
 };
 /* the same table as one flat list of [item id, %] */
 const digList=m=>Object.entries(DIG[m]||{}).flatMap(([k,p])=>Array.isArray(p)?[[k+"_s",p[0]],[k,p[1]]]:[[k,p]]);
@@ -7211,6 +7211,9 @@ function lootInfo(mk){
   const E=lootOf(mk,"elite");
   return lootOf(mk,"normal").flatMap((r,i)=>LOOT[mk][i][4]!=null?[r,[...E[i],1]]:[r]);
 }
+/* the item rewards of a boss as rows of [item, min, max, chance 0-1], for the drop lists (the same as rollDrops gives) */
+const bossLoot=k=>[[MON[k].heart||"mat_gheart",1,1,1],...lootOf(k,"boss").map(([i,ch,mn,mx])=>[i,mn,mx,ch]),["mat_core",3,3,1],["mat_ore",5,5,1],["refine_ore",2,4,1]];
+const bossQty=(mn,mx,ch)=>`×${mn===mx?mn:mn+"–"+mx}`+(ch<1?` · ${+(ch*100).toFixed(1)}%`:"");
 function rollDrops(mk,kind,lv){
   const items=[],gear=[],E=kind!=="normal",B=kind==="boss";
   for(const [id,ch,mn,mx] of lootOf(mk,kind))if(Math.random()<ch)items.push([id,mn+Math.floor(Math.random()*(mx-mn+1))]);
@@ -16803,7 +16806,7 @@ const WMT={
  drop:id=>{const L=mapMons(id).concat(mapBoss(id)),k=L.includes(wmMon)?wmMon:L[0],d=MON[k];
    const row=(ic,n,v,el)=>`<div class="wmt-r1"><span class="ii-ic">${ic}</span><b>${n}</b>${el?`<i>★ ${t("elite")}</i>`:""}<em>${v}</em></div>`,q=(mn,mx)=>mx>1?`<small>×${mn===mx?mn:mn+"–"+mx}</small> `:"";
    const rows=d.boss
-     ?[[d.heart||"mat_gheart",1,1],...(LOOT[k]||[]).map(([i,,mn,mx])=>[i,mn,mx]),["mat_core",3,3],["mat_ore",5,5],["refine_ore",2,4]].map(([i,mn,mx])=>row(itemArt(i),itemName(i),`×${mn===mx?mn:mn+"–"+mx}`)).join("")+row(itemArt(gearId("fighter","weapon",tierOf(d.lv),5,0)),t("mi_gear2"),"×2")
+     ?bossLoot(k).map(([i,mn,mx,ch])=>row(itemArt(i),itemName(i),bossQty(mn,mx,ch))).join("")+row(itemArt(gearId("fighter","weapon",tierOf(d.lv),5,0)),t("mi_gear2"),"×2")
      :lootInfo(k).map(([i,ch,mn,mx,el])=>row(itemArt(i),itemName(i),q(mn,mx)+pct(ch*100),el)).join("")+row(itemArt("refine_ore"),itemName("refine_ore"),pct((REFINE_CH[k]||.02)*100))+row(itemArt(gearId("fighter","weapon",tierOf(d.lv),1,0)),t("mi_gear_h"),"3%");
    return `<div class="wmt-pick">${L.map(x=>`<button class="${x===k?"on":""}${MON[x].boss?" boss":""}" data-act="wmmon" data-k="${x}" aria-label="${esc(t(MON[x].nameK))}">${monImg(x)}</button>`).join("")}</div><div class="wmt-h"><b>${t(d.nameK)}</b> Lv ${d.lv}</div><div class="wmt-rows">${rows}</div>`},
  ore:id=>{const D=Object.entries(DIG[id]||{});
@@ -16849,7 +16852,7 @@ WIN.mapinfo=()=>{
     body=bs.length?bs.map(k=>{const d=MON[k],pr=REOC.MONC[k];return `<div class="boss-card"><div class="bc-h"><span class="m-dot" style="--c:${monCol(k)}"></span><div><b>${t(d.nameK)}</b><small>${t("bt_"+k)}</small></div><span class="bc-lv">Lv ${d.lv}</span></div>
       <div class="kvs"><div class="kv"><span>HP</span><b>${num(d.hp)}</b></div><div class="kv"><span>${t("mi_el")}</span><b>${elChip(pr.elem)}</b></div><div class="kv"><span>EXP</span><b>${num(d.exp[0])} / ${num(d.exp[1])}</b></div><div class="kv"><span>${t("cur_sc")}</span><b>${num(d.sc[0])}–${num(d.sc[1])}</b></div><div class="kv"><span>${t("mi_respawn")}</span><b>120 s</b></div></div>
       <p class="mi-desc">${t("mi_mech_"+k)}</p>
-      <div class="w-sec">${t("mi_boss_rew")}</div><div class="dropl">${[[d.heart||"mat_gheart","1"],...(LOOT[k]||[]).map(([id,ch,mn,mx])=>[id,mn===mx?"×"+mn:`×${mn}–${mx}`]),["mat_core","×3"],["mat_ore","×5"],["refine_ore","×2–4"]].map(([id,q])=>`<div class="drop"><span class="ii-ic">${itemArt(id)}</span><b>${itemName(id)}</b><em>${q}</em></div>`).join("")}<div class="drop"><span class="ii-ic">${itemArt(gearId("fighter","weapon",tierOf(d.lv),5,0))}</span><b>${t("mi_gear2")}</b><em>×2</em></div></div></div>`}).join(""):`<p class="muted">${t("mi_none_boss")}</p>`;
+      <div class="w-sec">${t("mi_boss_rew")}</div><div class="dropl">${bossLoot(k).map(([id,mn,mx,ch])=>[id,bossQty(mn,mx,ch)]).map(([id,q])=>`<div class="drop"><span class="ii-ic">${itemArt(id)}</span><b>${itemName(id)}</b><em>${q}</em></div>`).join("")}<div class="drop"><span class="ii-ic">${itemArt(gearId("fighter","weapon",tierOf(d.lv),5,0))}</span><b>${t("mi_gear2")}</b><em>×2</em></div></div></div>`}).join(""):`<p class="muted">${t("mi_none_boss")}</p>`;
   }else if(mapTab==="drop"||mapTab==="ore"){
     const maxLv=mons.length?Math.max(...mons.map(k=>MON[k].lv)):0;
     body=mons.length?mons.map(k=>`<div class="w-sec sub2">${t(MON[k].nameK)} <span class="muted">Lv ${MON[k].lv}</span></div><div class="dropl">${lootInfo(k).map(([id,ch,mn,mx,el])=>`<div class="drop"><span class="ii-ic">${itemArt(id)}</span><b>${itemName(id)}</b><em>${el?t("elite")+" ":""}${+(ch*100).toFixed(1)}%${mx>1?` · ×${mn}–${mx}`:""}</em></div>`).join("")}<div class="drop"><span class="ii-ic">${itemArt("refine_ore")}</span><b>${itemName("refine_ore")}</b><em>${Math.round((REFINE_CH[k]||.02)*100)}%</em></div></div>`).join("")

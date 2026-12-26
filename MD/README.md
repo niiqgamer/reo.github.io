@@ -1,6 +1,6 @@
 # REO (Rare Earth Online): Docs Index
 
-> Synced with `index.html` v28n. Read `REO-INSTRUCTIONS.md` first; it is the rulebook.
+> Synced with `index.html` v28o. Read `REO-INSTRUCTIONS.md` first; it is the rulebook.
 
 ## Core
 | File | What it covers |
@@ -57,6 +57,10 @@
 - Levelling maps in order, EXP rule and levelling speed: `CORE-LOOP.md` §3. Digging chances: `DIG` table in `AI-DROID.md`.
 - Equipment: 12 gear types (14 worn positions) × 5 rarities × tiers (Beginner Lv 1 and 10; archetypes Lv 10–50 in steps of 10) = **1,320** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
+
+## Changes in v28o
+- **Promethium is the rarest rare earth (NIIQ).** Its text and price said so, but seven others were harder to get. Digging (shard / ore): Ashfall 2% / 0.2% → **0.5% / 0.05%**, Promethium Hollow 4% / 0.4% → **1.5% / 0.15%**. Monsters (shard / Elite ore): Pyroclast Magus 25% / 12.8% → **3% / 1.6%**, Promethium Colossus 35% / 19.2% → **5% / 3.2%**. Magma Gatekeeper: 2–3 ores every time → **1 ore with a 10% chance** (it respawns every 120 s).
+- The boss reward lists (World Map tablet, Map Info) show the chance of a reward that is not certain (`bossLoot`, `bossQty`). `AI-DROID.md`, `ITEMS.md` §4, `ECONOMY.md`.
 
 ## Changes in v28n
 - **Refine Ore has a painted icon (NIIQ).** The code-drawn brown rock is replaced by NIIQ's painting (`images/items/refine_ore.png`), cut to `refine_ore.webp` (192 px) by `modular/slice-ores.py`; the bag, drop lists, Map Info, Monster Info and the wiki all use it. The refine rates did not change. `ITEMS.md` §3.

@@ -415,8 +415,8 @@ Beginner มีสกิลเดียวคือ **Basic Skill** 10 เลเ
 | Geosyncline | นีโอดิเมียม 2.5% / 0.25% · เออร์เบียม 2.5% / 0.25% · อิตเทอร์เบียม 2% / 0.2% · โฮลเมียม 0.8% / 0.1% | 10% / 7% | 1% |
 | Ruins | ซาแมเรียม 3% / 0.3% · เออร์เบียม 2.5% / 0.25% · นีโอดิเมียม 2.5% / 0.25% · ดิสโพรเซียม 1.5% / 0.15% | 10% / 7% | 1.1% |
 | Abyssal Trench | ดิสโพรเซียม 2.5% / 0.25% · เออร์เบียม 2.5% / 0.25% · อิตเทอร์เบียม 2.5% / 0.25% · โฮลเมียม 1.5% / 0.15% · ทูเลียม 1% / 0.1% · ลูทีเทียม 0.5% / 0.05% | 10% / 7% | 1.2% |
-| Ashfall | นีโอดิเมียม 4% / 0.4% · ซาแมเรียม 3% / 0.3% · โพรมีเทียม 2% / 0.2% · ยูโรเพียม 1.5% / 0.15% | 10% / 7% | 1.3% |
-| Promethium Hollow | โพรมีเทียม 4% / 0.4% · ยูโรเพียม 2.5% / 0.25% · ซาแมเรียม 2.5% / 0.25% · เทอร์เบียม 2.5% / 0.25% · โฮลเมียม 2.5% / 0.25% · ทูเลียม 2.5% / 0.25% · ลูทีเทียม 2.5% / 0.25% | 10% / 7% | 1.4% |
+| Ashfall | นีโอดิเมียม 4% / 0.4% · ซาแมเรียม 3% / 0.3% · โพรมีเทียม 0.5% / 0.05% · ยูโรเพียม 1.5% / 0.15% | 10% / 7% | 1.3% |
+| Promethium Hollow | โพรมีเทียม 1.5% / 0.15% · ยูโรเพียม 2.5% / 0.25% · ซาแมเรียม 2.5% / 0.25% · เทอร์เบียม 2.5% / 0.25% · โฮลเมียม 2.5% / 0.25% · ทูเลียม 2.5% / 0.25% · ลูทีเทียม 2.5% / 0.25% | 10% / 7% | 1.4% |
 
 **รวมเศษแร่:** คลิกขวา (มือถือกดค้าง) ที่ AI-Droid → *รวมเศษแร่* เศษแร่ชนิดเดียวกัน 10 ชิ้น = แร่เต็ม 1 ก้อน ทำได้ทุกที่ ไม่เสียค่าใช้จ่ายและไม่มีพลาด
 
@@ -582,8 +582,8 @@ Lv 20 · Earth · HP 8,000 · ATK 58 · Hard DEF 25% · MDEF 20% · โจมต
 | ![mat_samar](images/items/mat_samar.webp) | **Samarium Ore** แร่ซาแมเรียม | แร่หายากที่ไม่สูญเสียแรงดูดแม้อยู่ในไฟ | 320 Byte | Elite Cinderbow Revenant 16%, Magma Gatekeeper · ขุดแร่: Ruins 0.3% · Ashfall 0.3% · Promethium Hollow 0.25% · รวมเศษแร่ 10 ชิ้น |
 | ![mat_samar_s](images/items/mat_samar_s.webp) | **Samarium Shard** เศษแร่ซาแมเรียม | เศษที่แตกจากแร่ซาแมเรียม ใช้ 10 ชิ้นรวมเป็นแร่เต็ม 1 ก้อนได้ที่ AI-Droid | 26 Byte | Cinderbow Revenant 30% · ขุดแร่: Ruins 3% · Ashfall 3% · Promethium Hollow 2.5% |
 | ![mat_pyroglyph](images/items/mat_pyroglyph.svg) | **Pyroclast Glyph** อักขระไพโรคลาสต์ | อักขระลุกไหม้จากตำราเวทพรอมีเธีย | 120 Byte | Pyroclast Magus |
-| ![mat_prometh](images/items/mat_prometh.webp) | **Promethium Ore** แร่โพรมีเทียม | แร่หายากที่สุด เรืองแสงได้ในตัวเอง | 400 Byte | Elite Promethium Colossus 19.2%, Elite Pyroclast Magus 12.8%, Magma Gatekeeper · ขุดแร่: Ashfall 0.2% · Promethium Hollow 0.4% · รวมเศษแร่ 10 ชิ้น |
-| ![mat_prometh_s](images/items/mat_prometh_s.webp) | **Promethium Shard** เศษแร่โพรมีเทียม | เศษที่แตกจากแร่โพรมีเทียม ใช้ 10 ชิ้นรวมเป็นแร่เต็ม 1 ก้อนได้ที่ AI-Droid | 32 Byte | Pyroclast Magus 25%, Promethium Colossus 35% · ขุดแร่: Ashfall 2% · Promethium Hollow 4% |
+| ![mat_prometh](images/items/mat_prometh.webp) | **Promethium Ore** แร่โพรมีเทียม | แร่หายากที่สุด เรืองแสงได้ในตัวเอง | 400 Byte | Elite Promethium Colossus 3.2%, Elite Pyroclast Magus 1.6%, Magma Gatekeeper 10% · ขุดแร่: Ashfall 0.05% · Promethium Hollow 0.15% · รวมเศษแร่ 10 ชิ้น |
+| ![mat_prometh_s](images/items/mat_prometh_s.webp) | **Promethium Shard** เศษแร่โพรมีเทียม | เศษที่แตกจากแร่โพรมีเทียม ใช้ 10 ชิ้นรวมเป็นแร่เต็ม 1 ก้อนได้ที่ AI-Droid | 32 Byte | Pyroclast Magus 3%, Promethium Colossus 5% · ขุดแร่: Ashfall 0.5% · Promethium Hollow 1.5% |
 | ![mat_lanth](images/items/mat_lanth.webp) | **Lanthanum Ore** แร่แลนทานัม | แร่หายากตัวแรกของกลุ่ม ใช้ทำเลนส์กล้องและแก้วใส | 60 Byte | Elite Gale Hound 12.8% · ขุดแร่: Field 01 0.25% · Field 02 0.4% · Field 03 0.5% · รวมเศษแร่ 10 ชิ้น |
 | ![mat_lanth_s](images/items/mat_lanth_s.webp) | **Lanthanum Shard** เศษแร่แลนทานัม | เศษที่แตกจากแร่แลนทานัม ใช้ 10 ชิ้นรวมเป็นแร่เต็ม 1 ก้อนได้ที่ AI-Droid | 5 Byte | Gale Hound 25% · ขุดแร่: Field 01 2.5% · Field 02 4% · Field 03 5% |
 | ![mat_ceri](images/items/mat_ceri.webp) | **Cerium Ore** แร่ซีเรียม | แร่หายากที่พบบ่อยที่สุด ตีแล้วเกิดประกายไฟ ใช้ขัดกระจก | 45 Byte | Elite Mirelite 12.8% · ขุดแร่: Field 01 0.5% · Field 02 0.6% · Field 03 0.5% · Phosphor Mire 0.5% · รวมเศษแร่ 10 ชิ้น |
