@@ -4,8 +4,8 @@
 
 ## 1. World Map & Warp Portals
 - Open with the globe button in the minimap header, or press **M**.
-- The chart shows the connected maps: (v28a, 11 nodes) Town → Field 01 → Field 02 → Field 03 → Phosphor Mire → Magnetic Highlands; Town → Path to the Geosyncline (west) → Abyssal Trench; Town → Road to the Ruins (south) → Ashfall Ruins → Promethium Hollow. The lines (`WM_LINKS`), neighbours and routes are worked out from the portals. Each map is a card with its name, recommended CP, and the teleport cost. "You are here" marks the current map.
-- Tap a map to open **Map Info** beside the chart.
+- **v28m (NIIQ):** a painted picture of the world (`images/maps/worldmap.webp`, 1536 × 1024, 402 KB; source `WORLDMAP-no-name.png`) with 11 places. In landscape it opens on its own tablet, in portrait and on phones in the old window. Layout: `UI-UX.md` §34. Neighbours and routes come from the portals.
+- Tap a land or its name plate to see that map. The plate shows the name (in the chosen language), the monster levels and a lock if it was not visited yet; the green pin marks the character's map.
 - **Swirling Vortex Warp Portals (`PORTAL_THEMES` / `drawPortalVfx`, v25b):** Each warp portal renders as an animated swirling energy vortex with a live miniature scenic window of the destination map's atmosphere inside its open center (`getPortalScene`), matching color-coded nameplate and minimap marker:
   1. **Town (`town`):** Blue swirling vortex (`Gadolinium` town crystal & colony preview).
   2. **Field (`field`):** Green swirling vortex (`Field 01`–`03`, `Geosyncline`, `Road to the Ruins` destination previews).
@@ -18,7 +18,7 @@
 |---|---|
 | Price | **150 Bytes per map passed** (Town → Field 02 = 300; Field 03 → Geosyncline = 600 via Field 02, Field 01, Town). Same map: not allowed |
 | Gate | `GATE`: Phosphor Mire Lv 15+ / CP 1,200+; Magnetic Highlands 20 / 1,600; Geosyncline 25 / 2,000; Ruins 30 / 3,000; Abyssal Trench 35 / 4,500; Ashfall Ruins 40 / 6,000; Promethium Hollow 45 / 8,000. The teleport button is disabled and says what is missing |
-| Where | **Only maps the character has already visited.** Others show `???`, a lock and "Not visited yet" |
+| Where | **Only maps the character has already visited.** Others show a lock, and the button says to visit the map once |
 | Arrival | at the entrance that leads back toward town (Town: the plaza) |
 | Minimap Return to town (v21) | costs the same as teleporting to Town (150 Bytes per map passed); the button's tooltip shows the price; blocked if Bytes are short |
 | Side effects | ends Idle; blocked while dead or while changing map; blocked if Bytes are short (the button says how much is needed) |
@@ -26,6 +26,8 @@
 **Visited maps** are saved (`visited`). Saves from before this version get a guess from progress: Town always; Field 01 if the character has any kills, level or EXP; Field 02 if the main quest reached chapter 5; Field 03 if it reached chapter 7. The map the character stands in always counts.
 
 ## 3. Map Info (5 tabs)
+This table is the old window (portrait, phones). The tablet has Monsters (with the boss), Drops, Ores, Info and Quests: `UI-UX.md` §34.
+
 | Tab | Shows |
 |---|---|
 | Map Info | description, recommended CP, monster levels, monster count (+ Elites), boss, connected maps |
@@ -34,7 +36,7 @@
 | Item Drop | per monster: each drop with its chance (rare earths: the shard, then the full ore marked "Elite", v28c), Refine Ore chance; equipment tier and chance; **digging (v28b):** every shard and full ore of the map with its picture, full name and % per tile (`DIG`) |
 | Quests | quests for that map (hunts, Elite hunt, boss hunt; in Town the main quest), with status or an Accept button |
 
-An unvisited map shows only a lock message. No info and no teleport.
+**v28m:** the info of an unvisited map can be read too (before: only a lock message). Teleporting there still needs a visit.
 
 ## 4. Announcements (mock-up)
 - Shown as a bold bar at the very top centre for 9 seconds, one at a time (queued). **System** = amber bar, **GM** = blue bar. Also written to the System chat tab.
@@ -45,5 +47,5 @@ An unvisited map shows only a lock message. No info and no teleport.
 1. Teleport price curve (per map vs. distance, free first teleport, cooldown, daily limit).
 2. Should teleport be allowed from inside a boss fight or a party?
 3. Real GM roles and who can announce, plus per-channel or per-map announcements.
-4. The chart is hand-placed (`WM`) for 11 maps (v28a: 4 columns in landscape, 400 px high; 2 columns in portrait, 500 px); more maps need a new layout.
+4. The picture has 11 places (`WM`: plate and outline of each map); a new map needs room in the picture.
 5. Map Info of a gated map shows an extra row **Entry needs** (Lv + CP). The Monster tab shows an Aggressive line with the skill names.

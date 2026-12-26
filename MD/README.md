@@ -1,6 +1,6 @@
 # REO (Rare Earth Online): Docs Index
 
-> Synced with `index.html` v28l. Read `REO-INSTRUCTIONS.md` first; it is the rulebook.
+> Synced with `index.html` v28m. Read `REO-INSTRUCTIONS.md` first; it is the rulebook.
 
 ## Core
 | File | What it covers |
@@ -57,6 +57,12 @@
 - Levelling maps in order, EXP rule and levelling speed: `CORE-LOOP.md` §3. Digging chances: `DIG` table in `AI-DROID.md`.
 - Equipment: 12 gear types (14 worn positions) × 5 rarities × tiers (Beginner Lv 1 and 10; archetypes Lv 10–50 in steps of 10) = **1,320** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
+
+## Changes in v28m
+- **World Map on its own tablet (NIIQ).** The globe button or **M** lifts a separate World Map tablet, the same size as My Tablet and without the menu tabs. On it: NIIQ's painted world (`images/maps/worldmap.webp`, made from `WORLDMAP-no-name.png`) with every map as a tap area, and a card for the chosen map with its **monsters, drops and ores**, info and quests. No scroll bars. `UI-UX.md` §34, `WORLD-MAP.md` §1 and §3.
+- **The picture without names is used.** The names are live text on top, so they follow the language and stay sharp. `WORLDMAP-with-name.png` is kept as a reference for the places of the names.
+- **Rule change:** the info of maps not visited yet can be read (it was `???`). Teleporting there still needs a visit.
+- Portrait and phones keep the old World Map window, now with the same picture. The Elite note says 2 per type (it said 1).
 
 ## Changes in v28l
 - **Eye Stalks watch the player in the Origami town (NIIQ).** The 13 Eye Stalks of Gadolinium were plain paper balls in Origami. They are folded eyes now: purple paper stem with a leaf cup, a faceted white paper ball, a folded teal or pink iris that follows the player, a pleated eyelid that blinks, and a slow sway. Same spots as in the Current look. Art Deco and Low-poly are unchanged. See `GADOLINIUM.md`. The town's ready-made pictures were made again; the fields did not change.

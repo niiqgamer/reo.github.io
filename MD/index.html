@@ -1344,25 +1344,80 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 .cap-bar span{position:relative;display:block;text-align:center;font-size:11px;line-height:20px;font-weight:700;text-shadow:0 1px 1px #000}
 
 /* ---- world map ---- */
-.wm-chart{position:relative;height:400px;border-radius:14px;background:radial-gradient(70% 90% at 30% 20%,rgba(110,125,230,.18),transparent),linear-gradient(#0e1658,#0a1042);border:1px solid rgba(124,136,216,.3);overflow:hidden}
-.wm-lines{position:absolute;inset:0;width:100%;height:100%}
-.wm-lines line{stroke:rgba(170,180,240,.3);stroke-width:1.6;stroke-dasharray:4 3;vector-effect:non-scaling-stroke}
-.wm-lines line.on{stroke:#9fb0ff;stroke-dasharray:none;stroke-width:2.6}
-.wm-lines.wp{display:none}.P .wm-lines.wl{display:none}.P .wm-lines.wp{display:block}
-.wm-node{position:absolute;left:var(--lx);top:var(--ly);transform:translate(-50%,-50%);width:122px;display:grid;grid-template-columns:38px 1fr;column-gap:7px;align-items:center;text-align:left;padding:6px 8px 8px 6px;border-radius:13px;border:1.5px solid rgba(150,165,240,.5);background:rgba(14,20,76,.96);color:#eef0ff;cursor:pointer;font:inherit;box-shadow:0 4px 14px rgba(0,0,30,.5)}
-.wm-node:hover{border-color:#cfd6ff}
-.wm-th{grid-row:1/3;width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--c0),var(--c1) 55%,var(--c2));box-shadow:inset 0 0 0 1px rgba(255,255,255,.45)}
-.wm-node b{font-size:12px;line-height:1.15;font-weight:700;overflow:hidden;text-overflow:ellipsis}
-.wm-node small{font-size:10px;color:#aab4ea;line-height:1.1}
-.wm-node em{position:absolute;right:8px;bottom:-9px;font-style:normal;font-size:10px;font-weight:800;padding:1px 8px;border-radius:9px;white-space:nowrap}
-.wm-cost{background:#e0b04a;color:#3a2a06}.wm-here{background:#3fd6a8;color:#06382a}.wm-lock{background:#5a5f78;color:#fff;padding:2px 7px !important}
-.wm-lock svg{width:11px;height:11px;stroke:#fff;fill:none;stroke-width:2.4;display:block}
-.wm-node.lock{filter:grayscale(.85) brightness(.75)}
-.wm-node.here{box-shadow:0 0 0 3px rgba(63,214,168,.5),0 4px 14px rgba(0,0,30,.5)}
-.wm-node.sel{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.55),0 4px 14px rgba(0,0,30,.5)}
+/* v28m: the painted World Map (wmPic), shared by the tablet and the old window */
+.wm-pic{position:relative;aspect-ratio:3/2;border-radius:16px;overflow:hidden;background:#1a1440;user-select:none;-webkit-user-select:none}
+.wm-pic img,.wm-pic>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.wm-pic img{pointer-events:none}
+.wm-a{fill:#fff;fill-opacity:0;stroke:#fff;stroke-opacity:0;stroke-width:4;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill-opacity .15s,stroke-opacity .15s}
+@media (hover:hover){.wm-a:hover{fill-opacity:.12;stroke-opacity:.55}}
+.wm-a.sel{fill-opacity:.08;stroke:#ffe08a;stroke-opacity:1;stroke-width:3;filter:drop-shadow(0 0 10px #ffcf5a)}
+.wm-n{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:1px;width:max-content;max-width:176px;padding:4px 10px 5px;border-radius:11px;border:1.5px solid rgba(255,255,255,.28);background:rgba(16,12,46,.8);color:#fff;font:inherit;line-height:1.15;text-align:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,20,.45)}
+.wm-n b{font-size:12.5px;font-weight:700;text-wrap:balance}
+.wm-n small,.win.lt .wm-n small{display:flex;align-items:center;gap:3px;font-size:11px;font-weight:600;color:#cfd3ff}
+.wm-n svg{width:11px;height:11px;stroke:#ffd27a;fill:none;stroke-width:2.6}
+.wm-n:hover{border-color:#fff}.wm-n.sel{border-color:#ffe08a;background:#fff3cf;color:#3a2a10;z-index:2}.wm-n.sel small,.win.lt .wm-n.sel small{color:#7a5a1c}.wm-n.sel svg{stroke:#a86a10}
+.wm-n:focus-visible{outline:3px solid #7fd4ff;outline-offset:2px}
+.wm-pin{position:absolute;left:50%;bottom:100%;width:20px;height:20px;margin:0 0 7px -10px;border-radius:50% 50% 50% 0;rotate:-45deg;background:#2fd6a0;border:2.5px solid #fff;box-shadow:-2px 3px 6px rgba(0,0,20,.5);animation:wmPin 1.3s ease-in-out infinite}
+.wm-pin::after{content:"";position:absolute;inset:4px;border-radius:50%;background:#fff}
+@keyframes wmPin{50%{transform:translate(4px,-4px)}}
+@media (prefers-reduced-motion:reduce){.wm-pin{animation:none}}
+.wm-scroll{overflow-x:auto;border-radius:16px}
+.win.lt .mi-foot{background:linear-gradient(transparent,var(--w-bg,#e6e4e0) 14px)}.win.lt .mi-foot small{color:var(--w-ink,inherit)}
+/* the World Map tablet: same frame and size as My Tablet, its own page */
+#tabDev.map #tabCus{display:none}
+#tabDev.map .tab-logo{background:radial-gradient(circle at 34% 30%,#c9f4ff,#4aa8e8 45%,#2a4fa8 82%)}
+#tabDev.map .tab-logo::after{border-color:#bfe9ff;border-top-color:transparent}
+#tabDev.map #tabTabs{--ti:var(--tt);--ti2:var(--tt);--tl:color-mix(in srgb,var(--tt),transparent 70%);align-items:center;height:38px;padding:0 14px;border-radius:13px;background:var(--tb)}
+#tabDev.map #tabPm{order:1;margin-left:4px;width:40px;height:40px;border-radius:50%;box-shadow:0 3px 0 var(--tbs)}#tabDev.map #tabX{order:2}
+.wmt{flex:1;min-width:0;container-type:size;display:flex;gap:14px}
+.wmt-l{flex:none;width:min(100cqw - 356px,(100cqh - 64px)*1.5);display:flex;flex-direction:column;gap:10px}
+.wmt-l .wm-pic{flex:none;border-radius:20px;box-shadow:0 4px 0 rgba(20,14,50,.25),0 0 0 2px rgba(255,255,255,.25)}
+.wmt-f{flex:1;min-height:0;max-height:64px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.wmt-f div{min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;padding:4px 8px;border-radius:14px;background:#fffaf5;box-shadow:0 3px 0 rgba(20,14,50,.25);text-align:center;line-height:1.2}
+.wmt-f span{font-size:11.5px;color:var(--ti2)}.wmt-f b{font-size:14px;font-weight:800;color:var(--ti)}
+.wmt-c{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px;padding:14px 14px 12px;border-radius:24px;background:linear-gradient(#fffaf5,#f9efe7);box-shadow:0 4px 0 rgba(20,14,50,.25),inset 0 1px 0 #fff;--wc:#fff}
+.wmt-t h2{margin:0;font-size:20px;font-weight:800;line-height:1.2;color:var(--ti)}.wmt-t small{font-size:12.5px;color:var(--ti2)}
+.wmt-tabs{flex:none;display:flex;gap:4px;padding:3px;border-radius:13px;background:#efe5ea}
+.wmt-tabs button{flex:1 1 auto;height:32px;padding:0 5px;border:0;border-radius:10px;background:none;color:#5d5072;font:inherit;font-size:12.5px;font-weight:700;white-space:nowrap;cursor:pointer}
+.wmt-tabs button.on{background:var(--tp);color:#fff;box-shadow:0 2px 0 #3d3060}
+.wmt-b .qs.act{color:var(--w-blue)}.wmt-b .rows{margin:0;gap:4px}.wmt-b .win.lt .qrow{margin:0;padding-top:4px;padding-bottom:4px}.wmt-q{overflow:hidden}
+.wmt-b{flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:contain;margin:0 -4px;padding:2px 4px;--fu:0px;--fd:0px;-webkit-mask:linear-gradient(transparent,#000 var(--fu),#000 calc(100% - var(--fd)),transparent);mask:linear-gradient(transparent,#000 var(--fu),#000 calc(100% - var(--fd)),transparent)}
+.wmt-b.up{--fu:26px}.wmt-b.dn{--fd:26px}
+.wmt-m{display:flex;align-items:center;gap:10px;width:100%;margin-bottom:7px;padding:6px 10px 6px 6px;border:0;border-radius:15px;background:var(--wc);box-shadow:inset 0 0 0 1px var(--tl);color:var(--ti);font:inherit;text-align:left;cursor:pointer}
+.wmt-m:hover{box-shadow:inset 0 0 0 1.5px var(--tp)}
+.wmt-m.boss{box-shadow:inset 0 0 0 2px #e0a83a}
+.wmt-mi{flex:none;width:62px;height:62px;border-radius:12px;background:radial-gradient(circle at 50% 40%,#e9defa,#cdbde8)}.wmt-mi img{width:100%;height:100%;padding:3px;object-fit:contain;display:block}
+.wmt-mt{min-width:0;display:flex;flex-direction:column;gap:3px}.wmt-mt>b{font-size:14.5px;font-weight:800;line-height:1.2}
+.wmt-tags{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font-size:11.5px;font-weight:700}.wmt-tags i{font-style:normal;padding:1px 7px;border-radius:8px}
+.wmt-tags .lv{background:#6c5b92;color:#fff}.wmt-tags .ag{background:#fde3e6;color:#b52f42}.wmt-tags .bs{background:#f6d58a;color:#5a3a06}
+.wmt-tags .em{display:flex;align-items:center;gap:4px;color:var(--ti);box-shadow:inset 0 0 0 1.5px var(--ec)}.wmt-tags .em::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ec)}
+.wmt-mt small{font-size:12px;color:var(--ti2)}.wmt-mt u{text-decoration:none;font-weight:700;color:var(--ti)}
+.wmt-note{margin:6px 2px 0;font-size:11.5px;line-height:1.45;color:var(--ti2)}
+.wmt-pick{display:flex;gap:8px}
+.wmt-pick button{flex:1;max-width:80px;height:58px;padding:4px;border:0;border-radius:13px;background:radial-gradient(circle at 50% 40%,#efe7fa,#dccfee);opacity:.72;cursor:pointer}.wmt-pick img{width:100%;height:100%;object-fit:contain;display:block}
+.wmt-pick button:hover{opacity:1}.wmt-pick button.on{opacity:1;box-shadow:0 0 0 2.5px var(--tp)}.wmt-pick .boss{box-shadow:inset 0 0 0 2px #e0a83a}
+.wmt-h{margin:10px 2px 6px;font-size:13px;color:var(--ti2)}.wmt-h b{font-size:14px;font-weight:800;color:var(--ti)}
+.wmt-rows{display:flex;flex-direction:column;gap:3px}
+.wmt-r1{display:flex;align-items:center;gap:8px;min-height:34px;padding:2px 11px 2px 7px;border-radius:11px;background:var(--wc);box-shadow:inset 0 0 0 1px var(--tl);font-size:13px;color:var(--ti)}
+.wmt-r1 .ii-ic{flex:none;width:28px;height:28px}.wmt-r1 .ii-ic>*{width:100%;height:100%;object-fit:contain;display:block}
+.wmt-r1 b{flex:1;min-width:0;font-weight:600;line-height:1.2}.wmt-r1 em{font-style:normal;font-weight:800;white-space:nowrap}.wmt-r1 em small{font-size:12px;font-weight:600;color:var(--ti2)}
+.wmt-r1 i{font-style:normal;font-size:10.5px;font-weight:800;padding:1px 6px;border-radius:7px;background:#f6e3b4;color:#6b4708;white-space:nowrap}
+.wmt-rows.ore em{width:58px;text-align:right}.wmt-r1.hd{min-height:22px;background:none;box-shadow:none;font-size:11.5px;color:var(--ti2)}.wmt-r1.hd b,.wmt-r1.hd em{font-weight:700}
+.wmt-desc{margin:2px 2px 0;font-size:13.5px;line-height:1.6;color:var(--ti)}
+.wmt-links{display:flex;flex-direction:column;gap:6px}
+.wmt-links button{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:40px;padding:4px 12px;border:0;border-radius:12px;background:var(--wc);box-shadow:inset 0 0 0 1px var(--tl);color:var(--ti);font:inherit;font-size:13px;text-align:left;cursor:pointer}.wmt-links button:hover{box-shadow:inset 0 0 0 1.5px var(--tp)}.wmt-links b{font-weight:700}.wmt-links small{color:var(--ti2);white-space:nowrap}
+.tb-btn.wmt-go{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:100%;height:44px;font-size:14.5px;line-height:1.2;white-space:normal}.wmt-go small{font-size:11.5px;font-weight:600}
+.wmt-go.tb-btn:disabled{background:#e6dcea;color:#5d5072;box-shadow:none;cursor:default}#tabDev.dim .wmt-go.tb-btn:disabled{background:#413e57;color:#d5cee8;box-shadow:none}
+@container (max-height:540px){.wmt-r1{min-height:27px;padding-top:1px;padding-bottom:1px}.wmt-r1 .ii-ic{width:24px;height:24px}.wmt-m{margin-bottom:5px;padding:4px 10px 4px 5px}.wmt-mi{width:54px;height:54px}.wmt-mt{gap:2px}.wmt-pick button{height:50px}.wmt-h{margin:7px 2px 4px}.wmt-c{padding:11px 14px;gap:8px}.wmt-tabs button{height:30px}}
+@container (max-height:470px){.wmt-l{width:min(100cqw - 356px,(100cqh - 54px)*1.5);gap:8px}.wmt-c{gap:7px;padding:10px 12px}.wmt-t{display:flex;align-items:baseline;gap:8px}.wmt-t h2{font-size:17px}.tb-btn.wmt-go{height:40px}.wmt-rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}.wm-n{padding:2px 7px 3px;max-width:124px}.wm-n b{font-size:11px}.wm-n small{font-size:10px}}
+#tabDev.dim .wmt-c{background:linear-gradient(#2f2d40,#282636);box-shadow:0 4px 0 rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06);--wc:#36344a}
+#tabDev.dim .wmt-f div{background:#2f2d40;box-shadow:0 3px 0 rgba(0,0,0,.3)}
+#tabDev.dim .wmt-tabs{background:#3a3850}#tabDev.dim .wmt-tabs button{color:#cfc8e2}#tabDev.dim .wmt-tabs button.on{background:#7562bd;color:#fff;box-shadow:0 2px 0 #2a2140}
+#tabDev.dim .wmt-mi,#tabDev.dim .wmt-pick button{background:radial-gradient(circle at 50% 40%,#5d5680,#423d5e)}
+#tabDev.dim .wmt-tags .ag{background:#5a2f3c;color:#ffb3bd}#tabDev.dim .wmt-r1 i{background:#55452a;color:#ffdc94}
 .wm-note{margin:10px 2px 0}
-.P .wm-chart{height:500px}
-.P .wm-node{left:var(--px);top:var(--py)}
+.P .wm-pic{width:570px}.L.ph .win[data-w=worldmap]{--wiw:490px}.L.ph .wm-pic{width:min(100%,calc((var(--sh) - 102px)*1.5));margin:0 auto}
+.P .wm-n,.L.ph .wm-n{padding:2px 7px 3px;max-width:116px}.P .wm-n b,.L.ph .wm-n b{font-size:11px}.L.ph .wm-n small{font-size:10px}
 .mi-head{display:flex;gap:10px;align-items:center;margin-bottom:8px}
 .mi-th{width:44px;height:44px;border-radius:12px;flex:none;background:linear-gradient(135deg,var(--c0),var(--c1) 55%,var(--c2));box-shadow:inset 0 0 0 1px rgba(255,255,255,.45)}
 .mi-head small{display:block;color:var(--ink2);font-size:11.5px}
@@ -1373,9 +1428,6 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 .mi-foot{position:sticky;bottom:0;display:flex;flex-direction:column;gap:4px;margin-top:10px;padding-top:12px;background:linear-gradient(transparent,rgba(6,10,52,.96) 32%)}
 .mi-tp{width:100%;height:42px;font-size:14px}
 .mi-foot small{text-align:center;color:var(--ink2);font-size:11.5px}
-.mi-lock{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;padding:24px 12px;border-radius:12px;background:rgba(255,255,255,.05);color:var(--ink2)}
-.mi-lock svg{width:30px;height:30px;stroke:var(--pv2);fill:none;stroke-width:1.8}
-.mi-lock b{color:var(--ink)}
 .m-dot{width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c);flex:none}
 .el{--ec:#ccc;display:inline-block;margin-left:4px;font-size:11px;font-weight:700;color:var(--ec);padding:0 7px;border-radius:8px;border:1px solid var(--ec)}
 .boss-card{padding:10px;border-radius:12px;background:rgba(210,42,90,.1);border:1px solid rgba(255,150,176,.4);margin-bottom:8px}
@@ -1397,9 +1449,6 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 .win[data-w=inv]{--wih:556px}
 .inv-fix .ii{aspect-ratio:1/.86}
 .P .inv-fix .ii{aspect-ratio:1}
-.wm-node{width:138px}.P .wm-node{width:152px}   /* v28a: four columns in landscape, room for the links between them */
-.wm-node b{overflow:visible;text-overflow:clip;white-space:normal}
-.mi-th.lock{background:linear-gradient(135deg,#5a5f78,#8a8fa8)}
 
 #wins .wn{letter-spacing:0;font-size:9.5px}
 #wins .wn b{overflow:visible;text-overflow:clip}
@@ -2367,10 +2416,7 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 .win.lt .soon-banner{background:var(--w-warn-bg);border:1px dashed var(--w-warn-line);color:var(--w-warn-ink)}
 .win.lt .et-soon{background:var(--w-warn-bg);color:var(--w-warn-ink);border:1px solid var(--w-warn-line)}
 .win.lt .soon-banner span,.win.lt .soon-banner b{color:var(--w-warn-ink)}
-.win.lt .wm-chart{border-radius:12px;border:1px solid var(--w-line)}
 .win.lt .wm-note{color:var(--w-ink2)}
-.win.lt .wm-chart,.win.lt .wm-chart b,.win.lt .wm-chart p{color:#eef0ff}   /* the World Map chart stays a dark star chart in both modes */
-.win.lt .wm-chart small{color:#a5aac8}
 .win.lt .stat{background:var(--w-card);border:1px solid var(--w-line);color:var(--w-ink)}
 .win.lt .isum-it{background:var(--w-card);border:1px solid var(--w-line)}
 .win.lt .isum-it b{text-shadow:none;color:var(--w-ink)}
@@ -3915,9 +3961,20 @@ D2.en.iset_auto_d="Same switch as in Settings > Other.";D2.th.iset_auto_d="ส�
 D2.en.wm_here="You are here";D2.th.wm_here="คุณอยู่ที่นี่";
 D2.en.wm_locked="Not visited yet";D2.th.wm_locked="ยังไม่เคยไป";
 D2.en.wm_safe="Safe zone";D2.th.wm_safe="เขตปลอดภัย";
-D2.en.wm_unknown="Unknown area";D2.th.wm_unknown="พื้นที่ที่ยังไม่รู้จัก";
-D2.en.wm_unknown_d="Visit this map once to see its info and teleport here.";D2.th.wm_unknown_d="ไปที่แมพนี้สักครั้งเพื่อดูข้อมูลและวาปมาได้";
+
+D2.en.wm_unknown_d="Visit this map once to teleport here.";D2.th.wm_unknown_d="ไปที่แมพนี้สักครั้งก่อน จึงจะวาปมาได้";
 D2.en.wm_cost_note="Teleport costs {n} Bytes per map you pass. You can only teleport to maps you have visited.";D2.th.wm_cost_note="วาปคิด {n} Byte ต่อแมพที่ผ่าน และวาปได้เฉพาะแมพที่เคยไปแล้ว";
+/* v28m World Map tablet */
+D2.en.wm_town="Town";D2.th.wm_town="เมือง";
+D2.en.wmt_mon="Monsters";D2.th.wmt_mon="มอนสเตอร์";
+D2.en.wmt_drop="Drops";D2.th.wmt_drop="ของดรอป";
+D2.en.wmt_ore="Ores";D2.th.wmt_ore="แร่ที่ขุดได้";
+D2.en.wmt_info="Info";D2.th.wmt_info="ข้อมูล";
+D2.en.wmt_quest="Quests";D2.th.wmt_quest="เควสต์";
+D2.en.wmt_shard="Shard";D2.th.wmt_shard="เศษแร่";
+D2.en.wmt_full="Full ore";D2.th.wmt_full="แร่เต็ม";
+D2.en.wmt_free="None";D2.th.wmt_free="ไม่มี";
+D2.en.wmt_see_drop="See drops";D2.th.wmt_see_drop="ดูของดรอป";
 D2.en.mt_info="Map Info";D2.th.mt_info="ข้อมูลแมพ";
 D2.en.mt_mon="Monster";D2.th.mt_mon="มอนสเตอร์";
 D2.en.mt_boss="Boss";D2.th.mt_boss="บอส";
@@ -3935,7 +3992,7 @@ D2.en.mi_el="Element";D2.th.mi_el="ธาตุ";
 D2.en.mi_none_mon="No monsters here.";D2.th.mi_none_mon="ไม่มีมอนสเตอร์ที่นี่";
 D2.en.mi_none_boss="No boss on this map.";D2.th.mi_none_boss="แมพนี้ไม่มีบอส";
 D2.en.mi_none_q="No quests for this map.";D2.th.mi_none_q="แมพนี้ไม่มีเควสต์";
-D2.en.mi_elite_note="★ Elite (one per type): HP ×5, EXP ×5, 35% Elite Core.";D2.th.mi_elite_note="★ Elite (ชนิดละ 1 ตัว): HP ×5, EXP ×5, Elite Core 35%";
+D2.en.mi_elite_note="★ Elite (2 per type): HP ×5, EXP ×5, 35% Elite Core.";D2.th.mi_elite_note="★ Elite (ชนิดละ 2 ตัว): HP ×5, EXP ×5, Elite Core 35%";
 D2.en.mi_respawn="Respawn";D2.th.mi_respawn="เกิดใหม่";
 D2.en.mi_boss_rew="Rewards";D2.th.mi_boss_rew="รางวัล";
 D2.en.mi_gear2="Equipment pieces";D2.th.mi_gear2="ชิ้นอุปกรณ์";
@@ -4817,8 +4874,7 @@ D.jp={
   "wm_here":"現在地",
   "wm_locked":"未訪問",
   "wm_safe":"安全地帯",
-  "wm_unknown":"未知の地域",
-  "wm_unknown_d":"このマップを一度訪れると情報が見られ、ここへテレポートできます。",
+  "wm_unknown_d":"一度訪れるとテレポートできるようになります。",
   "wm_cost_note":"テレポートは通過するマップごとに {n} バイトかかります。訪れたことのあるマップにのみテレポートできます。",
   "mt_info":"マップ情報",
   "mt_mon":"モンスター",
@@ -4837,7 +4893,7 @@ D.jp={
   "mi_none_mon":"ここにはモンスターがいません。",
   "mi_none_boss":"このマップにボスはいません。",
   "mi_none_q":"このマップのクエストはありません。",
-  "mi_elite_note":"★ エリート（種類ごとに1体）：HP ×5、EXP ×5、エリートの核 35%。",
+  "mi_elite_note":"★ エリート（種類ごとに2体）：HP ×5、EXP ×5、エリートの核 35%。",
   "mi_respawn":"リスポーン",
   "mi_boss_rew":"報酬",
   "mi_gear2":"装備品",
@@ -5422,6 +5478,7 @@ Object.assign(D.jp,{
  msk_halflife:"半減期の衝撃波",
  msk_gammaslam:"ガンマスラム",
  msk_crystalrain:"結晶の雨",
+ wm_town:"町",wmt_mon:"モンスター",wmt_drop:"ドロップ",wmt_ore:"鉱石",wmt_info:"情報",wmt_quest:"クエスト",wmt_shard:"かけら",wmt_full:"鉱石",wmt_free:"なし",wmt_see_drop:"ドロップを見る",
  mi_dig_h:"AI-Droidの採掘",
  mi_dig:"1マス掘るごとの確率です。1マスで出るのは1個までです。かけら10個はAIドロイドで鉱石1個になります。",
  mon_mirelite:"マイアライト",
@@ -5815,7 +5872,7 @@ const AUD=(()=>{
     L.g.gain.cancelScheduledValues(ctx.currentTime);L.g.gain.setTargetAtTime(0,ctx.currentTime,.04);L.src.stop(ctx.currentTime+.25);L.src=null;L.vol=-1}}
   function apply(){if(!ctx)return;if(S.sound===false)sfxG.gain.value=0;else sfxG.gain.value=.5;nextT=ctx.currentTime+.1}
   for(const ev of ["pointerdown","keydown","touchstart"])addEventListener(ev,ensure,{passive:true});
-  document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("button,.mb,.slot,.ii,.wm-node"))sfx("click")},true);
+  document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("button,.mb,.slot,.ii"))sfx("click")},true);
   addEventListener("visibilitychange",()=>{if(!ctx)return;if(document.hidden)endLoops(true);else nextT=ctx.currentTime+.1});
   return {ensure,sfx,loop,get loops(){return Object.fromEntries(Object.entries(LOOPS).map(([k,L])=>[k,L.src?L.g.gain.value:null]))},setMap,setBoss,apply,stats,get state(){return ctx?ctx.state:"none"},get track(){return trackName}};
 })();
@@ -16285,7 +16342,7 @@ const WIN={
 const NAVSET=[["char","user"],["status","bars"],["inv","bag"],["skill","star"],["quest","scroll"],["social","users"]];
 const WSLOT=[{k:"A",el:"win",b:"winB",t:"winT",n:"winNav",h:"winH",x:"winX"},{k:"B",el:"winS",b:"winSB",t:"winST",n:"winSNav",h:"winSH",x:"winSX"},{k:"C",el:"winD",b:"winDB",t:"winDT",n:"winDNav",h:"winDH",x:"winDX"}];
 let winSide=null,winDet=null,_wkey={A:"",B:"",C:""},_wsig={},ptrDown=false,_wwT=0;
-let mapSel=null,mapTab="info",shopTab="sc",setTab="gfx",socTab="friends",frArm=null;
+let mapSel=null,mapTab="mon",shopTab="sc",setTab="gfx",socTab="friends",frArm=null;
 const slotWin=k=>k==="A"?winId:k==="B"?winSide:winDet;
 const WTITLES={skill:"w_skill",skinfo:"w_skinfo",itemdet:"w_itemdet",idlesum:"w_idlesum",idleset:"w_idleset",worldmap:"w_worldmap",mapinfo:"w_mapinfo"};
 const winTitle=id=>t(WTITLES[id]||"m_"+id);
@@ -16342,7 +16399,7 @@ function winSig(id){
     case "idleset":return [S.vip,S.arch,lang,cur.id,basicLv(),isTab,JSON.stringify(isPick)].join("|");
     case "skinfo":return skSel+"|"+(skSel?skLearned(skSel):0)+"|"+S.arch+"|"+lang+"|"+_pdKey;
     case "itemdet":{const e=detEntry();return e?[e.id,e.ref,e.qty,S.inv.refine_ore,JSON.stringify(e.roll)].join("|"):"x"}
-    case "worldmap":case "mapinfo":return [S.sc,cur.id,Object.keys(S.visited).join(),mapSel,mapTab,player.dead?1:0,S.log&&0].join("|");
+    case "worldmap":case "mapinfo":return [S.sc,cur.id,Object.keys(S.visited).join(),mapSel,mapTab,wmMon,player.dead?1:0,lang,S.lv,cpV(),JSON.stringify(S.q)].join("|");
     default:return "";
   }}catch(e){return ""}
 }
@@ -16352,8 +16409,9 @@ function drawSlot(sl,id,portrait){
   const key=id+"|"+(id==="char"?charView:id==="itemdet"?(cosSel?"c:"+cosSel:eqSel||invSel||""):id==="skinfo"?skSel:id==="mapinfo"?mapSel+"|"+mapTab:id==="idleset"?isTab+"|"+(isPick?isPick.g+isPick.i:""):""),top=B.scrollTop;
   const lt=LIGHT_W.has(id);el.classList.toggle("lt",lt);   // v19.2: light windows with an icon in the title
   $("#"+sl.t).innerHTML=(lt&&W_IC[id]?`<i class="wt-ic">${svg(W_IC[id])}</i>`:"")+esc(winTitle(id));
-  if(_wkey[sl.k]===key)setHTML(B,WIN[id]());else B.innerHTML=WIN[id]();B.scrollTop=_wkey[sl.k]===key?top:0;_wkey[sl.k]=key;   // a new page starts at the top, the same page keeps its place
+  const same=_wkey[sl.k]===key;if(same)setHTML(B,WIN[id]());else B.innerHTML=WIN[id]();B.scrollTop=same?top:0;_wkey[sl.k]=key;   // a new page starts at the top, the same page keeps its place
   $("#"+sl.n).classList.add("hidden");
+  if(id==="worldmap"&&!same){const w=B.querySelector(".wm-scroll");w.scrollLeft=WM[cur.id].p[0]/WM_W*w.scrollWidth-w.clientWidth/2}   // v28m: portrait shows a part of the picture, start at the character
   _wsig[sl.k]=winSig(id);
 }
 /* v23i (test): in landscape the menu windows open on a tablet that swings up, with their own layout (UI-UX.md §32):
@@ -16374,7 +16432,8 @@ const tbIcon=k=>{const e=TB_IC[k];return e?`<svg class="tbi tbi-${k==="idleset"?
 const TAB_KEYS=new Set([...MENU.map(m=>m[0]),"idleset"]);
 let tabOn=false,tabDropping=false,_tabKeep=null;
 const useTab=()=>stage.classList.contains("L")&&!stage.classList.contains("ph");   // v24c: phones (small landscape) keep the old windows
-const tabWant=()=>!!winId&&TAB_KEYS.has(winId)&&useTab();
+const tabWant=()=>!!winId&&(TAB_KEYS.has(winId)||winId==="worldmap")&&useTab();
+let tabMapOn=false;   // v28m: the World Map tablet is up instead of My Tablet (same frame and size, no menu tabs)
 const tbName=k=>t(k==="char"?"m_charstat":k==="idleset"?"w_idleset":"m_"+k);
 /* tablet colours: frame and screen, each a plain colour and a pattern (S.tabSkin) */
 const TB_FC={lilac:["#c9b9ea","#9482c6"],mint:["#a8e3cf","#5fae94"],peach:["#f7c6a8","#d48d66"],sky:["#a9d3f5","#5f97c9"],rose:["#f3b3c8","#c9708f"],lemon:["#f3e39a","#c4a83f"],graphite:["#6a6f7e","#3c3f4c"]};
@@ -16408,6 +16467,8 @@ $("#tabSkin").addEventListener("click",e=>{e.stopPropagation();const pb=e.target
 $("#tabDev").addEventListener("click",()=>{if(!$("#tabSkin").classList.contains("hidden")){$("#tabSkin").classList.add("hidden");$("#tabCus").classList.remove("on")}});
 let _tabTH="";
 function tabHead(){
+  if(winId==="worldmap"){   // v28m: the World Map tablet has a title, the money and the light / dim and close buttons, nothing else
+    $("#tabTitle").textContent=t("w_worldmap");const h=tbCur();if(h!==_tabTH){_tabTH=h;$("#tabTabs").innerHTML=h}$("#tabPm").title=t("tb_pm_t");return}
   $("#tabTitle").textContent=t("tab_title");
   const th=TAB_LIST().map(([k,ic])=>`<button class="tab-t${winId===k?" on":""}" data-w="${k}" title="${tbName(k)}" aria-label="${tbName(k)}" style="${TB_IC[k]?"--ac:"+TB_IC[k][0]:""}">${tbIcon(k)||svg(ic)}</button>`).join("");
   if(th!==_tabTH){_tabTH=th;$("#tabTabs").innerHTML=th}   // v24c: rebuilt only when it changes, so live updates do not restart the icon motion
@@ -16419,6 +16480,7 @@ function tabMount(on,quiet){
   const scr=$("#tabScr");   // v24c: lowering keeps the page out of the document; the next lift puts it back and only patches what changed
   if(!on){_tabKeep=document.createDocumentFragment();while(scr.firstChild)_tabKeep.appendChild(scr.firstChild)}else if(_tabKeep){scr.appendChild(_tabKeep);_tabKeep=null}
   $("#ui").classList.toggle("tab-up",on);
+  tabMapOn=on&&winId==="worldmap";dev.classList.toggle("map",tabMapOn);
   dev.classList.toggle("hidden",!on);wins.classList.toggle("tablet",on);wins.classList.remove("closing");dev.classList.remove("lift","drop");
   $("#tabSkin").classList.add("hidden");$("#tabCus").classList.remove("on");
   if(on){
@@ -16590,6 +16652,10 @@ const TB_PAGE={
 };
 function tabRender(){
   tabHead();
+  if(winId==="worldmap"){
+    const scr=$("#tabScr"),html=wmTablet(),old=scr.querySelector(".wmt-b"),p=old&&old.dataset.p;
+    if(_tabKey==="worldmap"&&scr.firstChild)setHTML(scr,html);else scr.innerHTML=html;
+    const nb=scr.querySelector(".wmt-b");if(nb.dataset.p!==p)nb.scrollTop=0;wmFade(nb);_tabKey="worldmap";_tabSig=tabSig();return}
   const scr=$("#tabScr"),old=scr.querySelector(".tb-body"),key=winId+"|"+(winId==="inv"?invTab:""),top=old&&_tabKey===key?old.scrollTop:0;
   if(TAB_KEYS.has(winId))tabLast=winId==="status"?"char":winId;
   const own=TB_PAGE[winId==="status"?"char":winId],[strip,body,foot]=own?own():["",WIN[winId](),""];
@@ -16603,6 +16669,9 @@ function tabRender(){
   if(_tabKey===key&&scr.firstChild)setHTML(scr,html);else scr.innerHTML=html;   // v23j: the same page is patched in place (live HP / EXP updates no longer rebuild it)
   const nb=scr.querySelector(".tb-body");if(nb)nb.scrollTop=top;_tabKey=key;_tabSig=tabSig();dmgPrev();
 }
+/* a page that is longer than its card fades out at the edge where there is more to swipe (no scroll bar, UI-UX.md §33) */
+function wmFade(b){b.classList.toggle("up",b.scrollTop>4);b.classList.toggle("dn",b.scrollTop+b.clientHeight<b.scrollHeight-4)}
+$("#tabScr").addEventListener("scroll",e=>{if(e.target.classList&&e.target.classList.contains("wmt-b"))wmFade(e.target)},true);
 $("#tabScr").addEventListener("click",winClick);
 $("#uiPop").addEventListener("click",e=>{if(e.target===e.currentTarget){popOpen(null);return}winClick(e)});   // a tap beside the pop-up closes it
 $("#tabScr").addEventListener("click",e=>{if(e.target.closest("[data-act=tbx]"))closeSlot("C")});
@@ -16612,6 +16681,7 @@ function renderWin(){
   if(winDet&&!detOk())winDet=null;
   if(uiPop&&winId!==uiPopW)popOpen(null);
   if(!winId&&tabOn){tabDrop();return}
+  if(tabOn&&tabWant()&&tabMapOn!==(winId==="worldmap"))tabMount(false);   // v28m: from one tablet to the other: that one is put away, the new one is lifted
   if(tabWant()!==tabOn)tabMount(tabWant());
   if(tabOn){wins.classList.remove("pair","three","hidden");tabRender();return}
   if(!winId){winSide=winDet=null;wins.classList.add("hidden");for(const sl of WSLOT)$("#"+sl.el).classList.add("hidden");return}
@@ -16663,8 +16733,25 @@ addEventListener("pointerup",()=>{ptrDown=false},true);addEventListener("pointer
 for(const sl of WSLOT)$("#"+sl.x).addEventListener("click",()=>closeSlot(sl.k));
 
 /* ================= World Map: connected maps, teleport with Bytes, and per-map info ================= */
-const WM={town:{lx:37.3,ly:63,px:28,py:56},field1:{lx:37.3,ly:37,px:28,py:40},field2:{lx:37.3,ly:11,px:28,py:24},field3:{lx:62.7,ly:11,px:28,py:7},mire:{lx:88,ly:11,px:72,py:7},highland:{lx:88,ly:37,px:72,py:24},geo:{lx:12,ly:63,px:72,py:56},abyss:{lx:12,ly:37,px:72,py:40},ruins:{lx:37.3,ly:88,px:28,py:73},ashfall:{lx:62.7,ly:88,px:72,py:73},hollow:{lx:88,ly:88,px:72,py:90}};   // v28a: 11 maps, 4 columns (landscape) or 2 columns (portrait)
-const WM_LINKS=[];for(const a in WM)for(const b of NEIGH[a])if(!WM_LINKS.some(l=>l[0]===b&&l[1]===a))WM_LINKS.push([a,b]);
+/* v28m (NIIQ): the World Map is a painted picture (images/maps/worldmap.webp, 1536 x 1024, made from WORLDMAP-no-name.png).
+   p = where the name sits, a = the outline of the map's land; both in pixels of the picture. The names are live text, so they follow the language. */
+const WM_W=1536,WM_H=1024;
+const WM={
+ town:{p:[628,612],a:[[372,480],[450,425],[600,395],[760,405],[872,440],[925,520],[895,600],[780,655],[620,690],[480,655],[395,600]]},
+ field1:{p:[622,318],a:[[462,262],[590,212],[700,200],[830,222],[950,290],[968,340],[890,395],[780,388],[660,405],[540,408],[445,400],[425,350]]},
+ field2:{p:[545,134],a:[[318,152],[420,85],[520,62],[640,72],[716,104],[728,156],[655,170],[600,204],[560,240],[470,240],[390,210],[330,192]]},
+ field3:{p:[912,150],a:[[742,112],[830,62],[910,40],[1010,58],[1108,85],[1130,130],[1100,212],[1030,236],[930,228],[830,224],[752,206],[736,160]]},
+ mire:{p:[1312,160],a:[[1148,92],[1230,55],[1360,48],[1450,88],[1518,140],[1526,215],[1440,266],[1330,252],[1220,234],[1124,206],[1140,150]]},
+ highland:{p:[1268,392],a:[[925,335],[1040,275],[1200,240],[1380,266],[1490,300],[1526,350],[1526,500],[1440,552],[1280,540],[1190,498],[1080,500],[1006,440],[918,392]]},
+ geo:{p:[180,566],a:[[10,440],[60,398],[150,388],[290,420],[362,452],[345,535],[392,575],[330,640],[250,690],[120,692],[10,650]]},
+ abyss:{p:[216,318],a:[[14,205],[110,165],[230,170],[330,168],[418,222],[436,290],[415,348],[330,392],[240,424],[120,396],[12,358],[8,280]]},
+ ruins:{p:[430,884],a:[[132,792],[220,702],[330,660],[480,660],[636,730],[684,790],[660,895],[540,940],[380,946],[220,922],[128,870]]},
+ ashfall:{p:[922,888],a:[[704,862],[760,742],[860,680],[1010,680],[1096,740],[1118,855],[1090,950],[960,986],[800,990],[694,960]]},
+ hollow:{p:[1332,886],a:[[1138,860],[1160,732],[1270,642],[1400,612],[1524,652],[1526,915],[1440,960],[1320,992],[1200,962]]}};
+/* the outline as a soft closed curve (Catmull-Rom) */
+const wmPath=L=>{const n=L.length,q=i=>L[(i+n)%n],r=v=>Math.round(v);let d=`M${L[0]}`;for(let i=0;i<n;i++){const a=q(i-1),b=q(i),c=q(i+1),e=q(i+2);d+=`C${r(b[0]+(c[0]-a[0])/6)} ${r(b[1]+(c[1]-a[1])/6)} ${r(c[0]-(e[0]-b[0])/6)} ${r(c[1]-(e[1]-b[1])/6)} ${c[0]} ${c[1]}`}return d+"Z"};
+for(const id in WM)WM[id].d=wmPath(WM[id].a);
+const WM_IMG="images/maps/worldmap.webp";
 const TP_COST=150;   // Bytes per map you pass
 function mapDist(a,b){if(a===b)return 0;const q=[[a,0]],seen=new Set([a]);while(q.length){const [m,d]=q.shift();for(const n of NEIGH[m]||[]){if(n===b)return d+1;if(!seen.has(n)){seen.add(n);q.push([n,d+1])}}}return 99}
 const tpCost=id=>TP_COST*mapDist(cur.id,id);
@@ -16692,28 +16779,66 @@ function doTeleport(id){
   const [ax,ay]=tpArrive(id);closeWin();
   setTimeout(()=>{goMap(id,ax,ay);setTimeout(()=>toast(fmt("tp_done",{c:num(c)}),true),420)},250);save();
 }
-WIN.worldmap=()=>{
-  const nodes=Object.keys(WM).map(id=>{
-    const m=MAPS[id],vis=!!S.visited[id],here=cur.id===id,sel=mapSel===id,[c0,c1,c2]=mapCols(id),w=WM[id];
-    const tag=here?`<em class="wm-here">${t("wm_here")}</em>`:vis?`<em class="wm-cost">${num(tpCost(id))} ${t("cur_sc")}</em>`:`<em class="wm-lock">${svg("lock")}</em>`;
-    return `<button class="wm-node ${vis?"vis":"lock"}${here?" here":""}${sel?" sel":""}" style="--lx:${w.lx}%;--ly:${w.ly}%;--px:${w.px}%;--py:${w.py}%;--c0:${c0};--c1:${c1};--c2:${c2}" data-act="wmsel" data-m="${id}">
-      <span class="wm-th"></span><b>${vis?t(m.nameK):"???"}</b><small>${vis?(m.rec?fmt("rec",{n:num(m.rec)}):t("wm_safe")):t("wm_locked")}</small>${tag}</button>`;
-  }).join("");
-  const line=(a,b,p)=>`<line x1="${WM[a][p+"x"]}" y1="${WM[a][p+"y"]}" x2="${WM[b][p+"x"]}" y2="${WM[b][p+"y"]}" class="${S.visited[a]&&S.visited[b]?"on":""}"/>`;
-  return `<div class="wm-chart"><svg class="wm-lines wl" viewBox="0 0 100 100" preserveAspectRatio="none">${WM_LINKS.map(([a,b])=>line(a,b,"l")).join("")}</svg><svg class="wm-lines wp" viewBox="0 0 100 100" preserveAspectRatio="none">${WM_LINKS.map(([a,b])=>line(a,b,"p")).join("")}</svg>${nodes}</div>
-   <p class="muted wm-note">${fmt("wm_cost_note",{n:TP_COST})}</p>`;
+const mapLvs=id=>{const l=mapMons(id).map(k=>MON[k].lv);return l.length?`Lv ${Math.min(...l)}–${Math.max(...l)}`:""};
+/* the picture with its eleven places: every land is one big tap area, the name plate is a real button (keyboard, screen readers) */
+function wmPic(sel){
+  const ids=Object.keys(WM),land=id=>`<path class="wm-a${sel===id?" sel":""}" d="${WM[id].d}" data-act="wmsel" data-m="${id}"><title>${esc(t(MAPS[id].nameK))}</title></path>`;
+  const tag=id=>{const vis=!!S.visited[id],here=cur.id===id,[x,y]=WM[id].p;
+    return `<button class="wm-n${sel===id?" sel":""}${here?" here":""}${vis?"":" lock"}" style="left:${(x/WM_W*100).toFixed(2)}%;top:${(y/WM_H*100).toFixed(2)}%" data-act="wmsel" data-m="${id}"${sel===id?' aria-current="true"':""}>${here?`<i class="wm-pin" title="${t("wm_here")}"></i>`:""}<b>${t(MAPS[id].nameK)}</b><small>${vis?"":svg("lock")}${mapLvs(id)||t("wm_town")}</small></button>`};
+  return `<div class="wm-pic"><img src="${WM_IMG}" alt="" draggable="false" decoding="async"><svg viewBox="0 0 ${WM_W} ${WM_H}" preserveAspectRatio="none">${ids.map(land).join("")}</svg>${ids.map(tag).join("")}</div>`;
+}
+WIN.worldmap=()=>`<div class="wm-scroll">${wmPic(mapSel)}</div><p class="muted wm-note">${fmt("wm_cost_note",{n:TP_COST})}</p>`;
+/* may the character teleport there now, and if not, why */
+function tpState(id){
+  const vis=!!S.visited[id],here=cur.id===id,cost=tpCost(id),gk=gateCheck(id);
+  return {here,cost,can:vis&&!here&&S.sc>=cost&&!player.dead&&gk.ok,why:!vis?t("wm_unknown_d"):here?"":!gk.ok?fmt("gate_short",{l:gk.lv,c:num(gk.cp)}):S.sc<cost?fmt("tp_need",{c:num(cost)}):""};
+}
+/* ---------- the World Map tablet (v28m, NIIQ): its own tablet, no menu tabs. Picture and facts on the left, the chosen map on the right (UI-UX.md §34) ---------- */
+let wmMon=null;   // the monster picked on the Drops page
+const WMT_TABS=id=>mapMons(id).length?["mon","drop","ore","info","quest"]:["info","quest"];
+const wmtTab=id=>{const L=WMT_TABS(id),k=mapTab==="boss"?"mon":mapTab;return L.includes(k)?k:L[0]};
+const monImg=k=>`<img src="images/monsters/${k}.png" alt="" draggable="false" decoding="async">`;
+const pct=v=>+(+v).toFixed(2)+"%";
+const WMT={
+ mon:id=>mapMons(id).concat(mapBoss(id)).map(k=>{const d=MON[k],el=REOC.MONC[k].elem;
+   return `<button class="wmt-m${d.boss?" boss":""}" data-act="wmmon" data-k="${k}" title="${esc(t("wmt_see_drop"))}"><span class="wmt-mi">${monImg(k)}</span><span class="wmt-mt"><b>${t(d.nameK)}</b><span class="wmt-tags"><i class="lv">Lv ${d.lv}</i><i class="em" style="--ec:${ELC[el]||"#ccc"}">${t("el_"+el)}</i>${d.boss?`<i class="bs">${t("mt_boss")}</i>`:d.aggr?`<i class="ag">${t("mi_aggr")}</i>`:""}</span><small>HP <u>${num(d.hp)}</u> · EXP <u>${num(d.exp[0])}</u> · <u>${num(d.sc[0])}–${num(d.sc[1])}</u> ${t("cur_sc")}</small></span></button>`}).join("")
+   +`<p class="wmt-note">${t("mi_elite_note")}</p>`,
+ drop:id=>{const L=mapMons(id).concat(mapBoss(id)),k=L.includes(wmMon)?wmMon:L[0],d=MON[k];
+   const row=(ic,n,v,el)=>`<div class="wmt-r1"><span class="ii-ic">${ic}</span><b>${n}</b>${el?`<i>★ ${t("elite")}</i>`:""}<em>${v}</em></div>`,q=(mn,mx)=>mx>1?`<small>×${mn===mx?mn:mn+"–"+mx}</small> `:"";
+   const rows=d.boss
+     ?[[d.heart||"mat_gheart",1,1],...(LOOT[k]||[]).map(([i,,mn,mx])=>[i,mn,mx]),["mat_core",3,3],["mat_ore",5,5],["refine_ore",2,4]].map(([i,mn,mx])=>row(itemArt(i),itemName(i),`×${mn===mx?mn:mn+"–"+mx}`)).join("")+row(itemArt(gearId("fighter","weapon",tierOf(d.lv),5,0)),t("mi_gear2"),"×2")
+     :lootInfo(k).map(([i,ch,mn,mx,el])=>row(itemArt(i),itemName(i),q(mn,mx)+pct(ch*100),el)).join("")+row(itemArt("refine_ore"),itemName("refine_ore"),pct((REFINE_CH[k]||.02)*100))+row(itemArt(gearId("fighter","weapon",tierOf(d.lv),1,0)),t("mi_gear_h"),"3%");
+   return `<div class="wmt-pick">${L.map(x=>`<button class="${x===k?"on":""}${MON[x].boss?" boss":""}" data-act="wmmon" data-k="${x}" aria-label="${esc(t(MON[x].nameK))}">${monImg(x)}</button>`).join("")}</div><div class="wmt-h"><b>${t(d.nameK)}</b> Lv ${d.lv}</div><div class="wmt-rows">${rows}</div>`},
+ ore:id=>{const D=Object.entries(DIG[id]||{});
+   return `<div class="wmt-rows ore"><div class="wmt-r1 hd"><b>${t("mi_dig_h")}</b><em>${t("wmt_shard")}</em><em>${t("wmt_full")}</em></div>${D.map(([k,p])=>`<div class="wmt-r1"><span class="ii-ic">${itemArt(k)}</span><b>${itemName(k)}</b>${Array.isArray(p)?`<em>${pct(p[0])}</em><em>${pct(p[1])}</em>`:`<em>–</em><em>${pct(p)}</em>`}</div>`).join("")}</div><p class="wmt-note">${t("mi_dig")}</p>`},
+ info:id=>`<p class="wmt-desc">${t("mapd_"+id)}</p><div class="wmt-h"><b>${t("mi_links")}</b></div><div class="wmt-links">${(NEIGH[id]||[]).map(n=>`<button data-act="wmsel" data-m="${n}"><b>${t(MAPS[n].nameK)}</b><small>${mapLvs(n)||t("wm_town")}</small></button>`).join("")}</div>${mapMons(id).length?`<p class="wmt-note">${fmt("mi_gear",{l:gearTierOf("fighter",Math.max(...mapMons(id).map(k=>MON[k].lv))),a:3,b:12})}</p>`:""}<p class="wmt-note">${fmt("wm_cost_note",{n:TP_COST})}</p>`,
+ quest:id=>`<div class="win lt tb-embed wmt-q">${mapQuests(id)}</div>`
 };
+function wmTablet(){
+  const id=MAPS[mapSel]?mapSel:(mapSel=cur.id),m=MAPS[id],tb=wmtTab(id),T=tpState(id),g=GATE[id],bs=mapBoss(id);
+  const fact=(l,v)=>`<div><span>${l}</span><b>${v}</b></div>`;
+  return `<div class="wmt"><div class="wmt-l">${wmPic(id)}<div class="wmt-f">${fact(t("mi_lv"),mapLvs(id)||"–")}${fact(t("mi_rec"),m.rec?num(m.rec):t("wm_safe"))}${fact(t("mi_req"),g?`Lv ${g.lv}+ · CP ${num(g.cp)}+`:t("wmt_free"))}${fact(t("mt_boss"),bs.length?bs.map(k=>t(MON[k].nameK)).join(", "):"–")}</div></div>
+   <section class="wmt-c"><div class="wmt-t"><h2>${t(m.nameK)}</h2><small>${t(m.subK)}</small></div>
+    <div class="wmt-tabs" role="tablist">${WMT_TABS(id).map(k=>`<button class="${tb===k?"on":""}" role="tab" aria-selected="${tb===k}" data-act="maptab" data-v="${k}">${t("wmt_"+k)}</button>`).join("")}</div>
+    <div class="wmt-b" data-p="${id+tb+(tb==="drop"?wmMon:"")}">${WMT[tb](id)}</div>
+    <button class="tb-btn pri wmt-go" data-act="tp" data-m="${id}"${T.can?"":" disabled"}>${T.here?t("wm_here"):fmt("tp_btn",{c:num(T.cost)})}${T.why?`<small>${T.why}</small>`:""}</button></section></div>`;
+}
+/* quests of a map: rows with their state or an Accept button */
+function mapQuests(id){
+  const ids=Object.keys(QD).filter(q=>QD[q].qmap===id||(id==="town"&&QD[q].type==="main"));
+  return ids.length?`<div class="rows">${ids.map(q=>{const d=QD[q],st=S.q[q];
+      const act=st&&st.s==="active",done=st&&st.s==="done"||doneToday(q);
+      return `<div class="row qrow" style="--qc:${QCOL[d.type]}"><span class="qbar"></span><div class="grow"><b>${t(d.titleK)}</b> <small style="display:inline;color:${QCOL[d.type]}">${t("qt_"+d.type)}${d.rep?" · "+t("q_repeat"):""}</small><small>${act?objText(q):done?t(d.rep?"q_today":"mi_q_done"):fmtObjPreview(q)}</small></div>${act||done?`<span class="qs ${done?"done":"act"}">${t(done?(d.rep?"q_today":"mi_q_done"):"mi_q_act")}</span>`:`<button class="btn sm pri" data-act="accept" data-q="${q}">${t("q_accept")}</button>`}</div>`}).join("")}</div>`:`<p class="muted">${t("mi_none_q")}</p>`;
+}
 WIN.mapinfo=()=>{
   const id=mapSel;if(!id||!MAPS[id])return "";
-  const vis=!!S.visited[id],m=MAPS[id],[c0,c1,c2]=mapCols(id),here=cur.id===id,cost=tpCost(id);
-  const head=`<div class="mi-head"><span class="mi-th${vis?"":" lock"}" style="--c0:${c0};--c1:${c1};--c2:${c2}"></span><div><b>${vis?t(m.nameK):"???"}</b><small>${vis?t(m.subK):t("wm_locked")}</small></div></div>`;
-  const gk=gateCheck(id);let can=vis&&!here&&S.sc>=cost&&!player.dead&&gk.ok,why=!vis?t("wm_locked"):here?t("tp_here"):!gk.ok?fmt("gate_short",{l:gk.lv,c:num(gk.cp)}):S.sc<cost?fmt("tp_need",{c:num(cost)}):"";
-  const foot=`<div class="mi-foot"><button class="btn pri mi-tp" data-act="tp" data-m="${id}" ${can?"":"disabled"}>${here?t("wm_here"):fmt("tp_btn",{c:num(cost)})}</button>${why&&!here?`<small>${why}</small>`:""}</div>`;
-  if(!vis)return head+`<div class="mi-lock">${svg("lock")}<b>${t("wm_unknown")}</b><span>${t("wm_unknown_d")}</span></div>`+foot;
-  const tabs=`<div class="seg mi-tabs">${[["info","mt_info"],["mon","mt_mon"],["boss","mt_boss"],["drop","mt_drop"],["quest","mt_quest"]].map(([k,n])=>`<button class="${mapTab===k?"on":""}" data-act="maptab" data-v="${k}">${t(n)}</button>`).join("")}</div>`;
+  const m=MAPS[id],[c0,c1,c2]=mapCols(id),T=tpState(id);
+  const head=`<div class="mi-head"><span class="mi-th" style="--c0:${c0};--c1:${c1};--c2:${c2}"></span><div><b>${t(m.nameK)}</b><small>${t(m.subK)}</small></div></div>`;
+  const foot=`<div class="mi-foot"><button class="btn pri mi-tp" data-act="tp" data-m="${id}" ${T.can?"":"disabled"}>${T.here?t("wm_here"):fmt("tp_btn",{c:num(T.cost)})}</button>${T.why?`<small>${T.why}</small>`:""}</div>`;
+  const tabs=`<div class="seg mi-tabs">${[["info","mt_info"],["mon","mt_mon"],["boss","mt_boss"],["drop","mt_drop"],["quest","mt_quest"]].map(([k,n])=>`<button class="${(mapTab==="ore"?"drop":mapTab)===k?"on":""}" data-act="maptab" data-v="${k}">${t(n)}</button>`).join("")}</div>`;
   const mons=mapMons(id),bs=mapBoss(id);let body="";
   if(mapTab==="info"){
-    const lvs=mons.map(k=>MON[k].lv),links=(NEIGH[id]||[]).map(n=>S.visited[n]?t(MAPS[n].nameK):"???").join(" · ");
+    const lvs=mons.map(k=>MON[k].lv),links=(NEIGH[id]||[]).map(n=>t(MAPS[n].nameK)).join(" · ");
     body=`<p class="mi-desc">${t("mapd_"+id)}</p><div class="kvs">
       <div class="kv"><span>${t("mi_rec")}</span><b>${m.rec?num(m.rec):t("wm_safe")}</b></div>
       ${GATE[id]?`<div class="kv"><span>${t("mi_req")}</span><b>Lv ${GATE[id].lv}+ · CP ${num(GATE[id].cp)}+</b></div>`:""}
@@ -16728,16 +16853,13 @@ WIN.mapinfo=()=>{
       <div class="kvs"><div class="kv"><span>HP</span><b>${num(d.hp)}</b></div><div class="kv"><span>${t("mi_el")}</span><b>${elChip(pr.elem)}</b></div><div class="kv"><span>EXP</span><b>${num(d.exp[0])} / ${num(d.exp[1])}</b></div><div class="kv"><span>${t("cur_sc")}</span><b>${num(d.sc[0])}–${num(d.sc[1])}</b></div><div class="kv"><span>${t("mi_respawn")}</span><b>120 s</b></div></div>
       <p class="mi-desc">${t("mi_mech_"+k)}</p>
       <div class="w-sec">${t("mi_boss_rew")}</div><div class="dropl">${[[d.heart||"mat_gheart","1"],...(LOOT[k]||[]).map(([id,ch,mn,mx])=>[id,mn===mx?"×"+mn:`×${mn}–${mx}`]),["mat_core","×3"],["mat_ore","×5"],["refine_ore","×2–4"]].map(([id,q])=>`<div class="drop"><span class="ii-ic">${itemArt(id)}</span><b>${itemName(id)}</b><em>${q}</em></div>`).join("")}<div class="drop"><span class="ii-ic">${itemArt(gearId("fighter","weapon",tierOf(d.lv),5,0))}</span><b>${t("mi_gear2")}</b><em>×2</em></div></div></div>`}).join(""):`<p class="muted">${t("mi_none_boss")}</p>`;
-  }else if(mapTab==="drop"){
+  }else if(mapTab==="drop"||mapTab==="ore"){
     const maxLv=mons.length?Math.max(...mons.map(k=>MON[k].lv)):0;
     body=mons.length?mons.map(k=>`<div class="w-sec sub2">${t(MON[k].nameK)} <span class="muted">Lv ${MON[k].lv}</span></div><div class="dropl">${lootInfo(k).map(([id,ch,mn,mx,el])=>`<div class="drop"><span class="ii-ic">${itemArt(id)}</span><b>${itemName(id)}</b><em>${el?t("elite")+" ":""}${+(ch*100).toFixed(1)}%${mx>1?` · ×${mn}–${mx}`:""}</em></div>`).join("")}<div class="drop"><span class="ii-ic">${itemArt("refine_ore")}</span><b>${itemName("refine_ore")}</b><em>${Math.round((REFINE_CH[k]||.02)*100)}%</em></div></div>`).join("")
       +`<div class="w-sec sub2">${t("mi_dig_h")}</div><div class="dropl">${digList(id).map(([k,p])=>`<div class="drop"><span class="ii-ic">${itemArt(k)}</span><b>${itemName(k)}</b><em>${p}%</em></div>`).join("")}</div><p class="muted">${t("mi_dig")}</p>`
       +`<div class="w-sec sub2">${t("mi_gear_h")}</div><p class="muted">${fmt("mi_gear",{l:gearTierOf("fighter",maxLv),a:3,b:12})}</p>`:`<p class="muted">${t("mi_none_mon")}</p>`;
   }else{
-    const ids=Object.keys(QD).filter(q=>QD[q].qmap===id||(id==="town"&&QD[q].type==="main"));
-    body=ids.length?`<div class="rows">${ids.map(q=>{const d=QD[q],st=S.q[q];
-      const act=st&&st.s==="active",done=st&&st.s==="done"||doneToday(q);
-      return `<div class="row qrow" style="--qc:${QCOL[d.type]}"><span class="qbar"></span><div class="grow"><b>${t(d.titleK)}</b> <small style="display:inline;color:${QCOL[d.type]}">${t("qt_"+d.type)}${d.rep?" · "+t("q_repeat"):""}</small><small>${act?objText(q):done?t(d.rep?"q_today":"mi_q_done"):fmtObjPreview(q)}</small></div>${act||done?`<span class="qs ${done?"done":"act"}">${t(done?(d.rep?"q_today":"mi_q_done"):"mi_q_act")}</span>`:`<button class="btn sm pri" data-act="accept" data-q="${q}">${t("q_accept")}</button>`}</div>`}).join("")}</div>`:`<p class="muted">${t("mi_none_q")}</p>`;
+    body=mapQuests(id);
   }
   return head+tabs+`<div class="mi-body">${body}</div>`+foot;
 };
@@ -17104,7 +17226,8 @@ function winClick(e){if(_lpEat){_lpEat=false;return}const b=e.target.closest("[d
   else if(a==="settab"){setTab=b.dataset.v;renderWin()}
   else if(a==="idleAgain"){closeWin();$("#idleBtn").click()}
   else if(a==="idleClose")closeWin()
-  else if(a==="wmsel"){mapSel=b.dataset.m;mapTab="info";winSide="mapinfo";renderWin()}
+  else if(a==="wmsel"){mapSel=b.dataset.m;if(!tabOn){mapTab="info";winSide="mapinfo"}renderWin()}   // v28m: the World Map tablet keeps the open page, so maps can be compared
+  else if(a==="wmmon"){wmMon=b.dataset.k;mapTab="drop";renderWin()}
   else if(a==="maptab"){mapTab=b.dataset.v;renderWin()}
   else if(a==="tp")doTeleport(b.dataset.m)
   else if(a==="title"){AUD.sfx("click");popOpen("title")}
@@ -17478,7 +17601,7 @@ $("#pad").addEventListener("animationend",e=>{if(e.target!==e.currentTarget)retu
   else if(e.animationName==="padUp")setTimeout(()=>p.classList.remove("lift"),700)});
 $("#mmWorld").addEventListener("click",()=>{if(winId==="worldmap")closeWin();else openWin("worldmap")});
 $("#menuTog").addEventListener("click",()=>{if(stage.classList.contains("ph")){S.menuHide=!S.menuHide;applyMenuState(true);save();return}   // v24c: phones lift / lower the REO Pad
-  if(tabOn&&winId&&!tabDropping)closeWin();else openWin(TAB_KEYS.has(tabLast)?tabLast:"char")});
+  if(tabOn&&winId&&!tabDropping&&!tabMapOn)closeWin();else openWin(TAB_KEYS.has(tabLast)?tabLast:"char")});
 
 /* ---- closing the game: save state, and remember when idle was left running ---- */
 function onLeave(){
