@@ -16,7 +16,7 @@ Byte and Token were renamed in v24k (NIIQ): Scandium → **Byte**, Yttrium → *
 ### Byte (B)
 - Main currency from monster kills, quests and selling to NPCs.
 - **Every monster drops Bytes (v24k, NIIQ):** a normal monster drops **Level × rand(1, 2)**, an **Elite Level × rand(3, 5)** (the Elite's Level, which is the kind's Level + 2). Bosses drop like an Elite (their own Level × rand(3, 5)). The multiplier is a random real number in the range and the result is rounded (`byteDrop`, `BYTE_R` in `index.html`). Examples: Lumite Lv 1 drops 1–2, an Elite Lumite (Lv 3) 9–15, Gadolith Lv 20 60–100, Magma Gatekeeper Lv 55 165–275. The party size bonus still multiplies it. `MON[k].sc` is now worked out from the Level (the normal range; bosses the Elite range) and feeds the Map Info, the hunt-quest rewards (kills × average × 1.6) and the Idle / offline estimate.
-- Spent on NPC shops and fees (e.g. refine fees, teleports, repairs, job change fees if any).
+- Spent on NPC shops and fees (e.g. refine fees: 50% of the sell price per attempt, about 2.3 million Bytes for a Legendary Lv 50 piece from +0 to +20 (v28p, `ITEMS.md` §3); teleports, repairs, job change fees if any).
 - Can be traded between players.
 
 ### Token (T)

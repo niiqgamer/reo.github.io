@@ -76,7 +76,7 @@ Every building airlock is connected to the main walkway with a modular alloy pat
 |---|---|---|---|
 | `lumi` | Guide Lumi / ผู้นำทาง ลูมิ | (26, 21) | Starter quest giver |
 | `bors` | Bors the Merchant / พ่อค้าบอร์ส | (31, 18) | Gives potions, shop |
-| `veyra` | Captain Veyra / กัปตันเวย์รา | (19, 26) | Combat and idle tips |
+| `veyra` | Captain Veyra / กัปตันเวย์รา | (19, 26) | Refines equipment, the only place (v28p, `ITEMS.md` §3) |
 | `helper` | Archetype Helper Sera / ผู้แนะแนวอาร์คีไทป์ เซร่า | (28, 27) | Explains the 4 archetypes; Archetype Trial at Job Lv 10 |
 
 NPCs turn to face the player when within 3.5 tiles. Click an NPC → walk to an adjacent tile → open dialog on arrival. **v25q:** the town NPCs are painted (`modular/npc/`, `GADOLINIUM.md` §2); a new NPC needs a transparent full-body painting there, cut with `modular/npc/slice-npc.js`. **v27h:** all monsters are painted and animated too (`modular/monsters/`, `MONSTER-ART.md`); a new monster needs a painting that looks right, cut with `modular/slice-monsters.js`.
@@ -221,7 +221,7 @@ Points are spent in the **Skills Tree** window (`UI-UX.md` §26): one tab for th
 
 1. ✅ **Field maps 01–03** with monsters, Elites and the Gadolith boss
 2. ◐ **Job system:** Archetype Trial done (v5.1); the 16 classes and 32 jobs are still open (`JOBS.md`)
-3. ✅ **Inventory and equipment** (14 positions / 12 gear types, compare, multi-sell, refine)
+3. ✅ **Inventory and equipment** (14 positions / 12 gear types, compare, multi-sell, refine to +20 at Captain Veyra)
 4. **Party and guild** with real networking
 5. ✅ **Path to the Geosyncline and Road to the Ruins** (v19): gated by Lv and CP, aggressive monsters with skills
 5b. ✅ **Ashfall Ruins** (v22): past the Ruins (Lv 40+ / CP 6,000+), ranged and magic monsters, boss Magma Gatekeeper (`FIELD-ASHFALL.md`)

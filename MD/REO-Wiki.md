@@ -427,12 +427,12 @@ Beginner มีสกิลเดียวคือ **Basic Skill** 10 เลเ
 |---|---|
 | Guide Lumi | ให้เควสต์เปิดเรื่อง |
 | Bors the Merchant | ขายยาและของใช้ (Byte) |
-| Captain Veyra | เคล็ดลับการต่อสู้ · เควสต์ข้าง |
+| Captain Veyra | ตีบวกอุปกรณ์ (ที่เดียวในเกม) · เควสต์ข้าง |
 | Archetype Helper Sera | สอน Archetype · ให้ Archetype Trial |
 
 วงออร่าสีบนพื้นรอบ NPC คือเขตที่ยืนหรือเดินทับไม่ได้
 
-NPC ตีบวก/การ์ด และผู้ดูแลดันเจี้ยนรายวัน: *Coming Soon*
+NPC การ์ด และผู้ดูแลดันเจี้ยนรายวัน: *Coming Soon*
 
 ### วาร์ป
 - เปิดแผนที่โลกด้วยปุ่ม M หรือปุ่มลูกโลกที่มินิแมพ · จอแนวนอนเปิดเป็นแท็บเล็ตแยก
@@ -619,14 +619,14 @@ Lv 20 · Earth · HP 8,000 · ATK 58 · Hard DEF 25% · MDEF 20% · โจมต
 | ![mat_halfglyph](images/items/mat_halfglyph.svg) | **Half-Life Glyph** อักขระครึ่งชีวิต | อักขระที่จางหายไปครึ่งหนึ่งทุกคืน | 115 Byte | Half-Life Magus |
 | ![mat_gammacore](images/items/mat_gammacore.svg) | **Gamma Core** แกนแกมมา | หัวใจของโคลอสซัส อย่าถือไว้นาน | 130 Byte | Promethium Colossus |
 | ![mat_calheart](images/items/mat_calheart.svg) | **Caldera Heart** หัวใจปล่องภูเขาไฟ | หัวใจของแมกมา เกทคีปเปอร์ เก็บไว้ทำเควสต์ | 1,500 Byte | Magma Gatekeeper |
-| ![refine_ore](images/items/refine_ore.webp) | **Refine Ore** แร่ตีบวก | ใช้ตีบวกอุปกรณ์ สำเร็จแล้ว +1 | 120 Byte | Gadolith, มอนสเตอร์ทุกตัว (2–12%, Elite ×3) |
+| ![refine_ore](images/items/refine_ore.webp) | **Refine Ore** แร่ตีบวก | ใช้ตีบวกอุปกรณ์ที่กัปตันเวย์รา สำเร็จแล้ว +1 | 120 Byte | Gadolith, มอนสเตอร์ทุกตัว (2–12%, Elite ×3) |
 | ![mat_core](images/items/mat_core.svg) | **Elite Core** แกนอีลิท | ได้จากมอนสเตอร์ Elite | 80 Byte | Gadolith, Elite 35%, Gadolith ×3 |
 
 ### Quest item
 | | ไอเท็ม | ผล / รายละเอียด | ราคาขาย | แหล่งที่มา |
 |---|---|---|---|---|
 | ![mat_gel](images/items/mat_gel.svg) | **Lumite Gel** เจลลูไมต์ | เจลเหนียวจากลูไมต์ ใช้กับเควสต์ | 4 Byte | Lumite |
-| ![mat_ore](images/items/mat_ore.webp) | **Gadolinium Ore** แร่แกโดลิเนียม | แร่ดิบจากทุ่งคริสตัล ใช้กับเควสต์ | 15 Byte | Gadolith, มอนสเตอร์ใน Field 01 (8%), Gadolith ×5 · ขุดแร่: ทุกแมพ 7% · รวมเศษแร่ 10 ชิ้น |
+| ![mat_ore](images/items/mat_ore.webp) | **Gadolinium Ore** แร่แกโดลิเนียม | แร่ดิบจากทุ่งคริสตัล ใช้กับเควสต์ และตีบวก +4 ถึง +6 | 15 Byte | Gadolith, มอนสเตอร์ใน Field 01 (8%), Gadolith ×5 · ขุดแร่: ทุกแมพ 7% · รวมเศษแร่ 10 ชิ้น |
 | ![mat_ore_s](images/items/mat_ore_s.webp) | **Gadolinium Shard** เศษแร่แกโดลิเนียม | เศษที่แตกจากแร่แกโดลิเนียม ใช้ 10 ชิ้นรวมเป็นแร่เต็ม 1 ก้อนได้ที่ AI-Droid | ไอเท็มเควสต์ | ขุดแร่: ทุกแมพ 10% |
 | ![mat_gheart](images/items/mat_gheart.svg) | **Crystal Heart** หัวใจคริสตัล | หัวใจของกาโดลิธ เก็บไว้ทำเควสต์ | 300 Byte | Gadolith, Gadolith ×1–2 |
 
@@ -660,7 +660,23 @@ Lv 20 · Earth · HP 8,000 · ATK 58 · Hard DEF 25% · MDEF 20% · โจมต
 
 **Ability:** Lifesteal 2–5% · Thorns 5–15% · Crit damage +10–30% · Cooldown −5–15% · Damage reduction 3–8% · SP on kill +5–15
 
-**ตีบวก:** ใช้ Refine Ore 1 ชิ้น + ค่าธรรมเนียม 50% ของราคาขาย · สูงสุด +10 · +0→+3 100%, +3→+6 70%, +6→+9 40%, +9→+10 20% · แต่ละระดับ +4% สเตตัส · พลาดเสียแร่และเงิน ของไม่แตก
+**ตีบวก:** คุยกับ **Captain Veyra** ในเมือง Gadolinium (ตีได้ที่นี่ที่เดียว) ทั้งของที่สวมอยู่และในกระเป๋า · สูงสุด **+20** · แต่ละระดับ +4% สเตตัส
+
+| ตีเป็น | โอกาส | Refine Ore | แรร์เอิร์ธ ×1: อาวุธ | เกราะ | เครื่องประดับ |
+|---|---|---|---|---|---|
+| +1 +2 +3 | 100% | 1 | – | – | – |
+| +4 +5 +6 | 70% | 2 | Gadolinium | Gadolinium | Gadolinium |
+| +7 +8 +9 | 40% | 3 | Cerium | Cerium | Cerium |
+| +10 +11 | 25% | 3 | Praseodymium | Lanthanum | Cerium |
+| +12 +13 | 17% | 4 | Neodymium | Samarium | Erbium |
+| +14 +15 | 10% | 4 | Dysprosium | Holmium | Europium |
+| +16 +17 | 6% | 5 | Terbium | Ytterbium | Thulium |
+| +18 +19 | 3% | 5 | Lutetium | Lutetium | Lutetium |
+| +20 | 1% | 7 | Promethium | Promethium | Promethium |
+
+- วัตถุดิบในตารางคือจำนวนต่อการตี 1 ครั้ง ใช้แร่เต็มก้อน (เศษแร่ใช้ไม่ได้ ต้องรวมที่ AI-Droid ก่อน) บวกค่าธรรมเนียม 50% ของราคาขาย
+- อาวุธ = มือหลัก มือรอง แขน · เกราะ = ศีรษะ ใบหน้า ลำตัว ขา เท้า · เครื่องประดับ = เหนือศีรษะ ออร่า ข้อมือ นิ้ว
+- ถ้าพลาด เสียวัตถุดิบและค่าธรรมเนียม แต่ของไม่แตกและค่า + ไม่ลด
 
 **ช่องเก็บของ:** เริ่ม 100 ช่อง ขยาย +20 ต่อแพ็ก สูงสุด 500 · ร้านค้า การ์ด ตลาด: *Coming Soon*
 

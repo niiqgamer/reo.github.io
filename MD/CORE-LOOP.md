@@ -144,7 +144,7 @@ The exact formula is an open question; implement CP as a single function so it c
 
 1. Job EXP curve per tier.
 2. Is EXP from idle farming allowed, or is idle **materials only** (as step 8 suggests)?
-3. Refine: max level, success rates, failure result (no change / downgrade / break), costs.
+3. ~~Refine: max level, success rates, failure result, costs.~~ Decided in v28p: `ITEMS.md` §3.
 4. Card slots: max slots per item type; can cards be removed?
 5. Equipment options: number of lines, reroll method and cost.
 6. CP formula and weights.
