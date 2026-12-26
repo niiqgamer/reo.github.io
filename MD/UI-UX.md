@@ -492,7 +492,7 @@ The **Item Detail** window is renamed **Item Info** (Thai: ข้อมูลไ
 | **Dim** | dark grey frame `#24272e`, cards and cells `#2f333c`, light text `#e9ebf1`, lines `#474d59` |
 | **System** | Light or Dim from the device's own light/dark setting |
 
-What stays the same in both: the blue title bars and accent (`#0a6fc2`, slightly brighter `#1d7fd8` in Dim), green / red / gold buttons and pills, rarity colours, item art, and the World Map chart (a dark star chart in both modes). The Inventory well is a deeper blue in Dim (`#17518d`). The setting's description now says it changes "the panels on the main screen and the menu windows" (Thai: "เปลี่ยนทั้งแผงบนหน้าจอหลักและหน้าต่างเมนู").
+What stays the same in both: the blue title bars and accent (`#0a6fc2`, slightly brighter `#1d7fd8` in Dim), green / red / gold buttons and pills, rarity colours, item art, and the World Map picture (the same in both modes, v28m). The Inventory well is a deeper blue in Dim (`#17518d`). The setting's description now says it changes "the panels on the main screen and the menu windows" (Thai: "เปลี่ยนทั้งแผงบนหน้าจอหลักและหน้าต่างเมนู").
 
 **Shared pieces** (same look in every window):
 - **Section bars** (e.g. "Active skills", "In progress"): solid blue bar with white text; sub-sections (e.g. a map group in Quests) a darker blue.
@@ -832,7 +832,7 @@ In landscape the menu pages no longer open as separate windows. They open on one
 - **Live updates** patch the page in place (`setHTML` / `morphKids`): only changed nodes are touched, so the item under the mouse keeps its hover and tooltip while HP, SP or EXP change (before v23j the whole page was rebuilt every few ticks and icons flickered on hover). The old windows use the same patch when the same page redraws.
 - **Inventory scrolling:** the page body (`.tb-body`) is the only scroller; the item grid no longer scrolls on its own (it had a second scroll bar).
 - The hotbar stays above the dimmed backdrop, so potions and skills can be used and items or skills dragged onto it while the tablet is up.
-- Opening a non-menu window (World Map, Idle settings, Pocket Dimension…) takes the tablet away at once and uses the old window.
+- Opening a non-menu window (Pocket Dimension, tent…) takes the tablet away at once and uses the old window.
 
 ## 33. Scrolling: swipe, no scroll bars (v23j, NIIQ rule)
 
@@ -876,3 +876,17 @@ In landscape the menu pages no longer open as separate windows. They open on one
 ## v28b: combine shards window
 - `WIN.fuse` (460 × 600, opened from the AI-Droid menu): a note and **Combine all** on top, then 15 rows: shard picture, arrow, full ore picture, name, a bar with the count out of 10, full ores owned, and a **Combine ×n** button (44 px high). Kinds the player has none of are dimmed. The list is swiped like every other list.
 - **Windows stay above the status islands** (FPS, ping, online, time) on every landscape screen, not only on phones: the islands used to cover window buttons and swallow the clicks (`.L #wins`).
+
+## 34. World Map tablet (v28m, NIIQ)
+- **A tablet of its own.** In landscape the globe button and **M** lift the World Map tablet: the frame, size, lift / lower motion and colours of My Tablet (`#tabDev.map`), but no menu tabs, no character card and no palette button. The header has a blue planet, "World Map", Bytes / Tokens, light / dim and close. Opening it over My Tablet puts that one away and lifts this one (`tabMapOn`). My Tablet does not list it, and `#menuTog` always opens My Tablet, also while the World Map tablet is up.
+- **Left:** the picture (3:2, `wmPic`), then four facts of the chosen map: monster level, recommended CP, entry needs, boss. The picture is as large as the height allows, and leaves at least 342 px for the card.
+- **On the picture:** each map is one tap area (`WM[id].a`, an outline in pixels of the 1536 × 1024 picture) and a name plate (`WM[id].p`) with its levels. A lock = not visited yet. The green pin = the character. The chosen map has a gold outline and a cream plate. The character's map is chosen when the tablet opens.
+- **Right:** name, five pages, teleport button. The open page stays when another map is tapped, so maps can be compared.
+  - **Monsters:** picture, level, element, Aggressive, HP / EXP / Bytes; the boss is last, with a gold frame. A tap opens its drops.
+  - **Drops:** monster pictures on top, then every drop of the picked one with its chance (★ Elite = Elite only).
+  - **Ores:** what the AI-Droid can dig up, shard % and full ore % side by side (`DIG`).
+  - **Info:** description, connected maps (tap to go to them), gear and teleport notes. **Quests:** the quests of the map. The town has only Info and Quests.
+- **When teleporting is not possible,** the button is grey and says why.
+- **Fit:** every page of every map fits without swiping at 1280 × 720 and 1400 × 800. On lower screens (about 600 px) the card is swiped and fades out at the edge where there is more (`wmFade`); never a scroll bar (§33).
+- **Portrait and phones** (`.P`, `.ph`) keep the window with the same picture and Map Info beside it. In portrait the picture is swiped sideways and starts at the character.
+- **A new map** needs an entry in `WM` (plate and outline) and room in the picture.
