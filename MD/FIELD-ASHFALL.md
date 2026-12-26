@@ -74,7 +74,7 @@ Red circle rules as in `FIELD-RUINS.md`. `mg` = magic damage (formula above).
 | Immunities | stun and freeze (all bosses) |
 | Defeat | toast `bd_magmagk`, system chat `sb_magmagk`, orange pillar |
 
-**Drops:** Caldera Heart ×1 (quest item), Promethium / Neodymium / Samarium Ore ×2–3 each, Elite Core ×3, Gadolinium Ore ×5, Refine Ore ×2–4, 2 pieces of tier 50 gear (boss rarity table).
+**Drops:** Caldera Heart ×1 (quest item), Neodymium / Samarium Ore ×2–3 each, Promethium Ore ×1 (10%, v28o; it was ×2–3 every time, with a 120 s respawn), Elite Core ×3, Gadolinium Ore ×5, Refine Ore ×2–4, 2 pieces of tier 50 gear (boss rarity table).
 
 Boss code is now generic: per-boss `slam`, `warnK`, `enrage`, `heart`, `downK`, `sysK`, `col` in `MON`. Gadolith uses the old defaults (Crystal Slam r 3.4, ATK ×1.8, `boss_down`, `mat_gheart`).
 
@@ -83,7 +83,7 @@ Boss code is now generic: per-boss `slam`, `warnK`, `enrage`, `heart`, `downK`, 
 |---|---|---|
 | Scoria Hound | Scoria Fang 40% ×1–2 · Neodymium Shard 35% (Elite: Neodymium Ore 19.2%) · Greater Red Potion 8% | 9% |
 | Cinderbow Revenant | Revenant Ash 38% ×1–2 · Samarium Shard 30% (Elite: Samarium Ore 16%) · Ember Root 9% | 10% |
-| Pyroclast Magus | Pyroclast Glyph 34% ×1–2 · Promethium Shard 25% (Elite: Promethium Ore 12.8%) · Greater Blue Potion 8% | 11% |
+| Pyroclast Magus | Pyroclast Glyph 34% ×1–2 · Promethium Shard 3% (Elite: Promethium Ore 1.6%) · Greater Blue Potion 8% | 11% |
 
 Gear drops: standard rules, tier 40 (normal 3%, Elite 12%).
 

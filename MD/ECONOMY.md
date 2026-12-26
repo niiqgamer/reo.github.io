@@ -16,7 +16,7 @@ Byte and Token were renamed in v24k (NIIQ): Scandium → **Byte**, Yttrium → *
 ### Byte (B)
 - Main currency from monster kills, quests and selling to NPCs.
 - **Every monster drops Bytes (v24k, NIIQ):** a normal monster drops **Level × rand(1, 2)**, an **Elite Level × rand(3, 5)** (the Elite's Level, which is the kind's Level + 2). Bosses drop like an Elite (their own Level × rand(3, 5)). The multiplier is a random real number in the range and the result is rounded (`byteDrop`, `BYTE_R` in `index.html`). Examples: Lumite Lv 1 drops 1–2, an Elite Lumite (Lv 3) 9–15, Gadolith Lv 20 60–100, Magma Gatekeeper Lv 55 165–275. The party size bonus still multiplies it. `MON[k].sc` is now worked out from the Level (the normal range; bosses the Elite range) and feeds the Map Info, the hunt-quest rewards (kills × average × 1.6) and the Idle / offline estimate.
-- Spent on NPC shops and fees (e.g. refine fees, teleports, repairs, job change fees if any).
+- Spent on NPC shops and fees (e.g. refine fees: 50% of the sell price per attempt, about 2.9 million Bytes for a Legendary Lv 50 piece from +0 to +20 (v28q, `ITEMS.md` §3); teleports, repairs, job change fees if any).
 - Can be traded between players.
 
 ### Token (T)
@@ -81,4 +81,4 @@ A Ranger who learned **No Arrow** pays Bytes for every arrow shot: 20 / 16 / 12 
 ## 6. Item source: AI-Droid digging (v27d)
 **AI-Agents (v28r, VIP):** up to 3 agents dig at the same speed as the AI-Droid, so ore income can be up to 4 × the numbers below. Token sink: agent licenses, 300 and 600 Tokens (provisional, `AG_LIC`).
 
-About 800 tiles per hour with the game open, chances per map in `AI-DROID.md`. Gadolinium Ore is a quest item that cannot be sold. Expected value of the ore that can be sold, at list price, per hour, shards counted as a tenth of an ore (v28b, provisional): Field 01 1,400, Field 02 1,800, Field 03 2,400, Phosphor Mire 3,100, Magnetic Highlands 3,700, Geosyncline 4,100, Ruins 5,400, Abyssal Trench 6,000, Ashfall 6,700, Promethium Hollow 12,500 Bytes.
+About 800 tiles per hour with the game open, chances per map in `AI-DROID.md`. Gadolinium Ore is a quest item that cannot be sold. Expected value of the ore that can be sold, at list price, per hour, shards counted as a tenth of an ore (v28b, provisional): Field 01 1,400, Field 02 1,800, Field 03 2,400, Phosphor Mire 3,100, Magnetic Highlands 3,700, Geosyncline 4,100, Ruins 5,400, Abyssal Trench 6,000, Ashfall 5,800, Promethium Hollow 10,900 Bytes (the last two went down in v28o, when Promethium became the rarest).

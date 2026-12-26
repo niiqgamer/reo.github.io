@@ -59,11 +59,29 @@
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
 
 ## Changes in v28r
-- **AI-Droid card and tablet tab (NIIQ).** A small card beside the character card shows the AI-Droid, its Model Ver., progress and what it is doing; a click opens the same menu as the AI-Droid itself. My Tablet has an AI-Droid tab, the last one before Settings; the phone and portrait menus have a ninth button. `AI-DROID.md`, `UI-UX.md` §35.
+- **AI-Droid card and tablet tab (NIIQ).** A small card beside the character card shows the AI-Droid, its Model Ver., progress and what it is doing; a click opens the same menu as the AI-Droid itself. My Tablet has an AI-Droid tab, the last one before Settings; the phone and portrait menus have a ninth button. `AI-DROID.md`, `UI-UX.md` §36.
 - **It digs on its own (NIIQ).** While digging it no longer follows the player; being on the same map is enough. Changing maps stops it and brings it back.
 - **AI-Agents for VIP (NIIQ).** Agents dig on any visited field while the player is elsewhere: 1 from the start, one more license at Model Ver. 50 and one at 100. Only the AI-Droid itself is drawn.
 - **Provisional:** how the model version rises (1 point per dug tile, `20 + 6 × version` tiles each) and the license prices (300 and 600 Tokens) wait for NIIQ's numbers.
 - On landscape screens under 1,120 px wide the map name and the target panel sit 88 px from the top, clear of the card.
+
+## Changes in v28q
+- **Refine rates (NIIQ).** From +10 the chances go down and more Refine Ore is needed: +10/+11 25% → **24%** (3 → 4 ore), +12/+13 17% → **13%** (4 → 5), +14/+15 10% → **7%** (4 → 6), +16/+17 6% → **4%** (5 → 7), +18/+19 3% → **2%** (5 → 8), +20 1% (7 → **10**). +1 to +9 and the rare earths did not change. `ITEMS.md` §3.
+- **A success from +15 to +20 is announced to the server (NIIQ),** in the bar at the top and in the System chat. There is no server yet, so only the player sees it. `WORLD-MAP.md` §4.
+- Announcements show above an open tablet; they were hidden behind it.
+
+## Changes in v28p
+- **Refining only at Captain Veyra, up to +20 (NIIQ).** The Refine button is gone from Item Info. Talking to Veyra opens the new **Refine Forge**: pick a worn or bagged piece, see the chance, the stats before and after, the materials needed and owned and where to get them, and the fee. `UI-UX.md` §35.
+- **New rates and materials (NIIQ):** 100 / 70 / 40 / 25 / 17 / 10 / 6 / 3 / 1% in nine steps, with 1 to 7 Refine Ore and, from +4, one rare earth per attempt (all 15 and Gadolinium are used now). It was 1 Refine Ore up to +10 (100 / 70 / 40 / 20%). The fee did not change; a piece still never breaks or drops. `ITEMS.md` §3.
+- **New sounds:** the hammer, three successes (+1 to +9, +10 to +19, +20) and a softer failure. Combining shards keeps the old jingle (`fuseok`). `AUDIO.md` §3.
+- Veyra's name tag says REFINE; the two old tips (field monsters, auto-hunt) are gone.
+
+## Changes in v28o
+- **Promethium is the rarest rare earth (NIIQ).** Its text and price said so, but seven others were harder to get. Digging (shard / ore): Ashfall 2% / 0.2% → **0.5% / 0.05%**, Promethium Hollow 4% / 0.4% → **1.5% / 0.15%**. Monsters (shard / Elite ore): Pyroclast Magus 25% / 12.8% → **3% / 1.6%**, Promethium Colossus 35% / 19.2% → **5% / 3.2%**. Magma Gatekeeper: 2–3 ores every time → **1 ore with a 10% chance** (it respawns every 120 s).
+- The boss reward lists (World Map tablet, Map Info) show the chance of a reward that is not certain (`bossLoot`, `bossQty`). `AI-DROID.md`, `ITEMS.md` §4, `ECONOMY.md`.
+
+## Changes in v28n
+- **Refine Ore has a painted icon (NIIQ).** The code-drawn brown rock is replaced by NIIQ's painting (`images/items/refine_ore.png`), cut to `refine_ore.webp` (192 px) by `modular/slice-ores.py`; the bag, drop lists, Map Info, Monster Info and the wiki all use it. The refine rates did not change. `ITEMS.md` §3.
 
 ## Changes in v28m
 - **World Map on its own tablet (NIIQ).** The globe button or **M** lifts a separate World Map tablet, the same size as My Tablet and without the menu tabs. On it: NIIQ's painted world (`images/maps/worldmap.webp`, made from `WORLDMAP-no-name.png`) with every map as a tap area, and a card for the chosen map with its **monsters, drops and ores**, info and quests. No scroll bars. `UI-UX.md` §34, `WORLD-MAP.md` §1 and §3.

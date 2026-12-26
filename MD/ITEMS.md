@@ -129,10 +129,30 @@ Equipped gear adds to the combat stats (`REOC.derive` with `gear`). Gear counts 
 Failing requirements show ✗ in the details; the Equip button stays disabled. *(v19.4: a failed requirement shows as a red pill in Item Info, and double-click to equip shows "cannot equip".)*
 
 ### Refine (ตีบวก)
-- Costs **1 Refine Ore** and a fee of **50% of the piece's sell price** (Bytes).
-- Success chance: +1 → +3 **100%**, +3 → +6 **70%**, +6 → +9 **40%**, +9 → +10 **20%**. Maximum **+10**.
-- Failure loses the ore and the fee, but the piece stays.
+**Only at Captain Veyra (v28p, NIIQ).** Talking to Veyra in Gadolinium opens the Refine Forge (`UI-UX.md` §35). Worn pieces and pieces in the bag can both be refined there. Item Info has no Refine button any more. Maximum **+20**.
+
+| To | Chance | Refine Ore | Rare earth ×1: weapon | armour | accessory |
+|---|---|---|---|---|---|
+| +1 +2 +3 | 100% | 1 | – | – | – |
+| +4 +5 +6 | 70% | 2 | Gadolinium | Gadolinium | Gadolinium |
+| +7 +8 +9 | 40% | 3 | Cerium | Cerium | Cerium |
+| +10 +11 | 24% | 4 | Praseodymium | Lanthanum | Cerium |
+| +12 +13 | 13% | 5 | Neodymium | Samarium | Erbium |
+| +14 +15 | 7% | 6 | Dysprosium | Holmium | Europium |
+| +16 +17 | 4% | 7 | Terbium | Ytterbium | Thulium |
+| +18 +19 | 2% | 8 | Lutetium | Lutetium | Lutetium |
+| +20 | 1% | 10 | Promethium | Promethium | Promethium |
+
+- Everything in the table is **per attempt**, and only full ores count, not shards.
+- **Groups** (`REFINE_GRP`): weapon = mainhand, offhand, arm; armour = head, face, body, leg, foot; accessory = overhead, aura, wrist, finger.
+- **Fee:** 50% of the piece's sell price (Bytes), so it rises with every +.
+- **A failed attempt** costs the materials and the fee. The piece never breaks and its + never drops. There is no guarantee after many misses.
+- **Average from +0:** +9 15 attempts / 34 Refine Ore, +15 67 / 316, +19 217 / 1,466, +20 317 / 2,466 (100 Promethium for the last step alone; 37% of players still miss after 100 tries). Fees for a Legendary Lv 50 piece: about 63,000 Bytes to +9 and 2.88 million to +20.
+- **Server announcement (v28q, NIIQ):** every success from **+15** to +20 (`REFINE_ANN`) is announced as a system message: "[Player] ได้ทำการตี +15 [Item] สำเร็จแล้ว ยินดีด้วย!" (`ann_refine`, `WORLD-MAP.md` §4). Failures are not.
+- Gadolinium Ore is also a quest item (`qn_ore`): refining to +4 to +6 uses the same stock.
+- Code: `REFINE_STEPS` is the only table (chance, ores, step sizes; the window and the rate list are drawn from it), `refineNeed(piece)`, `rfHit()`.
 - Each refine level adds **+4%** to the piece's stats.
+- **Refine Ore picture (v28n, NIIQ):** a painting, `images/items/refine_ore.png`. `python3 modular/slice-ores.py` cuts it into `refine_ore.webp` (192 px, used by the game and `REO-Wiki.md`) and replaces the copy inside `wiki.html`. To change it, replace the PNG and run the script again.
 
 ## 4. Drops
 
@@ -185,14 +205,13 @@ A drop's tier = the monster's level rounded down to a multiple of 10 (v24). Arch
 - **Tabs:** Everything · Equipment · Consumable · Material · Quest. *(Superseded: see Inventory v19.2.)*
 - **Grid:** each item shows its icon, count, refine level (**+N at the top-right corner**) and star tier (★ along the bottom) with its frame colour. Refine and stars never overlap.
 - **Details:** name, rarity, class and slot, stats (equipment), requirements (✓ / ✗), sell price.
-- **Buttons:** *(v19.4: Use / Equip by double-click, Discard removed, Refine only for worn pieces — see the v19.4 section at the end.)*
+- **Buttons:** *(v19.4: Use / Equip by double-click, Discard removed; v28p: no Refine button, refining is at Captain Veyra — see §3.)*
   - **Use** (consumables).
   - **Equip** (equipment; disabled until all requirements pass). Swapping moves the old piece to the bag.
-  - **Refine** (equipment; shows how many Refine Ore you have).
   - **Sell** (price shown; quantity stepper for stacks, Max button).
   - **Discard** (two taps to confirm).
 - Quest items cannot be sold or discarded.
-- Equipped pieces are changed from the **Character** window: tap a slot to see the piece, then **Unequip** or **Refine**.
+- Equipped pieces are changed from the **Character** window: tap a slot to see the piece, then **Unequip**.
 
 ## 6. Open questions
 1. Shop stock for the new potions and herbs (only the basics are in the shop now).
@@ -256,13 +275,13 @@ The 15 rare earths (`RE15`) each have a full ore and, since v28b, a **shard** (`
 | Abyssal Trench | Trench Sentinel | Holmium | 25% | 14.4% |
 | Ashfall | Scoria Hound | Neodymium | 35% | 19.2% |
 | Ashfall | Cinderbow Revenant | Samarium | 30% | 16% |
-| Ashfall | Pyroclast Magus | Promethium | 25% | 12.8% |
+| Ashfall | Pyroclast Magus | Promethium | 3% | 1.6% |
 | Promethium Hollow | Isocrawler | Erbium | 40% | 25.6% |
 | Promethium Hollow | Half-Life Magus | Terbium | 35% | 20.8% |
-| Promethium Hollow | Promethium Colossus | Promethium | 35% | 19.2% |
+| Promethium Hollow | Promethium Colossus | Promethium | 5% | 3.2% |
 | Promethium Hollow | Promethium Colossus | Lutetium | 15% | 8% |
 
-The Magma Gatekeeper always gives 2–3 each of Promethium, Neodymium and Samarium Ore. Thulium comes from digging only. In the next table, "Dropped by" for a rare earth means the shard from the monster and the ore from its Elite.
+The Magma Gatekeeper always gives 2–3 each of Neodymium and Samarium Ore, and 1 Promethium Ore with a chance of 10% (v28o; the drop lists show the chance). Thulium comes from digging only. In the next table, "Dropped by" for a rare earth means the shard from the monster and the ore from its Elite.
 
 | ID | EN / TH | Sell | Dropped by |
 |---|---|---|---|
@@ -303,7 +322,7 @@ Window layout: `UI-UX.md` §19. Rule changes:
 - **Use / Equip by double-click** (double-tap on phones) on the Inventory cell or the Item Info icon. The Use and Equip buttons are gone.
 - **Lock** (equipment only): button under the icon in Item Info. A locked piece cannot be sold one by one or in bulk (skipped, with a toast). Stored on the piece (`lock:true`), kept when equipped or taken off.
 - **Discard is removed.** Sell replaces it. Quest items still cannot be sold.
-- **Refine** is only offered for a worn piece (Character window → Item Info → Refine). Pieces in the bag show Compare and Sell only.
+- **Refine** is not in Item Info (v28p): it is done at Captain Veyra (§3). Pieces in the bag show Compare and Sell only.
 - **Compare ON/OFF** toggle replaces the always-on comparison block of v11; when ON, unchanged stats are listed too (with `-`).
 
 ## 7. Pocket Dimension: personal storage (v20.4)
