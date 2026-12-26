@@ -1363,6 +1363,76 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 @media (prefers-reduced-motion:reduce){.wm-pin{animation:none}}
 .wm-scroll{overflow-x:auto;border-radius:16px}
 .win.lt .mi-foot{background:linear-gradient(transparent,var(--w-bg,#e6e4e0) 14px)}.win.lt .mi-foot small{color:var(--w-ink,inherit)}
+/* ================= v28p: the Refine Forge (Captain Veyra): .rf-w is the container (and the scroller on the tablet), .rf the page.
+   Narrow: one column with the gear as a strip that is swiped sideways; from 560 px two columns; from 940 px three columns ================= */
+.rf-w{--fi:#3d3354;--fi2:#75698a;--fl:#eadfd4;--fc1:#fffaf5;--fc2:#f9efe7;--fb:#fffcf9;--fk:#efe5ea;--fki:#4d3f70;--fp:#5b4a80;--ok:#2c8f5c;--mid:#b56a10;--bad:#c23a48;--fe:#eaddd6;container:rf/inline-size;color:var(--fi);line-height:1.45}
+.rf-w.dim{--fi:#ece8f6;--fi2:#aba5c1;--fl:#4a4762;--fc1:#2f2d40;--fc2:#282636;--fb:#36344a;--fk:#3d3b52;--fki:#e6dcff;--fp:#8f7bd8;--ok:#6fe0a0;--mid:#ffb45c;--bad:#ff8d9b;--fe:#4a4762}
+.rf-w.tab{container-type:size;flex:1;min-width:0;overflow:hidden auto;overscroll-behavior:contain;border-radius:24px}
+.rf,.rf *{min-width:0}.rf h3,.rf p{margin:0}.rf button{font:inherit;border:0;cursor:pointer}
+.rf{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding-bottom:5px}
+.rf-card{border-radius:20px;background:linear-gradient(var(--fc1),var(--fc2));box-shadow:0 4px 0 rgba(20,14,50,.25),inset 0 1px 0 rgba(255,255,255,.12);padding:12px}
+.win .rf-card{box-shadow:inset 0 0 0 1px var(--fl)}
+.rf-left{padding:0;overflow:hidden}
+.rf-npc{position:relative;height:120px;overflow:hidden;background:radial-gradient(circle at 26% 40%,#d98a80,#96343f 62%,#6d2430)}
+.rf-npc img{position:absolute;left:-12px;top:2px;width:200px;pointer-events:none}
+.rf-npc p{position:absolute;right:10px;top:12px;width:calc(100% - 190px);max-width:260px;padding:8px 11px;border-radius:14px 14px 14px 4px;background:#fffaf5;color:#3d3354;font-size:13.5px;line-height:1.4}
+.rf-npc b{position:absolute;right:10px;bottom:8px;padding:2px 11px;border-radius:9px;background:#3a1420;color:#ffe2c4;font-size:13px;font-weight:600}
+.rf-tabs{display:flex;gap:6px;padding:10px 12px 6px}.rf-tabs button{flex:1;height:42px;border-radius:12px;background:var(--fk);color:var(--fki);font-weight:600;font-size:14px}.rf-tabs .on{background:var(--fp);color:#fff;box-shadow:0 2px 0 rgba(20,14,50,.35)}
+.rf-w.dim .rf-tabs .on{background:#7562bd}.rf .rf-tabs .snd{flex:0 0 44px;display:grid;place-items:center}
+.rf-tabs .snd svg,#tabSnd svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.rf-grid{display:flex;gap:9px;overflow-x:auto;padding:5px 12px 13px}
+.rf .rf-it{position:relative;flex:0 0 58px;height:58px;padding:0;border:1.5px solid var(--fl);border-radius:15px;background:var(--fb);box-shadow:0 3px 0 rgba(120,90,70,.18);display:grid;place-items:center}
+.rf-it svg,.rf-it img{width:34px;height:34px;display:block;margin-top:2px}.rf-it::after{content:"";position:absolute;left:15px;right:15px;bottom:4px;height:3px;border-radius:2px;background:var(--rc)}
+.rf-it i{position:absolute;right:3px;top:2px;padding:0 3px;border-radius:5px;background:var(--fb);color:#1c62b4;font-style:normal;font-weight:700;font-size:12.5px;line-height:1.2}.rf-w.dim .rf-it i{color:#9cc8ff}
+.rf .rf-it.on{border-color:var(--fp);box-shadow:0 0 0 2px var(--fp)}
+.rf-empty{padding:16px;font-size:14px;color:var(--fi2);text-align:center}.rf-mid>.rf-empty{margin:auto}
+.rf-mid{position:relative;overflow:clip;display:flex;flex-direction:column;align-items:center;gap:10px}
+.rf-nm{text-align:center}.rf-nm h3{font-size:20px;font-weight:700;line-height:1.2}.rf-nm p{font-size:13.5px;color:var(--fi2)}
+.rf-stage{width:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}
+.rf-lv{text-align:center;line-height:1}.rf-lv b{display:block;font-size:34px;font-weight:700}.rf-lv b.mx{font-size:21px}.rf-lv small{display:block;margin-bottom:6px;font-size:13.5px;font-weight:500;color:var(--fi2)}.rf-lv.to b{color:var(--c)}
+.rf-ring{position:relative;width:var(--rs,146px);height:var(--rs,146px);border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--fe) 0)}
+.rf-ring::before{content:"";position:absolute;inset:11px;border-radius:50%;background:radial-gradient(#fff,#f7ebf0)}.rf-w.dim .rf-ring::before{background:radial-gradient(#5d5680,#423d5e)}
+.rf-ic{position:relative}.rf-ic svg,.rf-ic img{width:calc(var(--rs,146px)*.54);height:calc(var(--rs,146px)*.54);display:block}
+.rf-ham{position:absolute;right:-14px;top:-18px;width:78px;height:78px;transform-origin:88% 88%;opacity:0;z-index:2;fill:none}
+.rf-pct{text-align:center;line-height:1;color:var(--c)}.rf-pct b{font-size:46px;font-weight:800}.rf-pct span{display:block;margin-bottom:4px;font-size:14.5px;font-weight:500;color:var(--fi)}
+.rf-trk{width:100%;display:flex;gap:3px;text-align:center;font-size:12.5px;font-weight:600;letter-spacing:-.3px;color:var(--fi2)}.rf-trk .on{color:var(--c)}
+.rf-trk p{display:flex;gap:3px;margin-bottom:4px}.rf-trk u{flex:1;height:11px;border-radius:4px;background:var(--fe)}.rf-trk .d{background:var(--fp)}.rf-trk .n{background:var(--c);box-shadow:0 0 0 1px var(--fc1),0 0 0 2.5px var(--c)}
+.rf-st{width:100%;padding:7px 13px;border:1.5px solid var(--fl);border-radius:14px;background:var(--fb);font-size:14.5px;line-height:25px}
+.rf-st div{display:grid;grid-template-columns:1fr auto 66px;gap:10px}.rf-st b{font-weight:600}.rf-st em{font-style:normal;font-weight:600;color:var(--ok);text-align:right}
+.rf-res{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;justify-content:center;border-radius:inherit;text-align:center;background:color-mix(in srgb,var(--fc1) 93%,transparent);visibility:hidden;pointer-events:none}
+.rf-res div{position:sticky;top:14px;bottom:14px}.rf-res span{display:block}   /* sticky: stays in sight when a phone is scrolled down to the button */
+.rf-res b{display:block;font-size:62px;line-height:1.05;font-weight:800}.rf-res .no{font-size:42px;color:var(--bad)}.rf-res .ok{color:var(--ok)}.rf-res span{font-size:18px;font-weight:600}
+.rf-res.s0{animation:rfPop0 1.25s both}.rf-res.s1{animation:rfPop1 1.25s both}
+@keyframes rfPop0{0%{opacity:0;visibility:visible;transform:scale(.8)}14%{opacity:1;transform:scale(1.05)}22%,80%{opacity:1;transform:none}100%{opacity:0;visibility:hidden}}
+@keyframes rfPop1{0%{opacity:0;visibility:visible;transform:scale(.8)}14%{opacity:1;transform:scale(1.05)}22%,80%{opacity:1;transform:none}100%{opacity:0;visibility:hidden}}
+.rf-mid.hit .rf-ham{animation:rfHam .62s both}.rf-mid.hit .rf-ic{animation:rfShk .62s both}
+@keyframes rfHam{0%{opacity:0;transform:rotate(40deg)}15%{opacity:1;transform:rotate(46deg)}34%{transform:rotate(-24deg)}55%{transform:rotate(36deg)}76%{opacity:1;transform:rotate(-24deg)}100%{opacity:0;transform:rotate(10deg)}}
+@keyframes rfShk{0%,32%,46%,74%,90%,100%{transform:none}36%,78%{transform:scale(1.1,.86)}}
+.rf-right{display:flex;flex-direction:column;gap:9px}.rf-right h3,.rf-sh h3{font-size:17px;font-weight:700}
+.rf-m{display:grid;grid-template-columns:56px 1fr auto;gap:10px;align-items:center;padding:7px 12px 7px 7px;border:1.5px solid var(--fl);border-radius:16px;background:var(--fb)}
+.rf-m>svg,.rf-m>img,.rf-m>:first-child{width:56px;height:56px;display:block;object-fit:contain}.rf-m b{display:block;font-size:15px;font-weight:600;line-height:1.25}.rf-m small,.rf-fee small{display:block;font-size:12.5px;font-weight:500;line-height:1.35;color:var(--fi2)}
+.rf-m p{text-align:right;font-size:19px;font-weight:700;line-height:1.1;color:var(--ok);white-space:nowrap}
+.rf-m.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 9%,var(--fb))}.rf-m.no p,.rf-fee.no p{color:var(--bad)}
+.rf-fee{display:flex;align-items:center;gap:8px;padding:2px 13px 0 6px;font-size:15px}.rf-fee span{flex:1}.rf-fee p{text-align:right;font-weight:700;line-height:1.2}
+.rf-note{font-size:13.5px;line-height:1.45;color:var(--fi2)}.rf-note b{color:var(--fi);font-weight:600}
+.rf .rf-lnk{flex:none;min-height:42px;padding:0 16px;border-radius:12px;background:var(--fk);color:var(--fki);font-size:14.5px;font-weight:600}
+.rf .rf-go{flex:none;margin-top:auto;min-height:58px;padding:4px 12px;border-radius:18px;background:linear-gradient(#c9505a,#a5333f);color:#fff;font-size:19px;font-weight:700;line-height:1.15;box-shadow:0 5px 0 #6d1f2a,inset 0 1px 0 rgba(255,255,255,.35)}
+.rf-go small{display:block;font-size:13.5px;font-weight:500}.rf .rf-go:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 #6d1f2a}
+.rf .rf-go:disabled{background:#d9ccd2;color:#5d5169;box-shadow:0 4px 0 #bfb0b9;cursor:default}.rf-w.dim .rf-go:disabled{background:#45425c;color:#c9c2dc;box-shadow:0 4px 0 #1e1c2a}.rf .rf-mid.hit~.rf-right .rf-go:disabled{background:linear-gradient(#b0464f,#8f2c37);color:#fff;box-shadow:0 2px 0 #6d1f2a}
+.rf-sheet{grid-column:1/-1}.rf-sh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.rf-r{display:grid;grid-template-columns:1fr auto auto;gap:3px 14px;align-items:center;padding:5px 8px;border-top:1px solid var(--fl)}.rf-r.cur{border-radius:12px;background:var(--fk)}
+.rf-r>b{font-weight:700}.rf-r strong{font-size:19px;font-weight:700;color:var(--c)}.rf-r span{display:flex;align-items:center;gap:4px;font-size:14px}.rf-r span>:first-child:is(svg,img){flex:none;width:30px;height:30px}.rf-r em{font-style:normal;color:var(--fi2)}.rf-r div{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:2px 14px}
+@container rf (min-width:560px){.rf{grid-template-columns:minmax(0,1fr) minmax(0,290px);gap:12px}.rf-left{grid-column:1/-1;display:grid;grid-template-columns:226px 1fr;grid-template-rows:auto 1fr}.rf-npc{grid-row:1/3;height:auto;min-height:136px}.rf-npc img{left:-46px}.rf-npc p{width:104px;font-size:12.5px;padding:7px 9px}
+ .rf-r{grid-template-columns:118px 58px 70px minmax(0,1fr)}.rf-r div{grid-column:auto}}
+@container rf (min-width:940px){.rf{grid-template-columns:286px minmax(0,1fr) 316px;gap:14px}.rf-card{border-radius:24px;padding:14px 16px}.rf-left{grid-column:auto;display:flex;flex-direction:column;padding:0}.rf-npc{flex:none;height:176px;min-height:0}.rf-npc img{left:-34px;top:4px;width:226px}.rf-npc p{width:134px;font-size:13.5px}
+ .rf-tabs{flex:none;padding:12px 14px 6px}.rf-grid{display:grid;grid-template-columns:repeat(4,1fr);align-content:start;overflow:hidden auto;padding:5px 14px 14px}.rf .rf-it{height:auto;aspect-ratio:1}.rf-lv b{font-size:42px}.rf-lv b.mx{font-size:24px}.rf-trk{gap:5px}.rf-r{padding:4px 8px}
+ .rf-w.tab .rf{height:100%;grid-template-rows:minmax(0,1fr)}.rf-mid{justify-content:space-between;overflow:hidden auto}.rf-right,.rf-sheet{overflow:hidden auto}}
+@container rf (min-width:940px) and (min-height:576px){.rf-mid{--rs:204px}}
+@container rf (min-width:940px) and (max-height:575px){.rf-npc{height:132px}.rf-npc img{width:196px;left:-24px}.rf-mid{--rs:136px;gap:7px}.rf-pct b{font-size:38px}.rf-lv b{font-size:36px}.rf-st{padding:4px 12px;line-height:22px;font-size:13.5px}.rf-right{gap:7px}.rf-m{padding:4px 10px 4px 5px;grid-template-columns:48px 1fr auto}.rf-m>:first-child{width:48px;height:48px}.rf .rf-go{min-height:52px}.rf .rf-lnk{min-height:38px}}
+@media (prefers-reduced-motion:reduce){.rf-mid.hit .rf-ham,.rf-mid.hit .rf-ic{animation:none}.rf-res.s0,.rf-res.s1{animation-timing-function:steps(1)}}
+.win[data-w=refine]{--wiw:760px;--wih:680px}
+#tabSnd{display:none}#tabDev.forge #tabSnd{display:grid;order:1;margin-left:4px;width:40px;height:40px;border-radius:50%;box-shadow:0 3px 0 var(--tbs)}
+#tabDev.map.forge .tab-logo{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M8 28h26c0-6 4-9 9-10v-4H16v4H6c0 6 3 9 9 10zM19 28h12v7l5 5v3H14v-3l5-5z' fill='%23ffd9a0' stroke='%236d2430' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;box-shadow:none}#tabDev.map.forge .tab-logo::after{display:none}
 /* the World Map tablet: same frame and size as My Tablet, its own page */
 #tabDev.map #tabCus{display:none}
 #tabDev.map .tab-logo{background:radial-gradient(circle at 34% 30%,#c9f4ff,#4aa8e8 45%,#2a4fa8 82%)}
@@ -2129,6 +2199,8 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 /* 4) portrait announcement: low on the screen, above the monster panel, full width so it does not squeeze into a tall oval */
 .P #announce{top:auto;bottom:calc(var(--hbh,121px) + 139px);left:8px;right:8px;max-width:none;transform:translateY(16px);border-radius:16px;padding:8px 14px 8px 10px}
 .P #announce.on{transform:translateY(0)}
+#ui.tab-up #announce{z-index:45}   /* v28q: above the tablet, so whoever lands a +15 at the forge sees it */
+.P #ui:has(#wins [data-w=refine]:not(.hidden)) #announce{top:4px;bottom:auto;transform:translateY(-16px)}.P #ui:has(#wins [data-w=refine]:not(.hidden)) #announce.on{transform:none}   /* portrait forge: at the top, off the chance and the button */
 .P #topC.down{transform:none}
 /* ==== v19.2 light windows: Character / Status / Inventory / Item detail (after the user's reference image) ====
    Frame light grey, blue title bar with icon, white close button; blue = active, white = idle, grey = info. */
@@ -2639,7 +2711,7 @@ svg.ski{fill:none!important;stroke:#1b2030!important;stroke-width:1.6!important;
       <div id="stBar" class="panel hidden"><label for="stIn" id="stLbl"></label><div class="st-row"><input id="stIn" maxlength="60" autocomplete="off"><span class="st-n" id="stN"></span><button class="btn pri" id="stOk"></button><button class="btn" id="stNo"></button></div></div>
       <div id="uiPop" class="hidden"></div>
       <div id="wins" class="hidden">
-        <div id="tabDev" class="hidden"><i class="tab-bg"></i><div class="tab-head"><span class="tab-logo"></span><b id="tabTitle"></b><button id="tabCus" class="tab-cus" aria-label="Customize"></button><button id="tabPm" class="tab-cus" aria-label="Light / Dim"></button><div id="tabSkin" class="tab-skin hidden"></div><div id="tabTabs"></div><button id="tabX" class="tab-x" aria-label="Close">×</button></div><div id="tabScr"></div><div class="tab-splash" aria-hidden="true"><svg viewBox="0 0 64 80"><defs><linearGradient id="tbsG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b6a8ff"/></linearGradient></defs><polygon points="32,2 54,28 32,78 10,28" fill="url(#tbsG)" stroke="#fff" stroke-opacity=".7"/><polygon points="32,2 54,28 32,34" fill="#8f7ef0"/><polygon points="32,34 54,28 32,78" fill="#5a46c0"/><polygon points="32,34 10,28 32,78" fill="#7d68e0"/></svg><b>Rare Earth</b><small>ONLINE</small><i></i></div><i class="tab-line"></i></div>
+        <div id="tabDev" class="hidden"><i class="tab-bg"></i><div class="tab-head"><span class="tab-logo"></span><b id="tabTitle"></b><button id="tabCus" class="tab-cus" aria-label="Customize"></button><button id="tabPm" class="tab-cus" aria-label="Light / Dim"></button><button id="tabSnd" class="tab-cus" aria-label="Sound"></button><div id="tabSkin" class="tab-skin hidden"></div><div id="tabTabs"></div><button id="tabX" class="tab-x" aria-label="Close">×</button></div><div id="tabScr"></div><div class="tab-splash" aria-hidden="true"><svg viewBox="0 0 64 80"><defs><linearGradient id="tbsG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b6a8ff"/></linearGradient></defs><polygon points="32,2 54,28 32,78 10,28" fill="url(#tbsG)" stroke="#fff" stroke-opacity=".7"/><polygon points="32,2 54,28 32,34" fill="#8f7ef0"/><polygon points="32,34 54,28 32,78" fill="#5a46c0"/><polygon points="32,34 10,28 32,78" fill="#7d68e0"/></svg><b>Rare Earth</b><small>ONLINE</small><i></i></div><i class="tab-line"></i></div>
         <section id="win" class="win panel hidden" data-w="">
           <div class="win-h" id="winH"><span id="winT"></span><button id="winX" class="win-x" aria-label="Close">×</button></div>
           <div id="winB" class="win-b"></div>
@@ -3202,8 +3274,6 @@ en:{
  bors0:"Ah, a fresh face! Lumi sent you? Here, take these Red Potions. On the house, just this once.",
  bors1:"Before you leave town, touch the Gadolinium Crystal in the plaza. Folks say it remembers everyone who starts their journey here.",
  bors2:"Bring me monster materials from the field and I’ll make it worth your while — someday.",
- veyra0:"The creatures past the east gate won’t attack first. Strike one, though, and it will fight back.",
- veyra1:"Switch on idle auto-hunt in the field and your hero keeps fighting while you rest. Watch your HP — potions are used automatically.",
  crys0:"The crystal hums softly. A cool, silver light washes over you.",
  crys1:"Your journey has been recorded. The road beyond Gadolinium is open.",
  crys2:"The crystal pulses gently, as if it recognizes you.",
@@ -3254,8 +3324,6 @@ th:{
  bors0:"อ้าว หน้าใหม่นี่! ลูมิส่งมาใช่ไหม? เอ้า รับยาแดงพวกนี้ไป ให้ฟรีแค่ครั้งนี้นะ",
  bors1:"ก่อนออกจากเมือง ไปแตะคริสตัลแกโดลิเนียมที่ลานกลางเมืองก่อนนะ เขาว่ากันว่ามันจะจดจำทุกคนที่เริ่มต้นการเดินทางจากที่นี่",
  bors2:"เก็บวัตถุดิบจากมอนสเตอร์ในทุ่งมาให้ข้าสิ สักวันข้าจะตอบแทนเจ้าอย่างคุ้มค่า",
- veyra0:"สิ่งมีชีวิตนอกประตูตะวันออกจะไม่โจมตีก่อน แต่ถ้าเจ้าตีมัน มันจะสู้กลับ",
- veyra1:"เปิดโหมดล่าอัตโนมัติในทุ่ง แล้วฮีโร่ของเจ้าจะสู้ต่อเองแม้ตอนเจ้าพัก ระวัง HP ด้วย ระบบจะใช้ยาให้อัตโนมัติ",
  crys0:"คริสตัลส่งเสียงฮัมแผ่วเบา แสงสีเงินเย็นสบายสาดส่องรอบตัวเจ้า",
  crys1:"การเดินทางของเจ้าถูกบันทึกแล้ว เส้นทางนอกแกโดลิเนียมเปิดรอเจ้าอยู่",
  crys2:"คริสตัลเต้นเป็นจังหวะเบา ๆ ราวกับจำเจ้าได้",
@@ -3730,7 +3798,6 @@ D2.en.inv_slots="Slots {u}/{m}";D2.th.inv_slots="ช่อง {u}/{m}";
 D2.en.inv_pick="Select an item to see its details.";D2.th.inv_pick="เลือกไอเทมเพื่อดูรายละเอียด";
 D2.en.btn_use="Use";D2.th.btn_use="ใช้";
 D2.en.btn_equip="Equip";D2.th.btn_equip="สวมใส่";
-D2.en.btn_refine="Refine";D2.th.btn_refine="ตีบวก";
 D2.en.btn_sell="Sell";D2.th.btn_sell="ขาย";
 D2.en.btn_discard="Discard";D2.th.btn_discard="ทิ้ง";
 D2.en.btn_disc_confirm="Tap again to discard";D2.th.btn_disc_confirm="แตะอีกครั้งเพื่อทิ้ง";
@@ -3745,10 +3812,46 @@ D2.en.inv_full="Inventory is full.";D2.th.inv_full="ช่องไอเท็�
 D2.en.eq_cannot="You don't meet the requirements.";D2.th.eq_cannot="ยังไม่ตรงตามเงื่อนไข";
 D2.en.eq_done="Equipped {n}";D2.th.eq_done="สวมใส่ {n} แล้ว";
 D2.en.eq_off="Unequipped.";D2.th.eq_off="ถอดแล้ว";
-D2.en.refine_ok="Refine success: +{n}!";D2.th.refine_ok="ตีบวกสำเร็จ: +{n}!";
-D2.en.refine_fail="Refine failed. The ore is lost.";D2.th.refine_fail="ตีบวกไม่สำเร็จ แร่หายไป";
-D2.en.refine_noore="You need Refine Ore.";D2.th.refine_noore="ต้องมีแร่ตีบวก";
-D2.en.refine_max="Already at max refine (+10).";D2.th.refine_max="ตีบวกถึงขีดสูงสุด (+10) แล้ว";
+/* v28p: the Refine Forge (Captain Veyra) */
+D2.en.w_refine="Refine Forge";D2.th.w_refine="โรงตีบวก";
+D2.en.veyra_r="Want it stronger? Put it on my anvil. Nothing ever breaks here, but a miss still eats the ore.";D2.th.veyra_r="อยากให้ของแกร่งขึ้นหรือ วางบนทั่งข้าสิ ที่นี่ของไม่มีวันแตก แต่ถ้าพลาด แร่ก็หายไปนะ";
+D2.en.rf_hi="Pick a piece. I'll do the hammering.";D2.th.rf_hi="เลือกของมาสิ เดี๋ยวข้าตีให้เอง";
+D2.en.rf_say_ok="+{n}. Clean work!";D2.th.rf_say_ok="+{n} งานเนี้ยบ!";
+D2.en.rf_say_max="+20! I've seen only a few in my life.";D2.th.rf_say_max="+20! ทั้งชีวิตข้าเคยเห็นไม่กี่ชิ้น";
+D2.en.rf_say_no="Missed… but the piece is fine. Try again.";D2.th.rf_say_no="พลาด… แต่ของยังดีอยู่ ลองใหม่ได้";
+D2.en.rf_worn="Worn";D2.th.rf_worn="สวมใส่อยู่";
+D2.en.rf_bag="In the bag";D2.th.rf_bag="ในกระเป๋า";
+D2.en.rf_e_worn="You are not wearing any gear.";D2.th.rf_e_worn="ยังไม่ได้สวมอุปกรณ์";
+D2.en.rf_e_bag="There is no gear in your bag.";D2.th.rf_e_bag="ไม่มีอุปกรณ์ในกระเป๋า";
+D2.en.rf_g0="Weapon";D2.th.rf_g0="อาวุธ";
+D2.en.rf_g1="Armour";D2.th.rf_g1="เกราะ";
+D2.en.rf_g2="Accessory";D2.th.rf_g2="เครื่องประดับ";
+D2.en.rf_now="Now";D2.th.rf_now="ตอนนี้";
+D2.en.rf_next="Next";D2.th.rf_next="จะเป็น";
+D2.en.rf_top="Highest";D2.th.rf_top="สูงสุด";
+D2.en.rf_ch="Success chance";D2.th.rf_ch="โอกาสสำเร็จ";
+D2.en.rf_done="Refined to the limit";D2.th.rf_done="ตีถึงขีดสุดแล้ว";
+D2.en.rf_need="Materials per attempt";D2.th.rf_need="วัตถุดิบต่อครั้ง";
+D2.en.rf_none="This piece needs nothing more.";D2.th.rf_none="ชิ้นนี้ไม่ต้องใช้อะไรแล้ว";
+D2.en.rf_have="have {n}";D2.th.rf_have="มี {n}";
+D2.en.rf_fee="Fee";D2.th.rf_fee="ค่าธรรมเนียม";
+D2.en.rf_note="A miss costs the materials and the fee.";D2.th.rf_note="ถ้าไม่สำเร็จ เสียวัตถุดิบและค่าธรรมเนียม";
+D2.en.rf_safe="The piece never breaks and its + never drops.";D2.th.rf_safe="ของไม่แตก ค่า + ไม่ลด";
+D2.en.rf_all="See every rate";D2.th.rf_all="ดูเรททุกขั้น";
+D2.en.rf_all_h="Rates and materials per attempt";D2.th.rf_all_h="เรทและวัตถุดิบต่อครั้ง";
+D2.en.rf_back="Back";D2.th.rf_back="กลับ";
+D2.en.rf_nore="No rare earth";D2.th.rf_nore="ไม่ใช้แรร์เอิร์ธ";
+D2.en.rf_go="Refine to +{n}";D2.th.rf_go="ตีบวกเป็น +{n}";
+D2.en.rf_go_max="Already +{n}";D2.th.rf_go_max="ตีถึง +{n} แล้ว";
+D2.en.rf_lack="Not enough {i}";D2.th.rf_lack="{i}ไม่พอ";
+D2.en.rf_lack_n="{n} more needed";D2.th.rf_lack_n="ขาดอีก {n} ชิ้น";
+D2.en.rf_ok="Refined!";D2.th.rf_ok="ตีบวกสำเร็จ!";
+D2.en.rf_no="Failed";D2.th.rf_no="ไม่สำเร็จ";
+D2.en.rf_still="Still +{n}";D2.th.rf_still="ยังอยู่ที่ +{n}";
+D2.en.rf_w_all="Every monster";D2.th.rf_w_all="มอนสเตอร์ทุกตัวดรอป";
+D2.en.rf_w_ore="Dig on every field";D2.th.rf_w_ore="ขุดได้ทุกแมพ";
+D2.en.rf_w_dig="Dig: {m}";D2.th.rf_w_dig="ขุดที่ {m}";
+D2.en.rf_snd="Sound on / off";D2.th.rf_snd="เปิด / ปิดเสียง";
 D2.en.sold_t="Sold for {n} Bytes.";D2.th.sold_t="ขายได้ {n} Byte";
 D2.en.discarded_t="Discarded.";D2.th.discarded_t="ทิ้งแล้ว";
 D2.en.buff_regen="Regeneration";D2.th.buff_regen="ฟื้นฟูต่อเนื่อง";
@@ -3929,6 +4032,7 @@ D2.en.set_autoIdle_d="Starts Idle after 5 min standing still in a field.";D2.th.
 D2.en.set_vip_d="Test switch for the VIP idle rules.";D2.th.set_vip_d="สวิตช์ทดสอบกติกา Idle ของ VIP";
 D2.en.set_gm="GM mode (test)";D2.th.set_gm="โหมด GM (ทดสอบ)";
 D2.en.set_gm_d="Only the system and GMs can announce. This switch is for testing until there is a server.";D2.th.set_gm_d="ประกาศได้เฉพาะระบบและ GM สวิตช์นี้ไว้ทดสอบจนกว่าจะมีเซิร์ฟเวอร์";
+D2.en.ann_refine="{p} has refined {i} to +{n}. Congratulations!";D2.th.ann_refine="{p} ได้ทำการตี +{n} {i} สำเร็จแล้ว ยินดีด้วย!";
 D2.en.ann_ph="Announcement text";D2.th.ann_ph="ข้อความประกาศ";
 D2.en.ann_send="Announce";D2.th.ann_send="ประกาศ";
 D2.en.ann_prev="Preview system announcement";D2.th.ann_prev="ดูตัวอย่างประกาศระบบ";
@@ -4027,7 +4131,7 @@ D2.en.inv_worse="Worse than what you wear (CP goes down)";D2.th.inv_worse="ใ�
 D2.en.inv_expand="Expand Slot";D2.th.inv_expand="ขยายช่อง";
 D2.en.npcr_lumi="GUIDE";D2.th.npcr_lumi="ไกด์";
 D2.en.npcr_bors="SHOP";D2.th.npcr_bors="ร้านค้า";
-D2.en.npcr_veyra="QUESTS";D2.th.npcr_veyra="เควสต์";
+D2.en.npcr_veyra="REFINE";D2.th.npcr_veyra="ตีบวก";
 D2.en.npcr_helper="ARCHETYPE";D2.th.npcr_helper="อาร์คีไทป์";
 Object.assign(D2.en,{m_social:"Social",soc_friends:"Friends",tab_wsp:"Whisper",soon:"Soon",ok:"OK",cancel:"Cancel",
  ctx_you:"You",ctx_sit:"Sit and rest",ctx_stand:"Stand up",ctx_sitHint:"HP / SP recover {n}× faster",ctx_stSet:"Set status",ctx_stClear:"Clear status",ctx_stall:"Open a stall",
@@ -4173,8 +4277,6 @@ D.jp={
   "bors0":"おや、新しい顔ですね！ルミに遣わされたのですか？では、この赤ポーションを持っていきなさい。今回限りのサービスです。",
   "bors1":"町を出る前に、広場のガドリニウム・クリスタルに触れてごらんなさい。ここから旅立つ者すべてを覚えていると言われていますよ。",
   "bors2":"フィールドのモンスター素材を持ってきてくれれば、いつかお礼をしましょう。",
-  "veyra0":"東門の先の生き物は、こちらから先に襲ってはきません。ただし、一撃でも当てれば反撃してきます。",
-  "veyra1":"フィールドで放置オート狩りをONにすれば、休んでいる間も英雄が戦い続けます。HPには気をつけて。ポーションは自動で使われます。",
   "crys0":"クリスタルが静かに唸っています。冷たい銀色の光があなたを包み込みます。",
   "crys1":"あなたの旅が記録されました。ガドリニウムの先の道が開かれています。",
   "crys2":"クリスタルが優しく脈打っています。まるであなたを認めたかのように。",
@@ -4652,7 +4754,6 @@ D.jp={
   "inv_pick":"アイテムを選ぶと詳細が見られます。",
   "btn_use":"使う",
   "btn_equip":"装備",
-  "btn_refine":"精錬",
   "btn_sell":"売却",
   "btn_discard":"捨てる",
   "btn_disc_confirm":"もう一度タップで捨てる",
@@ -4667,10 +4768,45 @@ D.jp={
   "eq_cannot":"条件を満たしていません。",
   "eq_done":"{n}を装備しました",
   "eq_off":"装備を外しました。",
-  "refine_ok":"精錬成功：+{n}！",
-  "refine_fail":"精錬に失敗しました。鉱石は失われました。",
-  "refine_noore":"精錬用の鉱石が必要です。",
-  "refine_max":"精錬は最大（+10）に到達しています。",
+  "w_refine":"精錬工房",
+  "veyra_r":"もっと強くしたいか？金床に置きな。ここで装備が壊れることはないが、失敗すれば鉱石は消えるぞ。",
+  "rf_hi":"装備を選びな。あとは任せろ。",
+  "rf_say_ok":"+{n}。いい仕上がりだ！",
+  "rf_say_max":"+20！生涯で数えるほどしか見たことがない。",
+  "rf_say_no":"外したか…だが装備は無事だ。もう一度いこう。",
+  "rf_worn":"装備中",
+  "rf_bag":"バッグ",
+  "rf_e_worn":"装備を身につけていません。",
+  "rf_e_bag":"バッグに装備がありません。",
+  "rf_g0":"武器",
+  "rf_g1":"防具",
+  "rf_g2":"アクセサリー",
+  "rf_now":"現在",
+  "rf_next":"次",
+  "rf_top":"最大",
+  "rf_ch":"成功率",
+  "rf_done":"精錬は最大です",
+  "rf_need":"1回の素材",
+  "rf_none":"この装備にはもう何も必要ありません。",
+  "rf_have":"所持 {n}",
+  "rf_fee":"手数料",
+  "rf_note":"失敗すると素材と手数料を失います。",
+  "rf_safe":"装備は壊れず、+値も下がりません。",
+  "rf_all":"全段階の成功率",
+  "rf_all_h":"成功率と1回の素材",
+  "rf_back":"戻る",
+  "rf_nore":"レアアース不要",
+  "rf_go":"+{n} に精錬",
+  "rf_go_max":"+{n} に到達済み",
+  "rf_lack":"{i}が足りません",
+  "rf_lack_n":"あと {n} 個",
+  "rf_ok":"精錬成功！",
+  "rf_no":"失敗",
+  "rf_still":"+{n} のまま",
+  "rf_w_all":"すべてのモンスター",
+  "rf_w_ore":"全フィールドで採掘",
+  "rf_w_dig":"採掘：{m}",
+  "rf_snd":"サウンド オン / オフ",
   "sold_t":"{n} バイト で売却しました。",
   "discarded_t":"捨てました。",
   "buff_regen":"再生",
@@ -4842,6 +4978,7 @@ D.jp={
   "set_vip_d":"VIPの放置ルールをテストするスイッチです。",
   "set_gm":"GMモード（テスト）",
   "set_gm_d":"お知らせを出せるのはシステムとGMだけです。サーバーができるまでのテスト用スイッチです。",
+  "ann_refine":"{p}さんが{i}を+{n}に精錬しました。おめでとうございます！",
   "ann_ph":"お知らせの文面",
   "ann_send":"お知らせを送る",
   "ann_prev":"システムのお知らせをプレビュー",
@@ -4927,7 +5064,7 @@ D.jp={
   "inv_worse":"装備すると今より弱くなります（CP 低下）",
   "npcr_lumi":"ガイド",
   "npcr_bors":"ショップ",
-  "npcr_veyra":"クエスト",
+  "npcr_veyra":"精錬",
   "npcr_helper":"アーキタイプ",
   "m_social":"ソーシャル",
   "soc_friends":"フレンド",
@@ -5305,9 +5442,9 @@ const JPX={
   "Coil that hums with power.":"力強く唸るコイル。",
   "Gadolinium Ore":"ガドリニウム鉱石",
   "Scandium Crystal":"スカンジウム結晶","A cold, glowing crystal that grows in Field 03. Lumi asked for two.":"フィールド03に生える、冷たく光る結晶。ルミが2つ欲しがっている。",
-  "Raw ore from the crystal fields. Used by quests.":"クリスタルの野原から採れた原石。クエストで使用。",
+  "Raw ore from the crystal fields. Used by quests and to refine +4 to +6.":"クリスタルの野原から採れた原石。クエストと +4〜+6 の精錬で使用。",
   "Refine Ore":"精錬鉱石",
-  "Refines equipment: +1 on success.":"装備を精錬する：成功すると +1。",
+  "Refines equipment at Captain Veyra: +1 on success.":"隊長ヴェイラのもとで装備を精錬する：成功すると +1。",
   "Elite Core":"エリートの核",
   "Pulled from an Elite monster.":"エリートモンスターから取り出された核。",
   "Crystal Heart":"クリスタルの心臓",
@@ -5830,8 +5967,13 @@ const AUD=(()=>{
     gear:t=>[784,988,1175,1568].forEach((f,i)=>tone(t+i*.06,f,.1,"square",.12,sfxG)),
     coin:t=>{tone(t,1319,.06,"square",.13,sfxG);tone(t+.06,1760,.14,"square",.13,sfxG)},
     equip:t=>{tone(t,330,.05,"square",.14,sfxG);tone(t+.05,660,.08,"triangle",.18,sfxG)},
-    refineok:t=>[523,659,784,1047].forEach((f,i)=>tone(t+i*.07,f,.14,"square",.14,sfxG)),
-    refinefail:t=>{tone(t,150,.25,"sawtooth",.22,sfxG,70)},
+    fuseok:t=>[523,659,784,1047].forEach((f,i)=>tone(t+i*.07,f,.14,"square",.14,sfxG)),
+    /* v28p: refining. The hammer (a thump, a click of noise and a ring of uneven partials), three successes and a soft failure (it is heard often) */
+    refinehit:t=>{const k=1+Math.random()*.07;noise(t,.05,.45,2200,sfxG);tone(t,170,.12,"sine",.6,sfxG,70);[[1180,.34,.2],[1890,.26,.13],[2760,.2,.09],[3910,.12,.05]].forEach(([f,d,v])=>tone(t,f*k,d,"triangle",v,sfxG))},
+    refineok:t=>{[523,659,784,1047].forEach((f,i)=>{tone(t+i*.07,f,.16,"square",.15,sfxG);tone(t+i*.07,f/2,.16,"triangle",.2,sfxG)});tone(t+.28,1568,.35,"triangle",.16,sfxG)},   // +1 to +9
+    refineok2:t=>{[523,659,784,1047,1319].forEach((f,i)=>{tone(t+i*.075,f,.17,"square",.15,sfxG);tone(t+i*.075,f/2,.17,"triangle",.2,sfxG)});[1047,1319,1568].forEach(f=>tone(t+.42,f,.6,"triangle",.17,sfxG));[2093,2637,3136,4186].forEach((f,i)=>tone(t+.5+i*.06,f,.18,"sine",.12,sfxG))},   // +10 to +19
+    refinemax:t=>{[[0,523,.13],[.14,523,.07],[.22,523,.07],[.3,698,.26],[.58,659,.13],[.72,784,.13],[.86,1047,.9]].forEach(([d,f,l])=>{tone(t+d,f,l,"square",.15,sfxG);tone(t+d,f/2,l,"triangle",.24,sfxG);tone(t+d,f*1.26,l,"square",.06,sfxG)});tone(t+.86,131,1,"triangle",.3,sfxG);noise(t+.86,.4,.16,5000,sfxG);[2093,2637,3136,4186,3136,4186].forEach((f,i)=>tone(t+.95+i*.08,f,.22,"sine",.12,sfxG))},   // +20
+    refinefail:t=>{noise(t,.08,.22,500,sfxG);tone(t,120,.16,"sine",.5,sfxG,55);tone(t+.07,294,.17,"triangle",.3,sfxG,262);tone(t+.25,220,.36,"triangle",.3,sfxG,156);tone(t+.25,110,.34,"square",.07,sfxG,78)},
     quest:t=>{tone(t,659,.1,"square",.14,sfxG);tone(t+.1,880,.16,"square",.14,sfxG)},
     questdone:t=>[523,659,784,659,784,1047].forEach((f,i)=>tone(t+i*.09,f,.14,"square",.14,sfxG)),
     warp:t=>{tone(t,180,.45,"sawtooth",.15,sfxG,1500);tone(t+.1,360,.4,"square",.08,sfxG,2200)},
@@ -6210,14 +6352,14 @@ const PAL={
  narvis:{npcId:"narvis",hair:"#5d9790",hairD:"#2f5a55",eye:"#4d7c78",skin:"#fae6dc",skinL:"#fff4ee",outfit:"#5a5864",outfitD:"#34323e",pants:"#44424e",boots:"#3c3b46",accent:"#66ece2",cape:"#5a5864",capeD:"#34323e",ahoge:false},
  veyra:{npcId:"veyra",hair:"#d46b4e",hairD:"#8f3b28",eye:"#b04f38",skin:"#f4cab0",skinL:"#ffe4d2",outfit:"#9e4a50",outfitD:"#682930",pants:"#6d343a",boots:"#7a5f50",accent:"#e6c06a"}
 };
-const NARVIS_AT=[41.5,57.5];
+const NARVIS_AT=[41.5,57.5],VEYRA_AT=[37.5,62.5];
 function mk(o){return Object.assign({x:0,y:0,path:[],speed:3,moving:false,phase:0,dir:1,back:false,seed:Math.random()*9,bubble:null,onArrive:null,wait:0},o)}
 const PLAYER_SPEED=4.968;   // v26b: walk speed in tiles/s (v23: 4.32, +15%)
 const player=mk({x:TOWN_SPAWN[0],y:TOWN_SPAWN[1],name:(AUTH.session&&AUTH.session.charName)||"Arin",pal:PAL.player,speed:PLAYER_SPEED,me:true,target:null,atkCd:0,chaseT:0,lunge:0,combatT:99,manualT:0,dead:false,guardT:0,roll:null,inv:0,dgN:2,dgT:0});
 town.npcs=[
  mk({id:"lumi",x:55.5,y:43.5,nameK:"n_lumi",pal:PAL.lumi,dir:-1,npc:true}),
  mk({id:"bors",x:61.5,y:36.5,nameK:"n_bors",pal:PAL.bors,dir:-1,npc:true}),
- mk({id:"veyra",x:37.5,y:62.5,nameK:"n_veyra",pal:PAL.veyra,dir:1,npc:true}),
+ mk({id:"veyra",x:VEYRA_AT[0],y:VEYRA_AT[1],nameK:"n_veyra",pal:PAL.veyra,dir:1,npc:true}),
  mk({id:"helper",x:57.5,y:63.5,nameK:"n_helper",pal:PAL.helper,dir:-1,npc:true}),
  mk({id:"narvis",x:NARVIS_AT[0],y:NARVIS_AT[1],nameK:"n_narvis",pal:PAL.narvis,dir:1,npc:true})   // v20.4: Pocket Dimension keeper (one in every main town)
 ];
@@ -6647,10 +6789,6 @@ const ART={
  qi_scan:artWrap(`<path d="M14 42L10 16l8 6 4-14 4 14 8-6-4 26z" fill="#8ff0ff" ${ART_OUT}/>
   <path d="M24 16v26M18 22l-4 20M30 22l4 20" stroke="#3a9ac8" stroke-width="1.2" fill="none"/>
   <path d="M19 26l2 8" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"/>`),
- refine_ore:artWrap(`<path d="M6 40l6-24 10-8 12 4 8 10 2 18z" fill="#8a7a58" ${ART_OUT}/>
-  <path d="M16 16l4 8-6 8M28 12l-2 10 6 4" stroke="#5a4a2a" stroke-width="1.4" fill="none"/>
-  <path d="M20 27l3-4 3 4-3 3z" fill="#ffe28a" ${ART_OUT}/><path d="M31 31l2-3 2 3-2 2z" fill="#fff3c0" ${ART_OUT}/>
-  ${SPARK(38,10,6,"#ffe28a")}`),
  mat_core:artWrap(`<g stroke="#ffb040" stroke-width="3" stroke-linecap="round">${[0,45,90,135,180,225,270,315].map(a=>`<path d="M24 24L${(24+Math.cos(a*Math.PI/180)*21).toFixed(1)} ${(24+Math.sin(a*Math.PI/180)*21).toFixed(1)}"/>`).join("")}</g>
   <circle cx="24" cy="24" r="13" fill="#ffd76a" ${ART_OUT}/><circle cx="20" cy="20" r="4" fill="#fff6c0" opacity=".9"/>`),
  mat_gheart:artWrap(`<path d="M24 42L8 26C4 22 4 14 9 10c5-4 11-2 15 3 4-5 10-7 15-3 5 4 5 12 1 16z" fill="#bff4ff" ${ART_OUT}/>
@@ -6722,11 +6860,12 @@ const ART={
 };
 
 /* v28f (NIIQ): the 15 rare earths are NIIQ's paintings (modular/items/rare_earth_minerals), each as a shard and as a full ore; modular/slice-ores.py cuts them into
-   images/items/<id>.webp and <id>_s.webp (192 px). No letters on the pictures. REC[id] = colour of the name */
+   images/items/<id>.webp and <id>_s.webp (192 px). No letters on the pictures. REC[id] = colour of the name.
+   v28n: the Refine Ore is a painting too (images/items/refine_ore.png -> refine_ore.webp, same script) */
 const REC={mat_lanth:"#f3e7c4",mat_ceri:"#ffae35",mat_prase:"#a2d83a",mat_neodym:"#a78bff",mat_prometh:"#3fedb4",mat_samar:"#cf8248",mat_europ:"#ff4a62",mat_ore:"#d9d3ff",mat_terb:"#27cf68",mat_dyspro:"#ffe92e",mat_holm:"#ff7f4d",mat_erbium:"#ff9ad2",mat_thul:"#4b8dff",mat_ytterb:"#7fe3f2",mat_lutet:"#cf5cf0"};
 /* the 15 rare earths in the order of the periodic table. Ten shards (id + "_s") make one full ore in the AI-Droid (DROID.fuse) */
 const RE15=Object.keys(REC),FUSE_N=10;
-for(const id of RE15)for(const k of [id+"_s",id]){const u=`images/items/${k}.webp`;new Image().src=u;   // loaded early, so the first bag shows its ores at once
+for(const k of [...RE15.flatMap(id=>[id+"_s",id]),"refine_ore"]){const u=`images/items/${k}.webp`;new Image().src=u;   // loaded early, so the first bag shows its ores at once
   ART[k]=`<svg viewBox="0 0 192 192" aria-hidden="true"><image href="${u}" width="192" height="192"/></svg>`}
 /* ---- gear: the type tells WHICH part (head, body, weapon ...), the class palette tells WHOSE it is ---- */
 const GEAR_TINT={beginner:"#b89a6a",fighter:"#c8553d",ranger:"#5fa35a",spellcaster:"#7a5ad8",supporter:"#e0b04a"};
@@ -6894,8 +7033,8 @@ const ITEMDB={
  mat_mag:{t:"mat",p:16,c:"#9aa8ff",ic:"eye",n:["Magnet Lens","เลนส์แม่เหล็ก"],d:["Lens that pulls on metal.","เลนส์ที่ดูดโลหะได้"]},
  mat_magcoil:{t:"mat",p:60,c:"#b0bcff",ic:"coil",n:["Magnetic Coil","ขดลวดแม่เหล็ก"],d:["Coil that hums with power.","ขดลวดที่ส่งเสียงพลังงาน"]},
  qi_scan:{t:"mat",q:1,p:0,c:"#8ff0ff",ic:"gem",n:["Scandium Crystal","แร่สแกนเดียม"],d:["A cold, glowing crystal that grows in Field 03. Lumi asked for two.","คริสตัลเย็นเรืองแสงที่งอกในทุ่ง 03 ลูมิขอไว้สองชิ้น"]},
- mat_ore:{t:"mat",q:1,p:15,c:REC.mat_ore,ic:"gem",n:["Gadolinium Ore","แร่แกโดลิเนียม"],d:["Raw ore from the crystal fields. Used by quests.","แร่ดิบจากทุ่งคริสตัล ใช้กับเควสต์"]},
- refine_ore:{t:"mat",p:120,c:"#ffe28a",ic:"rock",n:["Refine Ore","แร่ตีบวก"],d:["Refines equipment: +1 on success.","ใช้ตีบวกอุปกรณ์ สำเร็จแล้ว +1"]},
+ mat_ore:{t:"mat",q:1,p:15,c:REC.mat_ore,ic:"gem",n:["Gadolinium Ore","แร่แกโดลิเนียม"],d:["Raw ore from the crystal fields. Used by quests and to refine +4 to +6.","แร่ดิบจากทุ่งคริสตัล ใช้กับเควสต์ และตีบวก +4 ถึง +6"]},
+ refine_ore:{t:"mat",p:120,c:"#ffe28a",ic:"rock",n:["Refine Ore","แร่ตีบวก"],d:["Refines equipment at Captain Veyra: +1 on success.","ใช้ตีบวกอุปกรณ์ที่กัปตันเวย์รา สำเร็จแล้ว +1"]},
  mat_core:{t:"mat",p:80,c:"#ffd76a",ic:"star",n:["Elite Core","แกนอีลิท"],d:["Pulled from an Elite monster.","ได้จากมอนสเตอร์ Elite"]},
  mat_gheart:{t:"mat",q:1,p:300,c:"#bff4ff",ic:"gem",n:["Crystal Heart","หัวใจคริสตัล"],d:["Heart of Gadolith. Keep it for quests.","หัวใจของกาโดลิธ เก็บไว้ทำเควสต์"]},
  /* v19: Path to the Geosyncline */
@@ -7000,7 +7139,18 @@ for(const c in GBASE){const B=GBASE[c];
 const GEAR_ARCH=["fighter","ranger","spellcaster","supporter"];
 const PRIMARY={beginner:"str",fighter:"str",ranger:"dex",spellcaster:"int",supporter:"int"};
 const RARN=[["Common","ธรรมดา","#f2f4fa"],["Uncommon","ดี","#55d37a"],["Rare","หายาก","#4a8af0"],["Epic","เอปิก","#a874f4"],["Legendary","ตำนาน","#f0505f"]];
-const REFINE_CH_BY_TIER=ref=>ref<3?1:ref<6?.7:ref<9?.4:.2;
+/* v28p (NIIQ): refining to +20, only at Captain Veyra. Per attempt: to = last + of the step, ch = success %, n = Refine Ore, re = the rare earth
+   (1 piece; one id for every piece, or [weapon, armour, accessory]). A failed attempt costs the materials and the fee; the piece never breaks or drops. */
+const REFINE_STEPS=[{to:3,ch:100,n:1},{to:6,ch:70,n:2,re:"mat_ore"},{to:9,ch:40,n:3,re:"mat_ceri"},{to:11,ch:24,n:4,re:["mat_prase","mat_lanth","mat_ceri"]},
+ {to:13,ch:13,n:5,re:["mat_neodym","mat_samar","mat_erbium"]},{to:15,ch:7,n:6,re:["mat_dyspro","mat_holm","mat_europ"]},{to:17,ch:4,n:7,re:["mat_terb","mat_ytterb","mat_thul"]},
+ {to:19,ch:2,n:8,re:"mat_lutet"},{to:20,ch:1,n:10,re:"mat_prometh"}];
+const REFINE_MAX=REFINE_STEPS[REFINE_STEPS.length-1].to,REFINE_ANN=15;   // from +15 a success is announced to the whole server (v28q)
+const REFINE_GRP={mainhand:0,offhand:0,arm:0,head:1,face:1,body:1,leg:1,foot:1,overhead:2,aura:2,wrist:2,finger:2};   // 0 weapon, 1 armour, 2 accessory
+const refineStep=n=>REFINE_STEPS.findIndex(x=>n<=x.to);   // the step that leads to +n
+/* what the next attempt on a piece needs; null at the highest + */
+function refineNeed(it){const ref=it.ref||0;if(ref>=REFINE_MAX)return null;
+  const i=refineStep(ref+1),x=REFINE_STEPS[i],re=Array.isArray(x.re)?x.re[REFINE_GRP[gParse(it.id).slot]]:x.re;
+  return {i,ch:x.ch,fee:Math.round(gPrice(it.id,ref)*.5),mats:[["refine_ore",x.n],...(re?[[re,1]]:[])]}}
 const gearId=(arch,slot,L,r,k)=>`gear|${arch}|${slot}|${L}|${r}|${k||0}`;
 const gParse=id=>{const p=id.split("|");return {arch:p[1],slot:GEAR_OLD[p[2]]||p[2],L:+p[3],r:+p[4],k:+(p[5]||0)}};   // slot = the gear type
 const gMig=id=>{const p=id.split("|");if(GEAR_OLD[p[2]])p[2]=GEAR_OLD[p[2]];return p.join("|")};   // an old id rewritten with its v23k type
@@ -7169,12 +7319,12 @@ const LOOT={
  trenchsentinel:[["mat_trenchrune",.34,1,2],["mat_holm",.09,1,1,.25],["herb_dew",.07,1,1],["red_x",.03,1,1]],
  isocrawler:[["mat_isoshell",.4,1,2],["mat_erbium",.16,1,1,.4],["red_l",.08,1,1]],
  halfmagus:[["mat_halfglyph",.36,1,2],["mat_terb",.13,1,1,.35],["blue_x",.05,1,1]],
- promcolossus:[["mat_gammacore",.34,1,2],["mat_prometh",.12,1,1,.35],["mat_lutet",.05,1,1,.15],["red_x",.05,1,1]],
+ promcolossus:[["mat_gammacore",.34,1,2],["mat_prometh",.02,1,1,.05],["mat_lutet",.05,1,1,.15],["red_x",.05,1,1]],
  gadolith:[],
  scoriahound:[["mat_scoria",.4,1,2],["mat_neodym",.12,1,1,.35],["red_l",.08,1,1]],
  cinderbow:[["mat_revash",.38,1,2],["mat_samar",.1,1,1,.3],["herb_ember",.09,1,1]],
- pyromagus:[["mat_pyroglyph",.34,1,2],["mat_prometh",.08,1,1,.25],["blue_l",.08,1,1],["blue_x",.04,1,1]],
- magmagk:[["mat_prometh",1,2,3],["mat_neodym",1,2,3],["mat_samar",1,2,3]]
+ pyromagus:[["mat_pyroglyph",.34,1,2],["mat_prometh",.01,1,1,.03],["blue_l",.08,1,1],["blue_x",.04,1,1]],
+ magmagk:[["mat_prometh",.0625,1,1],["mat_neodym",1,2,3],["mat_samar",1,2,3]]
 };
 /* AI-Droid digging: % chance per dug tile (one roll per tile: at most one find; the rest of the 100% is an empty hole). Every number to tune is here.
    v28b: every rare earth is [shard %, full ore %]; ten shards make one full ore, so [5,.5] is worth 1% of full ore. refine_ore is one number.
@@ -7188,8 +7338,8 @@ const DIG={
  geo:      {mat_neodym:[2.5,.25],mat_erbium:[2.5,.25],mat_ytterb:[2,.2],mat_holm:[.8,.1],mat_ore:[10,7],refine_ore:1},
  ruins:    {mat_samar:[3,.3],mat_erbium:[2.5,.25],mat_neodym:[2.5,.25],mat_dyspro:[1.5,.15],mat_ore:[10,7],refine_ore:1.1},
  abyss:    {mat_dyspro:[2.5,.25],mat_erbium:[2.5,.25],mat_ytterb:[2.5,.25],mat_holm:[1.5,.15],mat_thul:[1,.1],mat_lutet:[.5,.05],mat_ore:[10,7],refine_ore:1.2},
- ashfall:  {mat_neodym:[4,.4],mat_samar:[3,.3],mat_prometh:[2,.2],mat_europ:[1.5,.15],mat_ore:[10,7],refine_ore:1.3},
- hollow:   {mat_prometh:[4,.4],mat_europ:[2.5,.25],mat_samar:[2.5,.25],mat_terb:[2.5,.25],mat_holm:[2.5,.25],mat_thul:[2.5,.25],mat_lutet:[2.5,.25],mat_ore:[10,7],refine_ore:1.4}
+ ashfall:  {mat_neodym:[4,.4],mat_samar:[3,.3],mat_prometh:[.5,.05],mat_europ:[1.5,.15],mat_ore:[10,7],refine_ore:1.3},
+ hollow:   {mat_prometh:[1.5,.15],mat_europ:[2.5,.25],mat_samar:[2.5,.25],mat_terb:[2.5,.25],mat_holm:[2.5,.25],mat_thul:[2.5,.25],mat_lutet:[2.5,.25],mat_ore:[10,7],refine_ore:1.4}
 };
 /* the same table as one flat list of [item id, %] */
 const digList=m=>Object.entries(DIG[m]||{}).flatMap(([k,p])=>Array.isArray(p)?[[k+"_s",p[0]],[k,p[1]]]:[[k,p]]);
@@ -7214,6 +7364,9 @@ function lootInfo(mk){
   const E=lootOf(mk,"elite");
   return lootOf(mk,"normal").flatMap((r,i)=>LOOT[mk][i][4]!=null?[r,[...E[i],1]]:[r]);
 }
+/* the item rewards of a boss as rows of [item, min, max, chance 0-1], for the drop lists (the same as rollDrops gives) */
+const bossLoot=k=>[[MON[k].heart||"mat_gheart",1,1,1],...lootOf(k,"boss").map(([i,ch,mn,mx])=>[i,mn,mx,ch]),["mat_core",3,3,1],["mat_ore",5,5,1],["refine_ore",2,4,1]];
+const bossQty=(mn,mx,ch)=>`×${mn===mx?mn:mn+"–"+mx}`+(ch<1?` · ${+(ch*100).toFixed(1)}%`:"");
 function rollDrops(mk,kind,lv){
   const items=[],gear=[],E=kind!=="normal",B=kind==="boss";
   for(const [id,ch,mn,mx] of lootOf(mk,kind))if(Math.random()<ch)items.push([id,mn+Math.floor(Math.random()*(mx-mn+1))]);
@@ -7350,18 +7503,6 @@ function unequipSlot(sl){
   S.bag.push(it);S.equip[sl]=null;if(eqSel===sl){eqSel=null;winDet=null}toast(t("eq_off"));afterGearChange();
 }
 function afterGearChange(){S.hp=Math.min(S.hp,hpMax());S.sp=Math.min(S.sp,spMax());renderHotbar();renderWin();drawAvatar();drawDoll();save()}
-/* refine: consumes one Refine Ore and a fee; success raises +1 (max +10); failure keeps the piece */
-function refineUid(uid){
-  const f=findGear(uid);if(!f)return;const it=f.it;
-  if((it.ref||0)>=10){toast(t("refine_max"));return}
-  if((S.inv.refine_ore||0)<1){toast(t("refine_noore"));return}
-  const fee=Math.round(gPrice(it.id,it.ref||0)*.5);if(S.sc<fee){toast(t("noGold"));return}
-  S.inv.refine_ore--;S.sc-=fee;
-  if(Math.random()<REFINE_CH_BY_TIER(it.ref||0)){it.ref=(it.ref||0)+1;AUD.sfx("refineok");toast(fmt("refine_ok",{n:it.ref}),true);fx.push({k:"pillar",x:player.x,y:player.y,t:0,d:.9,c:"#ffe28a",follow:true})}
-  else{AUD.sfx("refinefail");toast(t("refine_fail"))}
-  afterGearChange();
-}
-
 /* ---- compare a piece with the one equipped in the same slot ---- */
 function gCompareRows(newIt,oldIt){
   const a=newIt?gFull(newIt):mkMods(),b=oldIt?gFull(oldIt):mkMods(),rows=[];
@@ -7505,7 +7646,7 @@ function invDetail(e){
   const icon=`<button class="inf-ic" data-act="infdbl" data-k="${e.k}" title="${itemName(e.id)}">${itemArt(e.id)}</button>`;
   const lock=isG?`<button class="inf-lock${e.lock?" on":""}" data-act="invlock">${svg("lock")}${t(e.lock?"inf_locked":"inf_lock")}</button>`:"";
   let act;
-  if(e.equipped)act=e.cos?`<button class="inf-b" data-act="cosOff" data-s="${e.slot}">${t("cos_off")}</button>`:`<button class="inf-b" data-act="unequip" data-s="${e.slot}">${t("btn_unequip")}</button><span class="grow"></span><button class="inf-b blue" data-act="eqrefine" data-s="${e.slot}">${t("btn_refine")} (${num(S.inv.refine_ore||0)})</button>`;
+  if(e.equipped)act=e.cos?`<button class="inf-b" data-act="cosOff" data-s="${e.slot}">${t("cos_off")}</button>`:`<button class="inf-b" data-act="unequip" data-s="${e.slot}">${t("btn_unequip")}</button>`;
   else{
     const noSell=e.cat==="quest"||e.lock||isCos(e.id);
     const sell=`<button class="inf-b sell" data-act="invsell" data-k="${e.k}" ${noSell?"disabled":""} title="${e.cat==="quest"?t("quest_nosell"):e.lock?t("inf_locked_t"):isCos(e.id)?t("cos_nosell"):""}">${t("lt_sell")}</button>`;
@@ -12643,7 +12784,7 @@ const DROID=(()=>{
       if(!(S.inv[k]>0)&&invSlots()>=invMax()){S.inv[s]=left+n*FUSE_N;AUD.sfx("err");toast(t("inv_full"));break}
       S.inv[k]=(S.inv[k]||0)+n;L.push(itemName(k)+" ×"+n);sum+=n}
     if(!L.length)return;
-    AUD.sfx("refineok");toast(L.length>1?fmt("fu_done_n",{n:sum}):fmt("fu_done",{l:L[0]}),true);fx.push({k:"pillar",x:player.x,y:player.y,t:0,d:.9,c:"#8ff0ff"});
+    AUD.sfx("fuseok");toast(L.length>1?fmt("fu_done_n",{n:sum}):fmt("fu_done",{l:L[0]}),true);fx.push({k:"pillar",x:player.x,y:player.y,t:0,d:.9,c:"#8ff0ff"});
     checkInstant();refreshQuestUI();renderHotbar();renderWin();save()}
   const fuseWin=()=>`<div class="fu-top"><span class="muted">${fmt("fu_note",{n:FUSE_N})}</span><button class="btn pri" data-act="fuseall" ${fuseSum()?"":"disabled"}>${t("fu_all")}</button></div><div class="rows">${RE15.map(k=>{const h=S.inv[k+"_s"]||0,n=fuseN(k);
     return `<div class="row fu-r${h||S.inv[k]?"":" none"}"><span class="fu-ic">${itemArt(k+"_s")}</span><span class="fu-ar">${svg("chevD")}</span><span class="fu-ic">${itemArt(k)}</span><div class="grow"><b>${itemName(k)}</b><div class="fu-bar"><i style="width:${Math.min(100,h/FUSE_N*100)}%"></i><span>${num(h)} / ${FUSE_N}</span></div><small>${fmt("fu_own",{n:num(S.inv[k]||0)})}</small></div><button class="btn${n?" pri":""}" data-act="fuseone" data-v="${k}" ${n?"":"disabled"}>${fmt("fu_do",{n:n||1})}</button></div>`}).join("")}</div>`;
@@ -14350,8 +14491,8 @@ function talkTo(n){
     if(qid){const o=curObj(qid);openDlg(n.nameK,o.lines,n.pal,o.choose?()=>openWin("archpick"):()=>completeStage(qid));return}
     if(n.id==="helper"){helperTalk(n);return}
     if(n.id==="narvis"){narvisTalk(n);return}
-    const lines=n.id==="lumi"?["lumi3","lumi2"]:n.id==="bors"?["bors2"]:["veyra0","veyra1"];
-    openDlg(n.nameK,lines,n.pal,null);
+    if(n.id==="veyra"){openDlg(n.nameK,["veyra_r"],n.pal,()=>openWin("refine"));return}   // v28p: refining happens only here
+    openDlg(n.nameK,n.id==="lumi"?["lumi3","lumi2"]:["bors2"],n.pal,null);
   });
   setMarker(spot[0]+.5,spot[1]+.5);
 }
@@ -16151,6 +16292,7 @@ function update(dt){
   if(player.dead){deathT-=dt;if(deathT<=0)respawn()}
   if(holding&&lastHold&&!player.dead){holdTimer+=dt;if(holdTimer>.3){holdTimer=0;const [wx,wy]=toWorld(lastHold.x,lastHold.y),[tx,ty]=isoToTile(wx,wy),a=Math.floor(tx),b=Math.floor(ty);if(!player.target&&inb(a,b)&&walk(a,b)&&walkTo(player,a,b))setMarker(a+.5,b+.5)}}
   if((winId==="storage"||winSide==="storage")&&(cur!==town||Math.hypot(player.x-NARVIS_AT[0],player.y-NARVIS_AT[1])>5))closeWin();   // v20.4: the Pocket Dimension closes when you walk away from Narvis
+  if(winId==="refine"&&!rfNear())closeWin();   // v28p: and the Refine Forge when you walk away from Captain Veyra
   if(player.sit&&(player.path.length||player.target||player.casting||player.nav||(S.idle&&!S.iset.sit)||player.dead||warping))standUp();
   if(!player.dead){updateCombat(dt);moveChar(player,dt)}
   if(!warping&&!player.dead)for(const p of cur.portals)if(Math.hypot(player.x-p.x-.5,player.y-p.y-.5)<.6){
@@ -16344,13 +16486,13 @@ const WSLOT=[{k:"A",el:"win",b:"winB",t:"winT",n:"winNav",h:"winH",x:"winX"},{k:
 let winSide=null,winDet=null,_wkey={A:"",B:"",C:""},_wsig={},ptrDown=false,_wwT=0;
 let mapSel=null,mapTab="mon",shopTab="sc",setTab="gfx",socTab="friends",frArm=null;
 const slotWin=k=>k==="A"?winId:k==="B"?winSide:winDet;
-const WTITLES={skill:"w_skill",skinfo:"w_skinfo",itemdet:"w_itemdet",idlesum:"w_idlesum",idleset:"w_idleset",worldmap:"w_worldmap",mapinfo:"w_mapinfo"};
+const WTITLES={skill:"w_skill",skinfo:"w_skinfo",itemdet:"w_itemdet",idlesum:"w_idlesum",idleset:"w_idleset",worldmap:"w_worldmap",mapinfo:"w_mapinfo",refine:"w_refine"};
 const winTitle=id=>t(WTITLES[id]||"m_"+id);
 function openWin(k,o){
   AUD.sfx("open");
   o=o||{};if(k==="char"&&o.view==="status")k="status";
   if(k==="status"&&useTab())k="char";   // v23i: on the tablet Character and Status are one page, Character Stats
-  accArm=false;resetArm=false;pickArm=null;eqSel=null;cosSel=null;invSel=null;invArm=null;invMulti=false;invPick.clear();mapSel=null;winSide=null;winDet=null;
+  accArm=false;resetArm=false;pickArm=null;eqSel=null;cosSel=null;invSel=null;invArm=null;invMulti=false;invPick.clear();mapSel=null;winSide=null;winDet=null;rfOpen();
   if(k==="char"){charView="equip";winId="char"}else winId=k;
   winSide=null;for(const sl of WSLOT){const e=$("#"+sl.el);e.dataset.dx=0;e.dataset.dy=0;e.style.transform=""}
   _wkey={A:"",B:"",C:""};renderWin();
@@ -16396,17 +16538,18 @@ function winSig(id){
     case "set":return [S.sound,S.music,S.vip,S.autoIdle,S.gfx,S.heroStyle,S.droidHalo,S.townArt,S.look,lang,layoutMode,zIdx,S.gm,S.pxHero,setTab,Math.floor(lastSave/30000)].join("|");
     case "fuse":return RE15.map(k=>(S.inv[k+"_s"]|0)+":"+(S.inv[k]|0)).join()+lang;
     case "tent":return [S.tentKind,S.tentCol,lang,DROID.working()&&DROID.job.k].join("|");
+    case "refine":return [invSig(),eqKey(),S.sc,rfTab,rfUid,rfBusy?1:0,rfRes?rfRes.k:0,rfSheet,lang,uiDim(),tabOn,S.sound].join("|");
     case "idleset":return [S.vip,S.arch,lang,cur.id,basicLv(),isTab,JSON.stringify(isPick)].join("|");
     case "skinfo":return skSel+"|"+(skSel?skLearned(skSel):0)+"|"+S.arch+"|"+lang+"|"+_pdKey;
-    case "itemdet":{const e=detEntry();return e?[e.id,e.ref,e.qty,S.inv.refine_ore,JSON.stringify(e.roll)].join("|"):"x"}
+    case "itemdet":{const e=detEntry();return e?[e.id,e.ref,e.qty,JSON.stringify(e.roll)].join("|"):"x"}
     case "worldmap":case "mapinfo":return [S.sc,cur.id,Object.keys(S.visited).join(),mapSel,mapTab,wmMon,player.dead?1:0,lang,S.lv,cpV(),JSON.stringify(S.q)].join("|");
     default:return "";
   }}catch(e){return ""}
 }
-const LIGHT_W={has:()=>true},W_IC={char:"person",status:"pillars",inv:"backpack",itemdet:"note",storage:"vault",tent:"tent",fuse:"gem",skill:"sparkle",skinfo:"note"};   // v19.6: every window uses the new frame
+const LIGHT_W={has:()=>true},W_IC={char:"person",status:"pillars",inv:"backpack",itemdet:"note",storage:"vault",refine:"hammer",tent:"tent",fuse:"gem",skill:"sparkle",skinfo:"note"};   // v19.6: every window uses the new frame
 function drawSlot(sl,id,portrait){
   const el=$("#"+sl.el),B=$("#"+sl.b);el.classList.remove("hidden");el.dataset.w=id;
-  const key=id+"|"+(id==="char"?charView:id==="itemdet"?(cosSel?"c:"+cosSel:eqSel||invSel||""):id==="skinfo"?skSel:id==="mapinfo"?mapSel+"|"+mapTab:id==="idleset"?isTab+"|"+(isPick?isPick.g+isPick.i:""):""),top=B.scrollTop;
+  const key=id+"|"+(id==="char"?charView:id==="itemdet"?(cosSel?"c:"+cosSel:eqSel||invSel||""):id==="skinfo"?skSel:id==="mapinfo"?mapSel+"|"+mapTab:id==="idleset"?isTab+"|"+(isPick?isPick.g+isPick.i:""):id==="refine"?rfSheet:""),top=B.scrollTop;
   const lt=LIGHT_W.has(id);el.classList.toggle("lt",lt);   // v19.2: light windows with an icon in the title
   $("#"+sl.t).innerHTML=(lt&&W_IC[id]?`<i class="wt-ic">${svg(W_IC[id])}</i>`:"")+esc(winTitle(id));
   const same=_wkey[sl.k]===key;if(same)setHTML(B,WIN[id]());else B.innerHTML=WIN[id]();B.scrollTop=same?top:0;_wkey[sl.k]=key;   // a new page starts at the top, the same page keeps its place
@@ -16432,8 +16575,9 @@ const tbIcon=k=>{const e=TB_IC[k];return e?`<svg class="tbi tbi-${k==="idleset"?
 const TAB_KEYS=new Set([...MENU.map(m=>m[0]),"idleset"]);
 let tabOn=false,tabDropping=false,_tabKeep=null;
 const useTab=()=>stage.classList.contains("L")&&!stage.classList.contains("ph");   // v24c: phones (small landscape) keep the old windows
-const tabWant=()=>!!winId&&(TAB_KEYS.has(winId)||winId==="worldmap")&&useTab();
-let tabMapOn=false;   // v28m: the World Map tablet is up instead of My Tablet (same frame and size, no menu tabs)
+const tabWant=()=>!!winId&&(TAB_KEYS.has(winId)||TAB_SOLO.has(winId))&&useTab();
+const TAB_SOLO=new Set(["worldmap","refine"]),tabSoloOf=k=>TAB_SOLO.has(k)?k:"";
+let tabSolo="";   // v28m: the World Map tablet, v28p: the Refine Forge tablet; one of them is up instead of My Tablet (same frame and size, no menu tabs)
 const tbName=k=>t(k==="char"?"m_charstat":k==="idleset"?"w_idleset":"m_"+k);
 /* tablet colours: frame and screen, each a plain colour and a pattern (S.tabSkin) */
 const TB_FC={lilac:["#c9b9ea","#9482c6"],mint:["#a8e3cf","#5fae94"],peach:["#f7c6a8","#d48d66"],sky:["#a9d3f5","#5f97c9"],rose:["#f3b3c8","#c9708f"],lemon:["#f3e39a","#c4a83f"],graphite:["#6a6f7e","#3c3f4c"]};
@@ -16467,8 +16611,8 @@ $("#tabSkin").addEventListener("click",e=>{e.stopPropagation();const pb=e.target
 $("#tabDev").addEventListener("click",()=>{if(!$("#tabSkin").classList.contains("hidden")){$("#tabSkin").classList.add("hidden");$("#tabCus").classList.remove("on")}});
 let _tabTH="";
 function tabHead(){
-  if(winId==="worldmap"){   // v28m: the World Map tablet has a title, the money and the light / dim and close buttons, nothing else
-    $("#tabTitle").textContent=t("w_worldmap");const h=tbCur();if(h!==_tabTH){_tabTH=h;$("#tabTabs").innerHTML=h}$("#tabPm").title=t("tb_pm_t");return}
+  if(TAB_SOLO.has(winId)){   // v28m: the World Map tablet has a title, the money and the light / dim and close buttons, nothing else
+    $("#tabTitle").textContent=winTitle(winId);const h=tbCur();if(h!==_tabTH){_tabTH=h;$("#tabTabs").innerHTML=h}$("#tabPm").title=t("tb_pm_t");if(winId==="refine")tabSndUI();return}
   $("#tabTitle").textContent=t("tab_title");
   const th=TAB_LIST().map(([k,ic])=>`<button class="tab-t${winId===k?" on":""}" data-w="${k}" title="${tbName(k)}" aria-label="${tbName(k)}" style="${TB_IC[k]?"--ac:"+TB_IC[k][0]:""}">${tbIcon(k)||svg(ic)}</button>`).join("");
   if(th!==_tabTH){_tabTH=th;$("#tabTabs").innerHTML=th}   // v24c: rebuilt only when it changes, so live updates do not restart the icon motion
@@ -16480,7 +16624,7 @@ function tabMount(on,quiet){
   const scr=$("#tabScr");   // v24c: lowering keeps the page out of the document; the next lift puts it back and only patches what changed
   if(!on){_tabKeep=document.createDocumentFragment();while(scr.firstChild)_tabKeep.appendChild(scr.firstChild)}else if(_tabKeep){scr.appendChild(_tabKeep);_tabKeep=null}
   $("#ui").classList.toggle("tab-up",on);
-  tabMapOn=on&&winId==="worldmap";dev.classList.toggle("map",tabMapOn);
+  tabSolo=on?tabSoloOf(winId):"";dev.classList.toggle("map",!!tabSolo);dev.classList.toggle("forge",tabSolo==="refine");
   dev.classList.toggle("hidden",!on);wins.classList.toggle("tablet",on);wins.classList.remove("closing");dev.classList.remove("lift","drop");
   $("#tabSkin").classList.add("hidden");$("#tabCus").classList.remove("on");
   if(on){
@@ -16519,6 +16663,8 @@ $("#tabDev").addEventListener("animationend",e=>{if(e.target!==e.currentTarget)r
 $("#tabDev .tab-splash").addEventListener("animationend",e=>{if(e.target===e.currentTarget&&e.animationName==="tbSplIn")$("#tabDev").classList.remove("lift")});   // v24c: lifting is over once the logo has flashed into the page
 $("#tabTabs").addEventListener("click",e=>{const b=e.target.closest(".tab-t");if(b&&winId!==b.dataset.w)openWin(b.dataset.w)});
 $("#tabX").addEventListener("click",()=>closeWin());
+const tabSndUI=()=>{const b=$("#tabSnd");b.innerHTML=rfSndIc();b.title=t("rf_snd");b.setAttribute("aria-pressed",S.sound!==false)};
+$("#tabSnd").addEventListener("click",()=>{S.sound=!S.sound;AUD.apply();AUD.sfx("click");renderWin();save()});
 $("#wins").addEventListener("click",e=>{if(tabOn&&!tabDropping&&e.target===e.currentTarget)closeWin()});   // a tap beside the tablet lowers it
 /* ---- tablet pages: [top strip, scrolling body, footer]; pages not listed here show their window content in the tablet's style ---- */
 let _tabSig="",_tabKey="";
@@ -16656,6 +16802,8 @@ function tabRender(){
     const scr=$("#tabScr"),html=wmTablet(),old=scr.querySelector(".wmt-b"),p=old&&old.dataset.p;
     if(_tabKey==="worldmap"&&scr.firstChild)setHTML(scr,html);else scr.innerHTML=html;
     const nb=scr.querySelector(".wmt-b");if(nb.dataset.p!==p)nb.scrollTop=0;wmFade(nb);_tabKey="worldmap";_tabSig=tabSig();return}
+  if(winId==="refine"){const scr=$("#tabScr"),k="refine|"+rfSheet;
+    if(_tabKey===k&&scr.firstChild)setHTML(scr,rfHtml());else scr.innerHTML=rfHtml();_tabKey=k;_tabSig=tabSig();return}
   const scr=$("#tabScr"),old=scr.querySelector(".tb-body"),key=winId+"|"+(winId==="inv"?invTab:""),top=old&&_tabKey===key?old.scrollTop:0;
   if(TAB_KEYS.has(winId))tabLast=winId==="status"?"char":winId;
   const own=TB_PAGE[winId==="status"?"char":winId],[strip,body,foot]=own?own():["",WIN[winId](),""];
@@ -16681,7 +16829,7 @@ function renderWin(){
   if(winDet&&!detOk())winDet=null;
   if(uiPop&&winId!==uiPopW)popOpen(null);
   if(!winId&&tabOn){tabDrop();return}
-  if(tabOn&&tabWant()&&tabMapOn!==(winId==="worldmap"))tabMount(false);   // v28m: from one tablet to the other: that one is put away, the new one is lifted
+  if(tabOn&&tabWant()&&tabSolo!==tabSoloOf(winId))tabMount(false);   // v28m: from one tablet to the other: that one is put away, the new one is lifted
   if(tabWant()!==tabOn)tabMount(tabWant());
   if(tabOn){wins.classList.remove("pair","three","hidden");tabRender();return}
   if(!winId){winSide=winDet=null;wins.classList.add("hidden");for(const sl of WSLOT)$("#"+sl.el).classList.add("hidden");return}
@@ -16731,6 +16879,64 @@ function watchWins(dt){
 $("#wins").addEventListener("pointerdown",()=>{ptrDown=true},true);
 addEventListener("pointerup",()=>{ptrDown=false},true);addEventListener("pointercancel",()=>{ptrDown=false},true);
 for(const sl of WSLOT)$("#"+sl.x).addEventListener("click",()=>closeSlot(sl.k));
+
+/* ================= v28p: the Refine Forge (Captain Veyra). Rates and materials: REFINE_STEPS / refineNeed ================= */
+let rfTab="worn",rfUid=null,rfBusy=0,rfRes=null,rfSheet=false,rfN=0,_rfW={};
+const RF_ORDER=["mainhand","offhand",...SLOTS_G.filter(k=>k!=="mainhand"&&k!=="offhand")];
+const rfNear=()=>cur===town&&Math.hypot(player.x-VEYRA_AT[0],player.y-VEYRA_AT[1])<=5;
+function rfOpen(){rfTab="worn";rfUid=null;rfBusy=0;rfRes=null;rfSheet=false}
+const rfList=()=>rfTab==="worn"?RF_ORDER.map(k=>S.equip[k]).filter(Boolean):[...S.bag].sort((a,b)=>{const p=gParse(a.id),q=gParse(b.id);return q.r-p.r||q.L-p.L});
+const rfCol=ch=>ch>=70?"var(--ok)":ch>=13?"var(--mid)":"var(--bad)";
+const rfSndIc=()=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500h3.500L12 6v12l-4.500-3.500H4z" fill="currentColor"/>${S.sound===false?'<path d="M16 9.500l5 5M21 9.500l-5 5"/>':'<path d="M15.500 9.500a4 4 0 0 1 0 5M18 7a8 8 0 0 1 0 10"/>'}</svg>`;
+/* where a material comes from: for a rare earth, the one or two maps with the best digging chance (DIG) */
+function rfWhere(k){
+  if(k==="refine_ore")return t("rf_w_all");if(k==="mat_ore")return t("rf_w_ore");
+  if(!_rfW[k]){const L=Object.keys(DIG).filter(m=>DIG[m][k]).map(m=>[m,DIG[m][k][0]/10+DIG[m][k][1]]).sort((a,b)=>b[1]-a[1]);_rfW[k]=L.filter(x=>x[1]>=L[0][1]*.8).slice(0,2).map(x=>x[0])}
+  return fmt("rf_w_dig",{m:_rfW[k].map(m=>t(MAPS[m].nameK)).join(", ")})}
+function rfRates(now){
+  return `<section class="rf-card rf-sheet"><div class="rf-sh"><h3>${t("rf_all_h")}</h3><button class="rf-lnk" data-act="rfsheet">${t("rf_back")}</button></div>${REFINE_STEPS.map((x,i)=>{
+    const L=[];for(let v=i?REFINE_STEPS[i-1].to+1:1;v<=x.to;v++)L.push("+"+v);
+    const re=!x.re?`<span>${t("rf_nore")}</span>`:Array.isArray(x.re)?x.re.map((k,j)=>`<span>${itemArt(k)}<em>${t("rf_g"+j)}</em>${itemName(k)}</span>`).join(""):`<span>${itemArt(x.re)}${itemName(x.re)} ×1</span>`;
+    return `<div class="rf-r${i===now?" cur":""}" style="--c:${rfCol(x.ch)}"><b>${L.join(" ")}</b><strong>${x.ch}%</strong><span title="${itemName("refine_ore")}">${itemArt("refine_ore")}×${x.n}</span><div>${re}</div></div>`}).join("")}</section>`}
+function rfHtml(){
+  const list=rfList(),it=list.find(x=>x.uid===rfUid)||list[0]||null;rfUid=it?it.uid:null;
+  const wrap=h=>`<div class="rf-w${tabOn?" tab":""}${uiDim()?" dim":""}"><div class="rf">${h}</div></div>`,nd=it&&refineNeed(it);
+  if(rfSheet)return wrap(rfRates(nd?nd.i:-1));
+  const say=rfRes?(rfRes.ok?(rfRes.n>=REFINE_MAX?t("rf_say_max"):fmt("rf_say_ok",{n:rfRes.n})):t("rf_say_no")):t("rf_hi");
+  const left=`<section class="rf-card rf-left"><div class="rf-npc"><img src="modular/npc/parts/veyra_forge.webp" alt="" draggable="false"><p>${say}</p><b>${t("n_veyra")}</b></div>
+   <div class="rf-tabs">${["worn","bag"].map(k=>`<button class="${rfTab===k?"on":""}" data-act="rftab" data-v="${k}">${t("rf_"+k)}</button>`).join("")}${tabOn?"":`<button class="snd" data-act="snd" title="${t("rf_snd")}" aria-label="${t("rf_snd")}">${rfSndIc()}</button>`}</div>
+   ${list.length?`<div class="rf-grid">${list.map(x=>{const n=itemName(x.id)+(x.ref?" +"+x.ref:"");return `<button class="rf-it${x===it?" on":""}" data-act="rfsel" data-u="${x.uid}" title="${n}" aria-label="${n}" style="--rc:${RARN[gParse(x.id).r-1][2]}">${itemArt(x.id)}${x.ref?`<i>+${x.ref}</i>`:""}</button>`}).join("")}</div>`:`<p class="rf-empty">${t("rf_e_"+rfTab)}</p>`}</section>`;
+  if(!it)return wrap(left+`<section class="rf-card rf-mid"><p class="rf-empty">${t("rf_hi")}</p></section><section class="rf-card rf-right"><button class="rf-lnk" data-act="rfsheet">${t("rf_all")}</button></section>`);
+  const p=gParse(it.id),ref=it.ref||0,n=ref+1,R=RARN[p.r-1];
+  const lack=nd&&nd.mats.find(([k,q])=>(S.inv[k]||0)<q),poor=nd&&S.sc<nd.fee;
+  const dif=x=>/^\d+$/.test(x.old+x.nw)?"+"+(x.nw-x.old):x.diff;   // from the rounded numbers shown, so the sum always adds up
+  const rows=nd?gCompareRows({...it,ref:n},it).filter(x=>x.old!==x.nw).map(x=>`<div><span>${x.label}</span><b>${x.old} → ${x.nw}</b><em>${dif(x)}</em></div>`):gCompareRows(it,null).map(x=>`<div><span>${x.label}</span><b>${x.nw}</b><em></em></div>`);
+  const mid=`<section class="rf-card rf-mid${rfBusy?" hit":""}" style="--c:${nd?rfCol(nd.ch):"var(--mid)"}"><div class="rf-nm"><h3>${itemName(it.id)}</h3><p>${t("rf_g"+REFINE_GRP[p.slot])} · ${LP(R)}</p></div>
+   <div class="rf-stage"><div class="rf-lv"><small>${t("rf_now")}</small><b>+${ref}</b></div><div class="rf-ring" style="--p:${nd?nd.ch:100}"><div class="rf-ic">${itemArt(it.id)}</div><svg class="rf-ham" viewBox="0 0 60 60" aria-hidden="true"><path d="M22 24l28 28" stroke="#5b3a2c" stroke-width="7" stroke-linecap="round"/><path d="M6 22L24 4l12 12-18 18z" fill="#b9a7ad" stroke="#4a3540" stroke-width="2.5" stroke-linejoin="round"/><path d="M14 22l8-8 5 5-8 8z" fill="#ffc861"/></svg></div><div class="rf-lv to"><small>${nd?t("rf_next"):"&nbsp;"}</small><b${nd?"":' class="mx"'}>${nd?"+"+n:t("rf_top")}</b></div></div>
+   <div class="rf-pct"><span>${t(nd?"rf_ch":"rf_done")}</span>${nd?`<b>${nd.ch}%</b>`:""}</div>
+   <div class="rf-trk">${REFINE_STEPS.map((x,i)=>{const s0=i?REFINE_STEPS[i-1].to:0,l=x.to-s0;return `<div class="${nd&&i===nd.i?"on":""}" style="flex:${Math.max(l,1.6)}"><p>${Array.from({length:l},(_,j)=>`<u class="${s0+j<ref?"d":s0+j===ref?"n":""}"></u>`).join("")}</p>+${x.to}</div>`}).join("")}</div>
+   <div class="rf-st">${rows.join("")}</div>
+   <div class="rf-res${rfRes?" s"+rfRes.k%2:""}" role="status"><div>${rfRes?(rfRes.ok?`<b class="ok">+${rfRes.n}</b><span>${t("rf_ok")}</span>`:`<b class="no">${t("rf_no")}</b><span>${fmt("rf_still",{n:rfRes.n})}</span>`):""}</div></div></section>`;
+  const right=`<section class="rf-card rf-right"><h3>${t("rf_need")}</h3>${nd?nd.mats.map(([k,q])=>`<div class="rf-m${(S.inv[k]||0)<q?" no":""}">${itemArt(k)}<div><b>${itemName(k)}</b><small>${rfWhere(k)}</small></div><p>×${q}<small>${fmt("rf_have",{n:num(S.inv[k]||0)})}</small></p></div>`).join("")
+    +`<div class="rf-fee${poor?" no":""}"><span>${t("rf_fee")}</span><i class="tb-coin sc"></i><p>${num(nd.fee)}<small>${fmt("rf_have",{n:num(S.sc)})}</small></p></div><p class="rf-note">${t("rf_note")} <b>${t("rf_safe")}</b></p>`:`<p class="rf-note">${t("rf_none")}</p>`}
+   <button class="rf-lnk" data-act="rfsheet">${t("rf_all")}</button>
+   <button class="rf-go" data-act="rfgo"${!nd||lack||poor||rfBusy?" disabled":""}>${!nd?fmt("rf_go_max",{n:REFINE_MAX}):lack?`${fmt("rf_lack",{i:itemName(lack[0])})}<small>${fmt("rf_lack_n",{n:lack[1]-(S.inv[lack[0]]||0)})}</small>`:poor?t("noGold"):fmt("rf_go",{n})}</button></section>`;
+  return wrap(left+mid+right);
+}
+/* the hammer falls twice, then the attempt is settled: everything is taken and rolled in one step, so closing the window before that costs nothing */
+function rfHit(){
+  const f=rfUid&&findGear(rfUid),ok0=()=>{const nd=refineNeed(f.it);return nd&&nd.mats.every(([k,q])=>(S.inv[k]||0)>=q)&&S.sc>=nd.fee?nd:null};
+  if(rfBusy||winId!=="refine"||!rfNear()||!f||!ok0())return;
+  const me=rfBusy=++rfN,uid=rfUid;rfRes=null;AUD.sfx("refinehit",.2);setTimeout(()=>{if(rfBusy===me)AUD.sfx("refinehit")},465);renderWin();
+  setTimeout(()=>{
+    if(rfBusy!==me)return;rfBusy=0;const nd=winId==="refine"&&findGear(uid)&&ok0();if(!nd){renderWin();return}
+    for(const [k,q] of nd.mats)S.inv[k]-=q;S.sc-=nd.fee;
+    const it=f.it,ok=Math.random()*100<nd.ch;if(ok){it.ref=(it.ref||0)+1;fx.push({k:"pillar",x:player.x,y:player.y,t:0,d:.9,c:"#ffe28a",follow:true})}
+    const n=it.ref||0;rfRes={ok,n,k:me};AUD.sfx(!ok?"refinefail":n>=REFINE_MAX?"refinemax":n>=10?"refineok2":"refineok");
+    if(ok&&n>=REFINE_ANN){const raw=fmt("ann_refine",{p:player.name,n,i:itemName(it.id)});setTimeout(()=>announce({from:"sys",raw}),1500)}   // after the result and its fanfare
+    refreshQuestUI();afterGearChange();
+  },640);
+}
 
 /* ================= World Map: connected maps, teleport with Bytes, and per-map info ================= */
 /* v28m (NIIQ): the World Map is a painted picture (images/maps/worldmap.webp, 1536 x 1024, made from WORLDMAP-no-name.png).
@@ -16806,7 +17012,7 @@ const WMT={
  drop:id=>{const L=mapMons(id).concat(mapBoss(id)),k=L.includes(wmMon)?wmMon:L[0],d=MON[k];
    const row=(ic,n,v,el)=>`<div class="wmt-r1"><span class="ii-ic">${ic}</span><b>${n}</b>${el?`<i>★ ${t("elite")}</i>`:""}<em>${v}</em></div>`,q=(mn,mx)=>mx>1?`<small>×${mn===mx?mn:mn+"–"+mx}</small> `:"";
    const rows=d.boss
-     ?[[d.heart||"mat_gheart",1,1],...(LOOT[k]||[]).map(([i,,mn,mx])=>[i,mn,mx]),["mat_core",3,3],["mat_ore",5,5],["refine_ore",2,4]].map(([i,mn,mx])=>row(itemArt(i),itemName(i),`×${mn===mx?mn:mn+"–"+mx}`)).join("")+row(itemArt(gearId("fighter","weapon",tierOf(d.lv),5,0)),t("mi_gear2"),"×2")
+     ?bossLoot(k).map(([i,mn,mx,ch])=>row(itemArt(i),itemName(i),bossQty(mn,mx,ch))).join("")+row(itemArt(gearId("fighter","weapon",tierOf(d.lv),5,0)),t("mi_gear2"),"×2")
      :lootInfo(k).map(([i,ch,mn,mx,el])=>row(itemArt(i),itemName(i),q(mn,mx)+pct(ch*100),el)).join("")+row(itemArt("refine_ore"),itemName("refine_ore"),pct((REFINE_CH[k]||.02)*100))+row(itemArt(gearId("fighter","weapon",tierOf(d.lv),1,0)),t("mi_gear_h"),"3%");
    return `<div class="wmt-pick">${L.map(x=>`<button class="${x===k?"on":""}${MON[x].boss?" boss":""}" data-act="wmmon" data-k="${x}" aria-label="${esc(t(MON[x].nameK))}">${monImg(x)}</button>`).join("")}</div><div class="wmt-h"><b>${t(d.nameK)}</b> Lv ${d.lv}</div><div class="wmt-rows">${rows}</div>`},
  ore:id=>{const D=Object.entries(DIG[id]||{});
@@ -16852,7 +17058,7 @@ WIN.mapinfo=()=>{
     body=bs.length?bs.map(k=>{const d=MON[k],pr=REOC.MONC[k];return `<div class="boss-card"><div class="bc-h"><span class="m-dot" style="--c:${monCol(k)}"></span><div><b>${t(d.nameK)}</b><small>${t("bt_"+k)}</small></div><span class="bc-lv">Lv ${d.lv}</span></div>
       <div class="kvs"><div class="kv"><span>HP</span><b>${num(d.hp)}</b></div><div class="kv"><span>${t("mi_el")}</span><b>${elChip(pr.elem)}</b></div><div class="kv"><span>EXP</span><b>${num(d.exp[0])} / ${num(d.exp[1])}</b></div><div class="kv"><span>${t("cur_sc")}</span><b>${num(d.sc[0])}–${num(d.sc[1])}</b></div><div class="kv"><span>${t("mi_respawn")}</span><b>120 s</b></div></div>
       <p class="mi-desc">${t("mi_mech_"+k)}</p>
-      <div class="w-sec">${t("mi_boss_rew")}</div><div class="dropl">${[[d.heart||"mat_gheart","1"],...(LOOT[k]||[]).map(([id,ch,mn,mx])=>[id,mn===mx?"×"+mn:`×${mn}–${mx}`]),["mat_core","×3"],["mat_ore","×5"],["refine_ore","×2–4"]].map(([id,q])=>`<div class="drop"><span class="ii-ic">${itemArt(id)}</span><b>${itemName(id)}</b><em>${q}</em></div>`).join("")}<div class="drop"><span class="ii-ic">${itemArt(gearId("fighter","weapon",tierOf(d.lv),5,0))}</span><b>${t("mi_gear2")}</b><em>×2</em></div></div></div>`}).join(""):`<p class="muted">${t("mi_none_boss")}</p>`;
+      <div class="w-sec">${t("mi_boss_rew")}</div><div class="dropl">${bossLoot(k).map(([id,mn,mx,ch])=>[id,bossQty(mn,mx,ch)]).map(([id,q])=>`<div class="drop"><span class="ii-ic">${itemArt(id)}</span><b>${itemName(id)}</b><em>${q}</em></div>`).join("")}<div class="drop"><span class="ii-ic">${itemArt(gearId("fighter","weapon",tierOf(d.lv),5,0))}</span><b>${t("mi_gear2")}</b><em>×2</em></div></div></div>`}).join(""):`<p class="muted">${t("mi_none_boss")}</p>`;
   }else if(mapTab==="drop"||mapTab==="ore"){
     const maxLv=mons.length?Math.max(...mons.map(k=>MON[k].lv)):0;
     body=mons.length?mons.map(k=>`<div class="w-sec sub2">${t(MON[k].nameK)} <span class="muted">Lv ${MON[k].lv}</span></div><div class="dropl">${lootInfo(k).map(([id,ch,mn,mx,el])=>`<div class="drop"><span class="ii-ic">${itemArt(id)}</span><b>${itemName(id)}</b><em>${el?t("elite")+" ":""}${+(ch*100).toFixed(1)}%${mx>1?` · ×${mn}–${mx}`:""}</em></div>`).join("")}<div class="drop"><span class="ii-ic">${itemArt("refine_ore")}</span><b>${itemName("refine_ore")}</b><em>${Math.round((REFINE_CH[k]||.02)*100)}%</em></div></div>`).join("")
@@ -16927,6 +17133,7 @@ function statusBody(){
 WIN.status=statusBody;
 WIN.inv=invWin;
 WIN.storage=storageWin;
+WIN.refine=()=>rfHtml();
 WIN.itemdet=()=>{const e=detEntry();return e?`<div class="det">${invDetail(e)}</div>`:`<p class="muted">${t("inv_pick")}</p>`};
 /* v20.10 Skill Info: opened by a left click on a Skills Tree tile; sits where Item Info sits (UI-UX.md §26) */
 function siLevel(id,n){   // what one level gives
@@ -17265,9 +17472,11 @@ function winClick(e){if(_lpEat){_lpEat=false;return}const b=e.target.closest("[d
   else if(a==="inveq")equipUid(invSel.slice(2))
   else if(a==="invsell")invSell()
   else if(a==="invdisc")invDiscard()
-  else if(a==="invrefine")refineUid(invSel.slice(2))
   else if(a==="unequip")unequipSlot(b.dataset.s)
-  else if(a==="eqrefine"){if(S.equip[b.dataset.s])refineUid(S.equip[b.dataset.s].uid)}
+  else if(a==="rftab"){if(!rfBusy){rfTab=b.dataset.v;rfUid=null;rfRes=null;AUD.sfx("click");renderWin()}}
+  else if(a==="rfsel"){if(!rfBusy){rfUid=b.dataset.u;rfRes=null;AUD.sfx("click");renderWin()}}
+  else if(a==="rfsheet"){if(!rfBusy){rfSheet=!rfSheet;rfRes=null;AUD.sfx("click");renderWin()}}
+  else if(a==="rfgo")rfHit()
   else if(a==="tbmock"){AUD.sfx("click");toast(t("tb_mock_t"))}
   else if(a==="cosBuy")cosBuy(b.dataset.k);else if(a==="cosWear")cosWear(b.dataset.k);else if(a==="cosOff")cosOff(b.dataset.s);
   else if(a==="cosSlot"){const sl=b.dataset.s,now=performance.now(),w=cosOn(sl);
@@ -17601,7 +17810,7 @@ $("#pad").addEventListener("animationend",e=>{if(e.target!==e.currentTarget)retu
   else if(e.animationName==="padUp")setTimeout(()=>p.classList.remove("lift"),700)});
 $("#mmWorld").addEventListener("click",()=>{if(winId==="worldmap")closeWin();else openWin("worldmap")});
 $("#menuTog").addEventListener("click",()=>{if(stage.classList.contains("ph")){S.menuHide=!S.menuHide;applyMenuState(true);save();return}   // v24c: phones lift / lower the REO Pad
-  if(tabOn&&winId&&!tabDropping&&!tabMapOn)closeWin();else openWin(TAB_KEYS.has(tabLast)?tabLast:"char")});
+  if(tabOn&&winId&&!tabDropping&&!tabSolo)closeWin();else openWin(TAB_KEYS.has(tabLast)?tabLast:"char")});
 
 /* ---- closing the game: save state, and remember when idle was left running ---- */
 function onLeave(){

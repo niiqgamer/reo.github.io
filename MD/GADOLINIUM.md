@@ -56,7 +56,7 @@ Portals, warning signs, NPCs and players keep their normal look in every style.
 |---|---|---|---|
 | `lumi` | Guide Lumi / ผู้นำทาง ลูมิ | (55, 43), beside the monument | Starter quest giver. Look: silver-white bob, cap with violet goggles, lavender and cream explorer jacket and trousers, satchel, glowing cyan map tablet, one hand held out in welcome |
 | `bors` | Bors the Merchant / พ่อค้าบอร์ส | (61, 36), Tool Dealer path | Potions, Byte shop. Look: stout, laughing, bearded merchant with pointed ears, brass goggles on a cap, mustard vest over a brick-red shirt, huge backpack with bedroll and lanterns, potions on the belt, thumbs-up |
-| `veyra` | Captain Veyra / กัปตันเวย์รา | (37, 62), Forge path | Combat and idle tips. Look: short red hair, burgundy forge apron with emblem, heavy gauntlets and boots, tool pouches, one hand on a big steel warhammer that stands on the ground |
+| `veyra` | Captain Veyra / กัปตันเวย์รา | (37, 62), Forge path | **Refines equipment** (v28p: the only place; talking opens the Refine Forge, `ITEMS.md` §3). Name tag REFINE / ตีบวก / 精錬. Look: short red hair, burgundy forge apron with emblem, heavy gauntlets and boots, tool pouches, one hand on a big steel warhammer that stands on the ground |
 | `helper` | Archetype Helper Sera / ผู้แนะแนวอาร์คีไทป์ เซร่า | (57, 63), Inn path | Teaches the 4 archetypes; takes the Archetype Trial turn-in (the trial starts automatically at Job Lv 10 with Basic Skill Lv 10). Look: high wavy dark-purple ponytail with gold rings, layered white-and-lavender coat, gold trim and earrings, glowing violet crystal floating over the open hand |
 | `narvis` | Narvis / นาร์วิส (role tag POCKET DIMENSION) | (41, 57), west edge of the plaza (`NARVIS_AT`) | Opens the Pocket Dimension (personal storage) for Basic Skill Lv 5+ (`ITEMS.md` §7). Every main town gets its own Narvis. Look: teal hair, layered charcoal-and-mint cloak with a diamond talisman, stone portal ring with 3 cyan crystals floating over the open hand |
 
@@ -74,7 +74,7 @@ Portals, warning signs, NPCs and players keep their normal look in every style.
 
 NPCs face the player within 3.5 tiles. Click an NPC → walk to an adjacent tile → dialog opens on arrival.
 
-**Planned NPCs** (see `JOBS.md`, `CORE-LOOP.md`): archetype change quest givers (4, likely at the Adventurers’ Guild), refine/card NPC at Ironhart Forge, daily dungeon gatekeeper.
+**Planned NPCs** (see `JOBS.md`, `CORE-LOOP.md`): archetype change quest givers (4, likely at the Adventurers’ Guild), card NPC at Ironhart Forge, daily dungeon gatekeeper.
 
 ---
 

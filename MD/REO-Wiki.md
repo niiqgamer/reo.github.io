@@ -415,8 +415,8 @@ Beginner มีสกิลเดียวคือ **Basic Skill** 10 เลเ
 | Geosyncline | นีโอดิเมียม 2.5% / 0.25% · เออร์เบียม 2.5% / 0.25% · อิตเทอร์เบียม 2% / 0.2% · โฮลเมียม 0.8% / 0.1% | 10% / 7% | 1% |
 | Ruins | ซาแมเรียม 3% / 0.3% · เออร์เบียม 2.5% / 0.25% · นีโอดิเมียม 2.5% / 0.25% · ดิสโพรเซียม 1.5% / 0.15% | 10% / 7% | 1.1% |
 | Abyssal Trench | ดิสโพรเซียม 2.5% / 0.25% · เออร์เบียม 2.5% / 0.25% · อิตเทอร์เบียม 2.5% / 0.25% · โฮลเมียม 1.5% / 0.15% · ทูเลียม 1% / 0.1% · ลูทีเทียม 0.5% / 0.05% | 10% / 7% | 1.2% |
-| Ashfall | นีโอดิเมียม 4% / 0.4% · ซาแมเรียม 3% / 0.3% · โพรมีเทียม 2% / 0.2% · ยูโรเพียม 1.5% / 0.15% | 10% / 7% | 1.3% |
-| Promethium Hollow | โพรมีเทียม 4% / 0.4% · ยูโรเพียม 2.5% / 0.25% · ซาแมเรียม 2.5% / 0.25% · เทอร์เบียม 2.5% / 0.25% · โฮลเมียม 2.5% / 0.25% · ทูเลียม 2.5% / 0.25% · ลูทีเทียม 2.5% / 0.25% | 10% / 7% | 1.4% |
+| Ashfall | นีโอดิเมียม 4% / 0.4% · ซาแมเรียม 3% / 0.3% · โพรมีเทียม 0.5% / 0.05% · ยูโรเพียม 1.5% / 0.15% | 10% / 7% | 1.3% |
+| Promethium Hollow | โพรมีเทียม 1.5% / 0.15% · ยูโรเพียม 2.5% / 0.25% · ซาแมเรียม 2.5% / 0.25% · เทอร์เบียม 2.5% / 0.25% · โฮลเมียม 2.5% / 0.25% · ทูเลียม 2.5% / 0.25% · ลูทีเทียม 2.5% / 0.25% | 10% / 7% | 1.4% |
 
 **รวมเศษแร่:** คลิกขวา (มือถือกดค้าง) ที่ AI-Droid → *รวมเศษแร่* เศษแร่ชนิดเดียวกัน 10 ชิ้น = แร่เต็ม 1 ก้อน ทำได้ทุกที่ ไม่เสียค่าใช้จ่ายและไม่มีพลาด
 
@@ -427,12 +427,12 @@ Beginner มีสกิลเดียวคือ **Basic Skill** 10 เลเ
 |---|---|
 | Guide Lumi | ให้เควสต์เปิดเรื่อง |
 | Bors the Merchant | ขายยาและของใช้ (Byte) |
-| Captain Veyra | เคล็ดลับการต่อสู้ · เควสต์ข้าง |
+| Captain Veyra | ตีบวกอุปกรณ์ (ที่เดียวในเกม) · เควสต์ข้าง |
 | Archetype Helper Sera | สอน Archetype · ให้ Archetype Trial |
 
 วงออร่าสีบนพื้นรอบ NPC คือเขตที่ยืนหรือเดินทับไม่ได้
 
-NPC ตีบวก/การ์ด และผู้ดูแลดันเจี้ยนรายวัน: *Coming Soon*
+NPC การ์ด และผู้ดูแลดันเจี้ยนรายวัน: *Coming Soon*
 
 ### วาร์ป
 - เปิดแผนที่โลกด้วยปุ่ม M หรือปุ่มลูกโลกที่มินิแมพ · จอแนวนอนเปิดเป็นแท็บเล็ตแยก
@@ -582,8 +582,8 @@ Lv 20 · Earth · HP 8,000 · ATK 58 · Hard DEF 25% · MDEF 20% · โจมต
 | ![mat_samar](images/items/mat_samar.webp) | **Samarium Ore** แร่ซาแมเรียม | แร่หายากที่ไม่สูญเสียแรงดูดแม้อยู่ในไฟ | 320 Byte | Elite Cinderbow Revenant 16%, Magma Gatekeeper · ขุดแร่: Ruins 0.3% · Ashfall 0.3% · Promethium Hollow 0.25% · รวมเศษแร่ 10 ชิ้น |
 | ![mat_samar_s](images/items/mat_samar_s.webp) | **Samarium Shard** เศษแร่ซาแมเรียม | เศษที่แตกจากแร่ซาแมเรียม ใช้ 10 ชิ้นรวมเป็นแร่เต็ม 1 ก้อนได้ที่ AI-Droid | 26 Byte | Cinderbow Revenant 30% · ขุดแร่: Ruins 3% · Ashfall 3% · Promethium Hollow 2.5% |
 | ![mat_pyroglyph](images/items/mat_pyroglyph.svg) | **Pyroclast Glyph** อักขระไพโรคลาสต์ | อักขระลุกไหม้จากตำราเวทพรอมีเธีย | 120 Byte | Pyroclast Magus |
-| ![mat_prometh](images/items/mat_prometh.webp) | **Promethium Ore** แร่โพรมีเทียม | แร่หายากที่สุด เรืองแสงได้ในตัวเอง | 400 Byte | Elite Promethium Colossus 19.2%, Elite Pyroclast Magus 12.8%, Magma Gatekeeper · ขุดแร่: Ashfall 0.2% · Promethium Hollow 0.4% · รวมเศษแร่ 10 ชิ้น |
-| ![mat_prometh_s](images/items/mat_prometh_s.webp) | **Promethium Shard** เศษแร่โพรมีเทียม | เศษที่แตกจากแร่โพรมีเทียม ใช้ 10 ชิ้นรวมเป็นแร่เต็ม 1 ก้อนได้ที่ AI-Droid | 32 Byte | Pyroclast Magus 25%, Promethium Colossus 35% · ขุดแร่: Ashfall 2% · Promethium Hollow 4% |
+| ![mat_prometh](images/items/mat_prometh.webp) | **Promethium Ore** แร่โพรมีเทียม | แร่หายากที่สุด เรืองแสงได้ในตัวเอง | 400 Byte | Elite Promethium Colossus 3.2%, Elite Pyroclast Magus 1.6%, Magma Gatekeeper 10% · ขุดแร่: Ashfall 0.05% · Promethium Hollow 0.15% · รวมเศษแร่ 10 ชิ้น |
+| ![mat_prometh_s](images/items/mat_prometh_s.webp) | **Promethium Shard** เศษแร่โพรมีเทียม | เศษที่แตกจากแร่โพรมีเทียม ใช้ 10 ชิ้นรวมเป็นแร่เต็ม 1 ก้อนได้ที่ AI-Droid | 32 Byte | Pyroclast Magus 3%, Promethium Colossus 5% · ขุดแร่: Ashfall 0.5% · Promethium Hollow 1.5% |
 | ![mat_lanth](images/items/mat_lanth.webp) | **Lanthanum Ore** แร่แลนทานัม | แร่หายากตัวแรกของกลุ่ม ใช้ทำเลนส์กล้องและแก้วใส | 60 Byte | Elite Gale Hound 12.8% · ขุดแร่: Field 01 0.25% · Field 02 0.4% · Field 03 0.5% · รวมเศษแร่ 10 ชิ้น |
 | ![mat_lanth_s](images/items/mat_lanth_s.webp) | **Lanthanum Shard** เศษแร่แลนทานัม | เศษที่แตกจากแร่แลนทานัม ใช้ 10 ชิ้นรวมเป็นแร่เต็ม 1 ก้อนได้ที่ AI-Droid | 5 Byte | Gale Hound 25% · ขุดแร่: Field 01 2.5% · Field 02 4% · Field 03 5% |
 | ![mat_ceri](images/items/mat_ceri.webp) | **Cerium Ore** แร่ซีเรียม | แร่หายากที่พบบ่อยที่สุด ตีแล้วเกิดประกายไฟ ใช้ขัดกระจก | 45 Byte | Elite Mirelite 12.8% · ขุดแร่: Field 01 0.5% · Field 02 0.6% · Field 03 0.5% · Phosphor Mire 0.5% · รวมเศษแร่ 10 ชิ้น |
@@ -619,14 +619,14 @@ Lv 20 · Earth · HP 8,000 · ATK 58 · Hard DEF 25% · MDEF 20% · โจมต
 | ![mat_halfglyph](images/items/mat_halfglyph.svg) | **Half-Life Glyph** อักขระครึ่งชีวิต | อักขระที่จางหายไปครึ่งหนึ่งทุกคืน | 115 Byte | Half-Life Magus |
 | ![mat_gammacore](images/items/mat_gammacore.svg) | **Gamma Core** แกนแกมมา | หัวใจของโคลอสซัส อย่าถือไว้นาน | 130 Byte | Promethium Colossus |
 | ![mat_calheart](images/items/mat_calheart.svg) | **Caldera Heart** หัวใจปล่องภูเขาไฟ | หัวใจของแมกมา เกทคีปเปอร์ เก็บไว้ทำเควสต์ | 1,500 Byte | Magma Gatekeeper |
-| ![refine_ore](images/items/refine_ore.svg) | **Refine Ore** แร่ตีบวก | ใช้ตีบวกอุปกรณ์ สำเร็จแล้ว +1 | 120 Byte | Gadolith, มอนสเตอร์ทุกตัว (2–12%, Elite ×3) |
+| ![refine_ore](images/items/refine_ore.webp) | **Refine Ore** แร่ตีบวก | ใช้ตีบวกอุปกรณ์ที่กัปตันเวย์รา สำเร็จแล้ว +1 | 120 Byte | Gadolith, มอนสเตอร์ทุกตัว (2–12%, Elite ×3) |
 | ![mat_core](images/items/mat_core.svg) | **Elite Core** แกนอีลิท | ได้จากมอนสเตอร์ Elite | 80 Byte | Gadolith, Elite 35%, Gadolith ×3 |
 
 ### Quest item
 | | ไอเท็ม | ผล / รายละเอียด | ราคาขาย | แหล่งที่มา |
 |---|---|---|---|---|
 | ![mat_gel](images/items/mat_gel.svg) | **Lumite Gel** เจลลูไมต์ | เจลเหนียวจากลูไมต์ ใช้กับเควสต์ | 4 Byte | Lumite |
-| ![mat_ore](images/items/mat_ore.webp) | **Gadolinium Ore** แร่แกโดลิเนียม | แร่ดิบจากทุ่งคริสตัล ใช้กับเควสต์ | 15 Byte | Gadolith, มอนสเตอร์ใน Field 01 (8%), Gadolith ×5 · ขุดแร่: ทุกแมพ 7% · รวมเศษแร่ 10 ชิ้น |
+| ![mat_ore](images/items/mat_ore.webp) | **Gadolinium Ore** แร่แกโดลิเนียม | แร่ดิบจากทุ่งคริสตัล ใช้กับเควสต์ และตีบวก +4 ถึง +6 | 15 Byte | Gadolith, มอนสเตอร์ใน Field 01 (8%), Gadolith ×5 · ขุดแร่: ทุกแมพ 7% · รวมเศษแร่ 10 ชิ้น |
 | ![mat_ore_s](images/items/mat_ore_s.webp) | **Gadolinium Shard** เศษแร่แกโดลิเนียม | เศษที่แตกจากแร่แกโดลิเนียม ใช้ 10 ชิ้นรวมเป็นแร่เต็ม 1 ก้อนได้ที่ AI-Droid | ไอเท็มเควสต์ | ขุดแร่: ทุกแมพ 10% |
 | ![mat_gheart](images/items/mat_gheart.svg) | **Crystal Heart** หัวใจคริสตัล | หัวใจของกาโดลิธ เก็บไว้ทำเควสต์ | 300 Byte | Gadolith, Gadolith ×1–2 |
 
@@ -660,7 +660,24 @@ Lv 20 · Earth · HP 8,000 · ATK 58 · Hard DEF 25% · MDEF 20% · โจมต
 
 **Ability:** Lifesteal 2–5% · Thorns 5–15% · Crit damage +10–30% · Cooldown −5–15% · Damage reduction 3–8% · SP on kill +5–15
 
-**ตีบวก:** ใช้ Refine Ore 1 ชิ้น + ค่าธรรมเนียม 50% ของราคาขาย · สูงสุด +10 · +0→+3 100%, +3→+6 70%, +6→+9 40%, +9→+10 20% · แต่ละระดับ +4% สเตตัส · พลาดเสียแร่และเงิน ของไม่แตก
+**ตีบวก:** คุยกับ **Captain Veyra** ในเมือง Gadolinium (ตีได้ที่นี่ที่เดียว) ทั้งของที่สวมอยู่และในกระเป๋า · สูงสุด **+20** · แต่ละระดับ +4% สเตตัส
+
+| ตีเป็น | โอกาส | Refine Ore | แรร์เอิร์ธ ×1: อาวุธ | เกราะ | เครื่องประดับ |
+|---|---|---|---|---|---|
+| +1 +2 +3 | 100% | 1 | – | – | – |
+| +4 +5 +6 | 70% | 2 | Gadolinium | Gadolinium | Gadolinium |
+| +7 +8 +9 | 40% | 3 | Cerium | Cerium | Cerium |
+| +10 +11 | 24% | 4 | Praseodymium | Lanthanum | Cerium |
+| +12 +13 | 13% | 5 | Neodymium | Samarium | Erbium |
+| +14 +15 | 7% | 6 | Dysprosium | Holmium | Europium |
+| +16 +17 | 4% | 7 | Terbium | Ytterbium | Thulium |
+| +18 +19 | 2% | 8 | Lutetium | Lutetium | Lutetium |
+| +20 | 1% | 10 | Promethium | Promethium | Promethium |
+
+- วัตถุดิบในตารางคือจำนวนต่อการตี 1 ครั้ง ใช้แร่เต็มก้อน (เศษแร่ใช้ไม่ได้ ต้องรวมที่ AI-Droid ก่อน) บวกค่าธรรมเนียม 50% ของราคาขาย
+- อาวุธ = มือหลัก มือรอง แขน · เกราะ = ศีรษะ ใบหน้า ลำตัว ขา เท้า · เครื่องประดับ = เหนือศีรษะ ออร่า ข้อมือ นิ้ว
+- ถ้าพลาด เสียวัตถุดิบและค่าธรรมเนียม แต่ของไม่แตกและค่า + ไม่ลด
+- ตั้งแต่ +15 ขึ้นไป ถ้าตีสำเร็จ จะมีประกาศแสดงความยินดีทั้งเซิร์ฟเวอร์
 
 **ช่องเก็บของ:** เริ่ม 100 ช่อง ขยาย +20 ต่อแพ็ก สูงสุด 500 · ร้านค้า การ์ด ตลาด: *Coming Soon*
 

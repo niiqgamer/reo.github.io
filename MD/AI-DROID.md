@@ -33,7 +33,7 @@ It does one job at a time. A job is not saved: after a reload or a map change th
 - **Never random:** it digs tile by tile along a row of `ROW` (8) tiles, steps to the next row and digs back. A block is 13 rows (`ROWS` 6 on each side of the first one). Blocked tiles and tiles within 2 of a portal are skipped. When the block is done, or the player is more than `FAR` (14) tiles from where it began, a new block starts next to the player.
 - One tile takes `DIG_T` (4 s) plus about 0.5 s to move, so about 800 tiles per hour. At most one find per tile:
 
-**All 15 rare earths can be dug up (v28a), as shards and as full ore (v28b, NIIQ).** `DIG` in `index.html` (just before `REFINE_CH`) is the only table: every rare earth is `[shard %, full ore %]` per tile, Refine Ore is one number. The droid and the Map Info window (Item Drop tab) read it through `digList(map)`. Ten shards make one full ore, so `[5, .5]` is worth 1% of full ore; that keeps the value of v28a, only the finds are more frequent. ⚠ **Provisional:** NIIQ will tune these numbers in a later round. The wiki keeps its own copy of `DIG`.
+**All 15 rare earths can be dug up (v28a), as shards and as full ore (v28b, NIIQ).** `DIG` in `index.html` (just before `REFINE_CH`) is the only table: every rare earth is `[shard %, full ore %]` per tile, Refine Ore is one number. The droid and the Map Info window (Item Drop tab) read it through `digList(map)`. Ten shards make one full ore, so `[5, .5]` is worth 1% of full ore; that keeps the value of v28a, only the finds are more frequent. **v28o (NIIQ): Promethium is the rarest of the 15**, as its text says: it has the lowest total digging chance and the lowest monster chances. Keep it below Lutetium and Thulium when tuning. ⚠ **Provisional:** NIIQ will tune these numbers in a later round. The wiki keeps its own copy of `DIG`.
 
 | Map | Rare earths, shard / full ore | Gadolinium | Refine Ore | Any find |
 |---|---|---|---|---|
@@ -45,8 +45,8 @@ It does one job at a time. A job is not saved: after a reload or a map change th
 | Geosyncline | Neodymium 2.5% / 0.25% · Erbium 2.5% / 0.25% · Ytterbium 2% / 0.2% · Holmium 0.8% / 0.1% | 10% / 7% | 1% | 26.6% |
 | Ruins | Samarium 3% / 0.3% · Erbium 2.5% / 0.25% · Neodymium 2.5% / 0.25% · Dysprosium 1.5% / 0.15% | 10% / 7% | 1.1% | 28.6% |
 | Abyssal Trench | Dysprosium 2.5% / 0.25% · Erbium 2.5% / 0.25% · Ytterbium 2.5% / 0.25% · Holmium 1.5% / 0.15% · Thulium 1% / 0.1% · Lutetium 0.5% / 0.05% | 10% / 7% | 1.2% | 29.8% |
-| Ashfall | Neodymium 4% / 0.4% · Samarium 3% / 0.3% · Promethium 2% / 0.2% · Europium 1.5% / 0.15% | 10% / 7% | 1.3% | 29.9% |
-| Promethium Hollow | Promethium 4% / 0.4% · Europium 2.5% / 0.25% · Samarium 2.5% / 0.25% · Terbium 2.5% / 0.25% · Holmium 2.5% / 0.25% · Thulium 2.5% / 0.25% · Lutetium 2.5% / 0.25% | 10% / 7% | 1.4% | 39.3% |
+| Ashfall | Neodymium 4% / 0.4% · Samarium 3% / 0.3% · Promethium 0.5% / 0.05% · Europium 1.5% / 0.15% | 10% / 7% | 1.3% | 28.2% |
+| Promethium Hollow | Promethium 1.5% / 0.15% · Europium 2.5% / 0.25% · Samarium 2.5% / 0.25% · Terbium 2.5% / 0.25% · Holmium 2.5% / 0.25% · Thulium 2.5% / 0.25% · Lutetium 2.5% / 0.25% | 10% / 7% | 1.4% | 36.6% |
 
 | Rare earth | Full ore / shard ID | Sell, ore / shard | Picture | Dug in |
 |---|---|---|---|---|

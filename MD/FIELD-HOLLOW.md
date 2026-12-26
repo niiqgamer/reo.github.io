@@ -45,9 +45,9 @@ Red circle rules as in `FIELD-GEOSYNCLINE.md`. "Magic" ignores armor and uses MD
 |---|---|---|
 | Isocrawler | Isotope Shell 40% ×1–2 · Erbium Shard 40% (Elite: Erbium Ore 25.6%) · Greater Red Potion 8% | 10% |
 | Half-Life Magus | Half-Life Glyph 36% ×1–2 · Terbium Shard 35% (Elite: Terbium Ore 20.8%) · Super Blue Potion 5% | 11% |
-| Promethium Colossus | Gamma Core 34% ×1–2 · Promethium Shard 35% (Elite: Promethium Ore 19.2%) · Lutetium Shard 15% (Elite: Lutetium Ore 8%) · Super Red Potion 5% | 12% |
+| Promethium Colossus | Gamma Core 34% ×1–2 · Promethium Shard 5% (Elite: Promethium Ore 3.2%) · Lutetium Shard 15% (Elite: Lutetium Ore 8%) · Super Red Potion 5% | 12% |
 
-Gear drops use the standard rules (`ITEMS.md` §4). **Digging (provisional, `AI-DROID.md`):** shard / full ore: Promethium 4% / 0.4% · Europium 2.5% / 0.25% · Samarium 2.5% / 0.25% · Terbium 2.5% / 0.25% · Holmium 2.5% / 0.25% · Thulium 2.5% / 0.25% · Lutetium 2.5% / 0.25% · Gadolinium 10% / 7% · Refine Ore 1.4%.
+Gear drops use the standard rules (`ITEMS.md` §4). **Digging (provisional, `AI-DROID.md`):** shard / full ore: Promethium 1.5% / 0.15% · Europium 2.5% / 0.25% · Samarium 2.5% / 0.25% · Terbium 2.5% / 0.25% · Holmium 2.5% / 0.25% · Thulium 2.5% / 0.25% · Lutetium 2.5% / 0.25% · Gadolinium 10% / 7% · Refine Ore 1.4%.
 
 ### New items
 | ID | EN / TH | Sell | Source |

@@ -448,7 +448,7 @@ The **Item Detail** window is renamed **Item Info** (Thai: ข้อมูลไ
 - **Action row under the card:**
   - Consumables and other items: `−  1  +  MAX` and a light-pink **Sell** button.
   - Equipment in the bag: **Compare OFF** (blue) / **Compare ON** (green) on the left, **Sell** on the right.
-  - A worn piece (opened from Character): **Unequip** on the left, blue **Refine (ore count)** on the right.
+  - A worn piece (opened from Character): **Unequip**. *(v28p: the Refine button is gone, see §35.)*
 
 **Compare ON** (equipment in the bag): the table shows "Compared with equipped" (red, italic) and the worn piece's name (tan, italic), then for every stat either piece has: `old→new` in grey and the difference in green (gain) or red (loss), `-` when unchanged, `—` when a piece lacks that stat. (v19.6 accidentally turned the green/red into plain text colour; fixed in v19.7, see §22.) With nothing worn in that slot: "Nothing equipped in this slot" and every stat counts as new. The ON/OFF choice is kept while the game is open.
 
@@ -878,7 +878,7 @@ In landscape the menu pages no longer open as separate windows. They open on one
 - **Windows stay above the status islands** (FPS, ping, online, time) on every landscape screen, not only on phones: the islands used to cover window buttons and swallow the clicks (`.L #wins`).
 
 ## 34. World Map tablet (v28m, NIIQ)
-- **A tablet of its own.** In landscape the globe button and **M** lift the World Map tablet: the frame, size, lift / lower motion and colours of My Tablet (`#tabDev.map`), but no menu tabs, no character card and no palette button. The header has a blue planet, "World Map", Bytes / Tokens, light / dim and close. Opening it over My Tablet puts that one away and lifts this one (`tabMapOn`). My Tablet does not list it, and `#menuTog` always opens My Tablet, also while the World Map tablet is up.
+- **A tablet of its own.** In landscape the globe button and **M** lift the World Map tablet: the frame, size, lift / lower motion and colours of My Tablet (`#tabDev.map`), but no menu tabs, no character card and no palette button. The header has a blue planet, "World Map", Bytes / Tokens, light / dim and close. Opening it over My Tablet puts that one away and lifts this one (`tabSolo`). My Tablet does not list it, and `#menuTog` always opens My Tablet, also while the World Map tablet is up.
 - **Left:** the picture (3:2, `wmPic`), then four facts of the chosen map: monster level, recommended CP, entry needs, boss. The picture is as large as the height allows, and leaves at least 342 px for the card.
 - **On the picture:** each map is one tap area (`WM[id].a`, an outline in pixels of the 1536 × 1024 picture) and a name plate (`WM[id].p`) with its levels. A lock = not visited yet. The green pin = the character. The chosen map has a gold outline and a cream plate. The character's map is chosen when the tablet opens.
 - **Right:** name, five pages, teleport button. The open page stays when another map is tapped, so maps can be compared.
@@ -890,3 +890,12 @@ In landscape the menu pages no longer open as separate windows. They open on one
 - **Fit:** every page of every map fits without swiping at 1280 × 720 and 1400 × 800. On lower screens (about 600 px) the card is swiped and fades out at the edge where there is more (`wmFade`); never a scroll bar (§33).
 - **Portrait and phones** (`.P`, `.ph`) keep the window with the same picture and Map Info beside it. In portrait the picture is swiped sideways and starts at the character.
 - **A new map** needs an entry in `WM` (plate and outline) and room in the picture.
+
+## 35. Refine Forge (v28p, NIIQ)
+- **Opened only by talking to Captain Veyra** (`openWin("refine")` after one line of dialogue). It closes when the player is more than 5 tiles away (`rfNear`), like the Pocket Dimension.
+- **Landscape:** a tablet of its own, like the World Map tablet (`TAB_SOLO`, `tabSolo`, `#tabDev.map.forge`): an anvil, the title, Bytes / Tokens, light / dim, sound on / off and close. **Portrait and phones:** a normal window; the sound button stands beside the tabs.
+- **Left:** Veyra (`modular/npc/parts/veyra_forge.webp`: `NPC_Captain_Veyra.png` cropped to x 120–920, y 0–760 and scaled to 520 × 494), who comments on the result, the tabs Worn / In the bag, and the gear with its + and rarity colour.
+- **Middle:** the piece in a ring filled to the chance, + now and next, the chance in large digits (green from 70%, orange from 13%, red below), a 20-step track in 9 groups, and each stat before → after.
+- **Right:** every material with its picture, the amount needed and owned and where to get it (the one or two best digging maps, worked out from `DIG`), the fee, what a miss costs, **See every rate** (the whole table, the piece's step marked) and the red button. When something is missing the button is grey and says what and how many.
+- **An attempt:** the hammer falls twice (0.64 s), then everything is taken and rolled in one step (`rfHit`), so closing the window before that costs nothing. The result lies over the middle card for 1.25 s and never blocks the next tap. From +15 the server announcement follows 1.5 s after it (v28q); it shows above any tablet, and in portrait at the top of the screen while the forge is open.
+- **Layout:** `.rf-w` is a container: one column, two from 560 px, three from 940 px. In one and two columns the gear is a strip that is swiped sideways. No scroll bars (§33). Light and Dim.
