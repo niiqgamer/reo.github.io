@@ -1,6 +1,6 @@
 # REO (Rare Earth Online): Docs Index
 
-> Synced with `index.html` v28t. Read `REO-INSTRUCTIONS.md` first; it is the rulebook.
+> Synced with `index.html` v28w. Read `REO-INSTRUCTIONS.md` first; it is the rulebook.
 
 ## Core
 | File | What it covers |
@@ -57,6 +57,9 @@
 - Levelling maps in order, EXP rule and levelling speed: `CORE-LOOP.md` §3. Digging chances: `DIG` table in `AI-DROID.md`.
 - Equipment: 12 gear types (14 worn positions) × 5 rarities × tiers (Beginner Lv 1 and 10; archetypes Lv 10–50 in steps of 10) = **1,320** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
+
+## Changes in v28w
+- **Origami damage numbers (NIIQ).** A third style in Settings > Graphic > Damage numbers, between Combo and Classic: NIIQ's folded-paper digits and CRITICAL! / OVERLOAD! words in English, Thai and Japanese. Red normal, gold critical, orange Overload, blue weak point, purple damage taken; quick hits stack in rows like Combo. Classic is still the default. New tool `modular/slice-dmgfont.py`. `UI-UX.md` §14a, wiki.
 
 ## Changes in v28v
 - **The monster HP panel widens for a long name (NIIQ),** so name, level and element stay on one line and the HP bar no longer drops. In portrait it grows to the right, clear of the Chat button. `UI-UX.md` §39.

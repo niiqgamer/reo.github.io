@@ -1282,7 +1282,7 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 .halo-b{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:44px;padding:6px 2px;border-radius:12px;background:#232d55;border:1px solid rgba(150,165,240,.35);color:#e8ecff;cursor:pointer;font:inherit;font-size:11px}
 .halo-b i{width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--c) 60%);box-shadow:0 0 8px var(--c)}
 .halo-b.on{border-color:var(--gold,#ffd76a);box-shadow:0 0 0 2px rgba(255,215,106,.45) inset}
-.dmgf-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:6px}
+.dmgf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:6px}
 .dmgf-b{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;border-radius:12px;background:#232d55;border:1px solid rgba(150,165,240,.35);color:#e8ecff;cursor:pointer;font:inherit;font-size:12px}
 .dmgf-b.on{border-color:var(--gold,#ffd76a);box-shadow:0 0 0 2px rgba(255,215,106,.45) inset}
 .dmgf-c{width:100%;max-width:120px;height:auto;aspect-ratio:10/3}
@@ -5299,7 +5299,7 @@ let lang=(window.REO_AUTH&&window.REO_AUTH.lang)||"th";
 /* v27g hotkey rows: text */
 {const L={"hot_tabs":["TABS","TABS","TABS"],"hot_all":["ALL","ALL","ALL"],"hot_tabs_t":["Show 1, 2 or 3 hotkey rows","แสดงแถว hotkey 1, 2 หรือ 3 แถว","ホットキーの段数を切り替え（1〜3段）"],"xb_base":["Base","Base","Base"],"pc_lv":["Level {n}","Level {n}","Level {n}"],"pc_jlv":["Job {n}","Job {n}","Job {n}"],"xb_job":["Job {n}/{m}","Job {n}/{m}","Job {n}/{m}"]};for(const k in L){D.en[k]=L[k][0];D.th[k]=L[k][1];D.jp[k]=L[k][2]}}
 /* v22h Logging: text */
-{const L={"set_dmgf":["Damage numbers","ตัวเลขดาเมจ","ダメージ表示"],"set_dmgf_d":["Pick the font style of the numbers that pop up in battle.","เลือกสไตล์ฟอนต์ของตัวเลขที่เด้งขึ้นตอนต่อสู้","戦闘中に出る数字のフォントを選べます。"],"set_dmgsz":["Damage number size","ขนาดตัวเลขดาเมจ","ダメージ表示の大きさ"],"dmgsz_s":["Small","เล็ก","小"],"dmgsz_m":["Medium","กลาง","中"],"dmgsz_l":["Large","ใหญ่","大"],"dmgf_classic":["Classic","คลาสสิก","クラシック"],"dmgf_combo":["Combo","คอมโบ","コンボ"]};for(const k in L){D.en[k]=L[k][0];D.th[k]=L[k][1];D.jp[k]=L[k][2]}}
+{const L={"set_dmgf":["Damage numbers","ตัวเลขดาเมจ","ダメージ表示"],"set_dmgf_d":["Pick the font style of the numbers that pop up in battle.","เลือกสไตล์ฟอนต์ของตัวเลขที่เด้งขึ้นตอนต่อสู้","戦闘中に出る数字のフォントを選べます。"],"set_dmgsz":["Damage number size","ขนาดตัวเลขดาเมจ","ダメージ表示の大きさ"],"dmgsz_s":["Small","เล็ก","小"],"dmgsz_m":["Medium","กลาง","中"],"dmgsz_l":["Large","ใหญ่","大"],"dmgf_classic":["Classic","คลาสสิก","クラシック"],"dmgf_combo":["Combo","คอมโบ","コンボ"],"dmgf_origami":["Origami","โอริกามิ","折り紙"]};for(const k in L){D.en[k]=L[k][0];D.th[k]=L[k][1];D.jp[k]=L[k][2]}}
 {const L={"sk_logging": ["Logging", "Logging", "ロギング"], "skd_logging": ["Gather Timber Logging from your Timber!! hits. Once enough is gathered, the logs are bound together and hurled at the target all at once for a very heavy blow over a 5 × 5 area. While Logging lasts, every Timber!! that hits adds one log; at the limit the bundle flies (logs × ATK bonus, no crit) and you can start a new one. Logs left when it ends are lost.", "สะสม Timber Logging จากการโจมตีด้วย Timber!! เมื่อสะสมได้ถึงระดับหนึ่ง Timber Logging จะถูกมัดรวมเอาไว้ และใช้ทั้งหมดโจมตีเป้าหมายอย่างรุนแรงมาก กินพื้นที่ 5x5 (ระหว่างบัฟ Timber!! ที่โดนจะได้ 1 ท่อน ครบจำนวนแล้วมัดรวมพุ่งใส่เป้าหมาย: จำนวนท่อน × ATK ที่เพิ่ม คริไม่ได้ แล้วเริ่มสะสมใหม่ได้ ท่อนที่ค้างตอนบัฟหมดจะหายไป)", "ティンバー!!の攻撃でティンバーロギングを溜める。一定数溜まるとまとめて縛られ、すべてを対象に叩きつけて5×5範囲に非常に強い一撃を与える。（効果中、命中したティンバー!!1回につき丸太1本。上限で束が飛ぶ：本数×攻撃力ボーナス、クリティカルなし。その後また溜められる。効果終了時に残った丸太は消える）"], "si_lg": ["{c} s · ATK +{a}% per log · bundle at {b} logs · SP {d}", "ระยะเวลา {c} วินาที · ATK +{a}% ต่อ 1 Timber Logging · สะสมสูงสุด {b} · SP {d}", "{c} 秒 · 丸太1本につき攻撃力 +{a}% · {b} 本で束 · SP {d}"], "fx_logging_d": ["Every Timber!! that hits adds a log; at the limit the bundle is hurled at the target (5 × 5).", "Timber!! ที่โดนจะได้ 1 ท่อน ครบแล้วมัดรวมพุ่งใส่เป้าหมาย (5x5)", "命中したティンバー!!ごとに丸太1本。上限で束を対象に叩きつける（5×5）。"], "fx_log": ["Log {n}/{m}", "Logging {n}/{m}", "丸太 {n}/{m}"], "fx_log_n": ["{n} / {m} logs", "สะสม {n} / {m} ท่อน", "{n} / {m} 本"], "fx_bundle": ["TIMBER LOGGING ×{n}!", "TIMBER LOGGING ×{n}!", "ティンバーロギング ×{n}!"]};for(const k in L){D.en[k]=L[k][0];D.th[k]=L[k][1];D.jp[k]=L[k][2]}}
 /* v22e Fighter skills (SKILL-SPEC.md §3o-3t): names, descriptions, Skill Info lines, messages */
 {const L={"sk_weapon_mastery":["Weapons Mastery","Weapons Mastery","ウェポンズマスタリー"],
@@ -15524,9 +15524,12 @@ function castBar(x,y){
 /* ================= effects ================= */
 const FONT='Kanit,"Noto Sans Thai",sans-serif';
 /* Damage-number font presets (Settings > Graphic), listed in this order. classic (default): Kanit 700 with a navy outline (st, lw);
-   combo: chunky slanted digits drawn one by one (dig) that stack in rows over the monster (stack); k: size scale */
+   combo: chunky slanted digits drawn one by one (dig) that stack in rows over the monster (stack); k: size scale;
+   origami (v28w): NIIQ's folded-paper digits and CRITICAL! / OVERLOAD! words as pictures (art); other texts are drawn like combo with paper folds (fold);
+   up: how far the word sits above its number (x number size, default .66), gap: room above a row with a word (default 40) */
 const DMGF={
   combo:{f:'"Lilita One",'+FONT,w:400,dig:true,stack:true,k:1.15},
+  origami:{f:'"Lilita One",'+FONT,w:400,dig:true,stack:true,art:true,fold:true,k:1.15,up:.88,gap:46},
   classic:{f:FONT,w:700,st:"rgba(13,18,48,.92)",lw:1}
 };
 /* combo palettes by hit colour: [top, middle, bottom] of the fill gradient */
@@ -15543,27 +15546,56 @@ function digLay(ctx,txt,sz,P){
   const cs=ch.map((q,i)=>num&&i===0&&ch.length>1&&/\d/.test(q)?1.22:1),w=ch.map((q,i)=>ctx.measureText(q).width*cs[i]),adv=w.map(v=>num?v*.96:v+sz*(lat?.08:.02));
   let tot=0;w.forEach((v,i)=>tot+=i<w.length-1?adv[i]:v);return {num,ch,cs,w,adv,tot,font}}
 function digDraw(ctx,txt,x,y,sz,c,P){
-  const L=digLay(ctx,txt,sz,P),pal=DPAL[c]||["#ffffff",c,c];ctx.font=L.font;ctx.textAlign="center";ctx.textBaseline="middle";ctx.lineJoin="round";
+  const L=digLay(ctx,txt,sz,P),pal=P.fold&&/^#[0-9a-f]{6}$/i.test(c)?[shade(c,.45),c,shade(c,-.28)]:DPAL[c]||["#ffffff",c,c];ctx.font=L.font;ctx.textAlign="center";ctx.textBaseline="middle";ctx.lineJoin="round";
   const wv=L.num?1:.5;   // words: a smaller bob so Thai letters stay readable
   const pass=f=>{let cx=x-L.tot/2;
     for(let i=0;i<L.ch.length;i++){const yo=(i%2?sz*.05:-sz*.03)*wv,k=L.cs[i];
       ctx.save();ctx.translate(cx+L.w[i]/2,y+yo-(k-1)*sz*.25);ctx.transform(1,0,-.2,1,0,0);ctx.scale(k,k);f(L.ch[i]);ctx.restore();cx+=L.adv[i]}};
   const rim=(w,s)=>pass(q=>{ctx.lineWidth=sz*w;ctx.strokeStyle=s;ctx.strokeText(q,0,0)});
   if(L.num){rim(.28,"rgba(42,6,30,.95)");rim(.22,"#ffffff");rim(.13,"#2a061e")}else rim(.18,"rgba(42,6,30,.95)");   // words sit on top of a number: no white rim
-  const gr=ctx.createLinearGradient(0,-sz*.42,0,sz*.42);gr.addColorStop(0,pal[0]);gr.addColorStop(.45,pal[1]);gr.addColorStop(1,pal[2]);
+  const gr=P.fold?ctx.createLinearGradient(-sz*.16,-sz*.4,sz*.16,sz*.4):ctx.createLinearGradient(0,-sz*.42,0,sz*.42);
+  if(P.fold)[[0,0],[.42,0],[.42,1],[.7,1],[.7,2],[1,2]].forEach(q=>gr.addColorStop(q[0],pal[q[1]]));   // hard edges: folds in the paper
+  else{gr.addColorStop(0,pal[0]);gr.addColorStop(.45,pal[1]);gr.addColorStop(1,pal[2])}
   pass(q=>{ctx.fillStyle=gr;ctx.fillText(q,0,0)});
   return sz}
+/* v28w origami: images/fx/dmg-origami.webp, cut from modular/FONT_DAMAGE_Origami.png by modular/slice-dmgfont.py, which prints this table
+   (d: sizes of 0-9 and "-" of the red and the gold set, w: x, y, width, height of CRITICAL! and OVERLOAD! per language) */
+const DMGO_ART={"cw":132,"ch":136,"pad":8,"dh":120,"wh":84,"d":[[[116,116],[80,114],[105,110],[103,113],[107,119],[106,116],[103,120],[98,116],[108,120],[103,117],[71,30]],[[115,114],[78,112],[101,110],[101,112],[104,118],[103,112],[100,116],[96,113],[106,115],[99,112],[70,30]]],"w":{"en":[[8,688,391,83],[415,688,432,84]],"th":[[8,788,377,82],[401,788,436,84]],"jp":[[8,888,379,77],[403,888,439,81]]}};
+const DMGO_ROW={"#ffd84a":1,"#ffe9a0":1,"#ff8a3c":2,"#ff9a5a":2,"#8ff0ff":3,"#ff5a6a":4};   // hit colour -> row of the sheet; every other colour: 0, red
+/* the sheet is loaded when the preset is chosen or shown in Settings. mip: the sheet at 1, 1/2 and 1/4 size with its dark rim, so small numbers stay smooth */
+const DMGO={im:null,mip:null,load(){if(this.im)return;const im=this.im=new Image();
+  im.onload=()=>{const cv=(w,h)=>{const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");x.imageSmoothingQuality="high";return [c,x]};
+    const W=im.naturalWidth,H=im.naturalHeight,[a,ax]=cv(W,H),[b,bx]=cv(W,H);ax.drawImage(im,0,0);
+    for(let i=0;i<16;i++)bx.drawImage(im,Math.cos(i/16*TAU)*6,Math.sin(i/16*TAU)*6);bx.globalCompositeOperation="source-in";bx.fillStyle="#2a0a1c";bx.fillRect(0,0,W,H);
+    const m=[[a,b,1]];for(let i=0;i<2;i++){const [pa,pb,k]=m[i],w=Math.ceil(W*k/2),h=Math.ceil(H*k/2),[c,cx]=cv(w,h),[d,dx]=cv(w,h);cx.drawImage(pa,0,0,W*k/2,H*k/2);dx.drawImage(pb,0,0,W*k/2,H*k/2);m.push([c,d,k/2])}
+    this.mip=m;dmgPrev()};
+  im.src="images/fx/dmg-origami.webp"}};
+/* draws a number or a CRITICAL! / OVERLOAD! word from the sheet; false: not in the sheet (or not loaded yet), so digDraw does it.
+   All rims go first, so the rim of a digit never covers the digit before it */
+function oriDraw(ctx,txt,x,y,sz,c){
+  const A=DMGO_ART,w=txt===t("fctCrit")?0:txt===t("fctOver")?1:-1,num=/^-?[\d,]+$/.test(txt);if(w<0&&!num)return false;
+  if(!DMGO.mip){DMGO.load();return false}
+  const G=[],pd=A.pad;let k;   // G: sheet x, y, w, h (with the border) and centre x, y, scale
+  if(w>=0){const q=(A.w[lang]||A.w.en)[w];k=sz*1.12/A.wh;G.push([q[0]-pd,q[1]-pd,q[2]+pd*2,q[3]+pd*2,x,y,k])}
+  else{const row=DMGO_ROW[c]||0,D=A.d[row===1||row===2?1:0],s=txt.replace(/,/g,"");k=sz*1.02/A.dh;let tot=0,first=true;
+    const L=[...s].map((ch,i)=>{const n=ch==="-"?10:+ch,z=n<10&&first&&s.length>1?1.18:1;if(n<10)first=false;const wd=D[n][0]*k*z,o={n,z,wd,x:tot,i};tot+=wd*.96;return o});
+    const end=L[L.length-1];tot=end.x+end.wd;
+    for(const o of L){const q=D[o.n];G.push([o.n*A.cw,row*A.ch,q[0]+pd*2,q[1]+pd*2,x-tot/2+o.x+o.wd/2,y+(o.n===10?0:(o.i%2?sz*.04:-sz*.03)-(o.z-1)*sz*.3),k*o.z])}}
+  const m=ctx.getTransform(),need=k*Math.hypot(m.a,m.b),M=DMGO.mip[need>.5?0:need>.25?1:2];
+  for(const j of [1,0])for(const q of G)ctx.drawImage(M[j],q[0]*M[2],q[1]*M[2],q[2]*M[2],q[3]*M[2],q[4]-q[2]*q[6]/2,q[5]-q[3]*q[6]/2,q[2]*q[6],q[3]*q[6]);
+  return true}
 /* row for a new number over monster mo when the preset stacks: one above the highest number still showing there */
-/* yo: height above the first row in 26-px row units scaled later by the size setting; a row with a CRITICAL! / OVERLOAD! word (lab) leaves 14 px more above it.
+/* yo: height above the first row in 26-px row units scaled later by the size setting; a row with a CRITICAL! / OVERLOAD! word (lab) leaves 14 px more above it (origami 20).
    Every row of a stack keeps the first row's spot (x, y, h) and rises with it (base), so a monster that walks between hits never spreads the rows apart. */
 function dmgRow(mo,lab){if(!(DMGF[S.dmgFont]||{}).stack)return {};let top=null;for(const f of fx)if(f.k==="dmg"&&f.sid===mo&&f.row!==undefined&&f.t<f.d*.8&&(!top||f.row>top.row))top=f;
-  if(!top||top.row>=8)return {row:0,yo:0,lab};return {row:top.row+1,yo:top.yo+(top.lab?40:26),lab,x:top.x,y:top.y,h:top.h,base:top.base||top}}
+  if(!top||top.row>=8)return {row:0,yo:0,lab};return {row:top.row+1,yo:top.yo+(top.lab?DMGF[S.dmgFont].gap||40:26),lab,x:top.x,y:top.y,h:top.h,base:top.base||top}}
 /* rise of a stacked row: the stack's first row sets it, so all rows move together */
 function dmgRise(f){const B=f.base||f,q=Math.min(1,B.t/B.d);return (1-Math.pow(1-q,3))*10}
 const DMGSZ={s:.8,m:1,l:1.25};
-function dmgFontLoad(){const P=DMGF[S.dmgFont];if(P&&P.f!==FONT&&document.fonts&&document.fonts.load)document.fonts.load(`${P.w} 20px ${P.f}`,"0123456789").catch(()=>{})}
+function dmgFontLoad(){const P=DMGF[S.dmgFont];if(P&&P.art)DMGO.load();if(P&&P.f!==FONT&&document.fonts&&document.fonts.load)document.fonts.load(`${P.w} 20px ${P.f}`,"0123456789").catch(()=>{})}
 /* draws one damage number at x,y on ctx in the chosen preset; lw is the classic outline width */
 function dmgDraw(ctx,txt,x,y,sz,c,lw,pre,size){const P=DMGF[pre||S.dmgFont]||DMGF.classic;sz=Math.max(8,Math.round(sz*(P.k||1)*(DMGSZ[size||S.dmgSize]||1)));
+  if(P.art&&oriDraw(ctx,txt,x,y,sz,c))return sz;
   if(P.dig)return digDraw(ctx,txt,x,y,sz,c,P);
   ctx.font=`${P.w} ${sz}px ${P.f}`;ctx.textAlign="center";ctx.textBaseline="middle";ctx.lineJoin="round";
   ctx.lineWidth=lw*P.lw*(sz/18>1.3?1.15:1);ctx.strokeStyle=P.st;ctx.strokeText(txt,x,y);ctx.fillStyle=c;ctx.fillText(txt,x,y);
@@ -15935,7 +15967,7 @@ function drawFx(f){
     const st=f.row!==undefined,sz=st?(c?24:f.big?20:18):c?30:f.big?22:18,rh=(DMGSZ[S.dmgSize]||1),xx=st?x:x+f.ox*e,yy=st?y-(f.h||40)-14-(f.yo||0)*rh-dmgRise(f):y-(f.h||40)-(c?16:8)-e*(c?36:30);
     g.translate(xx,yy);g.rotate(rot);g.scale(sc,sc);
     const rs=dmgDraw(g,f.txt,0,0,sz,f.c,c?5:4);
-    if(c)dmgDraw(g,t(f.lbl||"fctCrit"),0,st?-rs*.66:-rs*.78,st?15:12,f.c,3.5)}   // stacked rows: the word is drawn over the top edge of the number
+    if(c)dmgDraw(g,t(f.lbl||"fctCrit"),0,st?-rs*(DMGF[S.dmgFont].up||.66):-rs*.78,st?15:12,f.c,3.5)}   // stacked rows: the word is drawn over the top edge of the number
   else if(f.k==="dmg"){g.globalCompositeOperation="source-over";const e=1-Math.pow(1-p,3),sc=p<.12?1.6-p/.12*.6:1;g.globalAlpha=p>.7?(1-p)/.3:1;
     const st=f.row!==undefined,xx=st?x:x+f.ox*e,yy=st?y-(f.h||40)-14-(f.yo||0)*(DMGSZ[S.dmgSize]||1)-dmgRise(f):y-(f.h||40)-8-e*30;dmgDraw(g,f.txt,xx,yy,(f.big?21:16)*sc,f.c,4)}
   g.restore();
@@ -16930,7 +16962,7 @@ function dmgPrev(){
   const s=[["1,234","#ffffff",18,4,90,0],["5,678","#ffd84a",30,5,250,1],["890","#8ff0ff",22,4,400,0],[t("miss"),"#c8c8d8",16,4,510,0],["-321","#ff5a6a",16,4,590,0]];
   if((DMGF[S.dmgFont]||{}).stack){   // stacking preset: a column of quick hits, then a critical, MISS and damage taken
     let y=134;[["3,249,110","#ffffff"],["4,026,239","#ffd84a","fctCrit"],["4,036,816","#ffffff"],["51,101,020","#ff8a3c","fctOver"]].forEach(([tx,c,lk])=>{
-      const rs=dmgDraw(x,tx,200,y,lk?21:18,c,6);if(lk)dmgDraw(x,t(lk),200,y-rs*.66,13,c,5);y-=lk?36:24});
+      const rs=dmgDraw(x,tx,200,y,lk?21:18,c,6);if(lk)dmgDraw(x,t(lk),200,y-rs*(DMGF[S.dmgFont].up||.66),13,c,5);y-=lk?(DMGF[S.dmgFont].gap||40)-4:24});
     [["8,890","#8ff0ff",420],[t("miss"),"#c8c8d8",510],["-321","#ff5a6a",590]].forEach(([tx,c,px])=>dmgDraw(x,tx,px,80,22,c,6));return}
   for(const [tx,c,sz,lw,px,cr] of s){const rs=dmgDraw(x,tx,px,cr?92:88,sz*1.5,c,lw*1.5);if(cr)dmgDraw(x,t("fctCrit"),px,92-rs*.78,18,c,5)}}
 let _dmgFR=0;if(document.fonts)document.fonts.addEventListener&&document.fonts.addEventListener("loadingdone",()=>{if(!_dmgFR){_dmgFR=requestAnimationFrame(()=>{_dmgFR=0;dmgPrev()})}});

@@ -279,18 +279,25 @@ Damage numbers the player deals now use a bouncy cartoon style. Drawn on the gam
 ### 14a. Damage-number font presets (v23b)
 Settings > Graphic > **Damage numbers** lets the player pick a font preset and a size. Both are saved (`S.dmgFont`, `S.dmgSize`; unknown values, including the test presets comic, pixel, neon, royal and clean that were dropped before release, fall back to `classic` / `m`). Every `k:"dmg"` number (pop and old style, including the CRITICAL! label, MISS, damage taken and status words) is drawn through `dmgDraw(ctx,txt,x,y,size,colour,outline)`; the colours, sizes and animation in the table above are unchanged. `+EXP` / item floats (`k:"float"`) keep Kanit.
 
-The buttons follow the order of `DMGF`: Combo first, then Classic. Classic stays the default.
+The buttons follow the order of `DMGF`: Combo, Origami (**v28w**), Classic. Classic stays the default.
 
 | Preset (`DMGF` key) | Font | Look | Size scale |
 |---|---|---|---|
 | Combo `combo` (first button) | Lilita One | drawn one character at a time by `digDraw`: slanted (skew −0.2), each digit overlaps the one before by 4%, the first digit ×1.22, digits bob up/down; 3-stop gradient fill, then from the inside out a dark line (stroke 13% of size), a white rim (22%) and a dark edge (28%), each drawn as one pass over the whole number so no rim covers a neighbouring digit (**v25y**; before, the white rim touched the fill and hid the digits); gradient from `DPAL` by hit colour (normal pink, critical gold-orange, Overload orange, weak point blue, damage taken purple); commas dropped | 1.15 |
+| Origami `origami` (**v28w**, NIIQ) | pictures (`art`) | NIIQ's folded-paper digits and CRITICAL! / OVERLOAD! words, see below | 1.15 |
 | Classic `classic` (default) | Kanit 700 | dark navy outline (the v18.4 look) | 1 |
 
 - **Combo stacking:** with a preset that has `stack`, every hit number over a monster (and MISS) gets a `row` and a height `yo` from `dmgRow(mo,lab)`: one row above the highest number still showing over that monster (wraps to the first row after 9), so quick multi-hits pile up in a column straight above the monster (no sideways scatter, rise 10 px). **v23d:** every row of a stack is drawn at the first row's spot (`x`, `y`, `h` copied from the row below) and rises with the first row's clock (`base`, `dmgRise`), so the gap stays the same even when the monster walks between hits (before, each row was placed where the monster stood at that moment and rose on its own timer, which spread the rows apart). Rows are 26 px apart; a row whose number has a word (`lab`: critical or Overload) leaves 40 px above it instead. Heights are scaled by the size setting. In this mode criticals are 24 px (not 30). The CRITICAL! / OVERLOAD! word (15 px) is centred above the number and overlaps its top edge (centre at −0.66 × number size), drawn after the number so it sits on top. The word is laid out like the digits by `digLay` / `digDraw`: split into graphemes with `Intl.Segmenter` (Thai vowels and tone marks stay on their letter), slanted, gradient by hit colour, but with only a dark rim (18%, no white, v25y), half the bob, extra spacing 8% (Latin) / 2% (Thai, Japanese) and no overlap; non-Latin words use Kanit / Noto Sans JP 700.
 
+- **Origami (v28w):** NIIQ's sheet `modular/FONT_DAMAGE_Origami.png` is cut by `python3 modular/slice-dmgfont.py` into `images/fx/dmg-origami.webp` (about 460 KB, loaded only when the preset is chosen or shown in Settings); the script prints the size table `DMGO_ART` for `index.html`. Drawn by `oriDraw`, stacked like Combo.
+  - Colours (`DMGO_ROW`): red normal, gold critical and shield, orange Overload, blue weak point, purple damage taken. Red and gold are the painting; orange (from gold), blue and purple (from red) are the same digits with the hue moved by the script. Any other skill colour shows red.
+  - Digit height = 1.02 × number size, spacing 96% of the digit width, first digit ×1.18, commas dropped, a small bob. A thin dark rim (`#2a0a1c`) is made when the sheet loads, all rims under all digits. The sheet is also kept at 1/2 and 1/4 size so small numbers stay smooth. "-" is the top right shard of the 5.
+  - Words: the painted CRITICAL! / OVERLOAD! of the current language, centred 0.88 × number size above the number (Combo 0.66) so the digits stay readable; such a row leaves 46 px above it (Combo 40). The Thai Overload word in the painting is **โอเวอร์โหลด!**; the other presets write `fctOver` (เกินพิกัด!).
+  - Texts that are not in the painting (MISS, Immune, burn ticks with a word, item names) are drawn by `digDraw` in the Combo lettering with hard-edged paper folds (`fold`) and a dark rim. The same drawing stands in while the sheet loads or if it is missing.
+
 - Size: Small ×0.8, Medium ×1, Large ×1.25 (on top of the preset scale).
 - Lilita One comes from the same Google Fonts link as Kanit; `dmgFontLoad()` asks for it on load and on change. Thai / Japanese words in Combo use Kanit / Noto Sans JP.
-- The settings page shows the two presets as buttons (2 columns) with a sample "1,234", and a preview strip (normal, critical, weak point, MISS, damage taken) drawn by `dmgPrev()` after each window render.
+- The settings page shows the three presets as buttons (3 columns) with a sample "1,234", and a preview strip (normal, critical, weak point, MISS, damage taken) drawn by `dmgPrev()` after each window render.
 
 
 ---
