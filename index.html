@@ -1189,13 +1189,6 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 .P .an-txt{font-size:12.5px}
 
 /* ---- status islands (top right) ---- */
-#netBar.panel{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0;display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end}
-.isl{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px 0 8px;border-radius:13px;font-size:12px;font-weight:700;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.28);white-space:nowrap;font-variant-numeric:tabular-nums;pointer-events:auto}
-.isl svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.isl em{font-style:normal;font-weight:500;opacity:.85;font-size:10.5px}
-.isl.g{background:#1f8a63}.isl.y{background:#b8851f}.isl.r{background:#b8324a}.isl.n{background:#5a5f78}
-.isl.clk{background:#454c9a}.isl.onl{background:#1d8a98}.isl.mp{background:#7a4ab8}
-.P .isl{height:22px;padding:0 7px 0 6px;font-size:10.5px;gap:4px}.P .isl svg{width:12px;height:12px}.P .isl em{display:none}
 
 /* ---- bottom: hotbar + idle toggle (separate) ---- */
 #botC{bottom:12px;left:50%;transform:translateX(-50%);display:flex;align-items:flex-end;gap:12px}
@@ -1551,17 +1544,20 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 .L.cmp:not(.nar) #topC,.L.cmp:not(.nar) #mobC{top:88px}   /* the map name and the target panel stay clear of the card */
 .L.cmp:not(.nar) #ui:has(#mobBar:not(.hidden)) #banner{opacity:0}
 
-/* status islands (v18.3): four separate islands to the left of the minimap; they replace the old status bar */
-#netBar{top:12px;right:272px;z-index:8;transition:transform .35s ease;display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none}
-#netBar .ni{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 14px 0 11px;border-radius:12px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);-webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2);color:var(--ink);font-size:13px;font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums;pointer-events:auto}
-#netBar .ni svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* status row (v28t): FPS, ping, online, clock as small icons with a number, the bottom row of the minimap panel; it stays when the map is collapsed */
+#netBar{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:1px 11px 7px}
+#netBar .ni{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;line-height:16px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#netBar .ni svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
 #netBar .ni b{font-weight:700;color:var(--ink)}
 #netBar .ni b.g{color:var(--good)}#netBar .ni b.y{color:var(--ny)}#netBar .ni b.r{color:var(--nr)}#netBar .ni b.n{color:var(--ink2)}
-#netBar .ni em{font-style:normal;font-weight:500;color:var(--ink)}
 #netBar #nsx_time b{font-weight:500}
 #nsx_fps svg{color:#3f5bf0}#nsx_ping svg{color:#8a5be8}#nsx_on svg{color:#1f8fd6}#nsx_time svg{color:var(--ink2)}
+.P #netBar{display:grid;grid-template-columns:1fr 1fr;gap:2px 6px;padding:1px 9px 6px}
+.P #netBar .ni{font-size:10px;line-height:14px}
+.P #netBar .ni svg{width:12px;height:12px}
+.L.ph #mmWrap{display:flex;flex-direction:column}.L.ph .mm-body{order:1}.L.ph #netBar{padding:0 11px 5px}.L.ph .mm-zoom{right:auto;left:12px;top:6px;bottom:auto;flex-direction:row}   /* landscape phones: the raised REO Pad covers the bottom of the panel, so the row sits above the map and the zoom buttons at its top left */
 #topR{top:12px}
-.P #topL{top:32px}.P #topR{top:32px}.P #topC{top:176px}
+.P #topL,.P #topR{top:8px}.P #topC{top:152px}
 
 /* menu: 3 x 3 */
 #menu{grid-template-columns:repeat(3,48px)}
@@ -1585,7 +1581,7 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 .pad-line::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:#cfe0ff;box-shadow:0 0 12px 3px #8fb0ff;transform:scaleX(0);opacity:0}
 #botR.menu-off #pad{display:none}
 .L:not(.ph) #pad .mb[data-w=status]{display:none}
-.L #wins{z-index:9}   /* v24c phones, v28b every landscape screen: windows stay above the status islands (#netBar), which covered their buttons */
+.L #wins{z-index:9}   /* v24c phones, v28b every landscape screen: windows stay above the rest of the HUD */
 #pad.lift{animation:padUp .62s cubic-bezier(.22,.9,.3,1.12) both}
 #pad.lift .pad-line{animation:scrOff .5s ease-out .2s both reverse}
 #pad.lift .pad-line::after{animation:scrLine .5s ease-out .2s both reverse}
@@ -2110,7 +2106,6 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 
 /* phone fixes */
 .P #botC{left:auto;transform:none;right:12px}
-.P #wins{top:34px}
 .P .inv-tabs button{padding:4px 7px;font-size:11.5px}
 .P .inv-tabs{flex-wrap:nowrap}
 
@@ -2118,15 +2113,7 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 .P #idleDock .ib-lb{font-size:7.6px}
 
 .cmp #idleDock .idle-btn{min-width:0}
-#netBar.down{transform:translateY(46px)}
-.P #netBar.down{transform:none}
-/* portrait: no room beside the minimap, so the same four islands sit in one row at the very top */
-.P #netBar{top:5px;left:6px;right:6px;flex-direction:row;justify-content:flex-end;align-items:center;gap:4px}
-.P #netBar .ni{height:22px;padding:0 7px 0 6px;gap:4px;border-radius:9px;font-size:9.8px}
-.P #netBar .ni svg{width:12px;height:12px}
-@media (max-width:350px){.P #netBar #nsx_on em{display:none}}
-
-/* announcement sits under the status row */
+/* announcement */
 #announce{top:12px}
 #topC.down{transform:translate(-50%,60px)}
 .P #announce{top:30px}
@@ -2689,8 +2676,6 @@ svg.ski{fill:none!important;stroke:#1b2030!important;stroke-width:1.6!important;
         <div id="mobBar" class="hidden"><div class="mo-l1"><span class="mo-tag" id="moTag"></span><b class="mo-name" id="moName"></b><span class="mo-lv" id="moLv"></span><span class="mo-el" id="moEl"></span></div><div class="mo-hp"><i class="mo-trail" id="moTrail"></i><i class="mo-fill" id="moFill"></i><span class="mo-t" id="moT"></span><div class="mo-dmg" id="moDmg"></div></div><div class="mo-st" id="moSt"></div><div class="mo-warn" id="moWarn"></div></div>
       </div>
 
-      <div id="netBar" aria-live="off"></div>
-
       <div id="topR">
                 <div id="mmWrap" class="panel">
           <div class="mm-head"><span class="mm-name" id="mmName"></span><button class="mmb" id="mmTog" aria-label="Map"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button></div>
@@ -2699,6 +2684,7 @@ svg.ski{fill:none!important;stroke:#1b2030!important;stroke-width:1.6!important;
             <button class="mmb mm-home" id="mmHome"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/></svg></button>
             <div class="mm-zoom"><button class="mmb" id="zIn">+</button><span id="zLbl"></span><button class="mmb" id="zOut">−</button></div>
           </div>
+          <div id="netBar" aria-live="off"></div>
         </div>
       </div>
 
@@ -14543,7 +14529,7 @@ function applyMap(id,ax,ay){
   if(dlg){dlg=null;$("#dlg").classList.add("hidden");stage.classList.remove("dlg-open")}
   for(const m of Object.values(MAPS))if(m.id!==id&&m.id!==AHEAD[id])freeGround(m);   // v20 maps are big: every device keeps only the current map + the one ahead
   standUp();closeCtx();DROID.reset();
-  setCur(MAPS[id]);S.visited[id]=1;netExpand();AUD.sfx("warp");AUD.setMap(id);buildMini(cur);
+  setCur(MAPS[id]);S.visited[id]=1;AUD.sfx("warp");AUD.setMap(id);buildMini(cur);
   player.x=ax;player.y=ay;player.path=[];player.target=null;player.onArrive=null;player.navPortal=null;marker=null;fx=[];
   deaggroAll();setBanner();aggroGrace=3;
   questEvent({t:"reach",map:id});renderIdle();renderMM();save();
@@ -17831,9 +17817,8 @@ function updateMobBar(dt){
   const w=$("#moWarn"),wt=m.boss&&m.tele?t(MON[m.type].warnK||"slam_warn"):"";if(w.textContent!==wt){w.textContent=wt;w.classList.toggle("on",!!wt)}
 }
 
-/* ---- status islands (v18.3): FPS | ping | online | time, one island each, left of the minimap ---- */
+/* ---- status row (v28t): FPS | ping | online | time, bottom row of the minimap panel ---- */
 let netBuilt=false;
-function netExpand(){}   // kept for old callers: the islands no longer expand or collapse
 const NET_ICO={
   fps:'<svg viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="19" height="11.5" rx="5.75"/><path d="M7.4 10.2v4.2M5.3 12.3h4.2"/><circle cx="15.6" cy="11.2" r=".9" fill="currentColor" stroke="none"/><circle cx="18.2" cy="13.6" r=".9" fill="currentColor" stroke="none"/></svg>',
   ping:'<svg viewBox="0 0 24 24"><circle cx="12" cy="10.5" r="1.7" fill="currentColor" stroke="none"/><path d="M12 12.2V20M9 20h6M7.7 7.2a6 6 0 0 0 0 6.6M16.3 7.2a6 6 0 0 1 0 6.6M4.9 4.6a10 10 0 0 0 0 11.8M19.1 4.6a10 10 0 0 1 0 11.8"/></svg>',
@@ -17841,8 +17826,7 @@ const NET_ICO={
   time:'<svg viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7"/><path d="M12 13.5V9.6M9.6 3.5h4.8M12 3.5v3M18.3 7.1l1.5-1.5"/></svg>'
 };
 function buildNet(){
-  const isl=k=>`<span class="ni" id="nsx_${k}">${NET_ICO[k]}<b></b>${k==="time"?"":`<em data-l="net_l_${k}"></em>`}</span>`;
-  $("#netBar").innerHTML=["fps","ping","on","time"].map(isl).join("");
+  $("#netBar").innerHTML=["fps","ping","on","time"].map(k=>`<span class="ni" id="nsx_${k}">${NET_ICO[k]}<b></b></span>`).join("");
   netBuilt=true;
 }
 function renderNet(){
@@ -17850,9 +17834,9 @@ function renderNet(){
   const tm=new Date().toLocaleTimeString(LOCALE[lang],{hour:"numeric",minute:"2-digit"});
   const fc=NET.fps>=50?"g":NET.fps>=30?"y":"r",pc=NET.ping==null?"n":NET.ping<40?"g":NET.ping<120?"y":"r";
   const key=[NET.fps,NET.ping,tm,online,lang].join("|");if(key===renderNet.key)return;renderNet.key=key;
-  const set=(k,v,c)=>{const e=$("#nsx_"+k);if(!e)return;const b=e.querySelector("b");b.textContent=v;b.className=c||"";const l=e.querySelector("em");if(l){const tt=t(l.dataset.l);if(l.textContent!==tt)l.textContent=tt}};
+  const set=(k,v,c)=>{const e=$("#nsx_"+k),b=e.querySelector("b");b.textContent=v;b.className=c||"";   // the unit is only in the tooltip
+    if(k!=="time")e.title=`${v} ${t("net_l_"+k)}`+(NET.pingSim&&k!=="fps"?`\n${t("st_sim")}`:"")};
   set("fps",NET.fps,fc);set("ping",NET.ping==null?"—":NET.ping,pc);set("on",num(online),"g");set("time",tm,"");const pc2=$("#padClock");if(pc2)pc2.textContent=tm;
-  $("#netBar").title=NET.pingSim?t("st_sim"):"";
 }
 renderNet.key="";
 
@@ -17864,9 +17848,9 @@ function announce(m){annQ.push(m);pushChat({ch:"sys",raw:`[${t(m.from==="gm"?"an
 function showAnn(m){
   const el=$("#announce");el.classList.remove("hidden");el.classList.toggle("gm",m.from==="gm");
   $("#anTag").textContent=m.from==="gm"?`${t("ann_gm")} ${m.name||""}`.trim():t("ann_sys");$("#anTxt").textContent=m.k?t(m.k):m.raw;
-  AUD.sfx("announce");void el.offsetWidth;el.classList.add("on");$("#topC").classList.add("down");$("#mobC").classList.add("down");$("#netBar").classList.add("down");
+  AUD.sfx("announce");void el.offsetWidth;el.classList.add("on");$("#topC").classList.add("down");$("#mobC").classList.add("down");
 }
-function hideAnn(){const el=$("#announce");el.classList.remove("on");$("#topC").classList.remove("down");$("#mobC").classList.remove("down");$("#netBar").classList.remove("down");setTimeout(()=>{if(!annCur)el.classList.add("hidden")},400)}
+function hideAnn(){const el=$("#announce");el.classList.remove("on");$("#topC").classList.remove("down");$("#mobC").classList.remove("down");setTimeout(()=>{if(!annCur)el.classList.add("hidden")},400)}
 function updateAnn(dt){
   annNext-=dt;if(annNext<=0){annNext=ANN_EVERY;announce({from:"sys",k:ANN_AUTO[annIdx++%ANN_AUTO.length]})}
   if(!annCur&&annQ.length){annCur=annQ.shift();annT=ANN_SHOW;showAnn(annCur)}
@@ -18099,7 +18083,7 @@ window.addEventListener("error",e=>showErr(e.error||e.message));
 function monPortrait(k,W,H,sc,o){const c=document.createElement("canvas");c.width=W;c.height=H;const A=c.getContext("2d"),g0=g;
   const fake=Object.assign({type:k,phase:1.3,dir:-1,moving:false,aggro:false,tele:null,rage:false,elite:false},o||{});
   g=A;A.translate(W/2,H-14);A.scale(sc,sc);try{drawMonBody(fake,MON[k],MPAL[k])}finally{g=g0}return c.toDataURL("image/png")}
-window.__reo={DROID,MONRIG,toScr:(x,y)=>[x*zoom+ox,y*zoom+oy],NPC_AURA,NPC_OCC_OFFS,get fx(){return fx},get scn(){return scnList},get me(){return player},PXH,PXW,PXS,PXK,PXL,PXM,TOWN_NPC,PORTAL_THEMES,portalKind,drawPortalVfx,cosOff,cosSlot,heroShot:(cv,c,X,Y,sc,o)=>{const old=g;g=cv.getContext("2d");try{drawHero(c,X,Y,sc,o||{})}finally{g=old}},npcShot:(ctx,c,X,Y,sc,o)=>TOWN_NPC.draw(ctx,c.id,X,Y,sc,c,o),npcPortrait:(ctx,id)=>TOWN_NPC.drawPortrait(ctx,id,0),cosBuy,cosWear,drawAvatar,damagePlayer,liveMon,applyHit,dodge,addBreak,addMark,teleOnMe,brkMax,basicAttack,get slowT(){return slowT},dmgRow,dmgDraw,monPortrait,openCreator,closeCreator,basicLv,basicRaise,hasBasic,stoMove,stoSlots,sitDown,createParty,helperTalk,narvisTalk,skAvail,skRaise,skLvOf,lvFor,slotLv,buildSlots,skFix,volleys,balls,GATE,gateCheck,MON,MSK,castMonSkill,updateMon,gainItem,AUD,npcBlocked,staticBox,netExpand,applyUiMode,acceptQuest,closeWin,t,tpCost,doTeleport,announce,sortInventory,invMax,stopIdle,mapDist,gFull,GBASE,itemArt,GEAR_TINT,RARN,ITEMDB,equipSlotOf,equipUid,gainBase,rollDropGear,gParse,gearMods,pd,setName,rollDrops,gReqs,setArch,cpV,inv:()=>S.inv,QD,getStill:()=>stillT,setStill:v=>{stillT=v},stopIdleManual:()=>{autoIdleBlock=true;setIdle(false)},talkTo,chooseArchetype,openWin,REOC,setLang,WIN,setArch,BF,CD,pd,useSkill,get SLOTS(){return SLOTS},LITE,S,player,goMap,MAPS,town,setIdle,get cur(){return cur},save,hitMon,useSlot,startNav,acceptQuest,offlineCalc,processAway,settleIdle,simClose,onLeave,whenReady,TA,freeGround};
+window.__reo={DROID,MONRIG,toScr:(x,y)=>[x*zoom+ox,y*zoom+oy],NPC_AURA,NPC_OCC_OFFS,get fx(){return fx},get scn(){return scnList},get me(){return player},PXH,PXW,PXS,PXK,PXL,PXM,TOWN_NPC,PORTAL_THEMES,portalKind,drawPortalVfx,cosOff,cosSlot,heroShot:(cv,c,X,Y,sc,o)=>{const old=g;g=cv.getContext("2d");try{drawHero(c,X,Y,sc,o||{})}finally{g=old}},npcShot:(ctx,c,X,Y,sc,o)=>TOWN_NPC.draw(ctx,c.id,X,Y,sc,c,o),npcPortrait:(ctx,id)=>TOWN_NPC.drawPortrait(ctx,id,0),cosBuy,cosWear,drawAvatar,damagePlayer,liveMon,applyHit,dodge,addBreak,addMark,teleOnMe,brkMax,basicAttack,get slowT(){return slowT},dmgRow,dmgDraw,monPortrait,openCreator,closeCreator,basicLv,basicRaise,hasBasic,stoMove,stoSlots,sitDown,createParty,helperTalk,narvisTalk,skAvail,skRaise,skLvOf,lvFor,slotLv,buildSlots,skFix,volleys,balls,GATE,gateCheck,MON,MSK,castMonSkill,updateMon,gainItem,AUD,npcBlocked,staticBox,applyUiMode,acceptQuest,closeWin,t,tpCost,doTeleport,announce,sortInventory,invMax,stopIdle,mapDist,gFull,GBASE,itemArt,GEAR_TINT,RARN,ITEMDB,equipSlotOf,equipUid,gainBase,rollDropGear,gParse,gearMods,pd,setName,rollDrops,gReqs,setArch,cpV,inv:()=>S.inv,QD,getStill:()=>stillT,setStill:v=>{stillT=v},stopIdleManual:()=>{autoIdleBlock=true;setIdle(false)},talkTo,chooseArchetype,openWin,REOC,setLang,WIN,setArch,BF,CD,pd,useSkill,get SLOTS(){return SLOTS},LITE,S,player,goMap,MAPS,town,setIdle,get cur(){return cur},save,hitMon,useSlot,startNav,acceptQuest,offlineCalc,processAway,settleIdle,simClose,onLeave,whenReady,TA,freeGround};
 requestAnimationFrame(frame);
 };
 

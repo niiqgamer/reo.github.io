@@ -133,7 +133,7 @@ The current target shows a bouncing gold **!** marker. **Auto** on the Quests pa
 | Idle panel | Auto-hunt switch, session time, defeated count, EXP/h, Gold/h, claim offline rewards |
 | Map banner | Subtitle, town name, coordinates, channel, online count |
 | Minimap | Whole-map iso view; dots: player (white/violet), NPC (gold), players (blue); click to walk |
-| Status islands | FPS, ping (ms), players online, clock: four islands left of the minimap (portrait: one row at the top). See `STATUS.md` |
+| Status row | FPS, ping (ms), players online, clock: small icons with a number, the bottom row of the minimap panel (portrait: 2 × 2). See `STATUS.md` |
 | Quests | Tablet page only (v28t: no quest list on the main screen); Auto walks to the goal |
 | Chat | Tabs All / Party / Guild / System, input (Enter to focus), speech bubbles over heads |
 | Hotbar | 32 free slots in 3 rows (keys 1–0, Q–[, A–'); the TABS key shows 1, 2 or 3 rows; Base EXP and Job EXP bars under the slots (v27g). A skill or a usable item in any slot, moved or cleared by drag and drop (`UI-UX.md` §25); conic cooldown overlay, SP cost |

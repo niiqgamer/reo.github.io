@@ -188,7 +188,7 @@ Every earlier feature is still there; Status is where the old right-hand panel w
 
 **Idle:** one large toggle button to the right of the hotbar (not part of it). Off: "Idle". On: a spinner, "Idling…" and the running time. No panel opens. Pressing it again stops Idle and opens the **Idle Summary** (time, kills, Base/Job EXP, Bytes, equipment, every item gained). The gear button beside it opens **Idle Settings** (mock-up).
 
-**Status islands (left of the minimap, v18.3):** four separate islands in a column: FPS, ping, players online, clock. FPS and ping turn amber and red when they get worse. See §13.
+**Status row:** since v28t inside the minimap panel (§37). Before that, status islands (left of the minimap, v18.3): four separate islands in a column: FPS, ping, players online, clock. FPS and ping turn amber and red when they get worse. See §13.
 
 **Menu (bottom right):** landscape has a collapse button; phones keep the full bottom bar.
 
@@ -236,6 +236,8 @@ Every earlier feature is still there; Status is where the old right-hand panel w
 ---
 
 ## 13. Changes in version 18.3 (status islands)
+
+> Replaced in v28t: the readings are now the bottom row of the minimap panel (§37). Kept as history.
 
 The old status bar (`FPS | PING | USER ONLINE | USER ON MAP | SERVER TIME`) is **removed**. Its readings now live in four separate **islands** beside the minimap.
 
@@ -876,7 +878,7 @@ In landscape the menu pages no longer open as separate windows. They open on one
 
 ## v28b: combine shards
 - Since v28s a tab of the AI-Droid page (§36), not a window; two columns on the tablet, one where it is narrow. A note and **Combine all** on top, then 15 rows: shard picture, arrow, full ore picture, name, a bar with the count out of 10, full ores owned, and a **Combine ×n** button (44 px high). Kinds the player has none of are dimmed. The list is swiped like every other list.
-- **Windows stay above the status islands** (FPS, ping, online, time) on every landscape screen, not only on phones: the islands used to cover window buttons and swallow the clicks (`.L #wins`).
+- **Windows stay above the HUD** on every landscape screen, not only on phones (`.L #wins`, z-index 9). It was made for the status islands, which moved into the minimap panel in v28t.
 
 ## 34. World Map tablet (v28m, NIIQ)
 - **A tablet of its own.** In landscape the globe button and **M** lift the World Map tablet: the frame, size, lift / lower motion and colours of My Tablet (`#tabDev.map`), but no menu tabs, no character card and no palette button. The header has a blue planet, "World Map", Bytes / Tokens, light / dim and close. Opening it over My Tablet puts that one away and lifts this one (`tabSolo`). My Tablet does not list it, and `#menuTog` always opens My Tablet, also while the World Map tablet is up.
@@ -908,5 +910,7 @@ In landscape the menu pages no longer open as separate windows. They open on one
 - **Menu:** nine buttons, 3 × 3 on the REO Pad and one row of nine in portrait.
 
 ## 37. Right column and VIP icon (v28t, NIIQ)
+- **Status row** (`#netBar`, last part of `#mmWrap`): FPS, ping, online, clock under the map in the same panel. 14 px icon + 11.5 px number, spread over the width; no labels (unit in the tooltip). Portrait: 2 × 2, 12 px icons, 10 px numbers. Collapsing the map hides only the picture; the row stays. Landscape phones (`.L.ph`): the row sits between the map name and the map, because the raised REO Pad covers the bottom of the panel; the zoom buttons are at the top left of the map for the same reason. Colours and thresholds as in §13.
+- **Portrait:** the row at the top edge is gone, so the character card and minimap start at 8 px, the map name at 152 px and windows at 6 px.
 - **No quest list on the main screen.** Only the minimap stays in the right column; quests are read on the tablet's Quests page. Its rows have **Auto** (filled) and × (abandon; not on Main and Job quests); Track / Tracking is gone.
 - **VIP icon:** first tile of the buff column (`#fxRow`), gold crown with a red gem on violet, the label `VIP` where the others show time left. It is there as long as VIP is on and has no countdown sweep. A click opens the usual card with what VIP gives.
