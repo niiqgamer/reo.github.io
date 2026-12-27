@@ -2124,7 +2124,7 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 /* v28v: the panel is as wide as its name line needs, never narrower than the base width; name, level and element stay on one line. Status icons and the warning do not widen it */
 #mobBar{width:auto;min-width:min(300px,44vw);padding:5px 10px 6px;border-radius:12px}
 #mobBar.boss{width:auto;min-width:min(380px,54vw)}
-.mo-l1{gap:6px;margin-bottom:3px;flex-wrap:nowrap;white-space:nowrap}
+.mo-l1{gap:6px;margin-bottom:3px;flex-wrap:nowrap;white-space:nowrap;width:calc(100% + 1px)}   /* 1 px spare: a rounding loss of 0.03 px is enough to draw "…" */
 .mo-l1>*{flex:none}
 .mo-l1 .mo-name{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .mo-st,.mo-warn{width:0;min-width:100%}
@@ -17809,7 +17809,8 @@ function mobHead(m){
   const e=$("#moEl");e.style.display=el?"":"none";if(el){e.textContent="● "+t("el_"+el);e.dataset.el=el;e.style.setProperty("--ec",ELC[el]||"#ccc")}
   const bar=$("#mobBar");bar.classList.toggle("boss",!!m.boss);bar.classList.toggle("elite",!!m.elite&&!m.boss);
   const nm=$("#moName");nm.style.fontSize="";   // v28v: narrow screens: shrink a name that is still too long, down to 10 px, before it is cut with "…"
-  for(let f=parseFloat(getComputedStyle(nm).fontSize)-.5;f>=10&&nm.scrollWidth>nm.clientWidth;f-=.5)nm.style.fontSize=f+"px";
+  const rg=document.createRange();rg.selectNodeContents(nm);const cut=()=>rg.getBoundingClientRect().width>nm.getBoundingClientRect().width;   // not scrollWidth: it rounds
+  for(let f=parseFloat(getComputedStyle(nm).fontSize)-.5;f>=10&&cut();f-=.5)nm.style.fontSize=f+"px";
 }
 function addMobDmg(d,pct){
   const box=$("#moDmg");const s=document.createElement("span");s.className="mo-d";s.textContent="-"+num(d);s.style.left=Math.max(6,Math.min(94,pct*100))+"%";s.style.setProperty("--dx",((mobDmgN++%3)-1)*14+"px");
