@@ -58,6 +58,9 @@
 - Equipment: 12 gear types (14 worn positions) × 5 rarities × tiers (Beginner Lv 1 and 10; archetypes Lv 10–50 in steps of 10) = **1,320** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
 
+## Changes in v28u
+- **An announcement no longer pushes the monster HP panel down (NIIQ).** The panel stays where it is and the bar shows in the space above it. On phones in landscape the bar is more compact (small type, no icon) so it fits there. `UI-UX.md` §38.
+
 ## Changes in v28t
 - **FPS, ping, online and clock are inside the minimap panel (NIIQ),** as one row of small icons with a number under the map; it stays when the map is collapsed. The four islands beside the minimap are gone. In portrait the row is 2 × 2, and the character card and minimap moved up to the top edge (32 → 8 px). `STATUS.md` §2, `UI-UX.md` §37.
 - **The on-screen quest list is gone (NIIQ).** Quests live only on the tablet's Quests page: **Auto** there walks to the goal. Track / Tracking and the limit of 5 tracked quests went with it (`S.pins`, `qOpen` and `renderQuest` removed; old saves drop them on load). Lumi's hint and the loading tip now point to the tablet. `QUESTS.md`, `UI-UX.md` §37.
