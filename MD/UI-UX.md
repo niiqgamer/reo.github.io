@@ -226,7 +226,7 @@ Every earlier feature is still there; Status is where the old right-hand panel w
 **Monster panel** (name, Lv, element, live HP; follows System / Light / Dim like the other HUD panels; Elite and Boss HP bar colours unchanged)
 - Uses `--panel`, `--line`, `--shadow`, `--ink` (and Light/Dim `--mo-*` tokens for the Lv pill, element pill `data-el` colours, HP track, status chips, Elite/Boss tag, hit flash, and boss warning), so it switches cleanly with Settings → UI Display Mode and the tablet Light/Dim toggle.
 - Now has its own container (`#mobC`) instead of sitting under the map banner, so it can be placed on its own.
-- **Landscape:** compact. 300 px wide (boss 380 px), about 48 px tall, smaller text and a 16 px HP bar. Top centre at 72 px, a little below the top edge, not at the very top. While a system announcement shows it shifts down 40 px to make room.
+- **Landscape:** compact. 300 px wide (boss 380 px), about 48 px tall, smaller text and a 16 px HP bar. Top centre at 72 px, a little below the top edge, not at the very top. **v28u:** it stays at 72 px (88 px when the stage is under 1,120 px wide) while a system announcement shows; it used to shift down 40 px. See §38.
 - **Portrait:** bottom centre, directly above the hotbar (about 9 px gap; `bottom: 186px`; **v19.1:** `188px`, centred on the same line as the hotbar panel, see §16). Width follows the screen (screen width − 140 px, max 260 px) so it never covers the Chat button or the Idle button. Hidden while an NPC dialog is open, because the dialog uses the same spot.
 - Behaviour is unchanged: it shows when fighting, hides about 5 s after combat, white trail on damage, Crystal Slam warning for the boss.
 
@@ -914,3 +914,15 @@ In landscape the menu pages no longer open as separate windows. They open on one
 - **Portrait:** the row at the top edge is gone, so the character card and minimap start at 8 px, the map name at 152 px and windows at 6 px.
 - **No quest list on the main screen.** Only the minimap stays in the right column; quests are read on the tablet's Quests page. Its rows have **Auto** (filled) and × (abandon; not on Main and Job quests); Track / Tracking is gone.
 - **VIP icon:** first tile of the buff column (`#fxRow`), gold crown with a red gem on violet, the label `VIP` where the others show time left. It is there as long as VIP is on and has no countdown sweep. A click opens the usual card with what VIP gives.
+
+## 38. Announcement and monster panel (v28u, NIIQ)
+Top centre in landscape, from the top edge down:
+
+| Layer | Top | Notes |
+|---|---|---|
+| Announcement (`#announce`) | 12 px (6 px under 840 px wide) | 9 s, one at a time |
+| Monster panel (`#mobC`) | 72 px; 88 px from 840 to 1,119 px wide | **Never moves for an announcement** |
+| Map name (`#banner`) | 12 px; 88 px from 840 to 1,119 px wide | Shifts down 60 px under an announcement where it starts at 12 px. Hidden while both an announcement and the monster panel show |
+
+- The bar has to end above the panel. Desktop and tablet: one or two lines fit. **Phones in landscape (`.ph`):** no speaker icon, the System / GM tag runs in the line of text, 11.5 px type, so the longest GM text (90 letters) still ends above the panel, down to 568 × 320.
+- Portrait is unchanged (§16): the announcement sits above the monster panel near the bottom.
