@@ -4,10 +4,10 @@
 
 ## Rules
 - Unlimited quests can be accepted at once.
-- The on-screen tracker shows up to **5** tracked quests, color-coded: **Main** gold `#E9C46A`, **Job** violet `#B98CFF`, **Side** blue `#5AA9FF`, **Normal** green `#3FC6A8`.
-- Quest progress updates live: the tracker and the open Quests window refresh on every kill, no reopening needed.
-- The tracker panel collapses/expands. Quests window: accept, track/untrack, auto, abandon (not Main).
-- **Auto-quest:** tapping a quest in the tracker walks the hero to the next objective across maps (via portals): talks to the NPC, touches the crystal, or hunts the right monsters until done. Any manual map click cancels it.
+- **v28t:** there is no quest list on the main screen; quests are read on the **Quests** page of the tablet (a window in portrait and on phones). Colours by type: **Main** gold `#E9C46A`, **Job** violet `#B98CFF`, **Side** blue `#5AA9FF`, **Normal** green `#3FC6A8`.
+- Quest progress updates live: the open Quests page refreshes on every kill, no reopening needed.
+- Quests page: accept, auto, abandon (not Main). Tracking and its limit of 5 were removed in v28t.
+- **Auto-quest:** **Auto** on the Quests page closes it and walks the hero to the next objective across maps (via portals): talks to the NPC, touches the crystal, or hunts the right monsters until done. Any manual map click cancels it.
 
 ## Objective types
 `talk(npc, take?)` · `crystal` · `reach(map)` · `kill(map, mon?, elite?, n)` · `collect(item, n, consume?)` · `gather(item, map, n)` (v23a: pick up quest crystals on the map; auto-quest walks to the nearest one)

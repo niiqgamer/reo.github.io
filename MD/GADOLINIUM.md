@@ -87,7 +87,7 @@ NPCs face the player within 3.5 tiles. Click an NPC → walk to an adjacent tile
 | 2 | Touch the Gadolinium Crystal | Light pillar, +180 Base EXP |
 | 3 | Complete | Leads into the C0 → C1 path |
 
-The current target shows a bouncing gold **!**. The quest tracker’s **Go** button auto-walks to it.
+The current target shows a bouncing gold **!**. **Auto** on the Quests page auto-walks to it.
 
 ---
 

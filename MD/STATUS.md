@@ -7,6 +7,7 @@
 - A row of round icons with countdown timers sits directly under the player ID card (top-left).
 - Hover (desktop) or tap (phone) shows the name and description.
 - Debuffs get a red border.
+- **VIP (v28t):** while VIP is on, a gold crown labelled `VIP` always stands first. No countdown; a click shows what VIP gives.
 - **v5:** icons are real buffs only: Momentum (stacks), War Cry, Evasive Leap, empowered shot, Blessing, Grace shield (amount), Sanctuary. The earlier mockup icons were removed.
 - Future: buffs/debuffs come from the skill and item system; the row shows max 8 icons, then wraps.
 

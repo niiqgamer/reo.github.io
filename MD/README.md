@@ -1,6 +1,6 @@
 # REO (Rare Earth Online): Docs Index
 
-> Synced with `index.html` v28s. Read `REO-INSTRUCTIONS.md` first; it is the rulebook.
+> Synced with `index.html` v28t. Read `REO-INSTRUCTIONS.md` first; it is the rulebook.
 
 ## Core
 | File | What it covers |
@@ -57,6 +57,10 @@
 - Levelling maps in order, EXP rule and levelling speed: `CORE-LOOP.md` §3. Digging chances: `DIG` table in `AI-DROID.md`.
 - Equipment: 12 gear types (14 worn positions) × 5 rarities × tiers (Beginner Lv 1 and 10; archetypes Lv 10–50 in steps of 10) = **1,320** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
+
+## Changes in v28t
+- **The on-screen quest list is gone (NIIQ).** Quests live only on the tablet's Quests page: **Auto** there walks to the goal. Track / Tracking and the limit of 5 tracked quests went with it (`S.pins`, `qOpen` and `renderQuest` removed; old saves drop them on load). Lumi's hint and the loading tip now point to the tablet. `QUESTS.md`, `UI-UX.md` §37.
+- **VIP icon (NIIQ).** While VIP is on, a gold crown stands first in the buff column; click it to read what VIP gives. `STATUS.md` §1.
 
 ## Changes in v28s
 - **The AI-Droid card opens the tablet (NIIQ).** A click on the card goes straight to the AI-Droid tab (a window in portrait and on phones) instead of the small menu, since the page has the same actions and the agents. The small menu is still on right-click / long-press.

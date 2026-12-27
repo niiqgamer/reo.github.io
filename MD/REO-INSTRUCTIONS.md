@@ -90,7 +90,7 @@ NPCs turn to face the player when within 3.5 tiles. Click an NPC → walk to an 
 | 2 | Touch the Gadolinium Crystal | Light pillar effect, +180 Base EXP |
 | 3 | Complete | — |
 
-The current target shows a bouncing gold **!** marker. The quest tracker’s **Go** button auto-walks to it.
+The current target shows a bouncing gold **!** marker. **Auto** on the Quests page auto-walks to it.
 
 ---
 
@@ -102,7 +102,7 @@ The current target shows a bouncing gold **!** marker. The quest tracker’s **G
 ┌──────────────┬──────────── map banner ───────────┬──────── tools ┐
 │ Player card  │   Town of Beginnings / Gadolinium  │ ไทย|EN  ⟳ − + │
 │ Idle panel   │   coords · channel · online        │ Minimap        │
-│              │                                    │ Quest tracker  │
+│              │                                    │                │
 │                     (game world, player centered)                 │
 │ Chat (tabs)  │ Hotbar 1–3 rows + EXP bars · Idle  │ Menu 4×2       │
 └──────────────┴────────────────────────────────────┴───────────────┘
@@ -113,7 +113,7 @@ The current target shows a bouncing gold **!** marker. The quest tracker’s **G
 ```
 ┌ Player card ────────┬ lang/layout/zoom ┐
 │ Idle toggle         │ Minimap          │
-│ Map banner          │ Quest tracker    │
+│ Map banner          │                  │
 │        (game world, player centered)   │
 │ Chat ticker (tap to expand)            │
 │   Hotbar 5 × 2 (+ rows) + EXP bars     │
@@ -134,7 +134,7 @@ The current target shows a bouncing gold **!** marker. The quest tracker’s **G
 | Map banner | Subtitle, town name, coordinates, channel, online count |
 | Minimap | Whole-map iso view; dots: player (white/violet), NPC (gold), players (blue); click to walk |
 | Status islands | FPS, ping (ms), players online, clock: four islands left of the minimap (portrait: one row at the top). See `STATUS.md` |
-| Quest tracker | Title, objective, Go button |
+| Quests | Tablet page only (v28t: no quest list on the main screen); Auto walks to the goal |
 | Chat | Tabs All / Party / Guild / System, input (Enter to focus), speech bubbles over heads |
 | Hotbar | 32 free slots in 3 rows (keys 1–0, Q–[, A–'); the TABS key shows 1, 2 or 3 rows; Base EXP and Job EXP bars under the slots (v27g). A skill or a usable item in any slot, moved or cleared by drag and drop (`UI-UX.md` §25); conic cooldown overlay, SP cost |
 | Dodge | Space or the dodge button next to Idle (left thumb in phone landscape); 2 charges (v27a, `COMBAT-FORMULAS.md` §9) |
