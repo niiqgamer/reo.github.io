@@ -226,8 +226,8 @@ Every earlier feature is still there; Status is where the old right-hand panel w
 **Monster panel** (name, Lv, element, live HP; follows System / Light / Dim like the other HUD panels; Elite and Boss HP bar colours unchanged)
 - Uses `--panel`, `--line`, `--shadow`, `--ink` (and Light/Dim `--mo-*` tokens for the Lv pill, element pill `data-el` colours, HP track, status chips, Elite/Boss tag, hit flash, and boss warning), so it switches cleanly with Settings → UI Display Mode and the tablet Light/Dim toggle.
 - Now has its own container (`#mobC`) instead of sitting under the map banner, so it can be placed on its own.
-- **Landscape:** compact. 300 px wide (boss 380 px), about 48 px tall, smaller text and a 16 px HP bar. Top centre at 72 px, a little below the top edge, not at the very top. **v28u:** it stays at 72 px (88 px when the stage is under 1,120 px wide) while a system announcement shows; it used to shift down 40 px. See §38.
-- **Portrait:** bottom centre, directly above the hotbar (about 9 px gap; `bottom: 186px`; **v19.1:** `188px`, centred on the same line as the hotbar panel, see §16). Width follows the screen (screen width − 140 px, max 260 px) so it never covers the Chat button or the Idle button. Hidden while an NPC dialog is open, because the dialog uses the same spot.
+- **Landscape:** compact. At least 300 px wide (boss 380 px), wider for a long name (**v28v**, §39), about 48 px tall, smaller text and a 16 px HP bar. Top centre at 72 px, a little below the top edge, not at the very top. **v28u:** it stays at 72 px (88 px when the stage is under 1,120 px wide) while a system announcement shows; it used to shift down 40 px. See §38.
+- **Portrait:** bottom centre, directly above the hotbar (about 9 px gap; `bottom: 186px`; **v19.1:** `188px`, centred on the same line as the hotbar panel, see §16). Base width follows the screen (screen width − 140 px, max 260 px; **v28v:** a long name widens it, §39) so it never covers the Chat button or the Idle button. Hidden while an NPC dialog is open, because the dialog uses the same spot.
 - Behaviour is unchanged: it shows when fighting, hides about 5 s after combat, white trail on damage, Crystal Slam warning for the boss.
 
 **Menu (landscape):** fixed **3 × 3** at every window width. Before, the compact layout (window narrower than 1120 px) switched it to 4 columns (4 × 3). Compact buttons keep their size (42 px, icons only). Portrait is unchanged: one bottom bar with 9 buttons.
@@ -346,7 +346,7 @@ Shards: normal 22, Elite 38, boss 70 (half on Low graphics). All shards live in 
 - `prefers-reduced-motion`: the arrows turn slower (4 s) and the glow does not pulse.
 
 **3. Monster panel, portrait**
-- Centred on the screen (`left: 50%`), so it lines up with the centred hotbar panel. `bottom: 188px` (about 9 px above the panel). Width unchanged: screen width − 140 px, max 260 px.
+- Centred on the screen (`left: 50%`), so it lines up with the centred hotbar panel. `bottom: 188px` (about 9 px above the panel). Base width: screen width − 140 px, max 260 px (v28v: a long name widens it, §39).
 - Landscape is unchanged (top centre, 72 px).
 
 **4. System / GM announcement, portrait**
@@ -926,3 +926,9 @@ Top centre in landscape, from the top edge down:
 
 - The bar has to end above the panel. Desktop and tablet: one or two lines fit. **Phones in landscape (`.ph`):** no speaker icon, the System / GM tag runs in the line of text, 11.5 px type, so the longest GM text (90 letters) still ends above the panel, down to 568 × 320.
 - Portrait is unchanged (§16): the announcement sits above the monster panel near the bottom.
+
+## 39. Monster panel width (v28v, NIIQ)
+- **The panel is as wide as its name line needs.** Tag (Elite / Boss), name, level and element always stay on one line; before, a long name pushed the element onto a second line and the HP bar down with it.
+- **Base width** (short names): 300 px, boss 380 px (less on small phones); portrait 260 px. The longest name today (Japanese, Elite) needs about 330 px. Status icons and the warning wrap inside the panel and never widen it.
+- **Portrait:** the panel may use the space from 60 px (right of the Chat button) to 8 px from the right edge. It is centred on the screen while it fits there; a longer name makes it grow to the right.
+- **Still too long** (narrow phones): the name's type shrinks in 0.5 px steps down to 10 px (`mobHead`), then it is cut with "…". At 360 px wide every name fits; at 320 px a few are cut.
