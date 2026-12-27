@@ -2120,10 +2120,14 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 .P #topC.down{transform:translateY(68px)}
 
 /* monster panel: own container, compact. Landscape = top centre, a little lower than the status row; Portrait = bottom centre, just above the hotbar */
-#mobC{top:72px;left:50%;transform:translateX(-50%);z-index:2}   /* v28u: never moves for an announcement; the bar above has to fit in the space over it */
-#mobBar{width:min(300px,44vw);padding:5px 10px 6px;border-radius:12px}
-#mobBar.boss{width:min(380px,54vw)}
-.mo-l1{gap:6px;margin-bottom:3px}
+#mobC{top:72px;left:50%;transform:translateX(-50%);z-index:2;width:max-content;max-width:calc(100% - 16px)}   /* v28u: never moves for an announcement; the bar above has to fit in the space over it */
+/* v28v: the panel is as wide as its name line needs, never narrower than the base width; name, level and element stay on one line. Status icons and the warning do not widen it */
+#mobBar{width:auto;min-width:min(300px,44vw);padding:5px 10px 6px;border-radius:12px}
+#mobBar.boss{width:auto;min-width:min(380px,54vw)}
+.mo-l1{gap:6px;margin-bottom:3px;flex-wrap:nowrap;white-space:nowrap}
+.mo-l1>*{flex:none}
+.mo-l1 .mo-name{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.mo-st,.mo-warn{width:0;min-width:100%}
 .mo-name{font-size:13px}
 .mo-lv{font-size:10.5px;padding:0 7px}
 .mo-el{font-size:10px;padding:0 7px}
@@ -2134,8 +2138,9 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 .mo-d{font-size:14px}
 .mo-warn{font-size:11.5px}
 .mo-warn.on{margin-top:3px}
-.P #mobC{top:auto;bottom:186px;width:calc(100% - 140px);max-width:260px}
-.P #mobBar,.P #mobBar.boss{width:100%;padding:5px 9px 6px}
+.P #mobC{top:auto;left:60px;right:8px;width:auto;max-width:none;transform:none;display:flex;justify-content:center}   /* starts right of the Chat button (8-52 px) */
+.P #mobC::after{content:"";flex:0 9999 52px}   /* keeps the panel on the screen's centre line; a long name eats this first, so the panel grows to the right */
+.P #mobBar,.P #mobBar.boss{width:auto;flex:0 1 auto;min-width:min(260px,100% - 52px);padding:5px 9px 6px}
 .P .mo-name{font-size:12.5px}
 .P.dlg-open #mobC{opacity:0}
 
@@ -2198,7 +2203,7 @@ body.dnd-on,body.dnd-on *{cursor:grabbing !important}
 @media (prefers-reduced-motion:reduce){#idleDock .ib-cyc{animation-duration:4s}#idleDock.on .idle-btn{animation:none}}
 .cmp #idleDock .ib-cyc{width:21px;height:21px}
 /* 3) portrait monster panel: centred on the screen, same centre line as the hotbar panel */
-.P #mobC{left:50%;right:auto;transform:translateX(-50%);bottom:calc(var(--hbh,121px) + 77px)}
+.P #mobC{bottom:calc(var(--hbh,121px) + 77px)}
 /* 4) portrait announcement: low on the screen, above the monster panel, full width so it does not squeeze into a tall oval */
 .P #announce{top:auto;bottom:calc(var(--hbh,121px) + 139px);left:8px;right:8px;max-width:none;transform:translateY(16px);border-radius:16px;padding:8px 14px 8px 10px}
 .P #announce.on{transform:translateY(0)}
@@ -17803,6 +17808,8 @@ function mobHead(m){
   $("#moTag").textContent=m.boss?"◆ "+t("boss"):m.elite?"★ "+t("elite"):"";$("#moTag").style.display=(m.boss||m.elite)?"":"none";
   const e=$("#moEl");e.style.display=el?"":"none";if(el){e.textContent="● "+t("el_"+el);e.dataset.el=el;e.style.setProperty("--ec",ELC[el]||"#ccc")}
   const bar=$("#mobBar");bar.classList.toggle("boss",!!m.boss);bar.classList.toggle("elite",!!m.elite&&!m.boss);
+  const nm=$("#moName");nm.style.fontSize="";   // v28v: narrow screens: shrink a name that is still too long, down to 10 px, before it is cut with "…"
+  for(let f=parseFloat(getComputedStyle(nm).fontSize)-.5;f>=10&&nm.scrollWidth>nm.clientWidth;f-=.5)nm.style.fontSize=f+"px";
 }
 function addMobDmg(d,pct){
   const box=$("#moDmg");const s=document.createElement("span");s.className="mo-d";s.textContent="-"+num(d);s.style.left=Math.max(6,Math.min(94,pct*100))+"%";s.style.setProperty("--dx",((mobDmgN++%3)-1)*14+"px");
@@ -17811,7 +17818,7 @@ function addMobDmg(d,pct){
 function updateMobBar(dt){
   const el=$("#mobBar"),m=pickMob();
   if(!m){if(mobCur){mobCur=null;el.classList.add("hidden")}return}
-  if(m!==mobCur){mobCur=m;mobPrev=m.hp;mobTrail=Math.max(0,m.hp/m.maxHp);mobHold=0;$("#moDmg").innerHTML="";mobHead(m);el.classList.remove("hidden")}
+  if(m!==mobCur){mobCur=m;mobPrev=m.hp;mobTrail=Math.max(0,m.hp/m.maxHp);mobHold=0;$("#moDmg").innerHTML="";el.classList.remove("hidden");mobHead(m)}
   const pct=Math.max(0,Math.min(1,m.hp/m.maxHp));
   if(m.hp<mobPrev-.4){addMobDmg(Math.round(mobPrev-m.hp),pct);mobHold=.4;el.classList.remove("hit");void el.offsetWidth;el.classList.add("hit")}
   if(m.hp>mobPrev)mobTrail=pct;

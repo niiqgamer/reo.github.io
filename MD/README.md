@@ -58,6 +58,9 @@
 - Equipment: 12 gear types (14 worn positions) × 5 rarities × tiers (Beginner Lv 1 and 10; archetypes Lv 10–50 in steps of 10) = **1,320** pieces.
 - Save keys: guest `reo.gameState.v2`, accounts `reo.accounts.v1`, session `reo.session.v1` (see ACCOUNTS.md).
 
+## Changes in v28v
+- **The monster HP panel widens for a long name (NIIQ),** so name, level and element stay on one line and the HP bar no longer drops. In portrait it grows to the right, clear of the Chat button. `UI-UX.md` §39.
+
 ## Changes in v28u
 - **An announcement no longer pushes the monster HP panel down (NIIQ).** The panel stays where it is and the bar shows in the space above it. On phones in landscape the bar is more compact (small type, no icon) so it fits there. `UI-UX.md` §38.
 
